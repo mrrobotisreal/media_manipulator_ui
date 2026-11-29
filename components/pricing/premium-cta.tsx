@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 
 import { Segmented } from '@/components/darkroom/segmented';
 import { Button } from '@/components/ui/button';
+import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
 import { PlanChangeDialog } from '@/components/account/plan-change-dialog';
 import { analytics, EVENTS } from '@/lib/analytics';
 import { isPaidTier, type BillingCurrency, type BillingInterval, type PaidPlan } from '@/lib/auth/accountApi';
@@ -125,17 +126,19 @@ export const PlanPricing: React.FC<{
             : kind === 'downgrade'
               ? labels.ctaChangeDown
               : labels.ctaUpgrade;
-      cta = (
-        <Button
-          className="mt-1 w-full"
-          variant={kind === 'downgrade' || kind === 'portal' ? 'outline' : 'default'}
-          onClick={onCta}
-          disabled={!ready || busy || planChange.busy}
-          data-cta={kind}
-        >
-          {busy ? labels.ctaBusy : label}
-        </Button>
-      );
+      const disabled = !ready || busy || planChange.busy;
+      // MM147: the purchase CTAs (signup / checkout / upgrade) are the /sign-up hover button;
+      // portal and downgrade stay outline buttons (they manage, they do not sell).
+      cta =
+        kind === 'downgrade' || kind === 'portal' ? (
+          <Button className="mt-1 w-full" variant="outline" onClick={onCta} disabled={disabled} data-cta={kind}>
+            {busy ? labels.ctaBusy : label}
+          </Button>
+        ) : (
+          <InteractiveHoverButton tone="primary" className="mt-1 w-full" onClick={onCta} disabled={disabled} data-cta={kind}>
+            {busy ? labels.ctaBusy : label}
+          </InteractiveHoverButton>
+        );
     }
   }
 

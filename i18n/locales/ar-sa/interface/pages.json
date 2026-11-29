@@ -2173,6 +2173,7 @@
     "retentionNote": "أنت تختار: من 24 ساعة إلى سنتين. الزوار من دون حساب: 24 ساعة.",
     "pendingFrom": "Premium اعتبارًا من {{date}}",
     "proBadge": "الأفضل لـ Motion",
+    "recommended": "موصى به",
     "motionNote": "يجري طرح Motion، محرر تحريك SVG. وحصصه مدرجة لتتمكن من معرفة ما تتضمنه كل باقة."
   },
   "account": {

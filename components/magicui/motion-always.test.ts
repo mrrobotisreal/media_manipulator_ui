@@ -20,6 +20,7 @@ const UNGATED = [
   'components/magicui/animated-shiny-text.tsx',
   'components/magicui/interactive-hover-button.tsx',
   'components/magicui/backlight.tsx',
+  'components/magicui/animated-theme-toggler.tsx',
   'components/stats/jobs-completed-counter.tsx',
 ];
 
@@ -40,6 +41,10 @@ describe('reduced-motion override (Mitch, 2026-11-28)', () => {
 
   it('the /sign-up page, the counter and the film dialog carry the class', () => {
     expect(read('views/promo-signup.tsx')).toMatch(/className="mm-motion-always /);
+    // MM147: /pricing gets the same treatment, and the theme toggler's reveal is not gated.
+    expect(read('views/pricing.tsx')).toMatch(/className="mm-motion-always /);
+    expect(read('components/magicui/animated-theme-toggler.tsx')).toMatch(/mm-motion-always/);
+    expect(read('app/globals.css')).not.toMatch(/prefers-reduced-motion[^{]*\{[^}]*view-transition/);
     expect(read('components/magicui/hero-video-dialog.tsx')).toMatch(/mm-motion-always/);
     const counter = read('components/stats/jobs-completed-counter.tsx');
     expect(counter.match(/mm-motion-always/g)?.length ?? 0).toBeGreaterThanOrEqual(2);

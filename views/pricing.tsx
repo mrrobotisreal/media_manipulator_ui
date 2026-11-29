@@ -13,6 +13,10 @@ import Link from 'next/link';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import { Panel } from '@/components/darkroom/panel';
+import { AnimatedShinyText } from '@/components/magicui/animated-shiny-text';
+import { LazyBorderBeam } from '@/components/promo/lazy-border-beam';
+import { JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
+import { PricingFinalBand } from '@/components/pricing/pricing-final-band';
 import { PricingTracker, PricingUpgradeLink } from '@/components/pricing/pricing-tracker';
 import {
   CheckoutCancelledNote,
@@ -279,15 +283,20 @@ const TierHeader: React.FC<{
     const purchasable = tier === 'pro' ? data.proPurchasable === true : data.premiumPurchasable;
     return (
       <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-base font-semibold tracking-[-0.02em] text-premium">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-semibold tracking-[-0.02em] text-premium">
             {t(`interface:pricing.tier.${tier}`)}
           </h2>
           {tier === 'pro' ? (
             <span className="rounded-full bg-premium/15 px-2 py-0.5 text-xs font-medium text-premium" data-testid="pro-badge">
               {t('interface:pricing.proBadge')}
             </span>
-          ) : null}
+          ) : (
+            // MM147: the /sign-up recommended card's badge, on the panel that carries the beam.
+            <span className="rounded-xs border border-premium/40 px-2 py-0.5 text-xs font-medium text-premium" data-testid="premium-badge">
+              {t('interface:pricing.recommended')}
+            </span>
+          )}
         </div>
         {/* Price, CTA and plan state live in one client island per column so the page stays a
             server component and the matrix stays in the prerendered HTML. */}
@@ -395,7 +404,9 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
   const hasYearly = panels.some((c) => isPaid(c.tier as TierKey) && typeof planPrices(data, c.tier as PaidPlan).yearly === 'number');
 
   return (
-    <div className="container mx-auto max-w-[1100px] px-4 py-12 md:py-16">
+    // mm-motion-always: the beam, the kicker sweep, the counter and the CTA flood run even with
+    // "Reduce motion" on, as on /sign-up (Mitch, 2026-11-28); see app/globals.css.
+    <div className="mm-motion-always container mx-auto max-w-[1100px] px-4 py-12 md:py-16">
       {/* Renders nothing; emits pricing_viewed once. */}
       <PricingTracker />
       <CheckoutCancelledNote
@@ -403,15 +414,17 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
         dismiss={t('interface:billing.dismiss')}
       />
       <header className="mb-10 max-w-2xl">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-data">
+        <AnimatedShinyText className="text-xs font-medium uppercase tracking-[0.12em]">
           {t('interface:pricing.eyebrow')}
-        </p>
+        </AnimatedShinyText>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground md:text-4xl">
           {t('interface:pricing.title')}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
           {t('interface:pricing.subtitle')}
         </p>
+        {/* The live public counter; renders nothing until the API answers. */}
+        <JobsCompletedCounter variant="hero" className="mt-5" />
       </header>
 
       {/* One interval for both paid columns, and the USD / EUR toggle beside it (MM69; it
@@ -430,7 +443,8 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
       {anonymous ? (
         // The no-account tier: a slim strip rather than a fourth panel (MM40), with its full
         // row list below md, where the comparison table is hidden.
-        <Panel className="mb-6" data-testid="pricing-anonymous">
+        // MM147: quiet like Free (hairline, no fill), so the paid panels lead.
+        <Panel className="mb-6 bg-transparent shadow-none" data-testid="pricing-anonymous">
           <TierHeader tier="anonymous" t={t} data={data} locale={loc} />
           <RowList rows={rows} column={anonymous} t={t} />
         </Panel>
@@ -443,9 +457,21 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
         {panels.map((column) => (
           <Panel
             key={column.tier}
-            className={cn(isPaid(column.tier as TierKey) && 'border-premium/30')}
+            // MM147: the paid panels sit one step up (raised surface + offset shadow) on an
+            // amber hairline; Premium's is the strongest and carries /sign-up's Border Beam.
+            // Free is the hairline alone, no fill.
+            className={cn(
+              'relative',
+              isPaid(column.tier as TierKey)
+                ? 'bg-surface-raised shadow-[inset_0_1px_0_var(--edge-highlight),var(--shadow-raised)]'
+                : 'bg-transparent shadow-none',
+              // overflow-hidden: the beam's travelling square must not widen the page on a phone.
+              column.tier === 'premium' && 'overflow-hidden border-premium/60',
+              column.tier === 'pro' && 'border-premium/40',
+            )}
             data-testid={`pricing-panel-${column.tier}`}
           >
+            {column.tier === 'premium' ? <LazyBorderBeam size={90} duration={10} /> : null}
             <TierHeader
               tier={column.tier as TierKey}
               t={t}
@@ -474,7 +500,11 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
                 <th
                   key={column.tier}
                   scope="col"
-                  className="py-3 pe-4 text-start text-xs font-medium uppercase tracking-wide text-muted-foreground"
+                  className={cn(
+                    'py-3 ps-3 pe-4 text-start text-xs font-medium uppercase tracking-wide',
+                    isPaid(column.tier as TierKey) ? 'text-premium' : 'text-muted-foreground',
+                    column.tier === 'premium' && 'bg-premium/5',
+                  )}
                 >
                   {t(`interface:pricing.tier.${column.tier}`)}
                 </th>
@@ -491,7 +521,12 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
                   {t(`interface:pricing.rows.${row.key}`, { values: { brand: PHOTO_BRAND, medi: MEDI_BRAND } })}
                 </th>
                 {columns.map((column) => (
-                  <td key={column.tier} className="py-3 pe-4" data-tier={column.tier} data-row={row.key}>
+                  <td
+                    key={column.tier}
+                    className={cn('py-3 ps-3 pe-4', column.tier === 'premium' && 'bg-premium/5')}
+                    data-tier={column.tier}
+                    data-row={row.key}
+                  >
                     <ValueCell numeric={NUMERIC_ROWS.has(row.key)}>
                       {row.render(column.limits, t, column.tier as TierKey)}
                     </ValueCell>
@@ -529,6 +564,21 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
           ))}
         </dl>
       </section>
+
+      {byTier.has('premium') ? (
+        <PricingFinalBand
+          labels={{
+            title: t('interface:pricing.tierBlurb.premium'),
+            terms: [t('interface:billing.cancelAnytime'), t('interface:billing.refund'), t('interface:billing.taxNote')].join(' · '),
+            premium: t('interface:billing.upgrade'),
+            pro: t('interface:billing.upgradePro'),
+            busy: t('interface:billing.busy'),
+          }}
+          premiumPurchasable={data.premiumPurchasable}
+          proPurchasable={data.proPurchasable === true}
+          hasPro={byTier.has('pro')}
+        />
+      ) : null}
     </div>
   );
 };

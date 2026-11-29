@@ -2173,6 +2173,7 @@
     "retentionNote": "Vous choisissez : de 24 heures à 2 ans. Visiteurs sans compte : 24 heures.",
     "pendingFrom": "Premium à partir du {{date}}",
     "proBadge": "Idéal pour Motion",
+    "recommended": "Recommandé",
     "motionNote": "Motion, l'éditeur d'animation SVG, se déploie progressivement. Ses quotas sont listés pour que vous voyiez ce que chaque offre inclut."
   },
   "account": {

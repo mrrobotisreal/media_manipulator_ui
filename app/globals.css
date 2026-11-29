@@ -58,6 +58,7 @@
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
+  --color-surface-raised: var(--surface-raised);
   --color-edge: var(--edge);
   --color-edge-strong: var(--edge-strong);
   --color-control: var(--edge-control);
@@ -152,6 +153,11 @@
   --glow-primary: 0 0 0 1px var(--accent-primary), 0 0 16px -4px rgba(255, 107, 74, 0.55);
   --glow-data: 0 0 0 1px var(--accent-data), 0 0 16px -4px rgba(94, 234, 212, 0.45);
   --glow-premium: 0 0 0 1px var(--accent-premium), 0 0 16px -4px rgba(255, 200, 87, 0.45);
+
+  /* MM147: a panel lifted one step off the page (the paid plans on /pricing). Dark lifts by
+     surface; light stays white and lifts by an offset shadow instead (surface-2 is darker). */
+  --surface-raised: var(--surface-2);
+  --shadow-raised: 0 18px 36px -22px rgba(0, 0, 0, 0.85);
 }
 
 .light {
@@ -211,6 +217,9 @@
   --ring: var(--accent-primary);
 
   --text-subtle: #7A8492;
+
+  --surface-raised: var(--surface-1);
+  --shadow-raised: 0 14px 30px -18px rgba(16, 24, 40, 0.28);
 }
 
 @layer base {
@@ -301,6 +310,24 @@
 }
 .mm-shiny-text {
   animation: mm-shiny-text 8s infinite;
+}
+
+/* MM147: Magic UI animated-theme-toggler (components/magicui/animated-theme-toggler.tsx). The
+   new theme's snapshot is revealed by one Web Animations clip-path from the nav button; the
+   UA crossfade is switched off so only that shape moves. Scoped to the toggler's own
+   transitions (`data-magicui-theme-vt`), and runs regardless of prefers-reduced-motion
+   (Mitch's standing preference). The `-clip-from` pin keeps the new theme collapsed between
+   the snapshot and the animation's first frame (Firefox would otherwise flash it unclipped). */
+html[data-magicui-theme-vt="active"]::view-transition-old(root),
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
+}
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration, 400ms);
 }
 
 /* Indeterminate: a 30%-wide segment crossing the track and back.

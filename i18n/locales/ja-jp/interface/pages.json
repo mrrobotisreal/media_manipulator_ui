@@ -2173,6 +2173,7 @@
     "retentionNote": "選べる保存期間：24時間から2年。アカウントのないゲスト：24時間。",
     "pendingFrom": "{{date}}からPremium",
     "proBadge": "Motionに最適",
+    "recommended": "おすすめ",
     "motionNote": "SVGアニメーションエディターのMotionを展開中です。各プランに何が含まれるかわかるよう、利用枠を掲載しています。"
   },
   "account": {

@@ -2173,6 +2173,7 @@
     "retentionNote": "You choose: 24 hours to 2 years. Guests without an account: 24 hours.",
     "pendingFrom": "Premium from {{date}}",
     "proBadge": "Best for Motion",
+    "recommended": "Recommended",
     "motionNote": "Motion, the SVG animation editor, is rolling out. Its allowances are listed so you can see what each plan includes."
   },
   "account": {

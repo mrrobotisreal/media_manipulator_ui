@@ -2173,6 +2173,7 @@
     "retentionNote": "Scegli tu: da 24 ore a 2 anni. Ospiti senza account: 24 ore.",
     "pendingFrom": "Premium dal {{date}}",
     "proBadge": "Il migliore per Motion",
+    "recommended": "Consigliato",
     "motionNote": "Motion, l'editor di animazioni SVG, è in fase di rilascio. Le sue quote sono elencate così puoi vedere cosa include ogni piano."
   },
   "account": {
