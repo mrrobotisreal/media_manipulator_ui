@@ -119,7 +119,8 @@
     "changelog": "Journal des modifications",
     "status": "État du service",
     "licenses": "Licences open source",
-    "deleteAccount": "Supprimer le compte"
+    "deleteAccount": "Supprimer le compte",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "Langue",

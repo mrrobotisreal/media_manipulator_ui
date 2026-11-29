@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 import { initConsent } from '@/lib/consent';
 
 import { setActivationIdentity } from './activationEvents';
+import { recordLandingTouch } from './attribution';
 import { analytics } from './client';
 import { EngagementTracker } from './engagement';
 import { initGlobalErrorHandlers } from './errors';
@@ -100,6 +101,9 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
   const auth = useAuth();
 
   const trackerRef = React.useRef<EngagementTracker | null>(null);
+  // The raw pathname the current tracker belongs to: page_leave is tracked after the
+  // router has moved on, so it must name the page being left explicitly (MM145).
+  const trackerPathRef = React.useRef<string | null>(null);
   // Gates the lazy inspector so its chunk loads on IDLE rather than at
   // hydration — the harness must never compete with the page for first paint,
   // even in dev.
@@ -181,12 +185,19 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
     // so this is a no-op.
     const previous = trackerRef.current;
     if (previous) {
-      analytics.track(EVENTS.PAGE_LEAVE, previous.snapshot());
+      analytics.track(EVENTS.PAGE_LEAVE, previous.snapshot(), {
+        pathname: trackerPathRef.current ?? undefined,
+      });
       previous.stop();
     }
 
+    // MM145: an attributed landing (utm_* or the merch QR `m=`) becomes the stored touch
+    // that keeps attributing later pages for 30 days. A no-op without attribution.
+    recordLandingTouch();
+
     const tracker = new EngagementTracker((pct) => analytics.track(EVENTS.SCROLL_DEPTH, { pct }));
     trackerRef.current = tracker;
+    trackerPathRef.current = typeof window !== 'undefined' ? window.location.pathname : pathname;
     tracker.start();
 
     const sendPageView = () => {
@@ -250,7 +261,9 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
     () => () => {
       const tracker = trackerRef.current;
       if (tracker) {
-        analytics.track(EVENTS.PAGE_LEAVE, tracker.snapshot());
+        analytics.track(EVENTS.PAGE_LEAVE, tracker.snapshot(), {
+          pathname: trackerPathRef.current ?? undefined,
+        });
         tracker.stop();
       }
       trackerRef.current = null;

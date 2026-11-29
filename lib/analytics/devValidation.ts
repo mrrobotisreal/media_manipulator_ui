@@ -711,6 +711,33 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     })
     .strict(),
 
+  // MM145: the /sign-up promo page.
+  promo_page_viewed: z
+    .object({
+      campaign: z.string().max(256).optional(),
+      item: z.string().max(256).optional(),
+      has_attribution: z.boolean(),
+    })
+    .strict(),
+  promo_video_played: z
+    .object({
+      campaign: z.string().max(256).optional(),
+      item: z.string().max(256).optional(),
+      placement: z.literal('hero'),
+    })
+    .strict(),
+  promo_video_closed: z
+    .object({ watched_ms: z.number().int().nonnegative(), completed: z.boolean() })
+    .strict(),
+  promo_plan_selected: z
+    .object({
+      plan: z.enum(['free', 'premium', 'pro']),
+      interval: z.enum(['monthly', 'yearly']).optional(),
+      campaign: z.string().max(256).optional(),
+      item: z.string().max(256).optional(),
+    })
+    .strict(),
+
   client_error: z
     .object({
       message: z.string(),

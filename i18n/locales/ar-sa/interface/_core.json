@@ -131,7 +131,8 @@
     "changelog": "سجل التغييرات",
     "status": "الحالة",
     "licenses": "تراخيص المصادر المفتوحة",
-    "deleteAccount": "حذف الحساب"
+    "deleteAccount": "حذف الحساب",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "اللغة",

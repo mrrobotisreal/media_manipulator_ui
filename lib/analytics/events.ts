@@ -245,6 +245,14 @@ export const EVENTS = {
   // email or message ever; the API keeps no row, the support mailbox is the record.
   CONTACT_SUBMITTED: 'contact_submitted',
 
+  // --- Promo / merch QR (MM145) ---------------------------------------------
+  // The /sign-up promo page. campaign/item come from the resolved landing touch
+  // (utm_campaign / utm_content; `?m=<item>` maps to campaign 'merch').
+  PROMO_PAGE_VIEWED: 'promo_page_viewed',
+  PROMO_VIDEO_PLAYED: 'promo_video_played',
+  PROMO_VIDEO_CLOSED: 'promo_video_closed',
+  PROMO_PLAN_SELECTED: 'promo_plan_selected',
+
   // --- Quality --------------------------------------------------------------
   CLIENT_ERROR: 'client_error',
   WEB_VITAL: 'web_vital',
@@ -434,6 +442,12 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   // Trust (MM85)
   contact_submitted: PRIORITY_NORMAL,
 
+  // Promo (MM145)
+  promo_page_viewed: PRIORITY_NORMAL,
+  promo_video_played: PRIORITY_NORMAL,
+  promo_video_closed: PRIORITY_NORMAL,
+  promo_plan_selected: PRIORITY_NORMAL,
+
   // Quality
   client_error: PRIORITY_HIGH,
   web_vital: PRIORITY_LOW,
@@ -453,6 +467,8 @@ export type PageType =
   | 'how_it_works'
   | 'account'
   | 'legal'
+  /** MM145: the /sign-up promo page (QR and campaign landings). */
+  | 'promo'
   | 'other';
 
 export type Tier = 'anonymous' | 'free' | 'premium' | 'pro' | 'operator';
@@ -1532,6 +1548,36 @@ export interface ContactSubmittedProps {
   ok: boolean;
 }
 
+/** MM145: the /sign-up promo page was viewed (once per mount). */
+export interface PromoPageViewedProps {
+  campaign?: string;
+  item?: string;
+  /** Whether a landing touch (URL or stored, within 30 days) attributes this view. */
+  has_attribution: boolean;
+}
+
+/** MM145: the launch film's dialog opened. */
+export interface PromoVideoPlayedProps {
+  campaign?: string;
+  item?: string;
+  placement: 'hero';
+}
+
+/** MM145: the launch film's dialog closed. */
+export interface PromoVideoClosedProps {
+  /** Milliseconds of the film actually played (not wall time with the dialog open). */
+  watched_ms: number;
+  completed: boolean;
+}
+
+/** MM145: a plan CTA on /sign-up was clicked. */
+export interface PromoPlanSelectedProps {
+  plan: 'free' | 'premium' | 'pro';
+  interval?: BillingIntervalProp;
+  campaign?: string;
+  item?: string;
+}
+
 export interface ClientErrorProps {
   message: string;
   /** Hash of message+stack, used to dedupe an error loop down to one event. */
@@ -1707,6 +1753,11 @@ export interface EventPropsMap {
 
   contact_submitted: ContactSubmittedProps;
 
+  promo_page_viewed: PromoPageViewedProps;
+  promo_video_played: PromoVideoPlayedProps;
+  promo_video_closed: PromoVideoClosedProps;
+  promo_plan_selected: PromoPlanSelectedProps;
+
   client_error: ClientErrorProps;
   web_vital: WebVitalProps;
 }
@@ -1728,6 +1779,11 @@ export interface TrackOptions {
   feature?: string;
   /** Overrides the derived page_type. Rarely needed. */
   page_type?: PageType;
+  /**
+   * The page the event belongs to, when it is not the current location (MM145):
+   * `page_leave` is tracked after the router has already moved to the next page.
+   */
+  pathname?: string;
 }
 
 /**
@@ -1808,6 +1864,7 @@ export function pageTypeFromPathname(pathname: string): PageType {
   if (path.startsWith('/how-it-works')) return 'how_it_works';
   if (path.startsWith('/about')) return 'about';
   if (path.startsWith('/account')) return 'account';
+  if (path === '/sign-up' || path.startsWith('/sign-up/')) return 'promo';
   if (
     path.startsWith('/privacy-policy') ||
     path.startsWith('/terms') ||

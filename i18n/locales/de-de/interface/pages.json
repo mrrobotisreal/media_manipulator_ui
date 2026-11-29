@@ -3342,5 +3342,63 @@
       "unavailable": "Die Tariftabelle konnte gerade nicht geladen werden. Auf der Preisseite finden Sie die Kontingente aller Tarife.",
       "seePlans": "Alle Tarife vergleichen"
     }
+  },
+  "promoSignup": {
+    "metaTitle": "Join Media Manipulator — Premium & Pro",
+    "metaDescription": "Premium and Pro plans for Media Manipulator: Darkroom video editing, Aperture photo editing, Motion SVG animation and 95+ media tools, with AI that runs on our own GPU servers.",
+    "kicker": "Darkroom · Aperture · Motion · 95+ tools",
+    "headline": "Edit video, photos and motion in one browser tab.",
+    "offer": "Premium unlocks 4K output, longer files, priority on our GPUs and no ads. Pro goes further.",
+    "filmTitle": "Media Manipulator launch film",
+    "filmAlt": "Media Manipulator launch film: a photo converted to sepia, a background removed, GPS and 120 metadata tags stripped, a face blurred, a photo edited in Aperture where Medi turns it black and white except the red, an SVG animated in Motion, and a Darkroom edit with a cross dissolve, a black-and-white freeze frame, an intro Medi made and a two-second dip to black, ending on the aperture logo and media-manipulator.com",
+    "filmLength": "2:30",
+    "watchFilm": "Watch the 2½-minute film",
+    "closeFilm": "Close the film",
+    "ctaPremium": "Get Premium",
+    "ctaPro": "Go Pro",
+    "ctaFree": "or start free",
+    "ctaFreeHint": "No card. Saved history and Darkroom projects that keep.",
+    "plansTitle": "Pick a plan",
+    "plansIntro": "Every number below comes straight from the limits our servers enforce today.",
+    "recommended": "Recommended",
+    "freeName": "Free account",
+    "freePrice": "Free",
+    "freeLead": "Start with an account, upgrade when you hit a limit.",
+    "compareAll": "Compare every limit",
+    "youAreOn": "You’re on {{plan}}.",
+    "openDarkroom": "Open Darkroom",
+    "manage": "Manage your plan",
+    "welcomeTitle": "Welcome aboard.",
+    "welcomeBody": "Your account is ready. Darkroom, Aperture and Motion are a click away.",
+    "checkoutSuccessTitle": "Thank you — your plan is active.",
+    "checkoutSuccessBody": "It can take a few seconds for the new limits to show in your account.",
+    "dismiss": "Dismiss",
+    "whatTitle": "What you get",
+    "apertureShotAlt": "The Aperture photo editor open on a photo of two people on a beach at sunset, with the exposure, light, tone and white balance sliders in the side panel",
+    "what": {
+      "darkroom": {
+        "name": "Darkroom",
+        "body": "A multi-track video editor in a browser tab: trim and split at frame accuracy, colour grade, chroma key, keyframes, fifteen transitions, titles and Whisper auto-captions, exported by ffmpeg on our servers so the export matches the preview."
+      },
+      "aperture": {
+        "name": "Aperture",
+        "body": "A photo editor with layers, six kinds of masks, including an AI subject selection, healing, eighteen looks and batch apply."
+      },
+      "motion": {
+        "name": "Motion",
+        "body": "An SVG animator with a keyframe timeline. Export animated SVG, Lottie, React or GIF."
+      },
+      "tools": {
+        "name": "95+ tools",
+        "body": "Convert, compress, trim, transcribe, restore and clean images, video and audio, each with its own page."
+      },
+      "gpu": {
+        "name": "AI on our own GPUs",
+        "body": "Upscaling, restoration, transcription, background and noise removal run on servers we operate. No file you upload goes to a third-party AI provider."
+      }
+    },
+    "finalTitle": "Start editing tonight.",
+    "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
+    "faqLink": "Questions? Read how it works"
   }
 }

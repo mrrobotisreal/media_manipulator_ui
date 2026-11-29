@@ -119,7 +119,8 @@
     "changelog": "Novidades",
     "status": "Status",
     "licenses": "Licenças de código aberto",
-    "deleteAccount": "Excluir conta"
+    "deleteAccount": "Excluir conta",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "Idioma",

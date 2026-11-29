@@ -119,7 +119,8 @@
     "changelog": "चेंजलॉग",
     "status": "स्टेटस",
     "licenses": "ओपन-सोर्स लाइसेंस",
-    "deleteAccount": "अकाउंट हटाएँ"
+    "deleteAccount": "अकाउंट हटाएँ",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "भाषा",

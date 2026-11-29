@@ -35,6 +35,16 @@ import { isSupportedPrefix, translatorHomeLocale } from './i18n/locales';
  * production the role is inlined as `''`, `translatorHomeLocale()` is `null`
  * and both branches below are skipped.
  */
+/**
+ * Pages that exist in English only for now (MM145: /sign-up until MM146). Exact match or
+ * the path with a trailing slash, so `/ru/sign-up-later` is untouched.
+ */
+const ENGLISH_ONLY_PATHS = ['/sign-up'];
+
+export function isEnglishOnlyPath(path: string): boolean {
+  return ENGLISH_ONLY_PATHS.some((p) => path === p || path === `${p}/`);
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -70,6 +80,17 @@ export function proxy(request: NextRequest) {
 
   // Any registered prefix (i18n/locales.ts) — already locale-prefixed.
   if (first && isSupportedPrefix(first)) {
+    // MM145: /sign-up is English only until MM146 translates it. A localized QR or
+    // campaign link permanently redirects to the English page with its query string
+    // (`?m=hoodie`, utm_*) intact; a page-level redirect could not see the query on a
+    // prerendered page. Translator deployments keep their own locale's view.
+    if (!translatorHome && isEnglishOnlyPath(pathname.slice(first.length + 1))) {
+      // A plain URL rather than nextUrl.clone(): NextURL re-applies the request's trailing
+      // slash, and the English page is canonical without one.
+      const target = new URL(pathname.slice(first.length + 1).replace(/\/$/, ''), request.nextUrl.origin);
+      target.search = request.nextUrl.search;
+      return NextResponse.redirect(target, 308);
+    }
     return NextResponse.next();
   }
 

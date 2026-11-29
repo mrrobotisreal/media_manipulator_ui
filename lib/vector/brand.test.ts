@@ -43,9 +43,26 @@ describe('MOTION_BRAND', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('never imports the motion npm package', () => {
+  // MM145 decision 10 adds the `motion` npm package for the Magic UI pieces on /sign-up
+  // (components/magicui). The Motion EDITOR still never imports it: the brand and the
+  // library share a name, and the editor's own timeline engine is the only animation code
+  // it runs.
+  it('never imports the motion npm package in the editor', () => {
+    const offenders: string[] = [];
+    for (const dir of SCAN) {
+      for (const file of files(join(ROOT, dir))) {
+        if (/from\s+['"](motion|framer-motion)(\/[^'"]*)?['"]/.test(readFileSync(file, 'utf8'))) {
+          offenders.push(relative(ROOT, file));
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('pins the motion package exactly and depends on no other animation runtime', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-    expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty('motion');
+    expect(pkg.dependencies.motion).toBe('14.14.0');
+    expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty('framer-motion');
     expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty('gsap');
     expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty('@theatre/studio');
   });

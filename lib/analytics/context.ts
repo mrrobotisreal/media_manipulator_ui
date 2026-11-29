@@ -15,6 +15,7 @@
 
 import { stripLocalePrefix } from '@/i18n/locales';
 
+import { resolveUTM } from './attribution';
 import { pageTypeFromPathname, type MediaKind, type Tier } from './events';
 import type { WireContext } from './queue';
 
@@ -27,6 +28,13 @@ export interface ContextPatch {
 }
 
 let overrides: ContextPatch = {};
+
+/**
+ * The raw pathname the `page_type` override was set on. The override describes THAT page
+ * only: between a navigation and the provider's next setContext (one frame later), an
+ * event on the new page must derive its own page_type rather than inherit the old one.
+ */
+let pageTypePath: string | null = null;
 
 /** Cached device block, invalidated on resize. */
 let deviceCache: Partial<WireContext> | null = null;
@@ -57,7 +65,10 @@ export function setContext(patch: ContextPatch): void {
       next.media_kind = patch.media_kind;
     }
   }
-  if ('page_type' in patch && patch.page_type) next.page_type = patch.page_type;
+  if ('page_type' in patch && patch.page_type) {
+    next.page_type = patch.page_type;
+    pageTypePath = typeof window !== 'undefined' ? window.location.pathname || '' : null;
+  }
   overrides = next;
 }
 
@@ -67,6 +78,7 @@ export function getContextOverrides(): ContextPatch {
 
 export function resetContext(): void {
   overrides = {};
+  pageTypePath = null;
 }
 
 /** Current tier, for callers that need to read it (upgrade CTA attribution). */
@@ -188,57 +200,86 @@ function resolvedTimezone(): string | undefined {
   }
 }
 
-/** Read UTM parameters from the current URL. */
-function currentUTM(): WireContext['utm'] {
-  if (typeof window === 'undefined') return undefined;
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const utm: NonNullable<WireContext['utm']> = {};
-    const source = params.get('utm_source');
-    const medium = params.get('utm_medium');
-    const campaign = params.get('utm_campaign');
-    const term = params.get('utm_term');
-    const content = params.get('utm_content');
-    if (source) utm.source = source;
-    if (medium) utm.medium = medium;
-    if (campaign) utm.campaign = campaign;
-    if (term) utm.term = term;
-    if (content) utm.content = content;
-    return Object.keys(utm).length > 0 ? utm : undefined;
-  } catch {
-    return undefined;
-  }
+/**
+ * The UTM that attributes this batch: the URL's own utm_* (or the merch QR `m=` param,
+ * MM145), else the stored landing touch while it is under 30 days old. See
+ * ./attribution.ts.
+ */
+export function currentUTM(): WireContext['utm'] {
+  return resolveUTM();
 }
 
 /**
- * Build the batch-level context: everything shared by every event in this flush.
+ * The page an event belongs to: url, locale-neutral pathname and page_type.
  *
- * Sending it once per batch rather than once per event is a real saving — on a
- * 100-event batch the page/device/UTM block would otherwise be repeated a hundred
- * times, and the server merges per-event context over the batch default field by
- * field.
+ * Captured AT TRACK TIME and sent per event (MM145). It used to be part of the batch
+ * context, which is built at FLUSH time: a batch flushed a few seconds after a
+ * navigation would have stamped the new page onto every event from the old one. The
+ * server merges per-event context over the batch default field by field, so these three
+ * fields simply ride on the event.
  *
- * The URL is stripped of its query string and fragment. The query can carry a
- * password-reset token, a presigned URL signature, or an email address, and none of
- * that belongs in an analytics store. UTM parameters are extracted into their own
- * typed fields first, so nothing analytically useful is lost.
+ * `pathname` is the LOCALE-NEUTRAL logical page (/es/tools/x → /tools/x): every
+ * pathname-keyed aggregation downstream — the admin live view's top pathnames,
+ * daily_anonymous_counts, session entry/exit — should group a page's traffic across
+ * locales, not split it six ways. `url` keeps the exact locale-prefixed address, so
+ * per-locale analysis stays possible from the raw rows. The URL is stripped of its query
+ * string and fragment: the query can carry a password-reset token, a presigned URL
+ * signature, or an email address, and none of that belongs in an analytics store. UTM
+ * parameters are extracted into their own typed fields first, so nothing analytically
+ * useful is lost.
+ *
+ * `rawPathname` overrides the current location: `page_leave` belongs to the page being
+ * left, which is no longer `window.location` by the time the route effect runs. With an
+ * explicit pathname the page_type is derived from it, because the persistent override
+ * still describes whichever page set it last.
+ */
+export function buildPageContext(rawPathname?: string): WireContext {
+  if (typeof window === 'undefined') return {};
+  const explicit = typeof rawPathname === 'string' && rawPathname !== '';
+  const raw = explicit ? rawPathname : window.location.pathname || '';
+  const pathname = stripLocalePrefix(raw);
+  return {
+    url: `${window.location.origin}${raw}`,
+    pathname,
+    page_type:
+      (!explicit && overrides.page_type && pageTypePath === raw ? overrides.page_type : undefined) ||
+      pageTypeFromPathname(pathname),
+  };
+}
+
+/**
+ * Build the batch-level context: what is shared by every event in this flush and cannot
+ * be wrong for an earlier event in the same document — the referrer (fixed per document
+ * load), the attributing UTM, and the device block.
+ *
+ * Sending it once per batch rather than once per event is a real saving — on a 100-event
+ * batch the device/UTM block would otherwise be repeated a hundred times. The page
+ * fields (url, pathname, page_type) and the tier/tool snapshot are per event; see
+ * buildPageContext and buildEventContext.
  */
 export function buildBatchContext(): WireContext {
   if (typeof window === 'undefined') return {};
-  // `pathname` is the LOCALE-NEUTRAL logical page (/es/tools/x → /tools/x): every
-  // pathname-keyed aggregation downstream — the admin live view's top pathnames,
-  // daily_anonymous_counts, session entry/exit — should group a page's traffic
-  // across locales, not split it six ways. `url` keeps the exact locale-prefixed
-  // address, so per-locale analysis stays possible from the raw rows.
-  const rawPathname = window.location.pathname || '';
-  const pathname = stripLocalePrefix(rawPathname);
-  return {
-    url: `${window.location.origin}${rawPathname}`,
-    pathname,
-    page_type: overrides.page_type || pageTypeFromPathname(pathname),
+  const context: WireContext = {
     referrer: typeof document !== 'undefined' ? document.referrer || undefined : undefined,
     utm: currentUTM(),
     ...deviceBlock(),
+  };
+  // Drop the absent keys so the envelope carries only what it says.
+  for (const key of Object.keys(context) as Array<keyof WireContext>) {
+    if (context[key] === undefined) delete context[key];
+  }
+  return context;
+}
+
+/**
+ * What the dev inspector shows as "context": the batch block plus the current page and
+ * the persistent tier/tool overrides, i.e. what an event tracked right now resolves to.
+ */
+export function buildDebugContext(): WireContext {
+  if (typeof window === 'undefined') return {};
+  return {
+    ...buildBatchContext(),
+    ...buildPageContext(),
     tier: overrides.tier || 'anonymous',
     tool_slug: overrides.tool_slug || undefined,
     media_kind: overrides.media_kind || undefined,
@@ -246,10 +287,13 @@ export function buildBatchContext(): WireContext {
 }
 
 /**
- * Build the per-event context DELTA: only what differs from the batch context.
+ * Build one event's context at TRACK time (MM145): the page it happened on, the tier and
+ * tool snapshot from the persistent context, and the call site's explicit options, which
+ * win. Only defined keys are kept, so a common event carries url + pathname + page_type
+ * + tier and nothing else.
  *
- * Returns undefined when there is nothing to say, which keeps the common event a
- * handful of bytes on the wire.
+ * Tier and tool are snapshotted here rather than at flush for the same reason as the page:
+ * a sign-in or leaving a tool between tracking and flushing must not rewrite the past.
  */
 export function buildEventContext(options?: {
   tool_slug?: string | null;
@@ -257,15 +301,18 @@ export function buildEventContext(options?: {
   job_id?: string;
   feature?: string;
   page_type?: string;
-}): WireContext | undefined {
-  if (!options) return undefined;
-  const context: WireContext = {};
-  if (options.tool_slug) context.tool_slug = options.tool_slug;
-  if (options.media_kind) context.media_kind = options.media_kind;
-  if (options.job_id) context.job_id = options.job_id;
-  if (options.feature) context.feature = options.feature;
-  if (options.page_type) context.page_type = options.page_type;
-  return Object.keys(context).length > 0 ? context : undefined;
+  pathname?: string;
+}): WireContext {
+  const context: WireContext = { ...buildPageContext(options?.pathname) };
+  context.tier = overrides.tier || 'anonymous';
+  const slug = options?.tool_slug || overrides.tool_slug;
+  if (slug) context.tool_slug = slug;
+  const kind = options?.media_kind || overrides.media_kind;
+  if (kind) context.media_kind = kind;
+  if (options?.job_id) context.job_id = options.job_id;
+  if (options?.feature) context.feature = options.feature;
+  if (options?.page_type) context.page_type = options.page_type;
+  return context;
 }
 
 /** Invalidate the device cache. Wired to `resize` by the provider. */

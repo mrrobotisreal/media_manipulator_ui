@@ -22,6 +22,8 @@ vi.mock('@/i18n/useLocalization', () => ({
 vi.mock('@/i18n/useLocalizedHref', () => ({ useLocalizedHref: () => (p: string) => `/ru${p === '/' ? '' : p}` }));
 vi.mock('@/components/darkroom/wordmark', () => ({ Wordmark: () => null }));
 vi.mock('@/lib/consent', () => ({ requestConsentReview: vi.fn() }));
+// MM145: the live counter has its own tests (it needs a QueryClient).
+vi.mock('@/components/stats/jobs-completed-counter', () => ({ JobsCompletedCounter: () => null }));
 
 import Footer from './footer';
 import { requestConsentReview } from '@/lib/consent';

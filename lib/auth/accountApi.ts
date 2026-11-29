@@ -286,7 +286,10 @@ export async function syncAccount(
 ): Promise<AccountSnapshot> {
   const response = await fetch(`${getBaseURL()}/account/sync`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeaders(idToken) },
+    // MM145: the visitor and session ids, exactly as billingHeaders sends them. Without
+    // them the API's server_signup_completed (the one signup count that also sees Google
+    // sign-ups) was dropped as skipped_no_identity, and the welcome email got blank ids.
+    headers: billingHeaders(idToken),
     body: JSON.stringify(body),
   });
   if (!response.ok) {

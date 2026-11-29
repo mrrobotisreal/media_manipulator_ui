@@ -125,7 +125,8 @@
     "changelog": "Список змін",
     "status": "Стан",
     "licenses": "Ліцензії відкритого коду",
-    "deleteAccount": "Видалити обліковий запис"
+    "deleteAccount": "Видалити обліковий запис",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "Мова",

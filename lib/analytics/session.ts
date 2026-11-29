@@ -29,6 +29,7 @@
 
 import { stripLocalePrefix } from '@/i18n/locales';
 
+import { resolveUTM } from './attribution';
 import { uuid } from './identity';
 
 const SESSION_KEY = 'mm.a.session';
@@ -128,23 +129,14 @@ function persist(record: SessionRecord): void {
   }
 }
 
-/** Read UTM parameters from the current URL. */
+/**
+ * The new session's UTM: the URL's (or the merch QR `m=` mapping), else the stored
+ * landing touch within its TTL — the same resolver as the batch context (MM145), so a
+ * session that starts on a later page of an attributed visit is still attributed.
+ */
 function currentUTM(): SessionUTM {
-  if (typeof window === 'undefined') return {};
   try {
-    const params = new URLSearchParams(window.location.search);
-    const utm: SessionUTM = {};
-    const source = params.get('utm_source');
-    const medium = params.get('utm_medium');
-    const campaign = params.get('utm_campaign');
-    const term = params.get('utm_term');
-    const content = params.get('utm_content');
-    if (source) utm.source = source;
-    if (medium) utm.medium = medium;
-    if (campaign) utm.campaign = campaign;
-    if (term) utm.term = term;
-    if (content) utm.content = content;
-    return utm;
+    return resolveUTM() ?? {};
   } catch {
     return {};
   }
