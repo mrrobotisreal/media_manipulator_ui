@@ -32,7 +32,8 @@ import { getVisitorId, resetIdentityCacheForTests } from './identity';
 import { getSessionId, resetSessionCacheForTests } from './session';
 
 /** Everything in localStorage that references the OLD identity. */
-const IDENTITY_KEYS = ['mm.a.visitor', 'mm.a.session'];
+/** MM145: the landing touch (`mm.a.touch`) is attribution data about the old visitor. */
+const IDENTITY_KEYS = ['mm.a.visitor', 'mm.a.session', 'mm.a.touch'];
 /** Part 1's legacy mirrors — still written for the mid-deploy case, so a forget
  *  must clear them too or authedFetch's legacy readers could resurrect the id. */
 const LEGACY_LOCAL_KEYS = ['mm_user_id', 'mm_visitor_id'];

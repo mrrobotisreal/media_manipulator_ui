@@ -24,7 +24,7 @@ import {
   type PropertyValue,
 } from './events';
 import {
-  buildBatchContext,
+  buildDebugContext,
   buildEventContext,
   getContextOverrides,
   invalidateDeviceCache,
@@ -39,6 +39,7 @@ import {
   initConsentGate,
   sendAnonymousCount,
 } from './consent-bridge';
+import { clearLandingTouch } from './attribution';
 import { getVisitorId, isSelfExcluded, uuid } from './identity';
 import { EventQueue, type QueuedEvent, type WireContext } from './queue';
 import { daysSinceLastBucket } from './buckets';
@@ -140,6 +141,8 @@ export class AnalyticsClient {
             if (this.queue.size() > 0) this.scheduleFlush(0);
           },
           onDeny: () => {
+            // MM145: the stored landing touch is never kept under a denial.
+            clearLandingTouch();
             // Everything goes: the in-memory queue, and the persisted outbox that a
             // previous page load may have left behind. A visitor who has just declined
             // must not have pre-decision events sent afterwards.
@@ -286,8 +289,9 @@ export class AnalyticsClient {
       job_id: options?.job_id,
       feature: options?.feature,
       page_type: options?.page_type,
+      pathname: options?.pathname,
     });
-    if (context) event.context = context;
+    event.context = context;
 
     // UNSET: the visitor has not answered yet. Hold the event in MEMORY ONLY — no queue,
     // because the queue persists, and writing event data to localStorage before a decision
@@ -457,7 +461,7 @@ export class AnalyticsClient {
   /** The batch-level context, exposed for the dev inspector. */
   debugContext(): WireContext {
     try {
-      return buildBatchContext();
+      return buildDebugContext();
     } catch {
       return {};
     }

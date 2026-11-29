@@ -27,7 +27,8 @@
  * batch that can never land.
  */
 
-import { toWireEvent, type QueuedEvent } from './queue';
+import { buildBatchContext } from './context';
+import { toWireEvent, type QueuedEvent, type WireContext } from './queue';
 
 /** Must not exceed the server's MAX_BATCH_EVENTS. */
 export const MAX_BATCH_EVENTS = 100;
@@ -59,7 +60,54 @@ export interface BatchEnvelope {
   sent_at: string;
   sdk: { name: string; version: string };
   app_version: string;
+  /**
+   * Batch-level default context (MM145: it was never sent before, so every web event
+   * landed with no pathname, referrer, device or UTM). The server merges each event's
+   * own context over it field by field (`models.ResolveContext`).
+   */
+  context?: WireContext;
   events: Record<string, unknown>[];
+}
+
+/**
+ * Page and snapshot fields every event carries at track time (context.ts
+ * buildEventContext). When EVERY event in a batch has the same value for one of them —
+ * the usual case, a batch from one page — it is sent once on the batch context instead
+ * of once per event. Hoisting is lossless: the server applies the batch value to every
+ * event that does not override it, and only keys that every event carries with the same
+ * value are hoisted, so no event can inherit a value it did not have.
+ */
+const HOISTABLE: ReadonlyArray<keyof WireContext> = [
+  'url',
+  'pathname',
+  'page_type',
+  'tier',
+  'tool_slug',
+  'media_kind',
+];
+
+/** Split per-event context into a shared part (returned) and per-event leftovers. */
+export function hoistSharedContext(
+  wire: Record<string, unknown>[],
+): Partial<WireContext> {
+  const shared: Partial<WireContext> = {};
+  if (wire.length === 0) return shared;
+  const contexts = wire.map((e) => (e.context as WireContext | undefined) ?? {});
+  for (const key of HOISTABLE) {
+    const first = contexts[0][key];
+    if (first === undefined || first === '') continue;
+    if (contexts.every((c) => c[key] === first)) {
+      (shared as Record<string, unknown>)[key] = first;
+    }
+  }
+  if (Object.keys(shared).length === 0) return shared;
+  wire.forEach((event, i) => {
+    const rest: Record<string, unknown> = { ...contexts[i] };
+    for (const key of Object.keys(shared)) delete rest[key];
+    if (Object.keys(rest).length > 0) event.context = rest;
+    else delete event.context;
+  });
+  return shared;
 }
 
 export type SendOutcome = 'delivered' | 'retry' | 'dropped';
@@ -72,14 +120,38 @@ export type SendOutcome = 'delivered' | 'retry' | 'dropped';
  * a known client and is cheaply rotatable — so carrying it in a body that is already
  * going to our own origin costs nothing.
  */
-export function buildEnvelope(config: TransportConfig, events: QueuedEvent[]): BatchEnvelope {
-  return {
+export function buildEnvelope(
+  config: TransportConfig,
+  events: QueuedEvent[],
+  batchContext: WireContext = safeBatchContext(),
+): BatchEnvelope {
+  const wire = events.map((event) => {
+    const out = toWireEvent(event);
+    // A shallow copy of the context: hoisting rewrites it, and the queued event (which may
+    // go back to the outbox on a retry) must keep its own.
+    if (out.context) out.context = { ...(out.context as WireContext) };
+    return out;
+  });
+  const shared = hoistSharedContext(wire);
+  const context: WireContext = { ...batchContext, ...shared };
+  const envelope: BatchEnvelope = {
     write_key: config.writeKey,
     sent_at: new Date().toISOString(),
     sdk: { name: 'mm-web', version: config.sdkVersion },
     app_version: config.appVersion,
-    events: events.map(toWireEvent),
+    events: wire,
   };
+  if (Object.keys(context).length > 0) envelope.context = context;
+  return envelope;
+}
+
+/** buildBatchContext that cannot throw: an envelope without context still delivers. */
+function safeBatchContext(): WireContext {
+  try {
+    return buildBatchContext();
+  } catch {
+    return {};
+  }
 }
 
 /** Full-jitter exponential backoff: random in [0, min(max, base * 2^attempt)]. */
