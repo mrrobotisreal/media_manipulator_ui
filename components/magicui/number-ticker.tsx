@@ -15,30 +15,34 @@ import { cn } from '@/lib/utils';
  *    springs toward later values if the spring happens to be idle; here the motion value
  *    is set to each new `value`, so a 30 s refetch from 649 to 652 ticks 649 → 652, never
  *    from zero again.
- *  - The first render shows the real value (server HTML and no-JS included), never a 0.
- *    `animateFrom` opts into an entrance count-up from a lower number once in view.
+ *  - When the number first scrolls into view it counts up from `startValue` (default 0)
+ *    to the value: fast at first, slowing as it lands (Mitch, 2026-11-29). Until then the
+ *    text rests on `startValue`, so there is no real-number → 0 flash. Callers give the
+ *    real value to assistive tech separately (the counter's sr-only sentence). Pass
+ *    `startValue={value}` to skip the entrance.
  *  - Springs regardless of prefers-reduced-motion (Mitch, 2026-11-28).
  *  - Formatting follows the page locale through Intl.NumberFormat.
  *  - Colour comes from the parent (no text-black / dark:text-white literals).
  */
 interface NumberTickerProps extends ComponentPropsWithoutRef<'span'> {
   value: number;
-  /** Count up from this on first view (omit to show `value` from the first frame). */
-  animateFrom?: number;
+  /** Count up from this on first view; defaults to 0. Pass `value` to skip the entrance. */
+  startValue?: number;
   locale?: string;
   decimalPlaces?: number;
 }
 
 export function NumberTicker({
   value,
-  animateFrom,
+  startValue = 0,
   locale = 'en-US',
   className,
   decimalPlaces = 0,
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(animateFrom ?? value);
+  // The spring starts at `startValue` and is first driven when the number is in view.
+  const motionValue = useMotionValue(startValue);
   const springValue = useSpring(motionValue, { damping: 60, stiffness: 100 });
   const isInView = useInView(ref, { once: true, margin: '0px' });
 
@@ -56,16 +60,9 @@ export function NumberTicker({
     [springValue, decimalPlaces, locale],
   );
 
-  // An update while off screen: the DOM text follows the value directly.
-  useEffect(() => {
-    if (!isInView && ref.current) {
-      ref.current.textContent = formatCount(value, locale, decimalPlaces);
-    }
-  }, [isInView, value, locale, decimalPlaces]);
-
   return (
     <span ref={ref} className={cn('inline-block tabular-nums', className)} {...props}>
-      {formatCount(animateFrom ?? value, locale, decimalPlaces)}
+      {formatCount(startValue, locale, decimalPlaces)}
     </span>
   );
 }

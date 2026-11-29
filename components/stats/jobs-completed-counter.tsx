@@ -76,20 +76,30 @@ const NumberTicker = dynamic(() => import('@/components/magicui/number-ticker').
   loading: () => null,
 });
 
-/** The ticker, with the plain number standing in until the lazy chunk has loaded. */
+/**
+ * The ticker. While its lazy chunk loads, the stand-in shows 0, the number the count-up
+ * starts from, so the entrance reads as one motion (0 → value) instead of value → 0 → value.
+ * If the chunk fails to load, the stand-in shows the real value. The visible number is
+ * aria-hidden; the real value is in the counter's sr-only sentence.
+ */
 function LiveNumber({ value, locale, className }: { value: number; locale: string; className?: string }) {
-  const [ready, setReady] = React.useState(false);
+  const [state, setState] = React.useState<'loading' | 'ready' | 'failed'>('loading');
   React.useEffect(() => {
     let live = true;
-    void import('@/components/magicui/number-ticker').then(() => {
-      if (live) setReady(true);
-    });
+    import('@/components/magicui/number-ticker').then(
+      () => live && setState('ready'),
+      () => live && setState('failed'),
+    );
     return () => {
       live = false;
     };
   }, []);
-  if (!ready) return <span className={cn('inline-block tabular-nums', className)}>{formatCount(value, locale)}</span>;
-  return <NumberTicker value={value} locale={locale} className={className} />;
+  if (state === 'ready') return <NumberTicker startValue={0} value={value} locale={locale} className={className} />;
+  return (
+    <span className={cn('inline-block tabular-nums', className)}>
+      {formatCount(state === 'failed' ? value : 0, locale)}
+    </span>
+  );
 }
 
 function LiveDot({ className }: { className?: string }) {
