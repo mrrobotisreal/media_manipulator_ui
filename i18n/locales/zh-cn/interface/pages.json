@@ -2173,6 +2173,7 @@
     "retentionNote": "由你选择：24小时至2年。无账号访客：24小时。",
     "pendingFrom": "{{date}}起为Premium",
     "proBadge": "最适合Motion",
+    "recommended": "推荐",
     "motionNote": "SVG动画编辑器Motion正在逐步推出。这里列出了它的额度，让你可以看到每个套餐包含的内容。"
   },
   "account": {

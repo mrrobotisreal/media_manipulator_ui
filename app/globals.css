@@ -58,6 +58,7 @@
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
+  --color-surface-raised: var(--surface-raised);
   --color-edge: var(--edge);
   --color-edge-strong: var(--edge-strong);
   --color-control: var(--edge-control);
@@ -152,6 +153,11 @@
   --glow-primary: 0 0 0 1px var(--accent-primary), 0 0 16px -4px rgba(255, 107, 74, 0.55);
   --glow-data: 0 0 0 1px var(--accent-data), 0 0 16px -4px rgba(94, 234, 212, 0.45);
   --glow-premium: 0 0 0 1px var(--accent-premium), 0 0 16px -4px rgba(255, 200, 87, 0.45);
+
+  /* MM147: a panel lifted one step off the page (the paid plans on /pricing). Dark lifts by
+     surface; light stays white and lifts by an offset shadow instead (surface-2 is darker). */
+  --surface-raised: var(--surface-2);
+  --shadow-raised: 0 18px 36px -22px rgba(0, 0, 0, 0.85);
 }
 
 .light {
@@ -211,6 +217,9 @@
   --ring: var(--accent-primary);
 
   --text-subtle: #7A8492;
+
+  --surface-raised: var(--surface-1);
+  --shadow-raised: 0 14px 30px -18px rgba(16, 24, 40, 0.28);
 }
 
 @layer base {

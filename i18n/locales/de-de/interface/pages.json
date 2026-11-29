@@ -2173,6 +2173,7 @@
     "retentionNote": "Sie bestimmen: 24 Stunden bis 2 Jahre. Gäste ohne Konto: 24 Stunden.",
     "pendingFrom": "Premium ab dem {{date}}",
     "proBadge": "Am besten für Motion",
+    "recommended": "Empfohlen",
     "motionNote": "Motion, der SVG-Animationseditor, wird gerade ausgerollt. Die Kontingente sind bereits aufgeführt, damit du siehst, was jeder Tarif enthält."
   },
   "account": {

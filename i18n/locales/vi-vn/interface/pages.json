@@ -2173,6 +2173,7 @@
     "retentionNote": "Bạn chọn: từ 24 giờ đến 2 năm. Khách không có tài khoản: 24 giờ.",
     "pendingFrom": "Premium từ {{date}}",
     "proBadge": "Tốt nhất cho Motion",
+    "recommended": "Khuyên dùng",
     "motionNote": "Motion, trình biên tập hoạt ảnh SVG, đang được triển khai. Hạn mức của nó được liệt kê để bạn thấy mỗi gói bao gồm gì."
   },
   "account": {

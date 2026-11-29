@@ -40,6 +40,8 @@ describe('reduced-motion override (Mitch, 2026-11-28)', () => {
 
   it('the /sign-up page, the counter and the film dialog carry the class', () => {
     expect(read('views/promo-signup.tsx')).toMatch(/className="mm-motion-always /);
+    // MM147: /pricing gets the same treatment.
+    expect(read('views/pricing.tsx')).toMatch(/className="mm-motion-always /);
     expect(read('components/magicui/hero-video-dialog.tsx')).toMatch(/mm-motion-always/);
     const counter = read('components/stats/jobs-completed-counter.tsx');
     expect(counter.match(/mm-motion-always/g)?.length ?? 0).toBeGreaterThanOrEqual(2);

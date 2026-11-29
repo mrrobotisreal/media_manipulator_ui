@@ -10,6 +10,14 @@ vi.mock('@/components/pricing/pricing-tracker', () => ({
 vi.mock('@/components/pricing/currency-toggle', () => ({
   CurrencyToggle: ({ placement }: { placement: string }) => <div data-testid="currency-toggle" data-placement={placement} />,
 }));
+// MM147: the client islands added around the matrix (counter, beam, closing band).
+vi.mock('@/components/stats/jobs-completed-counter', () => ({ JobsCompletedCounter: () => null }));
+vi.mock('@/components/promo/lazy-border-beam', () => ({ LazyBorderBeam: () => <span data-testid="border-beam" /> }));
+vi.mock('@/components/pricing/pricing-final-band', () => ({
+  PricingFinalBand: ({ labels, hasPro }: { labels: Record<string, string>; hasPro: boolean }) => (
+    <div data-testid="pricing-final-band" data-has-pro={String(hasPro)}>{labels.premium}</div>
+  ),
+}));
 vi.mock('@/components/pricing/premium-cta', async () => {
   const { formatPrice } = await import('@/lib/billing/price');
   type Prices = Record<'usd' | 'eur', { monthly?: number; yearly?: number }>;
@@ -71,6 +79,19 @@ describe('three-column pricing (MM40 decision 1)', () => {
     for (const tier of ['anonymous', 'free', 'premium', 'pro']) expect(html).toContain(`data-tier="${tier}" data-row="opsPerDay"`);
     expect(html).toContain('data-plan-island="premium"');
     expect(html).toContain('data-plan-island="pro"');
+  });
+
+  it('MM147: Premium is the recommended panel with the beam, Free and the anonymous strip stay quiet, the band closes the page', () => {
+    expect(html).toMatch(/data-testid="pricing-panel-premium"[^>]*><span data-testid="border-beam"><\/span>/);
+    expect(html.match(/data-testid="border-beam"/g)).toHaveLength(1);
+    expect(html).toContain('data-testid="premium-badge"');
+    expect(html).toContain('>Recommended</span>');
+    expect(html).toMatch(/class="[^"]*bg-transparent[^"]*" data-testid="pricing-panel-free"/);
+    expect(html).toMatch(/class="[^"]*bg-transparent[^"]*" data-testid="pricing-anonymous"/);
+    expect(html).toMatch(/class="[^"]*bg-surface-raised[^"]*" data-testid="pricing-panel-pro"/);
+    expect(html).toMatch(/data-testid="pricing-final-band" data-has-pro="true">Upgrade to Premium</);
+    expect(html.indexOf('pricing-final-band')).toBeGreaterThan(html.lastIndexOf('<dt'));
+    expect(html).toMatch(/^<div class="mm-motion-always /);
   });
 
   it('badges Pro "Best for Motion" and shows one shared interval toggle with the currency toggle beside it', () => {

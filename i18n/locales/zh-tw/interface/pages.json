@@ -2173,6 +2173,7 @@
     "retentionNote": "由你決定：24 小時到 2 年。沒有帳號的訪客：24 小時。",
     "pendingFrom": "從 {{date}} 起為 Premium",
     "proBadge": "最適合 Motion",
+    "recommended": "建議",
     "motionNote": "SVG 動畫編輯器 Motion 正在陸續推出。這裡列出它的額度，讓你了解每個方案包含什麼。"
   },
   "account": {

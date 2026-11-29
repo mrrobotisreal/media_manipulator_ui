@@ -172,7 +172,7 @@ function PaidPlanColumn({
   return (
     <Panel
       as="article"
-      className={cn('relative flex flex-col gap-5', lead ? 'border-premium/50' : 'border-edge')}
+      className={cn('relative flex flex-col gap-5', lead ? 'overflow-hidden border-premium/50' : 'border-edge')}
       data-testid={`promo-plan-${plan}`}
     >
       {lead ? <LazyBorderBeam size={90} duration={10} /> : null}
