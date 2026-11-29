@@ -143,6 +143,12 @@
     "hero": {
       "title": "Бесплатный онлайн-конвертер, редактор, транскрайбер и инструмент для метаданных",
       "subtitle": "Конвертируйте, сжимайте, редактируйте, транскрибируйте, суммируйте, просматривайте метаданные и очищайте изображения, видео и аудиофайлы прямо в браузере.",
+      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateWords": [
+        "image",
+        "video",
+        "audio"
+      ],
       "popularLabel": "Популярные инструменты",
       "allTools": "Все инструменты",
       "removeExif": "Удалить EXIF",

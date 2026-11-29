@@ -137,6 +137,12 @@
     "hero": {
       "title": "Conversor, Editor, Transcritor e Ferramenta de Metadados de Mídia Online e Grátis",
       "subtitle": "Converta, compacte, edite, transcreva, resuma, inspecione metadados e limpe arquivos de imagem, vídeo e áudio direto do seu navegador.",
+      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateWords": [
+        "image",
+        "video",
+        "audio"
+      ],
       "popularLabel": "Ferramentas populares",
       "allTools": "Todas as ferramentas",
       "removeExif": "Remover EXIF",

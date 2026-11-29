@@ -74,7 +74,7 @@ export function HomeContent({ locale }: { locale?: string }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1600px] gap-6 px-4 pb-12 lg:grid-cols-2" data-testid="home-content">
+    <div className="mm-motion-always mx-auto grid max-w-[1600px] gap-6 px-4 pb-12 lg:grid-cols-2" data-testid="home-content">
       <Panel
         level="1"
         as="section"

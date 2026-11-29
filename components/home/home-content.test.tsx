@@ -53,9 +53,13 @@ describe('MM85 home page (acceptance 5)', () => {
     const src = readFileSync(join(__dirname, '..', '..', 'views', 'file-converter-app.tsx'), 'utf8');
     const dropzone = src.indexOf("t('interface:home.upload.dragDrop')");
     const chips = src.indexOf("t('accessibility:home.popularTools')");
-    const darkroom = src.indexOf("t('interface:home.contentStudioCta.title')");
+    // MM148: the card is its own component (Backlight + Border Beam + Magic Card).
+    const darkroom = src.indexOf('<DarkroomCtaCard />');
     expect(dropzone).toBeGreaterThan(0);
     expect(chips).toBeGreaterThan(dropzone);
     expect(darkroom).toBeGreaterThan(chips);
+    const card = readFileSync(join(__dirname, 'darkroom-cta-card.tsx'), 'utf8');
+    expect(card).toContain("t('interface:home.contentStudioCta.title')");
+    expect(card).toContain("localized('/tools/content-studio')");
   });
 });

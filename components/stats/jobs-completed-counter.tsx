@@ -28,7 +28,8 @@ import { cn, getBaseURL } from '@/lib/utils';
 
 /**
  * Mitch wants this counter on the home page once the number is at least 1,000 (MM145
- * decision 8). Not placed on home yet: switching it on is a follow-up, not automatic.
+ * decision 8). MM148 placed it in the home hero with `min={HOME_COUNTER_MIN}`: below the
+ * threshold it renders nothing, and it appears by itself once the count crosses it.
  * Both variants carry `.mm-motion-always`, so wherever it is placed (footer, /sign-up, home)
  * the ticker and live dot animate even with "Reduce motion" on (Mitch, 2026-11-28).
  */
@@ -114,13 +115,17 @@ function LiveDot({ className }: { className?: string }) {
 export function JobsCompletedCounter({
   variant,
   className,
+  min,
 }: {
   variant: 'hero' | 'footer';
   className?: string;
+  /** Render nothing while the count is below this (the home hero passes HOME_COUNTER_MIN). */
+  min?: number;
 }) {
   const { t, language } = useLocalization(['interface']);
   const { data } = usePublicStats();
   if (!data) return null;
+  if (min !== undefined && data.jobsCompleted < min) return null;
   const locale = language?.code ?? 'en-US';
   // The string is "{{value}} jobs completed". The full sentence (locale-formatted number) is
   // the accessible name; the visible copy is split around the number so the ticker can draw

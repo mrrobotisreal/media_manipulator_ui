@@ -149,6 +149,12 @@
     "hero": {
       "title": "محوّل وسائط ومحرر ومفرّغ نصي وأداة بيانات وصفية مجانية عبر الإنترنت",
       "subtitle": "حوّل ملفات الصور والفيديو والصوت واضغطها وحرّرها وفرّغها نصيًا ولخّصها وافحص بياناتها الوصفية ونظّفها مباشرة من متصفحك.",
+      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateWords": [
+        "image",
+        "video",
+        "audio"
+      ],
       "popularLabel": "الأدوات الشائعة",
       "allTools": "كل الأدوات",
       "removeExif": "إزالة EXIF",
