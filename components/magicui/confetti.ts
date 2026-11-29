@@ -11,8 +11,8 @@ import type { Options as ConfettiOptions } from 'canvas-confetti';
  *
  * - canvas-confetti is imported on demand, so its ~10 KB never reaches a page that does
  *   not celebrate.
- * - prefers-reduced-motion → nothing (and canvas-confetti's own `disableForReducedMotion`
- *   is set as a second guard).
+ * - Fires regardless of prefers-reduced-motion (Mitch, 2026-11-28); `prefersReducedMotion()` is kept
+ *   only as a helper.
  * - Colours are the Darkroom accents read from the live tokens, never literals.
  * - Never throws.
  */
@@ -36,7 +36,7 @@ export function prefersReducedMotion(): boolean {
 }
 
 export async function fireConfetti(options: ConfettiOptions = {}): Promise<boolean> {
-  if (typeof window === 'undefined' || prefersReducedMotion()) return false;
+  if (typeof window === 'undefined') return false;
   try {
     const { default: confetti } = await import('canvas-confetti');
     const colors = tokenColors();
@@ -46,7 +46,8 @@ export async function fireConfetti(options: ConfettiOptions = {}): Promise<boole
       startVelocity: 38,
       ticks: 220,
       zIndex: 60,
-      disableForReducedMotion: true,
+      // Runs regardless of prefers-reduced-motion (Mitch, 2026-11-28: macOS "Reduce motion" is mostly on for window switching, not the web).
+      disableForReducedMotion: false,
       ...(colors.length ? { colors } : {}),
       ...options,
     };

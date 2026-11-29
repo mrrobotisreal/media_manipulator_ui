@@ -17,8 +17,8 @@ import { cn } from '@/lib/utils';
  *    coral fill with --primary-foreground), `tone="quiet"` is a hairline button whose dot
  *    floods coral on hover. No `bg-background`/neutral literals.
  *  - The mechanical radius (rounded-md) instead of the registry's pill.
- *  - The flood and slide use --ease-instrument; under reduced motion the global guard makes
- *    them instant.
+ *  - The flood and slide use --ease-instrument and run regardless of reduced motion inside a
+ *    `.mm-motion-always` subtree (Mitch, 2026-11-28).
  *  - The duplicate hover label is aria-hidden, so the accessible name is said once.
  *  - Keyboard: :focus-visible gets the same flood as hover.
  */

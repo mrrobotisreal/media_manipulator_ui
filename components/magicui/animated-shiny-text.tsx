@@ -10,8 +10,8 @@ import { cn } from '@/lib/utils';
  * one named kicker, like the pricing eyebrow) and the sweep is a lighter foreground band,
  * so the resting colour already clears 4.5:1 and the shine is decoration on top. The
  * registry's `inline-block`-less span is kept; the caller sets size and tracking. The
- * keyframes live in app/globals.css (`mm-shiny-text`), and the global reduced-motion guard
- * stops the sweep.
+ * keyframes live in app/globals.css (`mm-shiny-text`); the sweep runs regardless of
+ * prefers-reduced-motion (Mitch, 2026-11-28).
  */
 export interface AnimatedShinyTextProps extends ComponentPropsWithoutRef<'span'> {
   shimmerWidth?: number;
