@@ -1,6 +1,6 @@
 /**
  * MM145 decision 10: `motion` and `canvas-confetti` never reach a first load (MM147: /pricing
- * too). The Magic UI
+ * and the nav theme toggler too). The Magic UI
  * modules that use them are reached only through next/dynamic or import(), never a static
  * import, from the page, its islands and the site footer.
  */
@@ -35,7 +35,7 @@ const FIRST_LOAD = [
   'components/magicui/animated-shiny-text.tsx',
   'components/magicui/backlight.tsx',
   'components/magicui/interactive-hover-button.tsx',
-  // MM147: /pricing.
+  // MM147: /pricing and the nav theme toggler (on every page).
   'views/pricing.tsx',
   'app/(localized)/[lang]/pricing/page.tsx',
   'components/pricing/premium-cta.tsx',
@@ -43,6 +43,8 @@ const FIRST_LOAD = [
   'components/pricing/use-plan-cta.ts',
   'components/pricing/pricing-tracker.tsx',
   'components/pricing/currency-toggle.tsx',
+  'components/top-nav.tsx',
+  'components/magicui/animated-theme-toggler.tsx',
 ];
 
 describe('MM145: motion stays out of the first load', () => {

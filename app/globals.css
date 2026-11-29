@@ -312,6 +312,24 @@
   animation: mm-shiny-text 8s infinite;
 }
 
+/* MM147: Magic UI animated-theme-toggler (components/magicui/animated-theme-toggler.tsx). The
+   new theme's snapshot is revealed by one Web Animations clip-path from the nav button; the
+   UA crossfade is switched off so only that shape moves. Scoped to the toggler's own
+   transitions (`data-magicui-theme-vt`), and runs regardless of prefers-reduced-motion
+   (Mitch's standing preference). The `-clip-from` pin keeps the new theme collapsed between
+   the snapshot and the animation's first frame (Firefox would otherwise flash it unclipped). */
+html[data-magicui-theme-vt="active"]::view-transition-old(root),
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
+}
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration, 400ms);
+}
+
 /* Indeterminate: a 30%-wide segment crossing the track and back.
    233.333% of its own width == (100% - 30%) of the track. */
 @keyframes dr-indeterminate {

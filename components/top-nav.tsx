@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, Moon, Sun } from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -17,8 +17,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Toggle } from "@/components/ui/toggle";
-import { useTheme } from "@/components/theme-provider";
+import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 import { Wordmark } from "@/components/darkroom/wordmark";
 import LanguageSelector from "@/components/language-selector";
 import { AccountMenu } from "@/components/account/account-menu";
@@ -64,44 +63,24 @@ const NAV_LINKS: { key: string; href: string; desktop?: false }[] = [
 ];
 
 const ThemeToggle = () => {
-  const { setTheme, resolvedTheme } = useTheme();
   const { t } = useLocalization("accessibility");
-  const isDark = resolvedTheme === "dark";
 
-  // Was a 16-inline-SVG day/night scene (3 moon dots, 3 light rays, 6 clouds,
-  // 4 stars) animating on an infinite loop in the sticky header of every page.
-  // Now two icons crossfading on transform + opacity only. MM88: the same 36px
-  // visual box + 4px ::after extension as the other three nav controls (44px
-  // hit area, see components/nav-control.ts).
+  // Was a 16-inline-SVG day/night scene animating on an infinite loop; then (MM88) a Radix
+  // Toggle crossfading Sun/Moon. MM147: the Magic UI animated theme toggler, so the new theme
+  // is revealed in a triangle growing from this button (View Transitions; a plain switch where
+  // the API is missing). Same 36px box + 4px ::after extension as the other three nav
+  // controls (44px hit area, see components/nav-control.ts) and the same Sun/Moon crossfade.
   return (
-    <Toggle
-      size="sm"
-      pressed={isDark}
-      // Theme is binary and dark-first; only an explicit choice of light
-      // switches away from the darkroom.
-      onPressedChange={(next) => setTheme(next ? "dark" : "light")}
+    <AnimatedThemeToggler
+      variant="triangle"
       aria-label={t("topNav.toggleTheme")}
       className={cn(
         NAV_ICON_CONTROL,
-        "px-0 text-muted-foreground hover:bg-surface-2 hover:text-foreground",
-        "data-[state=on]:bg-transparent data-[state=on]:text-foreground"
+        "inline-flex items-center justify-center rounded-md px-0 text-muted-foreground outline-none transition-[color,background-color] duration-[var(--dur-base)] ease-[var(--ease-instrument)]",
+        "hover:bg-surface-2 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "aria-pressed:text-foreground"
       )}
-    >
-      <Sun
-        aria-hidden="true"
-        className={cn(
-          "absolute size-4 transition-all duration-[var(--dur-base)] ease-[var(--ease-instrument)]",
-          isDark ? "rotate-90 opacity-0" : "rotate-0 opacity-100"
-        )}
-      />
-      <Moon
-        aria-hidden="true"
-        className={cn(
-          "absolute size-4 transition-all duration-[var(--dur-base)] ease-[var(--ease-instrument)]",
-          isDark ? "rotate-0 opacity-100" : "-rotate-90 opacity-0"
-        )}
-      />
-    </Toggle>
+    />
   );
 };
 
