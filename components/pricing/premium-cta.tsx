@@ -8,26 +8,15 @@ import { Segmented } from '@/components/darkroom/segmented';
 import { Button } from '@/components/ui/button';
 import { PlanChangeDialog } from '@/components/account/plan-change-dialog';
 import { analytics, EVENTS } from '@/lib/analytics';
-import { useAuth } from '@/lib/auth/AuthProvider';
 import { isPaidTier, type BillingCurrency, type BillingInterval, type PaidPlan } from '@/lib/auth/accountApi';
-import {
-  openPortal,
-  pendingCheckoutPlan,
-  readLastInterval,
-  setPendingCheckout,
-  startCheckout,
-  takePendingCheckout,
-} from '@/lib/billing/checkout';
+import { readLastInterval } from '@/lib/billing/checkout';
 import { formatPrice } from '@/lib/billing/price';
-import { pricingCta } from '@/lib/billing/pricingCta';
-import { useCurrency, useCurrencyLockFrom } from '@/lib/billing/useCurrency';
-import { useBillingStatus } from '@/lib/billing/useBillingStatus';
+import { useCurrency } from '@/lib/billing/useCurrency';
 import { usePlanChange } from '@/lib/billing/usePlanChange';
-import { useBillingFallback } from '@/lib/billing/useUpgradeAction';
 import { useLocalization } from '@/i18n/useLocalization';
 import { cn } from '@/lib/utils';
-import { isIrreversibleActionHidden } from '@/lib/translator/mode';
 import { setPricingInterval, usePricingInterval } from './interval-store';
+import { usePlanCta } from './use-plan-cta';
 
 /**
  * A paid column's price, CTA and plan state on /pricing (Premium and Pro, MM40): the page's
@@ -76,86 +65,21 @@ export const PlanPricing: React.FC<{
    */
   prices: Partial<Record<BillingCurrency, { monthly?: number; yearly?: number }>>;
 }> = ({ plan, labels, purchasable, prices }) => {
-  const auth = useAuth();
-  const fallback = useBillingFallback();
   const { language, formatDate } = useLocalization(['interface']);
-  const interval = usePricingInterval();
   const { currency } = useCurrency();
   const own = prices[currency] ?? prices.usd ?? {};
-  const [busy, setBusy] = React.useState(false);
   const [confirming, setConfirming] = React.useState(false);
-  const continued = React.useRef(false);
   const planChange = usePlanChange();
-
-  const tier = auth?.tier ?? 'anonymous';
-  const ready = !!auth && !auth.loading;
   const placement = `pricing_${plan}`;
-  // Subscribers' plan state (pending downgrade, interval, renewal date) for the change CTAs.
-  const statusQuery = useBillingStatus(tier === 'premium' || tier === 'pro');
-  const status = statusQuery.data;
-  useCurrencyLockFrom(status);
-  const subscribed = !status ? undefined : !status.manualGrant && status.plan !== null;
-
-  const checkout = React.useCallback(
-    async (chosen: BillingInterval) => {
-      setBusy(true);
-      try {
-        const outcome = await startCheckout(chosen, placement, language?.code, plan);
-        await fallback(outcome, placement);
-      } finally {
-        setBusy(false);
-      }
-    },
-    [fallback, language?.code, placement, plan],
-  );
-
-  // Post-sign-in continuation: an anonymous visitor chose a plan and an interval, signed up,
-  // and lands here a free account. Only the column for the marker's plan takes it;
-  // takePendingCheckout() clears it as it reads and the ref guards StrictMode, so
-  // checkout_started cannot double-fire.
-  React.useEffect(() => {
-    if (!ready || !auth?.user || continued.current || pendingCheckoutPlan() !== plan) return;
-    continued.current = true;
-    const pending = takePendingCheckout();
-    if (!pending) return;
-    setPricingInterval(pending.interval);
-    if (tier === 'free' && purchasable) void checkout(pending.interval);
-  }, [ready, auth?.user, tier, purchasable, checkout, plan]);
-
-  let kind = pricingCta({
+  const { kind, tier, ready, busy, interval, status, run } = usePlanCta({
     plan,
-    tier,
     purchasable,
-    pendingPlan: status?.pendingPlan,
-    hidden: isIrreversibleActionHidden(),
+    placement,
+    ctaPlacement: 'pricing_page',
   });
-  // A team-granted plan has no subscription to change (the API answers not_subscription).
-  if ((kind === 'upgrade' || kind === 'downgrade') && subscribed === false) kind = 'unavailable';
 
   const onCta = () => {
-    if (!auth) return;
-    if (kind === 'portal') {
-      setBusy(true);
-      void openPortal(placement, language?.code)
-        .then((outcome) => fallback(outcome, placement))
-        .finally(() => setBusy(false));
-      return;
-    }
-    if (kind === 'downgrade') {
-      setConfirming(true);
-      return;
-    }
-    analytics.track(EVENTS.UPGRADE_CTA_CLICKED, { placement: 'pricing_page', cta_id: placement, from_tier: tier });
-    if (kind === 'upgrade') {
-      setConfirming(true);
-      return;
-    }
-    if (kind === 'signup') {
-      setPendingCheckout(interval, placement, plan);
-      auth.openAuth({ intent: 'upgrade', source: placement });
-      return;
-    }
-    void checkout(interval);
+    if (run() === 'confirm') setConfirming(true);
   };
 
   const confirm = () => {

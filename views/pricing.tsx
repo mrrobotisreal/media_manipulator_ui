@@ -32,7 +32,7 @@ type T = ReturnType<typeof getServerT>;
 
 /** Ordered so the table reads left-to-right as increasing capability. */
 const TIER_ORDER = ['anonymous', 'free', 'premium', 'pro'] as const;
-type TierKey = (typeof TIER_ORDER)[number];
+export type TierKey = (typeof TIER_ORDER)[number];
 
 /**
  * The panels above the table (MM40: Free · Premium · Pro). The anonymous tier is the first
@@ -42,7 +42,7 @@ const PANEL_ORDER = ['free', 'premium', 'pro'] as const;
 
 const isPaid = (tier: TierKey): tier is PaidPlan => tier === 'premium' || tier === 'pro';
 
-interface Row {
+export interface Row {
   key: string;
   render: (limits: TierLimits, t: T, tier: TierKey) => React.ReactNode;
   /** Present only when every served tier carries the field (older APIs omit Motion). */
@@ -91,7 +91,7 @@ export function studioFormatsSummary(
  * marked-up node for the yes/no lines, so a boolean never renders as the word
  * "true" and a number never loses its tabular alignment.
  */
-const ROWS: Row[] = [
+export const ROWS: Row[] = [
   {
     key: 'opsPerDay',
     render: (l, t) => (l.opsPerDay < 0 ? t('interface:pricing.values.unlimited') : `${l.opsPerDay}`),
@@ -218,7 +218,7 @@ const ValueCell: React.FC<{ children: React.ReactNode; numeric: boolean }> = ({
   <span className={cn('text-sm text-foreground', numeric && 'num')}>{children}</span>
 );
 
-const NUMERIC_ROWS = new Set([
+export const NUMERIC_ROWS = new Set([
   'opsPerDay',
   'aiOpsPerDay',
   'exportsPerDay',
@@ -237,7 +237,7 @@ const NUMERIC_ROWS = new Set([
 const CURRENCIES: readonly BillingCurrency[] = ['usd', 'eur'];
 
 /** A plan's served numerals per currency (MM69), for the column island to format. */
-function planPricesByCurrency(data: TiersResponse, plan: PaidPlan) {
+export function planPricesByCurrency(data: TiersResponse, plan: PaidPlan) {
   return Object.fromEntries(CURRENCIES.map((c) => [c, planPrices(data, plan, c)])) as Record<
     BillingCurrency,
     { monthly: number | undefined; yearly: number | undefined }

@@ -125,7 +125,8 @@
     "changelog": "יומן שינויים",
     "status": "סטטוס",
     "licenses": "רישיונות קוד פתוח",
-    "deleteAccount": "מחיקת החשבון"
+    "deleteAccount": "מחיקת החשבון",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "שפה",

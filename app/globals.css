@@ -285,6 +285,20 @@
   to   { transform: translateX(100%); }
 }
 
+/* MM145: Magic UI animated-shiny-text, the /sign-up kicker. A narrow foreground band
+   sweeps across the teal text, then rests (90% of the cycle is still). The global
+   reduced-motion guard above stops it. */
+@keyframes mm-shiny-text {
+  0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
+  30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+}
+.mm-shiny-text {
+  animation: mm-shiny-text 8s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-shiny-text { animation: none; }
+}
+
 /* Indeterminate: a 30%-wide segment crossing the track and back.
    233.333% of its own width == (100% - 30%) of the track. */
 @keyframes dr-indeterminate {

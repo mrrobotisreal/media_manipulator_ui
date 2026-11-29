@@ -116,7 +116,8 @@
     "changelog": "更新履歴",
     "status": "稼働状況",
     "licenses": "オープンソースライセンス",
-    "deleteAccount": "アカウントを削除"
+    "deleteAccount": "アカウントを削除",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "言語",

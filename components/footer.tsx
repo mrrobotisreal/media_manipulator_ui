@@ -9,6 +9,7 @@ import { requestConsentReview } from '@/lib/consent';
 import { showGoogleConsentMessage } from '@/lib/consent/googleConsentMessage';
 import { MOTION_BRAND } from '@/lib/vector/brand';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
+import { JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
 
 const NAV_LINK_KEYS: { key: string; href: string; label?: string }[] = [
   { key: 'home', href: '/' },
@@ -180,6 +181,9 @@ const Footer: React.FC = () => {
           <p className="text-xs text-muted-foreground">
             {t('interface:footer.copyright', { year: new Date().getFullYear() })}
           </p>
+          {/* MM145: the live jobs counter, one quiet line; renders nothing until (and
+              unless) the public stats endpoint answers. */}
+          <JobsCompletedCounter variant="footer" />
           <p className="text-xs text-muted-foreground">
             {t('interface:footer.operatedBy')}
           </p>

@@ -125,7 +125,8 @@
     "changelog": "Список изменений",
     "status": "Статус",
     "licenses": "Лицензии открытого ПО",
-    "deleteAccount": "Удалить аккаунт"
+    "deleteAccount": "Удалить аккаунт",
+    "jobsCompleted": "{{value}} jobs completed"
   },
   "languageSelector": {
     "label": "Язык",

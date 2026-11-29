@@ -197,3 +197,42 @@ describe('proxy on a translator deployment (MM56)', () => {
     expect(run('/en/about').status).toBe(308);
   });
 });
+
+// MM145: /sign-up is English only until MM146. Every locale prefix 308s to the English page
+// and the QR / UTM query survives the hop.
+describe('MM145: English-only /sign-up', () => {
+  it.each(publicLocalePrefixes.map((p) => [p]))('/%s/sign-up → 308 /sign-up with the query kept', (prefix) => {
+    const res = run(`/${prefix}/sign-up?m=hoodie&utm_source=x`);
+    expect(res.status).toBe(308);
+    const location = new URL(res.headers.get('location')!);
+    expect(location.pathname).toBe('/sign-up');
+    expect(location.searchParams.get('m')).toBe('hoodie');
+    expect(location.searchParams.get('utm_source')).toBe('x');
+  });
+
+  it('also redirects the trailing-slash form', () => {
+    const res = run('/de/sign-up/');
+    expect(res.status).toBe(308);
+    expect(new URL(res.headers.get('location')!).pathname).toBe('/sign-up');
+  });
+
+  it('serves /sign-up itself from the English tree, query intact', () => {
+    const res = run('/sign-up?m=mug');
+    expect(rewriteTarget(res)).toBe('/en/sign-up');
+  });
+
+  it('leaves look-alike paths under a locale alone', () => {
+    for (const path of ['/ru/sign-up-later', '/ru/sign-upx', '/ru/tools/sign-up']) {
+      const res = run(path);
+      expect(isPassThrough(res), path).toBe(true);
+    }
+  });
+
+  it('/en/sign-up still goes to the unprefixed URL with the query', () => {
+    const res = run('/en/sign-up?m=cap');
+    expect(res.status).toBe(308);
+    const location = new URL(res.headers.get('location')!);
+    expect(location.pathname).toBe('/sign-up');
+    expect(location.searchParams.get('m')).toBe('cap');
+  });
+});
