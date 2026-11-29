@@ -42,8 +42,12 @@ export function PromoFilm({ labels }: { labels: PromoFilmLabels }) {
   // mounted so its exit animation can run.
   const [armed, setArmed] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
+  // Intent (hover, focus, touch) loads the module AND mounts the closed dialog, so by the
+  // click it is already on the page and the entrance animation starts on the first frame
+  // instead of after next/dynamic's ~300 ms loading pass.
   const preload = React.useCallback(() => {
     void loadDialog();
+    setArmed(true);
   }, []);
 
   const onOpen = () => {
