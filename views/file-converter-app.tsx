@@ -4,7 +4,7 @@ import React, { lazy, Suspense, useState, useCallback, useRef, useEffect, useMem
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { Trans } from 'react-i18next';
-import { Upload, Download, Loader2, Image, Video, Music, X, Settings, FileText, BookOpen, HelpCircle, Sparkles, Film, Clapperboard, ArrowRight } from 'lucide-react';
+import { Upload, Download, Loader2, Image, Video, Music, X, Settings, FileText, BookOpen, HelpCircle, Sparkles, Film } from 'lucide-react';
 import { cn, getFileType } from '@/lib/utils';
 import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
@@ -58,9 +58,41 @@ import { Panel } from '@/components/darkroom/panel';
 import { isStemOperation, stemOutputFormat } from '@/lib/audio/stemFormat';
 import { isVocalStemJob } from '@/lib/results/mp3Download';
 import { ProcessingIndicator } from '@/components/darkroom/processing-indicator';
+import { InteractiveHoverButton, InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
+import { ShineBorder } from '@/components/magicui/shine-border';
+import { HeroSubtitle } from '@/components/home/hero-subtitle';
+import { DarkroomCtaCard } from '@/components/home/darkroom-cta-card';
+import { HOME_COUNTER_MIN, JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
 
 /** MM88: a 44px (min-h-11) tap target that never wraps or shrinks inside the scrolling row. */
 const HERO_CHIP = 'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 transition-colors';
+
+/**
+ * MM148 decision 4: the seven tool chips get a quieter cousin of the Interactive Hover
+ * Button. On hover or keyboard focus a coral dot slides in at the left and the hairline
+ * turns coral; no flood (eight flooding chips would be noise). Transform and colour only:
+ * the dot sits in the left padding and the label nudges 6px right, so the chip never
+ * changes width and the wrapped row never reflows.
+ */
+function QuietChip({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        HERO_CHIP,
+        'group/chip relative border border-border bg-card text-card-foreground transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-primary focus-visible:border-primary',
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute top-1/2 left-2 size-1.5 -translate-x-1 -translate-y-1/2 scale-0 rounded-full bg-primary opacity-0 transition-[transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-instrument)] group-hover/chip:translate-x-0 group-hover/chip:scale-100 group-hover/chip:opacity-100 group-focus-visible/chip:translate-x-0 group-focus-visible/chip:scale-100 group-focus-visible/chip:opacity-100"
+      />
+      <span className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-instrument)] group-hover/chip:translate-x-1.5 group-focus-visible/chip:translate-x-1.5">
+        {children}
+      </span>
+    </Link>
+  );
+}
 
 /**
  * MM88: the result viewer and the file preview are code-split. Neither can render before
@@ -661,15 +693,21 @@ const FileConverterAppInner: React.FC = () => {
         />
       )}
 
-      <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-center p-4 pt-8">
-        <header className="w-full max-w-5xl text-center mb-8">
+      {/* MM148 decision 10: mm-motion-always, so the home page's animations (rotating word,
+          hover floods, drag shine, Darkroom beam, counter) run even with "Reduce motion" on. */}
+      <div className="mm-motion-always mx-auto flex max-w-[1600px] flex-col items-center justify-center p-4 pt-8">
+        <header className="relative w-full max-w-5xl text-center mb-10">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-card-foreground tracking-tight">
             {t('interface:home.hero.title')}
           </h1>
-          <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-            {t('interface:home.hero.subtitle')}
-          </p>
+          <HeroSubtitle className="mx-auto mt-4 max-w-3xl" />
           <QuotaChip busy={isLoading} className="mt-4 justify-center" />
+          {/* MM148 decision 7: shown only from HOME_COUNTER_MIN (1,000) completed jobs. It
+              arrives after a fetch, so it sits out of flow in the header's bottom margin
+              (mb-10): the upload panel never moves when it appears (decision 9, CLS 0). */}
+          <div className="pointer-events-none absolute inset-x-0 top-full flex justify-center pt-2">
+            <JobsCompletedCounter variant="hero" min={HOME_COUNTER_MIN} className="pointer-events-auto" />
+          </div>
         </header>
 
         <RecentStrip className="mx-auto mb-6 w-full max-w-5xl" />
@@ -687,14 +725,17 @@ const FileConverterAppInner: React.FC = () => {
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
+                data-drag-over={isDragOver ? 'true' : undefined}
                 className={cn(
-                  'flex min-h-[200px] flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 text-center sm:p-8',
-                  'transition-[background-color,border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-instrument)]',
+                  'relative flex min-h-[200px] flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 text-center sm:p-8',
+                  'transition-[background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-instrument)]',
                   isDragOver
-                    ? 'border-primary bg-primary/10 shadow-[var(--glow-primary)]'
+                    ? 'border-primary/40 bg-primary/10'
                     : 'border-edge-strong hover:border-primary/60 hover:bg-surface-2/40'
                 )}
               >
+                {/* MM148 decision 6: Shine Border runs only while a file is over the zone. */}
+                {isDragOver ? <ShineBorder className="-inset-0.5 size-auto" /> : null}
                 <Upload
                   aria-hidden="true"
                   className={cn(
@@ -708,12 +749,9 @@ const FileConverterAppInner: React.FC = () => {
                 <p className="mb-4 text-muted-foreground">
                   {t('interface:home.upload.orClickSelect')}
                 </p>
-                <button
-                  onClick={() => fileInputRef.current?.click()}
-                  className="min-h-[44px] rounded-md bg-primary px-6 py-2 font-medium text-primary-foreground transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:bg-[var(--accent-primary-hover)]"
-                >
+                <InteractiveHoverButton tone="primary" onClick={() => fileInputRef.current?.click()} className="text-base font-medium">
                   {t('interface:home.upload.chooseFile')}
-                </button>
+                </InteractiveHoverButton>
                 <p className="num mt-4 text-xs text-muted-foreground">image · video · audio</p>
                 {/* Visually hidden but still in the a11y tree, so it needs
                     its own name — the visible button is a sibling, not a label. */}
@@ -1092,13 +1130,9 @@ const FileConverterAppInner: React.FC = () => {
                       <p className="text-sm text-muted-foreground mt-1">
                         {t('interface:home.notSure.body')}
                       </p>
-                      <Link
-                        href={localized('/tutorials')}
-                        className="inline-flex items-center gap-2 mt-3 bg-primary text-primary-foreground px-3 py-2 rounded-lg hover:bg-[var(--accent-primary-hover)] transition-colors text-sm"
-                      >
-                        <BookOpen className="w-4 h-4" />
+                      <InteractiveHoverLink href={localized('/tutorials')} tone="primary" className="mt-3 px-4">
                         {t('interface:home.notSure.cta')}
-                      </Link>
+                      </InteractiveHoverLink>
                     </div>
                   </div>
                 </div>
@@ -1111,13 +1145,9 @@ const FileConverterAppInner: React.FC = () => {
                       <p className="text-sm text-muted-foreground mt-1">
                         {t('interface:home.howItWorks.body')}
                       </p>
-                      <Link
-                        href={localized('/how-it-works')}
-                        className="inline-flex items-center gap-2 mt-3 bg-card border border-border text-card-foreground px-3 py-2 rounded-lg hover:bg-muted transition-colors text-sm"
-                      >
-                        <HelpCircle className="w-4 h-4" />
+                      <InteractiveHoverLink href={localized('/how-it-works')} tone="quiet" className="mt-3 px-4">
                         {t('interface:home.howItWorks.cta')}
-                      </Link>
+                      </InteractiveHoverLink>
                     </div>
                   </div>
                 </div>
@@ -1151,51 +1181,20 @@ const FileConverterAppInner: React.FC = () => {
             (bleeding to the screen edges) instead of three or four wrapped rows of
             44px; from `sm` they wrap and centre. Only this row scrolls, never the page. */}
         <nav aria-label={t('accessibility:home.popularTools')} className="-mx-4 mt-3 flex w-[calc(100%+2rem)] max-w-5xl flex-nowrap items-center justify-start gap-2 overflow-x-auto px-4 pb-1 text-sm sm:mx-auto sm:w-full sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
-          <Link href={localized('/tools')} className={cn(HERO_CHIP, "bg-primary text-primary-foreground hover:bg-[var(--accent-primary-hover)]")}>{t('interface:home.hero.allTools')}</Link>
-          <Link href={localized('/tools/remove-exif-metadata')} className={cn(HERO_CHIP, "bg-card border border-border text-card-foreground hover:bg-muted")}>{t('interface:home.hero.removeExif')}</Link>
-          <Link href={localized('/tools/compress-video')} className={cn(HERO_CHIP, "bg-card border border-border text-card-foreground hover:bg-muted")}>{t('interface:home.hero.compressVideo')}</Link>
-          <Link href={localized('/tools/transcribe-video')} className={cn(HERO_CHIP, "bg-card border border-border text-card-foreground hover:bg-muted")}>{t('interface:home.hero.transcribeVideo')}</Link>
-          <Link href={localized('/tools/transcode-to-hls')} className={cn(HERO_CHIP, "bg-card border border-border text-card-foreground hover:bg-muted")}>{t('interface:home.hero.transcodeHls')}</Link>
+          <InteractiveHoverLink href={localized('/tools')} tone="primary" className="shrink-0 rounded-full px-5 font-medium">{t('interface:home.hero.allTools')}</InteractiveHoverLink>
+          <QuietChip href={localized('/tools/remove-exif-metadata')}>{t('interface:home.hero.removeExif')}</QuietChip>
+          <QuietChip href={localized('/tools/compress-video')}>{t('interface:home.hero.compressVideo')}</QuietChip>
+          <QuietChip href={localized('/tools/transcribe-video')}>{t('interface:home.hero.transcribeVideo')}</QuietChip>
+          <QuietChip href={localized('/tools/transcode-to-hls')}>{t('interface:home.hero.transcodeHls')}</QuietChip>
           {/* Review-visible chips link only to review-allowlisted tool pages. */}
-          <Link href={localized('/tools/compress-image')} className={cn(HERO_CHIP, "bg-card border border-border text-card-foreground hover:bg-muted")}>{t('interface:home.hero.compressImage')}</Link>
-          <Link href={localized('/tools/image-resizer')} className={cn(HERO_CHIP, "bg-card border border-border text-card-foreground hover:bg-muted")}>{t('interface:home.hero.resizeImage')}</Link>
-          <Link href={localized('/tools/extract-audio-from-video')} className={cn(HERO_CHIP, "bg-card border border-border text-card-foreground hover:bg-muted")}>{t('interface:home.hero.extractAudio')}</Link>
+          <QuietChip href={localized('/tools/compress-image')}>{t('interface:home.hero.compressImage')}</QuietChip>
+          <QuietChip href={localized('/tools/image-resizer')}>{t('interface:home.hero.resizeImage')}</QuietChip>
+          <QuietChip href={localized('/tools/extract-audio-from-video')}>{t('interface:home.hero.extractAudio')}</QuietChip>
         </nav>
 
-        {/* Content Studio call-to-action */}
-        <Link
-          href={localized('/tools/content-studio')}
-          className="group mt-8 mb-8 block w-full max-w-5xl rounded-lg border border-edge border-l-2 border-l-data bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:shadow-[var(--glow-data)] sm:p-6"
-          // No aria-label. The card's own text — title, badge, description,
-          // CTA — is a better accessible name than a two-word override, and an
-          // aria-label that omits the visible text fails WCAG 2.5.3 Label in
-          // Name (the visible label must appear in the accessible name).
-        >
-          <div className="flex items-center gap-4">
-            <div className="shrink-0 rounded-lg bg-data/10 p-3">
-              <Clapperboard className="w-7 h-7 text-data" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <span className="flex items-center gap-2 flex-wrap">
-                <span className="text-lg font-semibold text-card-foreground">
-                  {t('interface:home.contentStudioCta.title')}
-                </span>
-                {/* text-success-foreground, not text-foreground: #ECEFF4 on
-                    #4ADE80 measures 1.51:1. Every bg-success fill takes the
-                    paired foreground token (globals.css). */}
-                <span className="inline-flex items-center gap-1 rounded-md bg-success px-2 py-0.5 text-xs font-medium text-success-foreground">
-                  <Sparkles className="w-3 h-3" />
-                  {t('interface:home.contentStudioCta.badge')}
-                </span>
-              </span>
-              <p className="text-sm text-muted-foreground mt-1">{t('interface:home.contentStudioCta.body')}</p>
-            </div>
-            <span className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-data group-hover:translate-x-0.5 transition-transform shrink-0">
-              {t('interface:home.contentStudioCta.cta')}
-              <ArrowRight className="w-4 h-4" />
-            </span>
-          </div>
-        </Link>
+        {/* Content Studio call-to-action: MM148's one focal moment (Backlight, teal Border
+            Beam, Magic Card spotlight). */}
+        <DarkroomCtaCard />
       </div>
     </>
   );

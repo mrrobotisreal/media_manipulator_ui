@@ -22,6 +22,16 @@ const UNGATED = [
   'components/magicui/backlight.tsx',
   'components/magicui/animated-theme-toggler.tsx',
   'components/stats/jobs-completed-counter.tsx',
+  // MM148: the home page's pieces.
+  'components/magicui/magic-card.tsx',
+  'components/magicui/shine-border.tsx',
+  'components/magicui/word-rotate.tsx',
+  'components/magicui/lazy-word-rotate.tsx',
+  'components/magicui/word-rotate-sentence.tsx',
+  'components/magicui/word-rotate-frame.tsx',
+  'components/home/hero-subtitle.tsx',
+  'components/home/darkroom-cta-card.tsx',
+  'components/home/home-content.tsx',
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -48,5 +58,24 @@ describe('reduced-motion override (Mitch, 2026-11-28)', () => {
     expect(read('components/magicui/hero-video-dialog.tsx')).toMatch(/mm-motion-always/);
     const counter = read('components/stats/jobs-completed-counter.tsx');
     expect(counter.match(/mm-motion-always/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('MM148: the home page ignores Reduce motion too', () => {
+  it('the converter, the server prose and the voice showcase sit in .mm-motion-always', () => {
+    expect(read('views/file-converter-app.tsx')).toMatch(/className="mm-motion-always /);
+    expect(read('components/home/home-content.tsx')).toMatch(/className="mm-motion-always /);
+    expect(read('app/(localized)/[lang]/page.tsx')).toMatch(/className="mm-motion-always /);
+  });
+
+  it('the hover button and the shine border carry the class on their own root', () => {
+    expect(read('components/magicui/interactive-hover-button.tsx')).toMatch(/'mm-motion-always /);
+    expect(read('components/magicui/shine-border.tsx')).toMatch(/'mm-motion-always mm-shine /);
+  });
+
+  it('the shine keyframe in globals.css is not gated on reduced motion', () => {
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes mm-shine/);
+    expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-shine/);
   });
 });

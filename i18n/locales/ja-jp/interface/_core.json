@@ -134,6 +134,12 @@
     "hero": {
       "title": "無料オンラインのメディア変換・編集・文字起こし・メタデータツール",
       "subtitle": "画像・動画・音声ファイルの変換、圧縮、編集、文字起こし、要約、メタデータの確認、クリーンアップをブラウザから直接行えます。",
+      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateWords": [
+        "image",
+        "video",
+        "audio"
+      ],
       "popularLabel": "人気のツール",
       "allTools": "すべてのツール",
       "removeExif": "EXIFを削除",

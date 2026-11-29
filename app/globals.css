@@ -312,6 +312,18 @@
   animation: mm-shiny-text 8s infinite;
 }
 
+/* MM148: Magic UI shine-border (components/magicui/shine-border.tsx), the home drop zone's
+   edge while a file is dragged over it. A background-position sweep (no layout, no JS); runs
+   regardless of prefers-reduced-motion (the element carries .mm-motion-always). */
+@keyframes mm-shine {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  to { background-position: 0% 0%; }
+}
+.mm-shine {
+  animation: mm-shine var(--shine-duration, 6s) infinite linear;
+}
+
 /* MM147: Magic UI animated-theme-toggler (components/magicui/animated-theme-toggler.tsx). The
    new theme's snapshot is revealed by one Web Animations clip-path from the nav button; the
    UA crossfade is switched off so only that shape moves. Scoped to the toggler's own

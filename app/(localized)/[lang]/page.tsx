@@ -23,7 +23,7 @@ export default async function HomePage({ params }: PageParams) {
       {/* Server-rendered, so this prose is in the crawlable HTML rather than
           behind the client island above. */}
       <HomeContent locale={locale} />
-      <div className="mx-auto max-w-[1600px] px-4 pb-12">
+      <div className="mm-motion-always mx-auto max-w-[1600px] px-4 pb-12">
         <VoiceShowcaseSection locale={locale} variant="home" />
       </div>
     </>

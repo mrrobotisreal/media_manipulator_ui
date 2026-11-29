@@ -134,6 +134,12 @@
     "hero": {
       "title": "Công cụ chuyển đổi, chỉnh sửa, chép lời và siêu dữ liệu phương tiện trực tuyến miễn phí",
       "subtitle": "Chuyển đổi, nén, chỉnh sửa, chép lời, tóm tắt, kiểm tra siêu dữ liệu và dọn dẹp tệp hình ảnh, video và âm thanh ngay trên trình duyệt của bạn.",
+      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateWords": [
+        "image",
+        "video",
+        "audio"
+      ],
       "popularLabel": "Công cụ phổ biến",
       "allTools": "Tất cả công cụ",
       "removeExif": "Xóa EXIF",

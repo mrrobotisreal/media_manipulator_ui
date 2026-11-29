@@ -143,6 +143,12 @@
     "hero": {
       "title": "כלי מקוון וחינמי להמרה, עריכה, תמלול וניהול מטא-נתונים למדיה",
       "subtitle": "המירו, דחסו, ערכו, תמללו, סכמו, בדקו מטא-נתונים ונקו קובצי תמונה, וידאו ואודיו ישירות מהדפדפן.",
+      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateWords": [
+        "image",
+        "video",
+        "audio"
+      ],
       "popularLabel": "כלים פופולריים",
       "allTools": "כל הכלים",
       "removeExif": "הסרת EXIF",
