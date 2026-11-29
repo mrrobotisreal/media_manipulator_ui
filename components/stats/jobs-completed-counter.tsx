@@ -29,6 +29,8 @@ import { cn, getBaseURL } from '@/lib/utils';
 /**
  * Mitch wants this counter on the home page once the number is at least 1,000 (MM145
  * decision 8). Not placed on home yet: switching it on is a follow-up, not automatic.
+ * Both variants carry `.mm-motion-always`, so wherever it is placed (footer, /sign-up, home)
+ * the ticker and live dot animate even with "Reduce motion" on (Mitch, 2026-11-28).
  */
 export const HOME_COUNTER_MIN = 1000;
 
@@ -93,7 +95,7 @@ function LiveNumber({ value, locale, className }: { value: number; locale: strin
 function LiveDot({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" className={cn('relative inline-flex size-2 shrink-0', className)}>
-      <span className="absolute inset-0 rounded-full bg-success opacity-60 motion-safe:animate-ping" />
+      <span className="absolute inset-0 rounded-full bg-success opacity-60 animate-ping" />
       <span className="relative inline-flex size-2 rounded-full bg-success" />
     </span>
   );
@@ -118,7 +120,7 @@ export function JobsCompletedCounter({
 
   if (variant === 'footer') {
     return (
-      <p className={cn('flex items-center gap-2 text-xs text-muted-foreground', className)} data-testid="jobs-counter-footer">
+      <p className={cn('mm-motion-always flex items-center gap-2 text-xs text-muted-foreground', className)} data-testid="jobs-counter-footer">
         <LiveDot />
         <span aria-hidden="true">
           {before}
@@ -132,7 +134,7 @@ export function JobsCompletedCounter({
 
   return (
     <p
-      className={cn('inline-flex items-center gap-2.5 text-sm text-muted-foreground', className)}
+      className={cn('mm-motion-always inline-flex items-center gap-2.5 text-sm text-muted-foreground', className)}
       data-testid="jobs-counter-hero"
     >
       <LiveDot />

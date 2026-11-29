@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion, type MotionStyle, type Transition } from 'motion/react';
+import { motion, type MotionStyle, type Transition } from 'motion/react';
 
 import { cn } from '@/lib/utils';
 
@@ -14,8 +14,8 @@ import { cn } from '@/lib/utils';
  * hairline, the same idea as the processing scan-line the product already uses
  * (`dr-scan`), so it says "this one" without lighting the panel up.
  *
- * Adapted: colours default to the premium amber into coral tokens (no hex), and under
- * prefers-reduced-motion nothing renders, the panel's static amber hairline remains.
+ * Adapted: colours default to the premium amber into coral tokens (no hex). It runs
+ * regardless of prefers-reduced-motion (Mitch, 2026-11-28).
  */
 interface BorderBeamProps {
   size?: number;
@@ -44,8 +44,6 @@ export const BorderBeam = ({
   initialOffset = 0,
   borderWidth = 1,
 }: BorderBeamProps) => {
-  const reduced = useReducedMotion();
-  if (reduced) return null;
   return (
     <div
       aria-hidden="true"

@@ -257,8 +257,15 @@
   }
 
   /* One global reduced-motion guard replaces 57 ungated animations. */
+  /* `.mm-motion-always` opts a subtree out (Mitch, 2026-11-28, same reasoning as the logo
+     morph in aperture-motion.tsx): most people turn macOS "Reduce motion" on for window
+     switching, not for the web. Used by the /sign-up page and the jobs counter. */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    /* Pseudo-elements cannot sit inside :not(), so the exemption is on the originating
+       element: `X:not(...)::before` skips the ::before of every exempt element. */
+    :where(*):not(.mm-motion-always, .mm-motion-always *),
+    :where(*):not(.mm-motion-always, .mm-motion-always *)::before,
+    :where(*):not(.mm-motion-always, .mm-motion-always *)::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -286,17 +293,14 @@
 }
 
 /* MM145: Magic UI animated-shiny-text, the /sign-up kicker. A narrow foreground band
-   sweeps across the teal text, then rests (90% of the cycle is still). The global
-   reduced-motion guard above stops it. */
+   sweeps across the teal text, then rests (90% of the cycle is still). Runs regardless of
+   prefers-reduced-motion (Mitch, 2026-11-28; the page root carries .mm-motion-always). */
 @keyframes mm-shiny-text {
   0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
   30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
 }
 .mm-shiny-text {
   animation: mm-shiny-text 8s infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mm-shiny-text { animation: none; }
 }
 
 /* Indeterminate: a 30%-wide segment crossing the track and back.

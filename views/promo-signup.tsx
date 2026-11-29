@@ -336,7 +336,9 @@ function FinalBand({ t, data }: { t: T; data: TiersResponse | null }) {
 export function PromoSignupView({ data }: { data: TiersResponse | null }) {
   const t = getServerT('interface', LOCALE);
   return (
-    <div className="container mx-auto max-w-[1100px] px-4">
+    // mm-motion-always: every animation on this page runs even with "Reduce motion" on
+    // (Mitch, 2026-11-28); see app/globals.css.
+    <div className="mm-motion-always container mx-auto max-w-[1100px] px-4">
       <PromoTracker />
 
       <section aria-labelledby="promo-headline" className="pt-8 pb-10 sm:pt-14 sm:pb-12">

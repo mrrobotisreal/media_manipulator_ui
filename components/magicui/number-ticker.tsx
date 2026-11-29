@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
-import { useInView, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { useInView, useMotionValue, useSpring } from 'motion/react';
 
 import { formatCount } from '@/lib/formatCount';
 import { cn } from '@/lib/utils';
@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
  *    from zero again.
  *  - The first render shows the real value (server HTML and no-JS included), never a 0.
  *    `animateFrom` opts into an entrance count-up from a lower number once in view.
- *  - prefers-reduced-motion: no spring, the text jumps straight to the value.
+ *  - Springs regardless of prefers-reduced-motion (Mitch, 2026-11-28).
  *  - Formatting follows the page locale through Intl.NumberFormat.
  *  - Colour comes from the parent (no text-black / dark:text-white literals).
  */
@@ -38,7 +38,6 @@ export function NumberTicker({
   ...props
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduced = useReducedMotion();
   const motionValue = useMotionValue(animateFrom ?? value);
   const springValue = useSpring(motionValue, { damping: 60, stiffness: 100 });
   const isInView = useInView(ref, { once: true, margin: '0px' });
@@ -46,13 +45,8 @@ export function NumberTicker({
   // Every new value (and the first time in view) moves the spring from wherever it is.
   useEffect(() => {
     if (!isInView) return;
-    if (reduced) {
-      motionValue.jump(value);
-      springValue.jump(value);
-      return;
-    }
     motionValue.set(value);
-  }, [motionValue, springValue, isInView, value, reduced]);
+  }, [motionValue, isInView, value]);
 
   useEffect(
     () =>
@@ -62,12 +56,12 @@ export function NumberTicker({
     [springValue, decimalPlaces, locale],
   );
 
-  // Reduced motion, or an update while off screen: the DOM text follows the value directly.
+  // An update while off screen: the DOM text follows the value directly.
   useEffect(() => {
-    if ((reduced || !isInView) && ref.current) {
+    if (!isInView && ref.current) {
       ref.current.textContent = formatCount(value, locale, decimalPlaces);
     }
-  }, [reduced, isInView, value, locale, decimalPlaces]);
+  }, [isInView, value, locale, decimalPlaces]);
 
   return (
     <span ref={ref} className={cn('inline-block tabular-nums', className)} {...props}>

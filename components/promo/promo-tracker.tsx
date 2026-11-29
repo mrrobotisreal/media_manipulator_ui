@@ -13,7 +13,7 @@ import { promoAttribution } from './promo-attribution';
  * /sign-up's mount-time work (MM145): `promo_page_viewed` once, from the resolved landing
  * touch, and the one celebration the page has.
  *
- * Confetti fires once, never under reduced motion, when either:
+ * Confetti fires once (regardless of reduced motion, (Mitch, 2026-11-28)), when either:
  *   - a visitor creates an account WHILE on this page (signed out at mount, then a user
  *     whose Firebase creation time is within the last two minutes; a returning user who
  *     signs in does not count), or

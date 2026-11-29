@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { XIcon } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 
 import { cn } from '@/lib/utils';
 
@@ -27,8 +27,8 @@ import { cn } from '@/lib/utils';
  *    pause; that is gone: the backdrop closes on pointer click only.
  *  - The video pauses the moment the dialog starts closing (the exit animation is ~300 ms
  *    and the sound must not run under it).
- *  - `top-in-bottom-out` (Mitch's choice): slides in from above, leaves downward. Under
- *    prefers-reduced-motion it becomes a plain fade with no travel.
+ *  - `top-in-bottom-out` (Mitch's choice): slides in from above, leaves downward.
+ *    Runs regardless of prefers-reduced-motion (Mitch, 2026-11-28: macOS "Reduce motion" is mostly on for window switching, not the web).
  *  - Colours: Darkroom tokens. The scrim is surface-0 at 85% (the registry's black/50 plus
  *    backdrop blur was glass for its own sake), the frame is the edge-strong hairline at
  *    the panel radius.
@@ -94,8 +94,7 @@ export function HeroVideoDialog({
   animationStyle = 'top-in-bottom-out',
   returnFocusTo,
 }: HeroVideoDialogProps) {
-  const reduced = useReducedMotion();
-  const selected = animationVariants[reduced ? 'fade' : animationStyle];
+  const selected = animationVariants[animationStyle];
   const dialogRef = React.useRef<HTMLDivElement>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -179,15 +178,15 @@ export function HeroVideoDialog({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduced ? 0 : 0.2 }}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-surface-0/85 px-4"
+          transition={{ duration: 0.2 }}
+          className="mm-motion-always fixed inset-0 z-[60] flex items-center justify-center bg-surface-0/85 px-4"
           onClick={(event) => {
             if (event.target === event.currentTarget) close();
           }}
         >
           <motion.div
             {...selected}
-            transition={reduced ? { duration: 0.15 } : { type: 'spring', damping: 30, stiffness: 300 }}
+            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
             className="relative w-full max-w-5xl"
           >
             <div className="mb-3 flex justify-end">
