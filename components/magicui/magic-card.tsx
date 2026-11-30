@@ -23,17 +23,31 @@ import { cn } from '@/lib/utils';
  *    so there is one interactive element, not a link inside a div.
  *  - The gradient layers are aria-hidden and pointer-events-none. Runs regardless of
  *    reduced motion (it follows the pointer; nothing animates on its own).
+ *  - MM155: `tone` and `strength` (the /tools catalog's ~95 tool cards use a quiet coral
+ *    spotlight). Both are CSS variables (`--mc-color`, `--mc-wash`, `--mc-edge`), so the
+ *    gradient classes are the same strings on every card. The defaults (teal, 10% wash, full
+ *    edge) are the home and /tools Darkroom card's look, unchanged.
  */
 export interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
   asChild?: boolean;
   /** Spotlight diameter in px. */
   gradientSize?: number;
+  /** Spotlight colour: teal (--accent-data, default) or coral (--accent-primary). */
+  tone?: 'data' | 'primary';
+  /** `quiet` halves the wash and the edge, for a grid of many cards. */
+  strength?: 'default' | 'quiet';
 }
+
+const TONE = { data: 'var(--accent-data)', primary: 'var(--accent-primary)' } as const;
+const STRENGTH = {
+  default: { wash: '10%', edge: '100%' },
+  quiet: { wash: '7%', edge: '55%' },
+} as const;
 
 const CENTER = '50%';
 
 export const MagicCard = React.forwardRef<HTMLDivElement, MagicCardProps>(
-  ({ asChild, gradientSize = 260, className, style, children, onPointerMove, onPointerLeave, ...props }, ref) => {
+  ({ asChild, gradientSize = 260, tone = 'data', strength = 'default', className, style, children, onPointerMove, onPointerLeave, ...props }, ref) => {
     const Comp = asChild ? Slot : 'div';
     const move = React.useCallback(
       (e: React.PointerEvent<HTMLDivElement>) => {
@@ -58,7 +72,17 @@ export const MagicCard = React.forwardRef<HTMLDivElement, MagicCardProps>(
       <Comp
         ref={ref}
         className={cn('group/magic relative isolate overflow-hidden', className)}
-        style={{ '--mc-x': CENTER, '--mc-y': CENTER, '--mc-size': `${gradientSize}px`, ...style } as React.CSSProperties}
+        style={
+          {
+            '--mc-x': CENTER,
+            '--mc-y': CENTER,
+            '--mc-size': `${gradientSize}px`,
+            '--mc-color': TONE[tone],
+            '--mc-wash': STRENGTH[strength].wash,
+            '--mc-edge': STRENGTH[strength].edge,
+            ...style,
+          } as React.CSSProperties
+        }
         onPointerMove={move}
         onPointerLeave={leave}
         {...props}
@@ -68,7 +92,7 @@ export const MagicCard = React.forwardRef<HTMLDivElement, MagicCardProps>(
           data-magic-card-spotlight=""
           className={cn(
             'pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0',
-            'bg-[radial-gradient(var(--mc-size)_circle_at_var(--mc-x)_var(--mc-y),color-mix(in_oklab,var(--accent-data)_10%,transparent),transparent_100%)]',
+            'bg-[radial-gradient(var(--mc-size)_circle_at_var(--mc-x)_var(--mc-y),color-mix(in_oklab,var(--mc-color)_var(--mc-wash),transparent),transparent_100%)]',
             'transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/magic:opacity-100 group-focus-visible/magic:opacity-100',
           )}
         />
@@ -78,7 +102,7 @@ export const MagicCard = React.forwardRef<HTMLDivElement, MagicCardProps>(
           className={cn(
             'pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent opacity-0',
             'mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]',
-            'bg-[radial-gradient(calc(var(--mc-size)*0.8)_circle_at_var(--mc-x)_var(--mc-y),var(--accent-data),transparent_100%)] [background-clip:border-box] [background-origin:border-box]',
+            'bg-[radial-gradient(calc(var(--mc-size)*0.8)_circle_at_var(--mc-x)_var(--mc-y),color-mix(in_oklab,var(--mc-color)_var(--mc-edge),transparent),transparent_100%)] [background-clip:border-box] [background-origin:border-box]',
             'transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/magic:opacity-100 group-focus-visible/magic:opacity-100',
           )}
         />

@@ -1,6 +1,6 @@
 /**
  * MM145 decision 10: `motion` and `canvas-confetti` never reach a first load (MM147: /pricing
- * and the nav theme toggler too; MM148: the home page). The Magic UI
+ * and the nav theme toggler too; MM148: the home page; MM155: /tools). The Magic UI
  * modules that use them are reached only through next/dynamic or import(), never a static
  * import, from the page, its islands and the site footer.
  */
@@ -59,6 +59,11 @@ const FIRST_LOAD = [
   'components/magicui/word-rotate-sentence.tsx',
   'components/magicui/word-rotate-frame.tsx',
   'components/magicui/use-after-idle.ts',
+  // MM155: /tools, its catalog and the shared featured-editor card (home + /tools).
+  'app/(localized)/[lang]/tools/page.tsx',
+  'components/featured-editor-card.tsx',
+  'components/tools/tool-catalog.tsx',
+  'components/tools/catalog-count.tsx',
 ];
 
 describe('MM145: motion stays out of the first load', () => {
@@ -76,14 +81,32 @@ describe('MM148: the home page loads motion only after idle', () => {
   });
 
   it('the Darkroom card mounts the Border Beam lazily and only after idle', () => {
-    const src = read('components/home/darkroom-cta-card.tsx');
+    // MM155: the card's layers live in the shared FeaturedEditorCard (home + /tools).
+    expect(staticImports(read('components/home/darkroom-cta-card.tsx'))).toContain('@/components/featured-editor-card');
+    const src = read('components/featured-editor-card.tsx');
     expect(staticImports(src)).toContain('@/components/promo/lazy-border-beam');
-    expect(src).toMatch(/\{idle \? \(\s*<LazyBorderBeam/);
+    expect(src).toMatch(/\{focal && idle \? \(\s*<LazyBorderBeam/);
   });
 
   it('Magic Card and Shine Border need no animation library at all', () => {
     for (const file of ['components/magicui/magic-card.tsx', 'components/magicui/shine-border.tsx']) {
       expect(read(file)).not.toMatch(/from ['"]motion/);
     }
+  });
+});
+
+describe('MM155: /tools loads motion only after idle', () => {
+  it('the /tools Darkroom card is the shared focal card; Motion and Aperture are quiet (no beam)', () => {
+    const page = read('app/(localized)/[lang]/tools/page.tsx');
+    expect(staticImports(page)).toContain('@/components/featured-editor-card');
+    expect(page.match(/variant="focal"/g)?.length).toBe(1);
+    expect(page.match(/variant="quiet"/g)?.length).toBe(2);
+  });
+
+  it('the result-count NumberTicker is a next/dynamic chunk fetched behind the idle gate', () => {
+    const src = read('components/tools/catalog-count.tsx');
+    expect(src).toMatch(/dynamic\(\(\) => import\('@\/components\/magicui\/number-ticker'\)/);
+    expect(src).toMatch(/useAfterIdle\(\)/);
+    expect(src).toMatch(/if \(!idle/);
   });
 });

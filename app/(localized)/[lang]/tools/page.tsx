@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Aperture, Clapperboard, Shield, Sparkles, Spline, ArrowRight } from 'lucide-react';
+import { Aperture, Clapperboard, Shield, Spline } from 'lucide-react';
 import { buildMetadata } from '@/lib/metadata';
 import { JsonLd } from '@/components/seo/json-ld';
 import type { ToolPageContent } from '@/content/toolPages';
@@ -8,6 +7,8 @@ import { getLocalizedToolPages } from '@/i18n/toolPageContent';
 import { REVIEW_CATALOG_SLUGS, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
 import { isSeoFullIndex } from '@/lib/seoFlags';
 import { Panel } from '@/components/darkroom/panel';
+import { FeaturedEditorCard } from '@/components/featured-editor-card';
+import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
 import ToolCatalog, { type ToolCatalogLabels } from '@/components/tools/tool-catalog';
 import { buildCatalogTools } from '@/components/tools/tool-catalog-data';
 import { resolveLangParam } from '@/lib/i18n/routeLocale';
@@ -106,7 +107,8 @@ export default async function ToolsIndexPage({ params }: PageParams) {
   return (
     <>
       <JsonLd path="/tools" />
-      <div className="max-w-6xl mx-auto my-2 px-4">
+      {/* MM155 decision 9: the page's animations run regardless of OS "Reduce motion". */}
+      <div className="mm-motion-always max-w-6xl mx-auto my-2 px-4">
         <Panel level="1">
             <header className="mb-6">
               <h1 className="text-3xl md:text-4xl font-bold text-card-foreground">
@@ -117,101 +119,63 @@ export default async function ToolsIndexPage({ params }: PageParams) {
               </p>
             </header>
 
-            {/* Featured: Content Studio */}
+            {/* Featured editors (MM155 decisions 2-3). Darkroom is the page's one focal
+                moment: Backlight halo, a lazy teal Border Beam after idle and the Magic Card
+                spotlight, the home card's treatment. Motion and Aperture get the spotlight and
+                a teal hairline on hover/focus only, so nothing else moves at rest. The beam and
+                the hairline replace the old border-l-2 rail (banned by the design floor). */}
             {contentStudio && (
-              <Link
+              <FeaturedEditorCard
+                variant="focal"
+                testId="tools-featured-darkroom"
+                className="mb-8"
                 href={localizeHref('/tools/content-studio', locale)}
-                className="group mb-8 block rounded-lg border border-edge border-l-2 border-l-data bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:shadow-[var(--glow-data)] sm:p-6"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="shrink-0 rounded-lg bg-data/10 p-3">
-                    <Clapperboard className="w-7 h-7 text-data" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-lg font-semibold text-card-foreground">
-                        {contentStudio.name}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-data px-2 py-0.5 text-xs font-medium text-data-foreground">
-                        <Sparkles className="w-3 h-3" />
-                        {t('toolsIndex.multiTrackEditor')}
-                      </span>
-                    </span>
-                    <p className="mt-1 text-sm text-muted-foreground">{contentStudio.tagline}</p>
-                  </div>
-                  <span className="hidden shrink-0 items-center gap-1 text-sm font-medium text-data group-hover:translate-x-0.5 transition-transform sm:inline-flex">
-                    {t('toolsIndex.open')} <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
+                icon={<Clapperboard aria-hidden="true" className="h-7 w-7 text-data" />}
+                title={contentStudio.name}
+                badge={t('toolsIndex.multiTrackEditor')}
+                body={contentStudio.tagline}
+                cta={t('toolsIndex.open')}
+              />
             )}
 
             {/* Featured: Motion (MM48) */}
             {motion && (
-              <Link
+              <FeaturedEditorCard
+                variant="quiet"
+                linkTestId="tools-featured-motion"
+                className="mb-8"
                 href={localizeHref('/tools/motion', locale)}
-                data-testid="tools-featured-motion"
-                className="group mb-8 block rounded-lg border border-edge border-l-2 border-l-data bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:shadow-[var(--glow-data)] sm:p-6"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="shrink-0 rounded-lg bg-data/10 p-3">
-                    <Spline className="w-7 h-7 text-data" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-lg font-semibold text-card-foreground">
-                        {motion.name}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-data px-2 py-0.5 text-xs font-medium text-data-foreground">
-                        <Sparkles className="w-3 h-3" />
-                        {t('toolsIndex.svgAnimationEditor')}
-                      </span>
-                    </span>
-                    <p className="mt-1 text-sm text-muted-foreground">{motion.tagline}</p>
-                  </div>
-                  <span className="hidden shrink-0 items-center gap-1 text-sm font-medium text-data group-hover:translate-x-0.5 transition-transform sm:inline-flex">
-                    {t('toolsIndex.open')} <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
+                icon={<Spline aria-hidden="true" className="h-7 w-7 text-data" />}
+                title={motion.name}
+                badge={t('toolsIndex.svgAnimationEditor')}
+                body={motion.tagline}
+                cta={t('toolsIndex.open')}
+              />
             )}
 
             {/* Featured: Aperture (MM100) */}
             {aperture && (
-              <Link
+              <FeaturedEditorCard
+                variant="quiet"
+                linkTestId="tools-featured-aperture"
+                className="mb-8"
                 href={localizeHref('/tools/aperture', locale)}
-                data-testid="tools-featured-aperture"
-                className="group mb-8 block rounded-lg border border-edge border-l-2 border-l-data bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:shadow-[var(--glow-data)] sm:p-6"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="shrink-0 rounded-lg bg-data/10 p-3">
-                    <Aperture className="w-7 h-7 text-data" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-lg font-semibold text-card-foreground">
-                        {aperture.name}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-data px-2 py-0.5 text-xs font-medium text-data-foreground">
-                        <Sparkles className="w-3 h-3" />
-                        {t('toolsIndex.photoEditor')}
-                      </span>
-                    </span>
-                    <p className="mt-1 text-sm text-muted-foreground">{aperture.tagline}</p>
-                  </div>
-                  <span className="hidden shrink-0 items-center gap-1 text-sm font-medium text-data group-hover:translate-x-0.5 transition-transform sm:inline-flex">
-                    {t('toolsIndex.open')} <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
+                icon={<Aperture aria-hidden="true" className="h-7 w-7 text-data" />}
+                title={aperture.name}
+                badge={t('toolsIndex.photoEditor')}
+                body={aperture.tagline}
+                cta={t('toolsIndex.open')}
+              />
             )}
 
             {/* The catalog: search, category tabs, every tool grouped. */}
             <ToolCatalog tools={catalogTools} labels={catalogLabels} />
 
-            {/* Privacy / file-handling */}
+            {/* Privacy / file-handling. MM155 decision 6: no animation; the MM147 raised
+                surface instead of a coral wash, so coral stays with the active tab and the
+                primary link. */}
             <section
-              className="my-8 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/10 p-4"
+              className="my-8 flex items-start gap-3 rounded-lg border border-edge bg-surface-raised p-4 shadow-[inset_0_1px_0_var(--edge-highlight),var(--shadow-raised)]"
               aria-label={t('toolsIndex.privacyAriaLabel')}
             >
               <Shield className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
@@ -231,22 +195,23 @@ export default async function ToolsIndexPage({ params }: PageParams) {
               <p className="text-sm text-muted-foreground mb-3">
                 {t('toolsIndex.newHereBody')}
               </p>
+              {/* MM155 decision 5: the MM148 Interactive Hover links. */}
               <div className="flex flex-wrap gap-2 text-sm">
-                <Link href={localizeHref('/tutorials', locale)} className="rounded-lg bg-primary px-3 py-2 text-primary-foreground transition-colors hover:bg-[var(--accent-primary-hover)]">
+                <InteractiveHoverLink tone="primary" href={localizeHref('/tutorials', locale)}>
                   {t('toolsIndex.browseAllTutorials')}
-                </Link>
-                <Link href={localizeHref('/tutorials/content-studio', locale)} className="rounded-lg border border-border bg-card px-3 py-2 text-card-foreground transition-colors hover:bg-muted">
+                </InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials/content-studio', locale)}>
                   {t('toolsIndex.darkroomTutorial')}
-                </Link>
-                <Link href={localizeHref('/tutorials/motion', locale)} className="rounded-lg border border-border bg-card px-3 py-2 text-card-foreground transition-colors hover:bg-muted">
+                </InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials/motion', locale)}>
                   {t('toolsIndex.motionTutorial')}
-                </Link>
-                <Link href={localizeHref('/tutorials/aperture', locale)} className="rounded-lg border border-border bg-card px-3 py-2 text-card-foreground transition-colors hover:bg-muted">
-                  {t('toolsIndex.apertureTutorial')}
-                </Link>
-                <Link href={localizeHref('/how-it-works', locale)} className="rounded-lg border border-border bg-card px-3 py-2 text-card-foreground transition-colors hover:bg-muted">
+                </InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials/aperture', locale)}>
+                  {t('toolsIndex.apertureTutorial', { values: { brand: PHOTO_BRAND } })}
+                </InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/how-it-works', locale)}>
                   {t('toolsIndex.howItWorks')}
-                </Link>
+                </InteractiveHoverLink>
               </div>
             </section>
 
