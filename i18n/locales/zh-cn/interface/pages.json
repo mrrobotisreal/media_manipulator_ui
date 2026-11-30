@@ -2735,6 +2735,13 @@
     "languageLabel": "演示语言",
     "languageHint": "两个场景会一起切换。",
     "useVoice": "在ElevenLabs上使用{{name}}",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "旁白",
       "characters": "角色"

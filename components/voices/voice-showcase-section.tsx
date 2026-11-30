@@ -26,6 +26,13 @@ export function voiceShowcaseCopy(t: T): VoiceShowcaseCopy {
     languageLabel: t('interface:voices.languageLabel'),
     languageHint: t('interface:voices.languageHint'),
     voices,
+    player: {
+      play: t('interface:voices.player.play'),
+      pause: t('interface:voices.player.pause'),
+      seek: t('interface:voices.player.seek'),
+      position: t('interface:voices.player.position'),
+      onAir: t('interface:voices.player.onAir'),
+    },
   };
 }
 

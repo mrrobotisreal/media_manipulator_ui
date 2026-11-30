@@ -2735,6 +2735,13 @@
     "languageLabel": "Ngôn ngữ demo",
     "languageHint": "Cả hai cảnh chuyển cùng lúc.",
     "useVoice": "Dùng {{name}} trên ElevenLabs",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "Thuyết minh",
       "characters": "Nhân vật"
