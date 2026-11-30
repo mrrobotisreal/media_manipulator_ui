@@ -59,8 +59,39 @@ jobs:
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
-  ff:
+  # Production goes first (Mitch, 2026-11-30). On 1d6a299 the 16 mirror branches were
+  # fast-forwarded ~12 s after the push to main, before Vercel had registered main's own
+  # Production build. Vercel then built every branch at that SHA as a Preview and never
+  # created the Production deployment. This job holds the mirror pushes and Preview
+  # requests until GitHub shows a Vercel Production deployment for this exact commit,
+  # then lets them go. On timeout it warns and continues: missing translator previews
+  # must never block anything, and a missing Production deploy is surfaced loudly.
+  wait-for-production:
     needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      deployments: read
+    steps:
+      - name: Wait for Vercel's Production deployment of ${{ github.sha }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 80); do
+            n="$(gh api "repos/${REPO}/deployments?sha=${SHA}&environment=Production" --jq 'length' || echo 0)"
+            if [ "${n}" -gt 0 ]; then
+              echo "Vercel Production deployment registered for ${SHA} after ~$(( (i - 1) * 10 ))s; releasing the mirror branches."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::No Vercel Production deployment appeared for ${SHA} within ~13 minutes. Check Vercel; continuing with the translator mirrors anyway."
+
+  ff:
+    needs: [list, wait-for-production]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
