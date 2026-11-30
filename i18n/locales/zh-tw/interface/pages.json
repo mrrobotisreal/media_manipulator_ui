@@ -2547,6 +2547,37 @@
       "deleted": "語音已刪除。",
       "deletedPending": "語音已刪除。仍有少量檔案正在背景移除。",
       "deleteFailed": "無法刪除此語音。未做任何變更；請再試一次。"
+    },
+    "review": {
+      "title": "Your review",
+      "inviteBody": "Tell other people what Media Manipulator did for you. A person reads every review before it can appear on the site.",
+      "write": "Write a review",
+      "edit": "Edit",
+      "delete": "Delete review",
+      "deleteTitle": "Delete your review?",
+      "deleteBody": "It's removed everywhere, including the homepage, within 5 minutes. You can write a new one any time.",
+      "deleteConfirm": "Delete review",
+      "cancel": "Cancel",
+      "deleted": "Review deleted",
+      "deleteFailed": "Couldn't delete your review. Try again in a moment.",
+      "loading": "Loading your review",
+      "link": {
+        "signInTitle": "Sign in to write your review",
+        "signInBody": "Reviews come from real accounts, so sign in first. The review form opens as soon as you're in.",
+        "signIn": "Sign in",
+        "verifyBody": "Verify your email address above, then open this link again to write your review.",
+        "needsJobBody": "Finish one job with any tool first. Your review will say what you used, so it needs a finished job behind it.",
+        "browseTools": "Browse tools"
+      },
+      "card": {
+        "used": "Used",
+        "siteWide": "Media Manipulator",
+        "anonymous": "Anonymous",
+        "starsOnly": "Stars only, no written review",
+        "ratingLabel": "{{n}} of 5 stars",
+        "premium": "Premium",
+        "pro": "Pro"
+      }
     }
   },
   "homeContent": {

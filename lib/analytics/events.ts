@@ -253,6 +253,17 @@ export const EVENTS = {
   PROMO_VIDEO_CLOSED: 'promo_video_closed',
   PROMO_PLAN_SELECTED: 'promo_plan_selected',
 
+  // --- Reviews: the ask and the composer (MM151, design REVIEWS.md §7) ------
+  // Client events only; the API's review row is the record of a review. Never the
+  // review text or a display name, only buckets and the attribution choice.
+  REVIEW_PROMPT_SHOWN: 'review_prompt_shown',
+  REVIEW_PROMPT_DISMISSED: 'review_prompt_dismissed',
+  REVIEW_STAR_SELECTED: 'review_star_selected',
+  REVIEW_SUBMITTED: 'review_submitted',
+  REVIEW_ABANDONED: 'review_abandoned',
+  REVIEW_DELETED: 'review_deleted',
+  REVIEW_HELP_CLICKED: 'review_help_clicked',
+
   // --- Quality --------------------------------------------------------------
   CLIENT_ERROR: 'client_error',
   WEB_VITAL: 'web_vital',
@@ -447,6 +458,15 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   promo_video_played: PRIORITY_NORMAL,
   promo_video_closed: PRIORITY_NORMAL,
   promo_plan_selected: PRIORITY_NORMAL,
+
+  // Reviews: the ask and the composer (MM151)
+  review_prompt_shown: PRIORITY_NORMAL,
+  review_prompt_dismissed: PRIORITY_NORMAL,
+  review_star_selected: PRIORITY_NORMAL,
+  review_submitted: PRIORITY_NORMAL,
+  review_abandoned: PRIORITY_NORMAL,
+  review_deleted: PRIORITY_NORMAL,
+  review_help_clicked: PRIORITY_NORMAL,
 
   // Quality
   client_error: PRIORITY_HIGH,
@@ -1578,6 +1598,60 @@ export interface PromoPlanSelectedProps {
   item?: string;
 }
 
+// --- Reviews: the ask and the composer (MM151) --------------------------------
+
+/** Where a review ask or composer lives (the API's `source` / prompt-event `surface`). */
+export type ReviewSurfaceProp = 'result' | 'studio_export' | 'photo_export' | 'vector_export' | 'account' | 'link';
+/** A star rating. */
+export type ReviewRatingProp = 1 | 2 | 3 | 4 | 5;
+
+/** MM151: the post-result review strip opened. */
+export interface ReviewPromptShownProps {
+  surface: ReviewSurfaceProp;
+  /** The lifetime ask count this show makes (1..3), from the server's state. */
+  prompt_number: number;
+  tier: 'free' | 'premium' | 'pro';
+}
+
+/** MM151: "Not now" or "Don't ask again". */
+export interface ReviewPromptDismissedProps {
+  surface: ReviewSurfaceProp;
+  action: 'not_now' | 'never';
+  prompt_number: number;
+}
+
+/** MM151: the first star chosen in a composer (once per composer open). */
+export interface ReviewStarSelectedProps {
+  surface: ReviewSurfaceProp;
+  rating: ReviewRatingProp;
+}
+
+/** MM151: PUT /api/reviews/me succeeded. Never the text or a name. */
+export interface ReviewSubmittedProps {
+  surface: ReviewSurfaceProp;
+  rating: ReviewRatingProp;
+  has_text: boolean;
+  consent_public: boolean;
+  display_mode: 'name_initial' | 'first_name' | 'anonymous';
+  chars_bucket: '0' | '1-99' | '100-249' | '250+';
+  has_tool: boolean;
+  is_edit: boolean;
+}
+
+/** MM151: a composer closed after a star, without posting. */
+export interface ReviewAbandonedProps {
+  surface: ReviewSurfaceProp;
+  rating: ReviewRatingProp;
+}
+
+/** MM151: the author deleted their review. */
+export type ReviewDeletedProps = Record<string, never>;
+
+/** MM151: the low-rating "Contact support" link. */
+export interface ReviewHelpClickedProps {
+  rating: ReviewRatingProp;
+}
+
 export interface ClientErrorProps {
   message: string;
   /** Hash of message+stack, used to dedupe an error loop down to one event. */
@@ -1757,6 +1831,14 @@ export interface EventPropsMap {
   promo_video_played: PromoVideoPlayedProps;
   promo_video_closed: PromoVideoClosedProps;
   promo_plan_selected: PromoPlanSelectedProps;
+
+  review_prompt_shown: ReviewPromptShownProps;
+  review_prompt_dismissed: ReviewPromptDismissedProps;
+  review_star_selected: ReviewStarSelectedProps;
+  review_submitted: ReviewSubmittedProps;
+  review_abandoned: ReviewAbandonedProps;
+  review_deleted: ReviewDeletedProps;
+  review_help_clicked: ReviewHelpClickedProps;
 
   client_error: ClientErrorProps;
   web_vital: WebVitalProps;
