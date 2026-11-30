@@ -37,6 +37,11 @@ const UNGATED = [
   'components/tools/tool-catalog.tsx',
   'components/tools/catalog-count.tsx',
   'app/(localized)/[lang]/tools/page.tsx',
+  // MM153: the reviews marquee.
+  'components/magicui/marquee.tsx',
+  'components/reviews/review-card.tsx',
+  'components/reviews/reviews-marquee.tsx',
+  'components/reviews/reviews-marquee-shell.tsx',
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -63,6 +68,26 @@ describe('reduced-motion override (Mitch, 2026-11-28)', () => {
     expect(read('components/magicui/hero-video-dialog.tsx')).toMatch(/mm-motion-always/);
     const counter = read('components/stats/jobs-completed-counter.tsx');
     expect(counter.match(/mm-motion-always/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('MM153: the reviews marquee ignores Reduce motion too', () => {
+  it('the section root carries .mm-motion-always', () => {
+    expect(read('components/reviews/reviews-marquee-shell.tsx')).toMatch(/'mm-motion-always /);
+  });
+
+  it('the marquee keyframes in globals.css are not gated on reduced motion', () => {
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes mm-marquee /);
+    expect(css).toMatch(/@keyframes mm-marquee-rtl /);
+    expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-marquee/);
+  });
+
+  it('it still pauses on hover, focus inside and the pause button (WCAG 2.2.2)', () => {
+    const css = read('app/globals.css');
+    expect(css).toMatch(/\.mm-marquee\[data-pause-on-hover\]:hover \.mm-marquee-track/);
+    expect(css).toMatch(/\.mm-marquee\[data-pause-on-hover\]:focus-within \.mm-marquee-track/);
+    expect(css).toMatch(/\[data-marquee-paused="true"\] \.mm-marquee-track/);
   });
 });
 

@@ -324,6 +324,36 @@
   animation: mm-shine var(--shine-duration, 6s) infinite linear;
 }
 
+/* MM153: Magic UI marquee (components/magicui/marquee.tsx), the reviews marquee. Each copy
+   moves by its own width plus the gap, so N copies laid end to end loop without a seam. RTL
+   pages lay the copies out from the right, so they run the mirrored keyframe. Transform only;
+   runs regardless of prefers-reduced-motion (the section carries .mm-motion-always), and stops
+   on hover, on focus inside, on `paused` and when an ancestor sets data-marquee-paused="true"
+   (the visible pause button, WCAG 2.2.2). */
+@keyframes mm-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+@keyframes mm-marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% + var(--gap))); }
+}
+.mm-marquee-track {
+  animation: mm-marquee var(--duration, 40s) linear infinite;
+}
+.mm-marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
+[dir="rtl"] .mm-marquee-track {
+  animation-name: mm-marquee-rtl;
+}
+.mm-marquee[data-pause-on-hover]:hover .mm-marquee-track,
+.mm-marquee[data-pause-on-hover]:focus-within .mm-marquee-track,
+.mm-marquee[data-paused="true"] .mm-marquee-track,
+[data-marquee-paused="true"] .mm-marquee-track {
+  animation-play-state: paused;
+}
+
 /* MM147: Magic UI animated-theme-toggler (components/magicui/animated-theme-toggler.tsx). The
    new theme's snapshot is revealed by one Web Animations clip-path from the nav button; the
    UA crossfade is switched off so only that shape moves. Scoped to the toggler's own

@@ -63,3 +63,18 @@ describe('MM85 home page (acceptance 5)', () => {
     expect(card).toContain("localized('/tools/content-studio')");
   });
 });
+
+describe('MM153: the reviews marquee slot', () => {
+  it('sits after How it works and before Popular tools, and is absent when the slot is empty', () => {
+    const withSlot = renderToStaticMarkup(<HomeContent locale="en-US" reviews={<section data-testid="reviews-slot" />} />);
+    const how = withSlot.indexOf('Three steps, no account');
+    const slot = withSlot.indexOf('data-testid="reviews-slot"');
+    const popular = withSlot.indexOf('Popular tools') >= 0 ? withSlot.indexOf('Popular tools') : withSlot.indexOf('href="/tools/');
+    expect(how).toBeGreaterThan(-1);
+    expect(slot).toBeGreaterThan(how);
+    expect(withSlot.lastIndexOf('<ul class="grid gap-2 sm:grid-cols-2">')).toBeGreaterThan(slot);
+    expect(popular).toBeGreaterThan(-1);
+    const without = renderToStaticMarkup(<HomeContent locale="en-US" />);
+    expect(without).not.toContain('lg:order-1 lg:col-span-2');
+  });
+});

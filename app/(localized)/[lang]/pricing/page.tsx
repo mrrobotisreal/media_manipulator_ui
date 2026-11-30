@@ -9,6 +9,7 @@ import { loadPublicTiers } from '@/lib/auth/loadTiers';
 import { getSeoOverride } from '@/lib/seoOverrides';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_ORIGIN, pricingProductLd } from '@/lib/seo';
 import { JsonLdBlocks } from '@/components/seo/json-ld';
+import { ReviewsMarquee } from '@/components/reviews/reviews-marquee';
 import { planPrices } from '@/lib/billing/price';
 
 // Metadata is written here rather than through buildMetadata(): lib/seo.ts is
@@ -85,7 +86,7 @@ export default async function Pricing({ params }: PageParams) {
   return (
     <>
       <JsonLdBlocks blocks={[product]} />
-      <PricingView data={data} locale={locale} />
+      <PricingView data={data} locale={locale} reviews={<ReviewsMarquee locale={locale} page="pricing" className="mt-14" />} />
     </>
   );
 }

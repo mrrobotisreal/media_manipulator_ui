@@ -385,7 +385,8 @@ export const PricingUnavailable: React.FC<{ locale?: string }> = ({ locale }) =>
   );
 };
 
-export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = ({ data, locale }) => {
+/** `reviews` is the MM153 reviews marquee slot from the page (nothing below 8 featured reviews). */
+export const PricingView: React.FC<{ data: TiersResponse; locale?: string; reviews?: React.ReactNode }> = ({ data, locale, reviews }) => {
   const t = getServerT('interface', locale);
   const loc = locale ?? 'en-US';
   const byTier = new Map<string, TierDescriptor>(
@@ -546,6 +547,8 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string }> = (
       <p data-testid="pricing-retention-note" className="mt-4 text-sm text-muted-foreground">
         {t('interface:pricing.retentionNote')}
       </p>
+
+      {reviews}
 
       <section className="mt-14 max-w-2xl">
         <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">

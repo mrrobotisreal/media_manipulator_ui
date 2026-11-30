@@ -48,7 +48,16 @@ export const SECURITY_HEADERS = [
 // `next.config.test.ts` checks the matching with Next's own path matcher.
 export const NON_EMBED_SOURCE = '/:path((?!embed(?:/|$)).*)';
 
+// MM153: `page.dev.tsx` files are routes under `next dev` ONLY (the local previews that render
+// test fixtures, e.g. the reviews marquee). `next build` runs with NODE_ENV=production and the
+// default extensions, so those files are never compiled into a production build or deployed.
+// `next.config.test.ts` pins this; the build check in the MM153 log greps `.next` for them.
+export const DEV_ONLY_PAGE_EXTENSION = 'dev.tsx';
+export const PAGE_EXTENSIONS =
+  process.env.NODE_ENV === 'development' ? ['tsx', 'ts', 'jsx', 'js', DEV_ONLY_PAGE_EXTENSION] : ['tsx', 'ts', 'jsx', 'js'];
+
 const nextConfig: NextConfig = {
+  pageExtensions: PAGE_EXTENSIONS,
   env: {
     NEXT_PUBLIC_DEPLOY_ROLE: DEPLOY_ROLE,
     NEXT_PUBLIC_TRANSLATOR_LOCALE: TRANSLATOR_LOCALE,

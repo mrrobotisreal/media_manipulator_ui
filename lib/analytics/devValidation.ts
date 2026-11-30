@@ -715,6 +715,16 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     })
     .strict(),
 
+  // MM153: the public reviews marquee.
+  reviews_marquee_viewed: z
+    .object({
+      page: z.enum(['home', 'sign_up', 'pricing']),
+      card_count: z.number().int().min(8),
+      rows: z.union([z.literal(1), z.literal(2)]),
+    })
+    .strict(),
+  reviews_marquee_paused: z.object({ page: z.enum(['home', 'sign_up', 'pricing']) }).strict(),
+
   // MM145: the /sign-up promo page.
   promo_page_viewed: z
     .object({

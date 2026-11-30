@@ -64,12 +64,40 @@ const FIRST_LOAD = [
   'components/featured-editor-card.tsx',
   'components/tools/tool-catalog.tsx',
   'components/tools/catalog-count.tsx',
+  // MM153: the reviews marquee on all three pages (server HTML + one small island).
+  'components/magicui/marquee.tsx',
+  'components/reviews/review-card.tsx',
+  'components/reviews/reviews-marquee.tsx',
+  'components/reviews/reviews-marquee-shell.tsx',
+  'lib/reviews/featured.ts',
+  'lib/reviews/card-copy.ts',
 ];
 
 describe('MM145: motion stays out of the first load', () => {
   it.each(FIRST_LOAD)('%s has no static import of motion, confetti or a motion component', (file) => {
     const imports = staticImports(read(file));
     expect(imports.filter((i) => HEAVY_MODULES.includes(i))).toEqual([]);
+  });
+});
+
+describe('MM153: the reviews marquee needs no animation library and no client fetch', () => {
+  it('the marquee, the card and the section are server components; only the shell is a client island', () => {
+    for (const file of ['components/magicui/marquee.tsx', 'components/reviews/review-card.tsx', 'components/reviews/reviews-marquee.tsx']) {
+      expect(read(file)).not.toMatch(/^['"]use client['"]/m);
+      expect(read(file)).not.toMatch(/from ['"]motion/);
+    }
+    expect(read('components/reviews/reviews-marquee-shell.tsx')).toMatch(/^'use client';/);
+  });
+
+  it('the client island never fetches reviews', () => {
+    const shell = read('components/reviews/reviews-marquee-shell.tsx');
+    expect(shell).not.toMatch(/fetch\(|useQuery|lib\/reviews\/featured/);
+  });
+
+  it('each page passes the marquee in from its server page.tsx', () => {
+    expect(read('app/(localized)/[lang]/page.tsx')).toMatch(/<ReviewsMarquee locale=\{locale\} page="home"/);
+    expect(read('app/(localized)/[lang]/sign-up/page.tsx')).toMatch(/<ReviewsMarquee locale="en-US" page="sign_up"/);
+    expect(read('app/(localized)/[lang]/pricing/page.tsx')).toMatch(/<ReviewsMarquee locale=\{locale\} page="pricing"/);
   });
 });
 

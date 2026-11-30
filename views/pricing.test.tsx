@@ -242,3 +242,16 @@ describe('no numeric literal for limits or prices in views/pricing.tsx (MM40 acc
     expect(source).not.toMatch(/'\$'|`\$\$\{/);
   });
 });
+
+describe('MM153: the reviews marquee slot', () => {
+  it('sits after the tier panels and the table, before the FAQ; nothing renders without it', () => {
+    const html = renderToStaticMarkup(<PricingView data={tiersFixture()} reviews={<section data-testid="reviews-slot" />} />);
+    const table = html.indexOf('data-testid="pricing-table"');
+    const slot = html.indexOf('data-testid="reviews-slot"');
+    const faq = html.indexOf('Frequently asked') >= 0 ? html.indexOf('Frequently asked') : html.indexOf('<dl class="mt-5 grid gap-5">');
+    expect(table).toBeGreaterThan(-1);
+    expect(slot).toBeGreaterThan(table);
+    expect(faq).toBeGreaterThan(slot);
+    expect(renderToStaticMarkup(<PricingView data={tiersFixture()} />)).not.toContain('reviews-slot');
+  });
+});

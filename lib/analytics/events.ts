@@ -245,6 +245,11 @@ export const EVENTS = {
   // email or message ever; the API keeps no row, the support mailbox is the record.
   CONTACT_SUBMITTED: 'contact_submitted',
 
+  // --- Reviews: the public marquee (MM153, design REVIEWS.md §4.6, §7) ---------
+  // Home, /sign-up and /pricing. Counts and the page only; never a review's text or name.
+  REVIEWS_MARQUEE_VIEWED: 'reviews_marquee_viewed',
+  REVIEWS_MARQUEE_PAUSED: 'reviews_marquee_paused',
+
   // --- Promo / merch QR (MM145) ---------------------------------------------
   // The /sign-up promo page. campaign/item come from the resolved landing touch
   // (utm_campaign / utm_content; `?m=<item>` maps to campaign 'merch').
@@ -452,6 +457,10 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
 
   // Trust (MM85)
   contact_submitted: PRIORITY_NORMAL,
+
+  // Reviews: the public marquee (MM153)
+  reviews_marquee_viewed: PRIORITY_NORMAL,
+  reviews_marquee_paused: PRIORITY_NORMAL,
 
   // Promo (MM145)
   promo_page_viewed: PRIORITY_NORMAL,
@@ -1568,6 +1577,25 @@ export interface ContactSubmittedProps {
   ok: boolean;
 }
 
+// --- Reviews: the public marquee (MM153) ----------------------------------------
+
+/** The page a reviews marquee is on. */
+export type ReviewsMarqueePageProp = 'home' | 'sign_up' | 'pricing';
+
+/** MM153: the reviews marquee was at least 50% in view (once per page view). */
+export interface ReviewsMarqueeViewedProps {
+  page: ReviewsMarqueePageProp;
+  /** Cards rendered (the real list, not the loop's copies). */
+  card_count: number;
+  /** Marquee rows: 1 for 8-15 cards, 2 from 16. */
+  rows: 1 | 2;
+}
+
+/** MM153: the marquee's pause button was pressed (to pause, not to play). */
+export interface ReviewsMarqueePausedProps {
+  page: ReviewsMarqueePageProp;
+}
+
 /** MM145: the /sign-up promo page was viewed (once per mount). */
 export interface PromoPageViewedProps {
   campaign?: string;
@@ -1826,6 +1854,9 @@ export interface EventPropsMap {
   voice_generated: VoiceGeneratedProps;
 
   contact_submitted: ContactSubmittedProps;
+
+  reviews_marquee_viewed: ReviewsMarqueeViewedProps;
+  reviews_marquee_paused: ReviewsMarqueePausedProps;
 
   promo_page_viewed: PromoPageViewedProps;
   promo_video_played: PromoVideoPlayedProps;

@@ -17,8 +17,11 @@ import { useDeleteReview, useMyReview, useReviewIdentity } from '@/lib/reviews/q
 import { asRating, clearDraft, deepLinkState, statusKey } from '@/lib/reviews/rules';
 import { cn } from '@/lib/utils';
 
-import { MyReviewPreview } from './my-review-preview';
+import { ReviewCard } from './review-card';
 import { PostedLine, RatingRow, ReviewComposer, useReviewDraft } from './review-composer';
+
+/** A site-wide review's proof line ("Used Media Manipulator"); the brand is not translated. Kept local: `lib/seo` would pull the tool registry into this client chunk. */
+const SITE_WIDE_TOOL_NAME = 'Media Manipulator';
 
 export interface AccountReviewPanelProps {
   copy: AccountCopy['review'];
@@ -93,7 +96,7 @@ function ReviewPanelBody({
   onDeepLinkDone?: () => void;
   name: string | null;
 }) {
-  const { t, formatDate } = useLocalization(['interface']);
+  const { t, language } = useLocalization(['interface']);
   const localized = useLocalizedHref();
   const remove = useDeleteReview();
   const [composing, setComposing] = React.useState(() => deepLink && !needsJob);
@@ -121,7 +124,6 @@ function ReviewPanelBody({
     }
   };
 
-  const when = review ? formatDate(review.created_at, { month: 'short', year: 'numeric' }) : '';
   const status = review ? statusKey(review) : null;
 
   return (
@@ -146,7 +148,20 @@ function ReviewPanelBody({
       ) : review ? (
         <div className="grid gap-4">
           {posted ? <PostedLine isPrivate={posted.isPrivate} /> : null}
-          <MyReviewPreview review={review} toolName={toolName} when={when} labels={copy.card} />
+          {/* The public card itself (MM153), so the author sees exactly what the marquee shows. */}
+          <ReviewCard
+            review={{ ...review, body: review.body ?? '', tier: review.tier_at_submit }}
+            toolName={toolName ?? SITE_WIDE_TOOL_NAME}
+            pageLocale={language.code}
+            labels={{
+              stars: t('reviews.card.stars'),
+              anonymous: t('reviews.card.anonymous'),
+              used: t('reviews.card.used'),
+              language: t('reviews.card.language'),
+              plan: { premium: copy.card.premium, pro: copy.card.pro },
+              emptyBody: copy.card.starsOnly,
+            }}
+          />
           <p
             data-status={status}
             className={cn('text-sm', status === 'rejected' ? 'text-destructive' : status === 'private' ? 'text-muted-foreground' : 'text-foreground')}
