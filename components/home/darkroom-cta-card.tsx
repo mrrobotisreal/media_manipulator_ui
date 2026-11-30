@@ -35,10 +35,12 @@ export function DarkroomCtaCard() {
       <Backlight
         blur={22}
         saturate={1.4}
-        className="pointer-events-none absolute inset-x-6 inset-y-3 -z-10 opacity-60 transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/dr:opacity-100 group-focus-within/dr:opacity-100"
+        className="pointer-events-none absolute inset-x-6 inset-y-3 -z-10 opacity-60 transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/dr:opacity-100 group-focus-within/dr:opacity-100 light:opacity-80"
         contentClassName="size-full"
       >
-        <div aria-hidden="true" className="size-full rounded-lg bg-[color-mix(in_oklab,var(--accent-data)_45%,transparent)]" />
+        {/* Light mode: a stronger plate and resting opacity, since a teal halo on a near-white page
+            reads much fainter than on the dark surface (Mitch, 2026-11-29). */}
+        <div aria-hidden="true" className="size-full rounded-lg bg-[color-mix(in_oklab,var(--accent-data)_45%,transparent)] light:bg-[color-mix(in_oklab,var(--accent-data)_75%,transparent)]" />
       </Backlight>
       <MagicCard asChild gradientSize={280} className="rounded-lg">
         <Link
