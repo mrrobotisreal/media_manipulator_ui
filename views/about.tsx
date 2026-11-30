@@ -1,7 +1,9 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { FounderAvatar } from '@/components/about/founder-avatar';
 import { Panel } from '@/components/darkroom/panel';
+import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
+import { MagicCard } from '@/components/magicui/magic-card';
 import RelatedLinks from '@/components/related-links';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
@@ -15,6 +17,22 @@ const RELATED_LINK_HREFS: Record<typeof RELATED_LINK_KEYS[number], string> = {
   tutorials: '/tutorials',
   howItWorks: '/how-it-works',
 };
+
+/**
+ * MM156 (Magic UI, same rules as MM148/MM155): the founder photo is the one focal moment
+ * (FounderAvatar: Backlight from the photo's own colours + a slow lazy coral Border Beam),
+ * the section cards get a quiet coral spotlight (`SectionCard`), and the "helpful starting
+ * points" links are interactive hover links. The root carries `.mm-motion-always`.
+ */
+function SectionCard({ children }: { children: React.ReactNode }) {
+  return (
+    <MagicCard asChild tone="primary" strength="quiet" gradientSize={260} className="rounded-md">
+      <Panel level="2" className="lg:p-6">
+        {children}
+      </Panel>
+    </MagicCard>
+  );
+}
 
 const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const t = getServerT('interface', locale);
@@ -31,7 +49,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
 
   return (
     <>
-      <div className="px-4 sm:px-6">
+      <div className="mm-motion-always px-4 sm:px-6">
         <Panel level="1" as="section" className="max-w-7xl mx-auto my-2">
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">{t('about.title')}</h1>
           <p className="text-lg text-muted-foreground mb-8">
@@ -50,7 +68,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <p className="mb-4">{t('about.whatItDoes.intro')}</p>
 
               <div className="grid md:grid-cols-3 gap-6 mt-6">
-                <Panel level="2" className="lg:p-6">
+                <SectionCard>
                   <h3 className="font-semibold mb-3 text-primary">{t('about.whatItDoes.image.title')}</h3>
                   <ul className="space-y-1 text-sm">
                     {imageItems.map((item, idx) => (
@@ -59,8 +77,8 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
                       </li>
                     ))}
                   </ul>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-3 text-data">{t('about.whatItDoes.video.title')}</h3>
                   <ul className="space-y-1 text-sm">
                     {videoItems.map((item, idx) => (
@@ -69,8 +87,8 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
                       </li>
                     ))}
                   </ul>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-3 text-premium">{t('about.whatItDoes.audio.title')}</h3>
                   <ul className="space-y-1 text-sm">
                     {audioItems.map((item, idx) => (
@@ -79,7 +97,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
                       </li>
                     ))}
                   </ul>
-                </Panel>
+                </SectionCard>
               </div>
 
               <p className="mt-6">
@@ -97,11 +115,11 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
             <section className="mb-10">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.whyChoose.title')}</h2>
               <div className="grid md:grid-cols-2 gap-6">
-                <Panel level="2" className="lg:p-6">
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.noSignup.title')}</h3>
                   <p>{t('about.whyChoose.noSignup.body')}</p>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.privacy.title')}</h3>
                   <p>
                     <ServerTrans
@@ -113,22 +131,22 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
                       }}
                     />
                   </p>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.localAi.title')}</h3>
                   <p>
                     <ServerTrans locale={locale} i18nKey="interface:about.whyChoose.localAi.body" components={{ strong: <strong /> }} />
                   </p>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.realTools.title')}</h3>
                   <p>{t('about.whyChoose.realTools.body')}</p>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.web.title')}</h3>
                   <p>{t('about.whyChoose.web.body')}</p>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.open.title')}</h3>
                   <p>
                     <ServerTrans
@@ -144,7 +162,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
                       }}
                     />
                   </p>
-                </Panel>
+                </SectionCard>
               </div>
             </section>
 
@@ -178,13 +196,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.whoBuilds.title')}</h2>
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                 <figure className="m-0 shrink-0">
-                  <Image
-                    src="/ProfilePic.webp"
-                    alt={t('about.whoBuilds.photoAlt')}
-                    width={160}
-                    height={160}
-                    className="size-32 rounded-full border border-edge object-cover sm:size-40"
-                  />
+                  <FounderAvatar alt={t('about.whoBuilds.photoAlt')} />
                   <figcaption className="mt-2 text-sm">
                     <span className="block font-medium text-card-foreground">{t('about.whoBuilds.name')}</span>
                     <span className="block">{t('about.whoBuilds.role')}</span>
@@ -215,24 +227,24 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
             <section className="mb-10">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.supportedFormats.title')}</h2>
               <div className="grid md:grid-cols-3 gap-6">
-                <Panel level="2" className="lg:p-6">
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-primary">{t('about.supportedFormats.images.title')}</h3>
                   <ul className="space-y-1 text-sm">
                     {imagesFormats.map((item, idx) => <li key={idx}>{item}</li>)}
                   </ul>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-data">{t('about.supportedFormats.videos.title')}</h3>
                   <ul className="space-y-1 text-sm">
                     {videoFormats.map((item, idx) => <li key={idx}>{item}</li>)}
                   </ul>
-                </Panel>
-                <Panel level="2" className="lg:p-6">
+                </SectionCard>
+                <SectionCard>
                   <h3 className="font-semibold mb-2 text-premium">{t('about.supportedFormats.audio.title')}</h3>
                   <ul className="space-y-1 text-sm">
                     {audioFormats.map((item, idx) => <li key={idx}>{item}</li>)}
                   </ul>
-                </Panel>
+                </SectionCard>
               </div>
               <p className="mt-4 text-sm">{t('about.supportedFormats.footnote')}</p>
             </section>
@@ -255,13 +267,13 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
                   privacy@media-manipulator.com
                 </a>
               </p>
-              <p className="mb-4">
-                {t('about.contact.helpfulStartingPoints')}{' '}
-                <Link href={localizeHref('/how-it-works', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary">{t('topNav.howItWorks')}</Link>{' · '}
-                <Link href={localizeHref('/tutorials', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary">{t('topNav.tutorials')}</Link>{' · '}
-                <Link href={localizeHref('/privacy-policy', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary">{t('topNav.privacyPolicy')}</Link>{' · '}
-                <Link href={localizeHref('/terms-of-service', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary">{t('topNav.termsOfService')}</Link>
-              </p>
+              <p className="mb-3 mt-4">{t('about.contact.helpfulStartingPoints')}</p>
+              <div className="mb-4 flex flex-wrap gap-3" data-testid="about-starting-points">
+                <InteractiveHoverLink tone="primary" href={localizeHref('/how-it-works', loc)}>{t('topNav.howItWorks')}</InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials', loc)}>{t('topNav.tutorials')}</InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/privacy-policy', loc)}>{t('topNav.privacyPolicy')}</InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/terms-of-service', loc)}>{t('topNav.termsOfService')}</InteractiveHoverLink>
+              </div>
             </section>
 
             <RelatedLinks

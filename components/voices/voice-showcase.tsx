@@ -4,6 +4,7 @@ import * as React from 'react';
 import { ExternalLink } from 'lucide-react';
 
 import { analytics, EVENTS } from '@/lib/analytics';
+import { MagicCard } from '@/components/magicui/magic-card';
 import { VOICE_DEMO_LANGUAGES, VOICES, type Voice } from '@/content/voices';
 import { cn } from '@/lib/utils';
 
@@ -18,6 +19,10 @@ import { cn } from '@/lib/utils';
  * `placement` names the surface (`voices_page`, `home`, `darkroom`) so plays
  * and click-throughs can be compared by surface. Audio is `preload="none"`:
  * nothing downloads until someone presses play.
+ *
+ * MM156: `spotlight` (the /voices page only) wraps each card in a quiet coral Magic Card
+ * spotlight on hover and on keyboard focus inside the card. Decoration only: the player,
+ * its handlers and its analytics are the same with or without it.
  *
  * Analytics:
  *   feature_used { feature: 'voice_demo', action: 'play',     value: { voice, lang, placement } }
@@ -52,6 +57,7 @@ function VoiceCard({
   langLabel,
   placement,
   compact,
+  spotlight,
 }: {
   voice: Voice;
   copy: VoiceCopy;
@@ -59,6 +65,7 @@ function VoiceCard({
   langLabel: string;
   placement: VoicePlacement;
   compact: boolean;
+  spotlight: boolean;
 }) {
   const ref = React.useRef<HTMLAudioElement>(null);
   const reported = React.useRef(new Set<string>());
@@ -78,7 +85,7 @@ function VoiceCard({
 
   const value = { voice: voice.id, lang: rendition.lang, placement };
 
-  return (
+  const card = (
     <figure className="flex h-full flex-col gap-3 rounded-md border border-edge bg-surface-2/40 p-4">
       <figcaption className="space-y-1">
         <span className="flex flex-wrap items-baseline gap-x-2">
@@ -136,6 +143,15 @@ function VoiceCard({
       </a>
     </figure>
   );
+
+  if (!spotlight) return card;
+  // A wrapper, not asChild: the spotlight layers would land before <figcaption>, which must
+  // be the figure's first or last child.
+  return (
+    <MagicCard tone="primary" strength="quiet" gradientSize={240} className="h-full rounded-md">
+      {card}
+    </MagicCard>
+  );
 }
 
 export function VoiceShowcase({
@@ -143,6 +159,7 @@ export function VoiceShowcase({
   placement,
   defaultLang = VOICE_DEMO_LANGUAGES[0].code,
   compact = false,
+  spotlight = false,
   className,
 }: {
   copy: VoiceShowcaseCopy;
@@ -150,6 +167,8 @@ export function VoiceShowcase({
   defaultLang?: string;
   /** Hide the longer descriptions, for panels on busier pages. */
   compact?: boolean;
+  /** MM156: a quiet coral spotlight on each voice card (the /voices page). */
+  spotlight?: boolean;
   className?: string;
 }) {
   const [lang, setLang] = React.useState(defaultLang);
@@ -193,6 +212,7 @@ export function VoiceShowcase({
             langLabel={current.label}
             placement={placement}
             compact={compact}
+            spotlight={spotlight}
           />
         ))}
       </div>

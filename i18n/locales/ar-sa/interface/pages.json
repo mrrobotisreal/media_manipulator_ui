@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "أنتج جملة على ElevenLabs، ونزّلها، وأفلت الصوت في حاوية وسائط Darkroom لوضعه تحت تعديلك.",
     "sumrak": "تسرد هذه الأصوات أيضًا القصص في Сумрак، تطبيق تعلّم الروسية الذي بنيته. <linkSumrak>اقرأ عنه على winapps.io</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "الأصوات",
       "title": "استمع إلى الصوت وراء Media Manipulator",

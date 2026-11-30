@@ -42,6 +42,12 @@ const UNGATED = [
   'components/reviews/review-card.tsx',
   'components/reviews/reviews-marquee.tsx',
   'components/reviews/reviews-marquee-shell.tsx',
+  // MM156: /voices and /about.
+  'views/voices.tsx',
+  'components/voices/voice-showcase.tsx',
+  'components/voices/voice-showcase-frame.tsx',
+  'views/about.tsx',
+  'components/about/founder-avatar.tsx',
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -113,5 +119,12 @@ describe('MM148: the home page ignores Reduce motion too', () => {
 describe('MM155: /tools ignores Reduce motion too', () => {
   it('the page root sits in .mm-motion-always', () => {
     expect(read('app/(localized)/[lang]/tools/page.tsx')).toMatch(/className="mm-motion-always /);
+  });
+});
+
+describe('MM156: /voices and /about ignore Reduce motion too', () => {
+  it('each page root sits in .mm-motion-always', () => {
+    expect(read('views/voices.tsx')).toMatch(/className="mm-motion-always /);
+    expect(read('views/about.tsx')).toMatch(/className="mm-motion-always /);
   });
 });

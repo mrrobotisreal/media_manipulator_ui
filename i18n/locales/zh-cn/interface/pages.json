@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "在ElevenLabs上渲染一句台词，下载后将音频拖入Darkroom的媒体库，放在你的剪辑之下。",
     "sumrak": "它们还为我开发的俄语学习应用Сумрак中的故事配音。<linkSumrak>在winapps.io上了解更多</linkSumrak>。",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "声音",
       "title": "听听Media Manipulator背后的声音",
