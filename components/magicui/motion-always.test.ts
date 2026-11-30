@@ -51,6 +51,10 @@ const UNGATED = [
   // MM158: the backlit radio voice player.
   'components/voices/radio-player.tsx',
   'components/voices/lightning-waveform.tsx',
+  // MM157: /how-it-works and its journey beams.
+  'views/how-it-works.tsx',
+  'components/magicui/animated-beam.tsx',
+  'components/how-it-works/journey-beams.tsx',
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -142,5 +146,17 @@ describe('MM158: the radio voice player ignores Reduce motion too', () => {
     const css = read('app/globals.css');
     expect(css).toMatch(/@keyframes mm-radio-lamp /);
     expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-radio/);
+  });
+});
+
+describe('MM157: /how-it-works ignores Reduce motion too', () => {
+  it('the page root sits in .mm-motion-always', () => {
+    expect(read('views/how-it-works.tsx')).toMatch(/className="mm-motion-always /);
+  });
+
+  it('the journey node lamp keyframe is not gated on reduced motion', () => {
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes mm-journey-lamp /);
+    expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*[^}]*\.mm-journey/);
   });
 });
