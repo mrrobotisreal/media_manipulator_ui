@@ -9,9 +9,10 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('next/font/google', () => ({
-  Inter: () => ({ variable: 'font-inter' }),
-  JetBrains_Mono: () => ({ variable: 'font-mono' }),
+// MM159: lib/fonts.ts uses next/font/local, a build-time transform with no
+// runtime outside Next; stand in a tiny font object.
+vi.mock('next/font/local', () => ({
+  default: () => ({ variable: 'font-var', className: 'font-class', style: { fontFamily: 'f' } }),
 }));
 
 const ROLE = 'NEXT_PUBLIC_DEPLOY_ROLE';

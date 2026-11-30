@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../../globals.css';
 import Providers from '@/app/providers';
 import { SITE_ORIGIN } from '@/lib/seo';
-import { inter, jetbrainsMono } from '@/lib/fonts';
+import { fontClassNames } from '@/lib/fonts';
 import { LayoutBootstrap } from '@/lib/layoutScripts';
 import {
   defaultLocale,
@@ -67,7 +67,7 @@ export default async function RootLayout({
     <html
       lang={def.code}
       dir={def.dir}
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={fontClassNames}
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col">

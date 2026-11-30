@@ -12,12 +12,17 @@
  * `modern-gif` (MM47 wrote the GIF encoder in-house).
  */
 export interface LicenseEntry {
-  /** npm package name. */
+  /** npm package name, or for a font (`kind: 'font'`) the family's slug. */
   name: string;
-  /** Exact pinned version (package.json). */
+  /** Exact pinned version (package.json), or the font's upstream release tag. */
   version: string;
   /** SPDX identifier. */
-  license: 'MIT' | 'MPL-2.0' | 'Apache-2.0' | 'BSD-3-Clause' | 'ISC';
+  license: 'MIT' | 'MPL-2.0' | 'Apache-2.0' | 'BSD-3-Clause' | 'ISC' | 'OFL-1.1';
+  /**
+   * 'font': a typeface self-hosted from `app/fonts/` (MM159), not an npm
+   * dependency, so it has no package.json pin. Absent for npm packages.
+   */
+  kind?: 'font';
   /** Copyright line exactly as in the package's licence file or source headers. */
   copyright: string;
   homepage: string;
@@ -29,13 +34,18 @@ export interface LicenseEntry {
   usedFor: string;
   /** Copied into user exports (the exporter writes the notice into the file). */
   embeddedInExports: boolean;
-  /** We never modify the package's files (MPL-2.0 file-level copyleft: mediabunny). */
-  modified: false;
+  /**
+   * We never modify a package's files (MPL-2.0 file-level copyleft: mediabunny).
+   * Only the OFL fonts are `true`: they are subset (unused glyphs removed),
+   * which the OFL allows; neither declares a Reserved Font Name.
+   */
+  modified: boolean;
   /** A licence notice the licence asks us to show (MPL-2.0 Exhibit A), verbatim. */
   notice?: string;
 }
 
 const MIT_URL = 'https://opensource.org/license/mit';
+const OFL_URL = 'https://openfontlicense.org/open-font-license-official-text/';
 
 export const MPL_EXHIBIT_A =
   'This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.';
@@ -116,5 +126,36 @@ export const LICENSES: readonly LicenseEntry[] = [
     usedFor: 'Translator workbench (translator deployments only, server side): opening translation pull requests.',
     embeddedInExports: false,
     modified: false,
+  },
+  // MM159: the site typefaces, self-hosted (no Google Fonts request at build or
+  // run time). Copyright lines are verbatim from each release's licence file,
+  // which ships next to the font files in app/fonts/.
+  {
+    name: 'inter',
+    kind: 'font',
+    version: '4.1',
+    license: 'OFL-1.1',
+    copyright: 'Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)',
+    homepage: 'https://rsms.me/inter/',
+    source: 'https://github.com/rsms/inter',
+    licenseUrl: OFL_URL,
+    usedFor: 'The site typeface (Inter variable font), served from this site and subset to the scripts our languages use.',
+    embeddedInExports: false,
+    modified: true,
+  },
+  {
+    name: 'jetbrains-mono',
+    kind: 'font',
+    // The upstream build Google Fonts serves (commit 31d1e43), kept so numbers
+    // render exactly as before MM159; see scripts/subset-fonts.sh.
+    version: '2.211',
+    license: 'OFL-1.1',
+    copyright: 'Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)',
+    homepage: 'https://www.jetbrains.com/lp/mono/',
+    source: 'https://github.com/JetBrains/JetBrainsMono',
+    licenseUrl: OFL_URL,
+    usedFor: 'The monospaced typeface for numbers and code, served from this site and subset to the scripts our languages use.',
+    embeddedInExports: false,
+    modified: true,
   },
 ];
