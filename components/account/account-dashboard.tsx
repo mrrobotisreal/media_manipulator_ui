@@ -21,6 +21,7 @@ import { analytics, EVENTS } from '@/lib/analytics';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { VerifyNotice } from '@/components/account/verify-notice';
 import { ACCOUNT_TABS, accountTabHref, parseAccountTab, type AccountTab } from '@/lib/account/tabs';
+import { AccountReviewSignIn } from '@/components/reviews/account-review-panel';
 
 /**
  * The live half of /account: URL-routed tabs (`?tab=`).
@@ -32,6 +33,8 @@ import { ACCOUNT_TABS, accountTabHref, parseAccountTab, type AccountTab } from '
 
 export interface AccountLabels extends OverviewExtras {
   copy: AccountCopy;
+  /** MM151: tool page slug -> localized name, for the "Your review" card's proof line. */
+  reviewToolNames?: Record<string, string>;
 }
 
 export const AccountDashboard: React.FC<{ labels: AccountLabels }> = ({ labels }) => {
@@ -40,6 +43,14 @@ export const AccountDashboard: React.FC<{ labels: AccountLabels }> = ({ labels }
   const searchParams = useSearchParams();
   const { dir } = useLocalization('interface');
   const tab = parseAccountTab(searchParams?.get('tab'));
+  // MM151: `/account?tab=profile&review=1` opens the review composer (design REVIEWS.md §4.4.2).
+  const reviewLink = tab === 'profile' && searchParams?.get('review') === '1';
+  const endReviewLink = React.useCallback(() => {
+    const params = new URLSearchParams(window.location.search);
+    params.delete('review');
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+  }, []);
 
   const selectTab = React.useCallback((next: AccountTab) => {
     // Rewrite only the query string, in place. usePathname() is the internal
@@ -60,6 +71,15 @@ export const AccountDashboard: React.FC<{ labels: AccountLabels }> = ({ labels }
       <Panel title={copy.usageTitle} titleAs="h2">
         <PanelLoading variant="inline" label={copy.usageTitle} />
       </Panel>
+    );
+  }
+
+  if (!auth.user && reviewLink) {
+    return (
+      <AccountReviewSignIn
+        copy={copy.review}
+        onSignIn={() => auth.openAuth({ intent: 'signin', source: 'review_link' })}
+      />
     );
   }
 
@@ -123,7 +143,7 @@ export const AccountDashboard: React.FC<{ labels: AccountLabels }> = ({ labels }
           <PrivacyTab copy={copy} uid={uid} />
         </TabsContent>
         <TabsContent value="profile">
-          <ProfileTab copy={copy} />
+          <ProfileTab copy={copy} reviewToolNames={labels.reviewToolNames} reviewLink={reviewLink} onReviewLinkDone={endReviewLink} />
         </TabsContent>
       </Tabs>
     </>

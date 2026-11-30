@@ -17,6 +17,7 @@ import {
 } from '@/lib/analytics';
 import { useLocalization } from '@/i18n/useLocalization';
 import { useAuth } from '@/lib/auth/AuthProvider';
+import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
 
 /**
  * SpecializedToolShell renders the common upload → progress → download UX
@@ -180,6 +181,8 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
   const isProcessing = isUploading || conversionJob?.status === 'processing';
   const isCompleted = conversionJob?.status === 'completed';
   const isFailed = conversionJob?.status === 'failed';
+  // MM151: a failed job closes the review ask for this page view.
+  useReviewPageGuard(isFailed);
 
   return (
     <div className="space-y-4">
@@ -273,6 +276,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
               title={previewConfig?.title}
               downloadFileName={resultFilename()}
               onRunAnother={clearFile}
+              reviewSurface="result"
             />
           )}
           {isFailed && (

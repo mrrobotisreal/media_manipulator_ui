@@ -801,5 +801,86 @@
   },
   "mediGuideButton": {
     "label": "Спросить {{brand}}, гида Media Manipulator"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "How's Media Manipulator working for you?",
+      "announce": "Optional: rate Media Manipulator",
+      "notNow": "Not now",
+      "more": "More options",
+      "neverAsk": "Don't ask again",
+      "starLabels": {
+        "1": "1 star: Poor",
+        "2": "2 stars: Fair",
+        "3": "3 stars: Good",
+        "4": "4 stars: Great",
+        "5": "5 stars: Excellent"
+      },
+      "ratingWords": {
+        "1": "Poor",
+        "2": "Fair",
+        "3": "Good",
+        "4": "Great",
+        "5": "Excellent"
+      }
+    },
+    "composer": {
+      "ratingLabel": "Your rating",
+      "promptHigh": "What did you make with it? Others will read this.",
+      "promptLow": "What should we fix?",
+      "placeholderTool": "I used {{tool}} to…",
+      "placeholder": "I used Media Manipulator to…",
+      "placeholderLowTool": "What went wrong with {{tool}}?",
+      "placeholderLow": "What went wrong?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "{{min}} to {{max}} characters, or leave it empty to post only your stars.",
+      "helpLead": "Need help with a file right now?",
+      "helpLink": "Contact support",
+      "usedLabel": "Used:",
+      "removeTool": "Review the whole site instead",
+      "siteWide": "Reviewing the whole site",
+      "restoreTool": "Mention {{tool}}",
+      "showNameAs": "Show my name as",
+      "anonymous": "Anonymous",
+      "roleLabel": "Role (optional)",
+      "rolePlaceholder": "e.g. Wedding videographer",
+      "consent": "Media Manipulator may show this review on its website",
+      "privateNote": "Private feedback: only the Media Manipulator team sees this",
+      "post": "Post review",
+      "posting": "Posting…",
+      "cancel": "Cancel",
+      "postedState": "Posted",
+      "posted": "Thanks, your review is in. Approved reviews can appear on the site.",
+      "postedPrivate": "Thanks, your feedback is in. Only the Media Manipulator team sees it.",
+      "edit": "Edit",
+      "errors": {
+        "network": "Couldn't post your review. Check your connection and try again.",
+        "tooShort": "Write at least {{min}} characters, or clear the text to post only your stars.",
+        "tooLong": "Shorten your review to {{max}} characters or fewer.",
+        "roleTooLong": "Shorten the role to {{max}} characters or fewer.",
+        "noRating": "Choose a star rating first.",
+        "usage": "Finish one job with any tool first, so your review can say what you used.",
+        "verify": "Verify your email address on your Profile tab, then post your review.",
+        "rateLimited": "You've saved several times in a short while. Try again in an hour.",
+        "signIn": "Your session ended. Sign in again, then post your review.",
+        "failed": "Couldn't post your review. Try again in a moment."
+      }
+    },
+    "status": {
+      "pending": "Waiting for approval",
+      "approved": "Published",
+      "featured": "Published and featured on the homepage",
+      "rejected": "Not published: {{reason}}",
+      "private": "Private feedback: only the Media Manipulator team sees this",
+      "resubmit": "Edit and resubmit",
+      "reasons": {
+        "spam": "spam",
+        "personal_info": "it shares personal information",
+        "off_topic": "off-topic",
+        "abusive": "abusive language",
+        "duplicate": "a duplicate",
+        "other": "it doesn't meet the review rules"
+      }
+    }
   }
 }

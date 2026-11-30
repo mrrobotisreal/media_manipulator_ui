@@ -31,6 +31,7 @@ import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { UploadLimitHint, useUpgradeNudge } from '@/components/account/upgrade-surfaces';
+import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
 import { QuotaChip } from '@/components/quota-chip';
 import {
   ICON_MAP,
@@ -757,6 +758,8 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
   };
 
   const upgradeNudge = useUpgradeNudge();
+  // MM151: a failed job (or an error toast / quota dialog) closes the review ask for this page view.
+  useReviewPageGuard(conversionJob?.status === 'failed');
 
   /** What preceded a reset, from the job state that is about to be discarded. */
   const resetOutcome = (): 'success' | 'failure' | 'idle' => {
@@ -1206,6 +1209,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
               downloadFileName={getConvertedFilename()}
               downloadLabel={t('embeddedToolPanel.downloadFilename', { filename: getConvertedFilename() })}
               onDownloaded={upgradeNudge}
+              reviewSurface="result"
               offerMp3={isVocalStemJob(audioPresets?.aiOperation)}
               onRunAnother={clearFile}
               metadataStrip={defaultTask !== 'remove_metadata'}

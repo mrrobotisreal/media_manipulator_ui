@@ -10,6 +10,7 @@ import AccountDashboard, {
   type AccountLabels,
 } from '@/components/account/account-dashboard';
 import { localizeHref } from '@/i18n/locales';
+import { getLocalizedToolPages } from '@/i18n/toolPageContent';
 import { SITE_NAME, SITE_ORIGIN } from '@/lib/seo';
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -54,6 +55,8 @@ export default async function Account({ params }: PageParams) {
       pro: t('interface:pricing.tier.pro'),
       operator: t('interface:pricing.tier.operator'),
     },
+    // MM151: the review card names the tool it was written about (slug -> localized page name).
+    reviewToolNames: Object.fromEntries(getLocalizedToolPages(locale).map((tool) => [tool.slug, tool.name])),
     planRows: [
       { label: t('interface:pricing.rows.opsPerDay'), value: 'ops' },
       { label: t('interface:pricing.rows.maxFileBytes'), value: 'file' },

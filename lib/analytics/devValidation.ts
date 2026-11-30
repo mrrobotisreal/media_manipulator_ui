@@ -130,6 +130,10 @@ const photoFailReason = z.enum(['locked', 'limit', 'quota', 'unavailable', 'too_
 const photoAiCompleted = z.object({ ms: z.string() }).strict();
 const photoAiFailed = z.object({ ms: z.string(), reason: photoFailReason }).strict();
 
+// Reviews (MM151) shared shapes.
+const reviewSurface = z.enum(['result', 'studio_export', 'photo_export', 'vector_export', 'account', 'link']);
+const reviewRating = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]);
+
 const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } = {
   page_view: z
     .object({ page_title: z.string().optional(), is_initial: z.boolean().optional() })
@@ -737,6 +741,30 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       item: z.string().max(256).optional(),
     })
     .strict(),
+
+  // MM151: the review ask and composer. Buckets and choices only; never text or a name.
+  review_prompt_shown: z
+    .object({ surface: reviewSurface, prompt_number: z.number().int().min(1).max(3), tier: z.enum(['free', 'premium', 'pro']) })
+    .strict(),
+  review_prompt_dismissed: z
+    .object({ surface: reviewSurface, action: z.enum(['not_now', 'never']), prompt_number: z.number().int().min(1).max(3) })
+    .strict(),
+  review_star_selected: z.object({ surface: reviewSurface, rating: reviewRating }).strict(),
+  review_submitted: z
+    .object({
+      surface: reviewSurface,
+      rating: reviewRating,
+      has_text: z.boolean(),
+      consent_public: z.boolean(),
+      display_mode: z.enum(['name_initial', 'first_name', 'anonymous']),
+      chars_bucket: z.enum(['0', '1-99', '100-249', '250+']),
+      has_tool: z.boolean(),
+      is_edit: z.boolean(),
+    })
+    .strict(),
+  review_abandoned: z.object({ surface: reviewSurface, rating: reviewRating }).strict(),
+  review_deleted: z.object({}).strict(),
+  review_help_clicked: z.object({ rating: reviewRating }).strict(),
 
   client_error: z
     .object({

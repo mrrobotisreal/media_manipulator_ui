@@ -33,6 +33,8 @@ import { exportProps, setVectorTier, tierProp, vectorTracker, type VectorTracker
 import { resolveFormatGate, resolveLimitCta, type FormatGate, type GateCta } from '@/lib/vector/gating';
 import type { VectorExportFormat } from '@/lib/vector/exportsApi';
 import { cn } from '@/lib/utils';
+import { ReviewPromptStrip } from '@/components/reviews/review-prompt-strip';
+import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
 import { flushKept } from '@/lib/assistant/copilot/kept';
 
 /**
@@ -141,6 +143,9 @@ type Status =
   | { kind: 'rendering'; progress: RasterProgress | null }
   | { kind: 'cancelled' }
   | { kind: 'rasterFailed'; reason: 'tooLarge' | 'codec' | 'unsafe' | 'error' };
+
+/** The review chip of a Motion export: the Motion tool page. */
+const MOTION_REVIEW_TOOL = { tool: 'motion', name: MOTION_BRAND };
 
 export function ExportDialog({
   open,
@@ -398,6 +403,8 @@ export function ExportDialog({
   const run = () =>
     format === 'svg_static' ? exportStatic() : format === 'svg_animated' ? void exportAnimated() : isRaster(format) ? void exportRaster(format) : void exportCode(format);
   const busy = status.kind === 'counting' || status.kind === 'rendering';
+  // MM151: a failed or refused export closes the review ask for this page view.
+  useReviewPageGuard(status.kind === 'rasterFailed' || status.kind === 'refused' || status.kind === 'invalid');
   const rasterBlocked = isRaster(format) && rasterBlock(format, plan, rasterProbe) !== null;
   const formatLocked = !gateOf(format).allowed;
   const runDisabled = busy || formatLocked || (format === 'svg_animated' && !animatedOk) || (isCode(format) && !codeOk[format]) || rasterBlocked;
@@ -503,6 +510,9 @@ export function ExportDialog({
           {status.kind === 'cancelled' && <span className="text-muted-foreground">{t('vector.raster.cancelled')}</span>}
           {status.kind === 'rasterFailed' && <span className="text-destructive">{t(`vector.raster.failed.${status.reason}`)}</span>}
         </div>
+
+        {/* MM151: a finished export (the file is already saved) is the review ask's moment. */}
+        <ReviewPromptStrip surface="vector_export" trigger={status.kind === 'done'} tool={MOTION_REVIEW_TOOL} editInNewTab />
 
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>

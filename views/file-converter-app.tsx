@@ -63,6 +63,7 @@ import { ShineBorder } from '@/components/magicui/shine-border';
 import { HeroSubtitle } from '@/components/home/hero-subtitle';
 import { DarkroomCtaCard } from '@/components/home/darkroom-cta-card';
 import { HOME_COUNTER_MIN, JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
+import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
 
 /** MM88: a 44px (min-h-11) tap target that never wraps or shrinks inside the scrolling row. */
 const HERO_CHIP = 'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 transition-colors';
@@ -238,6 +239,8 @@ const FileConverterAppInner: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [workflowMode, setWorkflowMode] = useState<WorkflowMode>('convert');
+  // MM151: a failed job (or an error toast / quota dialog) closes the review ask for this page view.
+  useReviewPageGuard(conversionJob?.status === 'failed');
 
   // slug (null) + media_kind ride along on everything trackTool emits.
   const { track: trackTool, setMediaKind: setToolMediaKind } = useToolAnalytics();
@@ -688,6 +691,7 @@ const FileConverterAppInner: React.FC = () => {
           downloadFileName={activeHistoryItem.outputFileName}
           offerMp3={isVocalStemJob(activeHistoryItem.aiOperation)}
           onDownload={() => handleDownload(activeHistoryItem.jobId, activeHistoryItem.outputFileName)}
+          reviewSurface="result"
           seedBlob={activeHistoryItem.blob}
           onBlobLoaded={(blob) => cacheHistoryBlob(activeHistoryItem.jobId, blob)}
         />

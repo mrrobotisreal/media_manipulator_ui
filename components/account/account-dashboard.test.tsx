@@ -94,4 +94,17 @@ describe('account tabs routing', () => {
     expect(screen.getByText(copy.signedOutTitle)).toBeTruthy();
     expect(screen.queryByRole('tablist')).toBeNull();
   });
+
+  it('MM151: the signed-out review deep link explains itself and signs in with source review_link', () => {
+    const openAuth = vi.fn();
+    renderAt('tab=profile&review=1', { loading: false, user: null, tier: 'anonymous', openAuth });
+    expect(screen.getByText(copy.review.link.signInTitle)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: copy.review.link.signIn }));
+    expect(openAuth).toHaveBeenCalledWith({ intent: 'signin', source: 'review_link' });
+  });
+
+  it('MM151: review=1 on another tab is ignored (the plain signed-out prompt)', () => {
+    renderAt('tab=history&review=1', { loading: false, user: null, tier: 'anonymous', openAuth: vi.fn() });
+    expect(screen.getByText(copy.signedOutTitle)).toBeTruthy();
+  });
 });
