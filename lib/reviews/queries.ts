@@ -44,6 +44,12 @@ export interface ReviewIdentity {
 }
 
 /**
+ * Preview and test seam: a provided identity replaces the auth lookup (a design harness, a
+ * future admin preview). Production code never provides it.
+ */
+export const ReviewIdentityContext = React.createContext<ReviewIdentity | null>(null);
+
+/**
  * `/photo` and `/motion` mount no AuthProvider (no account listener, no quota polling), so the
  * strip in their export dialogs listens to Firebase itself, like `components/photo/use-signed-in`.
  */
@@ -54,6 +60,8 @@ export function useReviewIdentity(): ReviewIdentity {
     if (auth) return;
     return onAuthStateChange((u) => setFbUser(u));
   }, [auth]);
+  const override = React.useContext(ReviewIdentityContext);
+  if (override) return override;
   if (auth) {
     const user = auth.user;
     return {

@@ -243,14 +243,14 @@ function Strip({
                 <p id={questionId} className="text-sm font-medium text-foreground">
                   {t('reviews.prompt.question')}
                 </p>
-                <div className="flex flex-wrap items-center gap-x-2">
+                <div className="flex flex-wrap items-center min-[481px]:gap-x-2">
                   <RatingRow rating={draft.rating} onRate={rate} labelledBy={questionId} />
                   {phase === 'ask' ? (
                     <div className="ms-auto flex items-center">
                       <button
                         type="button"
                         onClick={() => dismiss('not_now')}
-                        className="min-h-11 rounded-md px-2 text-sm text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground pointer-fine:min-h-9"
+                        className="min-h-11 rounded-md px-1.5 text-sm text-muted-foreground min-[481px]:px-2 transition-colors duration-[var(--dur-fast)] hover:text-foreground pointer-fine:min-h-9"
                       >
                         {t('reviews.prompt.notNow')}
                       </button>
