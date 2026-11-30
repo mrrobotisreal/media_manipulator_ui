@@ -2735,6 +2735,13 @@
     "languageLabel": "שפת ההדגמה",
     "languageHint": "שתי הסצנות מתחלפות יחד.",
     "useVoice": "להשתמש ב-{{name}} ב-ElevenLabs",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "קריינות",
       "characters": "דמויות"

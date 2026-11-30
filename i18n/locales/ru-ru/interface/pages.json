@@ -2735,6 +2735,13 @@
     "languageLabel": "Язык демо",
     "languageHint": "Обе сцены переключаются вместе.",
     "useVoice": "Использовать {{name}} на ElevenLabs",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "Рассказчик",
       "characters": "Персонажи"

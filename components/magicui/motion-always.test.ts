@@ -48,6 +48,9 @@ const UNGATED = [
   'components/voices/voice-showcase-frame.tsx',
   'views/about.tsx',
   'components/about/founder-avatar.tsx',
+  // MM158: the backlit radio voice player.
+  'components/voices/radio-player.tsx',
+  'components/voices/lightning-waveform.tsx',
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -126,5 +129,18 @@ describe('MM156: /voices and /about ignore Reduce motion too', () => {
   it('each page root sits in .mm-motion-always', () => {
     expect(read('views/voices.tsx')).toMatch(/className="mm-motion-always /);
     expect(read('views/about.tsx')).toMatch(/className="mm-motion-always /);
+  });
+});
+
+describe('MM158: the radio voice player ignores Reduce motion too', () => {
+  it('the player root carries .mm-motion-always', () => {
+    expect(read('components/voices/radio-player.tsx')).toMatch(/cn\('mm-motion-always mm-radio'/);
+  });
+
+  it('the waveform loop and the lamp keyframe are not gated on reduced motion', () => {
+    expect(read('components/voices/lightning-waveform.tsx')).not.toMatch(/prefers-reduced-motion|matchMedia/);
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes mm-radio-lamp /);
+    expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-radio/);
   });
 });

@@ -2735,6 +2735,13 @@
     "languageLabel": "डेमो भाषा",
     "languageHint": "दोनों दृश्य एक साथ बदलते हैं।",
     "useVoice": "ElevenLabs पर {{name}} इस्तेमाल करें",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "नैरेशन",
       "characters": "किरदार"

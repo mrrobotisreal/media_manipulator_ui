@@ -2735,6 +2735,13 @@
     "languageLabel": "데모 언어",
     "languageHint": "두 장면이 함께 바뀌어요.",
     "useVoice": "ElevenLabs에서 {{name}} 사용하기",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "내레이션",
       "characters": "캐릭터"

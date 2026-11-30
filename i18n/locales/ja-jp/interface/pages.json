@@ -2735,6 +2735,13 @@
     "languageLabel": "デモの言語",
     "languageHint": "両方のシーンが一緒に切り替わります。",
     "useVoice": "ElevenLabsで{{name}}を使う",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "ナレーション",
       "characters": "キャラクター"

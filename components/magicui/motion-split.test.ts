@@ -76,6 +76,10 @@ const FIRST_LOAD = [
   'app/(localized)/[lang]/voices/page.tsx',
   'components/voices/voice-showcase.tsx',
   'components/voices/voice-showcase-frame.tsx',
+  // MM158: the radio player and its waveform (Canvas 2D, no motion).
+  'components/voices/radio-player.tsx',
+  'components/voices/lightning-waveform.tsx',
+  'components/voices/radio-audio.ts',
   'views/about.tsx',
   'app/(localized)/[lang]/about/page.tsx',
   'components/about/founder-avatar.tsx',

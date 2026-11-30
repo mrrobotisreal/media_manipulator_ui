@@ -5,6 +5,7 @@ import { ExternalLink } from 'lucide-react';
 
 import { analytics, EVENTS } from '@/lib/analytics';
 import { MagicCard } from '@/components/magicui/magic-card';
+import { RADIO_PLAYER_COPY_EN, RadioPlayer, type RadioPlayerCopy } from '@/components/voices/radio-player';
 import { VOICE_DEMO_LANGUAGES, VOICES, type Voice } from '@/content/voices';
 import { cn } from '@/lib/utils';
 
@@ -19,6 +20,10 @@ import { cn } from '@/lib/utils';
  * `placement` names the surface (`voices_page`, `home`, `darkroom`) so plays
  * and click-throughs can be compared by surface. Audio is `preload="none"`:
  * nothing downloads until someone presses play.
+ *
+ * MM158: the native `<audio controls>` is now the "backlit radio" RadioPlayer, a dark device
+ * with glowing coral controls and a live lightning-bolt waveform. The `<audio>` inside it keeps
+ * its sources, preload="none", lang, handlers and analytics exactly as before.
  *
  * MM156: `spotlight` (the /voices page only) wraps each card in a quiet coral Magic Card
  * spotlight on hover and on keyboard focus inside the card. Decoration only: the player,
@@ -44,6 +49,8 @@ export interface VoiceShowcaseCopy {
   languageLabel: string;
   languageHint: string;
   voices: Record<Voice['id'], VoiceCopy>;
+  /** MM158: the radio player's labels. English when absent. */
+  player?: RadioPlayerCopy;
 }
 
 export type VoicePlacement = 'voices_page' | 'home' | 'darkroom';
@@ -58,6 +65,7 @@ function VoiceCard({
   placement,
   compact,
   spotlight,
+  playerCopy,
 }: {
   voice: Voice;
   copy: VoiceCopy;
@@ -66,6 +74,7 @@ function VoiceCard({
   placement: VoicePlacement;
   compact: boolean;
   spotlight: boolean;
+  playerCopy: RadioPlayerCopy;
 }) {
   const ref = React.useRef<HTMLAudioElement>(null);
   const reported = React.useRef(new Set<string>());
@@ -101,12 +110,13 @@ function VoiceCard({
         </span>
         {!compact && <span className="block text-xs text-muted-foreground">{copy.demoDescription}</span>}
       </figcaption>
-      <audio
-        ref={ref}
-        controls
+      <RadioPlayer
+        audioRef={ref}
         preload="none"
         lang={rendition.lang}
-        aria-label={`${voice.name}: ${copy.demoTitle} (${langLabel})`}
+        label={`${voice.name}: ${copy.demoTitle} (${langLabel})`}
+        copy={playerCopy}
+        durationHint={rendition.durationSeconds}
         className="mt-auto w-full"
         onPlay={(e) => {
           // One demo at a time across the page.
@@ -124,7 +134,7 @@ function VoiceCard({
         {rendition.sources.map((s) => (
           <source key={s.src} src={s.src} type={s.type} />
         ))}
-      </audio>
+      </RadioPlayer>
       <a
         href={voice.elevenLabsUrl}
         target="_blank"
@@ -213,6 +223,7 @@ export function VoiceShowcase({
             placement={placement}
             compact={compact}
             spotlight={spotlight}
+            playerCopy={copy.player ?? RADIO_PLAYER_COPY_EN}
           />
         ))}
       </div>

@@ -2735,6 +2735,13 @@
     "languageLabel": "لغة العرض",
     "languageHint": "يتبدّل المشهدان معًا.",
     "useVoice": "استخدم {{name}} على ElevenLabs",
+    "player": {
+      "play": "Play {{title}}",
+      "pause": "Pause {{title}}",
+      "seek": "Seek {{title}}",
+      "position": "{{current}} of {{total}}",
+      "onAir": "On air"
+    },
     "roles": {
       "narration": "سرد",
       "characters": "شخصيات"
