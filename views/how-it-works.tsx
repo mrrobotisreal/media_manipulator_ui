@@ -5,6 +5,11 @@ import { Panel } from '@/components/darkroom/panel';
 import { localizeHref } from '@/i18n/locales';
 import { PageFaq } from '@/components/page-faq';
 import { MEDI_BRAND } from '@/lib/assistant/brand';
+import { CalendarClock, CloudUpload, Cpu, Eye, ListOrdered, Monitor, Trash2, type LucideIcon } from 'lucide-react';
+import { JourneyBeams } from '@/components/how-it-works/journey-beams';
+import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { cn } from '@/lib/utils';
 
 /**
  * Render a localised list whose source values may contain inline <strong> /
@@ -20,6 +25,40 @@ const RichList: React.FC<{ items: string[] }> = ({ items }) => (
     ))}
   </>
 );
+
+/**
+ * MM157 (Magic UI, same rules as MM148/MM155/MM156). The focal moment is the journey: the
+ * seven real stages of a job (browser, upload, queue, GPU server, result, retention,
+ * deletion) drawn as nodes joined by hairlines, with Magic UI Animated Beams running node to
+ * node on a slow loop once the page is idle (JourneyBeams). A row above the stage list on
+ * desktop, the stage list itself as a vertical rail on phones. The capability, AI and privacy
+ * panels get a quiet coral spotlight; the "Where to next?" links are interactive hover links.
+ * The root carries `.mm-motion-always`.
+ */
+const STAGE_ICONS: LucideIcon[] = [Monitor, CloudUpload, ListOrdered, Cpu, Eye, CalendarClock, Trash2];
+
+/** A stage node: an icon in a ring that lights (CSS lamp) as its beam arrives. */
+function StageNode({ index, className }: { index: number; className?: string }) {
+  const Icon = STAGE_ICONS[index] ?? Monitor;
+  return (
+    <span
+      aria-hidden="true"
+      data-journey-node=""
+      style={{ '--i': index } as React.CSSProperties}
+      className={cn('mm-journey-node relative z-[2] flex shrink-0 items-center justify-center rounded-full border border-edge-strong bg-surface-1 text-muted-foreground', className)}
+    >
+      <Icon className="size-[45%]" strokeWidth={1.75} />
+    </span>
+  );
+}
+
+function QuietCard({ children }: { children: React.ReactNode }) {
+  return (
+    <MagicCard asChild tone="primary" strength="quiet" gradientSize={300} className="rounded-md">
+      {children}
+    </MagicCard>
+  );
+}
 
 const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const t = getServerT('interface', locale);
@@ -42,7 +81,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
 
   return (
     <>
-      <div className="px-4 sm:px-6"><Panel level="1" className="max-w-7xl mx-auto my-2">
+      <div className="mm-motion-always px-4 sm:px-6"><Panel level="1" className="max-w-7xl mx-auto my-2">
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">
             {t('howItWorks.title')}
           </h1>
@@ -52,14 +91,43 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
             <Panel level="2" as="section" data-testid="how-journey">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.journey.title')}</h2>
               <p className="text-muted-foreground mb-4">{t('howItWorks.journey.intro')}</p>
-              <ol className="space-y-5">
-                {stages.map((stage) => (
-                  <li key={stage.title}>
-                    <h3 className="font-semibold mb-1 text-card-foreground">{stage.title}</h3>
-                    <p className="text-muted-foreground">{stage.body}</p>
-                  </li>
+              {/* Wide screens (lg+): the stages as one row, a summary of the list below (aria-hidden: the
+                  list carries the same titles). The hairline runs centre to centre of the end
+                  columns, under the nodes. */}
+              <div
+                aria-hidden="true"
+                data-testid="how-journey-diagram"
+                className="relative mb-8 hidden lg:grid"
+                style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}
+              >
+                <span
+                  className="absolute top-6 h-px bg-edge-strong"
+                  style={{ insetInline: `calc(100% / ${stages.length * 2})` }}
+                />
+                {stages.map((stage, idx) => (
+                  <div key={stage.title} className="flex flex-col items-center px-1 text-center">
+                    <StageNode index={idx} className="size-12" />
+                    <span className="mt-3 max-w-full text-sm font-medium leading-snug text-card-foreground hyphens-auto [overflow-wrap:anywhere]">{stage.title}</span>
+                  </div>
                 ))}
-              </ol>
+                <JourneyBeams />
+              </div>
+              {/* Phones and tablets: the list itself is the diagram, a vertical rail of the same nodes. */}
+              <div className="relative">
+                <ol className="space-y-5">
+                  {stages.map((stage, idx) => (
+                    <li
+                      key={stage.title}
+                      className="relative ps-14 lg:ps-0 [&:not(:last-child)]:before:absolute [&:not(:last-child)]:before:start-5 [&:not(:last-child)]:before:top-10 [&:not(:last-child)]:before:-bottom-5 [&:not(:last-child)]:before:w-px [&:not(:last-child)]:before:bg-edge-strong lg:before:hidden"
+                    >
+                      <StageNode index={idx} className="absolute start-0 top-0 size-10 lg:hidden" />
+                      <h3 className="font-semibold mb-1 pt-2 text-card-foreground lg:pt-0">{stage.title}</h3>
+                      <p className="text-muted-foreground">{stage.body}</p>
+                    </li>
+                  ))}
+                </ol>
+                <JourneyBeams />
+              </div>
             </Panel>
 
             <Panel level="2" as="section">
@@ -81,52 +149,56 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </div>
             </Panel>
 
-            <Panel level="2" as="section">
-              <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.capabilities.title')}</h2>
-              <div className="grid md:grid-cols-3 gap-6">
-                <div>
-                  <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.capabilities.image.title')}</h3>
-                  <ul className="text-muted-foreground space-y-1">
-                    {imageItems.map((item, idx) => <li key={idx}>• {item}</li>)}
-                  </ul>
+            <QuietCard>
+              <Panel level="2" as="section">
+                <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.capabilities.title')}</h2>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div>
+                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.capabilities.image.title')}</h3>
+                    <ul className="text-muted-foreground space-y-1">
+                      {imageItems.map((item, idx) => <li key={idx}>• {item}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.capabilities.video.title')}</h3>
+                    <ul className="text-muted-foreground space-y-1">
+                      {videoItems.map((item, idx) => <li key={idx}>• {item}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.capabilities.audio.title')}</h3>
+                    <ul className="text-muted-foreground space-y-1">
+                      {audioItems.map((item, idx) => <li key={idx}>• {item}</li>)}
+                    </ul>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.capabilities.video.title')}</h3>
-                  <ul className="text-muted-foreground space-y-1">
-                    {videoItems.map((item, idx) => <li key={idx}>• {item}</li>)}
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.capabilities.audio.title')}</h3>
-                  <ul className="text-muted-foreground space-y-1">
-                    {audioItems.map((item, idx) => <li key={idx}>• {item}</li>)}
-                  </ul>
-                </div>
-              </div>
-            </Panel>
+              </Panel>
+            </QuietCard>
 
-            <Panel level="2" as="section">
-              <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.ai.title')}</h2>
-              <p className="text-muted-foreground mb-4">{t('howItWorks.ai.intro')}</p>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.ai.image.title')}</h3>
-                  <ul className="text-muted-foreground space-y-1">
-                    {aiImageItems.map((item, idx) => (
-                      <li key={idx}>• <ServerTrans i18nKey="_inline" defaults={item} components={{ strong: <strong /> }} /></li>
-                    ))}
-                  </ul>
+            <QuietCard>
+              <Panel level="2" as="section">
+                <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.ai.title')}</h2>
+                <p className="text-muted-foreground mb-4">{t('howItWorks.ai.intro')}</p>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.ai.image.title')}</h3>
+                    <ul className="text-muted-foreground space-y-1">
+                      {aiImageItems.map((item, idx) => (
+                        <li key={idx}>• <ServerTrans i18nKey="_inline" defaults={item} components={{ strong: <strong /> }} /></li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.ai.audio.title')}</h3>
+                    <ul className="text-muted-foreground space-y-1">
+                      {aiAudioItems.map((item, idx) => (
+                        <li key={idx}>• <ServerTrans i18nKey="_inline" defaults={item} components={{ strong: <strong /> }} /></li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.ai.audio.title')}</h3>
-                  <ul className="text-muted-foreground space-y-1">
-                    {aiAudioItems.map((item, idx) => (
-                      <li key={idx}>• <ServerTrans i18nKey="_inline" defaults={item} components={{ strong: <strong /> }} /></li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Panel>
+              </Panel>
+            </QuietCard>
 
             <Panel level="2" as="section">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.transcription.title')}</h2>
@@ -141,29 +213,31 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <p className="text-muted-foreground mt-4">{t('howItWorks.transcription.outro')}</p>
             </Panel>
 
-            <Panel level="2" as="section">
-              <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.privacy.title')}</h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.privacy.security.title')}</h3>
-                  <ul className="text-muted-foreground space-y-1">
-                    <RichList items={securityItems} />
-                    <li>• {t('howItWorks.privacy.security.linkPrefix')}{' '}
-                      <Link href={localizeHref('/privacy-policy', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary">
-                        {t('howItWorks.privacy.security.linkText')}
-                      </Link>
-                      {' '}{t('howItWorks.privacy.security.linkSuffix')}
-                    </li>
-                  </ul>
+            <QuietCard>
+              <Panel level="2" as="section">
+                <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.privacy.title')}</h2>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.privacy.security.title')}</h3>
+                    <ul className="text-muted-foreground space-y-1">
+                      <RichList items={securityItems} />
+                      <li>• {t('howItWorks.privacy.security.linkPrefix')}{' '}
+                        <Link href={localizeHref('/privacy-policy', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary">
+                          {t('howItWorks.privacy.security.linkText')}
+                        </Link>
+                        {' '}{t('howItWorks.privacy.security.linkSuffix')}
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.privacy.quality.title')}</h3>
+                    <ul className="text-muted-foreground space-y-1">
+                      {qualityItems.map((item, idx) => <li key={idx}>• {item}</li>)}
+                    </ul>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.privacy.quality.title')}</h3>
-                  <ul className="text-muted-foreground space-y-1">
-                    {qualityItems.map((item, idx) => <li key={idx}>• {item}</li>)}
-                  </ul>
-                </div>
-              </div>
-            </Panel>
+              </Panel>
+            </QuietCard>
 
             <Panel level="2" as="section">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.where.title')}</h2>
@@ -200,30 +274,18 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.next.title')}</h2>
               <p className="text-muted-foreground mb-4">{t('howItWorks.next.body')}</p>
               <div className="flex flex-wrap gap-3">
-                <Link
-                  href={localizeHref('/tutorials', loc)}
-                  className="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-[var(--accent-primary-hover)] transition-colors"
-                >
+                <InteractiveHoverLink href={localizeHref('/tutorials', loc)} className="max-w-full">
                   {t('howItWorks.next.ctaTutorials')}
-                </Link>
-                <Link
-                  href={localizeHref('/', loc)}
-                  className="bg-card border border-border text-card-foreground px-4 py-2 rounded-lg hover:bg-muted transition-colors"
-                >
+                </InteractiveHoverLink>
+                <InteractiveHoverLink href={localizeHref('/', loc)} tone="quiet" className="max-w-full">
                   {t('howItWorks.next.ctaConvert')}
-                </Link>
-                <Link
-                  href={localizeHref('/pricing', loc)}
-                  className="bg-card border border-border text-card-foreground px-4 py-2 rounded-lg hover:bg-muted transition-colors"
-                >
+                </InteractiveHoverLink>
+                <InteractiveHoverLink href={localizeHref('/pricing', loc)} tone="quiet" className="max-w-full">
                   {t('howItWorks.next.ctaPricing')}
-                </Link>
-                <Link
-                  href={localizeHref('/privacy-policy', loc)}
-                  className="bg-card border border-border text-card-foreground px-4 py-2 rounded-lg hover:bg-muted transition-colors"
-                >
+                </InteractiveHoverLink>
+                <InteractiveHoverLink href={localizeHref('/privacy-policy', loc)} tone="quiet" className="max-w-full">
                   {t('howItWorks.next.ctaPrivacy')}
-                </Link>
+                </InteractiveHoverLink>
               </div>
             </Panel>
           </div>

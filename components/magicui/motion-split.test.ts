@@ -21,6 +21,7 @@ const HEAVY_MODULES = [
   '@/components/magicui/border-beam',
   '@/components/magicui/hero-video-dialog',
   '@/components/magicui/word-rotate',
+  '@/components/magicui/animated-beam',
   './word-rotate',
 ];
 
@@ -102,6 +103,10 @@ const FIRST_LOAD = [
   'components/tutorials/tutorial-spotlight.tsx',
   'components/magicui/scroll-progress.tsx',
   ...TUTORIAL_ARTICLES,
+  // MM157: /how-it-works and its journey-beam island.
+  'views/how-it-works.tsx',
+  'app/(localized)/[lang]/how-it-works/page.tsx',
+  'components/how-it-works/journey-beams.tsx',
 ];
 
 describe('MM145: motion stays out of the first load', () => {
@@ -215,5 +220,26 @@ describe('MM157: /tutorials and its articles load motion only after idle', () =>
     const src = read(file);
     expect(staticImports(src)).toContain('@/components/magicui/scroll-progress');
     expect(src.match(/<ScrollProgress \/>/g)?.length).toBe(1);
+  });
+});
+
+describe('MM157: /how-it-works loads motion only after idle', () => {
+  it('the journey beams fetch the Animated Beam with import(), behind the idle gate', () => {
+    const src = read('components/how-it-works/journey-beams.tsx');
+    expect(src).toMatch(/useAfterIdle\(\)/);
+    expect(src).toMatch(/if \(!idle \|\| !container\) return;\s*let live = true;\s*import\('@\/components\/magicui\/animated-beam'\)/);
+  });
+
+  it('the Animated Beam uses Darkroom tokens, never hard-coded colours', () => {
+    const src = read('components/magicui/animated-beam.tsx');
+    expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|\bgray\b/);
+    expect(src).toMatch(/'var\(--accent-data\)'/);
+  });
+
+  it('the page has one focal diagram: one desktop row, one phone rail, one beam island each', () => {
+    const view = read('views/how-it-works.tsx');
+    expect(view.match(/data-testid="how-journey-diagram"/g)?.length).toBe(1);
+    expect(view.match(/<JourneyBeams \/>/g)?.length).toBe(2);
+    expect(view).not.toMatch(/LazyBorderBeam|Backlight/);
   });
 });

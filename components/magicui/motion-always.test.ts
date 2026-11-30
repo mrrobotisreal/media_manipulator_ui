@@ -68,6 +68,10 @@ const UNGATED = [
   'components/tutorials/tutorial-spotlight.tsx',
   'components/magicui/scroll-progress.tsx',
   ...TUTORIAL_ARTICLES,
+  // MM157: /how-it-works and its journey beams.
+  'views/how-it-works.tsx',
+  'components/magicui/animated-beam.tsx',
+  'components/how-it-works/journey-beams.tsx',
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -180,5 +184,17 @@ describe('MM157: /tutorials and its articles ignore Reduce motion too', () => {
     expect(css).toMatch(/@keyframes mm-scroll-progress /);
     expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-scroll-progress/);
     expect(read('components/magicui/scroll-progress.tsx')).not.toMatch(/prefers-reduced-motion|matchMedia/);
+  });
+});
+
+describe('MM157: /how-it-works ignores Reduce motion too', () => {
+  it('the page root sits in .mm-motion-always', () => {
+    expect(read('views/how-it-works.tsx')).toMatch(/className="mm-motion-always /);
+  });
+
+  it('the journey node lamp keyframe is not gated on reduced motion', () => {
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes mm-journey-lamp /);
+    expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*[^}]*\.mm-journey/);
   });
 });

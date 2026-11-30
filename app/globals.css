@@ -716,3 +716,30 @@ body.cs-focused [data-site-footer] {
 .mm-radio-seek input:focus-visible {
   outline: none;
 }
+
+/* MM157: the /how-it-works journey diagram (views/how-it-works.tsx, the beams are
+   components/how-it-works/journey-beams.tsx). Each stage node has a teal lamp (::after,
+   opacity only) that lights as its Animated Beam arrives, on the beams' clock: the island
+   sets --journey-step/-cycle/-lead/-peak and data-beam="on" on the diagram once the beam
+   chunk is in, so nothing moves before then. Runs regardless of prefers-reduced-motion (the
+   page root carries .mm-motion-always). */
+.mm-journey-node::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent-data);
+  background: color-mix(in oklab, var(--accent-data) 14%, transparent);
+  box-shadow: var(--glow-data);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes mm-journey-lamp {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  28%, 100% { opacity: 0; }
+}
+[data-beam="on"] .mm-journey-node::after {
+  animation: mm-journey-lamp var(--journey-cycle) linear infinite;
+  animation-delay: calc(max(0s, var(--i) * var(--journey-step) - var(--journey-lead)) - var(--journey-peak));
+}
