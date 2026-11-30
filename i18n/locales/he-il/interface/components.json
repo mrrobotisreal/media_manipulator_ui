@@ -801,5 +801,18 @@
   },
   "mediGuideButton": {
     "label": "לשאול את {{brand}}, המדריך של Media Manipulator"
+  },
+  "reviews": {
+    "marquee": {
+      "heading": "From people who use it",
+      "pause": "Pause the reviews",
+      "play": "Play the reviews"
+    },
+    "card": {
+      "stars": "{{rating}} out of 5 stars",
+      "anonymous": "Anonymous",
+      "used": "Used",
+      "language": "Written in {{language}}"
+    }
   }
 }

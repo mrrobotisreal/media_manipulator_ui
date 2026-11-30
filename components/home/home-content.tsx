@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 
 import { Panel } from '@/components/darkroom/panel';
@@ -32,7 +33,7 @@ interface HomeStep {
   body: string;
 }
 
-export function HomeContent({ locale }: { locale?: string }) {
+export function HomeContent({ locale, reviews }: { locale?: string; reviews?: ReactNode }) {
   const t = getServerT('interface', locale);
   const steps = t('interface:homeContent.howItWorks.steps', {
     returnObjects: true,
@@ -147,6 +148,11 @@ export function HomeContent({ locale }: { locale?: string }) {
         </p>
       </Panel>
 
+      {/* MM153: the reviews marquee (a server-rendered slot from page.tsx; it renders nothing
+          below 8 featured reviews). In reading order it sits between How it works and Popular
+          tools; on lg, where those two share a row, it takes the full row below them. */}
+      {reviews ? <div className="min-w-0 lg:order-1 lg:col-span-2">{reviews}</div> : null}
+
       <Panel
         level="1"
         as="section"
@@ -179,6 +185,7 @@ export function HomeContent({ locale }: { locale?: string }) {
         eyebrow={t('interface:homeContent.whatWeDont.eyebrow')}
         title={t('interface:homeContent.whatWeDont.title')}
         titleAs="h2"
+        className="lg:order-2"
       >
         <ul className="space-y-3 text-sm text-muted-foreground">
           {notDone.map((item) => (
@@ -195,6 +202,7 @@ export function HomeContent({ locale }: { locale?: string }) {
         eyebrow={t('interface:homeContent.whoMakes.eyebrow')}
         title={t('interface:homeContent.whoMakes.title')}
         titleAs="h2"
+        className="lg:order-2"
       >
         <p className="text-sm text-muted-foreground">
           <ServerTrans

@@ -12,6 +12,7 @@
 // No ads (ads mount only inside tool landing pages: components/tools/tool-landing-page.tsx),
 // noindex/follow, not in the sitemap.
 
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 
 import { Panel } from '@/components/darkroom/panel';
@@ -333,7 +334,11 @@ function FinalBand({ t, data }: { t: T; data: TiersResponse | null }) {
   );
 }
 
-export function PromoSignupView({ data }: { data: TiersResponse | null }) {
+/**
+ * `reviews` is the MM153 reviews marquee, rendered by the page (a server component that
+ * fetches the featured reviews); it renders nothing below 8 of them.
+ */
+export function PromoSignupView({ data, reviews }: { data: TiersResponse | null; reviews?: ReactNode }) {
   const t = getServerT('interface', LOCALE);
   return (
     // mm-motion-always: every animation on this page runs even with "Reduce motion" on
@@ -396,6 +401,7 @@ export function PromoSignupView({ data }: { data: TiersResponse | null }) {
         </p>
       )}
       <WhatYouGet t={t} />
+      {reviews}
       <FinalBand t={t} data={data} />
     </div>
   );

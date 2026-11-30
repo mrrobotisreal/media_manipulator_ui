@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import PromoSignupView from '@/views/promo-signup';
+import { ReviewsMarquee } from '@/components/reviews/reviews-marquee';
 import { loadPublicTiers } from '@/lib/auth/loadTiers';
 import { getServerMetadataT } from '@/lib/i18n/server';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_ORIGIN } from '@/lib/seo';
@@ -52,5 +53,10 @@ export default async function SignUpPage({ params }: PageParams) {
   const { lang } = await params;
   if (lang !== 'en') notFound();
   const data = await loadPublicTiers(revalidate);
-  return <PromoSignupView data={data && data.tiers?.length ? data : null} />;
+  return (
+    <PromoSignupView
+      data={data && data.tiers?.length ? data : null}
+      reviews={<ReviewsMarquee locale="en-US" page="sign_up" className="border-t border-edge py-12 sm:py-16" />}
+    />
+  );
 }
