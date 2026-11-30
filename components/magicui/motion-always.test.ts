@@ -32,6 +32,11 @@ const UNGATED = [
   'components/home/hero-subtitle.tsx',
   'components/home/darkroom-cta-card.tsx',
   'components/home/home-content.tsx',
+  // MM155: /tools.
+  'components/featured-editor-card.tsx',
+  'components/tools/tool-catalog.tsx',
+  'components/tools/catalog-count.tsx',
+  'app/(localized)/[lang]/tools/page.tsx',
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -77,5 +82,11 @@ describe('MM148: the home page ignores Reduce motion too', () => {
     const css = read('app/globals.css');
     expect(css).toMatch(/@keyframes mm-shine/);
     expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-shine/);
+  });
+});
+
+describe('MM155: /tools ignores Reduce motion too', () => {
+  it('the page root sits in .mm-motion-always', () => {
+    expect(read('app/(localized)/[lang]/tools/page.tsx')).toMatch(/className="mm-motion-always /);
   });
 });

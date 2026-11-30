@@ -5,6 +5,10 @@ import Link from 'next/link';
 import { ChevronDown, Search, Star } from 'lucide-react';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
 import { analytics, EVENTS } from '@/lib/analytics';
+import { cn } from '@/lib/utils';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { ShineBorder } from '@/components/magicui/shine-border';
+import { CatalogCount } from '@/components/tools/catalog-count';
 import {
   CATALOG_CATEGORY_ORDER,
   CATALOG_GROUP_ORDER,
@@ -111,15 +115,39 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
     analytics.track(EVENTS.FEATURE_USED, { feature: 'tool_catalog', action: 'filter', value: next });
   };
 
+  // MM155 decision 4: the MM148 chip mechanics on the category tabs. The active tab is the
+  // coral fill with its dot showing (a second, non-colour cue for "selected"); an inactive
+  // tab gets a coral hairline and the dot slides in on hover or keyboard focus. Both carry a
+  // 1px border, so switching tabs never changes a tab's size. Transform/opacity only.
   const tabClass = (active: boolean) =>
-    `rounded-full px-3 py-1.5 text-sm transition-colors ${
-      active ? 'bg-primary text-primary-foreground' : 'bg-card border border-border text-card-foreground hover:bg-muted'
-    }`;
+    cn(
+      'group/tab relative rounded-full border px-3 py-1.5 text-sm transition-[border-color,background-color,color] duration-[var(--dur-base)] ease-[var(--ease-instrument)]',
+      active
+        ? 'border-primary bg-primary text-primary-foreground'
+        : 'border-border bg-card text-card-foreground hover:border-primary focus-visible:border-primary',
+    );
+  const tabDot = (active: boolean) =>
+    cn(
+      'absolute top-1/2 left-1.5 size-1.5 -translate-y-1/2 rounded-full transition-[transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-instrument)]',
+      active
+        ? 'translate-x-0 scale-100 bg-primary-foreground opacity-100'
+        : '-translate-x-1 scale-0 bg-primary opacity-0 group-hover/tab:translate-x-0 group-hover/tab:scale-100 group-hover/tab:opacity-100 group-focus-visible/tab:translate-x-0 group-focus-visible/tab:scale-100 group-focus-visible/tab:opacity-100',
+    );
+  const tabLabel = (active: boolean) =>
+    cn(
+      'inline-block transition-transform duration-[var(--dur-base)] ease-[var(--ease-instrument)]',
+      active ? 'translate-x-1' : 'group-hover/tab:translate-x-1 group-focus-visible/tab:translate-x-1',
+    );
 
   return (
     <div data-testid="tool-catalog">
       <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <label className="relative block w-full md:max-w-md">
+        {/* MM155 decision 4: a Shine Border runs round the box while it has focus. Pure CSS:
+            the ring is display:none (so its keyframe is not running) until the label has
+            :focus-within. It sits just outside the input, where the old focus ring was, and
+            the input's own border turns coral, so focus is visible at every frame of the
+            sweep. */}
+        <label className="group/search relative block w-full rounded-lg md:max-w-md">
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
@@ -128,17 +156,19 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
             placeholder={labels.searchPlaceholder}
             aria-label={labels.searchAriaLabel}
             data-testid="tool-catalog-search"
-            className="w-full rounded-lg border border-input bg-input py-2 pl-9 pr-3 text-sm text-card-foreground focus:ring-2 focus:ring-ring"
+            className="w-full rounded-lg border border-input bg-input py-2 pl-9 pr-3 text-sm text-card-foreground transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-instrument)] focus:border-primary focus:outline-none"
           />
+          <ShineBorder borderWidth={2} className="-inset-[3px] hidden size-auto rounded-[11px] group-focus-within/search:block" />
         </label>
-        <p className="text-sm text-muted-foreground" data-testid="tool-catalog-count" aria-live="polite">
-          {fill(labels.showingCount, { count: visible.length, total: tools.length })}
-        </p>
+        <CatalogCount template={labels.showingCount} count={visible.length} total={tools.length} />
       </div>
 
       <nav aria-label={labels.categoriesAriaLabel} className="mb-6 flex flex-wrap gap-2">
         <button type="button" onClick={() => onCategory('all')} className={tabClass(category === 'all')} aria-pressed={category === 'all'}>
-          {labels.allCategories} <span className="opacity-70">{counts.all}</span>
+          <span aria-hidden="true" className={tabDot(category === 'all')} />
+          <span className={tabLabel(category === 'all')}>
+            {labels.allCategories} <span className="opacity-70">{counts.all}</span>
+          </span>
         </button>
         {CATALOG_CATEGORY_ORDER.map((cat) => (
           <button
@@ -149,7 +179,10 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
             aria-pressed={category === cat}
             data-testid={`tool-catalog-tab-${cat}`}
           >
-            {categoryLabels[cat]} <span className="opacity-70">{counts[cat] ?? 0}</span>
+            <span aria-hidden="true" className={tabDot(category === cat)} />
+            <span className={tabLabel(category === cat)}>
+              {categoryLabels[cat]} <span className="opacity-70">{counts[cat] ?? 0}</span>
+            </span>
           </button>
         ))}
       </nav>
@@ -172,11 +205,16 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
                 <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                   {groupTools.map((tool) => (
                     <li key={tool.slug}>
-                      <Link
-                        href={localized(`/tools/${tool.slug}`)}
-                        className="block h-full rounded-lg border border-border bg-background/40 p-4 transition-colors hover:bg-muted/40"
-                        data-testid={`tool-card-${tool.slug}`}
-                      >
+                      {/* MM155 decision 4: a quiet coral Magic Card spotlight on hover and
+                          keyboard focus. CSS gradients driven by two CSS variables the pointer
+                          writes straight onto the link: no React render per move, no
+                          `motion`, nothing running at rest across the grid. */}
+                      <MagicCard asChild tone="primary" strength="quiet" gradientSize={220} className="rounded-lg">
+                        <Link
+                          href={localized(`/tools/${tool.slug}`)}
+                          className="block h-full rounded-lg border border-border bg-background/40 p-4"
+                          data-testid={`tool-card-${tool.slug}`}
+                        >
                         <span className="flex items-start gap-2">
                           <span className="font-medium text-card-foreground">{tool.name}</span>
                           {tool.featured && (
@@ -184,7 +222,8 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
                           )}
                         </span>
                         <span className="mt-1 block text-sm text-muted-foreground">{tool.tagline}</span>
-                      </Link>
+                        </Link>
+                      </MagicCard>
                     </li>
                   ))}
                 </ul>
