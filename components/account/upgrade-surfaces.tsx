@@ -10,6 +10,7 @@ import { isPaidTier } from '@/lib/auth/accountApi';
 import { formatBytes } from '@/lib/auth/formatLimits';
 import { useLocalization } from '@/i18n/useLocalization';
 import { cn } from '@/lib/utils';
+import { spendPostResultSlot } from '@/lib/prompts/postResultSlot';
 
 /**
  * §4.9's quiet upgrade surfaces. Tone target is Linear, not a mobile game.
@@ -79,26 +80,13 @@ export const UploadLimitHint: React.FC<{ className?: string }> = ({ className })
   );
 };
 
-/** One nudge per browser session, tracked here so every tool shares the budget. */
-const NUDGE_KEY = 'mm.upgradeNudgeShown';
-
-function alreadyNudged(): boolean {
-  try {
-    return window.sessionStorage.getItem(NUDGE_KEY) === '1';
-  } catch {
-    // Private mode / blocked storage: treat as already shown. Erring toward
-    // silence is the right failure for a prompt.
-    return true;
-  }
-}
-
-function markNudged(): void {
-  try {
-    window.sessionStorage.setItem(NUDGE_KEY, '1');
-  } catch {
-    /* nothing to do */
-  }
-}
+/*
+ * One nudge per browser session, so every tool shares the budget. MM151: the budget is the
+ * post-result slot (lib/prompts/postResultSlot.ts) the review ask shares. When the server says
+ * this account may be asked for a review, the review strip reserves the slot first and the
+ * nudge stays silent that session (design REVIEWS.md §3.4). Blocked storage still means
+ * silence: erring toward silence is the right failure for a prompt.
+ */
 
 /**
  * Returns a callback to run after a successful download.
@@ -114,8 +102,7 @@ export function useUpgradeNudge(): () => void {
 
   return React.useCallback(() => {
     if (!auth || isPaidTier(auth.tier) || !upgrade.visible) return;
-    if (alreadyNudged()) return;
-    markNudged();
+    if (!spendPostResultSlot('upgrade')) return;
 
     const body =
       auth.tier === 'anonymous'

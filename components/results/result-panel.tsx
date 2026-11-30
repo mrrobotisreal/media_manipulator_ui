@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { Download, Link2, Loader2, RotateCcw } from 'lucide-react';
 import { MetadataStrip } from '@/components/metadata/metadata-strip';
+import { ReviewPromptStrip } from '@/components/reviews/review-prompt-strip';
+import type { AutoReviewSurface } from '@/lib/reviews/api';
+import { useDownloadMoment } from '@/lib/reviews/pageGuard';
 import { QueueLine } from './queue-line';
 import { DownloadStatusLine } from './download-status';
 import { Mp3DownloadAction } from './mp3-download-action';
@@ -106,6 +109,12 @@ export interface ResultPanelProps {
    * metadata strip, and no history recording; keeps the viewers and Download.
    */
   readOnly?: boolean;
+  /**
+   * MM151: the review ask's surface. When set, the review strip (design REVIEWS.md §4.1) may
+   * open under the actions after a download or a copied share link, for an eligible account.
+   * Never on `readOnly` or a `history` / `shared` surface, whatever this says.
+   */
+  reviewSurface?: AutoReviewSurface;
   className?: string;
 }
 
@@ -272,6 +281,7 @@ function ResultPanelBody({
   metadataStrip = true,
   recordHistory = true,
   readOnly = false,
+  reviewSurface,
   className,
   active,
   bare = false,
@@ -410,12 +420,18 @@ function ResultPanelBody({
     },
     [formatDate, formatTime],
   );
+  // MM151: the review ask opens on the result's moment: a download, or a copied share link.
+  const [shareCopiedFor, setShareCopiedFor] = useState<string | null>(null);
+  const onShareCopied = useCallback(() => setShareCopiedFor(descriptor.jobId), [descriptor.jobId]);
+  const downloadMoment = useDownloadMoment(reviewSurface ? descriptor.jobId : null);
+  const reviewMoment = downloadMoment || shareCopiedFor === descriptor.jobId;
   const shareAction = useShareAction({
     jobId: descriptor.jobId,
     kind: descriptor.kind,
     source: surface === 'history' ? 'history' : 'result_panel',
     messages: shareMessages,
     formatExpiry,
+    onCopied: onShareCopied,
   });
 
   const KindIcon = KIND_ICONS[descriptor.kind];
@@ -605,6 +621,18 @@ function ResultPanelBody({
       {!descriptor.sourceUrl && (
         <DownloadStatusLine status={downloadStatus} onRetry={() => void download()} />
       )}
+
+      {reviewSurface && active ? (
+        <ReviewPromptStrip
+          key={descriptor.jobId}
+          surface={reviewSurface}
+          trigger={reviewMoment}
+          jobId={descriptor.jobId}
+          readOnly={readOnly || !!descriptor.sourceUrl}
+          resultSurface={surface}
+          editInNewTab={reviewSurface !== 'result'}
+        />
+      ) : null}
 
       {shareable && (
         <ConfirmDialog

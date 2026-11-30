@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ChevronDown, Shield } from 'lucide-react';
 import EmbeddedToolPanelClient from '@/components/tools/embedded-tool-panel-client';
 import ToolAnalyticsBoundary from '@/components/tools/tool-analytics-boundary';
+import { ReviewToolProvider } from '@/lib/reviews/toolContext';
 import { RecentStrip } from '@/components/history/recent-strip';
 import AdBanner from '@/components/ad-banner';
 import { AdSlotFrame } from '@/components/ads/ad-slot-frame';
@@ -125,6 +126,8 @@ export default function ToolLandingPage({
               nested inside two providers, which the provider handles explicitly rather
               than double-firing (see ToolAnalyticsContext). */}
           <ToolAnalyticsBoundary slug={tool.slug} mediaKind={tool.embed.defaultMediaKind}>
+          {/* MM151: the review composer's "Used: …" chip names this page's tool. */}
+          <ReviewToolProvider tool={tool.aliasOf ?? tool.slug} name={aliasPrimary?.name ?? tool.name}>
           {panel ?? (
           <EmbeddedToolPanelClient
             // THE tool funnel dimension. Passed explicitly from the same toolPages.ts
@@ -171,6 +174,7 @@ export default function ToolLandingPage({
             shellLabels={getToolPanelShellLabels(tool.embed, loc)}
           />
           )}
+          </ReviewToolProvider>
           </ToolAnalyticsBoundary>
 
           <RecentStrip toolSlug={tool.slug} className="mt-6 w-full" />

@@ -25,7 +25,10 @@ import { EVENTS } from '@/lib/analytics/events';
 import { authedFetch } from '@/lib/auth/authedFetch';
 import type { TiersResponse } from '@/lib/auth/accountApi';
 import { defaultBatchDeps } from '@/lib/photo/batch';
-import { exportStartedProps, failReason, photoCountHeaders, photoTierProp, photoTracker, setPhotoBatchContext, type PhotoTracker } from '@/lib/photo/analytics';
+import { PHOTO_DEFAULT_SLUG, exportStartedProps, failReason, photoCountHeaders, photoTierProp, photoTracker, setPhotoBatchContext, type PhotoTracker } from '@/lib/photo/analytics';
+import { PHOTO_BRAND } from '@/lib/photo/brand';
+import { ReviewToolContext } from '@/lib/reviews/toolContext';
+import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
 import { resolvePhotoGate, type PhotoCta, type PhotoGate } from '@/lib/photo/gating';
 import { cn } from '@/lib/utils';
 import { flushKept } from '@/lib/assistant/copilot/kept';
@@ -60,6 +63,9 @@ export interface ExportDialogProps {
   /** Test seam. */
   exporters?: { project: typeof exportProject; stateless: typeof exportStateless };
 }
+
+/** The review chip of an Aperture export: the Aperture landing page. */
+const APERTURE_REVIEW_TOOL = { tool: PHOTO_DEFAULT_SLUG, name: PHOTO_BRAND };
 
 const FORMAT_LABEL: Record<Format, string> = { jpg: 'JPG', png: 'PNG', webp: 'WebP', avif: 'AVIF', tiff: 'TIFF' };
 const fmtBytes = (n: number) => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1000))} KB`);
@@ -119,6 +125,8 @@ export function ExportDialog(props: ExportDialogProps) {
   const qualityApplies = format !== 'png' && format !== 'tiff';
   const done = live?.status === 'completed';
   const failed = live?.status === 'failed';
+  // MM151: the editor's page view: an error toast or a failed export closes the review ask.
+  useReviewPageGuard(failed || !!error);
 
   /** The gate of one Max-size option (the cap itself comes from capabilities; the served table names the rung). */
   const sizeGate = (mp: number): Exclude<PhotoGate, { allowed: true }> => {
@@ -213,7 +221,10 @@ export function ExportDialog(props: ExportDialogProps) {
         </DialogHeader>
 
         {descriptor ? (
-          <ResultPanel descriptor={descriptor} surface="tool_page" onRunAnother={reset} metadataStrip={false} recordHistory={false} />
+          // MM151: the review ask may open under the export's Download (photo_export).
+          <ReviewToolContext.Provider value={APERTURE_REVIEW_TOOL}>
+            <ResultPanel descriptor={descriptor} surface="tool_page" onRunAnother={reset} metadataStrip={false} recordHistory={false} reviewSurface="photo_export" />
+          </ReviewToolContext.Provider>
         ) : (
           <div className="space-y-4">
             {!renderReady ? (

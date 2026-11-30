@@ -57,6 +57,8 @@ import { publishLimitRefusal } from '@/lib/auth/quotaBus';
 import type { Tier } from '@/lib/auth/accountApi';
 import { useExportOptions } from '@/lib/studio/useExportOptions';
 import { ExportOutputPicker } from './export-output-picker';
+import { ReviewPromptStrip } from '@/components/reviews/review-prompt-strip';
+import { useDownloadMoment, useReviewPageGuard } from '@/lib/reviews/pageGuard';
 import { activationEvents, analytics, EVENTS, markJobStarted, takeJobDuration } from '@/lib/analytics';
 import type { StudioExportStartedProps } from '@/lib/analytics';
 import { exportDurationRatioBucket, studioHost } from '@/lib/studio/telemetry';
@@ -98,6 +100,9 @@ type ExportIntent = 'download' | 'publish';
  * upload flow via cs:publish-request) — and emits the cs:export-* lifecycle so
  * Darkroom can drive its own toasts/download outside the iframe.
  */
+/** The review chip of a Darkroom export: the Darkroom tool page (brand names stay English). */
+const DARKROOM_REVIEW_TOOL = { tool: 'content-studio', name: 'Darkroom' };
+
 const ExportDialog: React.FC<{ projectId: string; disabled?: boolean }> = (props) => {
   // MM52 (design §2.15): no Darkroom export on translator deployments. A wrapper,
   // so the dialog's hooks are never conditional.
@@ -491,6 +496,10 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
   const queued = inFlight && !!job?.queued;
   const rendering = inFlight && !queued;
   const done = job?.status === 'completed';
+  // MM151: the export's Download (the shared download store) is the review ask's moment.
+  const exportMoment = useDownloadMoment(done ? jobId : null);
+  // The editor's page view: an error toast or a limit dialog in it, or a failed render, closes the ask.
+  useReviewPageGuard(job?.status === 'failed');
 
   return (
     <Dialog
@@ -811,6 +820,14 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
                     {t('contentStudio.export.downloadCaptions')}
                   </Button>
                 )}
+                <ReviewPromptStrip
+                  key={jobId ?? 'none'}
+                  surface="studio_export"
+                  trigger={exportMoment}
+                  jobId={jobId}
+                  tool={DARKROOM_REVIEW_TOOL}
+                  editInNewTab
+                />
               </div>
             )}
             <DialogFooter>

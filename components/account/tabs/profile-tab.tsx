@@ -17,10 +17,18 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 import { fetchSettings, patchSettings, revokeSessions, type AccountSettings, type SettingsPatch } from '@/lib/auth/accountApi';
 import { requestTourReplay } from '@/lib/onboarding/state';
 import { requireToken } from '@/lib/account/requireToken';
+import { AccountReviewPanel } from '@/components/reviews/account-review-panel';
 
 type VerifyStatus = 'idle' | 'sending' | 'sent' | 'sendFailed' | 'checking' | 'stillUnverified';
 
-export const ProfileTab: React.FC<{ copy: AccountCopy }> = ({ copy }) => {
+export const ProfileTab: React.FC<{
+  copy: AccountCopy;
+  /** MM151: tool page slug -> localized name for the review card. */
+  reviewToolNames?: Record<string, string>;
+  /** MM151: arrived through `?tab=profile&review=1`. */
+  reviewLink?: boolean;
+  onReviewLinkDone?: () => void;
+}> = ({ copy, reviewToolNames, reviewLink = false, onReviewLinkDone }) => {
   const c = copy.profile;
   const { t } = useLocalization(['interface']);
   const auth = useAuth();
@@ -110,6 +118,10 @@ export const ProfileTab: React.FC<{ copy: AccountCopy }> = ({ copy }) => {
           {note}
         </p>
       </Panel>
+
+      {/* MM151: "Your review" (design REVIEWS.md §4.4). Renders nothing while the review
+          routes are off (404), so the tab is unchanged until REVIEWS_ENABLED. */}
+      <AccountReviewPanel copy={copy.review} toolNames={reviewToolNames} deepLink={reviewLink} onDeepLinkDone={onReviewLinkDone} />
 
       <Panel title={c.emailTitle} titleAs="h2">
         <div className="grid gap-3">

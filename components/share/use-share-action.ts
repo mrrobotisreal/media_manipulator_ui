@@ -32,6 +32,8 @@ export interface ShareActionArgs {
   formatExpiry: (iso: string) => string;
   /** Called after a revoke succeeded (the history tab refetches). */
   onRevoked?: () => void;
+  /** Called after a link was copied (MM151: the review ask's share moment). */
+  onCopied?: () => void;
 }
 
 /** Maps an API failure to the message shown for it (unit-tested). */
@@ -54,7 +56,7 @@ export function shareErrorMessage(code: ShareErrorCode, m: ShareMessages): strin
  * Create / revoke for one job. Create is NOT idempotent (each click mints a new link and the
  * plaintext token is only ever returned once), so nothing here caches or re-shows a link.
  */
-export function useShareAction({ jobId, kind, source, messages, formatExpiry, onRevoked }: ShareActionArgs) {
+export function useShareAction({ jobId, kind, source, messages, formatExpiry, onRevoked, onCopied }: ShareActionArgs) {
   const [busy, setBusy] = useState(false);
   const [revoking, setRevoking] = useState(false);
   const [limitOpen, setLimitOpen] = useState(false);
@@ -72,6 +74,7 @@ export function useShareAction({ jobId, kind, source, messages, formatExpiry, on
           { job_kind: shareJobKind(kind), source },
           { job_id: jobId },
         );
+        onCopied?.();
       } else {
         toast.message(messages.copyManually(created.url), { duration: 20_000 });
       }
@@ -82,7 +85,7 @@ export function useShareAction({ jobId, kind, source, messages, formatExpiry, on
     } finally {
       setBusy(false);
     }
-  }, [busy, formatExpiry, jobId, kind, messages, source]);
+  }, [busy, formatExpiry, jobId, kind, messages, onCopied, source]);
 
   const revoke = useCallback(async () => {
     setRevoking(true);
