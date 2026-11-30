@@ -24,6 +24,18 @@ const HEAVY_MODULES = [
   './word-rotate',
 ];
 
+// MM157: every long-form tutorial article (views/tutorials/*.tsx).
+const TUTORIAL_ARTICLES = [
+  'views/tutorials/ai-frame-interpolation.tsx',
+  'views/tutorials/aperture.tsx',
+  'views/tutorials/audio-getting-started.tsx',
+  'views/tutorials/content-studio.tsx',
+  'views/tutorials/image-getting-started.tsx',
+  'views/tutorials/medi.tsx',
+  'views/tutorials/motion.tsx',
+  'views/tutorials/video-getting-started.tsx',
+];
+
 const FIRST_LOAD = [
   'views/promo-signup.tsx',
   'app/(localized)/[lang]/sign-up/page.tsx',
@@ -83,6 +95,13 @@ const FIRST_LOAD = [
   'views/about.tsx',
   'app/(localized)/[lang]/about/page.tsx',
   'components/about/founder-avatar.tsx',
+  // MM157: /tutorials and every tutorial article.
+  'views/tutorials.tsx',
+  'app/(localized)/[lang]/tutorials/page.tsx',
+  'components/tutorials/newest-frame.tsx',
+  'components/tutorials/tutorial-spotlight.tsx',
+  'components/magicui/scroll-progress.tsx',
+  ...TUTORIAL_ARTICLES,
 ];
 
 describe('MM145: motion stays out of the first load', () => {
@@ -165,5 +184,36 @@ describe('MM156: /voices and /about load motion only after idle', () => {
   it('each page has exactly one focal frame', () => {
     expect(read('views/voices.tsx').match(/<VoiceShowcaseFrame>/g)?.length).toBe(1);
     expect(read('views/about.tsx').match(/<FounderAvatar /g)?.length).toBe(1);
+  });
+});
+
+describe('MM157: /tutorials and its articles load motion only after idle', () => {
+  it('the Newest frame mounts the Border Beam lazily, behind the idle gate', () => {
+    const src = read('components/tutorials/newest-frame.tsx');
+    expect(staticImports(src)).toContain('@/components/promo/lazy-border-beam');
+    expect(src).toMatch(/useAfterIdle\(\)/);
+    expect(src).toMatch(/\{idle \? \(\s*<LazyBorderBeam/);
+  });
+
+  it('the index has exactly one focal frame, and it carries the tutorials-newest test id', () => {
+    const page = read('views/tutorials.tsx');
+    expect(page.match(/<TutorialsNewestFrame /g)?.length).toBe(1);
+    expect(page).not.toMatch(/LazyBorderBeam/);
+    expect(read('components/tutorials/newest-frame.tsx')).toMatch(/data-testid="tutorials-newest"/);
+  });
+
+  it('the scroll-progress bar is CSS scroll-driven, with no animation library', () => {
+    const src = read('components/magicui/scroll-progress.tsx');
+    expect(src).not.toMatch(/from ['"]motion/);
+    expect(src).toMatch(/mm-scroll-progress/);
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes mm-scroll-progress /);
+    expect(css).toMatch(/animation-timeline: scroll\(root block\)/);
+  });
+
+  it.each(TUTORIAL_ARTICLES)('%s renders the scroll-progress bar once', (file) => {
+    const src = read(file);
+    expect(staticImports(src)).toContain('@/components/magicui/scroll-progress');
+    expect(src.match(/<ScrollProgress \/>/g)?.length).toBe(1);
   });
 });

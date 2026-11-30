@@ -312,6 +312,30 @@
   animation: mm-shiny-text 8s infinite;
 }
 
+/* MM157: Magic UI scroll-progress (components/magicui/scroll-progress.tsx), the coral bar at
+   the top of each tutorial. A scroll-driven animation where the browser has scroll timelines;
+   elsewhere the component writes --mm-scroll-progress (0..1) and the transform reads it.
+   Transform only; runs regardless of prefers-reduced-motion (the bar carries
+   .mm-motion-always). RTL pages fill from the right. The `animation` shorthand resets the
+   timeline, so `animation-timeline` comes after it. */
+@keyframes mm-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.mm-scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(var(--mm-scroll-progress, 0));
+}
+[dir='rtl'] .mm-scroll-progress {
+  transform-origin: right center;
+}
+@supports (animation-timeline: scroll()) {
+  .mm-scroll-progress {
+    animation: mm-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
 /* MM148: Magic UI shine-border (components/magicui/shine-border.tsx), the home drop zone's
    edge while a file is dragged over it. A background-position sweep (no layout, no JS); runs
    regardless of prefers-reduced-motion (the element carries .mm-motion-always). */

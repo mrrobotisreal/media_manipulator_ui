@@ -1,5 +1,6 @@
 import React from 'react';
 import ContentReadTracker from '@/components/analytics/content-read-tracker';
+import { ScrollProgress } from '@/components/magicui/scroll-progress';
 import Link from 'next/link';
 import { Clapperboard } from 'lucide-react';
 import RelatedLinks from '@/components/related-links';
@@ -8,6 +9,7 @@ import { TutorialByline } from '@/components/articles/article-byline';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import { Panel } from '@/components/darkroom/panel';
+import { MagicCard } from '@/components/magicui/magic-card';
 
 const SHOT_BASE = 'https://pub-13a4fdf185fa488299e681e08dd9f856.r2.dev';
 const SCREENSHOTS = {
@@ -48,11 +50,13 @@ const ContentStudioTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
       {/* Reading measurement: content_read_progress at 25/50/75, content_read_completed
           at >=90% scroll AND >=15s active. Renders nothing. */}
       <ContentReadTracker slug="content-studio" contentType="tutorial" />
+      {/* MM157: coral reading-progress bar (CSS scroll-driven, no motion). Decoration only. */}
+      <ScrollProgress />
       {/* This is the only route left that loads anything from R2 — the four
           tutorial screenshots. Scoped here rather than in the root layout so no
           other page pays for a connection it will never use. */}
       <ResourceHints dnsPrefetch={[SHOT_BASE]} />
-      <div className="max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
+      <div className="mm-motion-always max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
         <aside className="hidden lg:block w-[300px] shrink-0">
           
         </aside>
@@ -105,17 +109,19 @@ const ContentStudioTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
               <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.shortcuts.title`)}</h2>
               <p className="mb-4">{t(`${K}.shortcuts.body`)}</p>
 
-              <Panel level="1" accent="data" className="not-prose mt-8">
-                <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`)}</h2>
-                <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`)}</p>
-                <Link
-                  href={localizeHref('/tools/content-studio', loc)}
-                  className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
-                >
-                  <Clapperboard className="w-4 h-4" />
-                  {t(`${K}.cta.button`)}
-                </Link>
-              </Panel>
+              <MagicCard asChild tone="data" strength="quiet" gradientSize={320} className="rounded-lg">
+                <Panel level="1" accent="data" className="not-prose mt-8">
+                  <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`)}</h2>
+                  <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`)}</p>
+                  <Link
+                    href={localizeHref('/tools/content-studio', loc)}
+                    className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
+                  >
+                    <Clapperboard className="w-4 h-4" />
+                    {t(`${K}.cta.button`)}
+                  </Link>
+                </Panel>
+              </MagicCard>
 
               <div className="not-prose">
                 <RelatedLinks

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Bot } from 'lucide-react';
 import ContentReadTracker from '@/components/analytics/content-read-tracker';
+import { ScrollProgress } from '@/components/magicui/scroll-progress';
 import RelatedLinks from '@/components/related-links';
 import { TutorialByline } from '@/components/articles/article-byline';
 import { PageFaq } from '@/components/page-faq';
@@ -9,6 +10,8 @@ import { MediPlans } from '@/components/assistant/landing/medi-landing';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import { Panel } from '@/components/darkroom/panel';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { TutorialSpotlight } from '@/components/tutorials/tutorial-spotlight';
 import { MEDI_BRAND } from '@/lib/assistant/brand';
 import type { TiersResponse } from '@/lib/auth/accountApi';
 
@@ -30,12 +33,15 @@ const MediTutorial: React.FC<{ locale?: string; tiers?: TiersResponse | null }> 
   const brand = { values: { brand: MEDI_BRAND } };
   const list = (key: string) => t(`${K}.${key}`, { ...brand, returnObjects: true }) as string[];
   const faq = (t(`${K}.faq.items`, { ...brand, returnObjects: true }) as Array<{ q: string; a: string }>);
+  // MM157: each workflow's numbered steps sit in a quiet teal spotlight box (hover / focus inside).
   const steps = (k: string) => (
-    <ol className="list-decimal ps-6 space-y-1 mb-4">
-      {list(`${k}.steps`).map((x) => (
-        <li key={x}>{x}</li>
-      ))}
-    </ol>
+    <TutorialSpotlight>
+      <ol className="list-decimal ps-6 space-y-1 my-0">
+        {list(`${k}.steps`).map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ol>
+    </TutorialSpotlight>
   );
   const bullets = (k: string) => (
     <ul className="list-disc ps-6 space-y-1 mb-4">
@@ -52,7 +58,9 @@ const MediTutorial: React.FC<{ locale?: string; tiers?: TiersResponse | null }> 
   return (
     <>
       <ContentReadTracker slug="medi" contentType="tutorial" />
-      <div className="max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
+      {/* MM157: coral reading-progress bar (CSS scroll-driven, no motion). Decoration only. */}
+      <ScrollProgress />
+      <div className="mm-motion-always max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
         <aside className="hidden lg:block w-[300px] shrink-0" />
         <div className="flex-1 min-w-0">
           <Panel level="1">
@@ -121,17 +129,19 @@ const MediTutorial: React.FC<{ locale?: string; tiers?: TiersResponse | null }> 
 
               <PageFaq title={t(`${K}.faq.title`)} items={faq} id="medi-tutorial-faq" headingClassName={H2} />
 
-              <Panel level="1" accent="data" className="not-prose mt-8">
-                <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`, brand)}</h2>
-                <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`, brand)}</p>
-                <Link
-                  href={localizeHref('/tools/medi', loc)}
-                  className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
-                >
-                  <Bot className="w-4 h-4" aria-hidden="true" />
-                  {t(`${K}.cta.button`, brand)}
-                </Link>
-              </Panel>
+              <MagicCard asChild tone="data" strength="quiet" gradientSize={320} className="rounded-lg">
+                <Panel level="1" accent="data" className="not-prose mt-8">
+                  <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`, brand)}</h2>
+                  <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`, brand)}</p>
+                  <Link
+                    href={localizeHref('/tools/medi', loc)}
+                    className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
+                  >
+                    <Bot className="w-4 h-4" aria-hidden="true" />
+                    {t(`${K}.cta.button`, brand)}
+                  </Link>
+                </Panel>
+              </MagicCard>
               <div className="not-prose">
                 <RelatedLinks
                   title={t(`${K}.related.title`)}

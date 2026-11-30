@@ -109,6 +109,16 @@ function markerRuntime(): TranslatorMarkerRuntime | null {
   return loadTranslatorMarkerRuntime();
 }
 
+/** `interpolate` on every string leaf of a `returnObjects` result. Copies; never mutates the bundle. */
+function interpolateTree(value: unknown, values: Record<string, string | number>): unknown {
+  if (typeof value === 'string') return interpolate(value, values);
+  if (Array.isArray(value)) return value.map((v) => interpolateTree(v, values));
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, interpolateTree(v, values)]));
+  }
+  return value;
+}
+
 /** Every string leaf of a `returnObjects` result, marked with its own dotted key. Copies; never mutates the bundle. */
 function markTree(
   value: unknown,
@@ -129,7 +139,7 @@ function markTree(
 
 export interface ServerT {
   (key: string): string;
-  (key: string, options: { returnObjects: true }): unknown;
+  (key: string, options: { returnObjects: true; values?: Record<string, string | number> }): unknown;
   (key: string, options: { values: Record<string, string | number> }): string;
 }
 
@@ -171,9 +181,12 @@ function buildServerT(
     const value = lookup(key, defaultNamespace, locale);
     if (options?.returnObjects) {
       if (value === undefined) return [];
-      if (!runtime) return value;
+      // MM157: `values` fill every string leaf too (the Medi tutorial's step lists passed
+      // `{ brand }` and printed a literal `{{brand}}`). A copy; the bundle is never mutated.
+      const filled = options.values ? interpolateTree(value, options.values) : value;
+      if (!runtime) return filled;
       const { namespace, path } = splitKey(key, defaultNamespace);
-      return markTree(value, runtime, namespace, path, locale);
+      return markTree(filled, runtime, namespace, path, locale);
     }
     if (typeof value === 'string') {
       const text = interpolate(value, options?.values);
