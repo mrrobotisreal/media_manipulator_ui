@@ -12,6 +12,17 @@ import { describe, expect, it } from 'vitest';
 const ROOT = join(__dirname, '..', '..');
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');
 
+const TUTORIAL_ARTICLES = [
+  'views/tutorials/ai-frame-interpolation.tsx',
+  'views/tutorials/aperture.tsx',
+  'views/tutorials/audio-getting-started.tsx',
+  'views/tutorials/content-studio.tsx',
+  'views/tutorials/image-getting-started.tsx',
+  'views/tutorials/medi.tsx',
+  'views/tutorials/motion.tsx',
+  'views/tutorials/video-getting-started.tsx',
+];
+
 const UNGATED = [
   'components/magicui/hero-video-dialog.tsx',
   'components/magicui/number-ticker.tsx',
@@ -51,6 +62,12 @@ const UNGATED = [
   // MM158: the backlit radio voice player.
   'components/voices/radio-player.tsx',
   'components/voices/lightning-waveform.tsx',
+  // MM157: /tutorials and its articles.
+  'views/tutorials.tsx',
+  'components/tutorials/newest-frame.tsx',
+  'components/tutorials/tutorial-spotlight.tsx',
+  'components/magicui/scroll-progress.tsx',
+  ...TUTORIAL_ARTICLES,
 ];
 
 describe('reduced-motion override (Mitch, 2026-11-28)', () => {
@@ -142,5 +159,26 @@ describe('MM158: the radio voice player ignores Reduce motion too', () => {
     const css = read('app/globals.css');
     expect(css).toMatch(/@keyframes mm-radio-lamp /);
     expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-radio/);
+  });
+});
+
+describe('MM157: /tutorials and its articles ignore Reduce motion too', () => {
+  it('the index root sits in .mm-motion-always', () => {
+    expect(read('views/tutorials.tsx')).toMatch(/className="mm-motion-always /);
+  });
+
+  it.each(TUTORIAL_ARTICLES)('%s: the article root sits in .mm-motion-always', (file) => {
+    expect(read(file)).toMatch(/className="mm-motion-always max-w-\[1600px\]/);
+  });
+
+  it('the scroll-progress bar carries the class on its own root (it is fixed, outside the article root)', () => {
+    expect(read('components/magicui/scroll-progress.tsx')).toMatch(/'mm-motion-always mm-scroll-progress /);
+  });
+
+  it('the scroll-progress keyframe in globals.css is not gated on reduced motion', () => {
+    const css = read('app/globals.css');
+    expect(css).toMatch(/@keyframes mm-scroll-progress /);
+    expect(css).not.toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mm-scroll-progress/);
+    expect(read('components/magicui/scroll-progress.tsx')).not.toMatch(/prefers-reduced-motion|matchMedia/);
   });
 });

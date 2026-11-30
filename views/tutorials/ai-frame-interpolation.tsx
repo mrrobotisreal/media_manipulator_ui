@@ -1,10 +1,12 @@
 import React from 'react';
 import ContentReadTracker from '@/components/analytics/content-read-tracker';
+import { ScrollProgress } from '@/components/magicui/scroll-progress';
 import Link from 'next/link';
 import EmbeddedToolPanel from '@/components/tools/embedded-tool-panel-client';
 import { getToolPanelShellLabels } from '@/components/tools/tool-panel-shell-labels';
 import RelatedLinks from '@/components/related-links';
 import { Panel } from '@/components/darkroom/panel';
+import { TutorialSpotlight } from '@/components/tutorials/tutorial-spotlight';
 import { TutorialByline, TutorialScreenshot } from '@/components/articles/article-byline';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
@@ -50,7 +52,9 @@ const AIFrameInterpolationTutorial: React.FC<{ locale?: string }> = ({ locale })
       {/* Reading measurement: content_read_progress at 25/50/75, content_read_completed
           at >=90% scroll AND >=15s active. Renders nothing. */}
       <ContentReadTracker slug="ai-frame-interpolation" contentType="tutorial" />
-      <div className="max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
+      {/* MM157: coral reading-progress bar (CSS scroll-driven, no motion). Decoration only. */}
+      <ScrollProgress />
+      <div className="mm-motion-always max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
         <aside className="hidden lg:block w-[300px] shrink-0">
 
         </aside>
@@ -156,21 +160,24 @@ const AIFrameInterpolationTutorial: React.FC<{ locale?: string }> = ({ locale })
               <h2 className="text-2xl font-semibold mb-3 text-card-foreground">
                 {t(`${K}.howTo.title`)}
               </h2>
-              <ol className="list-decimal pl-6 space-y-1 mb-4">
-                {howToSteps.map((item, idx) => (
-                  <li key={idx}>
-                    <ServerTrans
-                      i18nKey="_inline"
-                      defaults={item}
-                      components={{
-                        linkTool: <Link href={localizeHref('/tools/ai-frame-interpolation', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary" />,
-                        strong: <strong />,
-                        em: <em />,
-                      }}
-                    />
-                  </li>
-                ))}
-              </ol>
+              {/* MM157: the numbered how-to steps sit in a quiet teal spotlight box (hover / focus inside). */}
+              <TutorialSpotlight>
+                <ol className="list-decimal pl-6 space-y-1 my-0">
+                  {howToSteps.map((item, idx) => (
+                    <li key={idx}>
+                      <ServerTrans
+                        i18nKey="_inline"
+                        defaults={item}
+                        components={{
+                          linkTool: <Link href={localizeHref('/tools/ai-frame-interpolation', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary" />,
+                          strong: <strong />,
+                          em: <em />,
+                        }}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </TutorialSpotlight>
 
               <h2 className="text-2xl font-semibold mb-3 text-card-foreground">
                 {t(`${K}.faq.title`)}

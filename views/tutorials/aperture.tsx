@@ -2,11 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import { Aperture } from 'lucide-react';
 import ContentReadTracker from '@/components/analytics/content-read-tracker';
+import { ScrollProgress } from '@/components/magicui/scroll-progress';
 import RelatedLinks from '@/components/related-links';
 import { TutorialByline, TutorialScreenshot } from '@/components/articles/article-byline';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import { Panel } from '@/components/darkroom/panel';
+import { MagicCard } from '@/components/magicui/magic-card';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 
 const K = 'tutorials.tutorials.aperture.page';
@@ -38,7 +40,9 @@ const ApertureTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
   return (
     <>
       <ContentReadTracker slug="aperture" contentType="tutorial" />
-      <div className="max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
+      {/* MM157: coral reading-progress bar (CSS scroll-driven, no motion). Decoration only. */}
+      <ScrollProgress />
+      <div className="mm-motion-always max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
         <aside className="hidden lg:block w-[300px] shrink-0" />
         <div className="flex-1 min-w-0">
           <Panel level="1">
@@ -61,17 +65,19 @@ const ApertureTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
                 </React.Fragment>
               ))}
 
-              <Panel level="1" accent="data" className="not-prose mt-8">
-                <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`, brand)}</h2>
-                <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`, brand)}</p>
-                <Link
-                  href={localizeHref('/tools/aperture', loc)}
-                  className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
-                >
-                  <Aperture className="w-4 h-4" aria-hidden="true" />
-                  {t(`${K}.cta.button`, brand)}
-                </Link>
-              </Panel>
+              <MagicCard asChild tone="data" strength="quiet" gradientSize={320} className="rounded-lg">
+                <Panel level="1" accent="data" className="not-prose mt-8">
+                  <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`, brand)}</h2>
+                  <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`, brand)}</p>
+                  <Link
+                    href={localizeHref('/tools/aperture', loc)}
+                    className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
+                  >
+                    <Aperture className="w-4 h-4" aria-hidden="true" />
+                    {t(`${K}.cta.button`, brand)}
+                  </Link>
+                </Panel>
+              </MagicCard>
 
               <div className="not-prose">
                 <RelatedLinks

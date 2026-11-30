@@ -9,6 +9,9 @@ import { PageFaq } from '@/components/page-faq';
 import { TUTORIAL_DATES } from '@/content/pageDates';
 import { TUTORIAL_GOALS, TUTORIAL_INDEX, tutorialBrandValues, type TutorialGoal, type TutorialIndexEntry } from '@/content/tutorialIndex';
 import { formatArticleDate } from '@/components/articles/article-byline';
+import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
+import { MagicCard } from '@/components/magicui/magic-card';
+import { TutorialsNewestFrame } from '@/components/tutorials/newest-frame';
 
 const GOAL_ICONS: Record<TutorialGoal, React.ReactNode> = {
   files: <ImageIcon className="w-7 h-7 text-premium" />,
@@ -20,18 +23,28 @@ const GOAL_ICONS: Record<TutorialGoal, React.ReactNode> = {
 };
 
 const NEWEST_COUNT = 4;
+/** The "Read tutorial →" string ends in its own arrow; the hover link draws one, so drop the glyph. */
+const stripArrow = (label: string) => label.replace(/\s*[→←]\s*$/u, '');
 const brand = { values: { brand: PHOTO_BRAND } };
 
 /**
  * The tutorials index. Both the "newest" strip and the goal groups are built from `TUTORIAL_INDEX` and
  * `TUTORIAL_DATES`, so publishing a tutorial adds it here with no edit to this file.
+ *
+ * MM157 (Magic UI, same rules as MM148/MM155/MM156): the "Newest" panel is the one focal moment
+ * (`TutorialsNewestFrame`: teal Backlight + a lazy teal Border Beam after idle, so `motion` stays out
+ * of the first load). Every tutorial card gets a quiet teal Magic Card spotlight on hover and on focus
+ * inside, and its "Read" link is an `InteractiveHoverLink tone="quiet"`. The closing CTAs are interactive
+ * hover links (1 primary, 1 quiet). No Animated Shiny Text: the goal sections have no kicker or eyebrow,
+ * and none is added. The root carries `.mm-motion-always`.
  */
 const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const t = getServerT('interface', locale);
   const loc = locale ?? 'en-US';
 
   const card = (e: TutorialIndexEntry, withDate: boolean) => (
-    <Panel level="2" muted as="article" key={e.path} className="lg:p-6 transition-shadow">
+    <MagicCard key={e.path} asChild tone="data" strength="quiet" gradientSize={300} className="rounded-md">
+      <Panel level="2" muted as="article" className="lg:p-6 transition-shadow">
       <h3 className="text-xl font-semibold mb-2 text-card-foreground hover:text-data">
         <Link href={localizeHref(e.path, loc)}>{t(`tutorials.tutorials.${e.key}.title`, { values: tutorialBrandValues(e.key) })}</Link>
       </h3>
@@ -44,10 +57,11 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
         ) : null}
       </div>
       <p className="text-muted-foreground mb-4">{t(`tutorials.tutorials.${e.key}.excerpt`, { values: tutorialBrandValues(e.key) })}</p>
-      <Link href={localizeHref(e.path, loc)} className="text-data hover:text-data font-medium">
-        {t('tutorials.readTutorial')}
-      </Link>
-    </Panel>
+      <InteractiveHoverLink tone="quiet" href={localizeHref(e.path, loc)} className="h-9 px-4">
+        {stripArrow(t('tutorials.readTutorial'))}
+      </InteractiveHoverLink>
+      </Panel>
+    </MagicCard>
   );
 
   const newest = [...TUTORIAL_INDEX]
@@ -62,16 +76,16 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
 
   return (
     <>
-      <div className="px-4 sm:px-6"><Panel level="1" className="max-w-7xl mx-auto my-2">
+      <div className="mm-motion-always px-4 sm:px-6"><Panel level="1" className="max-w-7xl mx-auto my-2">
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">{t('tutorials.title')}</h1>
           <p className="text-lg text-muted-foreground mb-4">{t('tutorials.intro')}</p>
           <p className="text-muted-foreground mb-8">{t('tutorials.intro2')}</p>
 
-          <Panel level="2" as="section" className="mb-10" data-testid="tutorials-newest">
+          <TutorialsNewestFrame className="mb-10">
             <h2 className="text-2xl font-semibold text-card-foreground">{t('tutorials.newest.title')}</h2>
             <p className="text-muted-foreground mt-1 mb-4">{t('tutorials.newest.intro')}</p>
             <div className="grid gap-4 md:grid-cols-2">{newest.map((e) => card(e, true))}</div>
-          </Panel>
+          </TutorialsNewestFrame>
 
           <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('tutorials.goalsTitle')}</h2>
           <p className="text-muted-foreground mb-6">{t('tutorials.goalsIntro')}</p>
@@ -117,18 +131,10 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
             <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t('tutorials.newToHere.title')}</h2>
             <p className="text-muted-foreground mb-4">{t('tutorials.newToHere.body')}</p>
             <div className="flex flex-wrap gap-3">
-              <Link
-                href={localizeHref('/how-it-works', loc)}
-                className="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-[var(--accent-primary-hover)] transition-colors"
-              >
-                {t('tutorials.newToHere.ctaHow')}
-              </Link>
-              <Link
-                href={localizeHref('/', loc)}
-                className="bg-card border border-border text-card-foreground px-4 py-2 rounded-lg hover:bg-muted transition-colors"
-              >
+              <InteractiveHoverLink href={localizeHref('/how-it-works', loc)}>{t('tutorials.newToHere.ctaHow')}</InteractiveHoverLink>
+              <InteractiveHoverLink tone="quiet" href={localizeHref('/', loc)}>
                 {t('tutorials.newToHere.ctaConvert')}
-              </Link>
+              </InteractiveHoverLink>
             </div>
           </Panel>
         

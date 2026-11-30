@@ -1,5 +1,6 @@
 import React from 'react';
 import ContentReadTracker from '@/components/analytics/content-read-tracker';
+import { ScrollProgress } from '@/components/magicui/scroll-progress';
 import Link from 'next/link';
 import EmbeddedToolPanel from '@/components/tools/embedded-tool-panel-client';
 import { getToolPanelShellLabels } from '@/components/tools/tool-panel-shell-labels';
@@ -43,7 +44,9 @@ const VideoGettingStartedTutorial: React.FC<{ locale?: string }> = ({ locale }) 
       {/* Reading measurement: content_read_progress at 25/50/75, content_read_completed
           at >=90% scroll AND >=15s active. Renders nothing. */}
       <ContentReadTracker slug="video-getting-started" contentType="tutorial" />
-      <div className="max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
+      {/* MM157: coral reading-progress bar (CSS scroll-driven, no motion). Decoration only. */}
+      <ScrollProgress />
+      <div className="mm-motion-always max-w-[1600px] mx-auto my-2 flex flex-col lg:flex-row gap-6 px-4">
       <aside className="hidden lg:block w-[300px] shrink-0">
         
       </aside>
