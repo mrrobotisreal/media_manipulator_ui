@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import Providers from '@/app/providers';
 import { SITE_ORIGIN } from '@/lib/seo';
-import { inter, jetbrainsMono } from '@/lib/fonts';
+import { fontClassNames } from '@/lib/fonts';
 import { LayoutBootstrap } from '@/lib/layoutScripts';
 import { isTranslatorEnv, TRANSLATOR_ROBOTS } from '@/lib/translator/mode';
 import { SkipLink } from '@/components/skip-link';
@@ -47,7 +47,7 @@ export default function SystemRootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={fontClassNames}
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col">
