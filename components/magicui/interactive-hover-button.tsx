@@ -31,14 +31,21 @@ import { cn } from '@/lib/utils';
  */
 type Tone = 'primary' | 'quiet';
 
-function rootClass(tone: Tone, className?: string) {
+function rootClass(tone: Tone, className?: string, grouped = false) {
   return cn(
-    'mm-motion-always group relative inline-flex h-11 min-w-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border px-6 text-sm font-semibold',
+    'mm-motion-always relative inline-flex h-11 min-w-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border px-6 text-sm font-semibold',
+    // `grouped` (MM156): the label sits inside a card that is itself the link and carries
+    // `group`, so the card's hover/focus drives the flood instead of the label's own.
+    !grouped && 'group',
     'transition-[box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-instrument)]',
     'disabled:cursor-not-allowed disabled:opacity-60',
     tone === 'primary'
-      ? 'border-primary bg-primary text-primary-foreground hover:shadow-[var(--glow-primary)] focus-visible:shadow-[var(--glow-primary)]'
-      : 'border-edge-strong bg-surface-1 text-foreground hover:border-primary focus-visible:border-primary',
+      ? grouped
+        ? 'border-primary bg-primary text-primary-foreground group-hover:shadow-[var(--glow-primary)] group-focus-visible:shadow-[var(--glow-primary)]'
+        : 'border-primary bg-primary text-primary-foreground hover:shadow-[var(--glow-primary)] focus-visible:shadow-[var(--glow-primary)]'
+      : grouped
+        ? 'border-edge-strong bg-surface-1 text-foreground group-hover:border-primary group-focus-visible:border-primary'
+        : 'border-edge-strong bg-surface-1 text-foreground hover:border-primary focus-visible:border-primary',
     className,
   );
 }
@@ -96,5 +103,19 @@ export const InteractiveHoverLink = React.forwardRef<HTMLAnchorElement, Interact
   ),
 );
 InteractiveHoverLink.displayName = 'InteractiveHoverLink';
+
+/**
+ * MM156: the same look as a non-interactive <span>, for a card that is already one link
+ * (the /voices "Make your own" cards). A link cannot hold a second link, so the card keeps
+ * its `<a>` and its `group` class, and this label floods when the card is hovered or
+ * focused. Its text is part of the card link's accessible name, said once.
+ */
+export function InteractiveHoverLabel({ children, className, tone = 'primary' }: { children: React.ReactNode; className?: string; tone?: Tone }) {
+  return (
+    <span className={rootClass(tone, cn('cursor-[inherit]', className), true)}>
+      <HoverContent tone={tone}>{children}</HoverContent>
+    </span>
+  );
+}
 
 export default InteractiveHoverButton;

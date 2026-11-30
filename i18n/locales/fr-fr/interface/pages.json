@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "Générez une réplique sur ElevenLabs, téléchargez-la et déposez l'audio dans le chutier de Darkroom pour la placer sous votre montage.",
     "sumrak": "Elles narrent aussi les histoires de Сумрак, l'application d'apprentissage du russe que j'ai créée. <linkSumrak>Lisez-en plus sur winapps.io</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "Voix",
       "title": "Écoutez la voix derrière Media Manipulator",

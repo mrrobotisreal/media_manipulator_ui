@@ -2,7 +2,11 @@ import Link from 'next/link';
 import { AudioLines, Repeat, Wand2 } from 'lucide-react';
 
 import { Panel } from '@/components/darkroom/panel';
+import { AnimatedShinyText } from '@/components/magicui/animated-shiny-text';
+import { InteractiveHoverLabel, InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
+import { MagicCard } from '@/components/magicui/magic-card';
 import { VoiceShowcase } from '@/components/voices/voice-showcase';
+import { VoiceShowcaseFrame } from '@/components/voices/voice-showcase-frame';
 import { voiceShowcaseCopy } from '@/components/voices/voice-showcase-section';
 import { defaultDemoLanguageFor } from '@/content/voices';
 import { localizeHref } from '@/i18n/locales';
@@ -22,6 +26,12 @@ const MAKE_YOUR_OWN = [
  * /voices: Mitchell Wintrow's two ElevenLabs voices, playable in eight
  * languages, with links into the ElevenLabs voice library. A server component;
  * the only client island is the player.
+ *
+ * MM156 (Magic UI, same rules as MM148/MM155): the demo panel is the one focal moment
+ * (VoiceShowcaseFrame: coral Backlight + a lazy coral Border Beam), the voice cards inside it
+ * and the Make-your-own / Two kinds / tool cards get a quiet coral spotlight, the card CTAs
+ * and the Darkroom link are interactive hover labels, and the eyebrow is Animated Shiny Text.
+ * The root carries `.mm-motion-always`; `motion` loads only after idle (the beam).
  */
 const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const loc = locale ?? 'en-US';
@@ -34,10 +44,10 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const link = 'text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary';
 
   return (
-    <div className="container mx-auto max-w-[1100px] px-4 py-12 md:py-16">
+    <div className="mm-motion-always container mx-auto max-w-[1100px] px-4 py-12 md:py-16">
       <header className="mb-10 max-w-3xl">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-data">
-          {t('interface:voices.eyebrow')}
+        <p className="text-xs font-medium uppercase tracking-[0.12em]">
+          <AnimatedShinyText>{t('interface:voices.eyebrow')}</AnimatedShinyText>
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-foreground md:text-4xl">
           {t('interface:voices.title')}
@@ -46,48 +56,58 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('interface:voices.made')}</p>
       </header>
 
-      <Panel level="1" as="section">
-        <VoiceShowcase copy={voiceShowcaseCopy(t)} placement="voices_page" defaultLang={defaultDemoLanguageFor(loc)} />
-      </Panel>
+      <VoiceShowcaseFrame>
+        <VoiceShowcase copy={voiceShowcaseCopy(t)} placement="voices_page" defaultLang={defaultDemoLanguageFor(loc)} spotlight />
+      </VoiceShowcaseFrame>
 
       <Panel level="1" as="section" className="mt-6" title={t('interface:voices.makeYourOwn.title')} titleAs="h2">
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('interface:voices.makeYourOwn.intro')}</p>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {MAKE_YOUR_OWN.map(({ key, href, Icon }) => (
             <li key={key}>
-              <Link
-                href={localizeHref(href, loc)}
-                className="flex h-full flex-col rounded-lg border border-edge p-4 transition-colors hover:border-primary/50 hover:bg-surface-2"
-              >
-                <Icon aria-hidden="true" className="size-5 text-primary" />
-                <span className="mt-3 font-medium text-foreground">{t(`interface:voices.makeYourOwn.cards.${key}.title`)}</span>
-                <span className="mt-1 flex-1 text-sm text-muted-foreground">{t(`interface:voices.makeYourOwn.cards.${key}.body`)}</span>
-                <span className="mt-3 text-sm text-primary">{t('interface:voices.makeYourOwn.open')}</span>
-              </Link>
+              {/* The whole card is the link (one interactive element); its hover and focus
+                  light the quiet spotlight and flood the "Open" label. */}
+              <MagicCard asChild tone="primary" strength="quiet" gradientSize={240} className="rounded-lg">
+                <Link
+                  href={localizeHref(href, loc)}
+                  className="group flex h-full flex-col rounded-lg border border-edge p-4 transition-colors hover:border-primary/50 focus-visible:border-primary/50"
+                >
+                  <Icon aria-hidden="true" className="size-5 text-primary" />
+                  <span className="mt-3 font-medium text-foreground">{t(`interface:voices.makeYourOwn.cards.${key}.title`)}</span>
+                  <span className="mt-1 flex-1 text-sm text-muted-foreground">{t(`interface:voices.makeYourOwn.cards.${key}.body`)}</span>
+                  <InteractiveHoverLabel tone="quiet" className="mt-3 h-9 self-start px-4">
+                    {t('interface:voices.makeYourOwn.open')}
+                  </InteractiveHoverLabel>
+                </Link>
+              </MagicCard>
             </li>
           ))}
         </ul>
         <p className="mt-4 text-xs text-muted-foreground">{t('interface:voices.makeYourOwn.note')}</p>
       </Panel>
 
-      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.twoKinds.title')} titleAs="h2" data-testid="voices-two-kinds">
-        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('interface:voices.twoKinds.body')}</p>
-      </Panel>
+      <MagicCard asChild tone="primary" strength="quiet" gradientSize={360} className="rounded-lg">
+        <Panel level="1" as="section" className="mt-6" title={t('interface:voices.twoKinds.title')} titleAs="h2" data-testid="voices-two-kinds">
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('interface:voices.twoKinds.body')}</p>
+        </Panel>
+      </MagicCard>
 
       <section className="mt-10" data-testid="voices-tools">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">{t('interface:voices.tools.title')}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('interface:voices.tools.intro')}</p>
         <div className="mt-4 grid gap-6">
           {(['clone', 'design', 'change'] as const).map((key) => (
-            <Panel key={key} level="1" as="section" title={t(`interface:voices.tools.${key}.title`)} titleAs="h3">
-              <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t(`interface:voices.tools.${key}.intro`)}</p>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
-                {list(`tools.${key}.steps`).map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <p className="mt-3 text-sm text-muted-foreground">{t(`interface:voices.tools.${key}.tip`)}</p>
-            </Panel>
+            <MagicCard key={key} asChild tone="primary" strength="quiet" gradientSize={360} className="rounded-lg">
+              <Panel level="1" as="section" title={t(`interface:voices.tools.${key}.title`)} titleAs="h3">
+                <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t(`interface:voices.tools.${key}.intro`)}</p>
+                <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+                  {list(`tools.${key}.steps`).map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                <p className="mt-3 text-sm text-muted-foreground">{t(`interface:voices.tools.${key}.tip`)}</p>
+              </Panel>
+            </MagicCard>
           ))}
         </div>
       </section>
@@ -171,26 +191,41 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
         </Panel>
         <Panel level="1" as="section" title={t('interface:voices.darkroom.title')} titleAs="h2">
           <p className="text-sm text-muted-foreground">{t('interface:voices.darkroomTip')}</p>
-          <Link
-            href={localizeHref('/tools/content-studio', loc)}
-            className="mt-4 inline-flex text-sm text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
-          >
+          <InteractiveHoverLink tone="quiet" href={localizeHref('/tools/content-studio', loc)} className="mt-4">
             Darkroom
-          </Link>
-          <p className="mt-6 border-t border-edge pt-4 text-sm text-muted-foreground">
-            <ServerTrans
-              locale={loc}
-              i18nKey="interface:voices.sumrak"
-              components={{
-                linkSumrak: (
-                  <a
-                    href={SUMRAK_URL}
-                    className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
-                  />
-                ),
-              }}
-            />
-          </p>
+          </InteractiveHoverLink>
+          <div className="mt-6 border-t border-edge pt-4">
+            {/* MM156: the Сумрак cover (app icon, wordmark, tagline), linking where the
+                paragraph's link goes. Full card width on phones, at most 280 px from sm up.
+                A plain <img>, not next/image: the file is already a 15 KB WebP, and
+                next/image's client runtime would add ~4.5 KB gzip to the page's first load
+                (this server page shipped none before). width/height reserve the box. */}
+            <a href={SUMRAK_URL} className="block w-full rounded-lg sm:max-w-[280px]" data-testid="voices-sumrak-image">
+              <img
+                src="/voices/sumrak-cover.webp"
+                alt={t('interface:voices.sumrakImageAlt')}
+                width={720}
+                height={344}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full rounded-lg border border-edge"
+              />
+            </a>
+            <p className="mt-4 text-sm text-muted-foreground">
+              <ServerTrans
+                locale={loc}
+                i18nKey="interface:voices.sumrak"
+                components={{
+                  linkSumrak: (
+                    <a
+                      href={SUMRAK_URL}
+                      className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+                    />
+                  ),
+                }}
+              />
+            </p>
+          </div>
         </Panel>
       </div>
     </div>

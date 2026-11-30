@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "Kết xuất một câu thoại trên ElevenLabs, tải xuống, rồi thả âm thanh vào khay phương tiện của Darkroom để đặt dưới bản dựng của bạn.",
     "sumrak": "Chúng cũng thuyết minh các câu chuyện trong Сумрак, ứng dụng học tiếng Nga tôi đã xây dựng. <linkSumrak>Đọc thêm trên winapps.io</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "Giọng nói",
       "title": "Nghe giọng nói đằng sau Media Manipulator",

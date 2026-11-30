@@ -27,6 +27,9 @@ import { cn } from '@/lib/utils';
  *    spotlight). Both are CSS variables (`--mc-color`, `--mc-wash`, `--mc-edge`), so the
  *    gradient classes are the same strings on every card. The defaults (teal, 10% wash, full
  *    edge) are the home and /tools Darkroom card's look, unchanged.
+ *  - MM156: keyboard focus on something INSIDE the card (the /voices demo cards hold an audio
+ *    player and a link, and are not focusable themselves) shows the spotlight too. Cards that
+ *    are a single link have no focusable descendants, so nothing changes for them.
  */
 export interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
   asChild?: boolean;
@@ -93,7 +96,7 @@ export const MagicCard = React.forwardRef<HTMLDivElement, MagicCardProps>(
           className={cn(
             'pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0',
             'bg-[radial-gradient(var(--mc-size)_circle_at_var(--mc-x)_var(--mc-y),color-mix(in_oklab,var(--mc-color)_var(--mc-wash),transparent),transparent_100%)]',
-            'transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/magic:opacity-100 group-focus-visible/magic:opacity-100',
+            'transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/magic:opacity-100 group-focus-visible/magic:opacity-100 group-has-[:focus-visible]/magic:opacity-100',
           )}
         />
         <span
@@ -103,7 +106,7 @@ export const MagicCard = React.forwardRef<HTMLDivElement, MagicCardProps>(
             'pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent opacity-0',
             'mask-[linear-gradient(transparent,transparent),linear-gradient(#000,#000)] mask-intersect [mask-clip:padding-box,border-box]',
             'bg-[radial-gradient(calc(var(--mc-size)*0.8)_circle_at_var(--mc-x)_var(--mc-y),color-mix(in_oklab,var(--mc-color)_var(--mc-edge),transparent),transparent_100%)] [background-clip:border-box] [background-origin:border-box]',
-            'transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/magic:opacity-100 group-focus-visible/magic:opacity-100',
+            'transition-opacity duration-300 ease-[var(--ease-instrument)] group-hover/magic:opacity-100 group-focus-visible/magic:opacity-100 group-has-[:focus-visible]/magic:opacity-100',
           )}
         />
         <Slottable>{children}</Slottable>

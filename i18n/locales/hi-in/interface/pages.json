@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "ElevenLabs पर एक लाइन रेंडर करें, उसे डाउनलोड करें, और ऑडियो को Darkroom के मीडिया बिन में डालकर अपने एडिट के नीचे रखें।",
     "sumrak": "ये Сумрак की कहानियों का नैरेशन भी करती हैं, जो मेरा बनाया रूसी सीखने का ऐप है। <linkSumrak>winapps.io पर इसके बारे में पढ़ें</linkSumrak>।",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "आवाज़ें",
       "title": "Media Manipulator के पीछे की आवाज़ सुनें",

@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "Render a line on ElevenLabs, download it, and drop the audio into Darkroom's media bin to put it under your edit.",
     "sumrak": "They also narrate the stories in Сумрак, the Russian-learning app I built. <linkSumrak>Read about it on winapps.io</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "Voices",
       "title": "Hear the voice behind Media Manipulator",

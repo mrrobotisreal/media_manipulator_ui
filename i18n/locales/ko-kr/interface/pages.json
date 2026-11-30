@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "ElevenLabs에서 대사를 렌더링해 다운로드한 뒤, 오디오를 Darkroom의 미디어 보관함에 넣어 편집 아래에 깔아 보세요.",
     "sumrak": "이 음성들은 제가 만든 러시아어 학습 앱 Сумрак의 이야기도 낭독해요. <linkSumrak>winapps.io에서 읽어 보세요</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "음성",
       "title": "Media Manipulator 뒤의 목소리를 들어 보세요",

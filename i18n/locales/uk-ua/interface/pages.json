@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "Озвучте репліку на ElevenLabs, завантажте її й перетягніть аудіо до медіатеки Darkroom, щоб покласти його під монтаж.",
     "sumrak": "Ці голоси також читають історії в Сумраку — застосунку для вивчення російської, який я створив. <linkSumrak>Докладніше на winapps.io</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "Голоси",
       "title": "Голос, що стоїть за Media Manipulator",

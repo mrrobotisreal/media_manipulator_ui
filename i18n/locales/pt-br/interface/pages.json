@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "Renderize uma fala no ElevenLabs, baixe e solte o áudio na biblioteca de mídia do Darkroom para colocá-lo sob a sua edição.",
     "sumrak": "Elas também narram as histórias do Сумрак, o aplicativo para aprender russo que eu criei. <linkSumrak>Leia sobre ele no winapps.io</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "Vozes",
       "title": "Ouça a voz por trás do Media Manipulator",

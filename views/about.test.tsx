@@ -17,6 +17,8 @@ vi.mock('next/image', () => ({
 
 // The client RelatedLinks island needs the app router; it is not under test here.
 vi.mock('@/components/related-links', () => ({ default: () => null }));
+// The beam is a next/dynamic chunk mounted after idle; never rendered on the server.
+vi.mock('@/components/promo/lazy-border-beam', () => ({ LazyBorderBeam: () => null }));
 
 import AboutPage from './about';
 
@@ -33,6 +35,17 @@ describe('/about founder block (MM85 acceptance 3)', () => {
     expect(html).toContain('href="mailto:privacy@media-manipulator.com"');
     expect(html).toContain('href="/contact"');
     expect(html).not.toContain("We're a small team");
+  });
+
+  it('MM156: the photo sits in the focal avatar frame, section cards get the spotlight, starting points are hover links', () => {
+    const html = renderToStaticMarkup(<AboutPage locale="en-US" />);
+    expect(html).toMatch(/^(<link [^>]*>)*<div class="mm-motion-always /);
+    expect(html).toMatch(/data-testid="about-founder-avatar"[\s\S]*<img[^>]*src="\/ProfilePic.webp"[^>]*width="160"[^>]*height="160"/);
+    expect(html.match(/data-magic-card-spotlight=""/g)?.length).toBe(12);
+    const points = html.slice(html.indexOf('data-testid="about-starting-points"'));
+    for (const href of ['/how-it-works', '/tutorials', '/privacy-policy', '/terms-of-service']) {
+      expect(points).toContain(`href="${href}"`);
+    }
   });
 
   it.each(locales.map((l) => [l.code]))('%s renders the name, an alt text and the contact link', (code) => {

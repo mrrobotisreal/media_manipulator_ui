@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "Erzeuge eine Zeile auf ElevenLabs, lade sie herunter und zieh das Audio in die Medienablage von Darkroom, um es unter deinen Schnitt zu legen.",
     "sumrak": "Sie lesen auch die Geschichten in Сумрак, der Russisch-Lern-App, die ich gebaut habe. <linkSumrak>Mehr dazu auf winapps.io</linkSumrak>.",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "Stimmen",
       "title": "Die Stimme hinter Media Manipulator",

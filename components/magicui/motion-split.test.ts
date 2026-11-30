@@ -71,6 +71,14 @@ const FIRST_LOAD = [
   'components/reviews/reviews-marquee-shell.tsx',
   'lib/reviews/featured.ts',
   'lib/reviews/card-copy.ts',
+  // MM156: /voices and /about.
+  'views/voices.tsx',
+  'app/(localized)/[lang]/voices/page.tsx',
+  'components/voices/voice-showcase.tsx',
+  'components/voices/voice-showcase-frame.tsx',
+  'views/about.tsx',
+  'app/(localized)/[lang]/about/page.tsx',
+  'components/about/founder-avatar.tsx',
 ];
 
 describe('MM145: motion stays out of the first load', () => {
@@ -136,5 +144,22 @@ describe('MM155: /tools loads motion only after idle', () => {
     expect(src).toMatch(/dynamic\(\(\) => import\('@\/components\/magicui\/number-ticker'\)/);
     expect(src).toMatch(/useAfterIdle\(\)/);
     expect(src).toMatch(/if \(!idle/);
+  });
+});
+
+describe('MM156: /voices and /about load motion only after idle', () => {
+  it.each(['components/voices/voice-showcase-frame.tsx', 'components/about/founder-avatar.tsx'])(
+    '%s mounts the Border Beam lazily, behind the idle gate',
+    (file) => {
+      const src = read(file);
+      expect(staticImports(src)).toContain('@/components/promo/lazy-border-beam');
+      expect(src).toMatch(/useAfterIdle\(\)/);
+      expect(src).toMatch(/\{idle \? \(\s*<LazyBorderBeam/);
+    },
+  );
+
+  it('each page has exactly one focal frame', () => {
+    expect(read('views/voices.tsx').match(/<VoiceShowcaseFrame>/g)?.length).toBe(1);
+    expect(read('views/about.tsx').match(/<FounderAvatar /g)?.length).toBe(1);
   });
 });

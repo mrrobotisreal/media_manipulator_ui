@@ -2759,6 +2759,7 @@
     },
     "darkroomTip": "ElevenLabsでセリフをレンダリングしてダウンロードし、その音声をDarkroomのメディアビンにドロップすれば、編集の下に敷くことができます。",
     "sumrak": "これらのボイスは、私が作ったロシア語学習アプリСумракの物語のナレーションも担当しています。<linkSumrak>winapps.ioで詳しく読む</linkSumrak>。",
+    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
     "home": {
       "eyebrow": "ボイス",
       "title": "Media Manipulatorの裏側の声を聞く",
