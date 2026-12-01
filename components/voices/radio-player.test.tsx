@@ -297,3 +297,29 @@ describe('VoiceShowcase with the radio player (MM158)', () => {
     expect(track.mock.calls.filter(([, p]) => p.action === 'play').map(([, p]) => p.value.lang)).toEqual(['en', 'ru']);
   });
 });
+
+describe("Apple engine: AAC first for the analyser (Web Audio reads WebM/Opus as silence there)", () => {
+  it("keeps the caller's order everywhere else, and moves audio/mp4 first when asked", async () => {
+    const { orderSources } = await import('./radio-player');
+    const kids = [<source key="w" src="/a.webm" type='audio/webm; codecs="opus"' />, <source key="m" src="/a.m4a" type="audio/mp4" />];
+    expect(orderSources(kids, false)).toBe(kids);
+    const reordered = orderSources(kids, true) as React.ReactElement<{ src: string }>[];
+    expect(reordered.map((c) => c.props.src)).toEqual(['/a.m4a', '/a.webm']);
+  });
+
+  it("detects Apple's engine by its vendor string AND GestureEvent", async () => {
+    const { prefersAacForAnalyser } = await import('./radio-player');
+    const w = window as { GestureEvent?: unknown };
+    const vendor = vi.spyOn(navigator, 'vendor', 'get').mockReturnValue('Apple Computer, Inc.');
+    try {
+      expect(prefersAacForAnalyser()).toBe(false);
+      w.GestureEvent = function GestureEvent() {};
+      expect(prefersAacForAnalyser()).toBe(true);
+      vendor.mockReturnValue('Google Inc.');
+      expect(prefersAacForAnalyser()).toBe(false);
+    } finally {
+      delete w.GestureEvent;
+      vendor.mockRestore();
+    }
+  });
+});
