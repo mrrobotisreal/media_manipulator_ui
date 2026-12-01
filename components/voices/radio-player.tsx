@@ -58,6 +58,36 @@ export const formatClock = (s: number) => {
 const fill = (template: string, values: Record<string, string>) =>
   template.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k: string) => values[k] ?? m);
 
+/**
+ * Apple's engine (Safari, and every browser on iPhone and iPad, Chrome included) plays Opus in
+ * WebM but hands Web Audio silence for it: a MediaElementAudioSourceNode on a WebM element
+ * reads all zeros, so the bolt barely twitches. The same clip in AAC (audio/mp4) reads
+ * normally. So on that engine only, an audio/mp4 source moves to the front; every other
+ * browser keeps the caller's order. Decided after mount (the server cannot know the browser).
+ */
+export function prefersAacForAnalyser(): boolean {
+  // Both signals: WebKit's vendor string (which jsdom also reports) and GestureEvent, which only
+  // WebKit defines (Safari on macOS, every iOS browser). Chromium and Firefox have neither.
+  return (
+    typeof window !== 'undefined' &&
+    navigator.vendor === 'Apple Computer, Inc.' &&
+    typeof (window as { GestureEvent?: unknown }).GestureEvent === 'function'
+  );
+}
+
+const isAac = (child: React.ReactNode) =>
+  React.isValidElement<{ type?: string }>(child) && typeof child.props.type === 'string' && child.props.type.startsWith('audio/mp4');
+
+const noSubscribe = () => () => {};
+const serverNoAac = () => false;
+
+/** The `<source>` children with AAC first when `aacFirst`; otherwise exactly as given. */
+export function orderSources(children: React.ReactNode, aacFirst: boolean): React.ReactNode {
+  if (!aacFirst) return children;
+  const list = React.Children.toArray(children);
+  return [...list.filter(isAac), ...list.filter((c) => !isAac(c))];
+}
+
 export interface RadioPlayerProps {
   /** The player's accessible name, e.g. "Mr. Wintrow: The Last Exit (English)". */
   label: string;
@@ -91,6 +121,9 @@ export function RadioPlayer({
   const seekRef = React.useRef<HTMLDivElement>(null);
   const analyser = React.useRef<AnalyserNode | null>(null);
   const [playing, setPlaying] = React.useState(false);
+  // Apple's engine only: AAC first (see prefersAacForAnalyser). False on the server and the
+  // hydrating render, so the markup matches; set once after mount.
+  const aacFirst = React.useSyncExternalStore(noSubscribe, prefersAacForAnalyser, serverNoAac);
   const [current, setCurrent] = React.useState(0);
   const [duration, setDuration] = React.useState(0);
 
@@ -129,6 +162,14 @@ export function RadioPlayer({
     const a = el.current;
     if (!a) return;
     if (a.paused) {
+      // The element chose its source before the AAC reorder; make it choose again (inside this
+      // tap, so iOS still counts the play() below as user-initiated), keeping any seek.
+      const first = a.querySelector('source');
+      if (aacFirst && first && a.currentSrc && a.currentSrc !== first.src) {
+        const at = a.currentTime;
+        a.load();
+        if (at > 0) a.currentTime = at;
+      }
       wire();
       const p = a.play();
       if (p && typeof p.catch === 'function') p.catch(() => setPlaying(false));
@@ -224,7 +265,7 @@ export function RadioPlayer({
           syncProgress();
         }}
       >
-        {children}
+        {orderSources(children, aacFirst)}
       </audio>
 
       <div className="flex items-center gap-3">
