@@ -3,6 +3,7 @@
 // Extracted so the two layouts cannot drift.
 
 import { AdsenseLoader } from '@/components/ads/adsense-loader';
+import { HeatmapHelper } from '@/components/heatmap-helper';
 import { ResourceHints } from '@/components/seo/resource-hints';
 import { ADSENSE_ENABLED, ADSENSE_SCRIPT_ORIGIN } from '@/lib/adsenseConfig';
 
@@ -123,6 +124,9 @@ export function LayoutBootstrap() {
           because eligibility depends on the pathname; it renders nothing when
           ads are off or on a translator deployment. */}
       {ADSENSE_ENABLED ? <AdsenseLoader /> : null}
+      {/* MM172: the admin heatmap preview's helper. Renders nothing; only inside the admin's
+          framed `?heatmap=1` preview does it fetch its measuring chunk. */}
+      <HeatmapHelper />
     </>
   );
 }

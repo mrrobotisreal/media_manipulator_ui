@@ -9,6 +9,7 @@ import {
   needsPrompt,
   onConsentReviewRequest,
 } from '@/lib/consent';
+import { isHeatmapPreview } from '@/lib/heatmapPreview';
 
 /**
  * Decides what consent surface — if any — is needed, and only then pays for it.
@@ -59,6 +60,8 @@ function ConsentGateInner() {
   const [showPreferences, setShowPreferences] = React.useState(false);
 
   React.useEffect(() => {
+    // MM172: no consent surface inside the admin's framed heatmap preview.
+    if (isHeatmapPreview()) return;
     let cancelled = false;
 
     // Resolve consent first. Until it settles we do not know whether this visitor is in an

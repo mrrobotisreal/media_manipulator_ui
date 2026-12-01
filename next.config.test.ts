@@ -4,18 +4,27 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match';
+import { matchHas } from 'next/dist/shared/lib/router/utils/prepare-destination';
+import type { RouteHas } from 'next/dist/lib/load-custom-routes';
 
 import nextConfig, { NON_EMBED_SOURCE } from './next.config';
 
-type Rule = { source: string; headers: { key: string; value: string }[] };
+type Rule = { source: string; has?: RouteHas[]; missing?: RouteHas[]; headers: { key: string; value: string }[] };
 
-/** Effective headers for a path: every matching rule, later rules overriding the same key. */
-async function headersFor(pathname: string): Promise<Record<string, string>> {
+/**
+ * Effective headers for a path (optionally with a query string): every matching rule, later
+ * rules overriding the same key. `has` / `missing` go through Next's own matcher (MM172).
+ */
+async function headersFor(url: string): Promise<Record<string, string>> {
+  const [pathname, search = ''] = url.split('?');
+  const query = Object.fromEntries(new URLSearchParams(search));
+  const req = { headers: {} } as unknown as Parameters<typeof matchHas>[0];
   const rules = (await nextConfig.headers!()) as Rule[];
   const out: Record<string, string> = {};
   const seen: Record<string, number> = {};
   for (const rule of rules) {
     if (!getPathMatch(rule.source)(pathname)) continue;
+    if ((rule.has || rule.missing) && !matchHas(req, query, rule.has, rule.missing)) continue;
     for (const h of rule.headers) {
       const k = h.key.toLowerCase();
       out[k] = h.value;
@@ -80,6 +89,31 @@ describe('MM88 next.config headers()', () => {
 
   it('the versioned JASSUB folder is cached immutably', async () => {
     expect((await headersFor('/jassub/2.5.23/jassub-worker.wasm'))['cache-control']).toBe('public, max-age=31536000, immutable');
+  });
+
+  // MM172: the admin's heatmap preview frames `<path>?heatmap=1`. Only that request widens
+  // frame-ancestors, only by the admin origin (no localhost outside `next dev`), never on the
+  // embed tree (which keeps its CreaTV rule), and every path still gets exactly one CSP header.
+  it.each(['/', '/pricing', '/en/tools/compress-image', '/projects/x'])(
+    '%s?heatmap=1 may be framed by the admin origin only',
+    async (path) => {
+      expect((await headersFor(`${path}?heatmap=1`))['content-security-policy']).toBe(
+        "frame-ancestors 'self' https://admin.media-manipulator.com;",
+      );
+    },
+  );
+
+  it.each(['/?heatmap=0', '/?heatmap=', '/?heatmap=1x', '/?heatmaps=1', '/pricing?utm_source=x'])(
+    '%s keeps frame-ancestors self',
+    async (url) => {
+      expect((await headersFor(url))['content-security-policy']).toBe("frame-ancestors 'self';");
+    },
+  );
+
+  it('the embed tree ignores the heatmap flag', async () => {
+    expect((await headersFor('/embed/content-studio?heatmap=1'))['content-security-policy']).toMatch(
+      /^frame-ancestors 'self' https:\/\/creatv\.io https:\/\/www\.creatv\.io/,
+    );
   });
 
   it('ad pages keep frame-ancestors only (no caption-renderer allowances leak)', async () => {

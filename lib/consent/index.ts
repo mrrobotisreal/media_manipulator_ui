@@ -41,6 +41,7 @@ import {
   type ConsentValue,
   type RegionGroup,
 } from './state';
+import { isHeatmapPreview } from '@/lib/heatmapPreview';
 
 export type { ConsentDetails, ConsentValue, RegionGroup } from './state';
 export type { ConsentMechanism } from './audit';
@@ -149,6 +150,9 @@ export function initConsent(): Promise<ConsentDetails> {
 
   initPromise = (async (): Promise<ConsentDetails> => {
     if (typeof window === 'undefined') return getConsentDetails();
+    // MM172: the admin's framed heatmap preview resolves nothing: no region lookup, no
+    // consent record, no stored state applied. It stays `unset`, which captures nothing.
+    if (isHeatmapPreview()) return getConsentDetails();
 
     const gpc = detectGPC();
     const stored = readStoredConsent() || migrateLegacyConsent();
