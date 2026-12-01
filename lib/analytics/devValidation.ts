@@ -133,6 +133,11 @@ const photoAiFailed = z.object({ ms: z.string(), reason: photoFailReason }).stri
 // Reviews (MM151) shared shapes.
 const reviewSurface = z.enum(['result', 'studio_export', 'photo_export', 'vector_export', 'account', 'link']);
 const reviewRating = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]);
+// MM166: tool feedback vocabularies (the analytics catalog's, design TOOL_FEEDBACK.md §6).
+const feedbackSurface = z.enum(['result', 'studio_export', 'photo_export', 'vector_export', 'failed']);
+const feedbackVerdict = z.enum(['up', 'down', 'failed']);
+const feedbackChars = z.enum(['0', '1-99', '100-249', '250+']);
+const feedbackEntry = z.enum(['footer', 'account']);
 
 const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } = {
   page_view: z
@@ -804,6 +809,29 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   review_abandoned: z.object({ surface: reviewSurface, rating: reviewRating }).strict(),
   review_deleted: z.object({}).strict(),
   review_help_clicked: z.object({ rating: reviewRating }).strict(),
+
+  // MM166: tool feedback. Counts and buckets only; never the text, a reason name or an email.
+  result_feedback_given: z
+    .object({
+      surface: feedbackSurface,
+      verdict: feedbackVerdict,
+      tool_family: z.enum(['standard', 'ai_image', 'audio_ai', 'transcription', 'editor_export']),
+      changed: z.boolean(),
+    })
+    .strict(),
+  result_feedback_detailed: z
+    .object({
+      surface: feedbackSurface,
+      verdict: feedbackVerdict,
+      reasons_count: z.number().int().min(0).max(9),
+      has_text: z.boolean(),
+      chars_bucket: feedbackChars,
+    })
+    .strict(),
+  general_feedback_opened: z.object({ entry: feedbackEntry }).strict(),
+  general_feedback_sent: z
+    .object({ entry: feedbackEntry, general_kind: z.enum(['idea', 'problem', 'other']), chars_bucket: feedbackChars })
+    .strict(),
 
   client_error: z
     .object({

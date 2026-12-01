@@ -21,6 +21,7 @@ import { useLocalization } from '@/i18n/useLocalization';
 import { useDeepLinkContext } from '@/lib/assistant/toolOptions/useDeepLink';
 import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
+import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import { StreamReport } from '@/components/results/stream-report';
 
 const MAX_EXTRA_LANGUAGES = 3;
@@ -575,8 +576,12 @@ const VideoTranscodeForm: React.FC<VideoTranscodeFormProps> = ({
             </ul>
           )}
           {job.data.status === 'failed' && (
-            <div className="mt-3 rounded border border-destructive/30 bg-destructive/10 text-destructive p-3 text-sm">
-              {job.data.error || t('videoTranscodeForm.progress.failed')}
+            <div className="mt-3 space-y-2">
+              <div className="rounded border border-destructive/30 bg-destructive/10 text-destructive p-3 text-sm">
+                {job.data.error || t('videoTranscodeForm.progress.failed')}
+              </div>
+              {/* MM166: "Tell us what happened" (design TOOL_FEEDBACK.md §3.2). */}
+              <FailedJobFeedback jobId={activeJobId} />
             </div>
           )}
         </div>

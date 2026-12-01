@@ -12,6 +12,7 @@ import SnippetSelector, { type SnippetSelection } from './snippet-selector';
 import ModelPicker from './model-picker';
 import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
+import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import { useResultAnalytics } from '@/components/results/result-analytics';
 import useVideoRestoreResults from '@/lib/useVideoRestoreResults';
 import RestoreCompare from './restore-compare';
@@ -297,6 +298,8 @@ const VideoRestorePanel: React.FC = () => {
           {job.status === 'failed' && (
             <div className="rounded-md border border-destructive/40 bg-destructive/10 p-4 space-y-3">
               <p className="text-sm text-destructive">{job.error || t('videoRestore.panel.genericFailure')}</p>
+              {/* MM166: "Tell us what happened" (design TOOL_FEEDBACK.md §3.2). */}
+              <FailedJobFeedback jobId={jobId} />
               <button
                 type="button"
                 onClick={handleReset}

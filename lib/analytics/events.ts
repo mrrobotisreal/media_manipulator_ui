@@ -276,6 +276,15 @@ export const EVENTS = {
   REVIEW_DELETED: 'review_deleted',
   REVIEW_HELP_CLICKED: 'review_help_clicked',
 
+  // --- Tool feedback (MM166, design TOOL_FEEDBACK.md §6) ---------------------
+  // The private 👍/👎 on a result, its reasons + note, the failed-job report and the
+  // general "Send feedback" box. Never the text, a reason name or an email: counts and
+  // buckets only. `result_feedback_given` carries the `tool_slug` context.
+  RESULT_FEEDBACK_GIVEN: 'result_feedback_given',
+  RESULT_FEEDBACK_DETAILED: 'result_feedback_detailed',
+  GENERAL_FEEDBACK_OPENED: 'general_feedback_opened',
+  GENERAL_FEEDBACK_SENT: 'general_feedback_sent',
+
   // --- Quality --------------------------------------------------------------
   CLIENT_ERROR: 'client_error',
   WEB_VITAL: 'web_vital',
@@ -486,6 +495,12 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   review_abandoned: PRIORITY_NORMAL,
   review_deleted: PRIORITY_NORMAL,
   review_help_clicked: PRIORITY_NORMAL,
+
+  // Tool feedback (MM166)
+  result_feedback_given: PRIORITY_NORMAL,
+  result_feedback_detailed: PRIORITY_NORMAL,
+  general_feedback_opened: PRIORITY_NORMAL,
+  general_feedback_sent: PRIORITY_NORMAL,
 
   // Quality
   client_error: PRIORITY_HIGH,
@@ -1738,6 +1753,46 @@ export interface ReviewHelpClickedProps {
   rating: ReviewRatingProp;
 }
 
+// --- Tool feedback (MM166) ------------------------------------------------------
+
+/** Where a result answer was given (the API's surfaces for a result record). */
+export type FeedbackSurfaceProp = 'result' | 'studio_export' | 'photo_export' | 'vector_export' | 'failed';
+export type FeedbackVerdictProp = 'up' | 'down' | 'failed';
+/** The reason-set family of design §3.4. */
+export type FeedbackToolFamilyProp = 'standard' | 'ai_image' | 'audio_ai' | 'transcription' | 'editor_export';
+export type FeedbackCharsBucketProp = '0' | '1-99' | '100-249' | '250+';
+export type FeedbackEntryProp = 'footer' | 'account';
+
+/** MM166: a 👍 / 👎 was saved, or a failed job was reported (the PUT succeeded). Carries `tool_slug`. */
+export interface ResultFeedbackGivenProps {
+  surface: FeedbackSurfaceProp;
+  verdict: FeedbackVerdictProp;
+  tool_family: FeedbackToolFamilyProp;
+  /** The viewer switched an earlier vote on the same result. */
+  changed: boolean;
+}
+
+/** MM166: reasons and/or a note were sent for a result. Never which reasons, never the note. */
+export interface ResultFeedbackDetailedProps {
+  surface: FeedbackSurfaceProp;
+  verdict: FeedbackVerdictProp;
+  reasons_count: number;
+  has_text: boolean;
+  chars_bucket: FeedbackCharsBucketProp;
+}
+
+/** MM166: the general "Send feedback" sheet opened. */
+export interface GeneralFeedbackOpenedProps {
+  entry: FeedbackEntryProp;
+}
+
+/** MM166: general feedback was sent (the POST succeeded). Never the text, path or email. */
+export interface GeneralFeedbackSentProps {
+  entry: FeedbackEntryProp;
+  general_kind: 'idea' | 'problem' | 'other';
+  chars_bucket: FeedbackCharsBucketProp;
+}
+
 export interface ClientErrorProps {
   message: string;
   /** Hash of message+stack, used to dedupe an error loop down to one event. */
@@ -1939,6 +1994,11 @@ export interface EventPropsMap {
   review_abandoned: ReviewAbandonedProps;
   review_deleted: ReviewDeletedProps;
   review_help_clicked: ReviewHelpClickedProps;
+
+  result_feedback_given: ResultFeedbackGivenProps;
+  result_feedback_detailed: ResultFeedbackDetailedProps;
+  general_feedback_opened: GeneralFeedbackOpenedProps;
+  general_feedback_sent: GeneralFeedbackSentProps;
 
   client_error: ClientErrorProps;
   web_vital: WebVitalProps;

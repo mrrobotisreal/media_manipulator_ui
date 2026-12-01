@@ -372,3 +372,15 @@ The inline "Forgot password?" view inside the auth modal (no route). `sendPasswo
 **Look** (`lib/studio/looks.ts`, MM109):
 A named Darkroom colour grade built only from Lumetri parameters (12: cinematic, teal-orange, bleach-bypass, warm-film, cool-night, vintage, high-key, noir, pastel, punchy-social, moody, golden-hour), applied as one Lumetri effect with id `look-<id>` that replaces any earlier look on the clip; `intensity` mixes it from neutral. Shown to everyone as the Looks row of the Effects panel and used by Medi's `apply_look`. No vignette or letterbox (Darkroom has no such primitive; ADR-0002 parity).
 _Avoid_: "LUT" (a LUT is a .cube file; a look is Lumetri values), "filter".
+
+### Tool feedback (MM166, ADR-0023)
+
+**Tool feedback**:
+A private answer about one result: 👍 / 👎 (`up` / `down`) on a fresh result or an editor export, with reason chips and a note on 👎, or a `failed` report from "Tell us what happened" under a failed job. One record per job per viewer, upserted through `PUT /api/feedback/jobs/:jobId` (`lib/feedback/api.ts`). Never public, never in analytics props. The line is `components/feedback/result-feedback-line.tsx`, mounted by `ResultPanel` (`feedback` prop, default on) and the Darkroom export dialog; it hides wherever the review strip never asks (`feedbackAllowed` = `stripAllowed`) and on the result the review strip opens for (the strip's `onShown`).
+_Avoid_: "rating" or "review" (those are the public reviews of MM-M19).
+
+**Reason family** (`lib/feedback/reasons.ts`):
+Which 👎 chips a result offers: `standard`, `ai_image`, `audio_ai`, `transcription`, `editor_export` (the catalog's `tool_family`). Derived from the tool's /tools slug through `lib/reviews/toolSlugs.ts`; the API accepts every 👎 reason on any result.
+
+**General feedback**:
+The "Send feedback" sheet (Idea / Problem / Other, 10–1000 characters, guest reply email, "Sent from: {path}") behind the footer link next to Contact and the Account → Overview link. The links render only once a probe says the API has feedback on (`FEEDBACK_ENABLED`; gin's plain-text 404 = off, remembered per tab in `sessionStorage` `mm.feedback.enabled`).

@@ -67,6 +67,8 @@ import { useEmbedBridgeOptional } from './embed-bridge';
 import { exportDialogBridge } from '@/lib/studio/editorBridges';
 import { flushKept } from '@/lib/assistant/copilot/kept';
 import { isIrreversibleActionHidden } from '@/lib/translator/mode';
+import { ResultFeedbackLine } from '@/components/feedback/result-feedback-line';
+import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 
 const exportFormSchema = z.object({
   fileName: z.string().min(1, 'Enter a file name').max(120),
@@ -500,6 +502,9 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
   const exportMoment = useDownloadMoment(done ? jobId : null);
   // The editor's page view: an error toast or a limit dialog in it, or a failed render, closes the ask.
   useReviewPageGuard(job?.status === 'failed');
+  // MM166: the review strip replaces the feedback line on the export it opens for.
+  const [stripShownFor, setStripShownFor] = React.useState<string | null>(null);
+  const onStripShown = React.useCallback(() => setStripShownFor(jobId), [jobId]);
 
   return (
     <Dialog
@@ -773,7 +778,11 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
               </div>
             )}
             {job?.status === 'failed' && (
-              <p className="text-sm text-destructive">{job.error || t('contentStudio.export.failed')}</p>
+              <div className="space-y-2">
+                <p className="text-sm text-destructive">{job.error || t('contentStudio.export.failed')}</p>
+                {/* MM166: "Tell us what happened" (design TOOL_FEEDBACK.md §3.2). */}
+                <FailedJobFeedback key={jobId ?? 'none'} jobId={jobId} tool="content-studio" />
+              </div>
             )}
             {done && isCreatv && intent === 'publish' && (
               <p className="text-sm text-success">{t('contentStudio.export.publishHandedOff')}</p>
@@ -821,6 +830,16 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
                     {t('contentStudio.export.downloadCaptions')}
                   </Button>
                 )}
+                {/* MM166: the private thumbs line on the export (design TOOL_FEEDBACK.md §3.1). */}
+                {jobId ? (
+                  <ResultFeedbackLine
+                    key={`fb-${jobId}`}
+                    jobId={jobId}
+                    surface="studio_export"
+                    tool="content-studio"
+                    replaced={stripShownFor === jobId}
+                  />
+                ) : null}
                 <ReviewPromptStrip
                   key={jobId ?? 'none'}
                   surface="studio_export"
@@ -828,6 +847,7 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
                   jobId={jobId}
                   tool={DARKROOM_REVIEW_TOOL}
                   editInNewTab
+                  onShown={onStripShown}
                 />
               </div>
             )}

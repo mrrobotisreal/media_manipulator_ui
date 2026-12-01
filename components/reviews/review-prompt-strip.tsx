@@ -45,6 +45,12 @@ export interface ReviewPromptStripProps {
   resultSurface?: ResultSurface;
   /** Open "Edit" in a new tab (the editors, so the project stays open). */
   editInNewTab?: boolean;
+  /**
+   * MM166: told when the strip opens on screen (true) for this result, so the host hides the
+   * tool feedback line it replaces (design TOOL_FEEDBACK.md §2.2). Never called with false:
+   * once the strip has shown, the line stays away for that result.
+   */
+  onShown?: () => void;
   className?: string;
 }
 
@@ -72,7 +78,7 @@ export function ReviewPromptStrip(props: ReviewPromptStripProps) {
   return <EligibleStrip {...props} />;
 }
 
-function EligibleStrip({ surface, trigger, jobId, tool: toolProp, editInNewTab, className }: ReviewPromptStripProps) {
+function EligibleStrip({ surface, trigger, jobId, tool: toolProp, editInNewTab, onShown, className }: ReviewPromptStripProps) {
   useReviewPageGuard();
   const identity = useReviewIdentity();
   const me = useMyReview(identity);
@@ -89,7 +95,7 @@ function EligibleStrip({ surface, trigger, jobId, tool: toolProp, editInNewTab, 
   const [asked, setAsked] = React.useState(false);
   if (eligible && !asked) setAsked(true);
   if (!eligible && !asked) return null;
-  return <Strip surface={surface} trigger={trigger} jobId={jobId} toolProp={toolProp} editInNewTab={editInNewTab} className={className} eligible={eligible} identity={identity} />;
+  return <Strip surface={surface} trigger={trigger} jobId={jobId} toolProp={toolProp} editInNewTab={editInNewTab} onShown={onShown} className={className} eligible={eligible} identity={identity} />;
 }
 
 function Strip({
@@ -98,6 +104,7 @@ function Strip({
   jobId,
   toolProp,
   editInNewTab,
+  onShown,
   className,
   eligible,
   identity,
@@ -107,6 +114,7 @@ function Strip({
   jobId?: string | null;
   toolProp?: ReviewTool;
   editInNewTab?: boolean;
+  onShown?: () => void;
   className?: string;
   eligible: boolean;
   identity: ReturnType<typeof useReviewIdentity>;
@@ -163,6 +171,12 @@ function Strip({
     },
     [draft, jobId, language.code, promptEvent, save, surface, tool.tool],
   );
+
+  // MM166: the strip replaces the tool feedback line on its result.
+  const shown = phase === 'ask' || phase === 'compose' || phase === 'posted';
+  React.useEffect(() => {
+    if (shown) onShown?.();
+  }, [shown, onShown]);
 
   // A page left mid-composer counts as closing it.
   const abandonRef = React.useRef<(() => void) | null>(null);

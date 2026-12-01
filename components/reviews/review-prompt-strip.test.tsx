@@ -91,12 +91,14 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
+const onShown = vi.fn();
+
 function Host({ trigger = false, readOnly = false, resultSurface }: { trigger?: boolean; readOnly?: boolean; resultSurface?: 'history' | 'tool_page' }) {
   const [qc] = React.useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
   return (
     <QueryClientProvider client={qc}>
       <ReviewToolContext.Provider value={{ tool: 'compress-video', name: 'Compress Video' }}>
-        <ReviewPromptStrip surface="result" trigger={trigger} jobId="job_1" readOnly={readOnly} resultSurface={resultSurface} />
+        <ReviewPromptStrip surface="result" trigger={trigger} jobId="job_1" readOnly={readOnly} resultSurface={resultSurface} onShown={onShown} />
       </ReviewToolContext.Provider>
     </QueryClientProvider>
   );
@@ -117,15 +119,20 @@ async function openStrip() {
 
 describe('ReviewPromptStrip: visibility', () => {
   it('stays closed before the moment, reserves the slot, then opens on the download', async () => {
+    onShown.mockClear();
     const view = render(<Host />);
     await meFetched();
     await waitFor(() => expect(postResultSlotHolder()).toEqual({ who: 'review', spent: false }));
     expect(screen.queryByTestId('review-strip')).toBeNull();
+    // MM166: not shown yet, so the tool feedback line it replaces stays.
+    expect(onShown).not.toHaveBeenCalled();
     // The upgrade nudge is now silent this session.
     expect(spendPostResultSlot('upgrade')).toBe(false);
     view.rerender(<Host trigger />);
     expect(await screen.findByRole('radiogroup')).toBeTruthy();
     expect(screen.getByTestId('review-strip').getAttribute('data-phase')).toBe('ask');
+    // MM166: the host hears the strip opened, and hides the feedback line for this result.
+    expect(onShown).toHaveBeenCalled();
     await waitFor(() => expect(promptEvents()).toEqual([{ action: 'shown', surface: 'result', job_id: 'job_1' }]));
     expect(eventsNamed('review_prompt_shown')).toEqual([{ surface: 'result', prompt_number: 1, tier: 'free' }]);
   });

@@ -5,6 +5,7 @@ import { Upload, Music, Plus, Trash2, Video, X } from 'lucide-react';
 import useGetJobStatus, { type ConversionJob } from '@/lib/useGetJobStatus';
 import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
+import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import useStitchAudioToVideoTool, {
   type StitchAudioTrackInput,
   type StitchMode,
@@ -296,8 +297,12 @@ const StitchAudioToVideoPanel: React.FC = () => {
             />
           )}
           {conversionJob?.status === 'failed' && (
-            <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 text-sm text-destructive">
-              {conversionJob.error || t('stitchAudioToVideo.stitchFailed')}
+            <div className="space-y-2">
+              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 text-sm text-destructive">
+                {conversionJob.error || t('stitchAudioToVideo.stitchFailed')}
+              </div>
+              {/* MM166: "Tell us what happened" (design TOOL_FEEDBACK.md §3.2). */}
+              <FailedJobFeedback jobId={conversionJob.id} />
             </div>
           )}
         </form>

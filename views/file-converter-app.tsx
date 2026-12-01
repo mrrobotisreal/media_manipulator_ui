@@ -111,6 +111,8 @@ function QuietChip({ href, track, children }: { href: string; track: string; chi
 const loadResultPanel = () => import('@/components/results/result-panel').then((m) => m.ResultPanel);
 const ResultPanel = dynamic(loadResultPanel, { ssr: false });
 const FilePreview = dynamic(() => import('@/components/file-preview'), { ssr: false });
+// MM166: "Tell us what happened" under a failed job; lazy like every result surface here (MM88).
+const FailedJobFeedback = dynamic(() => import('@/components/feedback/failed-job-feedback').then((m) => m.FailedJobFeedback), { ssr: false });
 function preloadResultViewers(): void {
   void loadResultPanel().catch(() => undefined);
 }
@@ -1062,10 +1064,13 @@ const FileConverterAppInner: React.FC = () => {
                 )}
 
                 {conversionJob?.status === 'failed' && (
-                  <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
-                    <p className="text-destructive">
-                      {t('interface:home.progress.conversionFailed')}
-                    </p>
+                  <div className="space-y-2">
+                    <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
+                      <p className="text-destructive">
+                        {t('interface:home.progress.conversionFailed')}
+                      </p>
+                    </div>
+                    <FailedJobFeedback jobId={conversionJob.id} />
                   </div>
                 )}
               </div>

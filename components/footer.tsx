@@ -10,6 +10,7 @@ import { showGoogleConsentMessage } from '@/lib/consent/googleConsentMessage';
 import { MOTION_BRAND } from '@/lib/vector/brand';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
+import { SendFeedbackLink } from '@/components/feedback/send-feedback-link';
 
 const NAV_LINK_KEYS: { key: string; href: string; label?: string }[] = [
   { key: 'home', href: '/' },
@@ -109,14 +110,25 @@ const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2">
               {NAV_LINK_KEYS.map(link => (
-                <li key={link.key}>
-                  <Link
-                    href={localized(link.href)}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label ?? t(`interface:topNav.${link.key}`)}
-                  </Link>
-                </li>
+                <React.Fragment key={link.key}>
+                  <li>
+                    <Link
+                      href={localized(link.href)}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label ?? t(`interface:topNav.${link.key}`)}
+                    </Link>
+                  </li>
+                  {/* MM166: the general "Send feedback" box, next to Contact. Renders only
+                      once the API reports feedback on (FEEDBACK_ENABLED). */}
+                  {link.key === 'contact' ? (
+                    <SendFeedbackLink
+                      entry="footer"
+                      listItem
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    />
+                  ) : null}
+                </React.Fragment>
               ))}
               {FOOTER_EXTRA_LINKS.map(link => (
                 <li key={link.key}>
