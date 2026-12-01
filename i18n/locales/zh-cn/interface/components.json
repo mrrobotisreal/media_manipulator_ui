@@ -886,5 +886,66 @@
       "used": "Used",
       "language": "Written in {{language}}"
     }
+  },
+  "feedback": {
+    "line": {
+      "question": "How did this turn out?",
+      "good": "Good result",
+      "bad": "Bad result",
+      "thanksUp": "Thanks, glad it worked.",
+      "addNote": "Add a note",
+      "whatWrong": "What went wrong? (pick any)",
+      "noteLabel": "Anything else? Only the Media Manipulator team sees this.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "Email (optional, if you'd like a reply)",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "skip": "Skip",
+      "sent": "Thanks, this goes straight to the team.",
+      "saveFailed": "That didn't save. Try again in a moment.",
+      "tooLong": "Keep it under {{max}} characters.",
+      "emailInvalid": "Check the email address, or leave it empty."
+    },
+    "failed": {
+      "tellUs": "Tell us what happened",
+      "whatHappened": "What happened? (pick any)"
+    },
+    "reasons": {
+      "quality": "Quality worse than expected",
+      "not_expected": "Not what I expected",
+      "too_slow": "Too slow",
+      "wrong_settings": "Wrong format or settings",
+      "other": "Other",
+      "artifacts": "Visible artifacts or bad edges",
+      "audio_artifacts": "Sounds robotic or warbly",
+      "inaccurate_text": "Words or timing are wrong",
+      "export_mismatch": "Export doesn't match the preview",
+      "failed_on_file": "It failed on my file",
+      "too_long": "It took too long",
+      "unhelpful_error": "The error message didn't help"
+    },
+    "general": {
+      "link": "Send feedback",
+      "title": "Send feedback",
+      "description": "An idea, a problem, anything else. Only the Media Manipulator team reads it.",
+      "kindLabel": "Kind of feedback",
+      "kinds": {
+        "idea": "Idea",
+        "problem": "Problem",
+        "other": "Other"
+      },
+      "textLabel": "Your feedback",
+      "textHint": "At least {{min}} characters.",
+      "sentFrom": "Sent from: {{path}}",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "sentTitle": "Thanks, this goes straight to the team.",
+      "sentBody": "If you left an email, we'll reply there.",
+      "done": "Done",
+      "tooShort": "Write at least {{min}} characters.",
+      "failed": "That didn't send. Try again in a moment.",
+      "rateLimited": "That's a lot of feedback for one hour. Try again a little later.",
+      "honeypot": "Leave this field empty"
+    }
   }
 }

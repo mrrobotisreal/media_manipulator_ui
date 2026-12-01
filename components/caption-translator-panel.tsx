@@ -5,6 +5,7 @@ import { Upload, Languages, X } from 'lucide-react';
 import useGetJobStatus, { type ConversionJob } from '@/lib/useGetJobStatus';
 import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
+import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import useCaptionTranslatorTool, {
   type CaptionFormat,
 } from '@/lib/useCaptionTranslatorTool';
@@ -276,8 +277,12 @@ const CaptionTranslatorPanel: React.FC = () => {
             />
           )}
           {conversionJob?.status === 'failed' && (
-            <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 text-sm text-destructive">
-              {conversionJob.error || t('captionTranslator.translationFailed')}
+            <div className="space-y-2">
+              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 text-sm text-destructive">
+                {conversionJob.error || t('captionTranslator.translationFailed')}
+              </div>
+              {/* MM166: "Tell us what happened" (design TOOL_FEEDBACK.md §3.2). */}
+              <FailedJobFeedback jobId={conversionJob.id} />
             </div>
           )}
         </form>

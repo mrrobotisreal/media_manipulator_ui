@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { useCancelledEndsAt } from '@/lib/billing/useBillingStatus';
 import { useLocalization } from '@/i18n/useLocalization';
 import { LINK_CLASS } from '@/components/account/tabs/shared';
+import { SendFeedbackLink } from '@/components/feedback/send-feedback-link';
 
 export interface OverviewExtras {
   tierNames: Record<string, string>;
@@ -172,6 +173,8 @@ export const OverviewTab: React.FC<{
           <Link href={localized('/pricing')} className={LINK_CLASS}>
             {copy.comparePlans}
           </Link>
+          {/* MM166: the general "Send feedback" box (renders only while FEEDBACK_ENABLED). */}
+          <SendFeedbackLink entry="account" className={LINK_CLASS} />
         </div>
       </Panel>
     </div>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from
 import { Download, Link2, Loader2, RotateCcw } from 'lucide-react';
 import { MetadataStrip } from '@/components/metadata/metadata-strip';
 import { ReviewPromptStrip } from '@/components/reviews/review-prompt-strip';
+import { ResultFeedbackLine } from '@/components/feedback/result-feedback-line';
 import type { AutoReviewSurface } from '@/lib/reviews/api';
 import { useDownloadMoment } from '@/lib/reviews/pageGuard';
 import { QueueLine } from './queue-line';
@@ -115,6 +116,13 @@ export interface ResultPanelProps {
    * Never on `readOnly` or a `history` / `shared` surface, whatever this says.
    */
   reviewSurface?: AutoReviewSurface;
+  /**
+   * MM166: the private tool feedback line ("How did this turn out? 👍 👎", design
+   * TOOL_FEEDBACK.md §3.1) under the actions, on every fresh result. Default on; it follows
+   * `reviewSurface` for its API surface (`result`, or an editor export's) and never renders
+   * on `readOnly` or a `history` / `shared` surface, whatever this says.
+   */
+  feedback?: boolean;
   className?: string;
 }
 
@@ -282,6 +290,7 @@ function ResultPanelBody({
   recordHistory = true,
   readOnly = false,
   reviewSurface,
+  feedback = true,
   className,
   active,
   bare = false,
@@ -425,6 +434,9 @@ function ResultPanelBody({
   const onShareCopied = useCallback(() => setShareCopiedFor(descriptor.jobId), [descriptor.jobId]);
   const downloadMoment = useDownloadMoment(reviewSurface ? descriptor.jobId : null);
   const reviewMoment = downloadMoment || shareCopiedFor === descriptor.jobId;
+  // MM166: the review strip replaces the feedback line on the result it opens for.
+  const [stripShownFor, setStripShownFor] = useState<string | null>(null);
+  const onStripShown = useCallback(() => setStripShownFor(descriptor.jobId), [descriptor.jobId]);
   const shareAction = useShareAction({
     jobId: descriptor.jobId,
     kind: descriptor.kind,
@@ -629,6 +641,17 @@ function ResultPanelBody({
         <DownloadStatusLine status={downloadStatus} onRetry={() => void download()} />
       )}
 
+      {feedback && active ? (
+        <ResultFeedbackLine
+          key={descriptor.jobId}
+          jobId={descriptor.jobId}
+          surface={reviewSurface ?? 'result'}
+          readOnly={readOnly || !!descriptor.sourceUrl}
+          resultSurface={surface}
+          replaced={stripShownFor === descriptor.jobId}
+        />
+      ) : null}
+
       {reviewSurface && active ? (
         <ReviewPromptStrip
           key={descriptor.jobId}
@@ -638,6 +661,7 @@ function ResultPanelBody({
           readOnly={readOnly || !!descriptor.sourceUrl}
           resultSurface={surface}
           editInNewTab={reviewSurface !== 'result'}
+          onShown={onStripShown}
         />
       ) : null}
 

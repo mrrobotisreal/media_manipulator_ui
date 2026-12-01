@@ -15,6 +15,7 @@ import useTranscribeFile, {
 import useGetJobStatus, { type ConversionJob } from '@/lib/useGetJobStatus';
 import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
+import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import { ExifInspect, ExifResult } from '@/components/metadata/exif-flow';
 import { fpsHint } from '@/lib/results/videoFps';
 import type { ConversionFormData } from '@/schemas/types';
@@ -1229,8 +1230,12 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
           )}
 
           {!isTranscodeAllowed && conversionJob?.status === 'failed' && (
-            <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 text-sm text-destructive">
-              {transcribeMode ? t('embeddedToolPanel.transcribeFailed') : t('embeddedToolPanel.conversionFailed')} {t('embeddedToolPanel.tryAgainOrOpen')}
+            <div className="space-y-2">
+              <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 text-sm text-destructive">
+                {transcribeMode ? t('embeddedToolPanel.transcribeFailed') : t('embeddedToolPanel.conversionFailed')} {t('embeddedToolPanel.tryAgainOrOpen')}
+              </div>
+              {/* MM166: "Tell us what happened" (design TOOL_FEEDBACK.md §3.2). */}
+              <FailedJobFeedback jobId={conversionJob.id} />
             </div>
           )}
         </div>

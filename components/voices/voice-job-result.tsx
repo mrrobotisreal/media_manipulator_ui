@@ -5,6 +5,7 @@ import { Download } from 'lucide-react';
 import useGetJobStatus, { type ConversionJob } from '@/lib/useGetJobStatus';
 import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
+import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import { saveBlobToDisk } from '@/lib/results/save';
 import useDownloadFile from '@/lib/useDownloadFile';
 import { useLocalization } from '@/i18n/useLocalization';
@@ -54,9 +55,13 @@ export const VoiceJobResult: React.FC<{
 
   if (job.status === 'failed') {
     return (
-      <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
-        {job.error || t('voiceTools.result.failed')}
-      </p>
+      <div className="space-y-2">
+        <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">
+          {job.error || t('voiceTools.result.failed')}
+        </p>
+        {/* MM166: "Tell us what happened" (design TOOL_FEEDBACK.md §3.2). */}
+        <FailedJobFeedback jobId={job.id} />
+      </div>
     );
   }
   if (job.status !== 'completed') {
