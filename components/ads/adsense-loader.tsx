@@ -8,6 +8,7 @@ import {
   ADSENSE_SCRIPT_SRC,
   isAdEligiblePath,
 } from '@/lib/adsenseConfig';
+import { isHeatmapPreview } from '@/lib/heatmapPreview';
 
 /**
  * Google's ad script, once per page that may host an ad unit (MM82, ADR-0016).
@@ -29,6 +30,8 @@ export function AdsenseLoader() {
   if (process.env.NEXT_PUBLIC_DEPLOY_ROLE === 'translator') return null;
   if (!ADSENSE_ENABLED) return null;
   if (!isAdEligiblePath(pathname)) return null;
+  // MM172: no ad request from the admin's framed heatmap preview.
+  if (isHeatmapPreview()) return null;
   return (
     <Script
       id="adsense-loader"

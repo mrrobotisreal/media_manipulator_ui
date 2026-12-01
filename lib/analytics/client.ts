@@ -53,6 +53,7 @@ import {
   Transport,
 } from './transport';
 import { analyticsBaseUrl, analyticsWriteKey } from './baseUrl';
+import { isHeatmapPreview } from '@/lib/heatmapPreview';
 
 /** Bumped when the wire shape or the flush semantics change. */
 export const SDK_VERSION = '1.0.0';
@@ -115,6 +116,8 @@ export class AnalyticsClient {
     if (typeof window === 'undefined') return () => undefined;
     // MM52: analytics is off on translator deployments (no outbox, no heartbeat).
     if (process.env.NEXT_PUBLIC_DEPLOY_ROLE === 'translator') return () => undefined;
+    // MM172: the admin's framed heatmap preview is not a visit (no outbox, no heartbeat).
+    if (isHeatmapPreview()) return () => undefined;
     this.started = true;
 
     try {
@@ -253,6 +256,8 @@ export class AnalyticsClient {
     if (typeof window === 'undefined') return;
     // MM52: translator deployments capture nothing, not even the anonymous count.
     if (process.env.NEXT_PUBLIC_DEPLOY_ROLE === 'translator') return;
+    // MM172: nor does the admin's framed heatmap preview (`?heatmap=1` inside a frame).
+    if (isHeatmapPreview()) return;
 
     const consent = analyticsConsent();
 

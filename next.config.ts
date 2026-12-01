@@ -48,6 +48,18 @@ export const SECURITY_HEADERS = [
 // `next.config.test.ts` checks the matching with Next's own path matcher.
 export const NON_EMBED_SOURCE = '/:path((?!embed(?:/|$)).*)';
 
+// MM172: the admin panel's heatmap preview frames a real page as `<path>?heatmap=1`
+// (Pages → a page → Click heatmap). Only that request may be framed by the admin origin, and
+// only on the non-embed HTML routes: the same source with a `has` on the query flag, and the
+// plain rule `missing` it, so every path still gets exactly one frame-ancestors header.
+// `next.config.test.ts` evaluates has/missing the way the router does.
+// Under `next dev` only, any localhost port may frame it too (the admin's own dev server), the
+// way the embed default admits a localhost CreaTV; a production build never lists localhost.
+export const ADMIN_FRAME_ORIGIN = 'https://admin.media-manipulator.com';
+const ADMIN_FRAME_ANCESTORS =
+  process.env.NODE_ENV === 'development' ? `${ADMIN_FRAME_ORIGIN} http://localhost:*` : ADMIN_FRAME_ORIGIN;
+const HEATMAP_QUERY = [{ type: 'query' as const, key: 'heatmap', value: '1' }];
+
 // MM153: `page.dev.tsx` files are routes under `next dev` ONLY (the local previews that render
 // test fixtures, e.g. the reviews marquee). `next build` runs with NODE_ENV=production and the
 // default extensions, so those files are never compiled into a production build or deployed.
@@ -73,7 +85,13 @@ const nextConfig: NextConfig = {
       { source: '/:path*', headers: SECURITY_HEADERS },
       {
         source: NON_EMBED_SOURCE,
+        missing: HEATMAP_QUERY,
         headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'self';" }],
+      },
+      {
+        source: NON_EMBED_SOURCE,
+        has: HEATMAP_QUERY,
+        headers: [{ key: 'Content-Security-Policy', value: `frame-ancestors 'self' ${ADMIN_FRAME_ANCESTORS};` }],
       },
       {
         // Let CreaTV frame the embedded Content Studio editor. Scoped to

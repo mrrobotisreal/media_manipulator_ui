@@ -11,6 +11,7 @@ import {
   shouldRenderMockAd,
   toAdPathname,
 } from '@/lib/adsenseConfig';
+import { isHeatmapPreview } from '@/lib/heatmapPreview';
 
 // Backward-compatible format names from the Vite implementation, retained so
 // older call sites keep compiling. They only influence the inferred placement.
@@ -137,6 +138,8 @@ export default function AdBanner({
 
   useEffect(() => {
     if (!canRenderAdSense) return;
+    // MM172: the reserved slot stays empty in the admin's framed heatmap preview.
+    if (isHeatmapPreview()) return;
 
     try {
       const adsWindow = window as typeof window & {

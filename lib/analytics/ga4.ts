@@ -28,6 +28,7 @@ import { getConsentDetails, onConsentDetailsChange } from '@/lib/consent';
 import type { AnalyticsClient } from './client';
 import { EVENTS, type EventName } from './events';
 import type { QueuedEvent } from './queue';
+import { isHeatmapPreview } from '@/lib/heatmapPreview';
 
 export const GA_MEASUREMENT_ID: string =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-6J910CMHRY';
@@ -155,6 +156,8 @@ function paramsFor(name: EventName, event: QueuedEvent): Record<string, unknown>
 export function initGA4Bridge(client: AnalyticsClient): () => void {
   if (typeof window === 'undefined') return () => undefined;
   if (process.env.NEXT_PUBLIC_DEPLOY_ROLE === 'translator') return () => undefined;
+  // MM172: Google's tag never loads in the admin's framed heatmap preview.
+  if (isHeatmapPreview()) return () => undefined;
 
   let wasGranted = false;
   const sync = () => {
