@@ -42,11 +42,13 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const t = getServerT('interface', locale);
   const loc = locale ?? 'en-US';
 
+  // MM170: the heatmap label, from the route (never translated text).
+  const trackSlug = (e: TutorialIndexEntry) => e.path.replace(/^\/tutorials\//, '').replace(/\//g, '-');
   const card = (e: TutorialIndexEntry, withDate: boolean) => (
     <MagicCard key={e.path} asChild tone="data" strength="quiet" gradientSize={300} className="rounded-md">
       <Panel level="2" muted as="article" className="lg:p-6 transition-shadow">
       <h3 className="text-xl font-semibold mb-2 text-card-foreground hover:text-data">
-        <Link href={localizeHref(e.path, loc)}>{t(`tutorials.tutorials.${e.key}.title`, { values: tutorialBrandValues(e.key) })}</Link>
+        <Link href={localizeHref(e.path, loc)} data-track={`tutorials.card:${trackSlug(e)}`}>{t(`tutorials.tutorials.${e.key}.title`, { values: tutorialBrandValues(e.key) })}</Link>
       </h3>
       <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mb-3">
         <span>{t(`tutorials.tutorials.${e.key}.readTime`)}</span>
@@ -57,7 +59,7 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
         ) : null}
       </div>
       <p className="text-muted-foreground mb-4">{t(`tutorials.tutorials.${e.key}.excerpt`, { values: tutorialBrandValues(e.key) })}</p>
-      <InteractiveHoverLink tone="quiet" href={localizeHref(e.path, loc)} className="h-9 px-4">
+      <InteractiveHoverLink tone="quiet" href={localizeHref(e.path, loc)} className="h-9 px-4" data-track={`tutorials.read:${trackSlug(e)}`}>
         {stripArrow(t('tutorials.readTutorial'))}
       </InteractiveHoverLink>
       </Panel>
@@ -78,7 +80,7 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
     <>
       <div className="mm-motion-always px-4 sm:px-6"><Panel level="1" className="max-w-7xl mx-auto my-2">
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">{t('tutorials.title')}</h1>
-          <p className="text-lg text-muted-foreground mb-4">{t('tutorials.intro')}</p>
+          <p className="text-lg text-muted-foreground mb-4" data-section="tutorials-intro">{t('tutorials.intro')}</p>
           <p className="text-muted-foreground mb-8">{t('tutorials.intro2')}</p>
 
           <TutorialsNewestFrame className="mb-10">
@@ -93,7 +95,7 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
           <div className="grid gap-10">
             {groups.map(({ goal, entries }) => (
               <React.Fragment key={goal}>
-                <Panel level="2" as="section" data-goal={goal}>
+                <Panel level="2" as="section" data-goal={goal} data-section={`tutorials-goal-${goal}`}>
                   <div className="flex items-start gap-4 mb-4">
                     <div className="shrink-0 mt-1">{GOAL_ICONS[goal]}</div>
                     <div>
@@ -110,7 +112,7 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
             ))}
           </div>
 
-          <Panel level="2" as="section" className="mt-10" data-testid="tutorials-how">
+          <Panel level="2" as="section" className="mt-10" data-testid="tutorials-how" data-section="tutorials-how">
             <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t('tutorials.how.title')}</h2>
             {howParagraphs.map((p) => (
               <p key={p} className="text-muted-foreground mb-3">{p}</p>
@@ -123,16 +125,16 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
             <p className="text-muted-foreground">{t('tutorials.how.limitsNote')}</p>
           </Panel>
 
-          <Panel level="2" as="section" className="mt-10">
+          <Panel level="2" as="section" className="mt-10" data-section="tutorials-faq">
             <PageFaq title={t('tutorials.faq.title')} items={faq} id="tutorials-faq" />
           </Panel>
 
-          <Panel level="1" accent="data" className="mt-10">
+          <Panel level="1" accent="data" className="mt-10" data-section="tutorials-new-here">
             <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t('tutorials.newToHere.title')}</h2>
             <p className="text-muted-foreground mb-4">{t('tutorials.newToHere.body')}</p>
             <div className="flex flex-wrap gap-3">
-              <InteractiveHoverLink href={localizeHref('/how-it-works', loc)}>{t('tutorials.newToHere.ctaHow')}</InteractiveHoverLink>
-              <InteractiveHoverLink tone="quiet" href={localizeHref('/', loc)}>
+              <InteractiveHoverLink href={localizeHref('/how-it-works', loc)} data-track="tutorials.next:how-it-works">{t('tutorials.newToHere.ctaHow')}</InteractiveHoverLink>
+              <InteractiveHoverLink tone="quiet" href={localizeHref('/', loc)} data-track="tutorials.next:convert">
                 {t('tutorials.newToHere.ctaConvert')}
               </InteractiveHoverLink>
             </div>

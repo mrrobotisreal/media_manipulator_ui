@@ -132,6 +132,11 @@ export function ReviewsMarqueeShell({
           title={paused ? labels.play : labels.pause}
           onClick={toggle}
           data-testid="reviews-marquee-pause"
+          // MM170: the resume click is a `ui_interaction {action: 'play'}`; the pause is
+          // already `reviews_marquee_paused`, so it stays silent here.
+          data-track="reviews.marquee"
+          data-track-action={paused ? 'play' : 'pause'}
+          {...(paused ? {} : { 'data-track-via': EVENTS.REVIEWS_MARQUEE_PAUSED })}
           className="grid size-11 shrink-0 place-items-center rounded-md border border-edge bg-surface-1 text-muted-foreground transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-edge-strong hover:text-foreground aria-pressed:border-premium/50 aria-pressed:text-premium"
         >
           {paused ? (

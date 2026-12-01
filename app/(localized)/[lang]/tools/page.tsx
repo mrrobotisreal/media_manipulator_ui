@@ -110,7 +110,7 @@ export default async function ToolsIndexPage({ params }: PageParams) {
       {/* MM155 decision 9: the page's animations run regardless of OS "Reduce motion". */}
       <div className="mm-motion-always max-w-6xl mx-auto my-2 px-4">
         <Panel level="1">
-            <header className="mb-6">
+            <header className="mb-6" data-section="tools-header">
               <h1 className="text-3xl md:text-4xl font-bold text-card-foreground">
                 {t('toolsIndex.title')}
               </h1>
@@ -128,6 +128,8 @@ export default async function ToolsIndexPage({ params }: PageParams) {
               <FeaturedEditorCard
                 variant="focal"
                 testId="tools-featured-darkroom"
+                section="tools-featured-darkroom"
+                track="tools.featured:content-studio"
                 className="mb-8"
                 href={localizeHref('/tools/content-studio', locale)}
                 icon={<Clapperboard aria-hidden="true" className="h-7 w-7 text-data" />}
@@ -143,6 +145,8 @@ export default async function ToolsIndexPage({ params }: PageParams) {
               <FeaturedEditorCard
                 variant="quiet"
                 linkTestId="tools-featured-motion"
+                section="tools-featured-motion"
+                track="tools.featured:motion"
                 className="mb-8"
                 href={localizeHref('/tools/motion', locale)}
                 icon={<Spline aria-hidden="true" className="h-7 w-7 text-data" />}
@@ -158,6 +162,8 @@ export default async function ToolsIndexPage({ params }: PageParams) {
               <FeaturedEditorCard
                 variant="quiet"
                 linkTestId="tools-featured-aperture"
+                section="tools-featured-aperture"
+                track="tools.featured:aperture"
                 className="mb-8"
                 href={localizeHref('/tools/aperture', locale)}
                 icon={<Aperture aria-hidden="true" className="h-7 w-7 text-data" />}
@@ -177,6 +183,7 @@ export default async function ToolsIndexPage({ params }: PageParams) {
             <section
               className="my-8 flex items-start gap-3 rounded-lg border border-edge bg-surface-raised p-4 shadow-[inset_0_1px_0_var(--edge-highlight),var(--shadow-raised)]"
               aria-label={t('toolsIndex.privacyAriaLabel')}
+              data-section="tools-privacy"
             >
               <Shield className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <div>
@@ -190,14 +197,14 @@ export default async function ToolsIndexPage({ params }: PageParams) {
             </section>
 
             {/* Learn more */}
-            <section className="my-8" aria-label={t('toolsIndex.learnMoreAriaLabel')}>
+            <section className="my-8" aria-label={t('toolsIndex.learnMoreAriaLabel')} data-section="tools-learn-more">
               <h2 className="text-2xl font-semibold text-card-foreground mb-3">{t('toolsIndex.newHereTitle')}</h2>
               <p className="text-sm text-muted-foreground mb-3">
                 {t('toolsIndex.newHereBody')}
               </p>
               {/* MM155 decision 5: the MM148 Interactive Hover links. */}
               <div className="flex flex-wrap gap-2 text-sm">
-                <InteractiveHoverLink tone="primary" href={localizeHref('/tutorials', locale)}>
+                <InteractiveHoverLink tone="primary" href={localizeHref('/tutorials', locale)} data-track="tools.learn:browse-tutorials">
                   {t('toolsIndex.browseAllTutorials')}
                 </InteractiveHoverLink>
                 <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials/content-studio', locale)}>

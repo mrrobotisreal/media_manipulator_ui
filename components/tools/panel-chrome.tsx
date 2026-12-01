@@ -175,6 +175,8 @@ export function ToolPanelSection({
     <Panel
       level="2"
       as="section"
+      // MM170: the tool's dwell + heatmap region (server shell and live panel alike).
+      data-section="tool-panel"
       // Panel owns responsive padding; `compact` now only tightens the large
       // breakpoint rather than setting the old fixed p-10 / p-12.
       className={cn('my-8', compact && 'lg:p-6', className)}

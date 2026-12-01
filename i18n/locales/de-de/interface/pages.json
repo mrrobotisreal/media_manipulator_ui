@@ -1336,6 +1336,7 @@
             ],
             "bullets": [
               "aufgerufene Seiten und wie lange Sie aktiv mit ihnen beschäftigt waren;",
+              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
               "welches Werkzeug Sie genutzt haben und mit welchem Ergebnis — Datei ausgewählt, Upload gestartet oder fehlgeschlagen, Auftrag gestartet, abgeschlossen oder fehlgeschlagen, Ergebnis in Vorschau angesehen, Download gestartet oder abgeschlossen;",
               "die Dateiendung, Dateigröße und Medienart der von Ihnen verarbeiteten Datei;",
               "die von dir gewählten Tool-Einstellungen, erfasst als voreingestellte Werte oder Bereiche und nicht als Freitext;",

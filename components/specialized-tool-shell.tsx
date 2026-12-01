@@ -185,7 +185,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
   useReviewPageGuard(isFailed);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-section={selectedFile ? 'tool-options' : undefined}>
       <QuotaChip task={quotaTask} busy={isProcessing} />
       {!selectedFile ? (
         <div
@@ -194,6 +194,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
           onDrop={handleDrop}
           // MM88: the same dropzone pieces as the embedded panel and its server shell.
           className={dropzoneClass(isDragOver)}
+          data-section="tool-upload"
         >
           <DropzoneCopy
             dragDrop={t('specializedToolShell.dropHere', { hint: uploadHint })}
@@ -202,6 +203,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
+            data-track="tool.choose-file"
             className={SELECT_FILE_BUTTON}
           >
             {t('specializedToolShell.selectFile')}

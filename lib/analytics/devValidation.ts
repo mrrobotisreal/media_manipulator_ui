@@ -397,6 +397,35 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   scroll_depth: z
     .object({ pct: z.union([z.literal(25), z.literal(50), z.literal(75), z.literal(100)]) })
     .strict(),
+  // MM170: the server rejects these three when off-contract; mirror its patterns.
+  section_dwell: z
+    .object({
+      sections: z
+        .record(z.string().regex(/^[a-z0-9-]{1,48}$/), z.number().int().min(0).max(3_600_000))
+        .refine((m) => Object.keys(m).length >= 1 && Object.keys(m).length <= 40, '1-40 sections'),
+      order: z.array(z.string().regex(/^[a-z0-9-]{1,48}$/)).max(40).optional(),
+      deepest: z.string().regex(/^[a-z0-9-]{1,48}$/),
+      page_height_px: z.number().int().min(0).max(1_000_000),
+      viewport_bucket: z.enum(['sm', 'md', 'lg']),
+    })
+    .strict(),
+  heatmap_click: z
+    .object({
+      section: z.string().regex(/^[a-z0-9-]{1,48}$/),
+      x: z.number().min(0).max(1),
+      y: z.number().min(0).max(1),
+      viewport_bucket: z.enum(['sm', 'md', 'lg']),
+      label: z.string().regex(/^[a-z0-9_.:-]{1,64}$/),
+      rage: z.boolean().optional(),
+    })
+    .strict(),
+  ui_interaction: z
+    .object({
+      name: z.string().regex(/^[a-z0-9_.:-]{1,64}$/),
+      action: z.enum(['click', 'play', 'pause', 'toggle', 'switch', 'open', 'close', 'submit', 'hover']),
+      value: z.string().regex(/^[a-z0-9_.:-]{1,32}$/).optional(),
+    })
+    .strict(),
 
   retention_setting_changed: z.object({ from_bucket: retentionBucketEnum, to_bucket: retentionBucketEnum }).strict(),
   data_deleted: z
@@ -880,6 +909,9 @@ export function validateDevEvent(
     const props = event.properties ?? {};
     for (const key of Object.keys(props)) {
       const lower = key.toLowerCase();
+      // MM170: `ui_interaction.name` is a validated data-track slug; the server restores
+      // it after its scrub (internal/ingest/engagement.go restoreEngagementKeys).
+      if (name === 'ui_interaction' && lower === 'name') continue;
       if ((DENYLIST_KEYS as readonly string[]).includes(lower)) {
         issues.push(`property key "${key}" is on the PII denylist and will be scrubbed server-side`);
       }

@@ -1336,6 +1336,7 @@
             ],
             "bullets": [
               "浏览的页面以及您在页面上的活跃时长；",
+              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
               "您使用了哪个工具及其结果——已选择文件、上传已开始或失败、任务已开始、完成或失败、已预览结果、下载已开始或完成；",
               "您处理的文件的扩展名、文件大小和媒体类型；",
               "您选择的工具设置，以预设值或范围而非自由文本记录；",

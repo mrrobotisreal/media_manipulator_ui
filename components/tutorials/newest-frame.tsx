@@ -39,7 +39,7 @@ export function TutorialsNewestFrame({ children, className }: { children: React.
           className="size-full rounded-lg bg-[color-mix(in_oklab,var(--accent-data)_40%,transparent)] light:bg-[color-mix(in_oklab,var(--accent-data)_70%,transparent)]"
         />
       </Backlight>
-      <Panel level="2" as="section" className="relative" data-testid="tutorials-newest">
+      <Panel level="2" as="section" className="relative" data-testid="tutorials-newest" data-section="tutorials-newest">
         {/* The beam's square travels the hairline and overhangs it; this layer clips it to the
             panel (the panel itself must not clip, or focus rings at its edge would be cut). */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">

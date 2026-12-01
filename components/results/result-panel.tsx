@@ -512,7 +512,7 @@ function ResultPanelBody({
   }
 
   const body = (
-    <div className={cn('flex flex-col gap-4', bare && 'p-4 sm:p-6', className)} data-kind={descriptor.kind} data-view={shown}>
+    <div className={cn('flex flex-col gap-4', bare && 'p-4 sm:p-6', className)} data-kind={descriptor.kind} data-view={shown} data-section="tool-result">
       <header className="flex flex-wrap items-start justify-between gap-3 pr-8">
         <div className="flex min-w-0 items-center gap-3">
           <KindIcon aria-hidden={true} className="size-6 shrink-0 text-data" />
@@ -532,6 +532,7 @@ function ResultPanelBody({
       <div
         className="flex min-h-40 items-center justify-center rounded-lg bg-surface-0/40 p-3"
         data-testid="result-stage"
+        data-section="tool-result-viewer"
       >
         {stage}
       </div>
@@ -540,6 +541,8 @@ function ResultPanelBody({
         <button
           type="button"
           onClick={handleDownload}
+          data-track="tool.download"
+          data-track-via={readOnly ? undefined : 'result_download_clicked'}
           disabled={isDownloading}
           aria-busy={isDownloading || undefined}
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-success px-5 py-2 font-medium text-success-foreground transition-colors hover:bg-success/90 disabled:cursor-wait disabled:opacity-80"
@@ -558,6 +561,7 @@ function ResultPanelBody({
           <a
             href={`/photo/new?from=${encodeURIComponent(descriptor.jobId)}`}
             data-testid="open-in-photo-editor"
+            data-track="tool.result:open-in-aperture"
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-control px-4 py-2 font-medium text-foreground transition-colors hover:bg-surface-2"
           >
             {t('resultPanel.openInPhoto', { brand: PHOTO_BRAND })}
@@ -593,6 +597,8 @@ function ResultPanelBody({
           <button
             type="button"
             onClick={() => void shareAction.share()}
+            data-track="tool.share"
+            data-track-via="share_link_copied"
             disabled={shareAction.busy}
             className="inline-flex items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2 disabled:opacity-60"
           >
@@ -608,6 +614,7 @@ function ResultPanelBody({
           <button
             type="button"
             onClick={onRunAnother}
+            data-track="tool.result:run-another"
             className="inline-flex items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2"
           >
             <RotateCcw aria-hidden="true" className="size-4" />

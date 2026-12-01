@@ -50,6 +50,9 @@ export function TrackedCtaButton({
       asChild
       size="lg"
       className={className}
+      // MM170: heatmap label from the stable cta_id; the click is already `cta_clicked`.
+      data-track={`cta.${ctaId.replace(/_/g, '-')}`}
+      data-track-via="cta_clicked"
       onClick={() =>
         track(EVENTS.CTA_CLICKED, {
           cta_id: ctaId,

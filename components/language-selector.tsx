@@ -73,6 +73,9 @@ const LanguageSelector: React.FC = () => {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={triggerLabel}
+        // MM170: opening the menu; the option below is the `switch`.
+        data-track="nav.locale"
+        data-track-action={open ? "close" : "open"}
         title={triggerLabel}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
@@ -104,6 +107,10 @@ const LanguageSelector: React.FC = () => {
                     role="option"
                     aria-selected={isActive}
                     onClick={() => handleSelect(entry.code)}
+                    // MM170: `ui_interaction {name: 'nav.locale', action: 'switch', value: <locale code>}`.
+                    data-track="nav.locale"
+                    data-track-action="switch"
+                    data-track-value={entry.code.toLowerCase()}
                     className={cn(
                       "w-full text-start px-3 py-2 text-sm flex items-center gap-2 hover:bg-muted transition-colors",
                       isActive && "font-semibold",

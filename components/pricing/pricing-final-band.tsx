@@ -57,7 +57,7 @@ export const PricingFinalBand: React.FC<{
   if (!ctas.length) return null;
 
   return (
-    <section aria-labelledby="pricing-final" className="mt-14" data-testid="pricing-final-band">
+    <section aria-labelledby="pricing-final" className="mt-14" data-testid="pricing-final-band" data-section="pricing-final-band">
       <div className="relative flex flex-col gap-6 overflow-hidden rounded-lg border border-premium/45 bg-surface-raised p-4 shadow-[var(--shadow-raised)] sm:p-6 md:flex-row md:items-center md:justify-between lg:p-8">
         <div className="max-w-xl">
           <h2
@@ -78,6 +78,8 @@ export const PricingFinalBand: React.FC<{
               className="w-full sm:w-auto sm:min-w-44"
               data-cta={cta.kind}
               data-testid={`pricing-final-${plan}`}
+              data-track={`pricing.final:${plan}`}
+              data-track-via="upgrade_cta_clicked"
             >
               {cta.busy ? labels.busy : label}
             </InteractiveHoverButton>

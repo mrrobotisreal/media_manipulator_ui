@@ -75,10 +75,11 @@ const HERO_CHIP = 'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap 
  * the dot sits in the left padding and the label nudges 6px right, so the chip never
  * changes width and the wrapped row never reflows.
  */
-function QuietChip({ href, children }: { href: string; children: React.ReactNode }) {
+function QuietChip({ href, track, children }: { href: string; track: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
+      data-track={`home.chip:${track}`}
       className={cn(
         HERO_CHIP,
         'group/chip relative border border-border bg-card text-card-foreground transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-primary focus-visible:border-primary',
@@ -203,6 +204,8 @@ function HistoryDownloadButton({ jobId, disabled, label, preparingLabel, onDownl
         disabled={disabled || preparing}
         aria-busy={preparing || undefined}
         onClick={onDownload}
+        data-track="home.history:download"
+        data-track-via="download_started"
         className="inline-flex items-center gap-1.5 text-sm bg-success text-success-foreground px-3 py-2 rounded-lg hover:bg-success/90 disabled:bg-surface-3 disabled:cursor-not-allowed transition-colors"
       >
         {preparing && <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />}
@@ -700,7 +703,7 @@ const FileConverterAppInner: React.FC = () => {
       {/* MM148 decision 10: mm-motion-always, so the home page's animations (rotating word,
           hover floods, drag shine, Darkroom beam, counter) run even with "Reduce motion" on. */}
       <div className="mm-motion-always mx-auto flex max-w-[1600px] flex-col items-center justify-center p-4 pt-8">
-        <header className="relative w-full max-w-5xl text-center mb-10">
+        <header className="relative w-full max-w-5xl text-center mb-10" data-section="home-hero">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-card-foreground tracking-tight">
             {t('interface:home.hero.title')}
           </h1>
@@ -714,11 +717,11 @@ const FileConverterAppInner: React.FC = () => {
           </div>
         </header>
 
-        <RecentStrip className="mx-auto mb-6 w-full max-w-5xl" />
+        <RecentStrip className="mx-auto mb-6 w-full max-w-5xl" section="home-recent" />
 
-        <div className="mx-auto grid w-full max-w-[1600px] gap-6 lg:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-[1600px] gap-6 lg:grid-cols-2" data-section="home-converter">
           {/* File Upload Section */}
-          <Panel level="1" className="w-full shadow-lg">
+          <Panel level="1" className="w-full shadow-lg" data-section="home-upload">
             <h2 className="text-xl font-semibold mb-4 flex items-center gap-2 text-card-foreground">
               <Upload className="w-5 h-5" />
               {t('interface:home.upload.title')}
@@ -753,7 +756,7 @@ const FileConverterAppInner: React.FC = () => {
                 <p className="mb-4 text-muted-foreground">
                   {t('interface:home.upload.orClickSelect')}
                 </p>
-                <InteractiveHoverButton tone="primary" onClick={() => fileInputRef.current?.click()} className="text-base font-medium">
+                <InteractiveHoverButton tone="primary" onClick={() => fileInputRef.current?.click()} className="text-base font-medium" data-track="home.hero:choose-file">
                   {t('interface:home.upload.chooseFile')}
                 </InteractiveHoverButton>
                 <p className="num mt-4 text-xs text-muted-foreground">image · video · audio</p>
@@ -874,7 +877,7 @@ const FileConverterAppInner: React.FC = () => {
           </Panel>
 
           {/* Conversion Options */}
-          <Panel level="1" className="w-full max-w-4xl shadow-lg">
+          <Panel level="1" className="w-full max-w-4xl shadow-lg" data-section="home-options">
             <h2 className="text-xl font-semibold mb-4 flex items-center gap-2 text-card-foreground">
               <Settings className="w-5 h-5" />
               {workflowMode === 'transcribe'
@@ -1013,6 +1016,8 @@ const FileConverterAppInner: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => void handleDownload()}
+                      data-track="home.result:download"
+                      data-track-via="download_started"
                       disabled={mainDownloadStatus.phase === 'preparing'}
                       aria-busy={mainDownloadStatus.phase === 'preparing' || undefined}
                       className="w-full bg-success text-success-foreground py-3 px-6 rounded-lg hover:bg-success/90 transition-colors flex items-center justify-center gap-2 disabled:cursor-wait disabled:opacity-80"
@@ -1134,7 +1139,7 @@ const FileConverterAppInner: React.FC = () => {
                       <p className="text-sm text-muted-foreground mt-1">
                         {t('interface:home.notSure.body')}
                       </p>
-                      <InteractiveHoverLink href={localized('/tutorials')} tone="primary" className="mt-3 px-4">
+                      <InteractiveHoverLink href={localized('/tutorials')} tone="primary" className="mt-3 px-4" data-track="home.hero:browse-tutorials">
                         {t('interface:home.notSure.cta')}
                       </InteractiveHoverLink>
                     </div>
@@ -1149,7 +1154,7 @@ const FileConverterAppInner: React.FC = () => {
                       <p className="text-sm text-muted-foreground mt-1">
                         {t('interface:home.howItWorks.body')}
                       </p>
-                      <InteractiveHoverLink href={localized('/how-it-works')} tone="quiet" className="mt-3 px-4">
+                      <InteractiveHoverLink href={localized('/how-it-works')} tone="quiet" className="mt-3 px-4" data-track="home.hero:how-it-works">
                         {t('interface:home.howItWorks.cta')}
                       </InteractiveHoverLink>
                     </div>
@@ -1184,16 +1189,16 @@ const FileConverterAppInner: React.FC = () => {
         {/* MM88: 44px chips. On a phone they are one horizontally scrolling row
             (bleeding to the screen edges) instead of three or four wrapped rows of
             44px; from `sm` they wrap and centre. Only this row scrolls, never the page. */}
-        <nav aria-label={t('accessibility:home.popularTools')} className="-mx-4 mt-3 flex w-[calc(100%+2rem)] max-w-5xl flex-nowrap items-center justify-start gap-2 overflow-x-auto px-4 pb-1 text-sm sm:mx-auto sm:w-full sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
-          <InteractiveHoverLink href={localized('/tools')} tone="primary" className="shrink-0 rounded-full px-5 font-medium">{t('interface:home.hero.allTools')}</InteractiveHoverLink>
-          <QuietChip href={localized('/tools/remove-exif-metadata')}>{t('interface:home.hero.removeExif')}</QuietChip>
-          <QuietChip href={localized('/tools/compress-video')}>{t('interface:home.hero.compressVideo')}</QuietChip>
-          <QuietChip href={localized('/tools/transcribe-video')}>{t('interface:home.hero.transcribeVideo')}</QuietChip>
-          <QuietChip href={localized('/tools/transcode-to-hls')}>{t('interface:home.hero.transcodeHls')}</QuietChip>
+        <nav aria-label={t('accessibility:home.popularTools')} data-section="home-tool-chips" className="-mx-4 mt-3 flex w-[calc(100%+2rem)] max-w-5xl flex-nowrap items-center justify-start gap-2 overflow-x-auto px-4 pb-1 text-sm sm:mx-auto sm:w-full sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
+          <InteractiveHoverLink href={localized('/tools')} tone="primary" className="shrink-0 rounded-full px-5 font-medium" data-track="home.hero:all-tools">{t('interface:home.hero.allTools')}</InteractiveHoverLink>
+          <QuietChip href={localized('/tools/remove-exif-metadata')} track="remove-exif-metadata">{t('interface:home.hero.removeExif')}</QuietChip>
+          <QuietChip href={localized('/tools/compress-video')} track="compress-video">{t('interface:home.hero.compressVideo')}</QuietChip>
+          <QuietChip href={localized('/tools/transcribe-video')} track="transcribe-video">{t('interface:home.hero.transcribeVideo')}</QuietChip>
+          <QuietChip href={localized('/tools/transcode-to-hls')} track="transcode-to-hls">{t('interface:home.hero.transcodeHls')}</QuietChip>
           {/* Review-visible chips link only to review-allowlisted tool pages. */}
-          <QuietChip href={localized('/tools/compress-image')}>{t('interface:home.hero.compressImage')}</QuietChip>
-          <QuietChip href={localized('/tools/image-resizer')}>{t('interface:home.hero.resizeImage')}</QuietChip>
-          <QuietChip href={localized('/tools/extract-audio-from-video')}>{t('interface:home.hero.extractAudio')}</QuietChip>
+          <QuietChip href={localized('/tools/compress-image')} track="compress-image">{t('interface:home.hero.compressImage')}</QuietChip>
+          <QuietChip href={localized('/tools/image-resizer')} track="image-resizer">{t('interface:home.hero.resizeImage')}</QuietChip>
+          <QuietChip href={localized('/tools/extract-audio-from-video')} track="extract-audio-from-video">{t('interface:home.hero.extractAudio')}</QuietChip>
         </nav>
 
         {/* Content Studio call-to-action: MM148's one focal moment (Backlight, teal Border

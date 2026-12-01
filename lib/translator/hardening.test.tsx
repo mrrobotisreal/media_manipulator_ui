@@ -64,7 +64,8 @@ describe('next.config.ts headers()', () => {
   });
 });
 
-describe('robots.txt, sitemap.xml, llms.txt', () => {
+// Resets modules and imports the route handlers: slow under the full suite's load (MM170).
+describe('robots.txt, sitemap.xml, llms.txt', { timeout: 20_000 }, () => {
   it('translator mode: robots disallow-all with no sitemap entry; empty sitemap; llms 404', async () => {
     const [robots, sitemap, llms, llmsFull] = await withRole('translator', () =>
       Promise.all([

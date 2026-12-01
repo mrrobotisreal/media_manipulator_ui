@@ -110,11 +110,12 @@ const ContentStudioTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
               <p className="mb-4">{t(`${K}.shortcuts.body`)}</p>
 
               <MagicCard asChild tone="data" strength="quiet" gradientSize={320} className="rounded-lg">
-                <Panel level="1" accent="data" className="not-prose mt-8">
+                <Panel level="1" accent="data" className="not-prose mt-8" data-section="tutorial-cta">
                   <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`)}</h2>
                   <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`)}</p>
                   <Link
                     href={localizeHref('/tools/content-studio', loc)}
+                    data-track="tutorial.cta:content-studio"
                     className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
                   >
                     <Clapperboard className="w-4 h-4" />

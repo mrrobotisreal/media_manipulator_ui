@@ -58,13 +58,13 @@ const BlogPage: React.FC<{ locale?: string }> = ({ locale }) => {
         <div className="flex-1 min-w-0">
           <Panel level="1">
               <h1 className="text-4xl font-bold mb-8 text-card-foreground">{t('blog.title')}</h1>
-              <p className="text-lg text-muted-foreground mb-8">{t('blog.intro')}</p>
+              <p className="text-lg text-muted-foreground mb-8" data-section="blog-intro">{t('blog.intro')}</p>
 
-              <div className="grid gap-8">
+              <div className="grid gap-8" data-section="blog-list">
                 {articles.map((article, index) => (
                   <Panel key={index} level="2" as="article" className="lg:p-6 transition-shadow">
                     <h2 className="text-2xl font-semibold mb-2 text-card-foreground hover:text-data">
-                      <Link href={localizeHref(`/blog/${article.slug}`, loc)}>
+                      <Link href={localizeHref(`/blog/${article.slug}`, loc)} data-track={`blog.card:${article.slug.split('/').pop()}`}>
                         {article.titleNode ?? t(article.titleKey!)}
                       </Link>
                     </h2>
@@ -76,6 +76,7 @@ const BlogPage: React.FC<{ locale?: string }> = ({ locale }) => {
                     <p className="text-muted-foreground mb-4">{t(article.excerptKey)}</p>
                     <Link
                       href={localizeHref(`/blog/${article.slug}`, loc)}
+                      data-track={`blog.read:${article.slug.split('/').pop()}`}
                       className="text-data hover:text-data font-medium"
                     >
                       {t('blog.readMore')}

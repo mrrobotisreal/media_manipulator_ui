@@ -271,6 +271,19 @@ _Avoid_: "redirect" (it is not one), "duplicate page".
 **Review mode (`/tools`)**:
 While `NEXT_PUBLIC_SEO_FULL_INDEX` is off, `/tools` shows the copy-bar tools as full cards and every other non-alias tool in a closed, server-rendered `<details>` per category whose links carry `rel="nofollow"` (`buildCatalogTools` in `components/tools/tool-catalog-data.ts`). A search opens the lists. With the flag on, everything is a full card.
 
+### Fine-grained engagement (MM170)
+
+**Section** (`data-section="<id>"`):
+A block of a page whose reading time and clicks are measured. The id is a stable kebab-case slug chosen in code (`^[a-z0-9-]{1,48}$`), never translated text; a shared component carries the same ids on every page (the pathname separates them). Sections may nest; a click belongs to the nearest one. Editors use `editor` on their root and `editor-*` on their panels (that prefix is what samples editor clicks at 25%). `site-nav` and `site-footer` are on every page.
+_Avoid_: ids built from data, more than 40 per page.
+
+**Tracked element** (`data-track="<area>.<thing>[:<variant>]"`):
+An element whose interactions become `ui_interaction` and whose name is the heatmap label (`^[a-z0-9_.:-]{1,64}$`). Optional `data-track-action` (closed verb, default `click`) and `data-track-value` (closed vocabulary, ≤ 32). **`data-track-via="<catalog event>"`** says a product event already records that click (for media: the play), so no `ui_interaction` duplicates it. `<details>` report `toggle`, audio/video `play`/`pause`.
+_Avoid_: text, ids of user data, or a second event for an action the catalog already has.
+
+**Section dwell / heatmap click / UI interaction**:
+`section_dwell` (active, visible time per section, sent with `page_leave`), `heatmap_click` (section-relative x/y, label, rage) and `ui_interaction`. The code is one lazy chunk (`lib/analytics/fineEngagement.ts`, `sectionDwell.ts`, `engagementRules.ts`) that `fineEngagementLoader.ts` fetches after idle and only with analytics consent; the chromeless editors load it with their stored-consent rule. Never on `/embed` or `/dr`. The analytics service validates all three strictly and rejects an off-contract event.
+
 ### Site chrome and the ad-slot frame (MM88)
 
 **Ad-slot frame**:

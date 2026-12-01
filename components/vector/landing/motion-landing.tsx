@@ -26,7 +26,7 @@ const K = 'motionPage';
 export function MotionGuide({ locale }: { locale: string }) {
   const t = getServerT('interface', locale);
   return (
-    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open data-testid="motion-guide">
+    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open data-testid="motion-guide" data-section="motion-guide">
       <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 font-semibold text-card-foreground">
         <Info className="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 className="text-base font-semibold">{t(`${K}.guide.summaryTitle`, brand)}</h2>
@@ -186,7 +186,7 @@ export function MotionPlans({ data, locale }: { data: TiersResponse | null; loca
   const table = buildPlanTable(data);
   const hasComingSoon = !!table?.formats.some((f) => f.onNoPlan);
   return (
-    <section className="mt-12" aria-labelledby="motion-plans-heading" data-testid="motion-plans">
+    <section className="mt-12" aria-labelledby="motion-plans-heading" data-testid="motion-plans" data-section="motion-plans">
       <h2 id="motion-plans-heading" className="mb-4 border-b border-edge pb-2 text-xl font-semibold tracking-tight text-card-foreground">
         {t(`${K}.plans.title`)}
       </h2>
@@ -220,6 +220,7 @@ export function MotionPlans({ data, locale }: { data: TiersResponse | null; loca
       )}
       <Link
         href={localizeHref('/pricing', locale)}
+        data-track="motion.plans:see-pricing"
         className="mt-3 inline-flex text-sm text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
       >
         {t(`${K}.plans.seePlans`)}

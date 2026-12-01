@@ -1064,6 +1064,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           className={dropzoneClass(isDragOver)}
+          data-section="tool-upload"
         >
           <DropzoneCopy
             dragDrop={t('embeddedToolPanel.dragDrop', { kind: t(`embeddedToolPanel.mediaKinds.${defaultMediaKind}`) })}
@@ -1072,6 +1073,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
+            data-track="tool.choose-file"
             className={SELECT_FILE_BUTTON}
           >
             {t('embeddedToolPanel.selectFile')}
@@ -1090,7 +1092,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
           <UploadLimitHint className="mt-3" />
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-4" data-section="tool-options">
           <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
             <div className="flex items-center gap-3 min-w-0">
               <span className="shrink-0 text-primary">

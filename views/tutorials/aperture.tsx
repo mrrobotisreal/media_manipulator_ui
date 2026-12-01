@@ -66,11 +66,12 @@ const ApertureTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
               ))}
 
               <MagicCard asChild tone="data" strength="quiet" gradientSize={320} className="rounded-lg">
-                <Panel level="1" accent="data" className="not-prose mt-8">
+                <Panel level="1" accent="data" className="not-prose mt-8" data-section="tutorial-cta">
                   <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.cta.title`, brand)}</h2>
                   <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`, brand)}</p>
                   <Link
                     href={localizeHref('/tools/aperture', loc)}
+                    data-track="tutorial.cta:aperture"
                     className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
                   >
                     <Aperture className="w-4 h-4" aria-hidden="true" />

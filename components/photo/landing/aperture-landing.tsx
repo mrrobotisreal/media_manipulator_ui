@@ -20,7 +20,7 @@ const K = 'photoPage';
 export function ApertureGuide({ locale }: { locale: string }) {
   const t = getServerT('interface', locale);
   return (
-    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open data-testid="photo-guide">
+    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open data-testid="photo-guide" data-section="aperture-guide">
       <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 font-semibold text-card-foreground">
         <Info className="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 className="text-base font-semibold">{t(`${K}.guide.summaryTitle`, brand)}</h2>
@@ -110,7 +110,7 @@ export function AperturePlans({ data, locale }: { data: TiersResponse | null; lo
   const t = getServerT('interface', locale);
   const table = buildPhotoPlanTable(data);
   return (
-    <section className="mt-12" aria-labelledby="photo-plans-heading" data-testid="photo-plans">
+    <section className="mt-12" aria-labelledby="photo-plans-heading" data-testid="photo-plans" data-section="aperture-plans">
       <h2 id="photo-plans-heading" className="mb-4 border-b border-edge pb-2 text-xl font-semibold tracking-tight text-card-foreground">
         {t(`${K}.plans.title`)}
       </h2>
@@ -127,6 +127,7 @@ export function AperturePlans({ data, locale }: { data: TiersResponse | null; lo
       )}
       <Link
         href={localizeHref('/pricing', locale)}
+        data-track="aperture.plans:see-pricing"
         className="mt-3 inline-flex text-sm text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
       >
         {t(`${K}.plans.seePlans`)}

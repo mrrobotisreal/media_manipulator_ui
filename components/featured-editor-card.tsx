@@ -52,6 +52,10 @@ export interface FeaturedEditorCardProps {
   testId?: string;
   /** data-testid on the link itself. */
   linkTestId?: string;
+  /** MM170: `data-section` on the outer wrapper (dwell + heatmap region). */
+  section?: string;
+  /** MM170: `data-track` on the link (heatmap label / ui_interaction name). */
+  track?: string;
 }
 
 // text-success-foreground, not text-foreground: #ECEFF4 on #4ADE80 measures 1.51:1. Every
@@ -73,12 +77,14 @@ export function FeaturedEditorCard({
   className,
   testId,
   linkTestId,
+  section,
+  track,
 }: FeaturedEditorCardProps) {
   const idle = useAfterIdle();
   const focal = variant === 'focal';
 
   return (
-    <div className={cn('group/dr relative isolate', className)} data-testid={testId}>
+    <div className={cn('group/dr relative isolate', className)} data-testid={testId} data-section={section}>
       {focal ? (
         <Backlight
           blur={22}
@@ -95,6 +101,7 @@ export function FeaturedEditorCard({
         <Link
           href={href}
           data-testid={linkTestId}
+          data-track={track}
           className={cn(
             'group block rounded-lg border border-edge bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] sm:p-6',
             focal

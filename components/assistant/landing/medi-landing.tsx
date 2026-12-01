@@ -37,7 +37,7 @@ export function buildMediPlanTable(data: TiersResponse | null | undefined): Medi
 export function MediGuide({ locale }: { locale: string }) {
   const t = getServerT('interface', locale);
   return (
-    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open data-testid="medi-page-guide">
+    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open data-testid="medi-page-guide" data-section="medi-guide">
       <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 font-semibold text-card-foreground">
         <Info className="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 className="text-base font-semibold">{t(`${K}.guide.summaryTitle`, brand)}</h2>
@@ -68,7 +68,7 @@ export function MediGuide({ locale }: { locale: string }) {
 export function MediTryPanel({ locale }: { locale: string }) {
   const t = getServerT('interface', locale);
   return (
-    <section className="my-6 rounded-lg border border-edge bg-surface-1 p-4" data-testid="medi-page-try">
+    <section className="my-6 rounded-lg border border-edge bg-surface-1 p-4" data-testid="medi-page-try" data-section="medi-try">
       <h2 className="text-lg font-semibold text-card-foreground">{t(`${K}.panel.title`)}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{t(`${K}.panel.body`, brand)}</p>
       <p className="mt-3 text-sm text-muted-foreground">{t(`${K}.panel.editors`)}</p>
@@ -77,6 +77,7 @@ export function MediTryPanel({ locale }: { locale: string }) {
           <Link
             key={e.href}
             href={localizeHref(e.href, locale)}
+            data-track={`medi.editor:${e.href.split('/').pop()}`}
             className="rounded-lg border border-border bg-card px-3 py-2 text-card-foreground transition-colors hover:bg-muted"
           >
             {e.brand}
@@ -96,7 +97,7 @@ export function MediPlans({ data, locale }: { data: TiersResponse | null; locale
   const th = 'py-3 pe-4 text-start text-xs font-medium uppercase tracking-wide text-muted-foreground';
   const rowTh = 'py-3 pe-4 text-start text-sm font-normal text-muted-foreground';
   return (
-    <section className="mt-12" aria-labelledby="medi-plans-heading" data-testid="medi-plans">
+    <section className="mt-12" aria-labelledby="medi-plans-heading" data-testid="medi-plans" data-section="medi-plans">
       <h2 id="medi-plans-heading" className="mb-4 border-b border-edge pb-2 text-xl font-semibold tracking-tight text-card-foreground">
         {t(`${K}.plans.title`, brand)}
       </h2>
@@ -137,6 +138,7 @@ export function MediPlans({ data, locale }: { data: TiersResponse | null; locale
       )}
       <Link
         href={localizeHref('/pricing', locale)}
+        data-track="medi.plans:see-pricing"
         className="mt-3 inline-flex text-sm text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
       >
         {t(`${K}.plans.seePlans`)}

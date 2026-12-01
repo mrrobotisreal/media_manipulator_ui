@@ -166,7 +166,7 @@ const EntryScreen: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid gap-6 lg:grid-cols-3" data-section="studio-projects">
       {/* new project */}
       <form onSubmit={submit} className="space-y-4 rounded-lg border border-edge border-l-2 border-l-data bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] sm:p-6">
         <div className="flex items-center gap-2">

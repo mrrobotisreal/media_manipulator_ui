@@ -1336,6 +1336,7 @@
             ],
             "bullets": [
               "조회한 페이지와 해당 페이지에 적극적으로 머문 시간;",
+              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
               "사용한 도구와 그 결과 — 파일 선택, 업로드 시작 또는 실패, 작업 시작, 완료 또는 실패, 결과 미리보기, 다운로드 시작 또는 완료;",
               "처리한 파일의 확장자, 파일 크기 및 미디어 종류;",
               "선택한 도구 설정(자유 텍스트가 아닌 프리셋 값 또는 범위로 기록);",

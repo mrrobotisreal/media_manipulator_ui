@@ -40,6 +40,7 @@ const RelatedLinks: React.FC<RelatedLinksProps> = ({
     <aside
       className={`bg-card border border-border rounded-lg p-6 my-8 ${className ?? ''}`}
       aria-label={resolvedTitle}
+      data-section="related-links"
     >
       <h2 className="text-xl font-semibold text-card-foreground mb-2">
         {resolvedTitle}

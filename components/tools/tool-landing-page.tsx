@@ -105,7 +105,7 @@ export default function ToolLandingPage({
           </nav>
 
           {/* H1 + tagline + intro */}
-          <header className="mb-6">
+          <header className="mb-6" data-section="tool-header">
             <h1 className="text-3xl md:text-4xl font-bold text-card-foreground leading-tight">
               {tool.h1}
               {titleBadge}
@@ -128,7 +128,8 @@ export default function ToolLandingPage({
           <ToolAnalyticsBoundary slug={tool.slug} mediaKind={tool.embed.defaultMediaKind}>
           {/* MM151: the review composer's "Used: …" chip names this page's tool. */}
           <ReviewToolProvider tool={tool.aliasOf ?? tool.slug} name={aliasPrimary?.name ?? tool.name}>
-          {panel ?? (
+          {/* MM170: a custom panel (an editor launcher) gets the tool-panel region the generic panel's ToolPanelSection carries. */}
+          {panel ? <div data-section="tool-panel">{panel}</div> : (
           <EmbeddedToolPanelClient
             // THE tool funnel dimension. Passed explicitly from the same toolPages.ts
             // record that renders this page — never derived from the URL, which breaks for
@@ -177,15 +178,16 @@ export default function ToolLandingPage({
           </ReviewToolProvider>
           </ToolAnalyticsBoundary>
 
-          <RecentStrip toolSlug={tool.slug} className="mt-6 w-full" />
+          <RecentStrip toolSlug={tool.slug} className="mt-6 w-full" section="tool-recent" />
 
           {afterPanelExtra}
 
           {aliasPrimary ? (
-            <section className="mt-12" aria-label={t('toolLandingPage.aliasHeading')} data-testid="tool-alias-primary">
+            <section className="mt-12" aria-label={t('toolLandingPage.aliasHeading')} data-testid="tool-alias-primary" data-section="tool-alias">
               <SectionHeading>{t('toolLandingPage.aliasHeading')}</SectionHeading>
               <Link
                 href={localizeHref(`/tools/${aliasPrimary.slug}`, loc)}
+                data-track={`tool.alias:${aliasPrimary.slug}`}
                 className="block rounded-md border border-edge bg-surface-2/40 p-4 transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-edge-strong hover:bg-surface-2"
               >
                 <span className="font-medium text-card-foreground">
@@ -198,7 +200,7 @@ export default function ToolLandingPage({
           <>
           {/* Supported formats */}
           {hasFormats && sf ? (
-            <section className="mt-12" aria-label={t('toolLandingPage.supportedFormatsAriaLabel')}>
+            <section className="mt-12" aria-label={t('toolLandingPage.supportedFormatsAriaLabel')} data-section="tool-formats">
               <SectionHeading>{t('toolLandingPage.supportedFormatsHeading')}</SectionHeading>
               <div className="grid gap-4 md:grid-cols-2">
                 {sf.supportedInputFormats?.length ? (
@@ -243,7 +245,7 @@ export default function ToolLandingPage({
 
           {/* How to use */}
           {tool.flowSteps.length > 0 && (
-            <section className="mt-12" aria-label={t('toolLandingPage.howToUseAriaLabel')}>
+            <section className="mt-12" aria-label={t('toolLandingPage.howToUseAriaLabel')} data-section="tool-how-to">
               <SectionHeading>{t('toolLandingPage.howToUseHeading')}</SectionHeading>
               <ol className="space-y-5">
                 {tool.flowSteps.map((step, idx) => (
@@ -272,7 +274,7 @@ export default function ToolLandingPage({
           )}
 
           {/* What this tool does */}
-          <section className="mt-12" aria-label={t('toolLandingPage.whatItDoesAriaLabel')}>
+          <section className="mt-12" aria-label={t('toolLandingPage.whatItDoesAriaLabel')} data-section="tool-what-it-does">
             <SectionHeading>{t('toolLandingPage.whatItDoesHeading')}</SectionHeading>
             <ul className="space-y-2 list-disc pl-6 text-card-foreground">
               {tool.whatItDoes.map((item) => (
@@ -282,7 +284,7 @@ export default function ToolLandingPage({
           </section>
 
           {/* Why it matters */}
-          <section className="mt-12" aria-label={t('toolLandingPage.whyItMattersAriaLabel')}>
+          <section className="mt-12" aria-label={t('toolLandingPage.whyItMattersAriaLabel')} data-section="tool-why-it-matters">
             <SectionHeading>{t('toolLandingPage.whyItMattersHeading')}</SectionHeading>
             <ul className="space-y-2 list-disc pl-6 text-card-foreground">
               {tool.whyItMatters.map((item) => (
@@ -292,7 +294,7 @@ export default function ToolLandingPage({
           </section>
 
           {/* Common use cases */}
-          <section className="mt-12" aria-label={t('toolLandingPage.useCasesAriaLabel')}>
+          <section className="mt-12" aria-label={t('toolLandingPage.useCasesAriaLabel')} data-section="tool-use-cases">
             <SectionHeading>{t('toolLandingPage.useCasesHeading')}</SectionHeading>
             <div className="grid gap-3 md:grid-cols-2">
               {tool.useCases.map((useCase) => (
@@ -306,7 +308,7 @@ export default function ToolLandingPage({
 
           {/* MM84 copy bar: worked examples with real numbers, then when not to use it. */}
           {tool.workedExamples && tool.workedExamples.length > 0 && (
-            <section className="mt-12" aria-label={t('toolLandingPage.workedExamplesHeading')}>
+            <section className="mt-12" aria-label={t('toolLandingPage.workedExamplesHeading')} data-section="tool-examples">
               <SectionHeading>{t('toolLandingPage.workedExamplesHeading')}</SectionHeading>
               <div className="grid gap-3 md:grid-cols-2">
                 {tool.workedExamples.map((example) => (
@@ -320,7 +322,7 @@ export default function ToolLandingPage({
           )}
 
           {tool.whenNotToUse ? (
-            <section className="mt-12" aria-label={t('toolLandingPage.whenNotToUseHeading')}>
+            <section className="mt-12" aria-label={t('toolLandingPage.whenNotToUseHeading')} data-section="tool-when-not">
               <SectionHeading>{t('toolLandingPage.whenNotToUseHeading')}</SectionHeading>
               <p className="text-card-foreground">{tool.whenNotToUse}</p>
             </section>
@@ -342,7 +344,7 @@ export default function ToolLandingPage({
 
           {/* Advanced details */}
           {tool.advancedDetails && tool.advancedDetails.length > 0 && (
-            <details className="group mt-12 rounded-md border border-edge bg-surface-2/40 p-4">
+            <details className="group mt-12 rounded-md border border-edge bg-surface-2/40 p-4" data-section="tool-advanced" data-track="tool.advanced">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-card-foreground [&::-webkit-details-marker]:hidden">
                 <span>{t('toolLandingPage.advancedDetailsSummary')}</span>
                 <ChevronDown
@@ -359,7 +361,7 @@ export default function ToolLandingPage({
           )}
 
           {/* Why Media Manipulator */}
-          <section className="mt-12" aria-label={t('toolLandingPage.whyMediaManipulatorAriaLabel')}>
+          <section className="mt-12" aria-label={t('toolLandingPage.whyMediaManipulatorAriaLabel')} data-section="tool-why-mm">
             <SectionHeading>{t('toolLandingPage.whyMediaManipulatorHeading')}</SectionHeading>
             <ul className="space-y-2 list-disc pl-6 text-card-foreground">
               {tool.whyMediaManipulator.map((item) => (
@@ -372,6 +374,7 @@ export default function ToolLandingPage({
           <section
             className="mt-12 flex items-start gap-3 rounded-lg border border-edge border-l-2 border-l-data bg-data/8 p-4"
             aria-label={t('toolLandingPage.privacyAriaLabel')}
+            data-section="tool-privacy"
           >
             <Shield className="mt-0.5 h-5 w-5 shrink-0 text-data" />
             <div>
@@ -382,15 +385,15 @@ export default function ToolLandingPage({
 
           {/* FAQ — <details> keeps every Q/A in the server HTML (crawlable) */}
           {tool.faq.length > 0 && (
-            <section className="mt-12" aria-label={t('toolLandingPage.faqAriaLabel')}>
+            <section className="mt-12" aria-label={t('toolLandingPage.faqAriaLabel')} data-section="tool-faq">
               <SectionHeading>{t('toolLandingPage.faqHeading')}</SectionHeading>
               <ul className="space-y-2 list-none">
-                {tool.faq.map((item) => (
+                {tool.faq.map((item, idx) => (
                   <li
                     key={item.question}
                     className="overflow-hidden rounded-md border border-edge bg-surface-2/40"
                   >
-                    <details className="group">
+                    <details className="group" data-track={`tool.faq.q${idx + 1}`}>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-medium text-card-foreground transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
                         <span className="min-w-0">{item.question}</span>
                         <ChevronDown
@@ -410,13 +413,14 @@ export default function ToolLandingPage({
 
           {/* Related links (filtered to review-safe destinations) */}
           {relatedLinks.length > 0 && (
-            <section className="mt-12" aria-label={t('toolLandingPage.relatedToolsAriaLabel')}>
+            <section className="mt-12" aria-label={t('toolLandingPage.relatedToolsAriaLabel')} data-section="tool-related">
               <SectionHeading>{t('toolLandingPage.relatedToolsHeading')}</SectionHeading>
               <div className="grid gap-3 md:grid-cols-2">
                 {relatedLinks.map((link) => (
                   <Link
                     key={link.to}
                     href={localizeHref(link.to, loc)}
+                    data-track={`tool.related:${link.to.split(/[?#]/)[0].replace(/^\/+|\/+$/g, '').replace(/\//g, '.').replace(/[^a-z0-9.-]/g, '-').slice(0, 48) || 'home'}`}
                     className="block rounded-md border border-edge bg-surface-2/40 p-4 transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-edge-strong hover:bg-surface-2"
                   >
                     <span className="font-medium text-card-foreground">{link.label}</span>

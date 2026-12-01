@@ -52,18 +52,18 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
       <div className="mm-motion-always px-4 sm:px-6">
         <Panel level="1" as="section" className="max-w-7xl mx-auto my-2">
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">{t('about.title')}</h1>
-          <p className="text-lg text-muted-foreground mb-8">
+          <p className="text-lg text-muted-foreground mb-8" data-section="about-intro">
             <ServerTrans locale={locale} i18nKey="interface:about.intro" components={{ strong: <strong /> }} />
           </p>
 
           <div className="prose max-w-none text-muted-foreground">
-            <section className="mb-10">
+            <section className="mb-10" data-section="about-mission">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.mission.title')}</h2>
               <p className="mb-4">{t('about.mission.p1')}</p>
               <p className="mb-4">{t('about.mission.p2')}</p>
             </section>
 
-            <section className="mb-10">
+            <section className="mb-10" data-section="about-what-it-does">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.whatItDoes.title')}</h2>
               <p className="mb-4">{t('about.whatItDoes.intro')}</p>
 
@@ -112,7 +112,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </p>
             </section>
 
-            <section className="mb-10">
+            <section className="mb-10" data-section="about-why-choose">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.whyChoose.title')}</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 <SectionCard>
@@ -166,7 +166,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </div>
             </section>
 
-            <section className="mb-10">
+            <section className="mb-10" data-section="about-common-tasks">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.commonTasks.title')}</h2>
               <p className="mb-4">
                 <ServerTrans
@@ -192,7 +192,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
             </section>
 
             {/* MM85: a named founder with a photo, the company facts and both addresses. */}
-            <section className="mb-10" id="who" data-testid="about-founder">
+            <section className="mb-10" id="who" data-testid="about-founder" data-section="about-founder">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.whoBuilds.title')}</h2>
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                 <figure className="m-0 shrink-0">
@@ -224,7 +224,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </div>
             </section>
 
-            <section className="mb-10">
+            <section className="mb-10" data-section="about-formats">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.supportedFormats.title')}</h2>
               <div className="grid md:grid-cols-3 gap-6">
                 <SectionCard>
@@ -249,7 +249,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <p className="mt-4 text-sm">{t('about.supportedFormats.footnote')}</p>
             </section>
 
-            <section className="mb-10">
+            <section className="mb-10" data-section="about-contact">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('about.contact.title')}</h2>
               <p className="mb-2">
                 <ServerTrans locale={locale} i18nKey="interface:about.contact.operator" components={{ strong: <strong /> }} />
@@ -269,10 +269,10 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </p>
               <p className="mb-3 mt-4">{t('about.contact.helpfulStartingPoints')}</p>
               <div className="mb-4 flex flex-wrap gap-3" data-testid="about-starting-points">
-                <InteractiveHoverLink tone="primary" href={localizeHref('/how-it-works', loc)}>{t('topNav.howItWorks')}</InteractiveHoverLink>
-                <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials', loc)}>{t('topNav.tutorials')}</InteractiveHoverLink>
-                <InteractiveHoverLink tone="quiet" href={localizeHref('/privacy-policy', loc)}>{t('topNav.privacyPolicy')}</InteractiveHoverLink>
-                <InteractiveHoverLink tone="quiet" href={localizeHref('/terms-of-service', loc)}>{t('topNav.termsOfService')}</InteractiveHoverLink>
+                <InteractiveHoverLink tone="primary" href={localizeHref('/how-it-works', loc)} data-track="about.start:how-it-works">{t('topNav.howItWorks')}</InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials', loc)} data-track="about.start:tutorials">{t('topNav.tutorials')}</InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/privacy-policy', loc)} data-track="about.start:privacy">{t('topNav.privacyPolicy')}</InteractiveHoverLink>
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/terms-of-service', loc)} data-track="about.start:terms">{t('topNav.termsOfService')}</InteractiveHoverLink>
               </div>
             </section>
 

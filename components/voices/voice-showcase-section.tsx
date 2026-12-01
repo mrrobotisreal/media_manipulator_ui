@@ -60,6 +60,7 @@ export function VoiceShowcaseSection({
       title={t(`interface:voices.${variant}.title`)}
       titleAs="h2"
       className={className}
+      data-section="voice-showcase"
     >
       <p className="mb-5 text-sm text-muted-foreground">{t(`interface:voices.${variant}.body`)}</p>
       <VoiceShowcase
@@ -70,6 +71,7 @@ export function VoiceShowcaseSection({
       />
       <Link
         href={localizeHref('/voices', locale)}
+        data-track={`voices.showcase:${variant}-open`}
         className="mt-5 inline-flex text-sm text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
       >
         {t(`interface:voices.${variant}.cta`)}

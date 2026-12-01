@@ -79,6 +79,7 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
       <Panel
         level="1"
         as="section"
+        data-section="home-what-you-can-do"
         eyebrow={t('interface:homeContent.whatYouCanDo.eyebrow')}
         title={t('interface:homeContent.whatYouCanDo.title')}
         titleAs="h2"
@@ -96,6 +97,7 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
       <Panel
         level="1"
         as="section"
+        data-section="home-how-it-works"
         eyebrow={t('interface:homeContent.howItWorks.eyebrow')}
         title={t('interface:homeContent.howItWorks.title')}
         titleAs="h2"
@@ -151,11 +153,12 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
       {/* MM153: the reviews marquee (a server-rendered slot from page.tsx; it renders nothing
           below 8 featured reviews). In reading order it sits between How it works and Popular
           tools; on lg, where those two share a row, it takes the full row below them. */}
-      {reviews ? <div className="min-w-0 lg:order-1 lg:col-span-2">{reviews}</div> : null}
+      {reviews ? <div className="min-w-0 lg:order-1 lg:col-span-2" data-section="home-reviews">{reviews}</div> : null}
 
       <Panel
         level="1"
         as="section"
+        data-section="home-popular-tools"
         eyebrow={t('interface:homeContent.popular.eyebrow')}
         title={t('interface:homeContent.popular.title')}
         titleAs="h2"
@@ -165,6 +168,7 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
             <li key={tool.slug}>
               <Link
                 href={href(`/tools/${tool.slug}`)}
+                data-track={`home.popular:${tool.slug}`}
                 className="block rounded-md border border-edge bg-surface-2/40 p-3 transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-edge-strong hover:bg-surface-2"
               >
                 <span className="block truncate text-sm font-medium text-foreground">
@@ -182,6 +186,7 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
       <Panel
         level="1"
         as="section"
+        data-section="home-what-we-dont"
         eyebrow={t('interface:homeContent.whatWeDont.eyebrow')}
         title={t('interface:homeContent.whatWeDont.title')}
         titleAs="h2"
@@ -199,6 +204,7 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
       <Panel
         level="1"
         as="section"
+        data-section="home-who-makes"
         eyebrow={t('interface:homeContent.whoMakes.eyebrow')}
         title={t('interface:homeContent.whoMakes.title')}
         titleAs="h2"

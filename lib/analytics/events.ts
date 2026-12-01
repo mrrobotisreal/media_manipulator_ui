@@ -110,6 +110,13 @@ export const EVENTS = {
   CTA_CLICKED: 'cta_clicked',
   FEATURE_USED: 'feature_used',
   SCROLL_DEPTH: 'scroll_depth',
+  // MM170 (design FINE_GRAINED_ANALYTICS.md): fine-grained engagement, from the lazy
+  // engagement chunk (lib/analytics/fine/*). The server validates these three strictly
+  // (an off-contract event is rejected): see media-manipulator-analytics
+  // internal/ingest/engagement.go.
+  SECTION_DWELL: 'section_dwell',
+  HEATMAP_CLICK: 'heatmap_click',
+  UI_INTERACTION: 'ui_interaction',
 
   // --- Account retention and data control (MM26) ----------------------------
   RETENTION_SETTING_CHANGED: 'retention_setting_changed',
@@ -352,6 +359,9 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   cta_clicked: PRIORITY_HIGH,
   feature_used: PRIORITY_NORMAL,
   scroll_depth: PRIORITY_LOW,
+  section_dwell: PRIORITY_NORMAL,
+  heatmap_click: PRIORITY_LOW,
+  ui_interaction: PRIORITY_NORMAL,
 
   // Account retention and data control (MM26)
   retention_setting_changed: PRIORITY_HIGH,
@@ -920,6 +930,54 @@ export interface ShareLinkCopiedProps {
 
 export interface ScrollDepthProps {
   pct: 25 | 50 | 75 | 100;
+}
+
+/** MM170: the viewport width bucket (sm < 640 px, md < 1024 px, lg otherwise). */
+export type ViewportBucket = 'sm' | 'md' | 'lg';
+
+/**
+ * MM170: active, visible dwell per `[data-section]`, once per page leave. Keys are
+ * section ids (`^[a-z0-9-]{1,48}$`), values whole ms rounded to 100 (≤ 3,600,000),
+ * at most 40 sections; `order` is first-seen (page) order.
+ */
+export interface SectionDwellProps {
+  sections: Record<string, number>;
+  order?: string[];
+  deepest: string;
+  page_height_px: number;
+  viewport_bucket: ViewportBucket;
+}
+
+/**
+ * MM170: one primary-button click. `x`/`y` are fractions 0–1 of the section's box;
+ * `label` is the nearest `data-track`, else `tag:role`, else `other` — never text.
+ */
+export interface HeatmapClickProps {
+  section: string;
+  x: number;
+  y: number;
+  viewport_bucket: ViewportBucket;
+  label: string;
+  rage?: boolean;
+}
+
+/** MM170: the closed `ui_interaction` verb vocabulary (server-enforced). */
+export type InteractionAction =
+  | 'click'
+  | 'play'
+  | 'pause'
+  | 'toggle'
+  | 'switch'
+  | 'open'
+  | 'close'
+  | 'submit'
+  | 'hover';
+
+/** MM170: an interaction with a `[data-track]` element. `value` is a closed vocabulary. */
+export interface UiInteractionProps {
+  name: string;
+  action: InteractionAction;
+  value?: string;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1694,6 +1752,14 @@ export interface WebVitalProps {
   value: number;
   rating?: string;
   navigation_type?: string;
+  /**
+   * MM170: the locale-neutral page the metric was MEASURED on. CLS/INP often report at
+   * teardown, when the event context is already the next route; the per-page vitals
+   * rollup prefers this prop over the context pathname.
+   */
+  pathname?: string;
+  /** The web-vitals attribution selector (LCP target, INP interactionTarget, CLS largestShiftTarget). */
+  debug_target?: string;
   [key: string]: PropertyValue;
 }
 
@@ -1762,6 +1828,9 @@ export interface EventPropsMap {
   cta_clicked: CTAClickedProps;
   feature_used: FeatureUsedProps;
   scroll_depth: ScrollDepthProps;
+  section_dwell: SectionDwellProps;
+  heatmap_click: HeatmapClickProps;
+  ui_interaction: UiInteractionProps;
   retention_setting_changed: RetentionSettingChangedProps;
   data_deleted: DataDeletedProps;
   data_export_requested: DataExportRequestedProps;

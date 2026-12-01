@@ -12,7 +12,9 @@ import { analytics } from './client';
 import { EngagementTracker } from './engagement';
 import { initGlobalErrorHandlers } from './errors';
 import { EVENTS, pageTypeFromPathname } from './events';
+import { loadFineEngagement, type FineEngagementHandle } from './fineEngagementLoader';
 import { initGA4Bridge } from './ga4';
+import { onIdle } from './idle';
 import { initWebVitals } from './webVitals';
 
 /**
@@ -31,6 +33,9 @@ import { initWebVitals } from './webVitals';
  *   - the engagement tracker that produces `active_ms`
  *   - identify on sign-in, reset on sign-out, tier into context
  *   - wire web vitals, global error handlers, and the GA4 bridge
+ *   - MM170: section dwell, heatmap clicks and data-track interactions — a lazy chunk
+ *     fetched after idle and only with analytics consent (./fineEngagementLoader.ts);
+ *     its `section_dwell` rides the same page-leave path as `page_leave`
  */
 
 /**
@@ -53,28 +58,6 @@ const DevEventInspector =
   process.env.NODE_ENV !== 'production'
     ? React.lazy(() => import('@/components/analytics/dev-event-inspector'))
     : null;
-
-/** Run non-critical setup when the browser is idle, with a timeout fallback. */
-function onIdle(callback: () => void, timeout = 2000): () => void {
-  if (typeof window === 'undefined') return () => undefined;
-  const ric = (
-    window as typeof window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    }
-  ).requestIdleCallback;
-
-  if (typeof ric === 'function') {
-    const handle = ric(callback, { timeout });
-    return () => {
-      const cancel = (window as typeof window & { cancelIdleCallback?: (h: number) => void })
-        .cancelIdleCallback;
-      if (typeof cancel === 'function') cancel(handle);
-    };
-  }
-  const timer = window.setTimeout(callback, Math.min(timeout, 1500));
-  return () => window.clearTimeout(timer);
-}
 
 // MODULE scope, not refs: this provider lives inside the `[lang]` root layout, and a
 // language switch REMOUNTS that layout (the param value is in the router tree key).
@@ -104,6 +87,8 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
   // The raw pathname the current tracker belongs to: page_leave is tracked after the
   // router has moved on, so it must name the page being left explicitly (MM145).
   const trackerPathRef = React.useRef<string | null>(null);
+  // MM170: the fine-grained engagement handle (a no-op until its chunk has loaded).
+  const fineRef = React.useRef<FineEngagementHandle | null>(null);
   // Gates the lazy inspector so its chunk loads on IDLE rather than at
   // hydration — the harness must never compete with the page for first paint,
   // even in dev.
@@ -121,6 +106,8 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
     // Vitals are the one genuinely deferrable piece: their observers do real work and
     // nothing depends on them being attached in the first frame.
     const cancelIdle = onIdle(() => initWebVitals(analytics));
+    const fine = loadFineEngagement(analytics);
+    fineRef.current = fine;
 
     // Dev-only + idle + dynamic import: the QA harness (validation warner +
     // inspector controller). The literal guard is what dead-code-eliminates
@@ -144,6 +131,11 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
       cancelDevIdle?.();
       detachDevTools?.();
       cancelIdle();
+      // Cleanups run in declaration order, so this one precedes the unmount page_leave
+      // below: send the outgoing page's dwell here (a locale switch remounts the provider).
+      fine.leave(trackerPathRef.current ?? undefined);
+      fine.stop();
+      if (fineRef.current === fine) fineRef.current = null;
       detachGA4();
       detachErrors();
       stop();
@@ -188,7 +180,9 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
       analytics.track(EVENTS.PAGE_LEAVE, previous.snapshot(), {
         pathname: trackerPathRef.current ?? undefined,
       });
+      fineRef.current?.leave(trackerPathRef.current ?? undefined);
       previous.stop();
+      fineRef.current?.newPage();
     }
 
     // MM145: an attributed landing (utm_* or the merch QR `m=`) becomes the stored touch
@@ -232,6 +226,9 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
       const tracker = trackerRef.current;
       if (!tracker) return;
       analytics.track(EVENTS.PAGE_LEAVE, tracker.snapshot());
+      // MM170: the dwell since the last leave (it restarts, so a tab that is hidden and
+      // shown again reports only the new time next).
+      fineRef.current?.leave(trackerPathRef.current ?? undefined);
       // The client's own pagehide handler does the synchronous flush; this only has to
       // make sure the event is in the queue before it runs. Listener order within the same
       // event type is registration order, and the client registers first (its effect runs

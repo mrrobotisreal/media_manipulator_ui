@@ -45,7 +45,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
 
   return (
     <div className="mm-motion-always container mx-auto max-w-[1100px] px-4 py-12 md:py-16">
-      <header className="mb-10 max-w-3xl">
+      <header className="mb-10 max-w-3xl" data-section="voices-hero">
         <p className="text-xs font-medium uppercase tracking-[0.12em]">
           <AnimatedShinyText>{t('interface:voices.eyebrow')}</AnimatedShinyText>
         </p>
@@ -56,11 +56,13 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t('interface:voices.made')}</p>
       </header>
 
-      <VoiceShowcaseFrame>
-        <VoiceShowcase copy={voiceShowcaseCopy(t)} placement="voices_page" defaultLang={defaultDemoLanguageFor(loc)} spotlight />
-      </VoiceShowcaseFrame>
+      <div data-section="voice-showcase">
+        <VoiceShowcaseFrame>
+          <VoiceShowcase copy={voiceShowcaseCopy(t)} placement="voices_page" defaultLang={defaultDemoLanguageFor(loc)} spotlight />
+        </VoiceShowcaseFrame>
+      </div>
 
-      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.makeYourOwn.title')} titleAs="h2">
+      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.makeYourOwn.title')} titleAs="h2" data-section="voices-make-your-own">
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('interface:voices.makeYourOwn.intro')}</p>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {MAKE_YOUR_OWN.map(({ key, href, Icon }) => (
@@ -70,6 +72,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <MagicCard asChild tone="primary" strength="quiet" gradientSize={240} className="rounded-lg">
                 <Link
                   href={localizeHref(href, loc)}
+                  data-track={`voices.make:${key}`}
                   className="group flex h-full flex-col rounded-lg border border-edge p-4 transition-colors hover:border-primary/50 focus-visible:border-primary/50"
                 >
                   <Icon aria-hidden="true" className="size-5 text-primary" />
@@ -87,12 +90,12 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
       </Panel>
 
       <MagicCard asChild tone="primary" strength="quiet" gradientSize={360} className="rounded-lg">
-        <Panel level="1" as="section" className="mt-6" title={t('interface:voices.twoKinds.title')} titleAs="h2" data-testid="voices-two-kinds">
+        <Panel level="1" as="section" className="mt-6" title={t('interface:voices.twoKinds.title')} titleAs="h2" data-testid="voices-two-kinds" data-section="voices-two-kinds">
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('interface:voices.twoKinds.body')}</p>
         </Panel>
       </MagicCard>
 
-      <section className="mt-10" data-testid="voices-tools">
+      <section className="mt-10" data-testid="voices-tools" data-section="voices-tools">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">{t('interface:voices.tools.title')}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{t('interface:voices.tools.intro')}</p>
         <div className="mt-4 grid gap-6">
@@ -112,7 +115,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
         </div>
       </section>
 
-      <Panel level="1" as="section" className="mt-10" title={t('interface:voices.choose.title')} titleAs="h2">
+      <Panel level="1" as="section" className="mt-10" title={t('interface:voices.choose.title')} titleAs="h2" data-section="voices-choose">
         <ul className="grid gap-4 md:grid-cols-2">
           {chooseItems.map((item) => (
             <li key={item.title}>
@@ -123,7 +126,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
         </ul>
       </Panel>
 
-      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.examples.title')} titleAs="h2">
+      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.examples.title')} titleAs="h2" data-section="voices-examples">
         <div className="grid gap-4">
           {exampleItems.map((item) => (
             <div key={item.title}>
@@ -135,14 +138,14 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
       </Panel>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <Panel level="1" as="section" title={t('interface:voices.consent.title')} titleAs="h2" data-testid="voices-consent">
+        <Panel level="1" as="section" title={t('interface:voices.consent.title')} titleAs="h2" data-testid="voices-consent" data-section="voices-consent">
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             {list('consent.paragraphs').map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
         </Panel>
-        <Panel level="1" as="section" title={t('interface:voices.watermark.title')} titleAs="h2" data-testid="voices-watermark">
+        <Panel level="1" as="section" title={t('interface:voices.watermark.title')} titleAs="h2" data-testid="voices-watermark" data-section="voices-watermark">
           <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             {list('watermark.paragraphs').map((p) => (
               <p key={p}>{p}</p>
@@ -151,7 +154,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
         </Panel>
       </div>
 
-      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.privacy.title')} titleAs="h2" data-testid="voices-privacy">
+      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.privacy.title')} titleAs="h2" data-testid="voices-privacy" data-section="voices-privacy">
         <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
           {list('privacy.items').map((p) => (
             <li key={p}>{p}</li>
@@ -161,19 +164,19 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
       </Panel>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <Panel level="1" as="section" title={t('interface:voices.limits.title')} titleAs="h2">
+        <Panel level="1" as="section" title={t('interface:voices.limits.title')} titleAs="h2" data-section="voices-limits">
           <p className="text-sm leading-relaxed text-muted-foreground">{t('interface:voices.limits.body')}</p>
         </Panel>
-        <Panel level="1" as="section" title={t('interface:voices.notFor.title')} titleAs="h2">
+        <Panel level="1" as="section" title={t('interface:voices.notFor.title')} titleAs="h2" data-section="voices-not-for">
           <p className="text-sm leading-relaxed text-muted-foreground">{t('interface:voices.notFor.body')}</p>
         </Panel>
       </div>
 
-      <Panel level="1" as="section" className="mt-6">
+      <Panel level="1" as="section" className="mt-6" data-section="voices-faq">
         <PageFaq title={t('interface:voices.faq.title')} items={faq} id="voices-faq" headingClassName="text-xl font-semibold mb-4 text-foreground" />
       </Panel>
 
-      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.links.title')} titleAs="h2">
+      <Panel level="1" as="section" className="mt-6" title={t('interface:voices.links.title')} titleAs="h2" data-section="voices-links">
         <ul className="space-y-2 text-sm">
           <li><Link href={localizeHref('/privacy-policy', loc)} className={link}>{t('interface:voices.links.privacy')}</Link></li>
           <li><Link href={localizeHref('/terms-of-service', loc)} className={link}>{t('interface:voices.links.terms')}</Link></li>
@@ -182,16 +185,16 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
       </Panel>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        <Panel level="1" as="section" title={t('interface:voices.howTo.title')} titleAs="h2">
+        <Panel level="1" as="section" title={t('interface:voices.howTo.title')} titleAs="h2" data-section="voices-how-to">
           <ol className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
             {steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
         </Panel>
-        <Panel level="1" as="section" title={t('interface:voices.darkroom.title')} titleAs="h2">
+        <Panel level="1" as="section" title={t('interface:voices.darkroom.title')} titleAs="h2" data-section="voices-darkroom">
           <p className="text-sm text-muted-foreground">{t('interface:voices.darkroomTip')}</p>
-          <InteractiveHoverLink tone="quiet" href={localizeHref('/tools/content-studio', loc)} className="mt-4">
+          <InteractiveHoverLink tone="quiet" href={localizeHref('/tools/content-studio', loc)} className="mt-4" data-track="voices.darkroom:open">
             Darkroom
           </InteractiveHoverLink>
           <div className="mt-6 border-t border-edge pt-4">
@@ -200,7 +203,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
                 A plain <img>, not next/image: the file is already a 15 KB WebP, and
                 next/image's client runtime would add ~4.5 KB gzip to the page's first load
                 (this server page shipped none before). width/height reserve the box. */}
-            <a href={SUMRAK_URL} className="block w-full rounded-lg sm:max-w-[280px]" data-testid="voices-sumrak-image">
+            <a href={SUMRAK_URL} className="block w-full rounded-lg sm:max-w-[280px]" data-testid="voices-sumrak-image" data-track="voices.sumrak:image">
               <img
                 src="/voices/sumrak-cover.webp"
                 alt={t('interface:voices.sumrakImageAlt')}

@@ -683,9 +683,9 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
   }
 
   return (
-    <div dir={dir} className="flex h-dvh min-h-0 flex-col bg-background text-foreground">
+    <div dir={dir} className="flex h-dvh min-h-0 flex-col bg-background text-foreground" data-section="editor">
       {/* Top bar */}
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-edge bg-surface-1 px-2 sm:px-3">
+      <header className="flex h-12 shrink-0 items-center gap-2 border-b border-edge bg-surface-1 px-2 sm:px-3" data-section="editor-toolbar">
         <Link href={localized('/')} className="flex items-center gap-2 rounded-md px-1.5 py-1 hover:bg-surface-2" aria-label={t('vector.backHome')}>
           <ArrowLeft className="size-4 rtl:-scale-x-100" />
           <Wordmark className="hidden h-4 sm:block" />
@@ -748,6 +748,7 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
         <Button
           size="sm"
           disabled={!doc}
+          data-track="editor.export:open"
           onClick={() => {
             setExportFormat(null);
             setExportOpen(true);
@@ -790,7 +791,7 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
       <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 flex-1">
         {/* Tool rail */}
-        <nav aria-label={t('vector.tools.label')} className="flex w-11 shrink-0 flex-col items-center gap-1 border-e border-edge bg-surface-1 py-2">
+        <nav aria-label={t('vector.tools.label')} className="flex w-11 shrink-0 flex-col items-center gap-1 border-e border-edge bg-surface-1 py-2" data-section="editor-tools">
           {TOOLS.map(({ id, icon: Icon }) => (
             <IconButton
               key={id}
@@ -804,7 +805,7 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
         </nav>
 
         {/* Canvas */}
-        <div ref={stageRef} className="relative min-w-0 flex-1">
+        <div ref={stageRef} className="relative min-w-0 flex-1" data-section="editor-viewer">
           {phase.kind === 'ready' && doc ? (
             <VectorCanvas view={view} onViewChange={setView} onToolUsed={toolUsed} />
           ) : (
@@ -848,13 +849,13 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
 
         {/* Side panels (stacked; scroll independently) */}
         <aside className={cn('hidden w-72 shrink-0 flex-col gap-2 border-s border-edge bg-surface-0 p-2 lg:flex')}>
-          <div className="flex min-h-0 basis-2/5 flex-col">
+          <div className="flex min-h-0 basis-2/5 flex-col" data-section="editor-layers">
             <LayerPanel />
           </div>
-          <div className="flex min-h-0 flex-1 flex-col">
+          <div className="flex min-h-0 flex-1 flex-col" data-section="editor-inspector">
             <Inspector />
           </div>
-          <div className="shrink-0">
+          <div className="shrink-0" data-section="editor-animator">
             <AnimatorPanel onAnimatorUsed={animatorUsed} />
           </div>
         </aside>
@@ -862,6 +863,7 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
           <aside
             className={cn('flex min-h-0 flex-col border-edge', phone ? 'fixed inset-x-0 bottom-0 z-40 h-[70dvh] rounded-t-xl border-t shadow-2xl' : 'w-[360px] shrink-0 border-s')}
             data-testid="medi-copilot"
+            data-section="editor-medi"
           >
             <CopilotPanel
               adapter={vectorCopilotAdapter}
@@ -876,7 +878,7 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
       </div>
       {/* MM44 timeline */}
       {phase.kind === 'ready' && doc && (
-        <div className="flex h-56 shrink-0 flex-col">
+        <div className="flex h-56 shrink-0 flex-col" data-section="editor-timeline">
           <Timeline />
         </div>
       )}

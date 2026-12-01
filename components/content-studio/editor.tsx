@@ -688,9 +688,10 @@ const Editor: React.FC<{
   }
 
   return (
-    <div className={cn('flex flex-col gap-4', focused && 'relative min-h-full p-3')}>
+    // MM170: `editor` is the root region (the heatmap samples editor clicks); the panels nest inside.
+    <div className={cn('flex flex-col gap-4', focused && 'relative min-h-full p-3')} data-section="editor">
       {/* toolbar */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3" data-section="editor-toolbar">
         <div className="flex items-center gap-3 min-w-0">
           <Button variant="ghost" size="sm" onClick={onClose}>
             <ArrowLeft className="w-4 h-4 mr-1" />
@@ -774,10 +775,10 @@ const Editor: React.FC<{
                   focused && 'flex-1 min-h-0',
                 )}
               >
-                <Panel level="2" padding={false} className={cn('p-4', focused ? 'h-full min-h-0 overflow-auto' : 'h-[360px]')}>
+                <Panel level="2" padding={false} className={cn('p-4', focused ? 'h-full min-h-0 overflow-auto' : 'h-[360px]')} data-section="editor-media-bin">
                   <MediaBin projectId={projectId} />
                 </Panel>
-                <div className={cn('bg-card p-4 rounded-lg border border-border', focused && 'h-full min-h-0')}>
+                <div className={cn('bg-card p-4 rounded-lg border border-border', focused && 'h-full min-h-0')} data-section="editor-viewer">
                   <PreviewSurface focused={focused} />
                 </div>
                 <div
@@ -785,6 +786,7 @@ const Editor: React.FC<{
                     'lg:col-span-2 xl:col-span-1',
                     focused ? 'h-full min-h-0 overflow-auto' : 'xl:h-[360px]',
                   )}
+                  data-section="editor-inspector"
                 >
                   {selectedCaptionId ? <CaptionEditor /> : <ClipInspector />}
                 </div>
@@ -807,16 +809,16 @@ const Editor: React.FC<{
                   </TabsTrigger>
                 </TabsList>
                 <TabsContent value="media">
-                  <Panel level="2" padding={false} className="h-[360px] p-4">
+                  <Panel level="2" padding={false} className="h-[360px] p-4" data-section="editor-media-bin">
                     <MediaBin projectId={projectId} />
                   </Panel>
                 </TabsContent>
                 <TabsContent value="preview">
-                  <div className="rounded-lg border border-border bg-card p-4">
+                  <div className="rounded-lg border border-border bg-card p-4" data-section="editor-viewer">
                     <PreviewSurface focused={focused} />
                   </div>
                 </TabsContent>
-                <TabsContent value="inspector">
+                <TabsContent value="inspector" data-section="editor-inspector">
                   {selectedCaptionId ? <CaptionEditor /> : <ClipInspector />}
                 </TabsContent>
               </Tabs>
@@ -824,12 +826,12 @@ const Editor: React.FC<{
 
             {/* timeline — does not flex-grow in focus mode so the preview row gets
                 the extra space; keeps a comfortable minimum height. */}
-            <div className={cn('mt-4', !isDesktop && 'min-h-[180px]', focused && 'shrink-0 min-h-[220px]')}>
+            <div className={cn('mt-4', !isDesktop && 'min-h-[180px]', focused && 'shrink-0 min-h-[220px]')} data-section="editor-timeline">
               <Timeline />
             </div>
 
             {/* Mixer drawer (part 19): toggled from the toolbar; same in embed mode. */}
-            <div className="mt-4 empty:hidden">
+            <div className="mt-4 empty:hidden" data-section="editor-mixer">
               <Mixer />
             </div>
 

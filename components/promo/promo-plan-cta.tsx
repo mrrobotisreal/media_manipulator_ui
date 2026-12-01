@@ -37,6 +37,7 @@ export function PromoPlanCta({
   tone,
   className,
   testId,
+  track,
 }: {
   plan: PaidPlan;
   label: string;
@@ -44,6 +45,8 @@ export function PromoPlanCta({
   tone: 'primary' | 'quiet';
   className?: string;
   testId?: string;
+  /** MM170: `data-track` heatmap label; the click is already `promo_plan_selected`. */
+  track?: string;
 }) {
   const { t } = useLocalization(['interface']);
   const { kind, tier, ready, busy, interval, run } = usePlanCta({
@@ -79,6 +82,8 @@ export function PromoPlanCta({
       className={cn('w-full', className)}
       data-testid={testId}
       data-cta={kind}
+      data-track={track}
+      data-track-via={track ? 'promo_plan_selected' : undefined}
     >
       {busy ? t('interface:billing.busy') : label}
     </InteractiveHoverButton>
@@ -86,7 +91,7 @@ export function PromoPlanCta({
 }
 
 /** "or start free": the account sign-up, for visitors without one. */
-export function PromoFreeLink({ label, className }: { label: string; className?: string }) {
+export function PromoFreeLink({ label, className, track }: { label: string; className?: string; track?: string }) {
   const auth = useAuth();
   if (!auth || auth.user) return null;
   const onClick = () => {
@@ -108,6 +113,8 @@ export function PromoFreeLink({ label, className }: { label: string; className?:
         className,
       )}
       data-testid="promo-cta-free"
+      data-track={track}
+      data-track-via={track ? 'promo_plan_selected' : undefined}
     >
       {label}
     </button>
@@ -151,12 +158,14 @@ export function PromoPaidStatus({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <Link
           href={localized('/tools/content-studio')}
+          data-track="signup.paid:open-darkroom"
           className="inline-flex h-11 items-center rounded-md border border-primary bg-primary px-6 text-sm font-semibold text-primary-foreground transition-shadow duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:shadow-[var(--glow-primary)]"
         >
           {labels.openDarkroom}
         </Link>
         <Link
           href={localized('/account?tab=billing')}
+          data-track="signup.paid:manage"
           className="text-sm text-muted-foreground underline decoration-edge-strong underline-offset-4 hover:text-foreground"
         >
           {labels.manage}

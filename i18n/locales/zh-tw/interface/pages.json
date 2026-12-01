@@ -1336,6 +1336,7 @@
             ],
             "bullets": [
               "檢視的頁面以及您在頁面上主動互動的時間長度；",
+              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
               "您使用了哪個工具及其結果：選擇檔案、上傳開始或失敗、工作開始、完成或失敗、結果預覽、下載開始或完成；",
               "您處理的檔案的副檔名、檔案大小與媒體類型；",
               "您選擇的工具設定，以預設值或範圍記錄，而非自由文字；",

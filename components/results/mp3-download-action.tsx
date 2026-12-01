@@ -27,6 +27,8 @@ export function Mp3DownloadAction({ jobId, fileName }: Mp3DownloadActionProps) {
       <button
         type="button"
         onClick={run}
+        data-track="tool.download:mp3"
+        data-track-via="download_started"
         disabled={converting}
         aria-busy={converting || undefined}
         className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-edge px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-2 disabled:cursor-wait disabled:opacity-80"

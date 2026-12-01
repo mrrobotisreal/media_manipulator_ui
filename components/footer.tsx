@@ -65,7 +65,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer data-site-footer className="w-full border-t border-edge bg-surface-0 text-muted-foreground">
+    <footer data-site-footer data-section="site-footer" className="w-full border-t border-edge bg-surface-0 text-muted-foreground">
       <div className="container mx-auto px-4 py-8 sm:py-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
