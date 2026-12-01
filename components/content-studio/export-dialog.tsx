@@ -510,7 +510,7 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
       }}
     >
       <DialogTrigger asChild>
-        <Button disabled={disabled}>
+        <Button disabled={disabled} data-track="editor.export:open">
           <Upload className="w-4 h-4 mr-2" />
           {t('contentStudio.export.button')}
         </Button>
@@ -520,7 +520,8 @@ const ExportDialogInner: React.FC<{ projectId: string; disabled?: boolean }> = (
           panel's width on purpose: this is three fields opened from inside the
           editor, and a dialog that covers the timeline it is exporting is worse
           than a compact one. */}
-      <DialogContent className="sm:max-w-xl md:max-w-2xl">
+      {/* MM170: portaled out of the editor root, so it carries its own editor-* region. */}
+      <DialogContent className="sm:max-w-xl md:max-w-2xl" data-section="editor-export">
         <DialogHeader>
           <DialogTitle>{t('contentStudio.export.title')}</DialogTitle>
           <DialogDescription>

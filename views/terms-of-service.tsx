@@ -59,8 +59,8 @@ const SubsectionView: React.FC<{ data: Subsection }> = ({ data }) => (
   </>
 );
 
-const SectionView: React.FC<{ data: Section; locale?: string }> = ({ data, locale }) => (
-  <section className="mb-8">
+const SectionView: React.FC<{ data: Section; locale?: string; sectionId: string }> = ({ data, locale, sectionId }) => (
+  <section className="mb-8" data-section={sectionId}>
     <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{data.title}</h2>
     {data.paragraphs?.map((p, idx) => <p key={idx} className="mb-4">{p}</p>)}
     {data.bullets && renderBullets(data.bullets)}
@@ -86,11 +86,11 @@ const TermsOfServicePage: React.FC<{ locale?: string }> = ({ locale }) => {
 
           <WhatChanged locale={locale} />
 
-          <p className="mb-4">{t('termsOfService.intro')}</p>
+          <p className="mb-4" data-section="terms-intro">{t('termsOfService.intro')}</p>
           <p className="mb-4">{t('termsOfService.scope')}</p>
           <p className="mb-6">{t('termsOfService.agreement')}</p>
 
-          {sections.map((section, idx) => <SectionView key={idx} data={section} locale={locale} />)}
+          {sections.map((section, idx) => <SectionView key={idx} data={section} locale={locale} sectionId={`terms-s${idx + 1}`} />)}
         </div>
       
     </Panel></div>

@@ -58,17 +58,17 @@ const ContactPage: React.FC<{ locale?: string }> = ({ locale }) => {
     <div className="px-4 sm:px-6" data-testid="contact-page">
       <Panel level="1" as="section" className="mx-auto my-2 max-w-5xl">
         <h1 className="mb-3 text-4xl font-bold text-card-foreground">{t(`${K}.title`)}</h1>
-        <p className="mb-8 text-lg text-muted-foreground">{t(`${K}.intro`)}</p>
+        <p className="mb-8 text-lg text-muted-foreground" data-section="contact-intro">{t(`${K}.intro`)}</p>
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="space-y-8 text-muted-foreground">
-            <section>
+            <section data-section="contact-email">
               <h2 className="mb-3 text-2xl font-semibold text-card-foreground">{t(`${K}.emailTitle`)}</h2>
               <dl className="space-y-3">
                 <div>
                   <dt className="text-sm">{t(`${K}.supportLabel`)}</dt>
                   <dd>
-                    <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass} dir="ltr" data-testid="contact-support-email">
+                    <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass} dir="ltr" data-testid="contact-support-email" data-track="contact.email:support">
                       {SUPPORT_EMAIL}
                     </a>
                   </dd>
@@ -76,7 +76,7 @@ const ContactPage: React.FC<{ locale?: string }> = ({ locale }) => {
                 <div>
                   <dt className="text-sm">{t(`${K}.privacyLabel`)}</dt>
                   <dd>
-                    <a href={`mailto:${PRIVACY_EMAIL}`} className={linkClass} dir="ltr" data-testid="contact-privacy-email">
+                    <a href={`mailto:${PRIVACY_EMAIL}`} className={linkClass} dir="ltr" data-testid="contact-privacy-email" data-track="contact.email:privacy">
                       {PRIVACY_EMAIL}
                     </a>
                   </dd>
@@ -85,7 +85,7 @@ const ContactPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <p className="mt-3">{t(`${K}.responseTime`)}</p>
             </section>
 
-            <section>
+            <section data-section="contact-bugs">
               <h2 className="mb-3 text-2xl font-semibold text-card-foreground">{t(`${K}.bugTitle`)}</h2>
               <p className="mb-2">{t(`${K}.bugIntro`)}</p>
               <ul className="mb-3 list-disc space-y-1 ps-6">
@@ -103,7 +103,7 @@ const ContactPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </p>
             </section>
 
-            <section>
+            <section data-section="contact-who">
               <h2 className="mb-3 text-2xl font-semibold text-card-foreground">{t(`${K}.whoTitle`)}</h2>
               <p>
                 <ServerTrans
@@ -118,7 +118,7 @@ const ContactPage: React.FC<{ locale?: string }> = ({ locale }) => {
             </section>
           </div>
 
-          <section aria-labelledby="contact-form-heading">
+          <section aria-labelledby="contact-form-heading" data-section="contact-form">
             <Panel level="2" className="lg:p-6">
               <h2 id="contact-form-heading" className="mb-4 text-2xl font-semibold text-card-foreground">
                 {labels.title}

@@ -58,7 +58,9 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('key markers are hydration-safe', () => {
+// Each test resets modules and imports whole pages: 2–5 s alone and more under the full
+// suite's load, so the 5 s default timed out on main too (seen in MM170).
+describe('key markers are hydration-safe', { timeout: 20_000 }, () => {
   it('server render and client hydrate produce identical marked text (ar-SA)', async () => {
     vi.stubEnv(ROLE, 'translator');
     vi.stubEnv(LOCALE, 'ar-SA');

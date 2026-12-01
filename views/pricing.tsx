@@ -337,6 +337,7 @@ const TierHeader: React.FC<{
           // navigation, not an upgrade, so it stays a plain server-rendered link with no
           // client JS and no upgrade event.
           href={localizeHref('/tools', locale)}
+          data-track="pricing.cta:anonymous-tools"
           className="mt-1 inline-flex w-fit items-center text-sm text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
         >
           {t(`interface:pricing.cta.${tier}`)}
@@ -414,7 +415,7 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
         message={t('interface:billing.cancelledNote')}
         dismiss={t('interface:billing.dismiss')}
       />
-      <header className="mb-10 max-w-2xl">
+      <header className="mb-10 max-w-2xl" data-section="pricing-hero">
         <AnimatedShinyText className="text-xs font-medium uppercase tracking-[0.12em]">
           {t('interface:pricing.eyebrow')}
         </AnimatedShinyText>
@@ -430,7 +431,7 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
 
       {/* One interval for both paid columns, and the USD / EUR toggle beside it (MM69; it
           renders nothing until the browser's /api/tiers answer says EUR is sold). */}
-      <div className="mb-6 flex flex-wrap items-center gap-3" data-testid="pricing-toggles">
+      <div className="mb-6 flex flex-wrap items-center gap-3" data-testid="pricing-toggles" data-section="pricing-toggles">
         {hasYearly ? (
           <PricingIntervalToggle
             label={t('interface:billing.intervalLabel')}
@@ -445,7 +446,7 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
         // The no-account tier: a slim strip rather than a fourth panel (MM40), with its full
         // row list below md, where the comparison table is hidden.
         // MM147: quiet like Free (hairline, no fill), so the paid panels lead.
-        <Panel className="mb-6 bg-transparent shadow-none" data-testid="pricing-anonymous">
+        <Panel className="mb-6 bg-transparent shadow-none" data-testid="pricing-anonymous" data-section="pricing-anonymous">
           <TierHeader tier="anonymous" t={t} data={data} locale={loc} />
           <RowList rows={rows} column={anonymous} t={t} />
         </Panel>
@@ -454,7 +455,7 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
       {/* One panel per paid-or-free tier. Below md it carries the full row list, so the
           comparison is readable on a phone without a sideways-scrolling table; from md up
           the list collapses and the aligned table below takes over. */}
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3" data-section="pricing-plans">
         {panels.map((column) => (
           <Panel
             key={column.tier}
@@ -471,6 +472,7 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
               column.tier === 'pro' && 'border-premium/40',
             )}
             data-testid={`pricing-panel-${column.tier}`}
+            data-section={`pricing-plan-${column.tier}`}
           >
             {column.tier === 'premium' ? <LazyBorderBeam size={90} duration={10} /> : null}
             <TierHeader
@@ -486,7 +488,7 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
 
       {/* md+: the values aligned in columns, which is what makes a comparison
           a comparison rather than four lists side by side. */}
-      <div className="mt-10 hidden md:block">
+      <div className="mt-10 hidden md:block" data-section="pricing-comparison">
         <table className="w-full border-collapse text-start" data-testid="pricing-table">
           <caption className="sr-only">{t('interface:pricing.title')}</caption>
           <thead>
@@ -548,9 +550,9 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
         {t('interface:pricing.retentionNote')}
       </p>
 
-      {reviews}
+      {reviews ? <div data-section="pricing-reviews">{reviews}</div> : null}
 
-      <section className="mt-14 max-w-2xl">
+      <section className="mt-14 max-w-2xl" data-section="pricing-faq">
         <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
           {t('interface:pricing.faqTitle')}
         </h2>

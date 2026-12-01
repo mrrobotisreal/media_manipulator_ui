@@ -99,6 +99,13 @@ export interface RadioPlayerProps {
   audioRef?: React.Ref<HTMLAudioElement>;
   onPlay?: React.ReactEventHandler<HTMLAudioElement>;
   onEnded?: React.ReactEventHandler<HTMLAudioElement>;
+  /**
+   * MM170: `data-track` name for the `<audio>`: its play/pause become `ui_interaction`.
+   * `trackVia` names a catalog event that already records the play (pause stays new).
+   */
+  track?: string;
+  trackValue?: string;
+  trackVia?: string;
   /** The `<source>` elements. */
   children: React.ReactNode;
   className?: string;
@@ -113,6 +120,9 @@ export function RadioPlayer({
   audioRef,
   onPlay,
   onEnded,
+  track,
+  trackValue,
+  trackVia,
   children,
   className,
 }: RadioPlayerProps) {
@@ -234,6 +244,9 @@ export function RadioPlayer({
         preload={preload}
         lang={lang}
         aria-label={label}
+        data-track={track}
+        data-track-value={track ? trackValue : undefined}
+        data-track-via={track ? trackVia : undefined}
         onPlay={(e) => {
           setPlaying(true);
           // Played from outside the player's controls (media keys): wake the graph if it exists.

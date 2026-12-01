@@ -1336,6 +1336,7 @@
             ],
             "bullets": [
               "pages viewed and how long you were actively engaged with them;",
+              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
               "which tool you used, and the outcome — file selected, upload started or failed, job started, completed or failed, result previewed, download started or completed;",
               "the file extension, file size, and media kind of the file you processed;",
               "the tool settings you chose, recorded as preset values or ranges rather than free text;",

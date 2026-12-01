@@ -85,10 +85,10 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">
             {t('howItWorks.title')}
           </h1>
-          <p className="text-lg text-muted-foreground mb-8">{t('howItWorks.intro')}</p>
+          <p className="text-lg text-muted-foreground mb-8" data-section="how-intro">{t('howItWorks.intro')}</p>
 
           <div className="grid gap-8">
-            <Panel level="2" as="section" data-testid="how-journey">
+            <Panel level="2" as="section" data-testid="how-journey" data-section="how-journey">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.journey.title')}</h2>
               <p className="text-muted-foreground mb-4">{t('howItWorks.journey.intro')}</p>
               {/* Wide screens (lg+): the stages as one row, a summary of the list below (aria-hidden: the
@@ -130,7 +130,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </div>
             </Panel>
 
-            <Panel level="2" as="section">
+            <Panel level="2" as="section" data-section="how-process">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.process.title')}</h2>
               <div className="grid md:grid-cols-4 gap-6">
                 {(['step1', 'step2', 'step3', 'step4'] as const).map((step, idx) => {
@@ -150,7 +150,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
             </Panel>
 
             <QuietCard>
-              <Panel level="2" as="section">
+              <Panel level="2" as="section" data-section="how-capabilities">
                 <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.capabilities.title')}</h2>
                 <div className="grid md:grid-cols-3 gap-6">
                   <div>
@@ -176,7 +176,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
             </QuietCard>
 
             <QuietCard>
-              <Panel level="2" as="section">
+              <Panel level="2" as="section" data-section="how-ai">
                 <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.ai.title')}</h2>
                 <p className="text-muted-foreground mb-4">{t('howItWorks.ai.intro')}</p>
                 <div className="grid md:grid-cols-2 gap-6">
@@ -200,7 +200,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </Panel>
             </QuietCard>
 
-            <Panel level="2" as="section">
+            <Panel level="2" as="section" data-section="how-transcription">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.transcription.title')}</h2>
               <p className="text-muted-foreground mb-4">
                 <ServerTrans locale={locale} i18nKey="interface:howItWorks.transcription.intro" components={{ em: <em /> }} />
@@ -214,7 +214,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
             </Panel>
 
             <QuietCard>
-              <Panel level="2" as="section">
+              <Panel level="2" as="section" data-section="how-privacy">
                 <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.privacy.title')}</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
@@ -239,7 +239,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </Panel>
             </QuietCard>
 
-            <Panel level="2" as="section">
+            <Panel level="2" as="section" data-section="how-where">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.where.title')}</h2>
               <p className="text-muted-foreground mb-3">{t('howItWorks.where.intro')}</p>
               <ul className="text-muted-foreground space-y-2">
@@ -247,7 +247,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </ul>
             </Panel>
 
-            <Panel level="2" as="section">
+            <Panel level="2" as="section" data-section="how-failures">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.failures.title')}</h2>
               <p className="text-muted-foreground mb-3">{t('howItWorks.failures.intro')}</p>
               <ul className="text-muted-foreground space-y-2">
@@ -258,7 +258,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </p>
             </Panel>
 
-            <Panel level="2" as="section">
+            <Panel level="2" as="section" data-section="how-medi">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.medi.title', medi)}</h2>
               <p className="text-muted-foreground">{t('howItWorks.medi.body', medi)}</p>
               <p className="text-muted-foreground mt-3">
@@ -266,24 +266,24 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </p>
             </Panel>
 
-            <Panel level="2" as="section">
+            <Panel level="2" as="section" data-section="how-faq">
               <PageFaq title={t('howItWorks.faq.title')} items={faqItems} id="how-faq" />
             </Panel>
 
-            <Panel level="1" as="section" accent="data">
+            <Panel level="1" as="section" accent="data" data-section="how-next">
               <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.next.title')}</h2>
               <p className="text-muted-foreground mb-4">{t('howItWorks.next.body')}</p>
               <div className="flex flex-wrap gap-3">
-                <InteractiveHoverLink href={localizeHref('/tutorials', loc)} className="max-w-full">
+                <InteractiveHoverLink href={localizeHref('/tutorials', loc)} className="max-w-full" data-track="how.next:tutorials">
                   {t('howItWorks.next.ctaTutorials')}
                 </InteractiveHoverLink>
-                <InteractiveHoverLink href={localizeHref('/', loc)} tone="quiet" className="max-w-full">
+                <InteractiveHoverLink href={localizeHref('/', loc)} tone="quiet" className="max-w-full" data-track="how.next:convert">
                   {t('howItWorks.next.ctaConvert')}
                 </InteractiveHoverLink>
-                <InteractiveHoverLink href={localizeHref('/pricing', loc)} tone="quiet" className="max-w-full">
+                <InteractiveHoverLink href={localizeHref('/pricing', loc)} tone="quiet" className="max-w-full" data-track="how.next:pricing">
                   {t('howItWorks.next.ctaPricing')}
                 </InteractiveHoverLink>
-                <InteractiveHoverLink href={localizeHref('/privacy-policy', loc)} tone="quiet" className="max-w-full">
+                <InteractiveHoverLink href={localizeHref('/privacy-policy', loc)} tone="quiet" className="max-w-full" data-track="how.next:privacy">
                   {t('howItWorks.next.ctaPrivacy')}
                 </InteractiveHoverLink>
               </div>

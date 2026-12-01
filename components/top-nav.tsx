@@ -104,7 +104,7 @@ const TopNav: React.FC = () => {
   }));
 
   return (
-    <nav data-site-header className="sticky top-0 z-50 w-full border-b border-edge bg-surface-0/92 shadow-[0_1px_0_var(--edge-highlight)]">
+    <nav data-site-header data-section="site-nav" className="sticky top-0 z-50 w-full border-b border-edge bg-surface-0/92 shadow-[0_1px_0_var(--edge-highlight)]">
       <div className="container mx-auto flex h-14 items-center justify-between px-4 md:h-16">
         <Link href={localized("/")} className="flex min-w-0 items-center gap-3 hover:opacity-90 transition-opacity" aria-label={t("accessibility:topNav.homeLink")}>
           {/* Was an unsized 80x80 image tag (22% of a 360px viewport, and a CLS

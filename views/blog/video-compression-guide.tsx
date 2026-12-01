@@ -77,13 +77,14 @@ const VideoCompressionGuide: React.FC<{ locale?: string }> = ({ locale }) => {
         <div className="mb-4">
         <Link
           href={localizeHref('/blog', loc)}
+          data-track="blog.nav:back"
           className="inline-flex items-center gap-2 text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary font-medium text-sm transition-colors"
         >
           {t(k('nav.backToBlog'))}
         </Link>
       </div>
       <CardHeader className="px-0">
-        <header>
+        <header data-section="blog-header">
           <h1 className="text-4xl font-bold text-card-foreground leading-tight">
             {t(k('title'))}
           </h1>
@@ -110,7 +111,7 @@ const VideoCompressionGuide: React.FC<{ locale?: string }> = ({ locale }) => {
         <Separator className="mt-6" />
       </CardHeader>
 
-      <CardContent className="px-0 prose prose-lg max-w-none">
+      <CardContent className="px-0 prose prose-lg max-w-none" data-section="blog-article">
         <h2 className="text-3xl font-semibold mt-12 mb-6 text-card-foreground">{t(k('intro.title'))}</h2>
 
         <p className="text-lg text-muted-foreground mb-6">{t(k('intro.p1'))}</p>
@@ -304,7 +305,7 @@ const VideoCompressionGuide: React.FC<{ locale?: string }> = ({ locale }) => {
         />
       </CardContent>
 
-      <CardFooter className="px-0 flex flex-col items-center gap-4 pt-8 border-t">
+      <CardFooter className="px-0 flex flex-col items-center gap-4 pt-8 border-t" data-section="blog-cta">
         <div className="text-center max-w-2xl">
           <h2 className="text-2xl font-bold mb-3 text-card-foreground">
             {t(k('cta.title'))}

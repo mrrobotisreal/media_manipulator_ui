@@ -67,6 +67,8 @@ export const PricingUpgradeLink: React.FC<{
     <Link
       href={href}
       className={className}
+      data-track={`pricing.cta:${ctaId.replace(/_/g, '-')}`}
+      data-track-via="upgrade_cta_clicked"
       onClick={() => {
         analytics.track(EVENTS.UPGRADE_CTA_CLICKED, {
           placement: 'pricing_page',

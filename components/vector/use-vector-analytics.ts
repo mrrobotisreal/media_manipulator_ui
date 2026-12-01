@@ -5,7 +5,9 @@ import * as React from 'react';
 import { EVENTS } from '@/lib/analytics/events';
 import type { DrawToolId } from '@/lib/vector/tools/types';
 import type { AnimatorId } from '@/lib/vector/animators';
-import { addedKeyframeProperties, importProps, layerCount, savedProps, startVectorAnalytics, vectorTracker, type VectorTracker } from '@/lib/vector/analytics';
+import { analytics } from '@/lib/analytics/client';
+import { loadFineEngagement } from '@/lib/analytics/fineEngagementLoader';
+import { addedKeyframeProperties, importProps, layerCount, savedProps, startVectorAnalytics, vectorAnalyticsAllowed, vectorTracker, type VectorTracker } from '@/lib/vector/analytics';
 import { flushKept } from '@/lib/assistant/copilot/kept';
 import { useVectorStore } from '@/lib/vector/vectorStore';
 import type { VectorDoc } from '@/lib/vector/vectorTypes';
@@ -37,6 +39,18 @@ export function useVectorAnalytics(opts: { ready: boolean; source: 'new' | 'draf
 
   React.useEffect(() => {
     startVectorAnalytics();
+    // MM170: section dwell, heatmap clicks (25% of editor sessions) and data-track
+    // interactions; a lazy chunk, loaded after idle and only with stored consent. The
+    // editor has no AnalyticsProvider, so the handle sends the dwell at pagehide itself.
+    const fine = loadFineEngagement(analytics, {
+      allowed: vectorAnalyticsAllowed,
+      leaveOnHide: true,
+      trackOptions: () => ({ tool_slug: 'motion', feature: 'vector' }),
+    });
+    return () => {
+      fine.leave();
+      fine.stop();
+    };
   }, []);
 
   // Editor opened: once per ready document.

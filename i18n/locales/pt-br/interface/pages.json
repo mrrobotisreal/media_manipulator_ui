@@ -1336,6 +1336,7 @@
             ],
             "bullets": [
               "páginas visualizadas e por quanto tempo você esteve ativamente envolvido com elas;",
+              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
               "qual ferramenta você usou e o resultado: arquivo selecionado, envio iniciado ou com falha, trabalho iniciado, concluído ou com falha, resultado pré-visualizado, download iniciado ou concluído;",
               "a extensão, o tamanho e o tipo de mídia do arquivo que você processou;",
               "as configurações de ferramenta que você escolheu, registradas como valores predefinidos ou faixas, e não como texto livre;",

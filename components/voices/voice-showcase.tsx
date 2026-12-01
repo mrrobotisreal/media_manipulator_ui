@@ -118,6 +118,11 @@ function VoiceCard({
         copy={playerCopy}
         durationHint={rendition.durationSeconds}
         className="mt-auto w-full"
+        // MM170: `ui_interaction {name: 'voices.radio:<voice>', action: 'pause', value: <lang>}`.
+        // Plays are feature_used(voice_demo, play) already, so `trackVia` keeps them silent.
+        track={`voices.radio:${voice.id}`}
+        trackValue={rendition.lang}
+        trackVia={EVENTS.FEATURE_USED}
         onPlay={(e) => {
           // One demo at a time across the page.
           document.querySelectorAll('audio').forEach((a) => a !== e.currentTarget && a.pause());

@@ -108,7 +108,7 @@ function LimitList({
   );
 }
 
-function HeroActions({ t, data }: { t: T; data: TiersResponse | null }) {
+function HeroActions({ t, data, area }: { t: T; data: TiersResponse | null; area: 'hero' | 'final' }) {
   // Unknown purchasability (API unreachable at build) does not hide the button: the
   // Checkout request answers authoritatively and the shared fallback explains a refusal.
   const premiumPurchasable = data ? data.premiumPurchasable : true;
@@ -125,6 +125,7 @@ function HeroActions({ t, data }: { t: T; data: TiersResponse | null }) {
               tone="primary"
               className="sm:w-auto sm:min-w-44"
               testId="promo-hero-premium"
+              track={`signup.${area}:premium`}
             />
             <PromoPlanCta
               plan="pro"
@@ -133,9 +134,10 @@ function HeroActions({ t, data }: { t: T; data: TiersResponse | null }) {
               tone="quiet"
               className="sm:w-auto sm:min-w-36"
               testId="promo-hero-pro"
+              track={`signup.${area}:pro`}
             />
           </div>
-          <PromoFreeLink label={t(`${K}.ctaFree`)} className="w-fit" />
+          <PromoFreeLink label={t(`${K}.ctaFree`)} className="w-fit" track={`signup.${area}:free`} />
         </div>
       </UnlessPaid>
       <PromoPaidStatus
@@ -175,6 +177,7 @@ function PaidPlanColumn({
       as="article"
       className={cn('relative flex flex-col gap-5', lead ? 'overflow-hidden border-premium/50' : 'border-edge')}
       data-testid={`promo-plan-${plan}`}
+      data-section={`signup-plan-${plan}`}
     >
       {lead ? <LazyBorderBeam size={90} duration={10} /> : null}
       <header className="flex flex-col gap-3">
@@ -200,6 +203,7 @@ function PaidPlanColumn({
             purchasable={purchasable}
             tone={lead ? 'primary' : 'quiet'}
             testId={`promo-plan-cta-${plan}`}
+            track={`signup.plan:${plan}`}
           />
         </UnlessPaid>
         <p className="text-xs text-muted-foreground">
@@ -223,7 +227,7 @@ function Plans({ t, data }: { t: T; data: TiersResponse }) {
   );
 
   return (
-    <section aria-labelledby="promo-plans" className="border-t border-edge py-12 sm:py-16" data-testid="promo-plans">
+    <section aria-labelledby="promo-plans" className="border-t border-edge py-12 sm:py-16" data-testid="promo-plans" data-section="signup-plans">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-xl">
           <h2 id="promo-plans" className="text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
@@ -251,6 +255,7 @@ function Plans({ t, data }: { t: T; data: TiersResponse }) {
           <article
             className="flex flex-col gap-5 border-t border-edge px-1 pt-6 lg:border-t-0 lg:border-s lg:ps-6 lg:pt-6"
             data-testid="promo-plan-free"
+            data-section="signup-plan-free"
           >
             <header className="flex flex-col gap-3">
               <h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">{t(`${K}.freeName`)}</h3>
@@ -259,14 +264,14 @@ function Plans({ t, data }: { t: T; data: TiersResponse }) {
             </header>
             <LimitList rows={rows} column={free} t={t} tone="quiet" />
             <div className="mt-auto">
-              <PromoFreeLink label={t(`${K}.ctaFree`)} />
+              <PromoFreeLink label={t(`${K}.ctaFree`)} track="signup.plan:free" />
             </div>
           </article>
         ) : null}
       </div>
 
       <p className="mt-8 text-sm">
-        <Link href="/pricing" className={LINK} data-testid="promo-compare-all">
+        <Link href="/pricing" className={LINK} data-testid="promo-compare-all" data-track="signup.plans:compare-all">
           {t(`${K}.compareAll`)} <span aria-hidden="true">→</span>
         </Link>
       </p>
@@ -276,7 +281,7 @@ function Plans({ t, data }: { t: T; data: TiersResponse }) {
 
 function WhatYouGet({ t }: { t: T }) {
   return (
-    <section aria-labelledby="promo-what" className="border-t border-edge py-12 sm:py-16">
+    <section aria-labelledby="promo-what" className="border-t border-edge py-12 sm:py-16" data-section="signup-what-you-get">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <div className="flex flex-col gap-6">
           <h2 id="promo-what" className="text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
@@ -318,7 +323,7 @@ function WhatYouGet({ t }: { t: T }) {
 
 function FinalBand({ t, data }: { t: T; data: TiersResponse | null }) {
   return (
-    <section aria-labelledby="promo-final" className="pb-16 sm:pb-24">
+    <section aria-labelledby="promo-final" className="pb-16 sm:pb-24" data-section="signup-final-band">
       <Panel className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-lg">
           <h2 id="promo-final" className="text-2xl font-semibold tracking-[-0.03em] text-foreground">
@@ -327,7 +332,7 @@ function FinalBand({ t, data }: { t: T; data: TiersResponse | null }) {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`${K}.finalBody`)}</p>
         </div>
         <div className="md:min-w-[22rem]">
-          <HeroActions t={t} data={data} />
+          <HeroActions t={t} data={data} area="final" />
         </div>
       </Panel>
     </section>
@@ -346,7 +351,7 @@ export function PromoSignupView({ data, reviews }: { data: TiersResponse | null;
     <div className="mm-motion-always container mx-auto max-w-[1100px] px-4">
       <PromoTracker />
 
-      <section aria-labelledby="promo-headline" className="pt-8 pb-10 sm:pt-14 sm:pb-12">
+      <section aria-labelledby="promo-headline" className="pt-8 pb-10 sm:pt-14 sm:pb-12" data-section="signup-hero">
         <PromoCelebration
           labels={{
             welcomeTitle: t(`${K}.welcomeTitle`),
@@ -373,7 +378,7 @@ export function PromoSignupView({ data, reviews }: { data: TiersResponse | null;
               {t(`${K}.offer`)}
             </p>
           </div>
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" data-section="signup-film">
             <PromoFilm
               labels={{
                 alt: t(`${K}.filmAlt`),
@@ -385,7 +390,7 @@ export function PromoSignupView({ data, reviews }: { data: TiersResponse | null;
             />
           </div>
           <div className="flex flex-col gap-5 lg:col-start-1 lg:row-start-2 lg:self-start">
-            <HeroActions t={t} data={data} />
+            <HeroActions t={t} data={data} area="hero" />
             <JobsCompletedCounter variant="hero" />
           </div>
         </div>
@@ -395,13 +400,13 @@ export function PromoSignupView({ data, reviews }: { data: TiersResponse | null;
         <Plans t={t} data={data} />
       ) : (
         <p className="border-t border-edge py-10 text-sm">
-          <Link href="/pricing" className={LINK}>
+          <Link href="/pricing" className={LINK} data-track="signup.plans:compare-all">
             {t(`${K}.compareAll`)} <span aria-hidden="true">→</span>
           </Link>
         </p>
       )}
       <WhatYouGet t={t} />
-      {reviews}
+      {reviews ? <div data-section="signup-reviews">{reviews}</div> : null}
       <FinalBand t={t} data={data} />
     </div>
   );

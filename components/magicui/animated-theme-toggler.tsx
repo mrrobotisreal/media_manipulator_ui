@@ -195,6 +195,10 @@ export const AnimatedThemeToggler = ({
       onClick={toggleTheme}
       aria-pressed={isDark}
       data-state={isDark ? 'on' : 'off'}
+      // MM170: `ui_interaction {name: 'nav.theme', action: 'switch', value: <theme it switches to>}`.
+      data-track="nav.theme"
+      data-track-action="switch"
+      data-track-value={isDark ? 'light' : 'dark'}
       className={cn('mm-motion-always', className)}
       {...props}
     >

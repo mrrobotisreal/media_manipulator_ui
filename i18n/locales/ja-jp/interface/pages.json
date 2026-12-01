@@ -1336,6 +1336,7 @@
             ],
             "bullets": [
               "閲覧したページと、そのページに積極的に関与していた時間",
+              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
               "使用したツールとその結果 — ファイルの選択、アップロードの開始または失敗、ジョブの開始・完了・失敗、結果のプレビュー、ダウンロードの開始または完了",
               "処理したファイルの拡張子、ファイルサイズ、メディアの種類",
               "選択したツール設定（自由入力テキストではなく、プリセット値や範囲として記録）",

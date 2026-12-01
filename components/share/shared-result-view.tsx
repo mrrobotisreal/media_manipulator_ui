@@ -32,12 +32,12 @@ export function SharedResultView({ descriptor, toolPath }: SharedResultViewProps
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-8 sm:px-6">
       <ResultPanel descriptor={descriptor} readOnly surface="shared" metadataStrip={false} recordHistory={false} />
       {label ? <p className="text-center text-sm text-muted-foreground">{t('sharedResult.expires', { when: label })}</p> : null}
-      <Panel level="1" className="flex flex-col items-center gap-3 p-6 text-center">
-        <Link href={href} className={CTA_CLASS} data-testid="shared-cta">
+      <Panel level="1" className="flex flex-col items-center gap-3 p-6 text-center" data-section="share-cta">
+        <Link href={href} className={CTA_CLASS} data-testid="shared-cta" data-track="share.cta:try-it">
           {t('sharedResult.tryIt')}
         </Link>
         <p className="text-sm text-muted-foreground">
-          <Link href={localized('/')} className="underline underline-offset-4" data-testid="shared-footer">
+          <Link href={localized('/')} className="underline underline-offset-4" data-testid="shared-footer" data-track="share.cta:made-with">
             {t('sharedResult.madeWith')}
           </Link>
         </p>
@@ -55,7 +55,7 @@ export function SharedResultGone() {
       <h1 className="text-2xl font-semibold text-foreground">{t('sharedResult.goneTitle')}</h1>
       <p className="text-muted-foreground">{t('sharedResult.goneBody')}</p>
       <div>
-        <Link href={localized('/')} className={CTA_CLASS} data-testid="shared-gone-cta">
+        <Link href={localized('/')} className={CTA_CLASS} data-testid="shared-gone-cta" data-track="share.cta:gone">
           {t('sharedResult.goneCta')}
         </Link>
       </div>

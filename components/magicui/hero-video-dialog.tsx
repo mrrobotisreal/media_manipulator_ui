@@ -195,6 +195,9 @@ export function HeroVideoDialog({
                 type="button"
                 onClick={close}
                 aria-label={closeLabel}
+                // MM170: closing is recorded by promo_video_closed (watched_ms, completed).
+                data-track="promo.film:close"
+                data-track-via="promo_video_closed"
                 className="inline-flex size-11 items-center justify-center rounded-md border border-edge-strong bg-surface-2 text-foreground transition-colors duration-[var(--dur-fast)] hover:border-primary hover:text-primary"
               >
                 <XIcon aria-hidden="true" className="size-5" />
@@ -211,6 +214,10 @@ export function HeroVideoDialog({
                 autoPlay
                 preload="none"
                 aria-label={title}
+                // MM170: play/pause inside the film. The first play (the dialog opening)
+                // is promo_video_played; `data-track-via` keeps play silent, pause is new.
+                data-track="promo.film"
+                data-track-via="promo_video_played"
                 onEnded={() => {
                   endedRef.current = true;
                 }}

@@ -67,6 +67,8 @@ export function PromoFilm({ labels }: { labels: PromoFilmLabels }) {
           onFocus={preload}
           onTouchStart={preload}
           aria-haspopup="dialog"
+          data-track="promo.film:open"
+          data-track-via="promo_video_played"
           aria-label={`${labels.watch} (${labels.length})`}
           className="group relative block w-full cursor-pointer overflow-hidden rounded-lg border border-edge-strong bg-surface-0 p-0 text-start focus-visible:outline-offset-4"
           data-testid="promo-film-trigger"

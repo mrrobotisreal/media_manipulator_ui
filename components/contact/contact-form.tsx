@@ -234,6 +234,8 @@ export default function ContactForm({ labels }: { labels: ContactFormLabels }) {
       <button
         type="submit"
         disabled={busy}
+        data-track="contact.send"
+        data-track-via="contact_submitted"
         className="min-h-[44px] rounded-md bg-primary px-6 py-2 font-medium text-primary-foreground transition-colors hover:bg-[var(--accent-primary-hover)] disabled:opacity-60"
       >
         {busy ? labels.sending : labels.submit}

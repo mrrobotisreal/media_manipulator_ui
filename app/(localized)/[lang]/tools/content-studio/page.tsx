@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 function StudioGuide({ locale }: { locale: string }) {
   const t = getServerT('interface', locale);
   return (
-    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open>
+    <details className="my-4 rounded-lg border border-primary/30 bg-primary/8" open data-section="studio-guide" data-track="studio.guide">
       {/* The summary label is a real <h2>: the guide's own sub-sections are
           <h3>, and the page <h1> is ToolLandingPage's title, so without this
           the outline jumps h1 → h3. Styled to render exactly as before. */}

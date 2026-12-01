@@ -9,7 +9,9 @@ import {
   exportStartedProps,
   failReason,
   getPhotoBatchContext,
+  getPhotoToolSlug,
   maskKindOf,
+  photoAnalyticsAllowed,
   photoTracker,
   savedProps,
   sourceFormatOf,
@@ -22,6 +24,8 @@ import {
   setMm99Listener,
 } from '@/lib/photo/seams';
 import type { PhotoDoc } from '@/lib/photo/photoTypes';
+import { analytics } from '@/lib/analytics/client';
+import { loadFineEngagement } from '@/lib/analytics/fineEngagementLoader';
 
 /**
  * The Aperture editor's analytics wiring (MM101 decision 4), in one hook so the
@@ -49,6 +53,18 @@ export function usePhotoAnalytics(opts: { track?: PhotoTracker } = {}) {
 
   React.useEffect(() => {
     startPhotoAnalytics();
+    // MM170: section dwell, heatmap clicks (25% of editor sessions) and data-track
+    // interactions; a lazy chunk, loaded after idle and only with stored consent. The
+    // editor has no AnalyticsProvider, so the handle sends the dwell at pagehide itself.
+    const fine = loadFineEngagement(analytics, {
+      allowed: photoAnalyticsAllowed,
+      leaveOnHide: true,
+      trackOptions: () => ({ tool_slug: getPhotoToolSlug(), feature: 'photo' }),
+    });
+    return () => {
+      fine.leave();
+      fine.stop();
+    };
   }, []);
 
   React.useEffect(() => {

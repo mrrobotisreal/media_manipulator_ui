@@ -31,6 +31,8 @@ export interface RecentStripProps {
   /** Test seam: the clock. */
   now?: () => number;
   className?: string;
+  /** MM170: `data-section` id (home: `home-recent`, tool pages: `tool-recent`). */
+  section?: string;
 }
 
 const MINUTE = 60_000;
@@ -74,7 +76,7 @@ function Thumb({ entry }: { entry: LocalHistoryEntry }) {
   );
 }
 
-export function RecentStrip({ toolSlug, onReopen, now = Date.now, className }: RecentStripProps) {
+export function RecentStrip({ toolSlug, onReopen, now = Date.now, className, section = 'recent-strip' }: RecentStripProps) {
   const { t, formatFileSize } = useLocalization(['interface']);
   const auth = useAuth();
   const signedIn = !!auth?.user;
@@ -168,7 +170,7 @@ export function RecentStrip({ toolSlug, onReopen, now = Date.now, className }: R
   };
 
   return (
-    <section aria-label={t('recentStrip.title')} className={className ?? 'w-full max-w-5xl'} data-testid="recent-strip">
+    <section aria-label={t('recentStrip.title')} className={className ?? 'w-full max-w-5xl'} data-testid="recent-strip" data-section={section}>
       <div className="mb-2 flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-card-foreground">{t('recentStrip.title')}</h2>
         <button

@@ -214,7 +214,7 @@ export function ExportDialog(props: ExportDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-[640px]" data-testid="export-dialog">
+      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-[640px]" data-testid="export-dialog" data-section="editor-export">
         <DialogHeader>
           <DialogTitle>{t('photo.export.title')}</DialogTitle>
           <DialogDescription>{t('photo.export.description')}</DialogDescription>

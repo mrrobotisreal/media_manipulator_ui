@@ -141,7 +141,7 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
 
   return (
     <div data-testid="tool-catalog">
-      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between" data-section="tools-search">
         {/* MM155 decision 4: a Shine Border runs round the box while it has focus. Pure CSS:
             the ring is display:none (so its keyframe is not running) until the label has
             :focus-within. It sits just outside the input, where the old focus ring was, and
@@ -193,7 +193,7 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
         </p>
       ) : (
         sections.map(({ category: cat, groups, more }) => (
-          <section key={cat} className="my-8" aria-label={categoryLabels[cat]} data-testid={`tool-catalog-section-${cat}`}>
+          <section key={cat} className="my-8" aria-label={categoryLabels[cat]} data-testid={`tool-catalog-section-${cat}`} data-section={`tools-group-${cat}`}>
             <h2 className="mb-3 text-2xl font-semibold text-card-foreground">{categoryLabels[cat]}</h2>
             {groups.map(({ group, tools: groupTools }) => (
               <div key={group} className="mb-5">
@@ -214,6 +214,7 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
                           href={localized(`/tools/${tool.slug}`)}
                           className="block h-full rounded-lg border border-border bg-background/40 p-4"
                           data-testid={`tool-card-${tool.slug}`}
+                          data-track={`tools.card:${tool.slug}`}
                         >
                         <span className="flex items-start gap-2">
                           <span className="font-medium text-card-foreground">{tool.name}</span>
@@ -237,6 +238,7 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
                 open={normalizedQuery.length > 0}
                 className="group rounded-lg border border-border bg-background/40"
                 data-testid={`tool-catalog-more-${cat}`}
+                data-track={`tools.more:${cat}`}
               >
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 text-sm font-medium text-card-foreground [&::-webkit-details-marker]:hidden">
                   <span>{fill(labels.moreTools, { count: more.length, category: categoryLabels[cat] })}</span>
@@ -250,6 +252,7 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
                         rel="nofollow"
                         className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-card-foreground hover:underline"
                         data-testid={`tool-link-${tool.slug}`}
+                        data-track={`tools.link:${tool.slug}`}
                         title={tool.tagline}
                       >
                         {tool.name}

@@ -127,15 +127,18 @@ export const PlanPricing: React.FC<{
               ? labels.ctaChangeDown
               : labels.ctaUpgrade;
       const disabled = !ready || busy || planChange.busy;
+      // MM170: the heatmap label; the click itself is already an event (portal_opened, or
+      // upgrade_cta_clicked for signup / checkout / upgrade). A downgrade only opens the dialog.
+      const via = kind === 'portal' ? 'portal_opened' : kind === 'downgrade' ? undefined : 'upgrade_cta_clicked';
       // MM147: the purchase CTAs (signup / checkout / upgrade) are the /sign-up hover button;
       // portal and downgrade stay outline buttons (they manage, they do not sell).
       cta =
         kind === 'downgrade' || kind === 'portal' ? (
-          <Button className="mt-1 w-full" variant="outline" onClick={onCta} disabled={disabled} data-cta={kind}>
+          <Button className="mt-1 w-full" variant="outline" onClick={onCta} disabled={disabled} data-cta={kind} data-track={`pricing.plan:${plan}`} data-track-via={via}>
             {busy ? labels.ctaBusy : label}
           </Button>
         ) : (
-          <InteractiveHoverButton tone="primary" className="mt-1 w-full" onClick={onCta} disabled={disabled} data-cta={kind}>
+          <InteractiveHoverButton tone="primary" className="mt-1 w-full" onClick={onCta} disabled={disabled} data-cta={kind} data-track={`pricing.plan:${plan}`} data-track-via={via}>
             {busy ? labels.ctaBusy : label}
           </InteractiveHoverButton>
         );

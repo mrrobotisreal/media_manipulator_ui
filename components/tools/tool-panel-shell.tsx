@@ -149,7 +149,7 @@ function Dropzone({
   limitLine?: boolean;
 }) {
   return (
-    <div className={dropzoneClass(false)}>
+    <div className={dropzoneClass(false)} data-section="tool-upload">
       <DropzoneCopy dragDrop={dragDrop} selectHint={selectHint} />
       <button type="button" disabled className={SELECT_FILE_BUTTON}>
         {selectFile}

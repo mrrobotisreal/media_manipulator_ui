@@ -27,7 +27,7 @@ export function OpenScreen({
   const input = React.useRef<HTMLInputElement>(null);
   const [over, setOver] = React.useState(false);
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 p-4" data-testid="photo-open">
+    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 p-4" data-testid="photo-open" data-section="editor-open">
       <h1 className="text-2xl font-semibold tracking-tight">{t('photo.open.title', { brand: PHOTO_BRAND })}</h1>
       <div
         onDragOver={(e) => {

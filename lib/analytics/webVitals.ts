@@ -18,6 +18,8 @@
  * would bloat the beacon past the keepalive quota.
  */
 
+import { stripLocalePrefix } from '@/i18n/locales';
+
 import type { AnalyticsClient } from './client';
 import { EVENTS, type PropertyValue, type WebVitalProps } from './events';
 
@@ -37,6 +39,25 @@ function navigationType(): string {
     return entries?.[0]?.type || 'unknown';
   } catch {
     return 'unknown';
+  }
+}
+
+/**
+ * MM170: the page the vitals were MEASURED on, locale-neutral and without query or
+ * fragment (the analytics rollup normalizes the same way).
+ *
+ * web-vitals measures the document load (the hard navigation), not later client-side
+ * route changes, so the measured page is the navigation entry's URL — not the current
+ * location, which by the time CLS/INP report at teardown is often the next route. Falls
+ * back to the location at init (`initWebVitals` runs on the first idle after load).
+ */
+export function measuredPathname(fallback?: string): string | undefined {
+  try {
+    const nav = performance.getEntriesByType?.('navigation')?.[0] as PerformanceNavigationTiming | undefined;
+    const raw = nav?.name ? new URL(nav.name).pathname : fallback;
+    return raw ? stripLocalePrefix(raw) : undefined;
+  } catch {
+    return fallback ? stripLocalePrefix(fallback) : undefined;
   }
 }
 
@@ -121,6 +142,7 @@ export function initWebVitals(client: AnalyticsClient): void {
   if (initialized) return;
   if (typeof window === 'undefined') return;
   initialized = true;
+  const pathname = measuredPathname(window.location.pathname);
 
   void import('web-vitals/attribution')
     .then(({ onCLS, onFCP, onINP, onLCP, onTTFB }) => {
@@ -130,6 +152,7 @@ export function initWebVitals(client: AnalyticsClient): void {
           value: round(metric.value),
           rating: metric.rating,
           navigation_type: navigationType(),
+          pathname,
           metric_id: metric.id,
           metric_delta: round(metric.delta),
           ...attributionFields(metric),

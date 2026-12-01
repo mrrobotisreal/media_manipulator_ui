@@ -22,6 +22,8 @@ export function DarkroomCtaCard() {
     <FeaturedEditorCard
       variant="focal"
       testId="home-darkroom-card"
+      section="home-darkroom"
+      track="home.darkroom:open"
       className="mt-8 mb-8 w-full max-w-5xl"
       href={localized('/tools/content-studio')}
       icon={<Clapperboard aria-hidden="true" className="h-7 w-7 text-data" />}

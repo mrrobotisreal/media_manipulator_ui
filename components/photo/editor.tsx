@@ -992,8 +992,8 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
 
   return (
     <PhotoSessionProvider value={session}>
-    <div className="flex h-dvh flex-col bg-background text-foreground" data-testid="photo-editor">
-      <header className="flex flex-wrap items-center gap-2 border-b border-edge px-3 py-2">
+    <div className="flex h-dvh flex-col bg-background text-foreground" data-testid="photo-editor" data-section="editor">
+      <header className="flex flex-wrap items-center gap-2 border-b border-edge px-3 py-2" data-section="editor-toolbar">
         <Link href={localized('/')} aria-label={t('photo.backHome', { brand: PHOTO_BRAND })} className="shrink-0">
           <Wordmark />
         </Link>
@@ -1055,7 +1055,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
             {t('photo.bar.medi', { brand: MEDI_BRAND })}
           </Button>
         ) : null}
-        <Button size="sm" onClick={() => setExportOpen(true)} data-testid="export-open">
+        <Button size="sm" onClick={() => setExportOpen(true)} data-testid="export-open" data-track="editor.export:open">
           {t('photo.bar.export')}
         </Button>
       </header>
@@ -1076,7 +1076,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       ) : null}
 
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <div className="relative min-h-0 flex-1">
+        <div className="relative min-h-0 flex-1" data-section="editor-viewer">
           <PhotoCanvas
             handleRef={canvasRef}
             source={source}
@@ -1103,6 +1103,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
         <aside
           className={cn('flex min-h-0 flex-col border-edge bg-surface-1 md:w-80 md:shrink-0 md:border-s', 'max-md:border-t', sheetOpen ? 'max-md:h-[46dvh]' : 'max-md:h-11')}
           aria-label={t('photo.bar.panelsTab')}
+          data-section="editor-inspector"
         >
           <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-edge px-2 py-1.5" role="tablist">
             <button type="button" className="shrink-0 px-2 text-xs md:hidden" aria-expanded={sheetOpen} onClick={() => setSheetOpen((o) => !o)}>
@@ -1124,7 +1125,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
               </button>
             ))}
           </div>
-          <div className={cn('min-h-0 flex-1 overflow-y-auto', !sheetOpen && 'max-md:hidden')} data-reveal="photo:panel">
+          <div className={cn('min-h-0 flex-1 overflow-y-auto', !sheetOpen && 'max-md:hidden')} data-reveal="photo:panel" data-section={panel === 'layers' ? 'editor-layers' : undefined}>
             {panelBody}
           </div>
         </aside>
@@ -1132,6 +1133,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
           <aside
             className={cn('flex min-h-0 flex-col border-edge', phone ? 'fixed inset-x-0 bottom-0 z-40 h-[70dvh] rounded-t-xl border-t shadow-2xl' : 'w-[360px] shrink-0 border-s')}
             data-testid="medi-copilot"
+            data-section="editor-medi"
           >
             <CopilotPanel
               adapter={photoCopilotAdapter}
