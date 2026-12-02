@@ -21,6 +21,8 @@ const load = (code: string): Pages =>
   JSON.parse(readFileSync(join(__dirname, "locales", code.toLowerCase(), "interface", "pages.json"), "utf8"));
 const flatten = (v: unknown): string => JSON.stringify(v);
 const en = load("en-US");
+/** The legal pages' current revision day (MM154 bumped it from MM107's 2026-11-04). */
+const LEGAL_DAY = "2026-12-01";
 
 /**
  * The calendar day a localized legal date names, as YYYY-MM-DD: ISO (2026-10-26), D.M.Y /
@@ -35,6 +37,7 @@ function legalDay(text: string): string {
   const word = text.match(/(\d{1,2})\s+(\p{L}+)\.?\s+(\d{4})/u);
   if (word && /^(октября|жовтня|October|Oktober|octubre)$/iu.test(word[2])) return `${word[3]}-10-${word[1].padStart(2, "0")}`;
   if (word && /^(ноября|листопада|November|noviembre)$/iu.test(word[2])) return `${word[3]}-11-${word[1].padStart(2, "0")}`;
+  if (word && /^(декабря|грудня|December|Dezember|diciembre)$/iu.test(word[2])) return `${word[3]}-12-${word[1].padStart(2, "0")}`;
   return `unparsed:${text}`;
 }
 
@@ -72,8 +75,8 @@ describe("legal retention copy", () => {
         expect(pages.legalCommon.effectiveDate).toMatch(/24/);
         // MM48: Motion was added on 2026-10-26 (MM40's Pro update was the 25th); MM78's
         // voices update is 2026-10-28, and its note keeps the 2026-10-26 one.
-        expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-11-04"); // MM107 bumped it from the 3rd (MM100 from the 1st)
-        expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-11-04");
+        expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY); // MM107 bumped it from the 3rd (MM100 from the 1st)
+        expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);
         expect(pages.legalCommon.whatChangedBody).toMatch(/2026-10-26/);
       });
 
@@ -359,8 +362,8 @@ describe("MM78 voices legal copy", () => {
       expect(pages.termsOfService.sections[0].bullets?.[9]).toContain("8.11");
       expect(pages.privacyPolicy.sections[3].afterBullets?.[1]).toContain("Chatterbox");
       expect(pages.privacyPolicy.sections[3].afterBullets?.[1]).toContain("Qwen3-TTS");
-      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-11-04"); // MM107 (MM100 set the 3rd)
-      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-11-04");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY); // MM107 (MM100 set the 3rd)
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);
       expect(pages.legalCommon.whatChangedBody).toContain("1.10");
       expect(pages.legalCommon.whatChangedBody).toContain("8.11");
       // The consent sentence in the Terms is the one the checkbox shows.
@@ -452,7 +455,7 @@ describe("MM87 advertising disclosures", () => {
       expect(pages.pricing.faq.a3).toMatch(/Pro/);
       expect(sentences(pages.pricing.faq.a3)).toBe(sentences(enA3));
 
-      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-11-04"); // MM107 (MM100 the 3rd, MA09 the 1st)
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY); // MM107 (MM100 the 3rd, MA09 the 1st)
       const note = pages.legalCommon.whatChangedBody;
       for (const s of ["5.1", "1.5", "8.9", "aboutads.info", "youronlinechoices.eu", "ads.txt"]) expect(note).toContain(s);
       // The earlier 2026-10-28 voices note is kept after the new one.
@@ -516,7 +519,7 @@ describe("MA09 Sign in with Apple legal copy", () => {
       expect(pages.privacyPolicy.sections[7].bullets?.some((b) => /Apple/.test(b))).toBe(true);
       expect(pages.termsOfService.sections[8].paragraphs?.[1]).toMatch(/Apple/);
       expect(pages.legalCommon.whatChangedBody).toMatch(/Apple/);
-      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-11-04");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
       expect(pages.legalCommon.whatChangedBody).toMatch(/1\.7/);
     });
   }
@@ -571,8 +574,8 @@ describe("MM100 Aperture legal copy", () => {
       expect(pages.termsOfService.sections[12].paragraphs?.[6]).toContain("Aperture");
       expect(pages.legalCommon.whatChangedBody).toContain("Aperture");
       expect(pages.legalCommon.whatChangedBody).toContain("1.12");
-      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-11-04");
-      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-11-04");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);
       // Same day in every locale.
       expect(legalDay(pages.legalCommon.lastUpdated)).toBe(legalDay(en.legalCommon.lastUpdated));
     });
@@ -619,7 +622,8 @@ describe("MA26 mobile app legal sections", () => {
     it(`${code}: Privacy has 17 sections (17.1-17.7), Terms 25, and the what-changed note names the app`, () => {
       const pages = load(code);
       expect(pages.privacyPolicy.sections).toHaveLength(17);
-      expect(pages.termsOfService.sections).toHaveLength(25);
+      expect(pages.termsOfService.sections.length).toBeGreaterThanOrEqual(25); // MM154 added 26
+      expect(pages.termsOfService.sections[24].title).toMatch(/^25\./);
       expect(pages.privacyPolicy.sections[16].subsections).toHaveLength(7);
       expect(pages.privacyPolicy.sections[16].title).toMatch(/^17\./);
       expect(pages.termsOfService.sections[24].title).toMatch(/^25\./);
@@ -674,14 +678,14 @@ describe("MM107 Medi legal copy", () => {
     expect(en.privacyPolicy.sections[3].afterBullets?.at(-1)).toContain("Medi");
     expect(en.privacyPolicy.sections[7].bullets?.[7]).toContain("OpenRouter, Inc. and Anthropic");
     expect(en.termsOfService.sections[5].afterBullets?.at(-1)).toContain("can be wrong");
-    expect(en.legalCommon.whatChangedBody.startsWith("We added Medi")).toBe(true);
+    expect(en.legalCommon.whatChangedBody).toContain("We added Medi"); // MM154 prepends its note
   });
 
   for (const { code } of locales) {
     it(`${code}: §1.13, §4, §8, Terms §6 and the 2026-11-04 dates`, () => {
       const pages = load(code);
       const sub = pages.privacyPolicy.sections[0].subsections ?? [];
-      expect(sub).toHaveLength(13);
+      expect(sub.length).toBeGreaterThanOrEqual(13); // MM154 added 1.14 and 1.15
       expect(sub[12].title).toMatch(/^1\.13 /);
       expect(sub[12].title).toContain("Medi");
       expect(sub[12].paragraphs).toHaveLength(4);
@@ -693,8 +697,8 @@ describe("MM107 Medi legal copy", () => {
       expect(pages.termsOfService.sections[5].afterBullets?.at(-1)).toContain("Medi");
       expect(pages.legalCommon.whatChangedBody).toContain("Medi");
       expect(pages.legalCommon.whatChangedBody).toContain("1.13");
-      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-11-04");
-      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-11-04");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);
       if (code.toLowerCase() === "en-us") return;
       expect(flatten(sub[12])).not.toBe(flatten(en.privacyPolicy.sections[0].subsections?.[12]));
       expect(pages.termsOfService.sections[5].afterBullets?.at(-1)).not.toBe(en.termsOfService.sections[5].afterBullets?.at(-1));
@@ -727,6 +731,116 @@ describe("MM107 Medi UI shard", () => {
         const got = get(s, k) ?? get(s, k.replace(/_(one|other)$/, "_other"));
         expect(got, `${code} ${k}`).not.toBe(get(enShard, k));
       }
+    });
+  }
+});
+
+// MM154: reviews (Privacy §1.14, Terms §26) and tool feedback (Privacy §1.15, the Terms §14
+// sentence), the §3.4 account-deletion bullet and the 2026-12-01 dates, in every locale. The
+// English facts mirror the API: migrations 20261129001_add_reviews / 20261201001_add_tool_feedback,
+// the tool_feedback_text purge rule (2 years) and the account-delete hooks.
+describe("MM154 reviews and feedback legal copy", () => {
+  /**
+   * The English text was staged in all 17 other locales as a placeholder; the MM154
+   * translation pass replaces it one locale at a time and flips this to true, which turns on
+   * the "translated, not copied" check below.
+   */
+  const MM154_TRANSLATED = false;
+
+  it("en-us says what the API stores and does, and nothing more", () => {
+    const reviews = flatten(en.privacyPolicy.sections[0].subsections?.[13]);
+    for (const fact of [
+      "1.14 Reviews",
+      "Reviewing is optional and there is no reward for it",
+      "at most three times in total",
+      "star rating (1 to 5)",
+      "up to 500 characters",
+      "first name and last initial",
+      "an optional role",
+      "the tool you reviewed (or the whole site)",
+      "your plan when you first posted it",
+      "the language of the page you wrote it on",
+      "only if you tick",
+      "and we approve it",
+      "is private feedback: only the Media Manipulator team sees it",
+      "edit or delete your review at any time from the Profile tab of your Account page",
+      "Reviews are not subject to the retention period",
+      "included in your data export",
+      "deleted completely when you delete your account",
+    ]) expect(reviews).toContain(fact);
+    const feedback = flatten(en.privacyPolicy.sections[0].subsections?.[14]);
+    for (const fact of [
+      "1.15 Feedback",
+      "thumbs up or thumbs down",
+      "Tell us what happened",
+      "Send feedback",
+      "the reasons you pick",
+      "up to 1,000 characters",
+      "never the error message",
+      "the size range of your file",
+      "without any query string",
+      "your plan (or that you were not signed in), the language of the page",
+      "the random identifier of your browser session",
+      "an email address if you would like a reply",
+      "Feedback is never published",
+      "After two years we delete its text, any reply email and the browser session identifier",
+      "If you delete your account, we remove the link to your account, your text and any reply email",
+      "Feedback you sent while signed in is included in your data export",
+    ]) expect(feedback).toContain(fact);
+    expect(en.privacyPolicy.sections[2].subsections?.[3].bullets?.[2]).toContain("1.14 and 1.15");
+    const terms = flatten(en.termsOfService.sections[25]);
+    for (const fact of [
+      "26. Reviews",
+      "non-exclusive, worldwide, royalty-free licence to display it",
+      "for as long as it stays published",
+      "Do not post spam",
+      "personal information",
+      "not about Media Manipulator",
+      "We never decline or remove a review because of its star rating",
+      "We do not edit the wording of a review; we only trim extra spaces",
+      "no payment, credits, discount or other compensation",
+    ]) expect(terms).toContain(fact);
+    expect(en.termsOfService.sections[13].paragraphs?.[1]).toContain("we may use them to improve the service, and you receive no compensation");
+    expect(en.legalCommon.whatChangedBody.startsWith("We added reviews and private feedback.")).toBe(true);
+  });
+
+  for (const { code } of locales) {
+    it(`${code}: §1.14, §1.15, §3.4, Terms §14 and §26, the note and the 2026-12-01 dates`, () => {
+      const pages = load(code);
+      const subs = pages.privacyPolicy.sections[0].subsections ?? [];
+      expect(subs).toHaveLength(15);
+      expect(subs[13].title).toMatch(/^1\.14 /);
+      expect(subs[13].paragraphs).toHaveLength(4);
+      expect(flatten(subs[13])).toMatch(/500/);
+      expect(subs[14].title).toMatch(/^1\.15 /);
+      expect(subs[14].paragraphs).toHaveLength(3);
+      expect(flatten(subs[14])).toMatch(/1[,.\s  ]?000/);
+      // The size range's upper bound survives; the unit is localized (MB, МБ, Мбайт, メガバイト ...).
+      expect(flatten(subs[14])).toMatch(/100[\s  ]?\S/);
+      const s34 = pages.privacyPolicy.sections[2].subsections?.[3];
+      expect(s34?.bullets).toHaveLength(6);
+      expect(s34?.bullets?.[2]).toContain("1.14");
+      expect(s34?.bullets?.[2]).toContain("1.15");
+      expect(pages.privacyPolicy.sections).toHaveLength(17);
+      expect(pages.termsOfService.sections).toHaveLength(26);
+      expect(pages.termsOfService.sections[13].title).toMatch(/^14\./);
+      expect(pages.termsOfService.sections[13].paragraphs).toHaveLength(2);
+      expect(pages.termsOfService.sections[13].paragraphs?.[1]).toContain("1.15");
+      expect(pages.termsOfService.sections[25].title).toMatch(/^26\./);
+      expect(pages.termsOfService.sections[25].paragraphs).toHaveLength(4);
+      expect(flatten(pages.termsOfService.sections[25])).toContain("CreaTV Ltd.");
+      expect(flatten(pages.termsOfService.sections[25])).toContain("1.14");
+      const note = pages.legalCommon.whatChangedBody;
+      for (const n of ["1.14", "1.15", "3.4", "26", "14"]) expect(note).toContain(n);
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-12-01");
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-12-01");
+      if (code.toLowerCase() === "en-us" || !MM154_TRANSLATED) return;
+      expect(flatten(subs[13])).not.toBe(flatten(en.privacyPolicy.sections[0].subsections?.[13]));
+      expect(flatten(subs[14])).not.toBe(flatten(en.privacyPolicy.sections[0].subsections?.[14]));
+      expect(s34?.bullets?.[2]).not.toBe(en.privacyPolicy.sections[2].subsections?.[3].bullets?.[2]);
+      expect(pages.termsOfService.sections[13].paragraphs?.[1]).not.toBe(en.termsOfService.sections[13].paragraphs?.[1]);
+      expect(flatten(pages.termsOfService.sections[25])).not.toBe(flatten(en.termsOfService.sections[25]));
+      expect(note.slice(0, 200)).not.toBe(en.legalCommon.whatChangedBody.slice(0, 200));
     });
   }
 });
