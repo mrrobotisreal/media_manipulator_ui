@@ -26,10 +26,10 @@ export const PAGE_DATES = {
   '/how-it-works': '2026-11-08',
   // MM-M13 thin-page expansion: data-driven index grouped by goal, newest strip, FAQ.
   '/tutorials': '2026-11-08',
-  // MM85: section 1.11 (contact messages).
-  '/privacy-policy': '2026-11-03',
-  // MM78 voices terms (section 8.11).
-  '/terms-of-service': '2026-11-03',
+  // MM154: sections 1.14 (reviews) and 1.15 (feedback).
+  '/privacy-policy': '2026-12-01',
+  // MM154: section 26 (reviews) and the section 14 feedback sentence.
+  '/terms-of-service': '2026-12-01',
   // MM84: review mode (copy-bar tools first, the rest collapsed) and aliases.
   '/tools': '2026-10-29',
   // MM69 currency toggle.
