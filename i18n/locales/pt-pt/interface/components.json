@@ -841,7 +841,7 @@
       "roleLabel": "Função (opcional)",
       "rolePlaceholder": "p. ex., Videografia de casamentos",
       "consent": "O Media Manipulator pode mostrar esta avaliação no seu site",
-      "privateNote": "Comentário privado: só a equipa do Media Manipulator o vê",
+      "privateNote": "Avaliação privada: só a equipa do Media Manipulator a vê",
       "post": "Publicar avaliação",
       "posting": "A publicar…",
       "cancel": "Cancelar",
@@ -867,7 +867,7 @@
       "approved": "Publicada",
       "featured": "Publicada e em destaque na página inicial",
       "rejected": "Não publicada: {{reason}}",
-      "private": "Comentário privado: só a equipa do Media Manipulator o vê",
+      "private": "Avaliação privada: só a equipa do Media Manipulator a vê",
       "resubmit": "Editar e voltar a enviar",
       "reasons": {
         "spam": "spam",
