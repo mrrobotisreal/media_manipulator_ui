@@ -928,16 +928,16 @@
       "unhelpful_error": "Le message d'erreur n'était pas utile"
     },
     "general": {
-      "link": "Envoyer un commentaire",
-      "title": "Envoyer un commentaire",
+      "link": "Envoyer un retour",
+      "title": "Envoyer un retour",
       "description": "Une idée, un problème, autre chose ? Seule l'équipe Media Manipulator le lit.",
-      "kindLabel": "Type de commentaire",
+      "kindLabel": "Type de retour",
       "kinds": {
         "idea": "Idée",
         "problem": "Problème",
         "other": "Autre"
       },
-      "textLabel": "Votre commentaire",
+      "textLabel": "Votre retour",
       "textHint": "Au moins {{min}} caractères.",
       "sentFrom": "Envoyé depuis : {{path}}",
       "send": "Envoyer",
@@ -947,7 +947,7 @@
       "done": "Terminé",
       "tooShort": "Écrivez au moins {{min}} caractères.",
       "failed": "L'envoi a échoué. Réessayez dans un instant.",
-      "rateLimited": "Cela fait beaucoup de commentaires en une heure. Réessayez un peu plus tard.",
+      "rateLimited": "Cela fait beaucoup de retours en une heure. Réessayez un peu plus tard.",
       "honeypot": "Laissez ce champ vide"
     }
   }
