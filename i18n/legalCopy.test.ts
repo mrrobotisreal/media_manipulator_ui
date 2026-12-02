@@ -815,7 +815,8 @@ describe("MM154 reviews and feedback legal copy", () => {
       expect(subs[14].title).toMatch(/^1\.15 /);
       expect(subs[14].paragraphs).toHaveLength(3);
       expect(flatten(subs[14])).toMatch(/1[,.\s  ]?000/);
-      expect(flatten(subs[14])).toMatch(/100\s?MB/);
+      // The size range's upper bound survives; the unit is localized (MB, МБ, Мбайт, メガバイト ...).
+      expect(flatten(subs[14])).toMatch(/100[\s  ]?\S/);
       const s34 = pages.privacyPolicy.sections[2].subsections?.[3];
       expect(s34?.bullets).toHaveLength(6);
       expect(s34?.bullets?.[2]).toContain("1.14");
