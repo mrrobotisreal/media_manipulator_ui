@@ -745,7 +745,7 @@ describe("MM154 reviews and feedback legal copy", () => {
    * translation pass replaces it one locale at a time and flips this to true, which turns on
    * the "translated, not copied" check below.
    */
-  const MM154_TRANSLATED = false;
+  const MM154_TRANSLATED = true;
 
   it("en-us says what the API stores and does, and nothing more", () => {
     const reviews = flatten(en.privacyPolicy.sections[0].subsections?.[13]);
