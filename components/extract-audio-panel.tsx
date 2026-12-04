@@ -13,7 +13,8 @@ import { useLocalization } from '@/i18n/useLocalization';
 const FORMAT_VALUES = EXTRACT_AUDIO_FORMATS;
 type ExtractAudioFormat = typeof FORMAT_VALUES[number];
 
-const ExtractAudioPanel: React.FC<{ presets?: ExtractAudioPresets }> = ({ presets }) => {
+/** `file`: a file the host already chose (the home converter); the panel then skips its dropzone. */
+const ExtractAudioPanel: React.FC<{ presets?: ExtractAudioPresets; file?: File }> = ({ presets, file: hostFile }) => {
   const { t } = useLocalization('interface');
   // A locked format wins over a default; the visible select is disabled but the
   // submitted format always reflects the lock.
@@ -36,6 +37,7 @@ const ExtractAudioPanel: React.FC<{ presets?: ExtractAudioPresets }> = ({ preset
     <SpecializedToolShell
       accept={presets?.accept ?? 'video/*'}
       uploadHint={t('extractAudio.uploadHint')}
+      initialFile={hostFile}
       conversionJob={conversionJob}
       setConversionJob={setConversionJob}
       isUploading={isPending}

@@ -174,9 +174,13 @@
       "transcodeOptions": "Параметры транскодирования",
       "conversionOptions": "Параметры конвертации",
       "documentScanOptions": "Параметры сканирования документа",
+      "extractAudioOptions": "Параметры извлечения аудио",
+      "compressOptions": "Параметры сжатия",
       "convert": "Конвертировать",
       "transcribe": "Транскрибировать",
       "transcode": "Транскодировать",
+      "extractAudio": "Извлечь аудио",
+      "compress": "Сжать",
       "scanDocument": "Сканировать в PDF / Word (ИИ)"
     },
     "history": {

@@ -23,6 +23,18 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // Home converter: Extract audio and Compress modes for a dropped video.
+  {
+    id: '2026-12-03-home-extract-audio-compress',
+    date: '2026-12-03',
+    title: 'Extract audio and compress a video straight from the home page',
+    body: 'Drop a video on the home page and the options panel now has five modes instead of three: Convert, Transcribe, Transcode, Extract audio and Compress. Extract audio saves the sound track as MP3, WAV, M4A, AAC, FLAC or OGG, and Compress gives you the compression level, output format, resolution, codec, an optional CRF and the option to drop the audio, exactly as on their own tool pages. Both run on the file you already dropped, so there is no second upload step, and Run another keeps the file so you can try other settings.',
+    tags: ['improved'],
+    links: [
+      { label: 'Extract audio from video', href: '/tools/extract-audio-from-video' },
+      { label: 'Compress video', href: '/tools/compress-video' },
+    ],
+  },
   // MM122: six more caption animations, twelve looks, per-word timing/emphasis (Premium+), saved caption looks.
   {
     id: '2026-11-06-darkroom-caption-depth',

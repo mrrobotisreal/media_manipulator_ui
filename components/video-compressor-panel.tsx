@@ -31,8 +31,9 @@ type Resolution = (typeof RESOLUTIONS)[number];
  * (useConvertFile) with compression-oriented options — a friendly level that
  * maps to a CRF, an optional codec, an optional resolution downscale, and an
  * optional audio strip — instead of exposing the full advanced video form.
+ * The home converter also renders it (Compress mode) with the file it already holds.
  */
-const VideoCompressorPanel: React.FC<{ presets?: VideoCompressorPresets }> = ({ presets }) => {
+const VideoCompressorPanel: React.FC<{ presets?: VideoCompressorPresets; file?: File }> = ({ presets, file: hostFile }) => {
   const { t } = useLocalization('interface');
   const lockedFormat = presets?.lockedOutputFormat;
   const link = presets?.options ? compressorState(presets.options) : {};
@@ -62,6 +63,7 @@ const VideoCompressorPanel: React.FC<{ presets?: VideoCompressorPresets }> = ({ 
     <SpecializedToolShell
       accept="video/*"
       uploadHint={t('videoCompressor.uploadHint')}
+      initialFile={hostFile}
       conversionJob={conversionJob}
       setConversionJob={setConversionJob}
       isUploading={isPending}

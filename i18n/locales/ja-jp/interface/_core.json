@@ -165,9 +165,13 @@
       "transcodeOptions": "トランスコードオプション",
       "conversionOptions": "変換オプション",
       "documentScanOptions": "文書スキャンオプション",
+      "extractAudioOptions": "音声抽出オプション",
+      "compressOptions": "圧縮オプション",
       "convert": "変換する",
       "transcribe": "文字起こしする",
       "transcode": "トランスコードする",
+      "extractAudio": "音声を抽出",
+      "compress": "圧縮する",
       "scanDocument": "PDF / Wordにスキャン（AI）"
     },
     "history": {

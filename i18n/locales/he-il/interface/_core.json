@@ -174,9 +174,13 @@
       "transcodeOptions": "אפשרויות טרנסקוד",
       "conversionOptions": "אפשרויות המרה",
       "documentScanOptions": "אפשרויות סריקת מסמכים",
+      "extractAudioOptions": "אפשרויות חילוץ אודיו",
+      "compressOptions": "אפשרויות דחיסה",
       "convert": "המרה",
       "transcribe": "תמלול",
       "transcode": "טרנסקוד",
+      "extractAudio": "חילוץ אודיו",
+      "compress": "דחיסה",
       "scanDocument": "סריקה ל־PDF / Word (AI)"
     },
     "history": {

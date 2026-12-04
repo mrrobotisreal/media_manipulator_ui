@@ -168,9 +168,13 @@
       "transcodeOptions": "Options de transcodage",
       "conversionOptions": "Options de conversion",
       "documentScanOptions": "Options de numérisation",
+      "extractAudioOptions": "Options d'extraction audio",
+      "compressOptions": "Options de compression",
       "convert": "Convertir",
       "transcribe": "Transcrire",
       "transcode": "Transcoder",
+      "extractAudio": "Extraire l'audio",
+      "compress": "Compresser",
       "scanDocument": "Numériser en PDF / Word (IA)"
     },
     "history": {

@@ -165,9 +165,13 @@
       "transcodeOptions": "Tùy chọn chuyển mã",
       "conversionOptions": "Tùy chọn chuyển đổi",
       "documentScanOptions": "Tùy chọn quét tài liệu",
+      "extractAudioOptions": "Tùy chọn tách âm thanh",
+      "compressOptions": "Tùy chọn nén",
       "convert": "Chuyển đổi",
       "transcribe": "Chép lời",
       "transcode": "Chuyển mã",
+      "extractAudio": "Tách âm thanh",
+      "compress": "Nén",
       "scanDocument": "Quét sang PDF / Word (AI)"
     },
     "history": {

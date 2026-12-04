@@ -4,7 +4,7 @@ import React, { lazy, Suspense, useState, useCallback, useRef, useEffect, useMem
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { Trans } from 'react-i18next';
-import { Upload, Download, Loader2, Image, Video, Music, X, Settings, FileText, BookOpen, HelpCircle, Sparkles, Film } from 'lucide-react';
+import { Upload, Download, Loader2, Image, Video, Music, X, Settings, FileText, BookOpen, HelpCircle, Sparkles, Film, Minimize2, type LucideIcon } from 'lucide-react';
 import { cn, getFileType } from '@/lib/utils';
 import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
@@ -26,6 +26,10 @@ const VideoTranscodeForm = lazy(() => withToolShards(() => import('@/components/
 // AI Document Scan island — the panel owns its own upload/SSE/result-modal flow,
 // so the home page needs no extra job plumbing for it.
 const DocumentScanPanel = lazy(() => withToolShards(() => import('@/components/document-scan/document-scan-panel')));
+// The focused /tools panels, run on the file the home page already holds (they own their own
+// upload/poll/result flow, like the document scan above).
+const ExtractAudioPanel = lazy(() => withToolShards(() => import('@/components/extract-audio-panel')));
+const VideoCompressorPanel = lazy(() => withToolShards(() => import('@/components/video-compressor-panel')));
 
 const FormFallback: React.FC = () => {
   const { t } = useLocalization('interface');
@@ -117,10 +121,44 @@ function preloadResultViewers(): void {
   void loadResultPanel().catch(() => undefined);
 }
 
+/** One identity per chosen file, so per-file panels remount when the file changes. */
+const fileKey = (f: File) => `${f.name}:${f.size}:${f.lastModified}`;
+
 /** Lazy chunk: the inspector flow adds nothing to the home route's first load. */
 const HomeMetadata = dynamic(() => import('@/components/metadata/home-metadata'), { ssr: false });
 
-type WorkflowMode = 'convert' | 'transcribe' | 'transcode' | 'document';
+type WorkflowMode = 'convert' | 'transcribe' | 'transcode' | 'document' | 'extract_audio' | 'compress';
+
+/** The workflow switch shown for each media kind, in order. */
+const MODE_TABS: Record<'image' | 'video' | 'audio', readonly WorkflowMode[]> = {
+  image: ['convert', 'document'],
+  video: ['convert', 'transcribe', 'transcode', 'extract_audio', 'compress'],
+  audio: ['convert', 'transcribe'],
+};
+const MODE_ICON: Record<WorkflowMode, LucideIcon> = {
+  convert: Settings,
+  transcribe: FileText,
+  transcode: Film,
+  document: FileText,
+  extract_audio: Music,
+  compress: Minimize2,
+};
+const MODE_LABEL_KEY: Record<WorkflowMode, string> = {
+  convert: 'interface:home.options.convert',
+  transcribe: 'interface:home.options.transcribe',
+  transcode: 'interface:home.options.transcode',
+  document: 'interface:home.options.scanDocument',
+  extract_audio: 'interface:home.options.extractAudio',
+  compress: 'interface:home.options.compress',
+};
+const MODE_HEADING_KEY: Record<WorkflowMode, string> = {
+  convert: 'interface:home.options.conversionOptions',
+  transcribe: 'interface:home.options.transcriptionOptions',
+  transcode: 'interface:home.options.transcodeOptions',
+  document: 'interface:home.options.documentScanOptions',
+  extract_audio: 'interface:home.options.extractAudioOptions',
+  compress: 'interface:home.options.compressOptions',
+};
 
 interface ConversionHistoryItem {
   jobId: string;
@@ -629,6 +667,14 @@ const FileConverterAppInner: React.FC = () => {
     }
   };
 
+  // Which workflow homepage visitors reach for per file kind (the job events then carry the
+  // tool's own `feature`, e.g. extract_audio, from the hook that starts it).
+  const selectWorkflowMode = (mode: WorkflowMode) => {
+    if (mode === workflowMode) return;
+    setWorkflowMode(mode);
+    trackTool(EVENTS.FEATURE_USED, { feature: 'home_workflow', action: 'mode_selected', value: mode });
+  };
+
   const getFileIcon = (type: string) => {
     switch (type) {
       case 'image': return <Image className="w-6 h-6" />;
@@ -639,6 +685,8 @@ const FileConverterAppInner: React.FC = () => {
   };
 
   const isLoading = isPending || isTranscribePending || conversionJob?.status === 'processing';
+  // Transcode, document scan, extract audio and compress run in panels that own their job.
+  const usesHomeJob = workflowMode === 'convert' || workflowMode === 'transcribe';
   const activePhase = isTranscribePending ? transcribeUploadPhase : uploadPhase;
   const activeProgress = isTranscribePending ? transcribeUploadProgress : uploadProgress;
   const uploadPhaseLabel = activePhase === 'requesting-url'
@@ -802,7 +850,7 @@ const FileConverterAppInner: React.FC = () => {
 
                 {/* Metadata inspector (MM11): auto for images, documents and files up to 100 MB. */}
                 <HomeMetadata
-                  key={`${selectedFile.name}:${selectedFile.size}:${selectedFile.lastModified}`}
+                  key={fileKey(selectedFile)}
                   file={selectedFile}
                   kind={getFileType(selectedFile)}
                   uploading={isPending || isTranscribePending}
@@ -880,89 +928,40 @@ const FileConverterAppInner: React.FC = () => {
 
           {/* Conversion Options */}
           <Panel level="1" className="w-full max-w-4xl shadow-lg" data-section="home-options">
-            <h2 className="text-xl font-semibold mb-4 flex items-center gap-2 text-card-foreground">
+            <h2 id="home-options-heading" className="text-xl font-semibold mb-4 flex items-center gap-2 text-card-foreground">
               <Settings className="w-5 h-5" />
-              {workflowMode === 'transcribe'
-                ? t('interface:home.options.transcriptionOptions')
-                : workflowMode === 'transcode'
-                  ? t('interface:home.options.transcodeOptions')
-                  : workflowMode === 'document'
-                    ? t('interface:home.options.documentScanOptions')
-                    : t('interface:home.options.conversionOptions')}
+              {t(MODE_HEADING_KEY[workflowMode])}
             </h2>
 
-            {selectedFile && (fileType === 'video' || fileType === 'audio') && (
-              <div className="flex rounded-lg border overflow-hidden mb-4">
-                <button
-                  type="button"
-                  onClick={() => setWorkflowMode('convert')}
-                  className={`flex-1 px-4 py-2 text-sm transition-colors flex items-center justify-center gap-2 ${
-                    workflowMode === 'convert'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-background text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Settings className="w-4 h-4" />
-                  {t('interface:home.options.convert')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWorkflowMode('transcribe')}
-                  className={`flex-1 px-4 py-2 text-sm transition-colors flex items-center justify-center gap-2 ${
-                    workflowMode === 'transcribe'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-background text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <FileText className="w-4 h-4" />
-                  {t('interface:home.options.transcribe')}
-                </button>
-                {fileType === 'video' && (
-                  <button
-                    type="button"
-                    onClick={() => setWorkflowMode('transcode')}
-                    className={`flex-1 px-4 py-2 text-sm transition-colors flex items-center justify-center gap-2 ${
-                      workflowMode === 'transcode'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-background text-card-foreground hover:bg-muted'
-                    }`}
-                  >
-                    <Film className="w-4 h-4" />
-                    {t('interface:home.options.transcode')}
-                  </button>
-                )}
-              </div>
-            )}
-
-            {/* Image: convert vs. AI document scan (scanned page / handwriting
-                → searchable PDF / Word). The document panel owns its own
-                upload/SSE/result-modal flow. */}
-            {selectedFile && fileType === 'image' && (
-              <div className="flex rounded-lg border overflow-hidden mb-4">
-                <button
-                  type="button"
-                  onClick={() => setWorkflowMode('convert')}
-                  className={`flex-1 px-4 py-2 text-sm transition-colors flex items-center justify-center gap-2 ${
-                    workflowMode === 'convert'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-background text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <Settings className="w-4 h-4" />
-                  {t('interface:home.options.convert')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWorkflowMode('document')}
-                  className={`flex-1 px-4 py-2 text-sm transition-colors flex items-center justify-center gap-2 ${
-                    workflowMode === 'document'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-background text-card-foreground hover:bg-muted'
-                  }`}
-                >
-                  <FileText className="w-4 h-4" />
-                  {t('interface:home.options.scanDocument')}
-                </button>
+            {/* The workflow switch: one segmented row per media kind. Video has five
+                modes, so on a narrow panel the row wraps and each line's buttons stretch to
+                fill it (no empty cells showing the 1px separator colour). */}
+            {selectedFile && (fileType === 'image' || fileType === 'video' || fileType === 'audio') && (
+              <div
+                role="group"
+                aria-labelledby="home-options-heading"
+                className="mb-4 flex flex-wrap gap-px overflow-hidden rounded-lg border bg-border"
+              >
+                {MODE_TABS[fileType].map((mode) => {
+                  const Icon = MODE_ICON[mode];
+                  const active = workflowMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => selectWorkflowMode(mode)}
+                      data-track={`home.mode:${mode}`}
+                      className={cn(
+                        'flex min-h-10 flex-1 basis-34 items-center justify-center gap-2 px-3 py-2 text-center text-sm leading-tight transition-colors',
+                        active ? 'bg-primary text-primary-foreground' : 'bg-background text-card-foreground hover:bg-muted',
+                      )}
+                    >
+                      <Icon aria-hidden="true" className="size-4 shrink-0" />
+                      {t(MODE_LABEL_KEY[mode])}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
@@ -976,6 +975,10 @@ const FileConverterAppInner: React.FC = () => {
                     />
                   ) : workflowMode === 'transcode' && fileType === 'video' ? (
                     <VideoTranscodeForm file={selectedFile} />
+                  ) : workflowMode === 'extract_audio' && fileType === 'video' ? (
+                    <ExtractAudioPanel key={fileKey(selectedFile)} file={selectedFile} />
+                  ) : workflowMode === 'compress' && fileType === 'video' ? (
+                    <VideoCompressorPanel key={fileKey(selectedFile)} file={selectedFile} />
                   ) : workflowMode === 'transcribe' && (fileType === 'video' || fileType === 'audio') ? (
                     <TranscribeForm
                       mediaKind={fileType}
@@ -1012,8 +1015,8 @@ const FileConverterAppInner: React.FC = () => {
                   )}
                 </Suspense>
 
-                {/* Download Button */}
-                {conversionJob?.status === 'completed' && (
+                {/* Download Button (the convert/transcribe job; the other modes' panels show their own result) */}
+                {usesHomeJob && conversionJob?.status === 'completed' && (
                   <div className="space-y-2">
                     <button
                       type="button"
@@ -1055,7 +1058,7 @@ const FileConverterAppInner: React.FC = () => {
                   />
                 )}
 
-                {isLoading && conversionJob?.progress && (
+                {usesHomeJob && isLoading && conversionJob?.progress && (
                   <ProcessingIndicator
                     value={conversionJob.progress}
                     showValue={false}
@@ -1063,7 +1066,7 @@ const FileConverterAppInner: React.FC = () => {
                   />
                 )}
 
-                {conversionJob?.status === 'failed' && (
+                {usesHomeJob && conversionJob?.status === 'failed' && (
                   <div className="space-y-2">
                     <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
                       <p className="text-destructive">
