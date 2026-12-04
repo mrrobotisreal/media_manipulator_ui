@@ -165,9 +165,13 @@
       "transcodeOptions": "转码选项",
       "conversionOptions": "转换选项",
       "documentScanOptions": "文档扫描选项",
+      "extractAudioOptions": "音频提取选项",
+      "compressOptions": "压缩选项",
       "convert": "转换",
       "transcribe": "转录",
       "transcode": "转码",
+      "extractAudio": "提取音频",
+      "compress": "压缩",
       "scanDocument": "扫描为PDF/Word（AI）"
     },
     "history": {

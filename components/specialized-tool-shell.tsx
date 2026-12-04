@@ -75,6 +75,13 @@ interface SpecializedToolShellProps {
   quotaTask?: string;
   /** The EmbeddedTask, handed to `describe()` so a task-specific result kind (MM75 `summary`) is picked. */
   resultTask?: string;
+  /**
+   * A file the host surface already chose (the home converter). The shell then skips its own
+   * dropzone, file row and quota chip (the host shows those, and already sent
+   * `file_selected`), and "Run another" keeps the file so the visitor can re-run with other
+   * options. Change the panel's `key` when the host's file changes.
+   */
+  initialFile?: File;
 }
 
 const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
@@ -89,13 +96,15 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
   previewConfig,
   quotaTask,
   resultTask,
+  initialFile,
 }) => {
   const { t, formatFileSize } = useLocalization('interface');
   // tool_slug and media_kind arrive from the ToolAnalyticsProvider that tool-landing-page
   // wraps around the panel — this shell is shared by ten different tools and must not
   // guess which one it is rendering inside.
   const { track: trackTool, setMediaKind } = useToolAnalytics();
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(initialFile ?? null);
+  const hostOwnsFile = Boolean(initialFile);
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   // Nullable outside the AuthProvider (the chromeless trees). Read only for the tier's
@@ -153,6 +162,16 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Host-owned file: start over with the same file (the host's own X clears it).
+  const runAnother = () => {
+    if (!hostOwnsFile) {
+      clearFile();
+      return;
+    }
+    trackTool(EVENTS.TOOL_RESET, { after: conversionJob?.status === 'failed' ? 'failure' : 'success' });
+    setConversionJob(null);
+  };
+
   const clearFile = () => {
     // Read the outcome before the job state is discarded — a retry after a failure and a
     // fresh start after a download are the two things this event exists to separate.
@@ -187,7 +206,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
 
   return (
     <div className="space-y-4" data-section={selectedFile ? 'tool-options' : undefined}>
-      <QuotaChip task={quotaTask} busy={isProcessing} />
+      {!hostOwnsFile && <QuotaChip task={quotaTask} busy={isProcessing} />}
       {!selectedFile ? (
         <div
           onDragOver={handleDragOver}
@@ -219,6 +238,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
         </div>
       ) : (
         <>
+          {!hostOwnsFile && (
           <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
             <div className="min-w-0">
               <p className="font-medium text-card-foreground truncate">{selectedFile.name}</p>
@@ -235,6 +255,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
               <X className="w-5 h-5" />
             </button>
           </div>
+          )}
 
           {renderForm({
             file: selectedFile,
@@ -278,7 +299,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
               })}
               title={previewConfig?.title}
               downloadFileName={resultFilename()}
-              onRunAnother={clearFile}
+              onRunAnother={runAnother}
               reviewSurface="result"
             />
           )}

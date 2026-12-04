@@ -168,9 +168,13 @@
       "transcodeOptions": "ट्रांसकोड विकल्प",
       "conversionOptions": "कन्वर्ज़न विकल्प",
       "documentScanOptions": "डॉक्यूमेंट स्कैन विकल्प",
+      "extractAudioOptions": "ऑडियो निकालने के विकल्प",
+      "compressOptions": "कंप्रेशन विकल्प",
       "convert": "कन्वर्ट करें",
       "transcribe": "ट्रांसक्राइब करें",
       "transcode": "ट्रांसकोड करें",
+      "extractAudio": "ऑडियो निकालें",
+      "compress": "कंप्रेस करें",
       "scanDocument": "PDF / Word में स्कैन करें (AI)"
     },
     "history": {

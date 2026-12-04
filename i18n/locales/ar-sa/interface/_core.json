@@ -180,9 +180,13 @@
       "transcodeOptions": "خيارات تحويل الترميز",
       "conversionOptions": "خيارات التحويل",
       "documentScanOptions": "خيارات مسح المستندات",
+      "extractAudioOptions": "خيارات استخراج الصوت",
+      "compressOptions": "خيارات الضغط",
       "convert": "تحويل",
       "transcribe": "تفريغ نصي",
       "transcode": "تحويل الترميز",
+      "extractAudio": "استخراج الصوت",
+      "compress": "ضغط",
       "scanDocument": "مسح إلى PDF / Word (ذكاء اصطناعي)"
     },
     "history": {

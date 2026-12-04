@@ -165,9 +165,13 @@
       "transcodeOptions": "트랜스코딩 옵션",
       "conversionOptions": "변환 옵션",
       "documentScanOptions": "문서 스캔 옵션",
+      "extractAudioOptions": "오디오 추출 옵션",
+      "compressOptions": "압축 옵션",
       "convert": "변환",
       "transcribe": "전사",
       "transcode": "트랜스코딩",
+      "extractAudio": "오디오 추출",
+      "compress": "압축",
       "scanDocument": "PDF / Word로 스캔 (AI)"
     },
     "history": {
