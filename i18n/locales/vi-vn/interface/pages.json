@@ -966,6 +966,13 @@
         "readTime": "Đọc 8 phút"
       }
     },
+    "post": {
+      "backToBlog": "← Blog",
+      "readTime": "Đọc {{minutes}} phút",
+      "originalOnX": "Đăng lần đầu trên X",
+      "readOnX": "Đọc trên X",
+      "englishOnly": "Bài viết này bằng tiếng Anh."
+    },
     "relatedLinks": {
       "title": "Muốn thử các công cụ?",
       "intro": "Các công cụ Media Manipulator đi kèm những bài viết này đều miễn phí.",

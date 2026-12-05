@@ -966,6 +966,13 @@
         "readTime": "8분 읽기"
       }
     },
+    "post": {
+      "backToBlog": "← 블로그",
+      "readTime": "{{minutes}}분 읽기",
+      "originalOnX": "X에 처음 게시됨",
+      "readOnX": "X에서 읽기",
+      "englishOnly": "이 글은 영어로 작성되었습니다."
+    },
     "relatedLinks": {
       "title": "도구를 사용해 보고 싶으신가요?",
       "intro": "이 글들과 짝을 이루는 Media Manipulator 도구는 모두 무료예요.",

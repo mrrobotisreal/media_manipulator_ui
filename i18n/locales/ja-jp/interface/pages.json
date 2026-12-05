@@ -966,6 +966,13 @@
         "readTime": "読了目安8分"
       }
     },
+    "post": {
+      "backToBlog": "← ブログ",
+      "readTime": "読了目安{{minutes}}分",
+      "originalOnX": "初出：X",
+      "readOnX": "Xで読む",
+      "englishOnly": "この記事は英語です。"
+    },
     "relatedLinks": {
       "title": "ツールを試してみますか？",
       "intro": "これらの記事に関連するMedia Manipulatorのツールはすべて無料です。",

@@ -966,6 +966,13 @@
         "readTime": "8 min de leitura"
       }
     },
+    "post": {
+      "backToBlog": "← Blog",
+      "readTime": "{{minutes}} min de leitura",
+      "originalOnX": "Publicado originalmente no X",
+      "readOnX": "Ler no X",
+      "englishOnly": "Este artigo está em inglês."
+    },
     "relatedLinks": {
       "title": "Quer experimentar as ferramentas?",
       "intro": "As ferramentas do Media Manipulator que acompanham estes artigos são todas gratuitas.",

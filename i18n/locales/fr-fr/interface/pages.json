@@ -966,6 +966,13 @@
         "readTime": "8 min de lecture"
       }
     },
+    "post": {
+      "backToBlog": "← Blog",
+      "readTime": "{{minutes}} min de lecture",
+      "originalOnX": "Publié à l’origine sur X",
+      "readOnX": "Le lire sur X",
+      "englishOnly": "Cet article est en anglais."
+    },
     "relatedLinks": {
       "title": "Envie d'essayer les outils ?",
       "intro": "Les outils Media Manipulator associés à ces articles sont tous gratuits.",

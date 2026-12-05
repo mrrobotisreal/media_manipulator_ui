@@ -966,6 +966,13 @@
         "readTime": "8 хв читання"
       }
     },
+    "post": {
+      "backToBlog": "← Блог",
+      "readTime": "{{minutes}} хв читання",
+      "originalOnX": "Уперше опубліковано в X",
+      "readOnX": "Читати в X",
+      "englishOnly": "Ця стаття англійською мовою."
+    },
     "relatedLinks": {
       "title": "Хочете спробувати інструменти?",
       "intro": "Усі інструменти Media Manipulator, які поєднуються з цими статтями, безкоштовні.",

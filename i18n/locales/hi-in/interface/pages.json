@@ -966,6 +966,13 @@
         "readTime": "8 मिनट पढ़ें"
       }
     },
+    "post": {
+      "backToBlog": "← ब्लॉग",
+      "readTime": "{{minutes}} मिनट पढ़ें",
+      "originalOnX": "मूल रूप से X पर प्रकाशित",
+      "readOnX": "X पर पढ़ें",
+      "englishOnly": "यह लेख अंग्रेज़ी में है।"
+    },
     "relatedLinks": {
       "title": "टूल आज़माना चाहते हैं?",
       "intro": "इन लेखों से जुड़े Media Manipulator के सभी टूल मुफ़्त हैं।",

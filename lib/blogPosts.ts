@@ -30,9 +30,36 @@ export interface BlogPost {
   dateModified: string;
   section: string;
   keywords: string[];
+  /** Absolute OG/JSON-LD image; defaults to the site's OG image. */
+  image?: string;
+  /** Where the post first appeared (JSON-LD `isBasedOn`); the page links it too. */
+  originalUrl?: string;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  // Mitch's X Article (published there 2026-11-22), hosted in full: content/blog/introducing-sumrak.md.
+  // datePublished is the X date; dateModified the day it came here (the text is unchanged).
+  {
+    path: '/blog/introducing-sumrak',
+    title: 'Introducing Сумрак (Sumrak): the language app I built for myself | Media Manipulator',
+    description:
+      'Why and how I built Сумрак, a Russian-learning app of horror stories in my own cloned voice, spoken role-plays, a haunted grammar hotel and ТРКИ mock exams.',
+    datePublished: '2026-11-22',
+    dateModified: '2026-12-04',
+    section: 'Projects',
+    keywords: [
+      'Sumrak',
+      'Сумрак',
+      'learn Russian app',
+      'language learning app',
+      'graded readers',
+      'TORFL',
+      'ElevenLabs voice clone',
+      'React Native',
+    ],
+    image: `${SITE_ORIGIN}/blog/sumrak/cover.jpg`,
+    originalUrl: 'https://x.com/mitchwintrow/status/2124397245722435708',
+  },
   {
     path: '/blog/video/video-compression-guide',
     title:
@@ -117,7 +144,7 @@ export function blogPostMetadata(post: BlogPost, locale: string = defaultLocale)
       url: canonicalUrl,
       siteName: SITE_NAME,
       type: 'article',
-      images: [{ url: DEFAULT_OG_IMAGE }],
+      images: [{ url: post.image ?? DEFAULT_OG_IMAGE }],
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified,
     },
@@ -125,7 +152,7 @@ export function blogPostMetadata(post: BlogPost, locale: string = defaultLocale)
       card: 'summary_large_image',
       title,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [post.image ?? DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -138,7 +165,7 @@ export function blogPostJsonLd(post: BlogPost): JsonLd[] {
       '@type': 'Article',
       headline: post.title,
       description: post.description,
-      image: DEFAULT_OG_IMAGE,
+      image: post.image ?? DEFAULT_OG_IMAGE,
       datePublished: post.datePublished,
       dateModified: post.dateModified,
       articleSection: post.section,
@@ -147,6 +174,7 @@ export function blogPostJsonLd(post: BlogPost): JsonLd[] {
       // MM85: the byline names a person, so the structured data does too.
       author: articleAuthorLd,
       publisher: publisherLd,
+      ...(post.originalUrl ? { isBasedOn: post.originalUrl } : {}),
     },
     {
       '@context': 'https://schema.org',

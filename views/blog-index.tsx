@@ -4,6 +4,9 @@ import RelatedLinks from '@/components/related-links';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import { Panel } from '@/components/darkroom/panel';
+import { INTRODUCING_SUMRAK } from '@/content/blog/introducing-sumrak';
+import { loadArticle } from '@/lib/blog/article-source';
+import { readMinutes } from '@/lib/blog/article';
 
 const RELATED_LINK_KEYS = ['allTools', 'compressVideo', 'removeExif', 'homepage', 'tutorials', 'howItWorks'] as const;
 const RELATED_LINK_HREFS: Record<typeof RELATED_LINK_KEYS[number], string> = {
@@ -19,7 +22,29 @@ const BlogPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const t = getServerT('interface', locale);
   const loc = locale ?? 'en-US';
 
-  const articles = [
+  // Long-form posts carry their own English title and excerpt (the body is English everywhere).
+  const sumrak = loadArticle(INTRODUCING_SUMRAK.slug);
+
+  const articles: Array<{
+    titleKey?: string;
+    titleText?: string;
+    titleNode?: React.ReactNode;
+    excerptKey?: string;
+    excerptText?: string;
+    readTimeKey?: string;
+    readTimeText?: string;
+    date: string;
+    slug: string;
+    english?: boolean;
+  }> = [
+    {
+      titleText: sumrak.title,
+      excerptText: INTRODUCING_SUMRAK.excerpt,
+      readTimeText: t('blog.post.readTime', { values: { minutes: readMinutes(sumrak) } }),
+      date: INTRODUCING_SUMRAK.publishedOn,
+      slug: 'introducing-sumrak',
+      english: true,
+    },
     {
       titleKey: 'blog.articles.videoCompression.title',
       excerptKey: 'blog.articles.videoCompression.excerpt',
@@ -63,17 +88,22 @@ const BlogPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <div className="grid gap-8" data-section="blog-list">
                 {articles.map((article, index) => (
                   <Panel key={index} level="2" as="article" className="lg:p-6 transition-shadow">
-                    <h2 className="text-2xl font-semibold mb-2 text-card-foreground hover:text-data">
+                    <h2
+                      className="text-2xl font-semibold mb-2 text-card-foreground hover:text-data"
+                      {...(article.english ? { lang: 'en', dir: 'ltr' } : {})}
+                    >
                       <Link href={localizeHref(`/blog/${article.slug}`, loc)} data-track={`blog.card:${article.slug.split('/').pop()}`}>
-                        {article.titleNode ?? t(article.titleKey!)}
+                        {article.titleNode ?? article.titleText ?? t(article.titleKey!)}
                       </Link>
                     </h2>
                     <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
                       <span>{article.date}</span>
                       <span>•</span>
-                      <span>{t(article.readTimeKey)}</span>
+                      <span>{article.readTimeText ?? t(article.readTimeKey!)}</span>
                     </div>
-                    <p className="text-muted-foreground mb-4">{t(article.excerptKey)}</p>
+                    <p className="text-muted-foreground mb-4" {...(article.english ? { lang: 'en', dir: 'ltr' } : {})}>
+                      {article.excerptText ?? t(article.excerptKey!)}
+                    </p>
                     <Link
                       href={localizeHref(`/blog/${article.slug}`, loc)}
                       data-track={`blog.read:${article.slug.split('/').pop()}`}

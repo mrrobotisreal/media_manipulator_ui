@@ -65,6 +65,8 @@ const MM85_CONTACT_URL = new URL('/contact', ORIGIN).toString();
  * literals, in emission order: blog first, then tutorials).
  */
 const MM85_ARTICLE_URLS = [
+  // 2026-12-04: the Сумрак article (Mitch's X Article, hosted in full) leads the blog.
+  '/blog/introducing-sumrak',
   '/blog/video/video-compression-guide',
   '/blog/image/image-optimization-guide',
   '/blog/audio/audio-quality-guide',
@@ -100,7 +102,7 @@ describe('MM34 flag off (default)', () => {
   it('sitemap equals the pre-MM34 review-safe list plus the MM48 and MM85 routes, exactly', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
     expect(urls()).toEqual(REVIEW_SAFE_URLS);
-    expect(urls()).toHaveLength(42);
+    expect(urls()).toHaveLength(43); // 42 + the Сумрак post (2026-12-04)
     for (const u of TODAY_URLS) expect(urls()).toContain(u);
   });
 

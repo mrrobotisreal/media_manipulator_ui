@@ -966,6 +966,13 @@
         "readTime": "8 Min. Lesezeit"
       }
     },
+    "post": {
+      "backToBlog": "← Blog",
+      "readTime": "{{minutes}} Min. Lesezeit",
+      "originalOnX": "Ursprünglich auf X veröffentlicht",
+      "readOnX": "Auf X lesen",
+      "englishOnly": "Dieser Artikel ist auf Englisch."
+    },
     "relatedLinks": {
       "title": "Die Werkzeuge ausprobieren?",
       "intro": "Die Media-Manipulator-Werkzeuge, die zu diesen Artikeln passen, sind alle kostenlos.",
