@@ -966,6 +966,13 @@
         "readTime": "8 דקות קריאה"
       }
     },
+    "post": {
+      "backToBlog": "← בלוג",
+      "readTime": "{{minutes}} דקות קריאה",
+      "originalOnX": "פורסם במקור ב-X",
+      "readOnX": "לקריאה ב-X",
+      "englishOnly": "המאמר הזה כתוב באנגלית."
+    },
     "relatedLinks": {
       "title": "רוצים לנסות את הכלים?",
       "intro": "כלי Media Manipulator שמתאימים למאמרים האלו כולם חינמיים.",

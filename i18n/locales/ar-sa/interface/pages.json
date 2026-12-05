@@ -966,6 +966,13 @@
         "readTime": "قراءة 8 دقائق"
       }
     },
+    "post": {
+      "backToBlog": "← المدونة",
+      "readTime": "قراءة {{minutes}} دقيقة",
+      "originalOnX": "نُشر أصلًا على X",
+      "readOnX": "اقرأه على X",
+      "englishOnly": "هذه المقالة باللغة الإنجليزية."
+    },
     "relatedLinks": {
       "title": "هل تريد تجربة الأدوات؟",
       "intro": "أدوات Media Manipulator المرتبطة بهذه المقالات مجانية كلها.",

@@ -505,7 +505,10 @@ function pageSpecs(): PageSpec[] {
     '/blog/image/image-optimization-guide': 'blogImageOptimization',
     '/blog/audio/audio-quality-guide': 'blogAudioQuality',
   };
-  for (const b of BLOG_POSTS) {
+  // Only the tool guides get a doc of their own. Long-form personal posts (the Сумрак story) are
+  // listed on pages/blog.md with their description but stay out of the corpus: they don't help
+  // Medi pick a tool, and the corpus sits at its 1.5 MB budget (decision 4).
+  for (const b of BLOG_POSTS.filter((p) => p.path in articleKey)) {
     specs.push({
       route: b.path,
       title: seoTitle(b.path, b.title),

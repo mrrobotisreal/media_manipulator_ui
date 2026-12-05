@@ -966,6 +966,13 @@
         "readTime": "閱讀時間 8 分鐘"
       }
     },
+    "post": {
+      "backToBlog": "← 部落格",
+      "readTime": "閱讀時間 {{minutes}} 分鐘",
+      "originalOnX": "最初發布於 X",
+      "readOnX": "在 X 上閱讀",
+      "englishOnly": "本文為英文。"
+    },
     "relatedLinks": {
       "title": "想試試這些工具嗎？",
       "intro": "與這些文章搭配的 Media Manipulator 工具全部免費。",
