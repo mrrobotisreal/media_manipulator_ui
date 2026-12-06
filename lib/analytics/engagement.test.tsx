@@ -46,7 +46,8 @@ describe('EngagementTracker.takeLeave', () => {
     t.start();
     vi.advanceTimersByTime(3000);
     const first = t.takeLeave();
-    expect(first).toMatchObject({ visible_ms: 3000, active_ms: 3000, duration_ms: 3000 });
+    // slice: true marks a slice leave (not a legacy cumulative one).
+    expect(first).toEqual({ visible_ms: 3000, active_ms: 3000, duration_ms: 3000, max_scroll_pct: expect.any(Number), slice: true });
     vi.advanceTimersByTime(2000);
     const second = t.takeLeave();
     expect(second).toMatchObject({ visible_ms: 2000, duration_ms: 2000 });
@@ -62,10 +63,32 @@ describe('EngagementTracker.takeLeave', () => {
     t.stop();
   });
 
+  it('a repeat leave after a long hidden spell is still empty (visible time, not wall clock)', () => {
+    const t = new EngagementTracker(() => undefined);
+    t.start();
+    vi.advanceTimersByTime(4000);
+    expect(t.takeLeave()).not.toBeNull();
+    setVisibility('hidden');
+    vi.advanceTimersByTime(5 * 60_000);
+    expect(t.takeLeave()).toBeNull();
+    t.stop();
+  });
+
+  it('a repeat leave with a second or more of visible time is sent', () => {
+    const t = new EngagementTracker(() => undefined);
+    t.start();
+    vi.advanceTimersByTime(4000);
+    t.takeLeave();
+    vi.spyOn(document, 'hasFocus').mockReturnValue(false);
+    vi.advanceTimersByTime(1000);
+    expect(t.takeLeave()).toMatchObject({ visible_ms: 1000, active_ms: 0, slice: true });
+    t.stop();
+  });
+
   it('the first leave is never skipped, even when it is short', () => {
     const t = new EngagementTracker(() => undefined);
     t.start();
-    expect(t.takeLeave()).toMatchObject({ active_ms: 0, visible_ms: 0 });
+    expect(t.takeLeave()).toMatchObject({ active_ms: 0, visible_ms: 0, slice: true });
     t.stop();
   });
 
@@ -99,6 +122,17 @@ describe('AnalyticsProvider page_leave', () => {
     expect(leaves()[1]).toMatchObject({ visible_ms: 3000 });
     const summed = leaves().reduce((n, l) => n + (l as { visible_ms: number }).visible_ms, 0);
     expect(summed).toBe(8000);
+  });
+
+  it('a tab hidden for 5 minutes then closed sends only the hidden leave', () => {
+    render(<AnalyticsProvider><div /></AnalyticsProvider>);
+    vi.advanceTimersByTime(5000);
+    setVisibility('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    vi.advanceTimersByTime(5 * 60_000);
+    window.dispatchEvent(new Event('pagehide'));
+    expect(leaves()).toHaveLength(1);
+    expect(leaves()[0]).toMatchObject({ visible_ms: 5000, slice: true });
   });
 
   it('the unmount leave (locale switch) reports only the slice after the last hidden leave', () => {

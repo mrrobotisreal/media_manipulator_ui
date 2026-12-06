@@ -563,6 +563,11 @@ export interface PageLeaveProps {
   visible_ms: number;
   duration_ms: number;
   max_scroll_pct: number;
+  /**
+   * True on every leave this client sends: the numbers cover only the slice since the previous
+   * leave, not the whole page view. Lets the service tell slice leaves from legacy cumulative ones.
+   */
+  slice?: boolean;
 }
 
 export interface SessionStartProps {
@@ -718,6 +723,8 @@ export interface DownloadStartedProps {
 
 export interface DownloadCompletedProps extends DownloadStartedProps {
   duration_ms?: number;
+  /** How the file reached the device: saved from page memory, or a signed link opened. */
+  via?: 'memory' | 'link';
 }
 
 export interface DownloadFailedProps {

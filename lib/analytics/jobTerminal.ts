@@ -67,15 +67,20 @@ const stageOf = (stage: string | undefined): string =>
  * call reported it (so the caller can tie its toast / refund to the same once-per-job rule),
  * or null when the job is not terminal or was already reported. Never throws.
  *
+ * The outcome decision (terminal? first time?) is made OUTSIDE the analytics try/catch and
+ * returned regardless of whether tracking works, so a broken or blocked analytics client can
+ * never swallow the caller's toast or quota refund.
+ *
  * `job_failed.reason` is the fixed `processing_failed`, never the API's `error` text, which
  * can echo the visitor's file name (the mobile app's MA12 rule); `stage` says where instead.
  */
 export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptions): JobTerminalOutcome | null {
-  try {
-    if (!job?.id || (job.status !== 'completed' && job.status !== 'failed')) return null;
-    if (reported.has(job.id)) return null;
-    reported.add(job.id);
+  if (!job?.id || (job.status !== 'completed' && job.status !== 'failed')) return null;
+  if (reported.has(job.id)) return null;
+  reported.add(job.id);
+  const outcome: JobTerminalOutcome = job.status;
 
+  try {
     const timing = takeJobTiming(job.id);
     const durationMs = timing ? Date.now() - timing.startedAt : undefined;
     // The tool and media kind the job was STARTED under (markJobStarted) win over the page's
@@ -88,7 +93,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
       ...options,
     };
 
-    if (job.status === 'completed') {
+    if (outcome === 'completed') {
       const props: JobCompletedProps = {
         job_id: job.id,
         duration_ms: durationMs,
@@ -98,17 +103,15 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
       };
       analytics.track(EVENTS.JOB_COMPLETED, props, trackOptions);
       activationEvents.jobCompleted();
-      return 'completed';
+    } else {
+      analytics.track(
+        EVENTS.JOB_FAILED,
+        { job_id: job.id, duration_ms: durationMs, reason: 'processing_failed', stage: stageOf(job.currentStage) },
+        trackOptions,
+      );
     }
-
-    analytics.track(
-      EVENTS.JOB_FAILED,
-      { job_id: job.id, duration_ms: durationMs, reason: 'processing_failed', stage: stageOf(job.currentStage) },
-      trackOptions,
-    );
-    return 'failed';
   } catch {
-    // Analytics must never break the poller that observes the job.
-    return null;
+    // Analytics must never break the poller that observes the job, nor its toast / refund.
   }
+  return outcome;
 }

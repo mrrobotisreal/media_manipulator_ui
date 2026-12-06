@@ -72,6 +72,16 @@ describe('reportJobTerminal', () => {
     });
     expect(() => reportJobTerminal({ id: 'j6', status: 'completed' })).not.toThrow();
   });
+
+  it('still returns the outcome when analytics.track throws (toast / refund never depend on analytics)', () => {
+    h.track.mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    expect(reportJobTerminal({ id: 'j7', status: 'completed' })).toBe('completed');
+    expect(reportJobTerminal({ id: 'j8', status: 'failed' })).toBe('failed');
+    // Still once per job: the repeat is null even though the first emission failed.
+    expect(reportJobTerminal({ id: 'j7', status: 'completed' })).toBeNull();
+  });
 });
 
 describe('resultFormatOf', () => {

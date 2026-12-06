@@ -149,6 +149,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       visible_ms: z.number(),
       duration_ms: z.number(),
       max_scroll_pct: z.number(),
+      slice: z.boolean().optional(),
     })
     .strict(),
   session_start: z
@@ -283,6 +284,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       output_format: z.string().optional(),
       size_bytes: z.number().optional(),
       duration_ms: z.number().optional(),
+      via: z.enum(['memory', 'link']).optional(),
     })
     .strict(),
   download_failed: z

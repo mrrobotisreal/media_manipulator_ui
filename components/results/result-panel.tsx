@@ -393,8 +393,9 @@ function ResultPanelBody({
   const handleDownload = useCallback(() => {
     // The click is reported only when the download will actually run: a repeat click that the
     // shared controller's guard ignores (preparing, or just started) is not a second click-through.
-    // A shared result's public link has no guard.
-    const guarded = !descriptor.sourceUrl && isDownloadGuarded(descriptor.jobId);
+    // The guard applies only when the click goes through that controller: a custom onDownload and
+    // a shared result's public link bypass it, so its state says nothing about them.
+    const guarded = !onDownload && !descriptor.sourceUrl && isDownloadGuarded(descriptor.jobId);
     if (!readOnly && !guarded) trackDownloadClick();
     if (onDownload) return void Promise.resolve(onDownload());
     // MM32: a shared result downloads from its public attachment URL, not the owner route.

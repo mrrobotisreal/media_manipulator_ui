@@ -135,18 +135,29 @@ export class EngagementTracker {
    *                           slice: it is not summed downstream, and a hidden-then-shown tab
    *                           has not un-read what it scrolled past)
    *
-   * Returns null when nothing has accumulated since the previous leave (no active or visible
-   * time, under a second of wall clock) — the pagehide right after a hidden leave — so the
-   * caller sends no empty duplicate.
+   *   slice                   always true, so the analytics service can tell these slice
+   *                           leaves from legacy cumulative ones
+   *
+   * The first leave is always returned. A REPEAT leave returns null when the page was not seen
+   * since the previous one (visible_ms under a second, no active time), however long the wall
+   * clock ran — the pagehide after a hidden leave, even a tab hidden for minutes then closed —
+   * so the caller sends no empty duplicate.
    */
-  takeLeave(now: number = Date.now()): { active_ms: number; visible_ms: number; duration_ms: number; max_scroll_pct: number } | null {
+  takeLeave(now: number = Date.now()): {
+    active_ms: number;
+    visible_ms: number;
+    duration_ms: number;
+    max_scroll_pct: number;
+    slice: true;
+  } | null {
     const reading = {
       active_ms: this.activeMs,
       visible_ms: this.visibleMs,
       duration_ms: Math.max(0, now - this.startedAt),
       max_scroll_pct: this.maxScrollPct,
+      slice: true as const,
     };
-    const empty = this.leaveTaken && reading.active_ms === 0 && reading.visible_ms === 0 && reading.duration_ms < 1000;
+    const empty = this.leaveTaken && reading.visible_ms < 1000 && reading.active_ms === 0;
     this.activeMs = 0;
     this.visibleMs = 0;
     this.startedAt = now;

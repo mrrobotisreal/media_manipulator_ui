@@ -85,8 +85,11 @@ export function useVoiceGenerated(
  * convert, shift). The completion side is the generic poller (useGetJobStatus via
  * VoiceJobResult), so without this start the funnel showed more completions than starts and
  * no duration. `markJobStarted` records the start under the page's tool slug for duration_ms.
- * The props are the job's tool (a closed vocabulary) and, for convert/shift, the extension of
- * the recording; never the text, a voice name or a file name. Never throws.
+ * The props are the catalog's job_started fields only: the delivered format and, for
+ * convert/shift, the extension of the recording; never the text, a voice name or a file name.
+ * The voice kind (tts / convert / shift) has no job_started field and is deliberately NOT put in
+ * `options_hash` (that dimension counts option sets); the tool slug and voice_generated.kind
+ * carry it. Never throws.
  */
 export function trackVoiceJobStarted(start: { jobId: string; tool: string }, sourceFile?: File | null): void {
   try {
@@ -96,7 +99,6 @@ export function trackVoiceJobStarted(start: { jobId: string; tool: string }, sou
       EVENTS.JOB_STARTED,
       {
         job_id: start.jobId,
-        options_hash: voiceKindForTool(start.tool),
         target_format: 'mp3',
         ...(sourceFile ? { source_format: safeFileExtension(sourceFile.name) } : {}),
       },

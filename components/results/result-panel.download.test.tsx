@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import en from '@/i18n/locales/en-us/interface/components.json';
 import { describe as describeResult } from '@/lib/results/describe';
 import { resetResultBlobCache } from '@/lib/results/useResultBlob';
-import { resetDownloadStatusesForTests } from '@/lib/results/downloadController';
+import { downloadResult, resetDownloadStatusesForTests } from '@/lib/results/downloadController';
 import { resetMp3StatusesForTests } from '@/lib/results/mp3Download';
 import { ResultPanel, resetPreviewedForTests } from './result-panel';
 
@@ -113,6 +113,17 @@ describe('ResultPanel download feedback (MM80)', () => {
     const names = h.track.mock.calls.map((c) => c[0]);
     expect(names.filter((n) => n === 'result_download_clicked')).toHaveLength(1);
     expect(names.filter((n) => n === 'download_started')).toHaveLength(1);
+  });
+
+  it('a custom onDownload bypasses the controller, so its guard never suppresses the click event', async () => {
+    // The shared controller has just started a download of this job (guard window open).
+    await downloadResult({ jobId: 'job-big', fileName: 'x.png', cachedBlob: new Blob(['x']), track: vi.fn() });
+    const onDownload = vi.fn();
+    render(<ResultPanel descriptor={descriptor} onDownload={onDownload} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Download$/ }));
+    await act(async () => undefined);
+    expect(onDownload).toHaveBeenCalledTimes(1);
+    expect(h.track.mock.calls.map((c) => c[0]).filter((n) => n === 'result_download_clicked')).toHaveLength(1);
   });
 
   it('viewing a result loads its bytes without any download event', async () => {

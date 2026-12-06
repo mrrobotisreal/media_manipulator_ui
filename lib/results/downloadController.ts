@@ -27,13 +27,13 @@ import { saveBlobToDisk } from './save';
  * Analytics, so that each event counts every download exactly once:
  *   - `download_started` fires for EVERY download request that is not skipped by the repeat
  *     guard, on both paths (from memory and signed link).
- *   - `download_completed` fires only when the CLIENT actually finished saving: the from-memory
- *     path, where the save is done when it returns.
- *   - The link path's completion is the browser's, not ours: no client `download_completed` is
- *     emitted for it; the API's `server_download_served` (emitted when the signed link's first
- *     byte is served) is the completion of record.
+ *   - `download_completed` fires when the file was handed to the visitor's device: saved from
+ *     memory (`via: 'memory'`), or the signed link obtained and opened (`via: 'link'`).
+ *   - On the link path the API's `server_download_served` (emitted when the signed link's first
+ *     byte is served) independently confirms that the bytes actually started flowing.
  *   - A failed save or link request emits `download_failed`.
- * `duration_ms` on `download_completed` is the save's own time, never the job's duration.
+ * `duration_ms` on `download_completed` is the save's own time (memory) or the time from the
+ * request start to the hand-off (link), never the job's duration.
  */
 
 /** Bytes already in memory are saved directly only up to this size. */
@@ -209,6 +209,7 @@ export async function downloadResult(options: DownloadResultOptions): Promise<Do
         output_format: outputFormat,
         size_bytes: cachedBlob.size,
         duration_ms: Date.now() - savedAt,
+        via: 'memory',
       },
       trackOptions,
     );
@@ -219,14 +220,10 @@ export async function downloadResult(options: DownloadResultOptions): Promise<Do
   }
 
   setStatus(jobId, { phase: 'preparing', at: now, sizeBytes: knownSize, via: 'link' });
+  let link: DownloadLink;
   try {
-    const link = await requestDownloadLink(jobId, fileName);
+    link = await requestDownloadLink(jobId, fileName);
     startNativeDownload(link.url, link.fileName || fileName);
-    setStatus(jobId, { phase: 'started', at: Date.now(), sizeBytes: link.sizeBytes ?? knownSize, via: 'link' });
-    // The job's life in the UI ends here (the old fetch path consumed it on completion).
-    takeJobDuration(jobId);
-    onDownloaded?.();
-    return { outcome: 'link' };
   } catch (error) {
     const status = (error as { status?: number } | null)?.status;
     setStatus(jobId, { phase: 'failed', at: Date.now(), sizeBytes: knownSize, via: 'link', errorStatus: status });
@@ -241,4 +238,22 @@ export async function downloadResult(options: DownloadResultOptions): Promise<Do
     );
     return { outcome: 'failed', error };
   }
+  // The signed link was obtained and handed to the browser: the file is on its way to the device.
+  const linkSize = link.sizeBytes ?? knownSize;
+  setStatus(jobId, { phase: 'started', at: Date.now(), sizeBytes: linkSize, via: 'link' });
+  track(
+    EVENTS.DOWNLOAD_COMPLETED,
+    {
+      job_id: jobId,
+      output_format: outputFormat,
+      ...(linkSize !== undefined ? { size_bytes: linkSize } : {}),
+      duration_ms: Date.now() - now,
+      via: 'link',
+    },
+    trackOptions,
+  );
+  // The job's life in the UI ends here (the old fetch path consumed it on completion).
+  takeJobDuration(jobId);
+  onDownloaded?.();
+  return { outcome: 'link' };
 }
