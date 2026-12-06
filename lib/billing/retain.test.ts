@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/lib/auth/authedFetch', () => ({
   authedFetch: vi.fn(),
 }));
+// The visitor id rides only with analytics consent (lib/auth/visitorHeader.ts).
+vi.mock('@/lib/analytics/consent-bridge', () => ({ canCapture: () => true }));
 
 import { authedFetch } from '@/lib/auth/authedFetch';
 import { endsAtOf, retainSubscription, type BillingStatus } from '@/lib/auth/accountApi';

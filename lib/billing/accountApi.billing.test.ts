@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/analytics/session', () => ({ getSessionId: () => 'sess-1' }));
 vi.mock('@/lib/analytics/identity', () => ({ getVisitorId: () => 'vis-1' }));
+// The visitor id rides only with analytics consent (lib/auth/visitorHeader.ts).
+vi.mock('@/lib/analytics/consent-bridge', () => ({ canCapture: () => true }));
 vi.mock('@/lib/utils', () => ({ getBaseURL: () => 'https://api.test/api', cn: (...a: unknown[]) => a.join(' ') }));
 
 import {
