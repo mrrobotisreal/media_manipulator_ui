@@ -10,7 +10,7 @@
 
 import { getBaseURL } from '@/lib/utils';
 import { getSessionId } from '@/lib/analytics/session';
-import { visitorHeader } from '@/lib/auth/visitorHeader';
+import { getVisitorId } from '@/lib/analytics/identity';
 import { authedFetch } from '@/lib/auth/authedFetch';
 
 /**
@@ -609,18 +609,15 @@ async function billingRefusal(response: Response): Promise<BillingRefusal> {
 }
 
 /**
- * Billing and account-sync requests carry the session id and — with analytics consent only,
- * the same rule as every other API call (visitorHeader) — the visitor id: Checkout stamps them
- * onto the subscription so the server-side events join the funnel (internal/handlers/billing.go),
- * and server_signup_completed joins the visitor. Without consent the server events are not
- * attributed, exactly like the client events that visitor never sends.
+ * Billing requests carry the browser's visitor and session ids: Checkout stamps them onto the
+ * subscription so the server-side events join the funnel (internal/handlers/billing.go).
  */
 function billingHeaders(idToken: string): Record<string, string> {
   return {
     'Content-Type': 'application/json',
     ...authHeaders(idToken),
     'X-MM-Session-ID': getSessionId(),
-    ...visitorHeader(),
+    'X-MM-Visitor-ID': getVisitorId(),
   };
 }
 
