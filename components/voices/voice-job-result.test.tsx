@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import en from '@/i18n/locales/en-us/interface/components.json';
 import { enT } from './test-utils';
 import { describe as describeResult } from '@/lib/results/describe';
@@ -27,13 +27,19 @@ vi.mock('@/lib/analytics', async () => ({
   analytics: { track: vi.fn() },
   useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'voice-changer', setMediaKind: () => undefined }),
 }));
-vi.mock('@/lib/useDownloadFile', () => ({ default: () => ({ downloadFile: async () => new Blob(['ID3'], { type: 'audio/mpeg' }) }) }));
+vi.mock('@/lib/voices/wav', () => ({
+  blobToWav: vi.fn(async () => new Blob(['RIFFWAVE'], { type: 'audio/wav' })),
+  wavFileName: (n: string) => n.replace(/\.mp3$/, '.wav'),
+}));
+vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 // Previews load through the tracking-free inline route (never the download hook).
 vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob(['ID3'], { type: 'audio/mpeg' }) }));
 vi.mock('@/lib/results/peaks', () => ({ decodePeaks: vi.fn(async () => null), drawPeaks: vi.fn() }));
 vi.mock('@/lib/useGetJobStatus', () => ({ default: () => ({ data: undefined }) }));
 
 import { VoiceJobResult } from './voice-job-result';
+import { analytics } from '@/lib/analytics';
+import { saveBlobToDisk } from '@/lib/results/save';
 
 const done = (id: string): ConversionJob => ({
   id,
@@ -86,5 +92,16 @@ describe('voice results (acceptance 13)', () => {
     );
     expect(screen.getByRole('alert').textContent).toMatch(/unavailable/);
     expect(screen.queryByRole('button', { name: /Download/ })).toBeNull();
+  });
+
+  it('Download WAV saves once and counts one download (output_format wav, via memory)', async () => {
+    const track = analytics.track as unknown as ReturnType<typeof vi.fn>;
+    track.mockClear();
+    render(<VoiceJobResult job={done('wav')} setJob={vi.fn()} task="voice_tts" fallbackFileName="speech_voice.mp3" />);
+    fireEvent.click(screen.getByRole('button', { name: /Download WAV/ }));
+    await waitFor(() => expect(saveBlobToDisk).toHaveBeenCalledTimes(1));
+    const downloads = track.mock.calls.filter(([name]) => String(name).startsWith('download_'));
+    expect(downloads.map(([name]) => name)).toEqual(['download_started', 'download_completed']);
+    expect(downloads[1]![1]).toMatchObject({ job_id: 'wav', output_format: 'wav', size_bytes: 8, via: 'memory' });
   });
 });

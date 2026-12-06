@@ -7,7 +7,8 @@ import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
 import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import { saveBlobToDisk } from '@/lib/results/save';
-import useDownloadFile from '@/lib/useDownloadFile';
+import { fetchResultPreview } from '@/lib/results/previewFetch';
+import { analytics, EVENTS, takeJobDuration } from '@/lib/analytics';
 import { useLocalization } from '@/i18n/useLocalization';
 import { blobToWav, wavFileName } from '@/lib/voices/wav';
 import { useVoiceGenerated } from '@/lib/voices/analytics';
@@ -42,9 +43,9 @@ export const VoiceJobResult: React.FC<{
   const { data } = useGetJobStatus(job);
   // MM79: one voice_generated per completed job (source tool_page; Darkroom emits its own).
   useVoiceGenerated(job, { tool: task, language, source: 'tool_page' });
-  const { downloadFile } = useDownloadFile();
   // The panel streams audio inline (resultMime audio/mpeg), so it may never hold the
-  // bytes; the WAV button reuses them when it does and fetches the MP3 otherwise.
+  // bytes; the WAV button reuses them when it does and fetches the MP3 otherwise
+  // (through the untracked inline route: the WAV save below is the one download).
   const [blob, setBlob] = React.useState<Blob | null>(null);
   const [wavState, setWavState] = React.useState<'idle' | 'working' | 'failed'>('idle');
 
@@ -79,13 +80,31 @@ export const VoiceJobResult: React.FC<{
   }
 
   const descriptor = describeResult({ job, originalFile: original ?? null, task, fallbackFileName });
+  // One download_started / download_completed pair per WAV save (output_format wav, via
+  // memory: it is built and saved in the page), whether the MP3 bytes were already held.
   const downloadWav = async () => {
     setWavState('working');
+    const ids = { job_id: job.id };
+    const startedAt = Date.now();
+    analytics.track(EVENTS.DOWNLOAD_STARTED, { ...ids, output_format: 'wav' }, ids);
     try {
-      const mp3 = blob ?? (await downloadFile(job.id));
-      saveBlobToDisk(await blobToWav(mp3), wavFileName(descriptor.fileName));
+      const mp3 = blob ?? (await fetchResultPreview(job.id));
+      const wav = await blobToWav(mp3);
+      saveBlobToDisk(wav, wavFileName(descriptor.fileName));
+      analytics.track(
+        EVENTS.DOWNLOAD_COMPLETED,
+        { ...ids, output_format: 'wav', size_bytes: wav.size, duration_ms: Date.now() - startedAt, via: 'memory' },
+        ids,
+      );
+      takeJobDuration(job.id);
       setWavState('idle');
-    } catch {
+    } catch (error) {
+      const status = (error as { status?: number } | null)?.status;
+      analytics.track(
+        EVENTS.DOWNLOAD_FAILED,
+        { ...ids, reason: error instanceof Error ? error.message : 'wav_failed', ...(typeof status === 'number' ? { status } : {}) },
+        ids,
+      );
       setWavState('failed');
     }
   };
