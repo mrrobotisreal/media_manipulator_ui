@@ -83,6 +83,8 @@ const downloadFile = async (jobId: string): Promise<Blob> => {
       size_bytes: blob.size,
       duration_ms: Date.now() - startedAt,
       output_format: outputFormatOf(response, blob),
+      // The bytes are fetched into page memory and saved from there.
+      via: 'memory',
     },
     { job_id: jobId },
   );
