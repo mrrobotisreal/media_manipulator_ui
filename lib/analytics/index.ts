@@ -137,6 +137,9 @@ export {
   forgetJob,
 } from './jobTimings';
 
+export { reportJobTerminal, resultFormatOf } from './jobTerminal';
+export type { JobTerminalOutcome, JobTerminalSnapshot } from './jobTerminal';
+
 export { reportError, sanitizeErrorMessage } from './errors';
 
 export { trackUploadStarted } from './uploads';

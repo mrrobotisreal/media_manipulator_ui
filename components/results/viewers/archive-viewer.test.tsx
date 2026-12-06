@@ -25,8 +25,9 @@ vi.mock('@/lib/analytics', async () => {
   const actual = await vi.importActual<typeof import('@/lib/analytics')>('@/lib/analytics');
   return { ...actual, analytics: { track: vi.fn() }, useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'x', setMediaKind: () => undefined }) };
 });
-const downloadFile = vi.fn();
-vi.mock('@/lib/useDownloadFile', () => ({ default: () => ({ downloadFile }) }));
+const fetchPreview = vi.fn();
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: (id: string) => fetchPreview(id) }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 
 const zip = zipSync({
@@ -40,7 +41,7 @@ describe('ArchiveViewer', () => {
   beforeEach(() => {
     let n = 0;
     Object.assign(URL, { createObjectURL: vi.fn(() => `blob:fake-${++n}`), revokeObjectURL: vi.fn() });
-    downloadFile.mockResolvedValue(new Blob([zip as BlobPart], { type: 'application/zip' }));
+    fetchPreview.mockResolvedValue(new Blob([zip as BlobPart], { type: 'application/zip' }));
   });
   afterEach(() => {
     cleanup();
@@ -74,11 +75,11 @@ describe('ArchiveViewer', () => {
     render(<ResultPanel descriptor={d} />);
     expect(await screen.findByTestId('archive-fallback')).toBeTruthy();
     expect(screen.getAllByText(/Too large to preview in the browser/).length).toBeGreaterThan(0);
-    expect(downloadFile).not.toHaveBeenCalled();
+    expect(fetchPreview).not.toHaveBeenCalled();
   });
 
   it('falls back for a non-archive', async () => {
-    downloadFile.mockResolvedValue(new Blob(['plain text']));
+    fetchPreview.mockResolvedValue(new Blob(['plain text']));
     const d = describeResult({ job: { id: 'a4', resultFileName: 'x.zip' } });
     render(<ResultPanel descriptor={d} />);
     expect(await screen.findByTestId('archive-fallback')).toBeTruthy();

@@ -28,9 +28,8 @@ vi.mock('@/lib/analytics', async () => {
     useToolAnalytics: () => ({ track, toolSlug: 'x', setMediaKind: () => undefined }),
   };
 });
-vi.mock('@/lib/useDownloadFile', () => ({
-  default: () => ({ downloadFile: async () => new Blob(['bytes'], { type: 'application/octet-stream' }) }),
-}));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob(['bytes'], { type: 'application/octet-stream' }) }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 
 const FILES: Array<[ResultKind, string]> = [

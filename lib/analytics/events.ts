@@ -622,6 +622,8 @@ export interface JobCompletedProps {
   duration_ms?: number;
   output_bytes?: number;
   output_format?: string;
+  /** Accepted → processing wait on the shared GPU queue, when the API reports it. */
+  queue_wait_ms?: number;
 }
 
 export interface JobFailedProps {

@@ -32,7 +32,7 @@ const guide: AssistantChatBody = { surface: 'guide', locale: 'en-US', page: { pa
 async function collect(res: Response | (() => Promise<Response>), body = guide): Promise<{ events: AssistantStreamEvent[]; fetchImpl: ReturnType<typeof vi.fn> }> {
   const events: AssistantStreamEvent[] = [];
   const fetchImpl = vi.fn(typeof res === 'function' ? res : async () => res);
-  await streamAssistantChat(body, (e) => events.push(e), undefined, { fetchImpl: fetchImpl as never, visitorHeader: () => ({}) });
+  await streamAssistantChat(body, (e) => events.push(e), undefined, { fetchImpl: fetchImpl as never });
   return { events, fetchImpl };
 }
 
@@ -97,16 +97,7 @@ describe('streamAssistantChat', () => {
       init.signal?.throwIfAborted();
       return new Response('');
     });
-    await expect(streamAssistantChat(guide, () => {}, ac.signal, { fetchImpl: fetchImpl as never, visitorHeader: () => ({}) })).rejects.toMatchObject({ name: 'AbortError' });
-  });
-
-  it('sends the visitor id only through the consent-gated header hook', async () => {
-    const fetchImpl = vi.fn(async () => new Response(bodyStream(sse([{ type: 'done' }]))));
-    await streamAssistantChat(guide, () => {}, undefined, { fetchImpl: fetchImpl as never, visitorHeader: () => ({ 'X-MM-Visitor-ID': 'v' }) });
-    expect((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].headers).toMatchObject({ 'X-MM-Visitor-ID': 'v' });
-    fetchImpl.mockClear();
-    await streamAssistantChat(guide, () => {}, undefined, { fetchImpl: fetchImpl as never });
-    expect((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].headers).not.toHaveProperty('X-MM-Visitor-ID');
+    await expect(streamAssistantChat(guide, () => {}, ac.signal, { fetchImpl: fetchImpl as never })).rejects.toMatchObject({ name: 'AbortError' });
   });
 });
 

@@ -1,0 +1,84 @@
+/**
+ * The terminal half of the job funnel: job_completed / job_failed exactly once per job id per
+ * page load, from either poller, with the catalog's props (no server error text).
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const h = vi.hoisted(() => ({ track: vi.fn(), activation: vi.fn() }));
+vi.mock('./client', () => ({ analytics: { track: h.track } }));
+vi.mock('./activationEvents', () => ({ activationEvents: { jobCompleted: h.activation } }));
+
+import { markJobStarted, resetJobTimingsForTests } from './jobTimings';
+import { reportJobTerminal, resetJobTerminalForTests, resultFormatOf } from './jobTerminal';
+
+beforeEach(() => {
+  h.track.mockReset();
+  h.activation.mockReset();
+  resetJobTerminalForTests();
+  resetJobTimingsForTests();
+});
+
+describe('reportJobTerminal', () => {
+  it('reports a completed job once, with duration, output and queue wait, plus activation', () => {
+    markJobStarted('j1', 'compress-video', 'video');
+    const job = { id: 'j1', status: 'completed', resultSizeBytes: 42, resultFileName: 'my wedding.mp4', queueWaitMs: 1200 };
+    expect(reportJobTerminal(job)).toBe('completed');
+    expect(reportJobTerminal({ ...job })).toBeNull();
+    expect(h.track).toHaveBeenCalledTimes(1);
+    const [name, props, opts] = h.track.mock.calls[0];
+    expect(name).toBe('job_completed');
+    expect(props).toMatchObject({ job_id: 'j1', output_bytes: 42, output_format: 'mp4', queue_wait_ms: 1200 });
+    expect(typeof props.duration_ms).toBe('number');
+    // The tool and media kind the job was started under, not the page's current context.
+    expect(opts).toEqual({ job_id: 'j1', tool_slug: 'compress-video', media_kind: 'video' });
+    expect(h.activation).toHaveBeenCalledTimes(1);
+  });
+
+  it('a failed job reports the fixed reason and the stage, never the server error text', () => {
+    expect(reportJobTerminal({ id: 'j2', status: 'failed', currentStage: 'Upscale', error: 'ffmpeg: /tmp/passport scan.jpg' } as never)).toBe('failed');
+    expect(h.track).toHaveBeenCalledWith(
+      'job_failed',
+      { job_id: 'j2', duration_ms: undefined, reason: 'processing_failed', stage: 'upscale' },
+      { job_id: 'j2' },
+    );
+    expect(h.activation).not.toHaveBeenCalled();
+  });
+
+  it('a stage that is not a short identifier falls back to processing', () => {
+    reportJobTerminal({ id: 'j3', status: 'failed', currentStage: 'step for /home/a b.mov' });
+    expect(h.track.mock.calls[0][1].stage).toBe('processing');
+  });
+
+  it('non-terminal snapshots report nothing and do not burn the job', () => {
+    expect(reportJobTerminal({ id: 'j4', status: 'processing' })).toBeNull();
+    expect(reportJobTerminal({ id: 'j4', status: 'completed' })).toBe('completed');
+  });
+
+  it('each job id is reported independently', () => {
+    expect(reportJobTerminal({ id: 'a', status: 'completed' })).toBe('completed');
+    expect(reportJobTerminal({ id: 'b', status: 'completed' })).toBe('completed');
+    expect(h.track).toHaveBeenCalledTimes(2);
+  });
+
+  it('explicit options win over the recorded start', () => {
+    markJobStarted('j5', 'home', 'video');
+    reportJobTerminal({ id: 'j5', status: 'completed' }, { tool_slug: 'compress-video' });
+    expect(h.track.mock.calls[0][2]).toMatchObject({ tool_slug: 'compress-video', media_kind: 'video' });
+  });
+
+  it('never throws when the client does', () => {
+    h.track.mockImplementation(() => {
+      throw new Error('boom');
+    });
+    expect(() => reportJobTerminal({ id: 'j6', status: 'completed' })).not.toThrow();
+  });
+});
+
+describe('resultFormatOf', () => {
+  it('keeps only a plain extension', () => {
+    expect(resultFormatOf('Trip Final.MP4')).toBe('mp4');
+    expect(resultFormatOf('noext')).toBeUndefined();
+    expect(resultFormatOf(undefined)).toBeUndefined();
+    expect(resultFormatOf('a.this-is-not-an-ext')).toBeUndefined();
+  });
+});

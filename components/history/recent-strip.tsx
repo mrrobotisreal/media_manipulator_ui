@@ -7,11 +7,10 @@ import dynamic from 'next/dynamic';
 import { KIND_ICONS } from '@/components/results/viewers/kind-icons';
 import { useLocalization } from '@/i18n/useLocalization';
 import { retentionEvents } from '@/lib/analytics/retentionEvents';
-import { authedFetch } from '@/lib/auth/authedFetch';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { localHistory, subscribeLocalHistory, type LocalHistoryEntry } from '@/lib/history/localHistory';
 import { describe, type ResultKind } from '@/lib/results/describe';
-import { getBaseURL } from '@/lib/utils';
+import { fetchResultPreview } from '@/lib/results/previewFetch';
 import { isVocalStemJob } from '@/lib/results/mp3Download';
 
 /**
@@ -46,12 +45,19 @@ export function orderForTool(entries: LocalHistoryEntry[], toolSlug?: string | n
 
 class Gone extends Error {}
 
-/** The probe that doubles as the fetch: 404/410 means the 24 h retention sweeper took the file. */
+/**
+ * The probe that doubles as the fetch: 404/410 means the 24 h retention sweeper took the file.
+ * Reopening a result is VIEWING it, so it uses the tracking-free inline route rather than
+ * /download (which the API counts as server_download_served).
+ */
 async function fetchResult(jobId: string): Promise<Blob> {
-  const response = await authedFetch(`${getBaseURL()}/download/${encodeURIComponent(jobId)}`);
-  if (response.status === 404 || response.status === 410) throw new Gone();
-  if (!response.ok) throw new Error(`Download failed: ${response.status}`);
-  return response.blob();
+  try {
+    return await fetchResultPreview(jobId);
+  } catch (error) {
+    const status = (error as { status?: number } | null)?.status;
+    if (status === 404 || status === 410) throw new Gone();
+    throw error;
+  }
 }
 
 function Thumb({ entry }: { entry: LocalHistoryEntry }) {

@@ -96,7 +96,8 @@ describe('RecentStrip', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Open a.png' }));
     expect((await screen.findByTestId('panel')).textContent).toBe('a');
     expect(onReopen).toHaveBeenCalledWith(expect.objectContaining({ jobId: 'a' }));
-    expect(authedFetch.mock.calls[0][0]).toMatch(/\/download\/a$/);
+    // Reopening is viewing: the tracking-free inline route, never /download (server_download_served).
+    expect(authedFetch.mock.calls[0][0]).toMatch(/\/result\/a$/);
     // MM30: the guest strip reports the reopen with source 'local' (kind and a derived timestamp only).
     expect(itemReopened).toHaveBeenCalledWith(expect.anything(), expect.any(String), 'local');
   });

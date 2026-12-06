@@ -3,15 +3,13 @@
  * /api/assistant/chat and read the SSE body with the shared parser (`lib/sse/parse.ts`).
  * Pure of React so the guide hook, the copilot hook (MM108) and tests drive it the same way.
  *
- * Identity: authedFetch adds X-MM-Session-ID and the Firebase token; X-MM-Visitor-ID is added
- * only with analytics consent (it joins `server_assistant_turn_counted` to the visitor).
+ * Identity: authedFetch adds X-MM-Session-ID, the Firebase token and, only with analytics
+ * consent, X-MM-Visitor-ID (it joins `server_assistant_turn_counted` to the visitor).
  * Pre-stream refusals come back as an `error` event with the API's code so callers have one path:
  * 429 quota_exceeded → `limit`, 429 bucket → `rate_limited`, 401 → `sign_in_required`,
  * 503 assistant_paused → `assistant_paused`, anything else → `http_<status>`.
  */
 import { authedFetch, QuotaExceededError } from '@/lib/auth/authedFetch';
-import { getVisitorId } from '@/lib/analytics';
-import { canCapture } from '@/lib/analytics/consent-bridge';
 import { readSSEStream } from '@/lib/sse/parse';
 import { getBaseURL } from '@/lib/utils';
 import { AssistantStreamEventSchema, type AssistantStreamEvent, type AssistantSurface } from '@/schemas/assistant';
@@ -43,16 +41,6 @@ export type AssistantRefusal = 'limit' | 'rate_limited' | 'sign_in_required' | '
 
 export interface StreamDeps {
   fetchImpl?: typeof authedFetch;
-  visitorHeader?: () => Record<string, string>;
-}
-
-/** X-MM-Visitor-ID only with analytics consent (the photo/vector rule). */
-export function assistantVisitorHeader(): Record<string, string> {
-  try {
-    return canCapture() ? { 'X-MM-Visitor-ID': getVisitorId() } : {};
-  } catch {
-    return {};
-  }
 }
 
 /**
@@ -67,12 +55,11 @@ export async function streamAssistantChat(
   deps: StreamDeps = {},
 ): Promise<void> {
   const fetchImpl = deps.fetchImpl ?? authedFetch;
-  const visitor = (deps.visitorHeader ?? assistantVisitorHeader)();
   let res: Response;
   try {
     res = await fetchImpl(`${getBaseURL()}/assistant/chat`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream', ...visitor },
+      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
       body: JSON.stringify(body),
       signal,
     });

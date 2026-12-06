@@ -28,6 +28,8 @@ vi.mock('@/lib/analytics', async () => ({
   useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'voice-changer', setMediaKind: () => undefined }),
 }));
 vi.mock('@/lib/useDownloadFile', () => ({ default: () => ({ downloadFile: async () => new Blob(['ID3'], { type: 'audio/mpeg' }) }) }));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob(['ID3'], { type: 'audio/mpeg' }) }));
 vi.mock('@/lib/results/peaks', () => ({ decodePeaks: vi.fn(async () => null), drawPeaks: vi.fn() }));
 vi.mock('@/lib/useGetJobStatus', () => ({ default: () => ({ data: undefined }) }));
 

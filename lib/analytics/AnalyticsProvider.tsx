@@ -68,6 +68,19 @@ const DevEventInspector =
 let initialViewSent = false;
 let identifiedUid: string | null = null;
 
+
+/**
+ * Send one `page_leave` for the page a tracker measures: only the slice since that page's
+ * previous leave (see EngagementTracker.takeLeave), nothing when the slice is empty. Every
+ * leave path (route change, tab hidden / pagehide, provider unmount on a locale switch) goes
+ * through here so none of them can report overlapping totals.
+ */
+function trackLeave(tracker: EngagementTracker, pathname: string | null): void {
+  const reading = tracker.takeLeave();
+  if (!reading) return;
+  analytics.track(EVENTS.PAGE_LEAVE, reading, { pathname: pathname ?? undefined });
+}
+
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
   // MM52: translator deployments mount no tracker of any kind (no client start,
   // no consent resolution, no GA4 bridge, no engagement tracker, no vitals).
@@ -177,9 +190,7 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
     // so this is a no-op.
     const previous = trackerRef.current;
     if (previous) {
-      analytics.track(EVENTS.PAGE_LEAVE, previous.snapshot(), {
-        pathname: trackerPathRef.current ?? undefined,
-      });
+      trackLeave(previous, trackerPathRef.current);
       fineRef.current?.leave(trackerPathRef.current ?? undefined);
       previous.stop();
       fineRef.current?.newPage();
@@ -225,7 +236,9 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
     const flushLeave = () => {
       const tracker = trackerRef.current;
       if (!tracker) return;
-      analytics.track(EVENTS.PAGE_LEAVE, tracker.snapshot());
+      // A delta since the previous leave (EngagementTracker.takeLeave): N tab switches are N
+      // non-overlapping slices, and the pagehide right after a hidden leave sends nothing.
+      trackLeave(tracker, trackerPathRef.current);
       // MM170: the dwell since the last leave (it restarts, so a tab that is hidden and
       // shown again reports only the new time next).
       fineRef.current?.leave(trackerPathRef.current ?? undefined);
@@ -258,9 +271,7 @@ function AnalyticsTracker({ children }: { children: React.ReactNode }) {
     () => () => {
       const tracker = trackerRef.current;
       if (tracker) {
-        analytics.track(EVENTS.PAGE_LEAVE, tracker.snapshot(), {
-          pathname: trackerPathRef.current ?? undefined,
-        });
+        trackLeave(tracker, trackerPathRef.current);
         tracker.stop();
       }
       trackerRef.current = null;

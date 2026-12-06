@@ -20,6 +20,7 @@ const h = vi.hoisted(() => ({
   status: null as null | Record<string, unknown>,
   setContext: vi.fn(),
   toolSlug: 'compress-video' as string | null,
+  pollOptions: [] as unknown[],
 }));
 vi.mock('next/navigation', () => ({ usePathname: () => '/tools/compress-video', useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@/lib/useConvertFile', () => ({
@@ -34,7 +35,12 @@ vi.mock('@/lib/useSpecializedMediaTool', () => ({
 vi.mock('@/lib/useTranscribeFile', () => ({
   default: () => ({ mutate: h.transcribe, isPending: false, isError: false, error: null, uploadProgress: 0, uploadPhase: 'idle' }),
 }));
-vi.mock('@/lib/useGetJobStatus', () => ({ default: () => ({ data: h.status ?? undefined }) }));
+vi.mock('@/lib/useGetJobStatus', () => ({
+  default: (_job: unknown, options?: unknown) => {
+    h.pollOptions.push(options);
+    return { data: h.status ?? undefined };
+  },
+}));
 vi.mock('@/components/results/result-panel', () => ({ ResultPanel: (p: { open?: boolean }) => <div data-testid="result-panel" data-open={String(!!p.open)} /> }));
 vi.mock('@/lib/analytics', async () => ({
   EVENTS: (await import('@/lib/analytics/events')).EVENTS,
@@ -68,6 +74,7 @@ beforeEach(() => {
   h.setContext.mockReset();
   h.status = null;
   h.toolSlug = 'compress-video';
+  h.pollOptions = [];
   track = vi.fn();
   onOpen = vi.fn<(href: string) => void>();
 });
@@ -144,6 +151,39 @@ describe('JobCard (MM116b)', () => {
     fireEvent.click(screen.getByText('View and download'));
     expect(screen.getByTestId('result-panel').getAttribute('data-open')).toBe('true');
     expect(h.setContext).toHaveBeenLastCalledWith({ tool_slug: 'compress-video' });
+  });
+
+  it("the card's own terminal events name the card's tool, whatever page the visitor is on", async () => {
+    card(params(), video());
+    await screen.findByTestId('medi-job-start', {}, { timeout: 8000 });
+    expect(h.pollOptions.at(-1)).toEqual({ tool_slug: 'compress-video' });
+  });
+
+  it("restores the page's slug on completion while the context still holds the card's", async () => {
+    h.toolSlug = 'merge-pdf';
+    h.setContext.mockImplementation((patch: { tool_slug?: string | null }) => {
+      if ('tool_slug' in patch) h.toolSlug = patch.tool_slug ?? null;
+    });
+    card(params(), video());
+    fireEvent.click(await screen.findByTestId('medi-job-start', {}, { timeout: 8000 }));
+    expect(h.toolSlug).toBe('compress-video');
+    h.status = { id: 'job-1', status: 'completed', resultFileName: 'trip.mp4' };
+    await act(async () => h.onStarted?.({ jobId: 'job-1' }));
+    await waitFor(() => expect(screen.getByTestId('medi-job-done')).toBeTruthy());
+    expect(h.toolSlug).toBe('merge-pdf');
+  });
+
+  it('does not overwrite another tool page the visitor navigated to mid-job', async () => {
+    h.toolSlug = 'merge-pdf';
+    card(params(), video());
+    fireEvent.click(await screen.findByTestId('medi-job-start', {}, { timeout: 8000 }));
+    // The visitor opened another tool; its provider wrote its own slug.
+    h.toolSlug = 'trim-video';
+    h.setContext.mockClear();
+    h.status = { id: 'job-1', status: 'completed', resultFileName: 'trip.mp4' };
+    await act(async () => h.onStarted?.({ jobId: 'job-1' }));
+    await waitFor(() => expect(screen.getByTestId('medi-job-done')).toBeTruthy());
+    expect(h.setContext).not.toHaveBeenCalled();
   });
 
   it('no file attached: the button opens the tool with these settings (?o= link) and submits nothing', async () => {

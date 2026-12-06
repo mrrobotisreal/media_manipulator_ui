@@ -211,6 +211,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       duration_ms: z.number().optional(),
       output_bytes: z.number().optional(),
       output_format: z.string().optional(),
+      queue_wait_ms: z.number().optional(),
     })
     .strict(),
   job_failed: z

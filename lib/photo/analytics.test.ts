@@ -15,11 +15,11 @@ import { EVENTS } from '@/lib/analytics/events';
 import { photoMegapixelBucket } from '@/lib/analytics/buckets';
 import { CONSENT_STORAGE_KEY, POLICY_VERSION, BANNER_VERSION, resetConsentStateForTests } from '@/lib/consent/state';
 import { newPhotoDoc } from '@/lib/photo/photoTypes';
+import { peekJobToolSlug, resetJobTimingsForTests } from '@/lib/analytics/jobTimings';
 import {
   failReason,
   maskKindOf,
   photoAnalyticsAllowed,
-  photoCountHeaders,
   photoTracker,
   resetPhotoAnalyticsForTests,
   resolvePhotoToolSlug,
@@ -28,7 +28,10 @@ import {
   sourceFormatOf,
   startPhotoAnalytics,
   exportStartedProps,
+  trackPhotoJobStarted,
 } from './analytics';
+// The visitor-id header now comes from authedFetch for every surface, under the same consent rule.
+import { visitorHeader } from '@/lib/auth/visitorHeader';
 
 const store = (analytics: 'granted' | 'denied') =>
   window.localStorage.setItem(
@@ -54,7 +57,7 @@ describe('Aperture analytics consent gate (as Motion)', () => {
     fire();
     expect(sdk.start).not.toHaveBeenCalled();
     expect(sdk.track).not.toHaveBeenCalled();
-    expect(photoCountHeaders()).toEqual({});
+    expect(visitorHeader()).toEqual({});
     expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBeNull();
   });
   it('a stored denial: nothing is sent', () => {
@@ -62,7 +65,7 @@ describe('Aperture analytics consent gate (as Motion)', () => {
     expect(startPhotoAnalytics()).toBe(false);
     fire();
     expect(sdk.track).not.toHaveBeenCalled();
-    expect(photoCountHeaders()).toEqual({});
+    expect(visitorHeader()).toEqual({});
   });
   it('a stored grant: the client starts once and photo_* carries feature photo and the tool_slug', () => {
     store('granted');
@@ -72,7 +75,7 @@ describe('Aperture analytics consent gate (as Motion)', () => {
     setPhotoToolSlug('color-pop');
     fire();
     expect(sdk.track).toHaveBeenCalledWith('photo_editor_opened', { source: 'upload', local_decode: true }, { tool_slug: 'color-pop', feature: 'photo' });
-    expect(Object.keys(photoCountHeaders())).toEqual(['X-MM-Visitor-ID']);
+    expect(Object.keys(visitorHeader())).toEqual(['X-MM-Visitor-ID']);
   });
   it('translator deployments send nothing even with a stored grant (MM52)', () => {
     vi.stubEnv('NEXT_PUBLIC_DEPLOY_ROLE', 'translator');
@@ -82,7 +85,7 @@ describe('Aperture analytics consent gate (as Motion)', () => {
     fire();
     expect(sdk.start).not.toHaveBeenCalled();
     expect(sdk.track).not.toHaveBeenCalled();
-    expect(photoCountHeaders()).toEqual({});
+    expect(visitorHeader()).toEqual({});
   });
 });
 
@@ -135,5 +138,23 @@ describe('props are enums and buckets', () => {
   });
   it('the mask seam kinds map (local -> brush) and unknown kinds are dropped', () => {
     expect(['gradient', 'local', 'subject', 'bogus'].map(maskKindOf)).toEqual(['gradient', 'brush', 'subject', null]);
+  });
+});
+
+describe('trackPhotoJobStarted (a single export joins the generic job funnel)', () => {
+  beforeEach(() => resetJobTimingsForTests());
+  it('with consent: job_started under the editor slug, and the start is recorded', () => {
+    store('granted');
+    startPhotoAnalytics();
+    setPhotoToolSlug('color-pop');
+    sdk.track.mockClear();
+    trackPhotoJobStarted('p1', 'webp');
+    expect(sdk.track).toHaveBeenCalledWith('job_started', { job_id: 'p1', target_format: 'webp' }, { job_id: 'p1', tool_slug: 'color-pop', media_kind: 'image', feature: 'photo' });
+    expect(peekJobToolSlug('p1')).toBe('color-pop');
+  });
+  it('without consent: nothing is sent (the local start is still recorded for the poller)', () => {
+    trackPhotoJobStarted('p2', 'jpg');
+    expect(sdk.track).not.toHaveBeenCalled();
+    expect(peekJobToolSlug('p2')).toBe('aperture');
   });
 });

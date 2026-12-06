@@ -3,10 +3,10 @@
 import { getBaseURL } from '@/lib/utils';
 import { authedFetch } from '@/lib/auth/authedFetch';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { useLocalization } from '@/i18n/useLocalization';
-import { activationEvents, analytics, EVENTS, reportError, takeJobDuration } from '@/lib/analytics';
+import { analytics, reportError, reportJobTerminal, type TrackOptions } from '@/lib/analytics';
 import { publishQuotaRefund } from '@/lib/auth/quotaBus';
 import type { TranscodeJobStage } from '@/lib/transcodeTypes';
 
@@ -54,19 +54,9 @@ export interface ConversionJob {
   sourceDurationSeconds?: number;
   /** MM79: length of a voice job's generated audio (voice_generated secondsBucket). */
   resultSeconds?: number;
+  /** The pipeline stage the job is in (staged jobs only); job_failed reports it as `stage`. */
+  currentStage?: string;
 }
-
-/**
- * Extension of a result filename, lowercased, without the dot.
- *
- * THE EXTENSION IS THE ONLY PART THAT MAY BE EMITTED. `resultFileName` is derived from the
- * visitor's own filename, so "mp4" is a format and "wedding video final.mp4" is PII.
- * Anything that does not look like a plain short extension is dropped rather than guessed.
- */
-const resultFormatOf = (fileName: string | undefined): string | undefined => {
-  const ext = (fileName || '').split('.').pop()?.toLowerCase() ?? '';
-  return /^[a-z0-9]{1,12}$/.test(ext) && ext !== (fileName || '').toLowerCase() ? ext : undefined;
-};
 
 export const checkJobStatus = async (jobId: string): Promise<ConversionJob> => {
   const response = await authedFetch(`${getBaseURL()}/job/${jobId}`);
@@ -101,6 +91,7 @@ export const checkJobStatus = async (jobId: string): Promise<ConversionJob> => {
     sourceDurationSeconds:
       typeof data.transcodeReport?.durationSeconds === 'number' ? data.transcodeReport.durationSeconds : undefined,
     resultSeconds: typeof data.resultSeconds === 'number' ? data.resultSeconds : undefined,
+    currentStage: typeof data.currentStage === 'string' ? data.currentStage : undefined,
   };
 };
 
@@ -111,25 +102,12 @@ interface UseGetJobStatusReturns {
   error: Error | null;
 }
 
-// const useGetJobStatus = (conversionJob: ConversionJob | null): UseGetJobStatusReturns => {
-//   const { data: jobStatusData, isPending, isError, error } = useQuery({
-//     queryKey: ['job-status', conversionJob?.id],
-//     queryFn: () => checkJobStatus(conversionJob!.id),
-//     enabled: !!conversionJob && conversionJob.status !== 'completed' && conversionJob.status !== 'failed',
-//     refetchInterval: 2000,
-//   });
-
-//   return {
-//     data: jobStatusData,
-//     isPending: isPending,
-//     isError: isError,
-//     error: error,
-//   };
-// };
-
-const useGetJobStatus = (conversionJob: ConversionJob | null): UseGetJobStatusReturns => {
+/**
+ * @param trackOptions `tool_slug` for this job's terminal events, for a surface that runs a job
+ *   outside its page's tool context (Medi's job card passes the card's tool slug).
+ */
+const useGetJobStatus = (conversionJob: ConversionJob | null, trackOptions?: TrackOptions): UseGetJobStatusReturns => {
   const { t } = useLocalization('interface');
-  const previousStatusRef = useRef<string | null>(null);
 
   const { data: jobStatusData, isPending, isError, error } = useQuery({
     queryKey: ['job-status', conversionJob?.id],
@@ -138,49 +116,30 @@ const useGetJobStatus = (conversionJob: ConversionJob | null): UseGetJobStatusRe
     refetchInterval: 2000,
   });
 
-  // Toasts AND the terminal analytics events, on the status TRANSITION.
+  const toolSlug = trackOptions?.tool_slug;
+
+  // Toasts AND the terminal analytics events, once per JOB (lib/analytics/jobTerminal.ts).
   //
-  // Emitting from the transition rather than from the polled value is what keeps this to
-  // one event per job: the query refetches every 2s and would otherwise re-fire
-  // job_completed on every poll after the job finished.
+  // The once-per-job set is module-level and keyed by job id, not a component ref: a remount
+  // that re-reads React Query's cached terminal snapshot, or a second job whose first poll is
+  // already terminal, must neither re-fire nor be missed. The toast and the quota refund ride
+  // on the same rule, so they too appear exactly once per job.
   useEffect(() => {
-    if (jobStatusData && previousStatusRef.current !== jobStatusData.status) {
-      if (jobStatusData.status === 'completed') {
-        toast.success(t('toasts.conversionCompleted'), {
-          description: t('toasts.readyForDownload')
-        });
-        analytics.track(
-          EVENTS.JOB_COMPLETED,
-          {
-            job_id: jobStatusData.id,
-            duration_ms: takeJobDuration(jobStatusData.id),
-            output_bytes: jobStatusData.resultSizeBytes,
-            output_format: resultFormatOf(jobStatusData.resultFileName),
-          },
-          { job_id: jobStatusData.id },
-        );
-        activationEvents.jobCompleted();
-      } else if (jobStatusData.status === 'failed') {
-        // The API gives a failed job's allowance unit back; the meter must
-        // re-read usage rather than keep showing the job as spent.
-        publishQuotaRefund();
-        toast.error(t('error:conversion.failed'), {
-          description: jobStatusData.error || t('error:toasts.conversionFailedFallback')
-        });
-        analytics.track(
-          EVENTS.JOB_FAILED,
-          {
-            job_id: jobStatusData.id,
-            duration_ms: takeJobDuration(jobStatusData.id),
-            reason: jobStatusData.error || 'unknown',
-            stage: 'processing',
-          },
-          { job_id: jobStatusData.id },
-        );
-      }
-      previousStatusRef.current = jobStatusData.status;
+    if (!jobStatusData) return;
+    const outcome = reportJobTerminal(jobStatusData, toolSlug ? { tool_slug: toolSlug } : undefined);
+    if (outcome === 'completed') {
+      toast.success(t('toasts.conversionCompleted'), {
+        description: t('toasts.readyForDownload')
+      });
+    } else if (outcome === 'failed') {
+      // The API gives a failed job's allowance unit back; the meter must
+      // re-read usage rather than keep showing the job as spent.
+      publishQuotaRefund();
+      toast.error(t('error:conversion.failed'), {
+        description: jobStatusData.error || t('error:toasts.conversionFailedFallback')
+      });
     }
-  }, [jobStatusData, t]);
+  }, [jobStatusData, t, toolSlug]);
 
   // Handle query errors
   useEffect(() => {

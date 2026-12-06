@@ -16,6 +16,7 @@ import {
   studioExportRecordSchema,
 } from '@/lib/studioTypes';
 import { authedFetch } from '@/lib/auth/authedFetch';
+import { visitorHeader } from '@/lib/auth/visitorHeader';
 import { getBaseURL } from '@/lib/utils';
 import { jobEventsUrl } from '@/lib/results/inline';
 import { getSessionId } from '@/lib/analytics';
@@ -230,10 +231,11 @@ export function createMmBackend(): StudioBackend {
       voices: false,
       captionLooks: true,
     },
-    // Sync, so it can only carry the session id; the Firebase token needs an
-    // await. Everything that actually goes over the wire uses fetch() below,
-    // which attaches both — this is the best-effort parity shim.
-    authHeaders: () => ({ 'X-MM-Session-ID': getSessionId() }),
+    // Sync, so it can only carry the session id (and, with analytics consent,
+    // the visitor id); the Firebase token needs an await. Everything that
+    // actually goes over the wire uses fetch() below (authedFetch), which
+    // attaches all three — this is the best-effort parity shim.
+    authHeaders: () => ({ 'X-MM-Session-ID': getSessionId(), ...visitorHeader() }),
     path: (suffix) => `${base()}/studio${suffix}`,
     scopeQuery: () => '',
     // authedFetch adds the Firebase token when signed in, so Studio projects

@@ -10,10 +10,12 @@ vi.mock('@/lib/analytics', async (orig) => ({
 
 import { EVENTS, EVENT_PRIORITY, PRIORITY_NORMAL } from '@/lib/analytics/events';
 import { voiceSecondsBucket } from '@/lib/analytics/buckets';
+import { peekJobToolSlug, resetJobTimingsForTests } from '@/lib/analytics/jobTimings';
 import {
   resetVoiceAnalyticsForTests,
   trackVoiceCreated,
   trackVoiceGenerated,
+  trackVoiceJobStarted,
   voiceGeneratedProps,
   voiceKindForTool,
 } from './analytics';
@@ -105,5 +107,25 @@ describe('catalog parity (voices)', () => {
       expect(row).toContain('| 2 |');
       for (const p of props) expect(row).toContain(`\`${p}\``);
     }
+  });
+});
+
+describe('trackVoiceJobStarted (the generic funnel start for a 202 voices job)', () => {
+  beforeEach(() => {
+    track.mockReset();
+    resetJobTimingsForTests();
+  });
+  it('emits job_started with the job kind and records the start for duration_ms', () => {
+    trackVoiceJobStarted({ jobId: 'v1', tool: 'voice_convert' }, new File([], 'My Recording.WAV'));
+    expect(track).toHaveBeenCalledWith(
+      'job_started',
+      { job_id: 'v1', options_hash: 'convert', target_format: 'mp3', source_format: 'wav' },
+      { job_id: 'v1', media_kind: 'audio', feature: 'voices' },
+    );
+    expect(peekJobToolSlug('v1')).not.toBeUndefined();
+  });
+  it('a text-to-speech job carries no source format (never the text)', () => {
+    trackVoiceJobStarted({ jobId: 'v2', tool: 'voice_tts' });
+    expect(track.mock.calls[0][1]).toEqual({ job_id: 'v2', options_hash: 'tts', target_format: 'mp3' });
   });
 });

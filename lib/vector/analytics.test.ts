@@ -22,9 +22,10 @@ import {
   resetVectorAnalyticsForTests,
   startVectorAnalytics,
   vectorAnalyticsAllowed,
-  vectorCountHeaders,
   vectorTracker,
 } from './analytics';
+// The visitor-id header now comes from authedFetch for every surface, under the same consent rule.
+import { visitorHeader } from '@/lib/auth/visitorHeader';
 import { parseVectorDoc, type VectorDoc } from './vectorTypes';
 
 const store = (analytics: 'granted' | 'denied') =>
@@ -52,7 +53,7 @@ describe('Motion analytics consent gate', () => {
     fire();
     expect(sdk.start).not.toHaveBeenCalled();
     expect(sdk.track).not.toHaveBeenCalled();
-    expect(vectorCountHeaders()).toEqual({});
+    expect(visitorHeader()).toEqual({});
     // The editor never writes a consent record of its own.
     expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBeNull();
   });
@@ -62,7 +63,7 @@ describe('Motion analytics consent gate', () => {
     expect(startVectorAnalytics()).toBe(false);
     fire();
     expect(sdk.track).not.toHaveBeenCalled();
-    expect(vectorCountHeaders()).toEqual({});
+    expect(visitorHeader()).toEqual({});
   });
 
   it('a stored grant: the client starts and vector_* events are sent with the motion context', () => {
@@ -71,7 +72,7 @@ describe('Motion analytics consent gate', () => {
     expect(sdk.start).toHaveBeenCalledTimes(1);
     fire();
     expect(sdk.track).toHaveBeenCalledWith('vector_editor_opened', { source: 'new' }, { tool_slug: 'motion', feature: 'vector' });
-    expect(Object.keys(vectorCountHeaders())).toEqual(['X-MM-Visitor-ID']);
+    expect(Object.keys(visitorHeader())).toEqual(['X-MM-Visitor-ID']);
     // Idempotent.
     startVectorAnalytics();
     expect(sdk.start).toHaveBeenCalledTimes(1);
@@ -85,7 +86,7 @@ describe('Motion analytics consent gate', () => {
     fire();
     expect(sdk.start).not.toHaveBeenCalled();
     expect(sdk.track).not.toHaveBeenCalled();
-    expect(vectorCountHeaders()).toEqual({});
+    expect(visitorHeader()).toEqual({});
   });
 });
 

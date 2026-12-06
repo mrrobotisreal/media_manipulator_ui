@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authedFetch } from '@/lib/auth/authedFetch';
 import { useAuth } from '@/lib/auth/AuthProvider';
-import { trackVoiceCreated } from '@/lib/voices/analytics';
+import { trackVoiceCreated, trackVoiceJobStarted } from '@/lib/voices/analytics';
 import {
   convertVoice,
   createVoice,
@@ -30,7 +30,8 @@ import {
  * hands the id to the existing `useGetJobStatus` poller and `ResultPanel`, there is no
  * second poller here.
  *
- * Analytics (MM79): voice_created fires here on a 201 (lib/voices/analytics.ts);
+ * Analytics (MM79): voice_created fires here on a 201 (lib/voices/analytics.ts), and
+ * job_started on every 202 job (the generic funnel; useGetJobStatus emits its completion);
  * voice_generated fires once per completed job where the job is watched
  * (VoiceJobResult on the tool pages, the Darkroom voiceover dialog), because only a
  * finished job knows the generated length.
@@ -114,6 +115,7 @@ export function useDeleteVoice() {
 export function useSpeak() {
   return useMutation({
     mutationFn: ({ voiceId, ...input }: SpeakInput & { voiceId: string }) => speak(fetcher, voiceId, input),
+    onSuccess: (start) => trackVoiceJobStarted(start),
   });
 }
 
@@ -121,17 +123,20 @@ export function useSpeak() {
 export function useSpeakPreset() {
   return useMutation({
     mutationFn: ({ preset, ...input }: Omit<SpeakInput, 'exaggeration'> & { preset: string }) => speakPreset(fetcher, preset, input),
+    onSuccess: (start) => trackVoiceJobStarted(start),
   });
 }
 
 export function useConvertVoice() {
   return useMutation({
     mutationFn: (input: ConvertInput) => convertVoice(fetcher, input),
+    onSuccess: (start, input) => trackVoiceJobStarted(start, input.input),
   });
 }
 
 export function useShiftVoice() {
   return useMutation({
     mutationFn: (input: ShiftInput) => shiftVoice(fetcher, input),
+    onSuccess: (start, input) => trackVoiceJobStarted(start, input.input),
   });
 }

@@ -7,12 +7,14 @@
 //
 // Two rules this file exists to keep:
 //   1. The anonymous path keeps working exactly as it did. X-MM-Session-ID is
-//      always sent; the Authorization header is added only when a token exists.
+//      always sent; the Authorization header is added only when a token exists;
+//      X-MM-Visitor-ID only with analytics consent (./visitorHeader).
 //   2. Every response's quota headers are published, so the nav meter updates
 //      from the request the visitor just made rather than from a poll.
 
 import { getCurrentIdToken } from '@/lib/firebase';
 import { getSessionId } from '@/lib/analytics';
+import { visitorHeader } from './visitorHeader';
 import { fileTooLargeRefusal, isLimitRefusal, isQuotaExceeded, readQuotaHeaders, type QuotaExceeded } from './accountApi';
 import { publishLimitRefusal, publishQuotaExceeded, publishQuotaRefund, publishQuotaState } from './quotaBus';
 
@@ -53,7 +55,7 @@ export interface AuthedFetchOptions extends RequestInit {
 export async function authHeaders(
   options: { anonymous?: boolean } = {},
 ): Promise<Record<string, string>> {
-  const headers: Record<string, string> = { 'X-MM-Session-ID': getSessionId() };
+  const headers: Record<string, string> = { 'X-MM-Session-ID': getSessionId(), ...visitorHeader() };
   if (options.anonymous) return headers;
   // getCurrentIdToken already swallows its own errors and returns null when
   // Firebase is unconfigured, so this never needs a try/catch of its own.

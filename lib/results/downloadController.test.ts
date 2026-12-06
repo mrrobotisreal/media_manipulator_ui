@@ -18,6 +18,7 @@ import {
   REPEAT_GUARD_MS,
   downloadResult,
   getDownloadStatus,
+  isDownloadGuarded,
   resetDownloadStatusesForTests,
 } from './downloadController';
 
@@ -96,8 +97,33 @@ describe('downloadController', () => {
     expect(out).toEqual({ outcome: 'cache' });
     expect(h.authedFetch).not.toHaveBeenCalled();
     expect(h.save).toHaveBeenCalledWith(cached, 'a.png');
-    expect(h.track.mock.calls.map((c) => c[0])).toEqual(['download_completed']);
+    // Started AND completed: every download counts as started, and this one really finished.
+    expect(h.track.mock.calls.map((c) => c[0])).toEqual(['download_started', 'download_completed']);
+    expect(h.track.mock.calls[0][1]).toEqual({ job_id: 'job-2', output_format: 'png', size_bytes: 3 });
+    // duration_ms is the save's own time, never the job's.
+    expect(h.track.mock.calls[1][1]).toMatchObject({ job_id: 'job-2', output_format: 'png', size_bytes: 3, duration_ms: expect.any(Number) });
     expect(getDownloadStatus('job-2')).toMatchObject({ phase: 'started', via: 'cache', sizeBytes: 3 });
+  });
+
+  it('download_started fires once per non-skipped request on both paths, never for a skipped click', async () => {
+    const started = () => h.track.mock.calls.filter((c) => c[0] === 'download_started').length;
+    await downloadResult({ jobId: 'job-c', fileName: 'a.png', cachedBlob: new Blob(['abc']), track: h.track });
+    expect(started()).toBe(1);
+    // A repeat inside the guard window is skipped: no second started.
+    expect(await downloadResult({ jobId: 'job-c', fileName: 'a.png', cachedBlob: new Blob(['abc']), track: h.track })).toEqual({ outcome: 'skipped' });
+    expect(started()).toBe(1);
+    h.authedFetch.mockResolvedValue(linkResponse().res);
+    await downloadResult({ jobId: 'job-l', fileName: 'song.wav', track: h.track });
+    expect(started()).toBe(2);
+    // The link path's completion is the server's (server_download_served).
+    expect(h.track.mock.calls.filter((c) => c[0] === 'download_completed')).toHaveLength(1);
+  });
+
+  it('isDownloadGuarded mirrors the skip rule', async () => {
+    expect(isDownloadGuarded('job-g')).toBe(false);
+    await downloadResult({ jobId: 'job-g', fileName: 'a.png', cachedBlob: new Blob(['x']), track: h.track });
+    expect(isDownloadGuarded('job-g')).toBe(true);
+    expect(isDownloadGuarded('job-g', Date.now() + REPEAT_GUARD_MS + 1)).toBe(false);
   });
 
   it('large cached bytes still go through the native download', async () => {

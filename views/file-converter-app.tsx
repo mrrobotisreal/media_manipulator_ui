@@ -633,7 +633,6 @@ const FileConverterAppInner: React.FC = () => {
       track: trackTool,
       trackOptions: { job_id: jobId, media_kind: mediaKind },
       outputFormat: historyItem?.format || conversionOptions?.format || safeFileExtension(fileName),
-      includeJobDuration: true,
     });
     if (result.outcome === 'failed') {
       console.error('Download failed:', result.error);
