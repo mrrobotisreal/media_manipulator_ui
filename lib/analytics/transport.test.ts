@@ -41,6 +41,14 @@ beforeEach(() => {
 });
 
 describe('buildEnvelope', () => {
+  it("marks the batch self_excluded only while the owner's mm.a.optout switch is on", () => {
+    expect(buildEnvelope(CONFIG, [event('page_view')]).self_excluded).toBeUndefined();
+    window.localStorage.setItem('mm.a.optout', '1');
+    expect(buildEnvelope(CONFIG, [event('page_view')]).self_excluded).toBe(true);
+    window.localStorage.removeItem('mm.a.optout');
+    expect(buildEnvelope(CONFIG, [event('page_view')]).self_excluded).toBeUndefined();
+  });
+
   it('always sends a batch context with device and referrer fields', () => {
     const envelope = buildEnvelope(CONFIG, [event('page_view', buildEventContext({}))]);
     expect(envelope.context).toBeDefined();

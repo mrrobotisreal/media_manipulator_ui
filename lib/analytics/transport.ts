@@ -28,6 +28,7 @@
  */
 
 import { buildBatchContext } from './context';
+import { isSelfExcluded } from './identity';
 import { toWireEvent, type QueuedEvent, type WireContext } from './queue';
 
 /** Must not exceed the server's MAX_BATCH_EVENTS. */
@@ -66,6 +67,11 @@ export interface BatchEnvelope {
    * own context over it field by field (`models.ResolveContext`).
    */
   context?: WireContext;
+  /**
+   * The owner's self-exclusion switch (`localStorage['mm.a.optout'] = '1'`): the server
+   * stores the batch flagged is_self, so it stays out of every aggregate. Sent only when on.
+   */
+  self_excluded?: true;
   events: Record<string, unknown>[];
 }
 
@@ -142,6 +148,7 @@ export function buildEnvelope(
     events: wire,
   };
   if (Object.keys(context).length > 0) envelope.context = context;
+  if (isSelfExcluded()) envelope.self_excluded = true;
   return envelope;
 }
 
