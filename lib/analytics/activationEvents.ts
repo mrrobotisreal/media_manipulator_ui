@@ -65,10 +65,11 @@ function safely(fn: () => void): void {
 export const activationEvents = {
   /**
    * Call next to `job_completed`. Fires `activation_first_job_completed` when this browser has
-   * not yet counted this person (or this guest). Tool slug and media kind come from the
-   * persistent analytics context, the same source `job_completed` itself uses.
+   * not yet counted this person (or this guest). `job` is the tool slug and media kind
+   * `job_completed` was attributed to (the job's start-time context, see
+   * `reportJobTerminal`); the page's current context is only the fallback.
    */
-  jobCompleted(now: number = Date.now()): void {
+  jobCompleted(job: { tool_slug?: string | null; media_kind?: MediaKind } = {}, now: number = Date.now()): void {
     safely(() => {
       if (typeof window === 'undefined') return;
       const key = identity.uid ? `u:${identity.uid}` : 'guest';
@@ -78,9 +79,9 @@ export const activationEvents = {
 
       const ctx = getContextOverrides();
       const guest = !identity.uid;
-      const mediaKind: MediaKind = ctx.media_kind ?? 'unknown';
+      const mediaKind: MediaKind = job.media_kind ?? ctx.media_kind ?? 'unknown';
       analytics.track(EVENTS.ACTIVATION_FIRST_JOB_COMPLETED, {
-        tool_slug: ctx.tool_slug ?? null,
+        tool_slug: job.tool_slug ?? ctx.tool_slug ?? null,
         media_kind: mediaKind,
         hours_since_signup:
           guest || identity.createdAtMs === null

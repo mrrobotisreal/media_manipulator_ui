@@ -4,8 +4,8 @@ import { getBaseURL } from '@/lib/utils';
 /**
  * The bytes of a result for VIEWING, from the owner's inline route `GET /result/:jobId`.
  *
- * NOT `/download/:jobId` and NOT `useDownloadFile`: a preview is not a download. The download
- * hook emits download_started / download_completed, and the API's /download handler emits
+ * NOT `/download/:jobId`: a preview is not a download. The download path
+ * emits download_started / download_completed, and the API's /download handler emits
  * server_download_served, so fetching a preview through either counted every image, caption
  * or PDF the visitor merely LOOKED AT as a download (and a real click then counted again).
  * The inline route serves the same file to the same owner (identity headers: session id or

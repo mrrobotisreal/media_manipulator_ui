@@ -102,7 +102,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
         queue_wait_ms: typeof job.queueWaitMs === 'number' ? job.queueWaitMs : undefined,
       };
       analytics.track(EVENTS.JOB_COMPLETED, props, trackOptions);
-      activationEvents.jobCompleted();
+      activationEvents.jobCompleted({ tool_slug: trackOptions.tool_slug, media_kind: trackOptions.media_kind });
     } else {
       analytics.track(
         EVENTS.JOB_FAILED,

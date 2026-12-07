@@ -33,12 +33,18 @@ describe('activation_first_job_completed', () => {
     });
   });
 
+  it("the job's own tool and kind win over the page context (navigated mid-job)", () => {
+    setContext({ tool_slug: 'compress-audio', media_kind: 'audio' });
+    activationEvents.jobCompleted({ tool_slug: 'compress-video', media_kind: 'video' });
+    expect(track.mock.calls[0][1]).toMatchObject({ tool_slug: 'compress-video', media_kind: 'video' });
+  });
+
   it('a guest who signs up is counted once more as a person, with a signup-age bucket', () => {
     const now = Date.UTC(2026, 9, 24, 12);
-    activationEvents.jobCompleted(now);
+    activationEvents.jobCompleted({}, now);
     setActivationIdentity({ uid: 'fb1', createdAtMs: now - 3 * HOUR });
-    activationEvents.jobCompleted(now);
-    activationEvents.jobCompleted(now);
+    activationEvents.jobCompleted({}, now);
+    activationEvents.jobCompleted({}, now);
     expect(track).toHaveBeenCalledTimes(2);
     expect(track.mock.calls[1][1]).toMatchObject({ guest: false, hours_since_signup: '1-24h', media_kind: 'unknown', tool_slug: null });
   });
