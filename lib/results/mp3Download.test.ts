@@ -54,6 +54,11 @@ describe('MM81 Download as MP3', () => {
     expect(clicks[0].download).toBe('Set_converted.mp3');
     expect(getMp3Status('job-1')).toMatchObject({ phase: 'started', sizeBytes: 209_000_000 });
     expect(h.track).toHaveBeenCalledWith('download_started', { job_id: 'job-1', output_format: 'mp3' }, expect.objectContaining({ job_id: 'job-1' }));
+    expect(h.track).toHaveBeenCalledWith(
+      'download_completed',
+      expect.objectContaining({ job_id: 'job-1', output_format: 'mp3', size_bytes: 209_000_000, via: 'link' }),
+      expect.objectContaining({ job_id: 'job-1' }),
+    );
   });
 
   it('a cached MP3 answers ready at once (no polling)', async () => {

@@ -27,7 +27,6 @@
  * or timings. Event names only through `EVENTS` (the catalog).
  */
 import { analytics, EVENTS, type PropsFor } from '@/lib/analytics';
-import { getVisitorId } from '@/lib/analytics/identity';
 import {
   countBucket,
   vectorBytesBucket,
@@ -129,22 +128,6 @@ export const vectorAssistantTrack = (name: Parameters<typeof analytics.track>[0]
   if (!vectorAnalyticsAllowed()) return;
   analytics.track(name, props as never, { tool_slug: 'motion', feature: 'vector' });
 };
-
-/**
- * Identity headers for `POST /api/vector/exports`, so the API's
- * `server_vector_export_counted` joins the visitor's client events. The
- * visitor id is an analytics identifier: it is attached ONLY with consent.
- * (`X-MM-Session-ID` is always sent by authedFetch; it keys the anonymous
- * allowance.)
- */
-export function vectorCountHeaders(): Record<string, string> {
-  if (!vectorAnalyticsAllowed()) return {};
-  try {
-    return { 'X-MM-Visitor-ID': getVisitorId() };
-  } catch {
-    return {};
-  }
-}
 
 /** Keyframe properties with the gradient stop index folded (bounded vocabulary). */
 export function keyframePropertyProp(property: string): string {

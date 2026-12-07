@@ -141,7 +141,8 @@ export async function downloadResultAsMp3(options: DownloadAsMp3Options): Promis
   const saveAs = mp3NameFor(options.fileName);
 
   if (getMp3Status(jobId).phase === 'converting') return 'skipped';
-  setStatus(jobId, { phase: 'converting', at: now() });
+  const requestedAt = now();
+  setStatus(jobId, { phase: 'converting', at: requestedAt });
   track(EVENTS.DOWNLOAD_STARTED, { job_id: jobId, output_format: 'mp3' }, trackOptions);
 
   const fail = (error: unknown, reason?: string) => {
@@ -171,11 +172,21 @@ export async function downloadResultAsMp3(options: DownloadAsMp3Options): Promis
       return fail(null, res.error || `mp3 status ${res.status ?? 'unknown'}`);
     }
     startNativeDownload(absoluteApiUrl(res.url), res.fileName || saveAs);
-    setStatus(jobId, {
-      phase: 'started',
-      at: now(),
-      sizeBytes: typeof res.sizeBytes === 'number' && res.sizeBytes >= 0 ? res.sizeBytes : undefined,
-    });
+    const sizeBytes = typeof res.sizeBytes === 'number' && res.sizeBytes >= 0 ? res.sizeBytes : undefined;
+    setStatus(jobId, { phase: 'started', at: now(), sizeBytes });
+    // Handed to the browser: the same `download_completed` rule as the result's own link path
+    // (downloadController), so every client download aggregate counts MP3 saves too.
+    track(
+      EVENTS.DOWNLOAD_COMPLETED,
+      {
+        job_id: jobId,
+        output_format: 'mp3',
+        ...(sizeBytes !== undefined ? { size_bytes: sizeBytes } : {}),
+        duration_ms: Math.max(0, now() - requestedAt),
+        via: 'link',
+      },
+      trackOptions,
+    );
     return 'started';
   } catch (error) {
     return fail(error);

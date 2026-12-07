@@ -25,7 +25,7 @@ import {
  * audio waveform, extract audio, extract video-only, extract frames.
  *
  * It mirrors useConvertFile / useTranscribeFile shape so the existing
- * useGetJobStatus + useDownloadFile machinery continues to work unchanged.
+ * useGetJobStatus + result download machinery continues to work unchanged.
  */
 
 export type SpecializedToolMode =

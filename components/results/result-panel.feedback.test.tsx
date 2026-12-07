@@ -35,7 +35,8 @@ vi.mock('@/lib/analytics', async () => {
   const actual = await vi.importActual<typeof import('@/lib/analytics')>('@/lib/analytics');
   return { ...actual, analytics: { track: vi.fn() }, useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'compress-image', setMediaKind: () => undefined }) };
 });
-vi.mock('@/lib/useDownloadFile', () => ({ default: () => ({ downloadFile: async () => new Blob(['x']) }) }));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob(['x']) }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 // The strip's eligibility is its own business (review-prompt-strip.test.tsx); here a stand-in
 // opens on demand and reports it the way the real one does.

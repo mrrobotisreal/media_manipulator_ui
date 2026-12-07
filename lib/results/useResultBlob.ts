@@ -1,8 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import useDownloadFile from '@/lib/useDownloadFile';
 import type { ResultDescriptor } from './describe';
+import { fetchResultPreview } from './previewFetch';
 import { inlineResultUrl } from './inline';
 
 /**
@@ -117,7 +117,7 @@ export interface UseResultBlobOptions {
    * fetch the first time the job is acquired.
    */
   seedBlob?: Blob | null;
-  /** Override the fetcher (tests). Defaults to `useDownloadFile().downloadFile`. */
+  /** Override the fetcher (tests). Defaults to `fetchResultPreview` (tracking-free). */
   fetchBlob?: (jobId: string) => Promise<Blob>;
 }
 
@@ -125,10 +125,9 @@ export function useResultBlob(
   descriptor: (Pick<ResultDescriptor, 'jobId' | 'kind' | 'mimeFromServer'> & { sourceUrl?: string }) | null,
   options: UseResultBlobOptions = {},
 ): ResultBlobState {
-  const { downloadFile } = useDownloadFile();
   const sourceUrl = descriptor?.sourceUrl;
   const fetchBlob =
-    options.fetchBlob ?? (sourceUrl ? () => fetchPublicBlob(sourceUrl) : downloadFile);
+    options.fetchBlob ?? (sourceUrl ? () => fetchPublicBlob(sourceUrl) : fetchResultPreview);
   const jobId = descriptor?.jobId ?? null;
   const inlineUrl = descriptor ? inlineResultUrl(descriptor) : null;
   // The inline route needs no blob for playback; Download still fetches on click.

@@ -16,8 +16,7 @@
  * Every property is an enum or a bucket: never a slider value, a filename, a project
  * name or a raw size. Event names only through `EVENTS` (the catalog).
  */
-import { analytics, EVENTS, type PropsFor } from '@/lib/analytics';
-import { getVisitorId } from '@/lib/analytics/identity';
+import { analytics, EVENTS, markJobStarted, type PropsFor } from '@/lib/analytics';
 import { batchBucket, countBucket, photoMegapixelBucket, vectorBytesBucket, vectorMsBucket } from '@/lib/analytics/buckets';
 import type { PhotoEditorSource, PhotoFailReason, PhotoMaskKindProp } from '@/lib/analytics/events';
 import type { Tier } from '@/lib/auth/accountApi';
@@ -172,18 +171,29 @@ export const photoAssistantTrack = (name: Parameters<typeof analytics.track>[0],
   analytics.track(name, props as never, { tool_slug: toolSlug, feature: 'photo' });
 };
 
+// The export and batch routes' X-MM-Visitor-ID (so server_photo_export_counted joins the
+// visitor's client events) is added by authedFetch's authHeaders, under the same consent rule.
+
 /**
- * Identity header for the export and batch routes so the API's
- * `server_photo_export_counted` joins the visitor's client events. The visitor id
- * is an analytics identifier: attached ONLY with consent. (`X-MM-Session-ID` is
- * always sent by authedFetch.)
+ * The generic funnel's `job_started` for a single Aperture export, once the API accepted it.
+ * Its completion is reported by the shared poller (useGetJobStatus → job_completed /
+ * job_failed), so the start belongs in the same funnel; `markJobStarted` (local only, always)
+ * gives that completion a real duration and this page's tool slug. Batch exports are polled by
+ * lib/photo/batch.ts, which emits no job events, so they stay out of the generic funnel.
+ * Same consent gate as every `photo_*` event. Never throws.
  */
-export function photoCountHeaders(): Record<string, string> {
-  if (!photoAnalyticsAllowed()) return {};
+export function trackPhotoJobStarted(jobId: string, format: string): void {
   try {
-    return { 'X-MM-Visitor-ID': getVisitorId() };
+    if (!jobId) return;
+    markJobStarted(jobId, toolSlug, 'image');
+    if (!photoAnalyticsAllowed()) return;
+    analytics.track(
+      EVENTS.JOB_STARTED,
+      { job_id: jobId, target_format: format },
+      { job_id: jobId, tool_slug: toolSlug, media_kind: 'image', feature: 'photo' },
+    );
   } catch {
-    return {};
+    /* analytics must never break an export */
   }
 }
 

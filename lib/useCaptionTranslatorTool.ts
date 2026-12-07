@@ -19,7 +19,7 @@ import {
  * source/target language and output format to the dedicated
  * /api/tools/caption-translator endpoint. The backend creates a normal job
  * which the caller can then poll with useGetJobStatus and download with
- * useDownloadFile, identical to every other Media Manipulator job.
+ * the shared result download controller, identical to every other Media Manipulator job.
  */
 
 export type CaptionFormat = 'srt' | 'vtt';

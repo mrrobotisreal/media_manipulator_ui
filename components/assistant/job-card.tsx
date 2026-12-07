@@ -97,7 +97,10 @@ function JobCardBody({ callId, params, locale, file: fileProp, track, onOpen, jo
   const convert = useConvertFile(started);
   const specialized = useSpecializedMediaTool(started);
   const transcribe = useTranscribeFile(started);
-  const { data: polled } = useGetJobStatus(jobState);
+  // The card's own job events name the card's tool explicitly, whatever page the visitor is on
+  // by the time the job finishes. (If the guide unmounts mid-job the card's poller goes with it
+  // and the terminal events are lost; accepted, the job itself still finishes server-side.)
+  const { data: polled } = useGetJobStatus(jobState, { tool_slug: p.tool });
   // The polled status is merged on read (no effect): the latest poll for this job wins.
   const live: ConversionJob | null = jobState ? (polled && polled.id === jobState.id ? { ...jobState, ...polled } : jobState) : null;
   const status = live?.status;
@@ -107,19 +110,19 @@ function JobCardBody({ callId, params, locale, file: fileProp, track, onOpen, jo
   const uploading = running && !jobState && !failedUpload;
   const progress = Math.max(convert.uploadProgress, specialized.uploadProgress, transcribe.uploadProgress);
 
-  // Job events in the hooks read the page's tool slug from the SDK context: point it at this
-  // card's tool while the job runs, then put the page's own slug back.
-  React.useEffect(() => {
-    if (!running || !(done || failed)) return;
-    if (previousSlug.current !== undefined) setContext({ tool_slug: previousSlug.current });
+  // The start hooks read the page's tool slug from the SDK context (job_started, markJobStarted):
+  // point it at this card's tool while the job runs, then put the page's own slug back — but
+  // only if the context still holds the card's slug. A visitor who navigated to another tool
+  // meanwhile has that page's slug in the context now, and restoring ours would overwrite it.
+  const restoreSlug = React.useCallback(() => {
+    if (previousSlug.current === undefined) return;
+    if (getToolSlug() === p.tool) setContext({ tool_slug: previousSlug.current });
     previousSlug.current = undefined;
-  }, [running, done, failed]);
-  React.useEffect(
-    () => () => {
-      if (previousSlug.current !== undefined) setContext({ tool_slug: previousSlug.current });
-    },
-    [],
-  );
+  }, [p.tool]);
+  React.useEffect(() => {
+    if (running && (done || failed)) restoreSlug();
+  }, [running, done, failed, restoreSlug]);
+  React.useEffect(() => () => restoreSlug(), [restoreSlug]);
 
   const start = () => {
     if (!plan || !file || block) return;

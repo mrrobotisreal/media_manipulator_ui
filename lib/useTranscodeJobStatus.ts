@@ -6,6 +6,7 @@ import { authedFetch } from '@/lib/auth/authedFetch';
 import { jobEventsUrl } from '@/lib/results/inline';
 import type { TranscodeJobStage, TranscodeProbeResponse } from './transcodeTypes';
 import { publishQuotaRefund } from '@/lib/auth/quotaBus';
+import { reportJobTerminal } from '@/lib/analytics/jobTerminal';
 
 // TranscodeJob is the polled / streamed view of /api/job/:jobId for transcode
 // jobs. It extends the generic ConversionJob shape with the extra fields the
@@ -95,6 +96,10 @@ const useTranscodeJobStatus = (jobId: string | null): UseTranscodeJobStatusRetur
       }
       setIsPending(false);
       if (TERMINAL_STATES.has(snapshot.status)) {
+        // job_completed / job_failed for the restoration, scan and transcode jobs, once per
+        // job id per page load (the start hooks emit job_started). The id comes from the
+        // hook's argument when a snapshot omits it.
+        reportJobTerminal({ ...snapshot, id: snapshot.id || jobId });
         stopPolling();
         closeSSE();
       }

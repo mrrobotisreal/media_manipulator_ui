@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { analytics, EVENTS, voiceSecondsBucket } from '@/lib/analytics';
+import { analytics, EVENTS, getToolSlug, markJobStarted, safeFileExtension, voiceSecondsBucket } from '@/lib/analytics';
 import type {
   VoiceCreatedKindProp,
   VoiceCreatedProps,
@@ -78,4 +78,33 @@ export function useVoiceGenerated(
     if (!job || !completed) return;
     trackVoiceGenerated(job.id, { tool: meta.tool, resultSeconds: job.resultSeconds, language: meta.language, source: meta.source });
   }, [job, completed, meta.tool, meta.language, meta.source]);
+}
+
+/**
+ * job_started for a voices job, once the API answered 202 (speak, speak with a preset,
+ * convert, shift). The completion side is the generic poller (useGetJobStatus via
+ * VoiceJobResult), so without this start the funnel showed more completions than starts and
+ * no duration. `markJobStarted` records the start under the page's tool slug for duration_ms.
+ * The props are the catalog's job_started fields only: the delivered format and, for
+ * convert/shift, the extension of the recording; never the text, a voice name or a file name.
+ * The voice kind (tts / convert / shift) has no job_started field and is deliberately NOT put in
+ * `options_hash` (that dimension counts option sets); the tool slug and voice_generated.kind
+ * carry it. Never throws.
+ */
+export function trackVoiceJobStarted(start: { jobId: string; tool: string }, sourceFile?: File | null): void {
+  try {
+    if (!start?.jobId) return;
+    markJobStarted(start.jobId, getToolSlug(), 'audio');
+    analytics.track(
+      EVENTS.JOB_STARTED,
+      {
+        job_id: start.jobId,
+        target_format: 'mp3',
+        ...(sourceFile ? { source_format: safeFileExtension(sourceFile.name) } : {}),
+      },
+      { job_id: start.jobId, media_kind: 'audio', feature: 'voices' },
+    );
+  } catch {
+    /* analytics must never break the voices flow */
+  }
 }

@@ -25,9 +25,8 @@ vi.mock('@/lib/analytics', async () => {
   return { ...actual, analytics: { track: vi.fn() }, useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'x', setMediaKind: () => undefined }) };
 });
 const SRT = '1\n00:00:01,000 --> 00:00:02,000\nCaption one\n\n2\n00:00:03,000 --> 00:00:04,000\nCaption two\n';
-vi.mock('@/lib/useDownloadFile', () => ({
-  default: () => ({ downloadFile: async () => new Blob([SRT]) }),
-}));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob([SRT]) }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 vi.mock('@/lib/useTranscribeResult', () => ({
   useTranscribeResult: () => ({

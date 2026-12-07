@@ -3,11 +3,11 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import en from '@/i18n/locales/en-us/interface/components.json';
 import { describe as describeResult } from '@/lib/results/describe';
 import { resetResultBlobCache } from '@/lib/results/useResultBlob';
-import { resetDownloadStatusesForTests } from '@/lib/results/downloadController';
+import { downloadResult, resetDownloadStatusesForTests } from '@/lib/results/downloadController';
 import { resetMp3StatusesForTests } from '@/lib/results/mp3Download';
 import { ResultPanel, resetPreviewedForTests } from './result-panel';
 
-const h = vi.hoisted(() => ({ authedFetch: vi.fn(), downloadFile: vi.fn(), track: vi.fn() }));
+const h = vi.hoisted(() => ({ authedFetch: vi.fn(), fetchPreview: vi.fn(), track: vi.fn() }));
 
 vi.mock('@/i18n/useLocalization', () => ({
   useLocalization: () => ({
@@ -30,7 +30,8 @@ vi.mock('@/lib/analytics', async () => {
   };
 });
 vi.mock('@/lib/auth/authedFetch', () => ({ authedFetch: h.authedFetch }));
-vi.mock('@/lib/useDownloadFile', () => ({ default: () => ({ downloadFile: h.downloadFile }) }));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: h.fetchPreview }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 
 // An 880 MB WAV that the panel never loads into memory (unknown viewer: no blob).
@@ -55,7 +56,7 @@ describe('ResultPanel download feedback (MM80)', () => {
     });
     Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:x'), revokeObjectURL: vi.fn() });
     h.authedFetch.mockReset();
-    h.downloadFile.mockReset();
+    h.fetchPreview.mockReset();
     h.track.mockReset();
   });
   afterEach(() => {
@@ -84,7 +85,7 @@ describe('ResultPanel download feedback (MM80)', () => {
     expect(clicks).toHaveLength(1);
     expect(clicks[0]).toMatch(/\/download\/job-big\?token=v1\.t$/);
     // No in-memory fetch of the result, ever.
-    expect(h.downloadFile).not.toHaveBeenCalled();
+    expect(h.fetchPreview).not.toHaveBeenCalled();
     expect(h.authedFetch.mock.calls[0][0]).toMatch(/\/download\/job-big\/link$/);
   });
 
@@ -99,6 +100,41 @@ describe('ResultPanel download feedback (MM80)', () => {
     await act(async () => undefined);
     expect(h.authedFetch).toHaveBeenCalledTimes(1);
     expect(clicks).toHaveLength(1);
+  });
+
+  it('a click skipped by the download guard is not tracked as result_download_clicked', async () => {
+    h.authedFetch.mockResolvedValue(okLink());
+    render(<ResultPanel descriptor={descriptor} />);
+    const button = screen.getByRole('button', { name: /^Download$/ });
+    fireEvent.click(button);
+    await screen.findByTestId('download-status');
+    fireEvent.click(screen.getByRole('button', { name: /^Download$/ }));
+    await act(async () => undefined);
+    const names = h.track.mock.calls.map((c) => c[0]);
+    expect(names.filter((n) => n === 'result_download_clicked')).toHaveLength(1);
+    expect(names.filter((n) => n === 'download_started')).toHaveLength(1);
+  });
+
+  it('a custom onDownload bypasses the controller, so its guard never suppresses the click event', async () => {
+    // The shared controller has just started a download of this job (guard window open).
+    await downloadResult({ jobId: 'job-big', fileName: 'x.png', cachedBlob: new Blob(['x']), track: vi.fn() });
+    const onDownload = vi.fn();
+    render(<ResultPanel descriptor={descriptor} onDownload={onDownload} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Download$/ }));
+    await act(async () => undefined);
+    expect(onDownload).toHaveBeenCalledTimes(1);
+    expect(h.track.mock.calls.map((c) => c[0]).filter((n) => n === 'result_download_clicked')).toHaveLength(1);
+  });
+
+  it('viewing a result loads its bytes without any download event', async () => {
+    const image = describeResult({ job: { id: 'job-img', resultFileName: 'photo_converted.png', resultSizeBytes: 3 }, mode: 'convert' });
+    h.fetchPreview.mockResolvedValue(new Blob(['png'], { type: 'image/png' }));
+    render(<ResultPanel descriptor={image} />);
+    await waitFor(() => expect(h.fetchPreview).toHaveBeenCalledWith('job-img'));
+    await act(async () => undefined);
+    const names = h.track.mock.calls.map((c) => c[0]);
+    expect(names.some((n) => String(n).startsWith('download_'))).toBe(false);
+    expect(h.authedFetch).not.toHaveBeenCalled();
   });
 
   it('a failure shows an inline error, the no-recharge note and a working "Try again"', async () => {
@@ -137,8 +173,8 @@ describe('ResultPanel Download as MP3 (MM81)', () => {
     Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:x'), revokeObjectURL: vi.fn() });
     h.authedFetch.mockReset();
     // The audio viewer may ask for the bytes; keep that fetch pending (never resolved here).
-    h.downloadFile.mockReset();
-    h.downloadFile.mockReturnValue(new Promise(() => undefined));
+    h.fetchPreview.mockReset();
+    h.fetchPreview.mockReturnValue(new Promise(() => undefined));
   });
   afterEach(() => {
     cleanup();

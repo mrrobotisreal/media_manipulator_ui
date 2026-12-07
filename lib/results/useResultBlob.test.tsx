@@ -2,9 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { peekResultBlob, resetResultBlobCache, useResultBlob, type ResultBlobState } from './useResultBlob';
 
-vi.mock('@/lib/useDownloadFile', () => ({
-  default: () => ({ downloadFile: async () => new Blob(['x']) }),
-}));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob(['x']) }));
 
 const descriptor = { jobId: 'job-a', kind: 'image' as const, mimeFromServer: false };
 

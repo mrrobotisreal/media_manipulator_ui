@@ -35,6 +35,8 @@ export class EngagementTracker {
   private detachers: Array<() => void> = [];
   private firedMilestones = new Set<number>();
   private onMilestone: (pct: 25 | 50 | 75 | 100) => void;
+  /** Whether a leave reading has been taken (only a REPEAT leave can be skipped as empty). */
+  private leaveTaken = false;
 
   /** How recently an interaction has to have happened for the visitor to count as active. */
   private static readonly INTERACTION_WINDOW_MS = 5_000;
@@ -108,6 +110,7 @@ export class EngagementTracker {
     }
   }
 
+  /** Cumulative totals since start(), without resetting (article-scoped readers use this). */
   snapshot(): { active_ms: number; visible_ms: number; duration_ms: number; max_scroll_pct: number } {
     return {
       active_ms: this.activeMs,
@@ -115,6 +118,51 @@ export class EngagementTracker {
       duration_ms: Date.now() - this.startedAt,
       max_scroll_pct: this.maxScrollPct,
     };
+  }
+
+  /**
+   * The `page_leave` reading: the time accumulated since the PREVIOUS leave of this page (or
+   * since the page started), then the accumulators restart.
+   *
+   * A page can be "left" many times without ending — every tab switch fires a hidden leave, and
+   * a tab close fires hidden THEN pagehide. The store SUMS page_leave.active_ms into
+   * sessions.active_ms and the page rollup sums / takes percentiles of it, so each leave must
+   * carry only its own slice; cumulative snapshots counted the same seconds once per leave.
+   *
+   *   active_ms / visible_ms  accumulated since the previous leave
+   *   duration_ms             wall-clock ms since the previous leave (or the page start)
+   *   max_scroll_pct          the deepest scroll on the page so far (a high-water mark, not a
+   *                           slice: it is not summed downstream, and a hidden-then-shown tab
+   *                           has not un-read what it scrolled past)
+   *
+   *   slice                   always true, so the analytics service can tell these slice
+   *                           leaves from legacy cumulative ones
+   *
+   * The first leave is always returned. A REPEAT leave returns null when the page was not seen
+   * since the previous one (visible_ms under a second, no active time), however long the wall
+   * clock ran — the pagehide after a hidden leave, even a tab hidden for minutes then closed —
+   * so the caller sends no empty duplicate.
+   */
+  takeLeave(now: number = Date.now()): {
+    active_ms: number;
+    visible_ms: number;
+    duration_ms: number;
+    max_scroll_pct: number;
+    slice: true;
+  } | null {
+    const reading = {
+      active_ms: this.activeMs,
+      visible_ms: this.visibleMs,
+      duration_ms: Math.max(0, now - this.startedAt),
+      max_scroll_pct: this.maxScrollPct,
+      slice: true as const,
+    };
+    const empty = this.leaveTaken && reading.visible_ms < 1000 && reading.active_ms === 0;
+    this.activeMs = 0;
+    this.visibleMs = 0;
+    this.startedAt = now;
+    this.leaveTaken = true;
+    return empty ? null : reading;
   }
 
   stop(): void {

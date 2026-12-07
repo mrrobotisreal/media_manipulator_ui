@@ -22,10 +22,9 @@ import {
 import { PHOTO_FORMATS, type PhotoDoc } from '@/lib/photo/photoTypes';
 import { vectorBytesBucket, vectorMsBucket } from '@/lib/analytics/buckets';
 import { EVENTS } from '@/lib/analytics/events';
-import { authedFetch } from '@/lib/auth/authedFetch';
 import type { TiersResponse } from '@/lib/auth/accountApi';
 import { defaultBatchDeps } from '@/lib/photo/batch';
-import { PHOTO_DEFAULT_SLUG, exportStartedProps, failReason, photoCountHeaders, photoTierProp, photoTracker, setPhotoBatchContext, type PhotoTracker } from '@/lib/photo/analytics';
+import { PHOTO_DEFAULT_SLUG, exportStartedProps, failReason, photoTierProp, photoTracker, setPhotoBatchContext, trackPhotoJobStarted, type PhotoTracker } from '@/lib/photo/analytics';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { ReviewToolContext } from '@/lib/reviews/toolContext';
 import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
@@ -95,19 +94,10 @@ export function ExportDialog(props: ExportDialogProps) {
   React.useEffect(() => {
     if (!open) gatedSent.current.clear();
   }, [open]);
-  // Identity for the API's server_photo_export_counted (the visitor id rides only with analytics consent).
-  const countingFetch = React.useCallback(
-    (url: string, init?: RequestInit) => authedFetch(url, { ...init, headers: { ...((init?.headers as Record<string, string> | undefined) ?? {}), ...photoCountHeaders() } }),
-    [],
-  );
-  const defaultExporters = React.useMemo(
-    () => ({
-      project: (id: string, d: PhotoDoc, o: Parameters<typeof exportProject>[2]) => exportProject(id, d, o, countingFetch),
-      stateless: (b: Blob, n: string, d: PhotoDoc, o: Parameters<typeof exportProject>[2]) => exportStateless(b, n, d, o, countingFetch),
-    }),
-    [countingFetch],
-  );
-  const defaultBatch = React.useMemo(() => batchDeps ?? defaultBatchDeps(countingFetch), [batchDeps, countingFetch]);
+  // Identity for the API's server_photo_export_counted: authedFetch (the exporters' default)
+  // attaches X-MM-Visitor-ID with analytics consent, so no per-surface header is needed.
+  const defaultExporters = React.useMemo(() => ({ project: exportProject, stateless: exportStateless }), []);
+  const defaultBatch = React.useMemo(() => batchDeps ?? defaultBatchDeps(), [batchDeps]);
   const sendGated = (reason: 'megapixels' | 'batch' | 'projects', cta: PhotoCta, key: string) => {
     if (gatedSent.current.has(key)) return;
     gatedSent.current.add(key);
@@ -148,6 +138,7 @@ export function ExportDialog(props: ExportDialogProps) {
     t0.current = Date.now();
     try {
       const jobId = signedIn && projectId ? await api.project(projectId, doc, opts) : await api.stateless((file as NonNullable<typeof file>).blob, (file as NonNullable<typeof file>).name, doc, opts);
+      trackPhotoJobStarted(jobId, format);
       setJob({ id: jobId, status: 'processing', originalFile: originalFile ?? new File([], 'photo'), progress: 0 });
       setPhase('running');
     } catch (e) {

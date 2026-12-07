@@ -24,8 +24,9 @@ vi.mock('@/lib/analytics', async () => {
   const actual = await vi.importActual<typeof import('@/lib/analytics')>('@/lib/analytics');
   return { ...actual, analytics: { track: vi.fn() }, useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'x', setMediaKind: () => undefined }) };
 });
-const downloadFile = vi.fn();
-vi.mock('@/lib/useDownloadFile', () => ({ default: () => ({ downloadFile }) }));
+const fetchPreview = vi.fn();
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: (id: string) => fetchPreview(id) }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 
 const hlsState = vi.hoisted(() => ({
@@ -82,7 +83,7 @@ describe('StreamViewer', () => {
     describeResult({ job: { id, resultFileName: 'hls-package.tar.gz', resultSizeBytes: 5000 }, task: 'transcode_to_hls', mode: 'transcode', probe: withProbe ? probe : undefined });
 
   it('hls: levels populate the rung selector; selecting a rung sets currentLevel; callback fires', async () => {
-    downloadFile.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }, { path: 'pkg/hls/720p/index.m3u8', data: '#EXTM3U\n' }]));
+    fetchPreview.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }, { path: 'pkg/hls/720p/index.m3u8', data: '#EXTM3U\n' }]));
     const onRungSelect = vi.fn();
     const { Viewer } = { Viewer: (await import('./stream-viewer')).StreamViewer };
     const d = hlsDescriptor('s1');
@@ -101,14 +102,14 @@ describe('StreamViewer', () => {
   });
 
   it('transcode-to-hls through ResultPanel renders the stream viewer', async () => {
-    downloadFile.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }]));
+    fetchPreview.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }]));
     render(<ResultPanel descriptor={hlsDescriptor('s2')} />);
     expect(await screen.findByTestId('stream-viewer')).toBeTruthy();
     expect(dashImported.count).toBe(0);
   });
 
   it('a fatal hls error shows the transcode report', async () => {
-    downloadFile.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }]));
+    fetchPreview.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }]));
     render(<ResultPanel descriptor={hlsDescriptor('s3')} />);
     await waitFor(() => expect(hlsState.instance).not.toBeNull());
     act(() => hlsState.instance!.handlers['hlsError']('hlsError', { fatal: true }));
@@ -117,7 +118,7 @@ describe('StreamViewer', () => {
   });
 
   it('a non-fatal hls error keeps playing', async () => {
-    downloadFile.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }]));
+    fetchPreview.mockResolvedValue(bundle('h', [{ path: 'pkg/hls/master.m3u8', data: '#EXTM3U\n' }]));
     render(<ResultPanel descriptor={hlsDescriptor('s4')} />);
     await waitFor(() => expect(hlsState.instance).not.toBeNull());
     act(() => hlsState.instance!.handlers['hlsError']('hlsError', { fatal: false }));
@@ -128,12 +129,12 @@ describe('StreamViewer', () => {
     const d = describeResult({ job: { id: 's5', resultFileName: 'hls-package.tar.gz', resultSizeBytes: 300 * 1024 * 1024 + 1 }, task: 'transcode_to_hls', mode: 'transcode', probe });
     render(<ResultPanel descriptor={d} />);
     expect(await screen.findByTestId('stream-report')).toBeTruthy();
-    expect(downloadFile).not.toHaveBeenCalled();
+    expect(fetchPreview).not.toHaveBeenCalled();
   });
 
   it('dash: imports dashjs; an AV1 manifest without decoder support shows the report', async () => {
     const mpd = '<MPD><Representation codecs="av01.0.05M.08"/></MPD>';
-    downloadFile.mockResolvedValue(bundle('d', [{ path: 'pkg/dash/manifest.mpd', data: mpd }]));
+    fetchPreview.mockResolvedValue(bundle('d', [{ path: 'pkg/dash/manifest.mpd', data: mpd }]));
     vi.stubGlobal('MediaSource', { isTypeSupported: () => false });
     const d = describeResult({ job: { id: 's6', resultFileName: 'dash-package.tar.gz', resultSizeBytes: 5000 }, task: 'transcode_to_dash', mode: 'transcode', probe });
     expect(d.kind).toBe('dash');
@@ -144,7 +145,7 @@ describe('StreamViewer', () => {
   });
 
   it('dash: a playable manifest imports dashjs', async () => {
-    downloadFile.mockResolvedValue(bundle('d', [{ path: 'pkg/dash/manifest.mpd', data: '<MPD/>' }]));
+    fetchPreview.mockResolvedValue(bundle('d', [{ path: 'pkg/dash/manifest.mpd', data: '<MPD/>' }]));
     const d = describeResult({ job: { id: 's7', resultFileName: 'dash-package.tar.gz', resultSizeBytes: 5000 }, task: 'transcode_to_dash', mode: 'transcode' });
     render(<ResultPanel descriptor={d} />);
     await screen.findByTestId('stream-viewer');

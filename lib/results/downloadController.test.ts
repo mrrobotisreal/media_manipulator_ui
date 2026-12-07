@@ -18,6 +18,7 @@ import {
   REPEAT_GUARD_MS,
   downloadResult,
   getDownloadStatus,
+  isDownloadGuarded,
   resetDownloadStatusesForTests,
 } from './downloadController';
 
@@ -69,15 +70,41 @@ describe('downloadController', () => {
     expect(getDownloadStatus('job-1')).toMatchObject({ phase: 'started', via: 'link', sizeBytes: 922_710_094 });
   });
 
-  it('link path emits download_started only (the server owns completion)', async () => {
+  it('link path: download_completed (via link) once the signed link is handed to the browser', async () => {
     h.authedFetch.mockResolvedValue(linkResponse().res);
     await downloadResult({ jobId: 'job-1', fileName: 'song.wav', sizeBytes: 10, track: h.track });
-    expect(h.track.mock.calls.map((c) => c[0])).toEqual(['download_started']);
+    expect(h.track.mock.calls.map((c) => c[0])).toEqual(['download_started', 'download_completed']);
     expect(h.track).toHaveBeenCalledWith(
       'download_started',
       { job_id: 'job-1', output_format: 'wav', size_bytes: 10 },
       { job_id: 'job-1' },
     );
+    // The link's own size wins over the descriptor's; duration_ms is request start to hand-off.
+    expect(h.track).toHaveBeenCalledWith(
+      'download_completed',
+      { job_id: 'job-1', output_format: 'wav', size_bytes: 922_710_094, duration_ms: expect.any(Number), via: 'link' },
+      { job_id: 'job-1' },
+    );
+  });
+
+  it('link path omits size_bytes on download_completed when no size is known', async () => {
+    h.authedFetch.mockResolvedValue(
+      linkResponse({ body: { url: LINK, expiresAt: '2026-10-28T12:05:00Z' } }).res,
+    );
+    await downloadResult({ jobId: 'job-1', fileName: 'song.wav', track: h.track });
+    const completed = h.track.mock.calls.find((c) => c[0] === 'download_completed');
+    expect(completed?.[1]).toEqual({ job_id: 'job-1', output_format: 'wav', duration_ms: expect.any(Number), via: 'link' });
+  });
+
+  it('link path: a hand-off that throws is a failure with no download_completed', async () => {
+    h.authedFetch.mockResolvedValue(linkResponse().res);
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    const out = await downloadResult({ jobId: 'job-1', fileName: 'song.wav', track: h.track });
+    expect(out.outcome).toBe('failed');
+    expect(h.track.mock.calls.map((c) => c[0])).toEqual(['download_started', 'download_failed']);
+    expect(getDownloadStatus('job-1').phase).toBe('failed');
   });
 
   it('is "preparing" while the link request is in flight', async () => {
@@ -96,8 +123,33 @@ describe('downloadController', () => {
     expect(out).toEqual({ outcome: 'cache' });
     expect(h.authedFetch).not.toHaveBeenCalled();
     expect(h.save).toHaveBeenCalledWith(cached, 'a.png');
-    expect(h.track.mock.calls.map((c) => c[0])).toEqual(['download_completed']);
+    // Started AND completed: every download counts as started, and this one really finished.
+    expect(h.track.mock.calls.map((c) => c[0])).toEqual(['download_started', 'download_completed']);
+    expect(h.track.mock.calls[0][1]).toEqual({ job_id: 'job-2', output_format: 'png', size_bytes: 3 });
+    // duration_ms is the save's own time, never the job's.
+    expect(h.track.mock.calls[1][1]).toEqual({ job_id: 'job-2', output_format: 'png', size_bytes: 3, duration_ms: expect.any(Number), via: 'memory' });
     expect(getDownloadStatus('job-2')).toMatchObject({ phase: 'started', via: 'cache', sizeBytes: 3 });
+  });
+
+  it('download_started fires once per non-skipped request on both paths, never for a skipped click', async () => {
+    const started = () => h.track.mock.calls.filter((c) => c[0] === 'download_started').length;
+    await downloadResult({ jobId: 'job-c', fileName: 'a.png', cachedBlob: new Blob(['abc']), track: h.track });
+    expect(started()).toBe(1);
+    // A repeat inside the guard window is skipped: no second started.
+    expect(await downloadResult({ jobId: 'job-c', fileName: 'a.png', cachedBlob: new Blob(['abc']), track: h.track })).toEqual({ outcome: 'skipped' });
+    expect(started()).toBe(1);
+    h.authedFetch.mockResolvedValue(linkResponse().res);
+    await downloadResult({ jobId: 'job-l', fileName: 'song.wav', track: h.track });
+    expect(started()).toBe(2);
+    // Both paths complete once each: memory on save, link on hand-off.
+    expect(h.track.mock.calls.filter((c) => c[0] === 'download_completed').map((c) => c[1].via)).toEqual(['memory', 'link']);
+  });
+
+  it('isDownloadGuarded mirrors the skip rule', async () => {
+    expect(isDownloadGuarded('job-g')).toBe(false);
+    await downloadResult({ jobId: 'job-g', fileName: 'a.png', cachedBlob: new Blob(['x']), track: h.track });
+    expect(isDownloadGuarded('job-g')).toBe(true);
+    expect(isDownloadGuarded('job-g', Date.now() + REPEAT_GUARD_MS + 1)).toBe(false);
   });
 
   it('large cached bytes still go through the native download', async () => {

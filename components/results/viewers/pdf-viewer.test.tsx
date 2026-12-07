@@ -20,7 +20,8 @@ vi.mock('@/lib/analytics', async () => {
   const actual = await vi.importActual<typeof import('@/lib/analytics')>('@/lib/analytics');
   return { ...actual, analytics: { track: vi.fn() }, getSessionId: () => 'sid-1', useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'x', setMediaKind: () => undefined }) };
 });
-vi.mock('@/lib/useDownloadFile', () => ({ default: () => ({ downloadFile: async () => new Blob(['%PDF-1.4'], { type: 'application/pdf' }) }) }));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob(['%PDF-1.4'], { type: 'application/pdf' }) }));
 
 describe('PdfViewer', () => {
   beforeEach(() => {

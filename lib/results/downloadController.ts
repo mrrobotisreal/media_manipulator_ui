@@ -24,10 +24,16 @@ import { saveBlobToDisk } from './save';
  * job (the result panel, the home button, a history row) agrees, and a remount cannot start a
  * second parallel download.
  *
- * Analytics: `download_started` fires on click for a link download. The browser owns completion
- * now, so NO client `download_completed` is emitted for it; the API's `server_download_served`
- * is the truth. The from-memory path keeps emitting `download_completed` (the save is genuinely
- * done when it returns), exactly as before. A failed link request emits `download_failed`.
+ * Analytics, so that each event counts every download exactly once:
+ *   - `download_started` fires for EVERY download request that is not skipped by the repeat
+ *     guard, on both paths (from memory and signed link).
+ *   - `download_completed` fires when the file was handed to the visitor's device: saved from
+ *     memory (`via: 'memory'`), or the signed link obtained and opened (`via: 'link'`).
+ *   - On the link path the API's `server_download_served` (emitted when the signed link's first
+ *     byte is served) independently confirms that the bytes actually started flowing.
+ *   - A failed save or link request emits `download_failed`.
+ * `duration_ms` on `download_completed` is the save's own time (memory) or the time from the
+ * request start to the hand-off (link), never the job's duration.
  */
 
 /** Bytes already in memory are saved directly only up to this size. */
@@ -143,10 +149,19 @@ export interface DownloadResultOptions {
   trackOptions?: TrackOptions;
   /** Delivered format for the events; defaults to the save-as name's extension. */
   outputFormat?: string;
-  /** Home's legacy: the from-memory `download_completed` carries the job's duration. */
-  includeJobDuration?: boolean;
   /** After a download was handed to the browser (the upgrade nudge). */
   onDownloaded?: () => void;
+}
+
+/**
+ * Whether a download click for this job would be ignored right now: one is still preparing, or
+ * one started less than REPEAT_GUARD_MS ago. Exported so a surface can skip its own click event
+ * (`result_download_clicked`) for exactly the clicks `downloadResult` skips.
+ */
+export function isDownloadGuarded(jobId: string, now: number = Date.now()): boolean {
+  const current = getDownloadStatus(jobId);
+  if (current.phase === 'preparing') return true;
+  return current.phase === 'started' && now - current.at < REPEAT_GUARD_MS;
 }
 
 export type DownloadOutcome =
@@ -161,12 +176,20 @@ export async function downloadResult(options: DownloadResultOptions): Promise<Do
   const trackOptions: TrackOptions = { job_id: jobId, ...options.trackOptions };
   const outputFormat = options.outputFormat || safeFileExtension(fileName);
 
-  const current = getDownloadStatus(jobId);
   const now = Date.now();
-  if (current.phase === 'preparing') return { outcome: 'skipped' };
-  if (current.phase === 'started' && now - current.at < REPEAT_GUARD_MS) return { outcome: 'skipped' };
+  if (isDownloadGuarded(jobId, now)) return { outcome: 'skipped' };
 
-  if (cachedBlob && cachedBlob.size <= CACHED_SAVE_MAX_BYTES) {
+  const cached = !!cachedBlob && cachedBlob.size <= CACHED_SAVE_MAX_BYTES;
+  const knownSize = cached && cachedBlob ? cachedBlob.size : options.sizeBytes ?? cachedBlob?.size;
+  // Every download request that passed the guard counts as started, whichever path it takes.
+  track(
+    EVENTS.DOWNLOAD_STARTED,
+    { job_id: jobId, output_format: outputFormat, ...(knownSize !== undefined ? { size_bytes: knownSize } : {}) },
+    trackOptions,
+  );
+
+  if (cached && cachedBlob) {
+    const savedAt = Date.now();
     try {
       saveBlobToDisk(cachedBlob, fileName);
     } catch (error) {
@@ -185,29 +208,22 @@ export async function downloadResult(options: DownloadResultOptions): Promise<Do
         job_id: jobId,
         output_format: outputFormat,
         size_bytes: cachedBlob.size,
-        ...(options.includeJobDuration ? { duration_ms: takeJobDuration(jobId) } : {}),
+        duration_ms: Date.now() - savedAt,
+        via: 'memory',
       },
       trackOptions,
     );
+    // The job's life in the UI ends here; drop its timing entry rather than leave it to the sweeper.
+    takeJobDuration(jobId);
     onDownloaded?.();
     return { outcome: 'cache' };
   }
 
-  const knownSize = options.sizeBytes ?? cachedBlob?.size;
   setStatus(jobId, { phase: 'preparing', at: now, sizeBytes: knownSize, via: 'link' });
-  track(
-    EVENTS.DOWNLOAD_STARTED,
-    { job_id: jobId, output_format: outputFormat, ...(knownSize !== undefined ? { size_bytes: knownSize } : {}) },
-    trackOptions,
-  );
+  let link: DownloadLink;
   try {
-    const link = await requestDownloadLink(jobId, fileName);
+    link = await requestDownloadLink(jobId, fileName);
     startNativeDownload(link.url, link.fileName || fileName);
-    setStatus(jobId, { phase: 'started', at: Date.now(), sizeBytes: link.sizeBytes ?? knownSize, via: 'link' });
-    // The job's life in the UI ends here (the old fetch path consumed it on completion).
-    takeJobDuration(jobId);
-    onDownloaded?.();
-    return { outcome: 'link' };
   } catch (error) {
     const status = (error as { status?: number } | null)?.status;
     setStatus(jobId, { phase: 'failed', at: Date.now(), sizeBytes: knownSize, via: 'link', errorStatus: status });
@@ -222,4 +238,22 @@ export async function downloadResult(options: DownloadResultOptions): Promise<Do
     );
     return { outcome: 'failed', error };
   }
+  // The signed link was obtained and handed to the browser: the file is on its way to the device.
+  const linkSize = link.sizeBytes ?? knownSize;
+  setStatus(jobId, { phase: 'started', at: Date.now(), sizeBytes: linkSize, via: 'link' });
+  track(
+    EVENTS.DOWNLOAD_COMPLETED,
+    {
+      job_id: jobId,
+      output_format: outputFormat,
+      ...(linkSize !== undefined ? { size_bytes: linkSize } : {}),
+      duration_ms: Date.now() - now,
+      via: 'link',
+    },
+    trackOptions,
+  );
+  // The job's life in the UI ends here (the old fetch path consumed it on completion).
+  takeJobDuration(jobId);
+  onDownloaded?.();
+  return { outcome: 'link' };
 }

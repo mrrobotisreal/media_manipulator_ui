@@ -28,6 +28,7 @@ import { localHistory } from '@/lib/history/localHistory';
 import { makeThumbnail, thumbnailable } from '@/lib/history/thumbnail';
 import { useResultBlob } from '@/lib/results/useResultBlob';
 import { useResultDownload } from '@/lib/results/useResultDownload';
+import { isDownloadGuarded } from '@/lib/results/downloadController';
 import { cn } from '@/lib/utils';
 import { compareFor, readCompareMode, writeCompareMode, type CompareMode as CompareViewMode } from './compare';
 import { resetResultAnalyticsForTests, useResultAnalytics, type ResultSurface } from './result-analytics';
@@ -390,7 +391,12 @@ function ResultPanelBody({
   });
   const { onDownload: trackDownloadClick } = analytics;
   const handleDownload = useCallback(() => {
-    if (!readOnly) trackDownloadClick();
+    // The click is reported only when the download will actually run: a repeat click that the
+    // shared controller's guard ignores (preparing, or just started) is not a second click-through.
+    // The guard applies only when the click goes through that controller: a custom onDownload and
+    // a shared result's public link bypass it, so its state says nothing about them.
+    const guarded = !onDownload && !descriptor.sourceUrl && isDownloadGuarded(descriptor.jobId);
+    if (!readOnly && !guarded) trackDownloadClick();
     if (onDownload) return void Promise.resolve(onDownload());
     // MM32: a shared result downloads from its public attachment URL, not the owner route.
     if (descriptor.sourceUrl) {
@@ -403,7 +409,7 @@ function ResultPanelBody({
       return;
     }
     return void download();
-  }, [descriptor.downloadUrl, descriptor.sourceUrl, download, onDownload, readOnly, trackDownloadClick]);
+  }, [descriptor.downloadUrl, descriptor.jobId, descriptor.sourceUrl, download, onDownload, readOnly, trackDownloadClick]);
 
   // MM32 share: only the owner's panel, only for kinds the API will accept.
   const shareable = !readOnly && !descriptor.sourceUrl && isShareable(descriptor.kind, toolSlug);

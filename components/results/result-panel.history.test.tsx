@@ -26,9 +26,8 @@ vi.mock('@/lib/analytics', async () => {
     useToolAnalytics: () => ({ track: vi.fn(), toolSlug: 'compress-image', setMediaKind: () => undefined }),
   };
 });
-vi.mock('@/lib/useDownloadFile', () => ({
-  default: () => ({ downloadFile: async () => new Blob(['bytes']) }),
-}));
+// Previews load through the tracking-free inline route (never the download hook).
+vi.mock('@/lib/results/previewFetch', () => ({ fetchResultPreview: async () => new Blob(['bytes']) }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: vi.fn() }));
 vi.mock('@/components/metadata/metadata-strip', () => ({ MetadataStrip: () => null }));
 
