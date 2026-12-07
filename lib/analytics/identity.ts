@@ -201,10 +201,12 @@ export function getTabId(): string {
 
 /**
  * Self-exclusion flag. Set `localStorage['mm.a.optout'] = '1'` in a browser console
- * to keep your own traffic out of aggregates.
+ * to keep your own traffic out of aggregates (remove the key to count again). Per
+ * browser profile and per site origin.
  *
- * The events are still sent and stored, flagged `is_self=true` server-side, rather
- * than dropped. That way "is my instrumentation working?" stays answerable from the
+ * The SDK sends `self_excluded: true` on every batch while it is set, and the
+ * analytics service stores those events flagged `is_self=true` rather than dropping
+ * them. That way "is my instrumentation working?" stays answerable from the
  * database — which is the question you are asking while you have this flag set.
  */
 export function isSelfExcluded(): boolean {
