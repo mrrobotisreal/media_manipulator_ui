@@ -22,6 +22,10 @@ import { cn } from '@/lib/utils';
  *  - The flood and slide use --ease-instrument and run regardless of reduced motion: the
  *    root carries `.mm-motion-always` (Mitch, 2026-11-28).
  *  - The duplicate hover label is aria-hidden, so the accessible name is said once.
+ *  - MM206: when the label is plain text, the hover copy is drawn by CSS (`::before` with
+ *    `content: attr(data-label)`), so the page's text holds the label once. A crawler that
+ *    reads the DOM's text used to read "Browse TutorialsBrowse Tutorials". Same element, same
+ *    classes, same motion. A label that is not plain text (an element) keeps the second copy.
  *  - Keyboard: :focus-visible gets the same flood as hover.
  *
  * Two elements, one look: `InteractiveHoverButton` is a <button>, `InteractiveHoverLink` a
@@ -50,7 +54,13 @@ function rootClass(tone: Tone, className?: string, grouped = false) {
   );
 }
 
+/** A label CSS can repeat from an attribute: a string or a number, nothing that renders markup. */
+function plainLabel(children: React.ReactNode): string | null {
+  return typeof children === 'string' || typeof children === 'number' ? String(children) : null;
+}
+
 function HoverContent({ tone, children }: { tone: Tone; children: React.ReactNode }) {
+  const plain = plainLabel(children);
   return (
     <>
       <span className="flex min-w-0 items-center justify-center gap-2">
@@ -69,7 +79,12 @@ function HoverContent({ tone, children }: { tone: Tone; children: React.ReactNod
         aria-hidden="true"
         className="absolute inset-0 z-10 flex translate-x-12 items-center justify-center gap-2 text-primary-foreground opacity-0 transition-all duration-300 ease-[var(--ease-instrument)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-disabled:hidden"
       >
-        <span className="truncate">{children}</span>
+        {plain !== null ? (
+          // Generated content is not part of the page's text, so the label is in it once.
+          <span data-label={plain} className="truncate before:content-[attr(data-label)]" />
+        ) : (
+          <span className="truncate">{children}</span>
+        )}
         <ArrowRight className="size-4 shrink-0" />
       </span>
     </>

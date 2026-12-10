@@ -734,6 +734,7 @@
   "status": {
     "title": "Service status",
     "intro": "Live status of the Media Manipulator service. Updates every 10 seconds.",
+    "noScript": "This page checks the service from your browser, so it needs JavaScript. Turn JavaScript on to see the live status.",
     "operational": "Operational",
     "degraded": "Degraded",
     "down": "Down",

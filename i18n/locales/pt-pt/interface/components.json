@@ -734,6 +734,7 @@
   "status": {
     "title": "Estado do serviço",
     "intro": "Estado em tempo real do serviço Media Manipulator. Atualiza a cada 10 segundos.",
+    "noScript": "Esta página verifica o serviço a partir do seu navegador, por isso precisa de JavaScript. Ative o JavaScript para ver o estado em tempo real.",
     "operational": "Operacional",
     "degraded": "Degradado",
     "down": "Indisponível",
