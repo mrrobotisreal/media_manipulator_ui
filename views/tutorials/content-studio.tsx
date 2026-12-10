@@ -103,6 +103,9 @@ const ContentStudioTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
               <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.captions.title`)}</h2>
               <p className="mb-4">{t(`${K}.captions.body`)}</p>
 
+              <h3 className="text-xl font-semibold mb-2 text-card-foreground">{t(`${K}.editByText.title`)}</h3>
+              <p className="mb-4">{t(`${K}.editByText.body`)}</p>
+
               <h2 className="text-2xl font-semibold mb-3 text-card-foreground">{t(`${K}.export.title`)}</h2>
               <p className="mb-4">{t(`${K}.export.body`)}</p>
 
