@@ -22,6 +22,7 @@ import {
 import { useLocalization } from '@/i18n/useLocalization';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
+import { useRecorderHandoff } from '@/lib/recorder/useRecorderHandoff';
 
 /**
  * SpecializedToolShell renders the common upload → progress → download UX
@@ -105,7 +106,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
   // tool_slug and media_kind arrive from the ToolAnalyticsProvider that tool-landing-page
   // wraps around the panel — this shell is shared by ten different tools and must not
   // guess which one it is rendering inside.
-  const { track: trackTool, setMediaKind } = useToolAnalytics();
+  const { track: trackTool, setMediaKind, toolSlug } = useToolAnalytics();
   const [selectedFile, setSelectedFile] = useState<File | null>(initialFile ?? null);
   const hostOwnsFile = Boolean(initialFile);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -124,7 +125,7 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [jobStatusData]);
 
-  const onFileChosen = (file: File) => {
+  const onFileChosen = (file: File, source?: 'recorder') => {
     setSelectedFile(file);
     setConversionJob(null);
 
@@ -138,8 +139,13 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
     trackFileChoice(trackTool, file, fileKind, {
       unsupported: fileKind === 'unknown',
       limitBytes: auth?.limits?.maxFileBytes,
+      ...(source ? { source } : {}),
     });
   };
+
+  // MM203: a recording sent here from /tools/recorder (`?handoff=recorder`) is chosen like a
+  // picked file. Not when a host surface already owns the file.
+  useRecorderHandoff(toolSlug, (file) => onFileChosen(file, 'recorder'), !hostOwnsFile);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

@@ -4,6 +4,7 @@
     "badge": "Novo",
     "tagline": "Edite, sobreponha e misture vídeo e áudio numa linha temporal multipista e depois exporte, diretamente no seu navegador.",
     "backToTools": "Voltar às ferramentas",
+    "recordingWaiting": "A sua gravação ({{name}}) está pronta. Crie um projeto ou abra um recente, e será adicionada aos ficheiros multimédia desse projeto.",
     "slots": {
       "mediaBin": {
         "title": "Multimédia"
@@ -113,7 +114,11 @@
       "rebuildAll": "Reconstruir",
       "rebuildAllTitle": "Reconstruir pré-visualizações antigas?",
       "rebuildAllBody": "O Darkroom volta a codificar a pré-visualização de {{count}} clipe(s) a partir dos ficheiros originais, alguns de cada vez. Pode continuar a editar; cada clipe muda para a nova pré-visualização quando estiver pronta. A sua edição e a exportação não são afetadas.",
-      "rebuildAllConfirm": "Reconstruir pré-visualizações"
+      "rebuildAllConfirm": "Reconstruir pré-visualizações",
+      "record": "Gravar",
+      "recordScreen": "Gravar ecrã",
+      "recordCamera": "Gravar câmara",
+      "recordMicrophone": "Gravar narração (microfone)"
     },
     "preview": {
       "empty": "Adicione um clipe para pré-visualizar a sua edição",

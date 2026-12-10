@@ -4,6 +4,7 @@
     "badge": "Novità",
     "tagline": "Monta, sovrapponi e mixa video e audio su una timeline multitraccia, poi esporta, direttamente nel browser.",
     "backToTools": "Torna agli strumenti",
+    "recordingWaiting": "La tua registrazione ({{name}}) è pronta. Crea un progetto o aprine uno recente e verrà aggiunta ai media di quel progetto.",
     "slots": {
       "mediaBin": {
         "title": "Media"
@@ -113,7 +114,11 @@
       "rebuildAll": "Ricostruisci",
       "rebuildAllTitle": "Ricostruire le anteprime vecchie?",
       "rebuildAllBody": "Darkroom ricodifica l'anteprima di {{count}} clip dai file originali, poche alla volta. Puoi continuare a montare; ogni clip passa alla nuova anteprima appena è pronta. Montaggio ed esportazione non vengono toccati.",
-      "rebuildAllConfirm": "Ricostruisci anteprime"
+      "rebuildAllConfirm": "Ricostruisci anteprime",
+      "record": "Registra",
+      "recordScreen": "Registra lo schermo",
+      "recordCamera": "Registra la fotocamera",
+      "recordMicrophone": "Registra voce fuori campo (microfono)"
     },
     "preview": {
       "empty": "Aggiungi una clip per vedere l'anteprima del montaggio",
