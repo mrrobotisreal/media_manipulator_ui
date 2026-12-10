@@ -45,7 +45,7 @@
       "appleSuccess": "Đăng nhập bằng Apple thành công."
     },
     "contextual": {
-      "signupTitle": "Bạn đã dùng hết {{limit}} lượt chuyển đổi miễn phí hôm nay",
+      "signupTitle": "Bạn đã dùng hết {{limit}} tác vụ miễn phí hôm nay",
       "signupBody": "Tài khoản miễn phí nâng hạn mức hằng ngày, giữ lịch sử chuyển đổi và lưu dự án Darkroom của bạn.",
       "premiumTitle": "Bạn đã chạm giới hạn {{limit}} của hôm nay",
       "premiumBody": "Premium nâng hạn mức hằng ngày, mở khóa xuất 4K và xử lý ưu tiên, đồng thời loại bỏ quảng cáo.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/tháng",
       "premiumUpgrade": "Nâng cấp lên Premium",
       "comparePlans": "So sánh tất cả các gói",
-      "opsPerDay": "{{count}} thao tác mỗi ngày",
-      "opsPerDayUnlimited": "Không giới hạn thao tác mỗi ngày",
+      "opsPerDay": "{{count}} tác vụ thường mỗi ngày",
+      "opsPerDayUnlimited": "Không giới hạn tác vụ thường mỗi ngày",
       "maxFileSize": "Tệp tối đa {{size}}",
       "maxVideoLength": "Video dài tối đa {{duration}}",
       "maxOutput": "Đầu ra tối đa {{height}}p",
@@ -158,6 +158,7 @@
     "learnMore": "Đọc toàn bộ Chính sách quyền riêng tư"
   },
   "quotaMeter": {
+    "opsLabel": "Tác vụ",
     "aiLabel": "AI",
     "remaining": "Còn {{remaining}} trên {{limit}} hôm nay",
     "atLimit": "Đã đạt giới hạn trong ngày",
@@ -618,8 +619,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium chấp nhận tệp tối đa {{value}}.",
-      "ops": "Premium cho phép {{value}} lượt chuyển đổi mỗi ngày.",
-      "opsUnlimited": "Premium không giới hạn lượt chuyển đổi hằng ngày.",
+      "ops": "Premium cho phép {{value}} tác vụ thường mỗi ngày.",
+      "opsUnlimited": "Premium không giới hạn tác vụ thường hằng ngày.",
       "aiOps": "Premium cho phép {{value}} tác vụ AI mỗi ngày.",
       "aiOpsUnlimited": "Premium không giới hạn tác vụ AI hằng ngày.",
       "exports": "Premium cho phép {{value}} lượt xuất mỗi ngày.",
@@ -635,8 +636,8 @@
     "noHigherPlan": "Không có gói nào nâng giới hạn này cao hơn. Hãy hạ cài đặt xuống để tiếp tục.",
     "proNote": "Nâng cấp sẽ tính phần chênh lệch theo tỷ lệ ngay hôm nay; ngày gia hạn của bạn không đổi.",
     "proChange": {
-      "ops": "Pro cho phép {{value}} lượt chuyển đổi mỗi ngày.",
-      "opsUnlimited": "Pro không giới hạn lượt chuyển đổi hằng ngày.",
+      "ops": "Pro cho phép {{value}} tác vụ thường mỗi ngày.",
+      "opsUnlimited": "Pro không giới hạn tác vụ thường hằng ngày.",
       "aiOps": "Pro cho phép {{value}} tác vụ AI mỗi ngày.",
       "aiOpsUnlimited": "Pro không giới hạn tác vụ AI hằng ngày.",
       "exports": "Pro cho phép {{value}} lượt xuất mỗi ngày.",
@@ -675,8 +676,8 @@
   "quotaChip": {
     "title": "Xem các gói Premium",
     "ops": {
-      "remaining": "Còn {{remaining}} trên {{limit}} lượt chuyển đổi hôm nay",
-      "empty": "Đã dùng hết {{limit}} lượt chuyển đổi hôm nay"
+      "remaining": "Còn {{remaining}} trên {{limit}} tác vụ thường hôm nay",
+      "empty": "Đã dùng hết {{limit}} tác vụ thường hôm nay"
     },
     "ai_ops": {
       "remaining": "Còn {{remaining}} trên {{limit}} tác vụ AI hôm nay",
@@ -781,8 +782,8 @@
     "title": "Tổng quan các gói",
     "current": "Gói của bạn",
     "free": "Miễn phí",
-    "ops": "{{value}} thao tác mỗi ngày",
-    "opsUnlimited": "Không giới hạn thao tác mỗi ngày",
+    "ops": "{{value}} tác vụ thường mỗi ngày",
+    "opsUnlimited": "Không giới hạn tác vụ thường mỗi ngày",
     "aiOps": "{{value}} tác vụ AI mỗi ngày",
     "aiOpsUnlimited": "Không giới hạn tác vụ AI mỗi ngày",
     "fileSize": "Tệp tối đa {{value}}",
