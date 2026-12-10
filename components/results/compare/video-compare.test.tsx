@@ -10,6 +10,7 @@ vi.mock('@/i18n/useLocalization', () => ({
       const text = typeof found === 'string' ? found : key;
       return text.replace(/\{\{(\w+)\}\}/g, (_, k: string) => opts?.[k] ?? '');
     },
+    formatFileSize: (n: number) => `${n} B`,
   }),
 }));
 
@@ -140,5 +141,15 @@ describe('VideoCompare / useSyncedVideos', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Original' }));
     expect(toggle.container.querySelector<HTMLVideoElement>('video[data-role="b"]')!.style.visibility).toBe('hidden');
     expect(toggle.container.querySelectorAll('video')).toHaveLength(2);
+  });
+
+  it('shows the size captions with the delta when sizes are known (MM182)', () => {
+    const view = render(<VideoCompare originalSrc="blob:a" resultSrc="blob:b" originalSizeBytes={4_000} resultSizeBytes={1_000} />);
+    const stats = view.container.querySelector('[data-testid="video-compare-stats"]')!;
+    expect(stats.textContent).toContain('Original · Size4000 B');
+    expect(stats.textContent).toContain('Result · Size1000 B (−75%)');
+    cleanup();
+    const none = render(<VideoCompare originalSrc="blob:a" resultSrc="blob:b" />);
+    expect(none.container.querySelector('[data-testid="video-compare-stats"]')).toBeNull();
   });
 });
