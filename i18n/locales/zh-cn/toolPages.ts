@@ -2963,7 +2963,7 @@ const zhCnToolPages = {
       metaDescription: '免费在线音频转录。将MP3、WAV、M4A、OGG或FLAC录音转换为纯文本、VTT或SRT字幕，或带时间戳的JSON。运行在我们自己的GPU上，不使用第三方AI。',
       ogTitle: '在线将音频转录为文字',
       ogDescription: '将录音、访谈和语音备忘录转为文字。免费，无需注册。',
-      intro: '访谈、讲座、语音备忘录和会议录音变成文字后用处大得多：可搜索、可引用、可翻译。Media Manipulator在我们运营的GPU服务器上用Whisper模型转录音频，因此你的录音绝不会离开我们的基础设施，并返回纯文本、VTT或SRT字幕，或带逐词时间戳的JSON转录稿。',
+      intro: '访谈、讲座、语音备忘录和会议录音变成文字后用处大得多：可搜索、可引用、可翻译。Media Manipulator在我们运营的GPU服务器上用Whisper模型转录音频，因此你的录音绝不会离开我们的基础设施，并返回纯文本、VTT或SRT字幕，或带每个分段开始和结束时间的JSON转录稿。',
       whatItDoes: [
         '用Whisper转录MP3、WAV、M4A、OGG、FLAC等音频。',
         '输出纯文本、VTT、SRT或带时间戳的JSON。',
@@ -3036,7 +3036,7 @@ const zhCnToolPages = {
         },
         {
           question: '能获得说话人标签吗？',
-          answer: '暂时不能。JSON输出包含逐词时间戳，你可以据此分段。',
+          answer: '暂时不能。JSON输出中的每个分段都有开始时间和结束时间。',
         },
         {
           question: '这会占用我的额度吗？',

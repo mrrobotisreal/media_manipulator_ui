@@ -2964,7 +2964,7 @@ const zhTwToolPages = {
       metaDescription: '免費線上音訊轉錄。將 MP3、WAV、M4A、OGG 或 FLAC 錄音轉換為純文字、VTT 或 SRT 字幕，或附時間戳記的 JSON。在我們自己的 GPU 上執行，不使用第三方 AI。',
       ogTitle: '線上將音訊轉錄為文字',
       ogDescription: '將錄音、訪談與語音備忘錄轉為文字。免費，無需註冊。',
-      intro: '訪談、講座、語音備忘錄與會議錄音轉成文字後實用得多：可以搜尋、引用、翻譯。Media Manipulator 在我們營運的 GPU 伺服器上以 Whisper 模型轉錄音訊，所以你的錄音絕不會離開我們的基礎設施，並提供純文字、VTT 或 SRT 字幕，或附逐字時間戳記的 JSON 逐字稿。',
+      intro: '訪談、講座、語音備忘錄與會議錄音轉成文字後實用得多：可以搜尋、引用、翻譯。Media Manipulator 在我們營運的 GPU 伺服器上以 Whisper 模型轉錄音訊，所以你的錄音絕不會離開我們的基礎設施，並提供純文字、VTT 或 SRT 字幕，或附每個片段起訖時間的 JSON 逐字稿。',
       whatItDoes: [
         '以 Whisper 轉錄 MP3、WAV、M4A、OGG、FLAC 等音訊。',
         '輸出純文字、VTT、SRT 或附時間戳記的 JSON。',
@@ -3037,7 +3037,7 @@ const zhTwToolPages = {
         },
         {
           question: '可以取得說話者標籤嗎？',
-          answer: '目前還不行。JSON 輸出包含逐字層級的時間戳記，可用來分段。',
+          answer: '目前還不行。JSON 輸出中的每個片段都有開始時間和結束時間。',
         },
         {
           question: '這會占用我的額度嗎？',

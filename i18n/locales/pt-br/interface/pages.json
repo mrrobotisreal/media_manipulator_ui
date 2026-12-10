@@ -438,7 +438,7 @@
         "page": {
           "eyebrow": "Tutorial de vídeo",
           "title": "Como usar o Darkroom",
-          "intro": "O Darkroom é um editor de vídeo multitrilha no estilo Premiere Pro que roda inteiramente no seu navegador. Envie vídeos, imagens e áudios, organize tudo em uma linha do tempo, sobreponha e mixe trilhas, adicione efeitos e exporte um vídeo pronto (MP4, MOV ou MKV), sem instalar nenhum software. Este guia percorre todo o fluxo de trabalho.",
+          "intro": "O Darkroom é um editor de vídeo multitrilha que roda inteiramente no seu navegador. Envie vídeos, imagens e áudios, organize tudo em uma linha do tempo, sobreponha e mixe trilhas, adicione efeitos e exporte um vídeo pronto (MP4, MOV ou MKV), sem instalar nenhum software. Este guia percorre todo o fluxo de trabalho.",
           "overviewAlt": "O editor Darkroom mostrando a biblioteca de mídia, a pré-visualização, o painel de efeitos do clipe e uma linha do tempo multitrilha.",
           "overviewCaption": "O espaço de trabalho do Darkroom: biblioteca de mídia (esquerda), pré-visualização ao vivo (centro), efeitos do clipe (direita) e a linha do tempo multitrilha (embaixo).",
           "create": {
@@ -2773,6 +2773,7 @@
     "eyebrow": "Vozes",
     "title": "Minhas vozes no ElevenLabs",
     "intro": "Eu sou Mitchell Wintrow, o criador do Media Manipulator. Fiz dois clones de voz profissionais no ElevenLabs, e os dois são públicos na biblioteca de vozes do ElevenLabs, então qualquer pessoa pode usá-los para narração, personagens, vídeos e jogos.",
+    "metaDesc": "Dois clones de voz profissionais de Mitchell Wintrow, criador do Media Manipulator, públicos na biblioteca de vozes do ElevenLabs para narração, vídeos e jogos.",
     "made": "As duas vozes foram testadas e verificadas em mais de 14 idiomas. As duas cenas abaixo tocam em oito deles. Elas foram renderizadas no Eleven v4 com tags de áudio, com efeitos sonoros do ElevenLabs e trilhas originais feitas no Suno.",
     "languageLabel": "Idioma da demonstração",
     "languageHint": "As duas cenas mudam juntas.",
@@ -3010,7 +3011,7 @@
     "new": "Novo",
     "improved": "Melhorado",
     "fixed": "Corrigido",
-    "metaTitle": "Novidades | Media Manipulator",
+    "metaTitle": "Novidades: novas ferramentas, recursos e correções | Media Manipulator",
     "metaDesc": "Notas de versão do Media Manipulator: novas ferramentas, recursos de conta, atualizações do Darkroom e correções."
   },
   "licenses": {
@@ -3218,7 +3219,7 @@
   },
   "contact": {
     "metaTitle": "Fale com o Media Manipulator | Suporte, privacidade e imprensa",
-    "metaDesc": "Fale com as pessoas por trás do Media Manipulator: suporte e cobrança em support@media-manipulator.com, solicitações de privacidade em privacy@media-manipulator.com, ou pelo formulário de contato. Normalmente respondemos em até dois dias úteis.",
+    "metaDesc": "Fale com as pessoas por trás do Media Manipulator: suporte e cobrança, solicitações de privacidade, imprensa ou formulário de contato.",
     "title": "Fale com o Media Manipulator",
     "intro": "Dúvidas, relatos de bugs, problemas de cobrança, solicitações de privacidade ou uma ideia de parceria: envie uma mensagem pelo formulário ou escreva direto para o nosso e-mail. Cada mensagem é lida por uma pessoa.",
     "whoTitle": "Com quem você está falando",

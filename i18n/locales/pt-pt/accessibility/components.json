@@ -38,7 +38,8 @@
     "gaugeUnlimited": "{{label}} ∞: sem limite diário de tarefas normais",
     "aiGauge": "{{label}} {{used}} / {{limit}} tarefas de IA utilizadas hoje",
     "openUpgrade": "Ver como obter uma quota diária maior",
-    "openAccount": "Abrir a sua conta"
+    "openAccount": "Abrir a sua conta",
+    "loading": "A carregar a sua quota diária"
   },
   "accountMenu": {
     "open": "Menu da conta"

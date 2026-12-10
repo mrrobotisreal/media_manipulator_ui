@@ -2,7 +2,7 @@
   "contentStudio": {
     "title": "Darkroom",
     "badge": "Neu",
-    "tagline": "Schneiden, layern und mischen Sie Video und Audio auf einer Multitrack-Timeline – und exportieren Sie anschließend als MP4, MOV, WebM oder MKV. Ein Editor im Stil von Premiere Pro, direkt in Ihrem Browser.",
+    "tagline": "Bearbeiten, überlagern und mischen Sie Video und Audio auf einer Multitrack-Timeline und exportieren Sie dann, direkt in Ihrem Browser.",
     "backToTools": "Zurück zu den Tools",
     "slots": {
       "mediaBin": {

@@ -21,9 +21,9 @@ export const MEDI_PAGE: Omit<ToolPageContent, 'lastReviewed' | 'aliasOf'> = {
   name: B,
   h1: `${B}: Your Guide and Editing Copilot`,
   tagline: 'Ask for the right tool, hand over a file and get the job prepared, or tell an editor what you want and watch it change, one undo step at a time.',
-  metaTitle: `${B}: AI Guide and Editing Copilot for Media Manipulator`,
-  metaDescription: `${B} finds the right tool, prepares the job for you to confirm, and edits photos, video and animation from a plain-language request. Every edit has a reason and can be undone.`,
-  ogTitle: `${B}: Your Guide and Editing Copilot`,
+  metaTitle: `AI Media Editing Assistant: ${B} | Media Manipulator`,
+  metaDescription: `${B} finds the right tool, prepares the job for you to confirm, and edits photos, video and animation from a plain request. Every edit can be undone.`,
+  ogTitle: `AI Media Editing Assistant: ${B}`,
   ogDescription: `Ask ${B} which tool to use, drop in a file, review the prepared job and press the button yourself. Inside the editors it makes edits you can read, preview and undo.`,
   category: 'ai',
   embed: {

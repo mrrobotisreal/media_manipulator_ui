@@ -2,7 +2,7 @@
   "contentStudio": {
     "title": "Darkroom",
     "badge": "新登場",
-    "tagline": "マルチトラックのタイムラインで動画と音声を編集・重ね合わせ・ミックスし、MP4・MOV・WebM・MKVで書き出せます。Premiere Pro風のエディターがブラウザでそのまま使えます。",
+    "tagline": "マルチトラックのタイムラインで動画と音声を編集・重ね合わせ・ミックスし、そのまま書き出せます。すべてブラウザの中で完結します。",
     "backToTools": "ツール一覧に戻る",
     "slots": {
       "mediaBin": {

@@ -16,7 +16,7 @@ import { planPrices } from '@/lib/billing/price';
 // byte-unchanged since main by design, and getSeoForPath() falls back to the
 // noindex 404 entry for any path it does not know — which would quietly
 // de-index the pricing page.
-const TITLE = 'Pricing — Media Manipulator';
+const TITLE = 'Pricing and Plans: Compare Free and Paid | Media Manipulator';
 const DESCRIPTION =
   'Compare the free, account and Premium plans: daily operation limits, file size and video length caps, output resolution, retention and ads.';
 

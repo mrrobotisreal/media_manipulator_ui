@@ -1,21 +1,28 @@
-# MM54: keep the sixteen `translate/<prefix>` mirror branches in lock-step with `main`.
+# MM54: keep the translator mirror branches `translate/<prefix>` in lock-step with `main`.
+#
+# Only the locales in PREVIEW_PREFIXES get a mirror branch and a Vercel Preview
+# (Mitch, 2026-12-09: Russian and Ukrainian only; nobody reviews the others, and
+# 17 previews per push were costing real Vercel money). To add a locale back, add
+# its prefix to PREVIEW_PREFIXES below. Mirror branches of locales not in the
+# list are left as they are and no longer move.
 #
 # On every push to `main`:
 #   1. `list` reads the translator locales from i18n/locales.ts via
-#      `node scripts/list-locales.mjs --matrix` (never hand-listed).
-#   2. `ff` (one matrix job per locale) fast-forwards `translate/<prefix>` to
-#      `main` (creating it if missing), then asks the Vercel REST API for a
-#      Preview deployment of that branch: Vercel does not build bot pushes,
-#      and Deploy Hooks are capped at 5 per project (MM55, 2026-10-26).
+#      `node scripts/list-locales.mjs --matrix` (never hand-listed) and keeps
+#      only PREVIEW_PREFIXES.
+#   2. `ff` (one matrix job per kept locale) fast-forwards `translate/<prefix>`
+#      to `main` (creating it if missing). Vercel's Git integration builds that
+#      push as a Preview with the branch's env vars and domain.
 #
-# Secrets: VERCEL_TOKEN (a Vercel access token), VERCEL_PROJECT_ID, and
-# VERCEL_TEAM_ID when the project belongs to a team. Missing secrets skip the
-# deploy step with a ::notice:: (the branch sync itself still runs).
+# Until 2026-12-09 the `ff` job also asked the Vercel REST API for a Preview of
+# each branch, because in 2026-10 Vercel did not build bot pushes. By 2026-12
+# Vercel built the push itself, so every branch was built twice per push to
+# `main` (one build named after the project, holding the branch domain; one
+# named after the project id, from the REST call). The REST call is removed.
 #
-# Before the MM55 infra setup, the first run creates the 16 mirror branches and
-# logs a ::notice:: per locale while the Vercel secrets are missing (no failure). The workflow fails
-# only if a mirror branch has diverged from `main` (someone committed to it:
-# a policy violation). It never force-pushes; the push is fast-forward only.
+# The workflow fails only if a mirror branch has diverged from `main` (someone
+# committed to it: a policy violation). It never force-pushes; the push is
+# fast-forward only.
 #
 # Push credential: the job's GITHUB_TOKEN, unless the optional repo secret
 # TRANSLATE_SYNC_TOKEN exists (a fine-grained token on this repo with Contents
@@ -32,6 +39,10 @@ on:
 
 permissions:
   contents: read
+
+env:
+  # Locales that get a translator mirror branch and a Vercel Preview. Space-separated prefixes.
+  PREVIEW_PREFIXES: "uk ru"
 
 concurrency:
   group: sync-translate-branches
@@ -55,7 +66,11 @@ jobs:
       - id: matrix
         run: |
           set -euo pipefail
-          matrix="$(node scripts/list-locales.mjs --matrix)"
+          matrix="$(node scripts/list-locales.mjs --matrix | jq -c --arg keep "${PREVIEW_PREFIXES}" '{include: [.include[] | select(.prefix as $p | ($keep | split(" ")) | index($p))]}')"
+          if [ "$(jq '.include | length' <<<"$matrix")" -eq 0 ]; then
+            echo "::error::None of PREVIEW_PREFIXES (${PREVIEW_PREFIXES}) is a translator locale in i18n/locales.ts."
+            exit 1
+          fi
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
@@ -141,38 +156,3 @@ jobs:
           fi
           echo "Fast-forwarding ${branch} to origin/main"
           push
-      - name: Deploy translate/${{ matrix.prefix }} on Vercel
-        # Vercel does not build a branch that a GitHub Actions bot pushed
-        # (found 2026-10-26: the 16 mirror branches got no deployment), and
-        # Deploy Hooks are capped at 5 per project. So ask the Vercel REST API
-        # (POST /v13/deployments, gitSource = this repo + branch) for a Preview
-        # deployment of the branch. It is a git deployment of that branch, so it
-        # gets the branch-scoped Preview env vars and the branch domain.
-        # Needs repo secrets VERCEL_TOKEN and VERCEL_PROJECT_ID (+ VERCEL_TEAM_ID
-        # when the project is under a team); without them it skips with a notice.
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
-          PREFIX: ${{ matrix.prefix }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          if [ -z "${VERCEL_TOKEN}" ] || [ -z "${VERCEL_PROJECT_ID}" ]; then
-            echo "::notice::VERCEL_TOKEN / VERCEL_PROJECT_ID are not set; skipping the Vercel deployment of translate/${PREFIX}."
-            exit 0
-          fi
-          echo "::add-mask::${VERCEL_TOKEN}"
-          query="forceNew=1"
-          if [ -n "${VERCEL_TEAM_ID}" ]; then query="${query}&teamId=${VERCEL_TEAM_ID}"; fi
-          body="$(jq -n --arg project "${VERCEL_PROJECT_ID}" --arg org "${REPO%%/*}" --arg repo "${REPO#*/}" --arg ref "translate/${PREFIX}" \
-            '{name: $project, project: $project, gitSource: {type: "github", org: $org, repo: $repo, ref: $ref}}')"
-          status="$(curl -sS -o /tmp/vercel-deploy.json -w '%{http_code}' -X POST \
-            "https://api.vercel.com/v13/deployments?${query}" \
-            -H "Authorization: Bearer ${VERCEL_TOKEN}" -H 'Content-Type: application/json' \
-            --data "${body}")"
-          if [ "${status}" -ge 200 ] && [ "${status}" -lt 300 ]; then
-            echo "Vercel deployment created for translate/${PREFIX}: $(jq -r '.url // "?"' /tmp/vercel-deploy.json)"
-          else
-            echo "::warning::Vercel did not create a deployment for translate/${PREFIX} (HTTP ${status}): $(jq -r '.error.message // .error.code // "no message"' /tmp/vercel-deploy.json 2>/dev/null)"
-          fi

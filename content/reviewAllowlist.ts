@@ -9,6 +9,7 @@
 import { isSeoFullIndex } from '@/lib/seoFlags';
 import { isToolAliasSlug } from '@/content/toolAliases';
 import { PHOTO_ADJUSTMENT_SLUGS } from '@/content/photo/slugs';
+import { stripLocalePrefix } from '@/i18n/locales';
 
 export const REVIEW_INDEXED_TOOL_SLUGS = [
   'content-studio',
@@ -107,6 +108,17 @@ export function isReviewAllowedToolHref(href: string): boolean {
 export function isReviewListedToolSlug(slug: string): boolean {
   if (isToolAliasSlug(slug)) return false;
   return REVIEW_CATALOG_SLUGS.includes(slug) || isReviewIndexedToolSlug(slug);
+}
+
+/**
+ * MM186 (growth spec §4.3): the `rel` of a hand-written internal tool link. `'nofollow'` when
+ * the href is a tool page outside the listed set (allowlist, pending set, Aperture task pages),
+ * `undefined` for every other href. Takes the plain or the localized href (`/ru/tools/x`), so a
+ * link corrects itself the day its target is listed and nobody has to edit the article.
+ */
+export function toolLinkRel(href: string): 'nofollow' | undefined {
+  const slug = getToolSlugFromHref(stripLocalePrefix(href.split(/[?#]/)[0] || href));
+  return slug !== null && !isReviewListedToolSlug(slug) ? 'nofollow' : undefined;
 }
 
 /**

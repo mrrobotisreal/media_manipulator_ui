@@ -2,7 +2,7 @@
   "contentStudio": {
     "title": "Darkroom",
     "badge": "Mới",
-    "tagline": "Chỉnh sửa, xếp lớp và phối video & âm thanh trên dòng thời gian đa track — rồi xuất MP4, MOV, WebM hoặc MKV. Một trình biên tập kiểu Premiere Pro, ngay trong trình duyệt của bạn.",
+    "tagline": "Chỉnh sửa, xếp lớp và phối video & âm thanh trên dòng thời gian đa track, rồi xuất file, ngay trong trình duyệt của bạn.",
     "backToTools": "Quay lại công cụ",
     "slots": {
       "mediaBin": {

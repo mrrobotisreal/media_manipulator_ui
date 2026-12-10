@@ -22,285 +22,285 @@ type LocaleOverrides = Record<string, SeoOverride>;
 
 const RU_SEO_OVERRIDES: LocaleOverrides = {
   '/tools/medi': {
-    title: "Medi: ИИ-гид и помощник по редактированию | Media Manipulator",
+    title: "ИИ-помощник для редактирования медиа: Medi",
     description:
-      "Medi подбирает нужный инструмент, готовит задачу, которую вы подтверждаете, и редактирует фото, видео и анимацию по простой просьбе. У каждой правки есть объяснение, и ее можно отменить.",
+      "Medi подбирает инструмент, готовит задачу для вашего подтверждения и редактирует фото, видео и анимацию по простой просьбе. Любую правку можно отменить.",
   },
   '/tutorials/medi': {
-    title: "Как пользоваться помощником Medi | Урок Media Manipulator",
+    title: "Как пользоваться помощником Medi | Media Manipulator",
     description:
-      "Три сценария с Medi: найти нужный инструмент, подготовить задачу для подтверждения и редактировать фото, видео или анимацию по описанию, с объяснением каждого изменения.",
+      "Три сценария с Medi: найти нужный инструмент, подготовить задачу для подтверждения и редактировать фото, видео или анимацию по описанию изменения.",
   },
   '/tools/aperture': {
-    title: 'Aperture: онлайн-фоторедактор со слоями и масками | Media Manipulator',
+    title: "Онлайн-фоторедактор: слои, кривые, маски | Aperture",
     description:
-      'Редактируйте фото в браузере: недеструктивные корректирующие слои, кривые, цветовые диапазоны, маски и восстановление пятен, затем экспорт в JPG, PNG, WebP, AVIF или TIFF в полном разрешении.',
+      "Фото в браузере: корректирующие слои, кривые, цветовые диапазоны, маски, ретушь и экспорт в полном разрешении в JPG, PNG, WebP, AVIF или TIFF.",
   },
   '/tutorials/aperture': {
-    title: 'Как отредактировать фото в Aperture | Урок Media Manipulator',
+    title: "Как отредактировать фото в Aperture | Media Manipulator",
     description:
-      'Пошаговый урок по Aperture: откройте фото, исправьте свет и цвет, выделите один цвет, работайте с масками, уберите дефекты, экспортируйте в полном разрешении, используйте стили и применяйте правки к серии.',
+      "Урок по Aperture: откройте фото, исправьте свет и цвет, работайте с масками, уберите дефекты, экспортируйте в полном разрешении и обработайте серию.",
   },
   '/tools/motion': {
-    title: 'Motion: бесплатный онлайн-редактор анимации SVG | Media Manipulator',
+    title: "Анимация SVG онлайн: экспорт в Lottie и GIF | Motion",
     description:
-      'Анимируйте SVG в браузере: ключевые кадры, плавность, удержания, прорисовка, траектории и морфинг. Экспорт в анимированный SVG, Lottie JSON, React, JS, Flutter или GIF.',
+      "Анимируйте SVG в браузере: ключевые кадры, плавность, удержания, прорисовка, траектории и морфинг. Экспорт в SVG, Lottie JSON, React, JS, Flutter или GIF.",
   },
   '/tutorials/motion': {
-    title: 'Как анимировать SVG в Motion | Руководство Media Manipulator',
+    title: "Как анимировать SVG в Motion | Media Manipulator",
     description:
-      'Пошаговое руководство по Motion: импорт SVG, анимация ключевыми кадрами, настройка тайминга плавностью и удержаниями, экспорт в анимированный SVG, Lottie, код или GIF.',
+      "Пошаговое руководство по Motion: импорт SVG, анимация ключевыми кадрами, тайминг с плавностью и удержаниями, экспорт в SVG, Lottie, код или GIF.",
   },
   '/': {
-    title: 'Бесплатный онлайн-конвертер, редактор и транскрибатор медиафайлов | Media Manipulator',
+    title: "Бесплатный конвертер и редактор медиа | Media Manipulator",
     description:
-      'Конвертируйте, редактируйте, сжимайте, транскрибируйте и анализируйте изображения, видео и аудио онлайн. Media Manipulator — конвертация медиа, инструменты метаданных, ИИ-сводки и обработка файлов с заботой о приватности.',
+      "Конвертируйте, редактируйте, сжимайте и транскрибируйте изображения, видео и аудио онлайн. Бесплатные инструменты и редакторы видео, фото и SVG.",
   },
   '/about': {
-    title: 'О Media Manipulator | Бесплатные онлайн-инструменты для медиа от CreaTV Ltd.',
+    title: "О Media Manipulator — медиаинструменты от CreaTV Ltd.",
     description:
-      'Media Manipulator — бесплатный сервис от CreaTV Ltd. для конвертации, редактирования, сжатия, транскрибации и анализа изображений, видео и аудио.',
+      "Media Manipulator — бесплатный сервис от CreaTV Ltd. для конвертации, редактирования, сжатия, транскрибации и анализа изображений, видео и аудио.",
   },
   '/how-it-works': {
-    title: 'Как работает Media Manipulator | Конвертация файлов, ИИ-обработка и временное хранение',
+    title: "Как работает Media Manipulator: обработка, ИИ, хранение",
     description:
-      'Узнайте, как Media Manipulator обрабатывает файлы: конвертация форматов, ИИ-транскрибация и сводки, проверка загрузок на безопасность и временное хранение результатов до 24 часов.',
+      "Как Media Manipulator обрабатывает файлы: конвертация форматов, ИИ-транскрибация и сводки, проверка загрузок на безопасность и сроки хранения файлов.",
   },
   '/tools': {
-    title: 'Бесплатные онлайн-инструменты для медиа | Media Manipulator',
+    title: "Бесплатные онлайн-инструменты для медиа | Media Manipulator",
     description:
-      'Бесплатные онлайн-инструменты для изображений, видео, аудио, ИИ и метаданных — конвертируйте, сжимайте, транскрибируйте, удаляйте EXIF, отделяйте вокал и не только.',
+      "Бесплатные онлайн-инструменты для изображений, видео, аудио, ИИ и метаданных: конвертация, сжатие, транскрибация, удаление EXIF, отделение вокала.",
   },
   '/tutorials': {
-    title: 'Руководства Media Manipulator | Инструменты для изображений, видео и аудио',
+    title: "Руководства Media Manipulator: изображения, видео, аудио",
     description:
-      'Пошаговые руководства по конвертеру изображений, видео и аудио, инструментам метаданных, транскрибации и ИИ-функциям Media Manipulator.',
+      "Пошаговые руководства по конвертеру изображений, видео и аудио, инструментам метаданных, транскрибации и ИИ-функциям Media Manipulator.",
   },
   '/privacy-policy': {
-    title: 'Политика конфиденциальности | Media Manipulator',
+    title: "Политика конфиденциальности | Media Manipulator",
     description:
-      'Узнайте, как Media Manipulator обращается с загруженными файлами: временное хранение, локальная ИИ-обработка, аналитика, реклама, проверка контента и удаление.',
+      "Как Media Manipulator обращается с загруженными файлами: временное хранение, локальная ИИ-обработка, аналитика, реклама, проверка контента и удаление.",
   },
   '/terms-of-service': {
-    title: 'Условия использования и правила допустимого использования | Media Manipulator',
+    title: "Условия использования и правила | Media Manipulator",
     description:
-      'Ознакомьтесь с условиями Media Manipulator: загружаемый контент, допустимое использование, обработка файлов, ИИ-функции, реклама и ответственность пользователей.',
+      "Условия Media Manipulator: загружаемый контент, допустимое использование, обработка файлов, ИИ-функции, реклама и ответственность пользователей.",
   },
   '/pricing': {
-    title: 'Тарифы — Media Manipulator',
+    title: "Тарифы и цены: бесплатный и платные | Media Manipulator",
     description:
-      'Сравните бесплатный тариф, тариф с аккаунтом и Premium: дневные лимиты операций, ограничения размера файлов и длительности видео, разрешение на выходе, хранение и реклама.',
+      "Сравните бесплатный тариф, бесплатный аккаунт и платные тарифы: обычные задачи в день, размер файла, длина видео, разрешение, хранение и реклама.",
   },
   '/blog': {
-    title: 'Гайды по конвертации, сжатию и редактированию медиа | Блог Media Manipulator',
+    title: "Гайды по конвертации и сжатию медиа | Media Manipulator",
     description:
-      'Практические статьи о форматах медиа, сжатии, метаданных, транскрибации и обработке файлов на базе FFmpeg от Media Manipulator.',
+      "Практические статьи о форматах медиа, сжатии, метаданных, транскрибации и обработке файлов на базе FFmpeg от Media Manipulator.",
   },
   '/blog/video/video-compression-guide': {
-    title: 'Гайд по сжатию видео: уменьшите размер файла без потери качества | Media Manipulator',
+    title: "Как сжать видео: кодеки, битрейт и размер файла",
     description:
-      'Узнайте, как работает сжатие видео, как кодеки и битрейт влияют на качество и как уменьшить размер видео для веба на практических примерах Media Manipulator и FFmpeg.',
+      "Как работает сжатие видео, как кодеки и битрейт влияют на качество и как уменьшить размер видеофайла для веба.",
   },
   '/blog/image/image-optimization-guide': {
-    title: 'Гайд по оптимизации изображений: сжатие, изменение размера и конвертация для веба | Media Manipulator',
+    title: "JPG, PNG или WebP: гайд по оптимизации изображений",
     description:
-      'Узнайте, как оптимизировать JPG, PNG, WebP, AVIF и GIF: быстрее сайты, меньше загрузки, лучше качество и безопасный обмен без лишних метаданных.',
+      "Как оптимизировать JPG, PNG, WebP, AVIF и GIF: быстрее сайты, меньше загрузки, лучше качество и обмен без лишних метаданных.",
   },
   '/blog/audio/audio-quality-guide': {
-    title: 'Гайд по качеству звука: битрейт, форматы, сжатие и очистка | Media Manipulator',
+    title: "Качество звука: битрейт, форматы и сжатие",
     description:
-      'Узнайте, как битрейт, частота дискретизации, каналы, кодеки, сжатие, очистка и транскрибация влияют на размер и качество аудиофайлов.',
+      "Узнайте, как битрейт, частота дискретизации, каналы, кодеки, сжатие, очистка и транскрибация влияют на размер и качество аудиофайлов.",
   },
   '/tutorials/ai-frame-interpolation': {
-    title: 'Что такое ИИ-интерполяция кадров? Как работает сглаживание FPS | Media Manipulator',
+    title: "Что такое интерполяция кадров? ИИ-сглаживание FPS",
     description:
-      'Узнайте, как работает ИИ-интерполяция кадров, чем она отличается от простого преобразования FPS, когда выбирать 48/60/120 fps, какие бывают артефакты и как использовать инструмент Media Manipulator.',
+      "Как работает ИИ-интерполяция кадров, чем она отличается от простой смены FPS, когда помогает высокая частота кадров и каких артефактов ждать.",
   },
   '/tutorials/video/getting-started': {
-    title: 'Первые шаги в конвертации видео | Руководство Media Manipulator',
+    title: "Первые шаги в конвертации видео | Media Manipulator",
     description:
-      'Конвертируйте, сжимайте, обрезайте и транскрибируйте видеофайлы с помощью видеоинструментов Media Manipulator.',
+      "Конвертируйте, сжимайте, обрезайте и транскрибируйте видеофайлы с помощью видеоинструментов Media Manipulator.",
   },
   '/tutorials/audio/getting-started': {
-    title: 'Первые шаги в конвертации аудио | Руководство Media Manipulator',
+    title: "Первые шаги в конвертации аудио | Media Manipulator",
     description:
-      'Конвертируйте, сжимайте, очищайте и транскрибируйте аудиофайлы с помощью аудиоинструментов Media Manipulator.',
+      "Конвертируйте, сжимайте, очищайте и транскрибируйте аудиофайлы с помощью аудиоинструментов Media Manipulator.",
   },
   '/tutorials/image/getting-started': {
-    title: 'Первые шаги в конвертации изображений | Руководство Media Manipulator',
+    title: "Первые шаги в конвертации изображений | Media Manipulator",
     description:
-      'Конвертируйте изображения, меняйте их размер, кадрируйте и удаляйте метаданные с помощью инструментов Media Manipulator.',
+      "Конвертируйте изображения, меняйте их размер, кадрируйте и удаляйте метаданные с помощью инструментов Media Manipulator.",
   },
   '/tutorials/content-studio': {
-    title: 'Как пользоваться Darkroom: многодорожечный видеомонтаж в браузере | Media Manipulator',
+    title: "Как смонтировать видео в браузере в Darkroom",
     description:
-      'Пошаговое руководство по Darkroom: импорт медиа, многодорожечный таймлайн, обрезка, разрезание и ripple-удаление, кросс-диссолвы, цветокоррекция, текстовые слои и экспорт MP4 — все в браузере.',
+      "Пошаговое руководство по Darkroom: импорт медиа, многодорожечный таймлайн, обрезка и разрезание клипов, переходы, цвет и текст, затем экспорт.",
   },
 };
 
 const UK_SEO_OVERRIDES: LocaleOverrides = {
   '/tools/medi': {
-    title: "Medi: ШІ-гід і копілот для редагування | Media Manipulator",
+    title: "ШІ-помічник для редагування медіа: Medi",
     description:
-      "Medi знаходить потрібний інструмент, готує завдання, яке ви підтверджуєте, і редагує фото, відео та анімацію за звичайним проханням. Кожна правка має пояснення, і її можна скасувати.",
+      "Medi добирає інструмент, готує завдання для вашого підтвердження й редагує фото, відео та анімацію за простим проханням. Будь-яку правку можна скасувати.",
   },
   '/tutorials/medi': {
-    title: "Як користуватися помічником Medi | Посібник Media Manipulator",
+    title: "Як користуватися помічником Medi | Media Manipulator",
     description:
-      "Три сценарії з Medi: знайти потрібний інструмент, підготувати завдання, яке ви підтверджуєте, і редагувати фото, відео чи анімацію, описуючи результат, з поясненням кожної зміни.",
+      "Три сценарії з Medi: знайти потрібний інструмент, підготувати завдання для підтвердження й редагувати фото, відео чи анімацію за описом зміни.",
   },
   '/tools/aperture': {
-    title: 'Aperture: онлайн-фоторедактор із шарами та масками | Media Manipulator',
+    title: "Онлайн-фоторедактор: шари, криві, маски | Aperture",
     description:
-      'Редагуйте фото в браузері: недеструктивні коригувальні шари, криві, діапазони кольорів, маски та відновлення плям, потім експорт у JPG, PNG, WebP, AVIF або TIFF у повній роздільності.',
+      "Фото в браузері: коригувальні шари, криві, колірні діапазони, маски, ретуш і експорт у повній роздільності в JPG, PNG, WebP, AVIF або TIFF.",
   },
   '/tutorials/aperture': {
-    title: 'Як відредагувати фото в Aperture | Посібник Media Manipulator',
+    title: "Як відредагувати фото в Aperture | Media Manipulator",
     description:
-      'Покроковий посібник з Aperture: відкрийте фото, виправте світло й колір, виділіть один колір, працюйте з масками, приберіть дефекти, експортуйте в повній роздільності, використовуйте стилі та застосовуйте правки до серії.',
+      "Урок з Aperture: відкрийте фото, виправте світло й колір, працюйте з масками, приберіть дефекти, експортуйте в повній роздільності й обробіть серію.",
   },
   '/tools/motion': {
-    title: 'Motion: безкоштовний онлайн-редактор анімації SVG | Media Manipulator',
+    title: "Анімація SVG онлайн: експорт у Lottie та GIF | Motion",
     description:
-      'Анімуйте SVG у браузері: ключові кадри, згладжування, утримання, домальовування, траєкторії руху й морфінг. Експорт: анімований SVG, Lottie JSON, React, JS, Flutter, GIF.',
+      "Анімуйте SVG у браузері: ключові кадри, згладжування, утримання, домальовування, траєкторії й морфінг. Експорт у SVG, Lottie JSON, React, JS, Flutter, GIF.",
   },
   '/tutorials/motion': {
-    title: 'Як анімувати SVG у Motion | Посібник Media Manipulator',
+    title: "Як анімувати SVG у Motion | Media Manipulator",
     description:
-      'Покроковий посібник із Motion: імпортуйте SVG, анімуйте його ключовими кадрами, налаштуйте час згладжуванням і утриманням, експортуйте анімований SVG, Lottie, код або GIF.',
+      "Покроковий посібник із Motion: імпорт SVG, анімація ключовими кадрами, таймінг зі згладжуванням і утриманнями, експорт у SVG, Lottie, код або GIF.",
   },
   '/': {
-    title: 'Безкоштовний онлайн-конвертер, редактор і транскрибатор медіафайлів | Media Manipulator',
+    title: "Безкоштовний конвертер і редактор медіа | Media Manipulator",
     description:
-      'Конвертуйте, редагуйте, стискайте, транскрибуйте та аналізуйте зображення, відео й аудіо онлайн. Media Manipulator — конвертація медіа, інструменти метаданих, ШІ-зведення та обробка файлів із турботою про приватність.',
+      "Конвертуйте, редагуйте, стискайте й транскрибуйте зображення, відео та аудіо онлайн. Безкоштовні інструменти й редактори відео, фото та SVG.",
   },
   '/about': {
-    title: 'Про Media Manipulator | Безкоштовні онлайн-інструменти для медіа від CreaTV Ltd.',
+    title: "Про Media Manipulator — медіаінструменти від CreaTV Ltd.",
     description:
-      'Media Manipulator — безкоштовний сервіс від CreaTV Ltd. для конвертації, редагування, стиснення, транскрибації та аналізу зображень, відео й аудіо.',
+      "Media Manipulator — безкоштовний сервіс від CreaTV Ltd. для конвертації, редагування, стиснення, транскрибування та аналізу зображень, відео й аудіо.",
   },
   '/how-it-works': {
-    title: 'Як працює Media Manipulator | Конвертація файлів, ШІ-обробка та тимчасове зберігання',
+    title: "Як працює Media Manipulator: обробка, ШІ, зберігання",
     description:
-      'Дізнайтеся, як Media Manipulator обробляє файли: конвертація форматів, ШІ-транскрибація та зведення, перевірка завантажень на безпеку і тимчасове зберігання результатів до 24 годин.',
+      "Як Media Manipulator обробляє файли: конвертація форматів, ШІ-транскрибування та зведення, перевірка завантажень на безпеку й строки зберігання файлів.",
   },
   '/tools': {
-    title: 'Безкоштовні онлайн-інструменти для медіа | Media Manipulator',
+    title: "Безкоштовні онлайн-інструменти для медіа | Media Manipulator",
     description:
-      'Безкоштовні онлайн-інструменти для зображень, відео, аудіо, ШІ та метаданих — конвертуйте, стискайте, транскрибуйте, видаляйте EXIF, відокремлюйте вокал і не тільки.',
+      "Безкоштовні онлайн-інструменти для зображень, відео, аудіо, ШІ та метаданих: конвертація, стиснення, транскрибування, видалення EXIF, відокремлення вокалу.",
   },
   '/tutorials': {
-    title: 'Посібники Media Manipulator | Інструменти для зображень, відео та аудіо',
+    title: "Посібники Media Manipulator: зображення, відео, аудіо",
     description:
-      'Покрокові посібники з конвертера зображень, відео та аудіо, інструментів метаданих, транскрибації та ШІ-функцій Media Manipulator.',
+      "Покрокові посібники з конвертера зображень, відео та аудіо, інструментів метаданих, транскрибування та ШІ-функцій Media Manipulator.",
   },
   '/privacy-policy': {
-    title: 'Політика конфіденційності | Media Manipulator',
+    title: "Політика конфіденційності | Media Manipulator",
     description:
-      'Дізнайтеся, як Media Manipulator поводиться із завантаженими файлами: тимчасове зберігання, локальна ШІ-обробка, аналітика, реклама, перевірка контенту та видалення.',
+      "Як Media Manipulator поводиться із завантаженими файлами: тимчасове зберігання, локальна ШІ-обробка, аналітика, реклама, перевірка контенту й видалення.",
   },
   '/terms-of-service': {
-    title: 'Умови використання та правила допустимого використання | Media Manipulator',
+    title: "Умови використання та правила | Media Manipulator",
     description:
-      'Ознайомтеся з умовами Media Manipulator: завантажуваний контент, допустиме використання, обробка файлів, ШІ-функції, реклама та відповідальність користувачів.',
+      "Умови Media Manipulator: завантажуваний контент, допустиме використання, обробка файлів, ШІ-функції, реклама та відповідальність користувачів.",
   },
   '/pricing': {
-    title: 'Тарифи — Media Manipulator',
+    title: "Тарифи й ціни: безкоштовний і платні | Media Manipulator",
     description:
-      'Порівняйте безкоштовний тариф, тариф з обліковим записом і Premium: денні ліміти операцій, обмеження розміру файлів і тривалості відео, вихідна роздільна здатність, зберігання та реклама.',
+      "Порівняйте безкоштовний тариф, безкоштовний обліковий запис і платні тарифи: звичайні завдання на день, розмір файлу, тривалість відео, зберігання.",
   },
   '/blog': {
-    title: 'Гайди з конвертації, стиснення та редагування медіа | Блог Media Manipulator',
+    title: "Гайди з конвертації та стиснення медіа | Media Manipulator",
     description:
-      'Практичні статті про формати медіа, стиснення, метадані, транскрибацію та обробку файлів на базі FFmpeg від Media Manipulator.',
+      "Практичні статті про формати медіа, стиснення, метадані, транскрибування та обробку файлів на основі FFmpeg від Media Manipulator.",
   },
   '/blog/video/video-compression-guide': {
-    title: 'Гайд зі стиснення відео: зменшіть розмір файлу без втрати якості | Media Manipulator',
+    title: "Як стиснути відео: кодеки, бітрейт і розмір файлу",
     description:
-      'Дізнайтеся, як працює стиснення відео, як кодеки та бітрейт впливають на якість і як зменшити розмір відео для вебу на практичних прикладах Media Manipulator і FFmpeg.',
+      "Як працює стиснення відео, як кодеки та бітрейт впливають на якість і як зменшити розмір відеофайлу для вебу.",
   },
   '/blog/image/image-optimization-guide': {
-    title: 'Гайд з оптимізації зображень: стиснення, зміна розміру та конвертація для вебу | Media Manipulator',
+    title: "JPG, PNG чи WebP: гайд з оптимізації зображень",
     description:
-      'Дізнайтеся, як оптимізувати JPG, PNG, WebP, AVIF і GIF: швидші сайти, менші завантаження, краща якість і безпечний обмін без зайвих метаданих.',
+      "Як оптимізувати JPG, PNG, WebP, AVIF і GIF: швидші сайти, менші завантаження, краща якість і обмін без зайвих метаданих.",
   },
   '/blog/audio/audio-quality-guide': {
-    title: 'Гайд з якості звуку: бітрейт, формати, стиснення та очищення | Media Manipulator',
+    title: "Якість звуку: бітрейт, формати та стиснення",
     description:
-      'Дізнайтеся, як бітрейт, частота дискретизації, канали, кодеки, стиснення, очищення та транскрибація впливають на розмір і якість аудіофайлів.',
+      "Дізнайтеся, як бітрейт, частота дискретизації, канали, кодеки, стиснення, очищення та транскрибування впливають на розмір і якість аудіофайлів.",
   },
   '/tutorials/ai-frame-interpolation': {
-    title: 'Що таке ШІ-інтерполяція кадрів? Як працює згладжування FPS | Media Manipulator',
+    title: "Що таке інтерполяція кадрів? ШІ-згладжування FPS",
     description:
-      'Дізнайтеся, як працює ШІ-інтерполяція кадрів, чим вона відрізняється від простого перетворення FPS, коли обирати 48/60/120 fps, які бувають артефакти та як користуватися інструментом Media Manipulator.',
+      "Як працює ШІ-інтерполяція кадрів, чим вона відрізняється від простої зміни FPS, коли допомагає висока частота кадрів і яких артефактів чекати.",
   },
   '/tutorials/video/getting-started': {
-    title: 'Перші кроки в конвертації відео | Посібник Media Manipulator',
+    title: "Перші кроки в конвертації відео | Media Manipulator",
     description:
-      'Конвертуйте, стискайте, обрізайте та транскрибуйте відеофайли за допомогою відеоінструментів Media Manipulator.',
+      "Конвертуйте, стискайте, обрізайте й транскрибуйте відеофайли за допомогою відеоінструментів Media Manipulator.",
   },
   '/tutorials/audio/getting-started': {
-    title: 'Перші кроки в конвертації аудіо | Посібник Media Manipulator',
+    title: "Перші кроки в конвертації аудіо | Media Manipulator",
     description:
-      'Конвертуйте, стискайте, очищайте та транскрибуйте аудіофайли за допомогою аудіоінструментів Media Manipulator.',
+      "Конвертуйте, стискайте, очищуйте й транскрибуйте аудіофайли за допомогою аудіоінструментів Media Manipulator.",
   },
   '/tutorials/image/getting-started': {
-    title: 'Перші кроки в конвертації зображень | Посібник Media Manipulator',
+    title: "Перші кроки з конвертації зображень | Media Manipulator",
     description:
-      'Конвертуйте зображення, змінюйте їхній розмір, кадруйте та видаляйте метадані за допомогою інструментів Media Manipulator.',
+      "Конвертуйте зображення, змінюйте їхній розмір, кадруйте та видаляйте метадані за допомогою інструментів Media Manipulator.",
   },
   '/tutorials/content-studio': {
-    title: 'Як користуватися Darkroom: багатодоріжковий відеомонтаж у браузері | Media Manipulator',
+    title: "Як змонтувати відео в браузері в Darkroom",
     description:
-      'Покроковий посібник з Darkroom: імпорт медіа, багатодоріжковий таймлайн, обрізання, розрізання та ripple-видалення, крос-діссолви, кольорокорекція, текстові шари та експорт MP4 — усе в браузері.',
+      "Покроковий посібник з Darkroom: імпорт медіа, багатодоріжковий таймлайн, обрізання й розрізання кліпів, переходи, колір і текст, а потім експорт.",
   },
 };
 
 const DE_SEO_OVERRIDES: LocaleOverrides = {
   '/tools/medi': {
-    title: "Medi: KI-Guide und Bearbeitungs-Copilot | Media Manipulator",
+    title: "KI-Assistent für Medienbearbeitung: Medi | Media Manipulator",
     description:
-      "Medi findet das passende Tool, bereitet den Auftrag zur Bestätigung vor und bearbeitet Fotos, Videos und Animationen nach einer einfachen Bitte. Jede Bearbeitung ist begründet und lässt sich rückgängig machen.",
+      "Medi findet das passende Tool, bereitet den Auftrag zur Bestätigung vor und bearbeitet Fotos, Videos und Animationen auf Zuruf. Alles ist umkehrbar.",
   },
   '/tutorials/medi': {
-    title: "So verwenden Sie Medi, den Assistenten | Media Manipulator Tutorial",
+    title: "So verwenden Sie Medi, den Assistenten | Media Manipulator",
     description:
-      "Drei Abläufe mit Medi: das passende Tool finden, einen Auftrag zur Bestätigung vorbereiten und Fotos, Videos oder Animationen durch Beschreiben bearbeiten, mit einer Begründung für jede Änderung.",
+      "Drei Abläufe mit Medi: das passende Tool finden, einen Auftrag zur Bestätigung vorbereiten und Fotos, Videos oder Animationen per Beschreibung bearbeiten.",
   },
   '/tools/aperture': {
-    title: 'Aperture: Online-Fotoeditor mit Ebenen und Masken | Media Manipulator',
+    title: "Online-Fotoeditor: Ebenen, Kurven, Masken | Aperture",
     description:
-      'Bearbeiten Sie Fotos im Browser mit nicht destruktiven Einstellungsebenen, Gradationskurven, Farbbereichen, Masken und Fleckenreparatur und exportieren Sie dann JPG, PNG, WebP, AVIF oder TIFF in voller Auflösung.',
+      "Fotos im Browser: nicht destruktive Ebenen, Kurven, Farbbereiche, Masken, Reparatur und Export in voller Auflösung als JPG, PNG, WebP, AVIF oder TIFF.",
   },
   '/tutorials/aperture': {
-    title: 'So bearbeiten Sie ein Foto mit Aperture | Media-Manipulator-Tutorial',
+    title: "So bearbeiten Sie ein Foto mit Aperture | Media Manipulator",
     description:
-      'Schritt-für-Schritt-Tutorial zu Aperture: Foto öffnen, Licht und Farbe korrigieren, eine Farbe hervorheben, mit Masken bearbeiten, Makel reparieren, in voller Auflösung exportieren, Looks wiederverwenden und stapelweise anwenden.',
+      "Aperture-Tutorial: Foto öffnen, Licht und Farbe korrigieren, mit Masken arbeiten, Makel reparieren, in voller Auflösung exportieren, einen Look übertragen.",
   },
   '/tools/motion': {
-    title: 'Motion: Kostenloser SVG-Animationseditor | Media Manipulator',
+    title: "SVG animieren online: Export als Lottie und GIF | Motion",
     description:
-      'Animieren Sie SVG im Browser: Keyframes, Easing, Holds, Konturzeichnung, Bewegungspfade und Morphing. Export als animiertes SVG, Lottie JSON, React, JS, Flutter oder GIF.',
+      "Animieren Sie SVG im Browser: Keyframes, Easing, Holds, Konturen, Pfade und Morphing. Export als animiertes SVG, Lottie, React, JS, Flutter oder GIF.",
   },
   '/tutorials/motion': {
-    title: 'SVG mit Motion animieren | Media Manipulator Tutorial',
+    title: "SVG mit Motion animieren | Media Manipulator",
     description:
-      'Motion-Tutorial: SVG importieren, mit Keyframes animieren, Timing mit Easing und Holds gestalten, dann als animiertes SVG, Lottie, Code oder GIF exportieren.',
+      "Motion-Tutorial: SVG importieren, mit Keyframes animieren, Timing mit Easing und Holds gestalten, dann als SVG, Lottie, Code oder GIF exportieren.",
   },
   '/': {
-    title: 'Kostenloser Online-Konverter, -Editor und -Transkriptionsdienst für Medien | Media Manipulator',
+    title: "Kostenloser Medienkonverter und -Editor | Media Manipulator",
     description:
-      'Konvertieren, bearbeiten, komprimieren, transkribieren und analysieren Sie Bilder, Videos und Audio online. Media Manipulator bietet Medienkonvertierung, Metadaten-Tools, KI-Zusammenfassungen und datenschutzfreundliche Dateiverarbeitung.',
+      "Bilder, Videos und Audio online konvertieren, bearbeiten, komprimieren, transkribieren und prüfen. Kostenlose Tools und Editoren für Video, Foto und SVG.",
   },
   '/about': {
-    title: 'Über Media Manipulator | Kostenlose Online-Medientools von CreaTV Ltd.',
+    title: "Über Media Manipulator, ein Medien-Toolkit von CreaTV Ltd.",
     description:
-      'Media Manipulator ist ein kostenloser Dienst von CreaTV Ltd. zum Konvertieren, Bearbeiten, Komprimieren, Transkribieren und Analysieren von Bildern, Videos und Audio.',
+      "Media Manipulator ist ein kostenloser Dienst von CreaTV Ltd. zum Konvertieren, Bearbeiten, Komprimieren, Transkribieren und Prüfen von Medien.",
   },
   '/how-it-works': {
-    title: 'So funktioniert Media Manipulator | Dateikonvertierung, KI-Verarbeitung und temporäre Speicherung',
+    title: "So funktioniert Media Manipulator: Verarbeitung, KI, Daten",
     description:
-      'Erfahren Sie, wie Media Manipulator Ihre Dateien verarbeitet: Formatkonvertierung, KI-Transkription und -Zusammenfassungen, Sicherheitsprüfung der Uploads und temporäre Speicherung der Ergebnisse für bis zu 24 Stunden.',
+      "Wie Media Manipulator Dateien verarbeitet: Formatkonvertierung, KI-Transkription und Zusammenfassungen, Prüfung der Uploads und wie lange Dateien bleiben.",
   },
   '/tools': {
     title: 'Kostenlose Online-Medientools | Media Manipulator',
@@ -308,69 +308,69 @@ const DE_SEO_OVERRIDES: LocaleOverrides = {
       'Kostenlose Online-Tools für Bilder, Videos, Audio, KI und Metadaten – konvertieren, komprimieren, transkribieren, EXIF entfernen, Gesang trennen und mehr.',
   },
   '/tutorials': {
-    title: 'Media-Manipulator-Anleitungen | Tools für Bilder, Videos und Audio',
+    title: "Media-Manipulator-Tutorials: Bild, Video und Audio",
     description:
-      'Schritt-für-Schritt-Anleitungen zum Bild-, Video- und Audio-Konverter, zu Metadaten-Tools, Transkription und KI-Funktionen von Media Manipulator.',
+      "Schritt-für-Schritt-Anleitungen zum Bild-, Video- und Audio-Konverter, zu Metadaten-Tools, Transkription und KI-Funktionen von Media Manipulator.",
   },
   '/privacy-policy': {
-    title: 'Datenschutzerklärung | Media Manipulator',
+    title: "Datenschutzerklärung | Media Manipulator",
     description:
-      'Erfahren Sie, wie Media Manipulator mit hochgeladenen Dateien umgeht: temporäre Speicherung, lokale KI-Verarbeitung, Analytik, Werbung, Inhaltsprüfung und Löschung.',
+      "Wie Media Manipulator mit hochgeladenen Dateien umgeht: temporäre Speicherung, lokale KI-Verarbeitung, Analytik, Werbung, Inhaltsprüfung und Löschung.",
   },
   '/terms-of-service': {
-    title: 'Nutzungsbedingungen und Regeln zur zulässigen Nutzung | Media Manipulator',
+    title: "Nutzungsbedingungen und erlaubte Nutzung | Media Manipulator",
     description:
-      'Lesen Sie die Bedingungen von Media Manipulator: hochgeladene Inhalte, zulässige Nutzung, Dateiverarbeitung, KI-Funktionen, Werbung und Verantwortung der Nutzer.',
+      "Die Bedingungen von Media Manipulator: hochgeladene Inhalte, zulässige Nutzung, Dateiverarbeitung, KI-Funktionen, Werbung und Verantwortung der Nutzer.",
   },
   '/pricing': {
-    title: 'Preise – Media Manipulator',
+    title: "Preise und Tarife: kostenlos und bezahlt | Media Manipulator",
     description:
-      'Vergleichen Sie den kostenlosen Tarif, den Konto-Tarif und Premium: tägliche Operationslimits, Grenzen für Dateigröße und Videolänge, Ausgabeauflösung, Speicherung und Werbung.',
+      "Vergleichen Sie den kostenlosen Tarif, das Gratis-Konto und die bezahlten Tarife: Standardaufträge pro Tag, Dateigröße, Videolänge, Auflösung und Werbung.",
   },
   '/blog': {
-    title: 'Guides zu Medienkonvertierung, Komprimierung und Bearbeitung | Media Manipulator Blog',
+    title: "Guides: Konvertierung und Komprimierung | Media Manipulator",
     description:
-      'Praxisnahe Artikel über Medienformate, Komprimierung, Metadaten, Transkription und FFmpeg-basierte Dateiverarbeitung von Media Manipulator.',
+      "Praxisnahe Artikel über Medienformate, Komprimierung, Metadaten, Transkription und FFmpeg-basierte Dateiverarbeitung von Media Manipulator.",
   },
   '/blog/video/video-compression-guide': {
-    title: 'Videokomprimierung erklärt: Dateigröße reduzieren ohne Qualitätsverlust | Media Manipulator',
+    title: "Video komprimieren: Codecs, Bitrate und Dateigröße",
     description:
-      'Erfahren Sie, wie Videokomprimierung funktioniert, wie Codecs und Bitrate die Qualität beeinflussen und wie Sie Videos fürs Web verkleinern – mit praktischen Beispielen aus Media Manipulator und FFmpeg.',
+      "Wie Videokomprimierung funktioniert, wie Codecs und Bitrate die Qualität beeinflussen und wie Sie die Dateigröße eines Videos fürs Web verringern.",
   },
   '/blog/image/image-optimization-guide': {
-    title: 'Bildoptimierung erklärt: Komprimieren, Skalieren und Konvertieren fürs Web | Media Manipulator',
+    title: "JPG, PNG oder WebP: Bilder fürs Web optimieren",
     description:
-      'Erfahren Sie, wie Sie JPG, PNG, WebP, AVIF und GIF optimieren: schnellere Websites, kleinere Downloads, bessere Qualität und sicheres Teilen ohne überflüssige Metadaten.',
+      "Wie Sie JPG, PNG, WebP, AVIF und GIF optimieren: schnellere Websites, kleinere Downloads, gute Qualität und Teilen ohne überflüssige Metadaten.",
   },
   '/blog/audio/audio-quality-guide': {
-    title: 'Audioqualität erklärt: Bitrate, Formate, Komprimierung und Bereinigung | Media Manipulator',
+    title: "Audioqualität: Bitrate, Formate und Komprimierung",
     description:
-      'Erfahren Sie, wie Bitrate, Abtastrate, Kanäle, Codecs, Komprimierung, Bereinigung und Transkription Größe und Qualität von Audiodateien beeinflussen.',
+      "Erfahren Sie, wie Bitrate, Abtastrate, Kanäle, Codecs, Komprimierung, Bereinigung und Transkription Größe und Qualität von Audiodateien beeinflussen.",
   },
   '/tutorials/ai-frame-interpolation': {
-    title: 'Was ist KI-Frame-Interpolation? So funktioniert FPS-Glättung | Media Manipulator',
+    title: "Was ist Frame-Interpolation? KI-FPS-Glättung erklärt",
     description:
-      'Erfahren Sie, wie KI-Frame-Interpolation funktioniert, worin sie sich von einfacher FPS-Umwandlung unterscheidet, wann 48/60/120 fps sinnvoll sind, welche Artefakte auftreten können und wie Sie das Tool von Media Manipulator nutzen.',
+      "Wie KI-Frame-Interpolation funktioniert, was sie von einfacher FPS-Umwandlung trennt, wann mehr Bilder pro Sekunde helfen und welche Artefakte auftreten.",
   },
   '/tutorials/video/getting-started': {
-    title: 'Erste Schritte mit der Videokonvertierung | Media-Manipulator-Anleitung',
+    title: "Erste Schritte: Videos konvertieren | Media Manipulator",
     description:
-      'Konvertieren, komprimieren, schneiden und transkribieren Sie Videodateien mit den Video-Tools von Media Manipulator.',
+      "Konvertieren, komprimieren, schneiden und transkribieren Sie Videodateien mit den Video-Tools von Media Manipulator.",
   },
   '/tutorials/audio/getting-started': {
-    title: 'Erste Schritte mit der Audiokonvertierung | Media-Manipulator-Anleitung',
+    title: "Erste Schritte: Audio konvertieren | Media Manipulator",
     description:
-      'Konvertieren, komprimieren, bereinigen und transkribieren Sie Audiodateien mit den Audio-Tools von Media Manipulator.',
+      "Konvertieren, komprimieren, bereinigen und transkribieren Sie Audiodateien mit den Audio-Tools von Media Manipulator.",
   },
   '/tutorials/image/getting-started': {
-    title: 'Erste Schritte mit der Bildkonvertierung | Media-Manipulator-Anleitung',
+    title: "Erste Schritte: Bilder konvertieren | Media Manipulator",
     description:
-      'Konvertieren Sie Bilder, ändern Sie ihre Größe, schneiden Sie sie zu und entfernen Sie Metadaten mit den Tools von Media Manipulator.',
+      "Konvertieren Sie Bilder, ändern Sie ihre Größe, schneiden Sie sie zu und entfernen Sie Metadaten mit den Tools von Media Manipulator.",
   },
   '/tutorials/content-studio': {
-    title: 'Darkroom nutzen: Mehrspur-Videoschnitt im Browser | Media Manipulator',
+    title: "Video im Browser bearbeiten mit Darkroom",
     description:
-      'Schritt-für-Schritt-Anleitung für Darkroom: Medienimport, Mehrspur-Timeline, Zuschneiden, Schneiden und Ripple-Löschen, Überblendungen, Farbkorrektur, Textebenen und MP4-Export – alles im Browser.',
+      "Darkroom-Tutorial: Medien importieren, eine Multitrack-Timeline bauen, Clips trimmen und teilen, Übergänge, Farbe und Text hinzufügen und dann exportieren.",
   },
 };
 

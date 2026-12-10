@@ -118,6 +118,7 @@
     "operatedBy": "Operado pela CreaTV Ltd. · Colorado, EUA",
     "changelog": "Registo de alterações",
     "status": "Estado",
+    "faq": "Perguntas frequentes",
     "licenses": "Licenças de código aberto",
     "deleteAccount": "Eliminar conta",
     "jobsCompleted": "{{value}} jobs completed"
@@ -131,7 +132,7 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "Novo",
-      "body": "Edite, sobreponha e misture vídeo e áudio numa linha temporal multipista e exporte em MP4, MOV, WebM ou MKV: um editor ao estilo do Premiere Pro, diretamente no seu navegador.",
+      "body": "Edite, sobreponha e misture vídeo e áudio numa linha temporal multipista e depois exporte, diretamente no seu navegador.",
       "cta": "Experimentar o Darkroom"
     },
     "hero": {

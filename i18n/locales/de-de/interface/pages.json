@@ -412,7 +412,7 @@
     }
   },
   "tutorials": {
-    "title": "Media Manipulator Tutorials",
+    "title": "Anleitungen für Media Manipulator",
     "intro": "Schritt-für-Schritt-Anleitungen für jedes Media-Manipulator-Werkzeug. Egal, ob Sie eine einzelne MP3 konvertieren, PNGs stapelweise skalieren, Gesichter aus einem Foto unkenntlich machen oder Gesang aus einem Musiktrack herauslösen — die folgenden Tutorials führen Sie durch jede Option im rechten Konvertierungspanel.",
     "readTutorial": "Tutorial lesen →",
     "tutorials": {
@@ -438,7 +438,7 @@
         "page": {
           "eyebrow": "Video-Tutorial",
           "title": "So verwenden Sie Darkroom",
-          "intro": "Darkroom ist ein Multi-Track-Videoeditor im Stil von Premiere Pro, der vollständig in Ihrem Browser läuft. Laden Sie Video, Bilder und Audio hoch, ordnen Sie sie auf einer Zeitleiste an, schichten und mischen Sie Spuren, fügen Sie Effekte hinzu und exportieren Sie ein fertiges Video (MP4, MOV oder MKV) — ohne Software zu installieren. Diese Anleitung führt Sie durch den gesamten Workflow.",
+          "intro": "Darkroom ist ein Multi-Track-Videoeditor, der vollständig in Ihrem Browser läuft. Laden Sie Video, Bilder und Audio hoch, ordnen Sie sie auf einer Zeitleiste an, schichten und mischen Sie Spuren, fügen Sie Effekte hinzu und exportieren Sie ein fertiges Video (MP4, MOV oder MKV) — ohne Software zu installieren. Diese Anleitung führt Sie durch den gesamten Workflow.",
           "overviewAlt": "Der Darkroom-Editor mit Medienablage, Vorschau, Clip-Effekte-Panel und einer Multi-Track-Zeitleiste.",
           "overviewCaption": "Der Darkroom-Arbeitsbereich: Medienablage (links), Live-Vorschau (Mitte), Clip-Effekte (rechts) und die Multi-Track-Zeitleiste (unten).",
           "create": {
@@ -2773,6 +2773,7 @@
     "eyebrow": "Stimmen",
     "title": "Meine Stimmen auf ElevenLabs",
     "intro": "Ich bin Mitchell Wintrow, der Entwickler von Media Manipulator. Ich habe auf ElevenLabs zwei professionelle Stimmklone erstellt, und beide sind öffentlich in der ElevenLabs-Stimmbibliothek – jeder kann sie für Erzählungen, Figuren, Videos und Spiele verwenden.",
+    "metaDesc": "Zwei professionelle Stimmklone von Mitchell Wintrow, Entwickler von Media Manipulator, öffentlich bei ElevenLabs für Erzählungen, Videos und Spiele.",
     "made": "Beide Stimmen sind in über 14 Sprachen getestet und verifiziert. Die zwei Szenen unten laufen in acht davon. Sie wurden mit Eleven v4 und Audio-Tags erzeugt, mit Soundeffekten von ElevenLabs und eigener Musik aus Suno.",
     "languageLabel": "Demo-Sprache",
     "languageHint": "Beide Szenen wechseln gemeinsam.",
@@ -3010,7 +3011,7 @@
     "new": "Neu",
     "improved": "Verbessert",
     "fixed": "Behoben",
-    "metaTitle": "Änderungsprotokoll | Media Manipulator",
+    "metaTitle": "Neuerungen: neue Tools und Korrekturen | Media Manipulator",
     "metaDesc": "Versionshinweise zu Media Manipulator: neue Tools, Kontofunktionen, Darkroom-Updates und Fehlerbehebungen."
   },
   "licenses": {
@@ -3217,8 +3218,8 @@
     ]
   },
   "contact": {
-    "metaTitle": "Media Manipulator kontaktieren | Support, Datenschutz und Presse",
-    "metaDesc": "Kontaktieren Sie die Menschen hinter Media Manipulator: Support und Abrechnung unter support@media-manipulator.com, Datenschutzanfragen unter privacy@media-manipulator.com oder über das Kontaktformular. Wir antworten in der Regel innerhalb von zwei Werktagen.",
+    "metaTitle": "Kontakt: Support, Datenschutz und Presse | Media Manipulator",
+    "metaDesc": "Kontaktieren Sie die Menschen hinter Media Manipulator: Support und Abrechnung, Datenschutzanfragen, Presse oder das Kontaktformular.",
     "title": "Media Manipulator kontaktieren",
     "intro": "Fragen, Fehlermeldungen, Abrechnungsprobleme, Datenschutzanfragen oder eine Idee für eine Zusammenarbeit: Senden Sie uns eine Nachricht über das Formular oder schreiben Sie uns direkt per E-Mail. Jede Nachricht liest ein Mensch.",
     "whoTitle": "An wen Sie schreiben",

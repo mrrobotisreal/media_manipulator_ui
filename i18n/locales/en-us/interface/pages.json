@@ -438,7 +438,7 @@
         "page": {
           "eyebrow": "Video Tutorial",
           "title": "How to Use Darkroom",
-          "intro": "Darkroom is a Premiere Pro–style, multi-track video editor that runs entirely in your browser. Upload video, images, and audio, arrange them on a timeline, layer and mix tracks, add effects, and export a finished video (MP4, MOV or MKV) — no software to install. This guide walks through the whole workflow.",
+          "intro": "Darkroom is a multi-track video editor that runs entirely in your browser. Upload video, images, and audio, arrange them on a timeline, layer and mix tracks, add effects, and export a finished video (MP4, MOV or MKV) — no software to install. This guide walks through the whole workflow.",
           "overviewAlt": "The Darkroom editor showing the media bin, preview, clip effects panel, and a multi-track timeline.",
           "overviewCaption": "The Darkroom workspace: media bin (left), live preview (center), clip effects (right), and the multi-track timeline (bottom).",
           "create": {
@@ -2773,6 +2773,7 @@
     "eyebrow": "Voices",
     "title": "My voices on ElevenLabs",
     "intro": "I'm Mitchell Wintrow, the creator of Media Manipulator. I made two professional voice clones on ElevenLabs, and both are public in the ElevenLabs voice library, so anyone can use them for narration, characters, videos and games.",
+    "metaDesc": "Two professional voice clones by Mitchell Wintrow, creator of Media Manipulator, public in the ElevenLabs voice library for narration, videos and games.",
     "made": "Both voices are tested and verified in over 14 languages. The two scenes below play in eight of them. They were rendered on Eleven v4 with audio tags, with sound effects from ElevenLabs and original scores made in Suno.",
     "languageLabel": "Demo language",
     "languageHint": "Both scenes switch together.",
@@ -3010,7 +3011,7 @@
     "new": "New",
     "improved": "Improved",
     "fixed": "Fixed",
-    "metaTitle": "Changelog | Media Manipulator",
+    "metaTitle": "Changelog: New Tools, Features and Fixes | Media Manipulator",
     "metaDesc": "Release notes for Media Manipulator: new tools, account features, Darkroom updates and fixes."
   },
   "licenses": {
@@ -3218,7 +3219,7 @@
   },
   "contact": {
     "metaTitle": "Contact Media Manipulator | Support, Privacy and Press",
-    "metaDesc": "Contact the people behind Media Manipulator: support and billing at support@media-manipulator.com, privacy requests at privacy@media-manipulator.com, or the contact form. We usually reply within two business days.",
+    "metaDesc": "Contact the people behind Media Manipulator: support and billing, privacy requests, press, or the contact form.",
     "title": "Contact Media Manipulator",
     "intro": "Questions, bug reports, billing problems, privacy requests or a partnership idea: send a message with the form or email us directly. A person reads every message.",
     "whoTitle": "Who you are writing to",

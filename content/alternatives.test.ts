@@ -10,16 +10,20 @@
  * - Title 30 to 60 characters, description 70 to 155 (growth spec 3.1 rule 1).
  * - The plain-text rule for another product: a disclaimer saying there is no affiliation.
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
   ALTERNATIVE_PAGES,
   pageLabels,
+  pageToolSlugs,
   pageParas,
   paraCites,
   paraCopy,
   type AlternativePage,
 } from '@/content/alternatives';
+import { isReviewSafeInternalHref } from '@/content/reviewAllowlist';
 import { TOOL_PAGES } from '@/content/toolPages';
 import { norm, proseBlocks, sentences, words } from '@/content/toolCopyMetrics';
 import { LIVE_TOKEN, copyForms, isLiveText, resolveToken, withoutTokens } from '@/lib/alternatives/live';
@@ -165,5 +169,75 @@ describe('MM175: head and identity', () => {
   it.each(ALTERNATIVE_PAGES.map((p) => [p.slug, p]))('%s: a reviewed page carries its review date', (_slug, page) => {
     if (page.reviewed) expect(page.lastReviewed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     else expect(page.lastReviewed).toBeUndefined();
+  });
+});
+
+// MM187: the four pages it adds (VEED, Kapwing, Clideo, FreeConvert) run through every check
+// above, plus these. `MM187_SLUGS` grows one page at a time (ticket decision 10).
+const MM187_SLUGS = ['veed', 'kapwing', 'clideo', 'freeconvert'] as const;
+const mm187Pages = () => ALTERNATIVE_PAGES.filter((p) => (MM187_SLUGS as readonly string[]).includes(p.slug));
+
+/**
+ * The private facts file (docs repo, beside the UI checkout; absent from a plain clone of this
+ * public repo, where the check is skipped). Every source a page lists must be recorded there as
+ * `[source: <href>, read <date>]` with the page's own read date (ticket MM187 decision 2).
+ */
+const FACTS_FILE = join(process.cwd(), '..', 'docs', 'growth', 'research', 'competitor-facts.md');
+
+describe('MM187: competitor figures are sourced', () => {
+  it.each(ALTERNATIVE_PAGES.map((p) => [p.slug, p]))('%s: a sentence with a figure about the other product cites a source', (_slug, page) => {
+    // A digit next to the other product's name is one of its figures (a price, a limit, a date).
+    const name = page.competitor.toLowerCase();
+    for (const para of pageParas(page)) {
+      for (const form of copyForms(paraCopy(para))) {
+        for (const s of sentences(withoutTokens(form))) {
+          if (s.toLowerCase().includes(name) && /[0-9$€£]/.test(s)) expect(paraCites(para).length, s).toBeGreaterThan(0);
+        }
+      }
+    }
+    // The hero's board describes the other product: its line cites what it says.
+    for (const row of page.readout) if (row.state !== 'open') expect(paraCites(row.detail).length, row.label).toBeGreaterThan(0);
+  });
+
+  it.skipIf(!existsSync(FACTS_FILE)).each(ALTERNATIVE_PAGES.map((p) => [p.slug, p]))(
+    '%s: every source is recorded in the facts file with its address and read date',
+    (_slug, page) => {
+      const facts = readFileSync(FACTS_FILE, 'utf8');
+      const missing = page.sources.filter((s) => !facts.includes(`[source: ${s.href}, read ${s.read}]`)).map((s) => `${s.id} ${s.href}`);
+      expect(missing).toEqual([]);
+    },
+  );
+});
+
+describe('MM187: each page is its own comparison', () => {
+  it('the four addresses ship unreviewed', () => {
+    for (const page of mm187Pages()) {
+      expect(page.reviewed, page.slug).toBe(false);
+      expect(page.lastReviewed, page.slug).toBeUndefined();
+    }
+    expect(mm187Pages().map((p) => p.slug)).toEqual([...MM187_SLUGS]);
+  });
+
+  it.each(mm187Pages().map((p) => [p.slug, p]))('%s has a "where <name> is better" section with at least four points', (_slug, page) => {
+    const section = page.sections.find((s) => s.heading === `Where ${page.competitor} is better`);
+    expect(section, page.slug).toBeDefined();
+    expect(section?.block?.kind).toBe('terms');
+    expect(section?.block?.kind === 'terms' ? section.block.items.length : 0).toBeGreaterThanOrEqual(4);
+  });
+
+  it.each(mm187Pages().map((p) => [p.slug, p]))('%s links only to real, listed tool pages and embeds none', (_slug, page) => {
+    for (const slug of pageToolSlugs(page)) {
+      const tool = TOOL_PAGES.find((t) => t.slug === slug);
+      expect(tool, slug).toBeDefined();
+      expect(tool?.aliasOf, slug).toBeUndefined();
+      // Never a followed link to a thin noindex page (growth spec 4.3).
+      expect(isReviewSafeInternalHref(`/tools/${slug}`), slug).toBe(true);
+    }
+  });
+
+  it.each(mm187Pages().map((p) => [p.slug, p]))('%s: one H1, the competitor named in the head', (_slug, page) => {
+    expect(page.h1).toContain(page.competitor);
+    expect(page.metaTitle).toContain(page.competitor);
+    expect(page.sources.length).toBeGreaterThanOrEqual(3);
   });
 });

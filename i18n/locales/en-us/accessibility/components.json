@@ -38,7 +38,8 @@
     "gaugeUnlimited": "{{label}} ∞: no daily limit on everyday jobs",
     "aiGauge": "{{label}} {{used}} / {{limit}} AI jobs used today",
     "openUpgrade": "See how to get a bigger daily allowance",
-    "openAccount": "Open your account"
+    "openAccount": "Open your account",
+    "loading": "Loading your allowance"
   },
   "accountMenu": {
     "open": "Account menu"

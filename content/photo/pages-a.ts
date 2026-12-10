@@ -9,9 +9,9 @@ const PAGES: PhotoPageBody[] = [
     name: `${PHOTO_BRAND}`,
     h1: `${PHOTO_BRAND}: Online Photo Editor`,
     tagline: 'A layer-based photo editor in your browser: exposure, curves, color, masks, healing and presets, exported at full resolution.',
-    metaTitle: `${PHOTO_BRAND} Online Photo Editor: Layers, Curves, Masks | Media Manipulator`,
+    metaTitle: `Online Photo Editor: Layers, Curves, Masks | ${PHOTO_BRAND}`,
     metaDescription: `Edit photos in your browser with ${PHOTO_BRAND}: non-destructive adjustment layers, curves, levels, HSL, masks, spot healing, presets and full-resolution export.`,
-    ogTitle: `${PHOTO_BRAND}: Online Photo Editor`,
+    ogTitle: 'Online Photo Editor: Layers, Curves, Masks',
     ogDescription: `Non-destructive photo editing in the browser. Stack adjustment layers, mask them, heal spots and export JPG, PNG, WebP, AVIF or TIFF at full resolution.`,
     embed: {
       title: 'Open the editor',

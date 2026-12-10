@@ -115,6 +115,7 @@
     "operatedBy": "由CreaTV Ltd.运营 · 美国科罗拉多州",
     "changelog": "更新日志",
     "status": "服务状态",
+    "faq": "常见问题",
     "licenses": "开源许可证",
     "deleteAccount": "删除账户",
     "jobsCompleted": "{{value}} jobs completed"
@@ -128,7 +129,7 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "新",
-      "body": "在多轨时间线上编辑、叠加和混合视频与音频，然后导出MP4、MOV、WebM 或 MKV——一款Premiere Pro风格的编辑器，直接在浏览器中运行。",
+      "body": "在多轨时间线上编辑、叠加和混合视频与音频，然后导出，全部直接在浏览器中完成。",
       "cta": "试用Darkroom"
     },
     "hero": {

@@ -49,7 +49,7 @@ interface GaugeProps {
   used: number;
   limit: number;
   tone: string;
-  /** Renders the dashed placeholder state at the same size. */
+  /** The allowance is still loading: a placeholder bar where the count goes, at the same size. */
   pending?: boolean;
 }
 
@@ -61,7 +61,7 @@ interface GaugeLabelProps {
 const Gauge: React.FC<GaugeProps & GaugeLabelProps> = ({ used, limit, tone, pending, label }) => {
   const unlimited = isUnlimited(limit);
   const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
-  const count = pending ? '— / —' : unlimited ? '∞' : `${used} / ${limit}`;
+  const count = unlimited ? '∞' : `${used} / ${limit}`;
   return (
     <span className={cn('flex w-full flex-col items-stretch gap-0.5', tone)}>
       {/* The legend, quiet, in the interface face: it names the allowance, the count is the
@@ -75,9 +75,17 @@ const Gauge: React.FC<GaugeProps & GaugeLabelProps> = ({ used, limit, tone, pend
           `accessibility:quotaMeter.gauge` and `aiGauge` both start "{{label}} {{used}} /
           {{limit}}". Hiding this text instead does NOT satisfy the rule: axe compares the
           accessible name against text visible on screen, aria-hidden or not. */}{' '}
-      <span className="num whitespace-nowrap text-[11px] leading-none" data-testid="quota-meter-readout">
-        {count}
-      </span>
+      {pending ? (
+        // MM206: while the allowance loads, a quiet bar about the width of a short count, the
+        // count line's exact height (so resolving moves nothing), never "— / —": dashes are page
+        // text, and a crawler or a reader that caught the header before the API answered read
+        // them as the counter. Static on purpose: the meter never animates for attention.
+        <span aria-hidden="true" data-testid="quota-meter-placeholder" className="block h-[11px] w-8 rounded-sm bg-edge-strong" />
+      ) : (
+        <span className="num whitespace-nowrap text-[11px] leading-none" data-testid="quota-meter-readout">
+          {count}
+        </span>
+      )}
       <span
         aria-hidden="true"
         className="relative block h-[2px] w-full overflow-hidden rounded-full bg-edge-strong"
@@ -192,9 +200,17 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({ metric = 'ops', classNam
   const unlimited = isUnlimited(limit);
   // MM90: an unlimited AI allowance (operator) has nothing worth a second box.
   if (ai && unlimited && !auth.loading) return null;
+  // MM206: loading has finished and still no allowance is known, so the limits could not be
+  // loaded at all (the usage request failed after its retry and no gated response has carried
+  // the quota headers since). That used to leave "— / —" up for good, which is what a 404 page
+  // showed whenever the API refused or never answered: an outage (Cloudflare 502), or an
+  // automated browser whose user agent the API's edge blocks (403, read by the page as a CORS
+  // failure). No counter is better than one that never resolves. It comes back on its own
+  // when a refetch (window focus) or a gated response supplies the limits.
+  if (!auth.loading && limit <= 0 && !unlimited) return null;
   // An unlimited allowance (operator) is a resolved state with nothing to
   // fill, not a pending one: it links to the account like any signed-in meter.
-  const pending = auth.loading || (limit <= 0 && !unlimited);
+  const pending = auth.loading;
   const tone = pending ? 'text-muted-foreground' : unlimited ? 'text-data' : toneFor(used, limit);
   const remaining = unlimited ? Number.POSITIVE_INFINITY : Math.max(0, limit - used);
   const atLimit = !pending && remaining === 0;
@@ -206,8 +222,16 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({ metric = 'ops', classNam
   if (pending) {
     // Not a button yet: nothing to open, and a control that does nothing is
     // worse than a readout. Same box, so resolving costs no layout.
+    // MM206: an indeterminate progress bar named "Loading your allowance" (no value yet), so a
+    // screen reader hears what the quiet box is instead of nothing; its children are
+    // presentational, so the legend is not read twice.
     return (
-      <span aria-hidden="true" data-quota-meter={metric} className={cn(shell, 'opacity-60', className)}>
+      <span
+        role="progressbar"
+        aria-label={t('accessibility:quotaMeter.loading')}
+        data-quota-meter={metric}
+        className={cn(shell, 'opacity-60', className)}
+      >
         {gauge}
       </span>
     );

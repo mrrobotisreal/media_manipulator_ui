@@ -760,6 +760,10 @@ body.cs-focused [data-site-footer] {
 .mm-alt-row[data-state="closed"] .mm-alt-lamp {
   animation: mm-alt-switch-off 1.6s var(--ease-instrument) 0.25s both;
 }
+.mm-alt-row[data-state="limited"] .mm-alt-lamp {
+  background: var(--accent-premium);
+  animation: mm-alt-flicker 4.8s ease-in-out 0.6s infinite;
+}
 .mm-alt-row[data-state="open"] .mm-alt-lamp {
   background: var(--accent-data);
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-data) 60%, transparent), 0 0 8px 1px color-mix(in oklab, var(--accent-data) 55%, transparent);
@@ -770,6 +774,12 @@ body.cs-focused [data-site-footer] {
   18% { background: var(--surface-3); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.45); }
   30% { background: var(--accent-premium); box-shadow: 0 0 6px color-mix(in oklab, var(--accent-premium) 45%, transparent); }
   44%, 100% { background: var(--surface-3); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.45); }
+}
+/* MM187: open with a catch (a watermark, a lower resolution): steady amber with a short dip. */
+@keyframes mm-alt-flicker {
+  0%, 62%, 100% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-premium) 55%, transparent), 0 0 7px 1px color-mix(in oklab, var(--accent-premium) 45%, transparent); }
+  66% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-premium) 25%, transparent), 0 0 2px 0 color-mix(in oklab, var(--accent-premium) 20%, transparent); }
+  70% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-premium) 55%, transparent), 0 0 7px 1px color-mix(in oklab, var(--accent-premium) 45%, transparent); }
 }
 @keyframes mm-alt-breathe {
   0%, 100% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-data) 60%, transparent), 0 0 8px 1px color-mix(in oklab, var(--accent-data) 55%, transparent); }

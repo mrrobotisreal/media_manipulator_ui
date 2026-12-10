@@ -2,7 +2,7 @@
   "contentStudio": {
     "title": "Darkroom",
     "badge": "New",
-    "tagline": "Edit, layer, and mix video & audio on a multi-track timeline — then export MP4, MOV, WebM or MKV. A Premiere Pro–style editor, right in your browser.",
+    "tagline": "Edit, layer and mix video and audio on a multi-track timeline, then export, right in your browser.",
     "backToTools": "Back to tools",
     "slots": {
       "mediaBin": {

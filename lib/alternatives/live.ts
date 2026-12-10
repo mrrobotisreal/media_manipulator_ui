@@ -8,6 +8,7 @@
 //   {anonymous.opsPerDay}        a tier's numeric limit (formatted by its field name)
 //   {free.maxFileBytes}          bytes  -> "1 GB"
 //   {anonymous.resultRetentionHours} hours -> "24 hours" / "7 days"
+//   {anonymous.maxVideoSeconds}  seconds -> "5 minutes" / "2 hours" (MM187)
 //   {price.premium.monthly}      a served USD price -> "$8"
 //   {tool.inputFormats}          the tool page's own input list -> "JPG, PNG or WebP"
 //
@@ -50,6 +51,20 @@ export function hoursInWords(hours: number): string | null {
   return `${days} days`;
 }
 
+/** "5 minutes", "20 minutes", "2 hours", "90 seconds": a length limit in words, from seconds. */
+export function secondsInWords(seconds: number): string | null {
+  if (!Number.isFinite(seconds) || seconds <= 0) return null;
+  if (seconds % 3600 === 0) {
+    const hours = seconds / 3600;
+    return hours === 1 ? '1 hour' : `${hours} hours`;
+  }
+  if (seconds % 60 === 0) {
+    const minutes = seconds / 60;
+    return minutes === 1 ? '1 minute' : `${minutes} minutes`;
+  }
+  return `${seconds} seconds`;
+}
+
 /** "JPG, PNG or WebP" from ['jpg', 'jpeg', 'png', 'webp'] (jpeg folds into JPG). */
 export function formatList(formats: readonly string[]): string | null {
   const names: string[] = [];
@@ -70,6 +85,7 @@ function tierValue(tiers: TiersResponse | null, tier: string, field: string): st
   if (typeof value !== 'number' || !Number.isFinite(value)) return null;
   if (field.endsWith('Bytes')) return value > 0 ? formatBytes(value) : null;
   if (field.endsWith('Hours')) return hoursInWords(value);
+  if (field.endsWith('Seconds')) return secondsInWords(value);
   if (field.endsWith('PerDay')) {
     if (value < 0) return 'unlimited';
     // An allowance of zero would turn "you can run N a day" into a false sentence.

@@ -115,6 +115,7 @@
     "operatedBy": "Vận hành bởi CreaTV Ltd. · Colorado, Hoa Kỳ",
     "changelog": "Nhật ký thay đổi",
     "status": "Trạng thái",
+    "faq": "Câu hỏi thường gặp",
     "licenses": "Giấy phép mã nguồn mở",
     "deleteAccount": "Xóa tài khoản",
     "jobsCompleted": "{{value}} jobs completed"
@@ -128,7 +129,7 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "Mới",
-      "body": "Chỉnh sửa, xếp lớp và phối video & âm thanh trên dòng thời gian đa track, rồi xuất MP4, MOV, WebM hoặc MKV — một trình biên tập kiểu Premiere Pro, ngay trong trình duyệt của bạn.",
+      "body": "Chỉnh sửa, xếp lớp và phối video & âm thanh trên dòng thời gian đa track, rồi xuất file, ngay trong trình duyệt của bạn.",
       "cta": "Dùng thử Darkroom"
     },
     "hero": {

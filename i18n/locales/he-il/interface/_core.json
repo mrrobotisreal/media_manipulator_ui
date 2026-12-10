@@ -124,6 +124,7 @@
     "operatedBy": "מופעל על ידי CreaTV Ltd. · קולורדו, ארה״ב",
     "changelog": "יומן שינויים",
     "status": "סטטוס",
+    "faq": "שאלות נפוצות",
     "licenses": "רישיונות קוד פתוח",
     "deleteAccount": "מחיקת החשבון",
     "jobsCompleted": "{{value}} jobs completed"
@@ -137,7 +138,7 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "חדש",
-      "body": "ערכו, שכבו ומזגו וידאו ואודיו בציר זמן רב-רצועות, ולאחר מכן ייצאו ל־MP4,‏ MOV,‏ WebM או MKV — עורך בסגנון Premiere Pro, ישירות בדפדפן.",
+      "body": "ערכו, שכבו ומזגו וידאו ואודיו על טיימליין מרובה־רצועות, ואז ייצאו, ישירות בדפדפן.",
       "cta": "לנסות את Darkroom"
     },
     "hero": {

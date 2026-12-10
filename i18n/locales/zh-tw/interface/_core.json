@@ -115,6 +115,7 @@
     "operatedBy": "由 CreaTV Ltd. 營運 · 美國科羅拉多州",
     "changelog": "更新日誌",
     "status": "服務狀態",
+    "faq": "常見問題",
     "licenses": "開源授權",
     "deleteAccount": "刪除帳號",
     "jobsCompleted": "{{value}} jobs completed"
@@ -128,7 +129,7 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "新功能",
-      "body": "在多軌時間軸上編輯、疊加並混合影片與音訊，再匯出為 MP4、MOV、WebM 或 MKV。這是一款 Premiere Pro 風格的剪輯器，直接在你的瀏覽器中執行。",
+      "body": "在多軌時間軸上編輯、疊加並混合影片與音訊，再匯出，全部直接在你的瀏覽器中完成。",
       "cta": "試用 Darkroom"
     },
     "hero": {

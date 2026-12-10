@@ -38,7 +38,8 @@
     "gaugeUnlimited": "{{label}} ∞：常规任务无每日限制",
     "aiGauge": "{{label}} {{used}} / {{limit}}：今天已使用的AI任务",
     "openUpgrade": "了解如何获得更高的每日额度",
-    "openAccount": "打开你的账号"
+    "openAccount": "打开你的账号",
+    "loading": "正在加载你的每日额度"
   },
   "accountMenu": {
     "open": "账号菜单"

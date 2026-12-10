@@ -8,6 +8,7 @@ import { ResourceHints } from '@/components/seo/resource-hints';
 import { TutorialByline } from '@/components/articles/article-byline';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { toolLinkRel } from '@/content/reviewAllowlist';
 import { Panel } from '@/components/darkroom/panel';
 import { MagicCard } from '@/components/magicui/magic-card';
 
@@ -118,6 +119,7 @@ const ContentStudioTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
                   <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`)}</p>
                   <Link
                     href={localizeHref('/tools/content-studio', loc)}
+                    rel={toolLinkRel('/tools/content-studio')}
                     data-track="tutorial.cta:content-studio"
                     className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
                   >
