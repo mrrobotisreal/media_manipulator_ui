@@ -85,7 +85,7 @@ const viToolPages = {
       workedExamples: [
         {
           title: 'Logo vẽ dần trong 2 giây dưới dạng SVG động',
-          body: 'Một logo chữ gồm vài đường path với bộ tạo hoạt ảnh Vẽ dần kéo dài 2.000 ms, xuất thành SVG động. Vẽ dần là hoạt ảnh stroke-dasharray và stroke-dashoffset, thứ CSS biểu diễn được trên mọi trình duyệt lớn, nên bộ xuất ghi một khối <style> gồm @keyframes và hoàn toàn không có script. Tệp là SVG của bạn cộng thêm vài trăm byte CSS, phát ngay khi được đưa vào trang, và được tính là một lượt xuất svg_animated: không có tài khoản, đó là một trong 2 lượt mỗi ngày và nằm trong giới hạn độ dài 10 giây dành cho khách; với tài khoản miễn phí, là một trong 5 lượt. Bản xuất là một phép biến đổi chuỗi trong trình duyệt của bạn và hoàn tất ngay lập tức.',
+          body: 'Một logo chữ gồm vài đường path với bộ tạo hoạt ảnh Vẽ dần kéo dài 2.000 ms, xuất thành SVG động. Vẽ dần là hoạt ảnh stroke-dasharray và stroke-dashoffset, thứ CSS biểu diễn được trên mọi trình duyệt lớn, nên bộ xuất ghi một khối <style> gồm @keyframes và hoàn toàn không có script. Tệp là SVG của bạn cộng thêm vài trăm byte CSS, phát ngay khi được đưa vào trang, và được tính là một lượt xuất svg_animated trong hạn mức hằng ngày của gói bạn dùng (bảng gói trên trang này hiển thị hạn mức của từng gói và hoạt ảnh dài nhất có thể xuất). Bản xuất là một phép biến đổi chuỗi trong trình duyệt của bạn và hoàn tất ngay lập tức.',
         },
         {
           title: 'Vòng lặp biến hình 400 x 400 dưới dạng GIF',
@@ -102,7 +102,7 @@ const viToolPages = {
       faq: [
         {
           question: 'Motion có miễn phí không?',
-          answer: 'Có. Mở Motion, vẽ, tạo hoạt ảnh, lưu trong trình duyệt này và xuất SVG tĩnh đều miễn phí, không giới hạn và không cần tài khoản. Xuất hoạt ảnh được tính vào hạn mức hằng ngày tùy theo gói của bạn: mặc định là 2 lượt mỗi ngày khi không có tài khoản (chỉ SVG động), 5 lượt với tài khoản miễn phí, 30 lượt với Premium và 150 lượt với Pro. Bảng gói trên trang này hiển thị hạn mức và định dạng hiện hành của từng gói.',
+          answer: 'Có. Mở Motion, vẽ, tạo hoạt ảnh, lưu trong trình duyệt này và xuất SVG tĩnh đều miễn phí, không giới hạn và không cần tài khoản. Motion đang ở giai đoạn beta và mở cho mọi người. Xuất hoạt ảnh được tính vào hạn mức hằng ngày tùy theo gói của bạn; bảng gói trên trang này lấy trực tiếp từ máy chủ của chúng tôi và hiển thị số lượt xuất mỗi ngày cùng định dạng của từng gói.',
         },
         {
           question: 'Tôi có thể xuất những định dạng nào?',
@@ -110,7 +110,7 @@ const viToolPages = {
         },
         {
           question: 'Giới hạn là gì?',
-          answer: 'Lượt xuất hoạt ảnh được đếm theo ngày và đặt lại vào nửa đêm UTC; lượt xuất bị từ chối không được tính, nhưng lượt xuất bạn hủy sau khi đã bị tính thì vẫn được tính. Khách không có tài khoản chỉ lưu được dự án trong trình duyệt và có thể xuất hoạt ảnh dài tối đa 10 giây; tài khoản miễn phí lưu được 3 dự án vào tài khoản, Premium 25 dự án, Pro không giới hạn. Mỗi tệp SVG và Lottie nhập vào tối đa 4 MB, còn xuất GIF tối đa 50 fps và 2 GB đầu ra. Mọi con số hiện hành đều có trong bảng gói trên trang này và trên trang giá.',
+          answer: 'Lượt xuất hoạt ảnh được đếm theo ngày và đặt lại vào nửa đêm UTC; lượt xuất bị từ chối không được tính, nhưng lượt xuất bạn hủy sau khi đã bị tính thì vẫn được tính. Khách không có tài khoản chỉ lưu được dự án trong trình duyệt. Gói của bạn quyết định bạn có bao nhiêu lượt xuất hoạt ảnh mỗi ngày, lưu được bao nhiêu dự án vào tài khoản và hoạt ảnh xuất ra dài tối đa bao lâu: bảng gói trên trang này lấy trực tiếp từ máy chủ của chúng tôi và hiển thị tất cả các con số đó, trang giá cũng vậy. Mỗi tệp SVG và Lottie nhập vào tối đa 4 MB, còn xuất GIF tối đa 50 fps và 2 GB đầu ra.',
         },
         {
           question: 'Tôi có thể tạo hoạt ảnh cho SVG có sẵn không?',

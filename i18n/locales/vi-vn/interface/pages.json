@@ -2210,7 +2210,7 @@
     "pendingFrom": "Premium từ {{date}}",
     "proBadge": "Tốt nhất cho Motion",
     "recommended": "Khuyên dùng",
-    "motionNote": "Motion, trình biên tập hoạt ảnh SVG, đang được triển khai. Hạn mức của nó được liệt kê để bạn thấy mỗi gói bao gồm gì."
+    "motionNote": "Motion, trình biên tập hoạt ảnh SVG, đang ở giai đoạn beta và mở cho mọi người. Số lượt xuất Motion mỗi ngày của từng gói có trong bảng ở trên."
   },
   "account": {
     "title": "Tài khoản của bạn",
@@ -3024,6 +3024,7 @@
     "unmodified": "Được sử dụng nguyên bản. Mã nguồn có sẵn tại liên kết phía trên."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Cách {{brand}} hoạt động",
       "whatItIsTitle": "Nó là gì",
