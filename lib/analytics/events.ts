@@ -238,6 +238,9 @@ export const EVENTS = {
   // MM116b: Medi proposed a single-tool job (the confirmation card was shown) / the visitor pressed its button.
   ASSISTANT_JOB_PROPOSED: 'assistant_job_proposed',
   ASSISTANT_JOB_CONFIRMED: 'assistant_job_confirmed',
+  // MM210: "Build it" carried a Darkroom plan through its steps (started / ended).
+  ASSISTANT_BUILD_STARTED: 'assistant_build_started',
+  ASSISTANT_BUILD_COMPLETED: 'assistant_build_completed',
   ASSISTANT_LIMIT_HIT: 'assistant_limit_hit',
 
   // --- Video / audio summary (MM75) -----------------------------------------
@@ -472,6 +475,8 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   assistant_auto_apply_toggled: PRIORITY_NORMAL,
   assistant_job_proposed: PRIORITY_NORMAL,
   assistant_job_confirmed: PRIORITY_HIGH,
+  assistant_build_started: PRIORITY_NORMAL,
+  assistant_build_completed: PRIORITY_HIGH,
   assistant_limit_hit: PRIORITY_CRITICAL,
 
   // Video / audio summary (MM75)
@@ -1671,6 +1676,25 @@ export interface AssistantJobConfirmedProps {
   mode: 'run' | 'open';
   quota_metric: AssistantJobQuotaMetricProp;
 }
+/** MM210: steps of a Medi build, bucketed (never step text). */
+export type AssistantBuildStepsBucket = '0' | '1' | '2-3' | '4-6' | '7-10' | '11+';
+export type AssistantBuildOutcome = 'completed' | 'step_failed' | 'stopped' | 'discarded' | 'limit' | 'error';
+export interface AssistantBuildStartedProps {
+  surface: AssistantSurfaceProp;
+  /** Steps the build will run. */
+  steps_bucket: Exclude<AssistantBuildStepsBucket, '0'>;
+  /** The plan was longer than today's edits left; the build runs up to that point. */
+  capped: boolean;
+  /** Off: each step waits for Apply. */
+  auto_apply: boolean;
+}
+export interface AssistantBuildCompletedProps {
+  surface: AssistantSurfaceProp;
+  steps_bucket: Exclude<AssistantBuildStepsBucket, '0'>;
+  /** Steps that landed. */
+  done_bucket: AssistantBuildStepsBucket;
+  outcome: AssistantBuildOutcome;
+}
 export interface AssistantLimitHitProps {
   surface: AssistantSurfaceProp;
   tier: Tier;
@@ -2007,6 +2031,8 @@ export interface EventPropsMap {
   assistant_auto_apply_toggled: AssistantAutoApplyToggledProps;
   assistant_job_proposed: AssistantJobProposedProps;
   assistant_job_confirmed: AssistantJobConfirmedProps;
+  assistant_build_started: AssistantBuildStartedProps;
+  assistant_build_completed: AssistantBuildCompletedProps;
   assistant_limit_hit: AssistantLimitHitProps;
 
   summary_generated: SummaryGeneratedProps;

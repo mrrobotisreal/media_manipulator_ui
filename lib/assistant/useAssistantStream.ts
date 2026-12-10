@@ -50,6 +50,8 @@ export interface SendOptions {
   frame?: AssistantChatBody['frame'];
   /** MM116a (guide): the dropped file this message is about. */
   fileRef?: string;
+  /** MM210: a step of "Build it". */
+  buildStep?: AssistantChatBody['buildStep'];
 }
 
 export interface UseAssistantStreamOptions {
@@ -213,6 +215,7 @@ export function useAssistantStream(opts: UseAssistantStreamOptions) {
         ...(options.frame ? { frame: options.frame } : {}),
         ...(options.plan ? { plan: true } : {}),
         ...(options.fileRef ? { fileRef: options.fileRef } : {}),
+        ...(options.buildStep ? { buildStep: options.buildStep } : {}),
       };
       const tier = surface === 'guide' ? 'guide' : options.plan ? 'plan' : 'copilot';
       void run(body, { plan: !!options.plan, hasFrame: !!options.frame, userTurns, tier });
@@ -223,7 +226,7 @@ export function useAssistantStream(opts: UseAssistantStreamOptions) {
 
   /** Copilots (MM108): answer an `edits` event of the current turn. Not charged by the API. */
   const continueEdit = React.useCallback(
-    (result: NonNullable<AssistantChatBody['editResult']>, tier: 'copilot' | 'plan' = 'copilot'): boolean => {
+    (result: NonNullable<AssistantChatBody['editResult']>, tier: 'copilot' | 'plan' = 'copilot', buildStep?: AssistantChatBody['buildStep']): boolean => {
       if (controller.current || !convRef.current || !turnRef.current) return false;
       setMessages((list) => [...list, emptyAssistant()]);
       const body: AssistantChatBody = {
@@ -233,6 +236,7 @@ export function useAssistantStream(opts: UseAssistantStreamOptions) {
         conversationId: convRef.current,
         turnId: turnRef.current,
         editResult: result,
+        ...(buildStep ? { buildStep } : {}),
       };
       const userTurns = messages.filter((m) => m.role === 'user').length;
       void run(body, { plan: false, hasFrame: !!result.frameAfter, userTurns, tier });
