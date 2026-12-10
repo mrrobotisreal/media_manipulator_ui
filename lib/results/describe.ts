@@ -66,6 +66,8 @@ export interface ResultOriginal {
   mime?: string;
   /** Object URL for the original, when the caller already made one. */
   objectUrl?: string;
+  /** Byte size of the original when `file` is null (home keeps it beside the object URL). */
+  sizeBytes?: number;
   kind: ResultKind;
 }
 
@@ -95,6 +97,11 @@ export interface ResultDescriptor {
   strippedCount?: number;
   /** Shared-queue wait in ms, when the API reported one (MM33 queue line). */
   queueWaitMs?: number;
+  /**
+   * MM182: the job exists to make the file smaller (compress video / image), so the header's
+   * size line leads with the saving. Absent for every other task.
+   */
+  compression?: true;
 }
 
 export interface DescribeInput {
@@ -278,6 +285,14 @@ const KIND_BY_TASK: Record<string, ResultKind> = {
   voice_design: 'audio',
 };
 
+/** Tasks whose purpose is a smaller file (MM182: the size line leads with the saving). */
+const COMPRESS_TASKS: ReadonlySet<string> = new Set(['compress_video', 'video_compressor', 'compress_mp4', 'compress_image']);
+
+/** True when a task's purpose is a smaller file. */
+export function isCompressionTask(task: string | undefined): boolean {
+  return !!task && COMPRESS_TASKS.has(task);
+}
+
 const isUsableMime = (mime: string | undefined): mime is string =>
   !!mime && !/^application\/octet-stream/i.test(mime.trim());
 
@@ -383,5 +398,6 @@ export function describe(input: DescribeInput): ResultDescriptor {
     ...(job.metadataAvailable ? { metadataAvailable: job.metadataAvailable } : {}),
     ...(job.strippedCount ? { strippedCount: job.strippedCount } : {}),
     ...(typeof job.queueWaitMs === 'number' && job.queueWaitMs >= 0 ? { queueWaitMs: job.queueWaitMs } : {}),
+    ...(isCompressionTask(task) ? { compression: true as const } : {}),
   };
 }

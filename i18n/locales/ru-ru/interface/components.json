@@ -291,10 +291,16 @@
       "noRecharge": "Повторное скачивание не запускает задачу заново и ничего не списывает."
     },
     "compare": "Compare",
-    "original": "Original",
-    "result": "Result",
+    "original": "Оригинал",
+    "result": "Результат",
     "runAnother": "Run another",
-    "size": "Size",
+    "size": "Размер",
+    "sizeSummary": {
+      "sizes": "С {{before}} до {{after}}",
+      "smaller": "С {{before}} до {{after}}, на {{percent}} меньше",
+      "larger": "С {{before}} до {{after}}, больше оригинала",
+      "lowerQuality": "Чтобы получить файл поменьше, попробуйте качество пониже."
+    },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
     "loadFailed": "Could not load the result.",

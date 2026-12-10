@@ -289,6 +289,12 @@
     "result": "Kết quả",
     "runAnother": "Chạy lần khác",
     "size": "Kích thước",
+    "sizeSummary": {
+      "sizes": "Từ {{before}} thành {{after}}",
+      "smaller": "Từ {{before}} xuống {{after}}, nhỏ hơn {{percent}}",
+      "larger": "Từ {{before}} lên {{after}}, lớn hơn bản gốc",
+      "lowerQuality": "Hãy thử chất lượng thấp hơn để có tệp nhỏ hơn."
+    },
     "keepsUntil": "Lưu đến",
     "loading": "Đang tải bản xem trước…",
     "loadFailed": "Không tải được kết quả.",
