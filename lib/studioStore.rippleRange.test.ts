@@ -96,6 +96,12 @@ describe('rippleDeleteRanges (MM198 decision 1)', () => {
     });
     store().rippleDeleteRanges([{ start: 2, end: 4 }]);
     expect(store().project!.transcriptFingerprint).toBe('deadbeef');
+
+    // Captions from before MM198 (no fingerprint) were trusted; the first cut stamps them.
+    load();
+    expect(store().project!.transcriptFingerprint).toBeUndefined();
+    store().rippleDeleteRanges([{ start: 2, end: 4 }]);
+    expect(store().project!.transcriptFingerprint).toBe(transcriptFingerprint(store().project!.tracks, kind));
   });
 
   it('toSaveRequest sends the fingerprint', () => {

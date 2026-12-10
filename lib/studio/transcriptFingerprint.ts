@@ -50,11 +50,13 @@ export function transcriptIsFresh(stored: string | undefined, tracks: readonly S
 
 /**
  * After an edit that moves the sound and the words together (a ripple range delete), a transcript
- * that matched before still matches: give `after` the fingerprint of its new timing. A stale or
- * absent fingerprint stays as it was.
+ * that matched before still matches: give `after` the fingerprint of its new timing (decision 7:
+ * "after each panel cut"). An absent fingerprint was trusted, so it is stamped too once there are
+ * word-timed captions; a stale one stays stale.
  */
 export function carryTranscriptFingerprint(before: StudioProject, after: StudioProject, kindOf?: FingerprintAssetKind): StudioProject {
   const fp = before.transcriptFingerprint;
-  if (!fp || fp !== transcriptFingerprint(before.tracks, kindOf)) return after;
+  if (fp && fp !== transcriptFingerprint(before.tracks, kindOf)) return after;
+  if (!fp && !after.captions.some((c) => (c.words?.length ?? 0) > 0)) return after;
   return { ...after, transcriptFingerprint: transcriptFingerprint(after.tracks, kindOf) };
 }

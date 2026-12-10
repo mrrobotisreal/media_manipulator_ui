@@ -197,6 +197,8 @@ interface StudioState {
   snapping: boolean;
   selectedMarkerId: string | null;
   markersPanelOpen: boolean;
+  /** MM198: the transcript panel (edit by text) is shown under the timeline toolbar. */
+  transcriptPanelOpen: boolean;
   /** Mixer drawer (part 19). Ephemeral UI state. */
   mixerOpen: boolean;
   cheatSheetOpen: boolean;
@@ -301,6 +303,7 @@ interface StudioState {
   notifyLocked: (trackId: string) => void;
   toggleSnapping: () => void;
   setMarkersPanelOpen: (open: boolean) => void;
+  setTranscriptPanelOpen: (open: boolean) => void;
   setCheatSheetOpen: (open: boolean) => void;
   /** Rename a lane; blank clears it back to the "V1"/"A1" default. */
   setTrackName: (trackId: string, name: string) => void;
@@ -831,6 +834,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
   snapping: true,
   selectedMarkerId: null,
   markersPanelOpen: false,
+  transcriptPanelOpen: false,
   mixerOpen: false,
   cheatSheetOpen: false,
   lockNotice: null,
@@ -900,6 +904,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
       selectedMarkerId: null,
       toolMode: 'select',
       markersPanelOpen: false,
+      transcriptPanelOpen: false,
       mixerOpen: false,
       cheatSheetOpen: false,
       lockNotice: null,
@@ -1494,6 +1499,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
   notifyLocked: (trackId) => set((s) => ({ lockNotice: lockNoticeFor(s, trackId) })),
   toggleSnapping: () => set((s) => ({ snapping: !s.snapping })),
   setMarkersPanelOpen: (open) => set({ markersPanelOpen: open }),
+  setTranscriptPanelOpen: (open) => set({ transcriptPanelOpen: open }),
   setCheatSheetOpen: (open) => set({ cheatSheetOpen: open }),
 
   setTrackName: (trackId, name) =>
