@@ -45,9 +45,6 @@ vi.mock('next/navigation', async (orig) => ({
   useParams: () => ({}),
 }));
 
-/** English plus each reviewed language whose strings MM186 has regenerated. */
-const ENFORCED = new Set(['']);
-
 export const TITLE_MIN = 30;
 export const TITLE_MAX = 60;
 export const DESC_MIN = 70;
@@ -108,8 +105,9 @@ describe('MM186 decision 4: titles, descriptions and H1s of every indexable page
     return reviewedPrefixes.has(first) ? first : '';
   };
   const byLocale = (prefix: string) => addresses.filter((u) => localeOf(u) === prefix);
-  // Spec §5.2 LENGTH_ENFORCED_LOCALES: a language joins once its titles are regenerated (§3.1 rule 10).
-  const LENGTH_ENFORCED = ['', 'de', 'ru', 'uk'].filter((p) => ENFORCED.has(p));
+  // Spec §5.2 LENGTH_ENFORCED_LOCALES: English plus every reviewed language (§3.1 rule 10).
+  // A language joins this list once it is reviewed and its titles are regenerated.
+  const LENGTH_ENFORCED = ['', 'de', 'ru', 'uk'];
   it.each(LENGTH_ENFORCED)(`/%s: title ${TITLE_MIN}–${TITLE_MAX}, description ${DESC_MIN}–${DESC_MAX}, one H1`, { timeout: 120_000 }, async (prefix) => {
     const problems: string[] = [];
     const urls = byLocale(prefix);
