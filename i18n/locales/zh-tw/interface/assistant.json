@@ -299,7 +299,9 @@
         "px": "px",
         "s": "秒",
         "semitones": "半音",
-        "x": "倍"
+        "x": "倍",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "逐字稿格式",
@@ -382,7 +384,10 @@
         "textSize": "文字大小",
         "textColor": "文字顏色",
         "textGravity": "文字位置",
-        "depth": "深度"
+        "depth": "深度",
+        "targetMB": "目標大小",
+        "targetKB": "目標大小",
+        "preset": "預設大小"
       },
       "values": {
         "Center": "置中",
@@ -458,7 +463,10 @@
         "black": "黑色",
         "remove": "移除人聲",
         "isolate": "分離人聲",
-        "split": "拆成分軌"
+        "split": "拆成分軌",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "電子郵件"
       }
     }
   }

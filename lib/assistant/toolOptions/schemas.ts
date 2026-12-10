@@ -35,7 +35,10 @@ import {
   text,
   type OptionShape,
 } from './fields';
+import { IMAGE_TARGET_BOUNDS, KB, MB, VIDEO_SIZE_PRESETS, VIDEO_TARGET_BOUNDS, type VideoPresetId } from '@/lib/compressPresets';
 import { DEFAULT_STEM_COUNT, VOCAL_MODES, modeForOperation } from '@/lib/audio/stems';
+
+const VIDEO_PRESET_IDS = VIDEO_SIZE_PRESETS.map((p) => p.id) as [VideoPresetId, ...VideoPresetId[]];
 
 /** The subset of a tool page's embed config (and of the panel's props) that decides its options. */
 export interface OptionsSpecInput {
@@ -125,6 +128,10 @@ function imageSpec(p: OptionsSpecInput): OptionsSpec {
   if (ai === 'none' && !locked) {
     Object.assign(shape, { vectorizeThreshold: int(1, 99, { label: 'Trace threshold', description: 'Only for SVG output: lower keeps less, higher keeps more.', default: 50 }) });
   }
+  // MM185: the compress-image page can aim at a size (JPG and WebP only).
+  if (p.defaultTask === 'compress_image') {
+    Object.assign(shape, { targetKB: int(IMAGE_TARGET_BOUNDS.min / KB, IMAGE_TARGET_BOUNDS.max / KB, { label: 'Target size', unit: 'KB', description: 'JPG or WebP at most this size; replaces quality.' }) });
+  }
   return spec(family, shape);
 }
 
@@ -210,6 +217,10 @@ function specializedSpec(task: string, p: OptionsSpecInput): OptionsSpec | null 
         codec: pick(COMPRESSOR_CODEC_CHOICES, { label: 'Codec', description: 'Ignored for WebM (VP9).', default: 'h264' }),
         resolution: pick(COMPRESSION_RESOLUTIONS, { label: 'Resolution', description: 'Maximum height in pixels, or keep the original.', default: 'keep' }),
         stripAudio: bool({ label: 'Remove audio', default: false }),
+        // MM185: compress to a size. targetMB switches the panel to "Target size"; preset names
+        // the chip (its size is the platform limit in lib/compressPresets.ts) and wins over targetMB.
+        targetMB: num(VIDEO_TARGET_BOUNDS.min / MB, VIDEO_TARGET_BOUNDS.max / MB, { label: 'Target size', unit: 'MB', description: 'Result at most this size (two-pass); replaces level and CRF.' }),
+        preset: pick(VIDEO_PRESET_IDS, { label: 'Size preset', description: VIDEO_SIZE_PRESETS.map((p) => `${p.id} = ${p.platform} ${p.megabytes} MB`).join(', ') }),
       });
     case 'video_trimmer':
     case 'mp4_trimmer':

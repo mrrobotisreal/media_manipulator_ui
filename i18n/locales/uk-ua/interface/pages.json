@@ -2825,7 +2825,9 @@
     "aliasHeading": "Повний посібник, приклади та FAQ",
     "aliasLink": "Прочитайте повний посібник про «{{name}}»",
     "workedExamplesHeading": "Приклади з реальними числами",
-    "whenNotToUseHeading": "Коли цей інструмент не підходить"
+    "whenNotToUseHeading": "Коли цей інструмент не підходить",
+    "sizePresetsHeading": "Стиснути до розміру",
+    "sizePresetUse": "Використати цей розмір"
   },
   "contentStudioGuide": {
     "summaryTitle": "Як працює Darkroom — короткий посібник",

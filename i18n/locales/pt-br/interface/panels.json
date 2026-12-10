@@ -2165,5 +2165,35 @@
         "pro": "Exportações acima de {{mp}} MP estão incluídas no Pro."
       }
     }
+  },
+  "compressTarget": {
+    "modeLabel": "Comprimir por",
+    "modes": {
+      "quality": "Qualidade",
+      "target": "Tamanho-alvo"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "E-mail"
+    },
+    "video": {
+      "label": "Deixar o arquivo com no máximo",
+      "chipsLabel": "Limites de tamanho dos lugares para onde mais se envia vídeo",
+      "empty": "Digite um tamanho ou escolha para onde o vídeo vai.",
+      "hint": "O resultado terá {{target}} ou menos. Nós escolhemos a taxa de bits e, se o tamanho exigir, a resolução.",
+      "alreadyUnder": "Este arquivo tem {{size}}, já abaixo de {{target}}. Não há nada para comprimir: envie como está ou escolha um tamanho menor.",
+      "tooSmall": "Este vídeo não consegue ficar tão pequeno. O menor possível é cerca de {{size}}, ou corte o vídeo antes.",
+      "useSmallest": "Usar {{size}}",
+      "note": "Duas passadas pelo vídeo: a primeira o mede, a segunda distribui o tamanho que você definiu. Leva mais ou menos o dobro do tempo de comprimir por qualidade."
+    },
+    "image": {
+      "label": "Deixar a imagem com no máximo",
+      "chipsLabel": "Limites de tamanho comuns para imagens",
+      "empty": "Digite um tamanho em KB ou escolha um. Deixe vazio para usar o número de qualidade.",
+      "hint": "O resultado terá {{target}} ou menos. Primeiro testamos qualidades e, se não bastar, reduzimos as dimensões.",
+      "alreadyUnder": "Esta imagem tem {{size}}, já abaixo de {{target}}. Não há nada para comprimir: escolha um tamanho menor.",
+      "formatOnly": "Um tamanho-alvo funciona com JPG ou WebP. PNG é sem perdas, então escolha JPG ou WebP como saída para mirar um tamanho.",
+      "qualityByTarget": "Definida pelo tamanho-alvo."
+    }
   }
 }

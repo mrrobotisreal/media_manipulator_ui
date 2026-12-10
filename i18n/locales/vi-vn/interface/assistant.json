@@ -299,7 +299,9 @@
         "px": "px",
         "s": "giây",
         "semitones": "nửa cung",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Định dạng bản chép lời",
@@ -382,7 +384,10 @@
         "textSize": "Cỡ chữ",
         "textColor": "Màu chữ",
         "textGravity": "Vị trí chữ",
-        "depth": "Độ sâu"
+        "depth": "Độ sâu",
+        "targetMB": "Dung lượng mục tiêu",
+        "targetKB": "Dung lượng mục tiêu",
+        "preset": "Dung lượng đặt sẵn"
       },
       "values": {
         "Center": "Giữa",
@@ -458,7 +463,10 @@
         "black": "Đen",
         "remove": "Loại bỏ giọng hát",
         "isolate": "Tách giọng hát",
-        "split": "Tách thành stem"
+        "split": "Tách thành stem",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
       }
     }
   }

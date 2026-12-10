@@ -29,7 +29,8 @@ import { makeThumbnail, thumbnailable } from '@/lib/history/thumbnail';
 import { useResultBlob } from '@/lib/results/useResultBlob';
 import { useResultDownload } from '@/lib/results/useResultDownload';
 import { isDownloadGuarded } from '@/lib/results/downloadController';
-import { summarizeSize } from '@/lib/results/sizeSummary';
+import { summarizeSize, summarizeTarget } from '@/lib/results/sizeSummary';
+import { formatDecimalSize } from '@/lib/compressPresets';
 import { cn } from '@/lib/utils';
 import { compareFor, readCompareMode, writeCompareMode, type CompareMode as CompareViewMode } from './compare';
 import { resetResultAnalyticsForTests, useResultAnalytics, type ResultSurface } from './result-analytics';
@@ -484,6 +485,12 @@ function ResultPanelBody({
         : t(`resultPanel.sizeSummary.${sizeSummary.key}`, { before, after });
   }
   const sizeHint = sizeSummary && sizeSummary.key !== 'resultOnly' && sizeSummary.lowerQualityHint;
+  // MM185: a compress-to-a-target job adds "Target 10 MB, result 9.6 MB" (decimal megabytes, the
+  // unit the target was asked in, so the two numbers compare at a glance).
+  const targetSummary = summarizeTarget({ target: descriptor.targetBytes, after: resultSizeBytes });
+  const targetText = targetSummary
+    ? t('resultPanel.sizeSummary.target', { target: formatDecimalSize(targetSummary.target, formatNumber, t), after: formatDecimalSize(targetSummary.after, formatNumber, t) })
+    : null;
   const sideDescriptor =
     shown === 'original' && original
       ? { kind: original.kind, fileName: original.file?.name ?? original.fileName ?? descriptor.fileName, mime: original.file?.type || original.mime || 'application/octet-stream', sizeBytes: original.file?.size }
@@ -575,7 +582,12 @@ function ResultPanelBody({
           )}
           {expires && <Stat label={t('resultPanel.keepsUntil')} value={expires} />}
         </div>
-        {sizeHint && (
+        {targetText && (
+          <p className="basis-full text-sm font-medium text-data" data-testid="result-target" data-target-met={targetSummary?.met ? 'true' : 'false'}>
+            {targetText}
+          </p>
+        )}
+        {sizeHint && !targetText && (
           <p className="basis-full text-sm text-muted-foreground" data-testid="result-size-hint">
             {t('resultPanel.sizeSummary.lowerQuality')}
           </p>

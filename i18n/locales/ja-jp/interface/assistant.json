@@ -299,7 +299,9 @@
         "px": "px",
         "s": "秒",
         "semitones": "半音",
-        "x": "倍"
+        "x": "倍",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "文字起こしの形式",
@@ -382,7 +384,10 @@
         "textSize": "文字サイズ",
         "textColor": "文字色",
         "textGravity": "テキストの位置",
-        "depth": "深度"
+        "depth": "深度",
+        "targetMB": "目標サイズ",
+        "targetKB": "目標サイズ",
+        "preset": "サイズのプリセット"
       },
       "values": {
         "Center": "中央",
@@ -458,7 +463,10 @@
         "black": "黒",
         "remove": "ボーカルを除去",
         "isolate": "ボーカルを分離",
-        "split": "ステムに分割"
+        "split": "ステムに分割",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "メール"
       }
     }
   }

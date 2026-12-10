@@ -103,6 +103,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
         output_bytes: job.resultSizeBytes,
         output_format: resultFormatOf(job.resultFileName),
         queue_wait_ms: typeof job.queueWaitMs === 'number' ? job.queueWaitMs : undefined,
+        ...timing?.compress,
         ...stems,
       };
       analytics.track(EVENTS.JOB_COMPLETED, props, trackOptions);
@@ -110,7 +111,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
     } else {
       analytics.track(
         EVENTS.JOB_FAILED,
-        { job_id: job.id, duration_ms: durationMs, reason: 'processing_failed', stage: stageOf(job.currentStage), ...stems },
+        { job_id: job.id, duration_ms: durationMs, reason: 'processing_failed', stage: stageOf(job.currentStage), ...timing?.compress, ...stems },
         trackOptions,
       );
     }

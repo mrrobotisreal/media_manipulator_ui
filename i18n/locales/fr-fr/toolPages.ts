@@ -5006,14 +5006,15 @@ const frToolPages = {
     'compress-image': {
       name: 'Compresser une image',
       h1: 'Compresser une image en ligne gratuitement',
-      tagline: 'Réduisez le poids des fichiers JPG, PNG et WebP pour des sites plus rapides, des envois plus légers et un partage plus simple.',
+      tagline: 'Réduisez le poids des fichiers JPG, PNG et WebP par qualité, ou jusqu’à une taille en Ko que vous fixez, pour des sites plus rapides et des formulaires limités.',
       metaTitle: 'Compresser une image en ligne gratuitement | Media Manipulator',
       metaDescription: 'Compresseur d’images en ligne gratuit. Réduisez le poids des fichiers JPG, PNG et WebP tout en gardant une bonne qualité. Sans inscription. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       ogTitle: 'Compresser une image en ligne gratuitement',
       ogDescription: 'Réduisez le poids des fichiers JPG, PNG et WebP tout en gardant une bonne qualité. Gratuit, rapide, sans inscription.',
-      intro: 'Compresser une image consiste à la réencoder pour que la même image occupe moins d’octets. Cette page ouvre le convertisseur d’images avec le champ de qualité déjà réglé sur 80 et le format de sortie aligné sur votre envoi : un JPG reste un JPG et un WebP reste un WebP. Sur notre serveur, la tâche est une seule commande ImageMagick : le fichier est orienté automatiquement d’après son indicateur de rotation EXIF, puis écrit avec -quality 80, ou le nombre entre 1 et 100 que vous saisissez. Pour le JPG et le WebP, ce nombre est ce qui décide du poids du fichier. Pour le PNG, il est ignoré, car le PNG est sans perte ; le vrai levier pour une photo PNG est donc de basculer la sortie en JPG ou en WebP.',
+      intro: 'Compresser une image consiste à la réencoder pour que la même image occupe moins d’octets. Cette page ouvre le convertisseur d’images avec le champ de qualité déjà réglé sur 80 et le format de sortie aligné sur votre envoi : un JPG reste un JPG et un WebP reste un WebP. Sur notre serveur, la tâche est une seule commande ImageMagick : le fichier est orienté automatiquement d’après son indicateur de rotation EXIF, puis écrit avec -quality 80, ou le nombre entre 1 et 100 que vous saisissez. Pour le JPG et le WebP, ce nombre est ce qui décide du poids du fichier. Pour le PNG, il est ignoré, car le PNG est sans perte ; le vrai levier pour une photo PNG est donc de basculer la sortie en JPG ou en WebP. Quand un formulaire ou un portail impose une limite stricte, saisissez-la dans le champ de taille cible : pour un JPG ou un WebP, le serveur essaie des qualités jusqu’à ce que le fichier tienne, et ne réduit les dimensions en pixels que si même la qualité la plus basse est trop lourde.',
       whatItDoes: [
         'Réencode la sortie JPG et WebP à la qualité de votre choix ; le formulaire démarre à 80.',
+        'Compresse aussi un JPG ou un WebP jusqu’à une taille cible en Ko : le serveur cherche la qualité de 92 à 20, puis réduit les dimensions si nécessaire, en sept encodages au plus, et ne renvoie jamais un fichier au-dessus de la cible.',
         'Conserve le format d’entrée sauf si vous le changez ; faire passer une photo PNG en WebP ou en JPG est ce qui apporte les grandes économies pour le PNG.',
         'Peut réduire les dimensions en pixels dans la même passe : une largeur ou une hauteur saisie dans les champs de redimensionnement est appliquée avant le réglage de qualité, de sorte que les deux économies se cumulent.',
         'Recopie les balises EXIF, IPTC et XMP d’origine sur le fichier compressé, sauf si vous réglez le mode de métadonnées sur « supprimer ».',
@@ -5025,8 +5026,8 @@ const frToolPages = {
           description: 'Tout fichier jusqu’au plafond par fichier de votre offre, soit 200 Mo pour les visiteurs par défaut.',
         },
         {
-          title: 'Choisir un nombre de qualité',
-          description: '80 est prédéfini. De 60 à 75, la réduction est plus forte ; à partir de 90, presque tout est conservé.',
+          title: 'Choisir une qualité ou une taille',
+          description: '80 est prédéfini. De 60 à 75, la réduction est plus forte ; ou saisissez une taille en Ko, ou choisissez 50 Ko, 100 Ko, 200 Ko ou 1 Mo.',
         },
         {
           title: 'ImageMagick réencode',
@@ -5043,6 +5044,8 @@ const frToolPages = {
         'La sortie PNG ne reçoit jamais d’argument -quality : baisser le nombre sur une tâche PNG vers PNG ne change donc rien. Le convertisseur n’exécute ni pngquant ni aucune réduction de palette ; pour alléger un PNG, vous changez son format.',
         'Dans le mode de métadonnées par défaut, le serveur exécute exiftool -TagsFromFile <original> -all:all -unsafe sur le résultat : les balises d’appareil, d’objectif, de date et GPS survivent donc à la compression. Choisir « supprimer » exécute à la place exiftool -all= sur la sortie.',
         'Un redimensionnement, si vous en définissez un, a lieu avant l’application de la qualité. Une largeur seule conserve les proportions ; largeur plus hauteur force cette boîte exacte même si les proportions diffèrent.',
+        'Une taille cible lance la même commande plusieurs fois avec des réglages différents : d’abord la qualité 92, puis la qualité 20 ; si 20 tient, une recherche dichotomique entre les deux trouve la qualité la plus haute qui tient, sinon les dimensions sont réduites avec -resize en qualité 20 jusqu’à ce qu’une taille tienne. Sept encodages au plus sont faits, et le meilleur sous la cible (les plus grandes dimensions, puis la qualité la plus haute) est conservé.',
+        'Les tailles cibles sont décimales : 100 Ko font 100 000 octets, ce qui passe aussi sous la limite d’un formulaire qui compte 102 400. Seuls JPG et WebP acceptent une cible ; une sortie PNG est refusée avec une note invitant à choisir JPG ou WebP, car un PNG sans perte n’a pas de qualité à céder.',
         'Des filtres, une teinte et une incrustation de texte sont disponibles dans le même formulaire : un filtre est appliqué juste après le redimensionnement, et la teinte et l’incrustation de texte sont ajoutées en dernier, après le réglage de qualité.',
       ],
       whyItMatters: [
@@ -5061,7 +5064,7 @@ const frToolPages = {
         },
         {
           title: 'Portails de candidature',
-          description: 'Respectez une limite de 2 Mo pour une photo d’identité ou de document, sans perte visible.',
+          description: 'Respectez une limite de 50 Ko, 100 Ko ou 2 Mo pour une photo d’identité ou de document en la saisissant comme taille cible.',
         },
         {
           title: 'Copies de travail',
@@ -5081,6 +5084,7 @@ const frToolPages = {
       whenNotToUse: 'N’utilisez pas de compression avec perte sur une image que vous comptez encore retoucher en profondeur, sur un PNG dont vous devez conserver la transparence en PNG (passer en JPG aplatit le canal alpha), ni sur des captures d’écran de petit texte, où une qualité bien inférieure à 85 fait baver les lettres. Si le fichier est lourd uniquement à cause de ses dimensions en pixels, le redimensionneur d’images est la meilleure première étape ; si votre objectif est la confidentialité plutôt que le poids, le suppresseur d’EXIF retire les balises sans toucher aux pixels. Et un JPG déjà enregistré à la qualité 70 ne s’allège guère à 80 ; chaque réenregistrement ajoute de la perte sans gain correspondant.',
       whyMediaManipulator: [
         'La commande exécutée est écrite sur cette page, y compris le fait que le PNG ignore le nombre de qualité : vous n’avez donc pas à deviner pourquoi un fichier n’a pas rétréci.',
+        'Une taille cible en Ko est un plafond, pas une estimation : le serveur ne garde qu’un résultat à cette taille ou en dessous, et arrête avant l’envoi un fichier déjà assez léger.',
         'Les contrôles de qualité, de redimensionnement, de format et de métadonnées tiennent dans un seul formulaire et un seul envoi, et aucun filigrane n’est ajouté.',
         'Rien à installer et aucun compte requis pour l’outil standard. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       ],
@@ -5107,8 +5111,8 @@ const frToolPages = {
           answer: 'Non, sauf si vous saisissez une largeur ou une hauteur. Les deux champs vides, les dimensions en pixels restent inchangées et seul l’encodage change.',
         },
         {
-          question: 'Puis-je compresser plusieurs images d’un coup ?',
-          answer: 'Chaque envoi est une tâche avec un seul fichier de sortie. Lancez l’outil une fois par image ; chaque tâche compte pour une opération sur le quota quotidien.',
+          question: 'Comment compresser une image à 100 Ko ou 50 Ko ?',
+          answer: 'Saisissez la taille dans le champ de taille cible, ou choisissez le bouton 50 Ko, 100 Ko, 200 Ko ou 1 Mo, et gardez une sortie JPG ou WebP. Le serveur essaie d’abord des qualités, puis des dimensions plus petites, sept essais au plus, et renvoie la meilleure image à cette taille ou en dessous. Un fichier déjà en dessous est arrêté avant l’envoi. Chaque image est une tâche.',
         },
         {
           question: 'Le WebP est-il toujours plus léger que le JPG à la même qualité ?',
@@ -5149,7 +5153,7 @@ const frToolPages = {
       ],
       embed: {
         title: 'Compresser une image',
-        description: 'Importez une image et baissez le curseur de qualité pour alléger le fichier. Le format de sortie reste le même par défaut, ou basculez en WebP pour le poids minimal. Une qualité autour de 75–85 est un bon équilibre.',
+        description: 'Envoyez une image et baissez le nombre de qualité pour alléger le fichier, ou saisissez une taille cible en Ko (ou choisissez 50 Ko, 100 Ko, 200 Ko ou 1 Mo) pour un JPG ou un WebP. Passez au WebP pour la plus petite taille ; une qualité autour de 75–85 est un bon équilibre.',
       },
     },
     'image-resizer': {
@@ -5751,17 +5755,18 @@ const frToolPages = {
     'compress-video': {
       name: 'Compresser une vidéo',
       h1: 'Compresser une vidéo en ligne sans ruiner la qualité',
-      tagline: 'Réduisez le poids de vos fichiers MP4, WebM, MOV, MKV et AVI pour le web, l’e-mail, les réseaux sociaux et le cloud.',
+      tagline: 'Réduisez le poids des fichiers MP4, WebM, MOV, MKV et AVI par qualité, ou jusqu’à une taille en Mo que vous fixez pour Discord, WhatsApp, l’e-mail et le Web.',
       metaTitle: 'Compresser une vidéo en ligne (gratuit) | Media Manipulator',
       metaDescription: 'Compresseur vidéo gratuit en ligne. Réduisez le poids des fichiers MP4, WebM, MOV, MKV et AVI tout en gardant une bonne qualité. Sans inscription. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       ogTitle: 'Compresser une vidéo en ligne sans ruiner la qualité',
       ogDescription: 'Réduisez le poids des fichiers vidéo MP4, WebM, MOV et AVI pour le web sans perdre une qualité regardable.',
-      intro: 'Un fichier vidéo est lourd à cause de son débit : le nombre de bits que l’encodeur a dépensés par seconde d’images. Les téléphones et les enregistreurs d’écran dépensent généreusement, c’est pourquoi un court clip 1080p peut atteindre des dizaines ou des centaines de mégaoctets. Cette page ouvre un compresseur à trois commandes au lieu du convertisseur complet : un niveau de compression, un conteneur de sortie, et une résolution et un codec facultatifs. Sur notre serveur, la tâche est une seule commande FFmpeg qui réencode l’image à un réglage de qualité constante (CRF) choisi par le niveau, réencode l’audio en AAC ou Opus, et écrit le résultat avec l’index en tête du fichier pour qu’il commence à se lire avant d’être entièrement téléchargé.',
+      intro: 'Un fichier vidéo est lourd à cause de son débit : le nombre de bits que l’encodeur a dépensés par seconde d’images. Les téléphones et les enregistreurs d’écran dépensent généreusement, c’est pourquoi un court clip 1080p peut atteindre des dizaines ou des centaines de mégaoctets. Cette page ouvre un compresseur compact plutôt que le convertisseur complet, avec deux façons de demander. Par qualité, vous choisissez un niveau de compression et FFmpeg réencode l’image avec un réglage de qualité constante (CRF), si bien que la taille suit le contenu. Par taille cible, vous saisissez le poids maximal du fichier, ou choisissez le bouton Discord, WhatsApp ou E-mail, et FFmpeg encode en deux passes avec un débit calculé d’après la durée de la vidéo pour que le résultat tombe à ce chiffre ou en dessous. Dans les deux cas, l’audio est réencodé en AAC ou Opus et le MP4 est écrit avec son index au début, pour que la lecture commence avant la fin du téléchargement.',
       whatItDoes: [
         'Réencode la vidéo à un niveau de qualité fixe plutôt qu’à un débit fixe : Fichier le plus léger correspond à CRF 31, Équilibré à CRF 26 et Haute qualité à CRF 22.',
         'Produit du MP4 (H.264 par défaut, ou H.265/HEVC si vous le choisissez) ou du WebM (VP9 avec audio Opus).',
         'Réduit en option l’image en 1080p, 720p ou 480p dans la même passe tout en conservant le rapport d’image.',
         'Supprime en option toute la piste audio pour obtenir le fichier le plus léger possible.',
+        'Compresse aussi jusqu’à une taille cible : saisissez une taille en Mo ou choisissez un préréglage, et un encodage en deux passes tombe à cette taille ou en dessous, en abaissant la résolution à 1080p, 720p ou 480p quand la taille est trop petite pour l’original. Le résultat ne dépasse jamais la cible.',
         'Accepte les téléversements MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG et MPG ; la page du convertisseur complet prend en charge ProRes et les autres formats de montage.',
       ],
       flowSteps: [
@@ -5770,8 +5775,8 @@ const frToolPages = {
           description: 'Le navigateur place le fichier directement dans notre bucket de stockage, puis demande à l’API de lancer la tâche.',
         },
         {
-          title: 'Choisir un niveau',
-          description: 'Équilibré est présélectionné. Fichier le plus léger sacrifie des détails visibles au profit de la taille ; Haute qualité en conserve davantage.',
+          title: 'Choisir la qualité ou une taille cible',
+          description: 'Équilibré est présélectionné. Pour une limite stricte, passez à Taille cible et saisissez les Mo, ou choisissez Discord, WhatsApp ou E-mail.',
         },
         {
           title: 'Changer en option le format, la résolution ou le codec',
@@ -5779,7 +5784,7 @@ const frToolPages = {
         },
         {
           title: 'FFmpeg réencode',
-          description: 'libx264, libx265 ou libvpx-vp9 avec le CRF de votre niveau, plus de l’audio AAC ou Opus et faststart pour le MP4.',
+          description: 'libx264, libx265 ou libvpx-vp9 avec le CRF de votre niveau, ou en deux passes avec un débit calculé pour une cible, plus de l’audio AAC ou Opus.',
         },
         {
           title: 'Télécharger le fichier allégé',
@@ -5793,6 +5798,9 @@ const frToolPages = {
         'Un choix de résolution devient scale=-1:1080, scale=-1:720 ou scale=-1:480 : hauteur fixée, largeur calculée d’après le rapport d’image de la source. La hauteur est appliquée telle quelle ; choisir 1080p pour une source 720p l’agrandit et rend le fichier plus gros, pas plus petit ; choisissez une hauteur inférieure ou égale à celle de la source.',
         'Supprimer la piste audio ajoute -an. Sinon, l’audio est réencodé par l’encodeur AAC natif de FFmpeg à son débit par défaut (aucun -b:a n’est passé ; pour la stéréo, c’est typiquement environ 128 kbps), ce qui représente une petite fraction du fichier à n’importe quel niveau.',
         'La compression est pilotée par le CRF, donc la taille de sortie dépend du contenu : des diapositives statiques se compressent bien plus fort que des confettis ou de l’eau. Le serveur valide le CRF entre 0 et 51 et le niveau de compression parmi les trois noms avant tout encodage.',
+        'Une taille cible est un encodage en deux passes. La passe 1 analyse la vidéo sans l’audio et écrit un fichier de statistiques ; la passe 2 encode au débit moyen calculé (-b:v avec -pass 2 pour libx264 et libvpx-vp9, x265-params pass=2 pour libx265). Le budget est la cible moins 4 % pour la dérive du contrôle de débit et le surcoût du conteneur, moins l’audio, qui descend de 128 à 32 kbit/s à mesure que la cible diminue. Une taille cible ne peut pas être combinée avec un CRF ou un débit.',
+        'Le planificateur calcule combien de bits recevrait chaque pixel de chaque image et ramène le petit côté à 1080, 720 ou 480 quand c’est trop peu (0,05 bit par pixel pour H.264, 0,035 pour H.265 et VP9) ; il n’agrandit jamais. Si le fichier encodé dépasse encore la cible, l’encodage est relancé une fois avec un débit réduit en proportion du dépassement ; s’il dépasse encore, le fichier est supprimé et la tâche échoue, et la tâche échouée rend son opération du jour.',
+        'Avant tout encodage, le serveur analyse le fichier envoyé. Quand la cible est inférieure à ce que permet la durée de la vidéo (au moins 100 kbit/s d’image plus l’audio le plus faible et le surcoût du conteneur), la demande est refusée tout de suite avec la plus petite taille possible, pour que vous puissiez relever la cible ou couper la vidéo.',
         'Le téléversement est aussi mis en file pour l’analyse automatisée de contenu que reçoit chaque conversion standard : des images sont échantillonnées et décrites par un modèle de vision local, et l’audio est transcrit sur notre propre matériel. Le résultat de l’analyse est stocké avec la tâche, pas partagé.',
       ],
       whyItMatters: [
@@ -5803,7 +5811,7 @@ const frToolPages = {
       useCases: [
         {
           title: 'E-mail et messagerie',
-          description: 'Faites passer un enregistrement de téléphone de 1 minute sous une limite de 25 Mo ou 100 Mo sans lien de partage séparé.',
+          description: 'Faites passer un enregistrement de téléphone de 1 minute sous une limite de 20, 25 ou 64 Mo avec le bouton correspondant, sans lien de partage séparé.',
         },
         {
           title: 'Vidéos d’en-tête et boucles de fond de site web',
@@ -5829,8 +5837,26 @@ const frToolPages = {
         },
       ],
       whenNotToUse: 'Ne compressez pas un fichier que vous comptez encore monter ou étalonner ; chaque réencodage perd des détails, et un éditeur veut l’original ou un intermédiaire ProRes issu du convertisseur complet. Ne l’utilisez pas pour faire lire un clip sur un appareil donné si le problème vient du conteneur plutôt que de la taille ; le convertisseur vidéo change de format sans baisser la qualité. Si votre seul objectif est de couper une section, l’outil de découpage copie les flux sans réencodage et est à la fois plus rapide et sans perte. Et si le fichier est lourd parce qu’il est long, la compression aide moins que vous l’espérez ; un enregistrement de 20 minutes à CRF 26 reste un enregistrement de 20 minutes.',
+      sizePresets: [
+        {
+          id: 'discord',
+          heading: 'Compresser une vidéo pour Discord (20 Mo)',
+          body: 'La documentation développeur de Discord fixe la limite d’envoi par défaut à 20 Mio pour tous les utilisateurs, donc le bouton Discord vise 20 Mo, un peu en dessous. Un clip d’une minute en 1080p à cette taille sort en 720p avec environ 2,4 Mbit/s d’image, ce qui reste net dans une fenêtre de discussion. Si votre compte ou votre serveur autorise davantage, saisissez ce chiffre.',
+        },
+        {
+          id: 'whatsapp',
+          heading: 'Compresser une vidéo pour WhatsApp (64 Mo)',
+          body: 'Le pôle d’aide de WhatsApp indique 64 Mo comme limite vidéo par défaut sur une connexion lente et 100 Mo sur une connexion rapide, donc le bouton WhatsApp utilise 64 Mo, la limite que tout expéditeur respecte. Un clip de trois minutes en 1080p tient en 720p, et un fichier qui tient déjà donne moins de raisons à WhatsApp de le réduire encore en route.',
+        },
+        {
+          id: 'email',
+          heading: 'Compresser une vidéo pour l’envoyer par e-mail (25 Mo)',
+          body: 'Gmail autorise 25 Mo de pièces jointes sur un compte personnel et transforme tout fichier plus lourd en lien Google Drive. Les autres messageries fixent leurs propres plafonds ; saisissez le leur s’il est plus bas. Le bouton E-mail vise 25 Mo, ce qui contient environ deux minutes de vidéo de téléphone 1080p en 720p. Si le message a d’autres pièces jointes, saisissez une taille plus petite pour leur laisser de la place.',
+        },
+      ],
       whyMediaManipulator: [
         'Le CRF derrière chaque niveau est écrit sur cette page, pour que vous puissiez prévoir ce que Fichier le plus léger fera à des images détaillées avant d’attendre le résultat.',
+        'Une taille cible est une promesse, pas une estimation : le résultat ne dépasse jamais le chiffre que vous fixez, et une taille que la vidéo ne peut pas atteindre est refusée avant toute attente, avec la plus petite qui fonctionne.',
         'Le H.265 dans un MP4 reçoit l’étiquette hvc1 exigée par les lecteurs Apple, que beaucoup de compresseurs en ligne oublient.',
         'L’encodage tourne sur nos propres serveurs avec FFmpeg ; rien n’est confié à un service de traitement externe, et aucun filigrane n’est ajouté.',
         'Une compression compte comme une opération de votre quota quotidien : 5 par jour sans compte par défaut, 30 avec un compte gratuit. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
@@ -5847,23 +5873,27 @@ const frToolPages = {
         },
         {
           question: 'De combien le fichier sera-t-il réduit ?',
-          answer: 'Cela dépend du débit de la source et du contenu. Un clip de téléphone à 12 Mbps a beaucoup de marge et se réduit énormément à CRF 26 ; un fichier déjà encodé à un débit modeste se réduit peu, parce que le CRF dépense ce dont l’image a besoin. Passer en 720p et supprimer l’audio aide toujours.',
+          answer: 'Cela dépend du débit de la source et du contenu. Un clip de téléphone à 12 Mbps a beaucoup de marge et se réduit énormément à CRF 26 ; un fichier déjà encodé à un débit modeste se réduit peu, parce que le CRF dépense ce dont l’image a besoin. Passer en 720p et supprimer l’audio aide toujours. S’il vous faut un chiffre précis, utilisez Taille cible et le résultat tombera à ce chiffre ou en dessous.',
         },
         {
-          question: 'Le compresseur ajoute-t-il un filigrane ou change-t-il la fréquence d’images ?',
-          answer: 'Non. La fréquence d’images, la durée et le rapport d’image sont préservés, et rien n’est dessiné sur l’image. Seuls le codec, le CRF, la hauteur facultative et la suppression facultative de l’audio changent.',
+          question: 'Comment compresser une vidéo pour Discord ?',
+          answer: 'Passez le compresseur en Taille cible et choisissez le bouton Discord, qui vise 20 Mo, juste sous la limite d’envoi par défaut de Discord pour tous. Le serveur encode en deux passes pour que le fichier tombe à cette taille ou en dessous, garde la fréquence d’images et n’abaisse la résolution que si le clip est trop long pour cette taille dans sa résolution d’origine.',
+        },
+        {
+          question: 'Quelle est la plus grande vidéo que je peux envoyer sur WhatsApp ?',
+          answer: 'Le pôle d’aide de WhatsApp indique 64 Mo en 480p sur une connexion lente et 100 Mo en 720p sur une connexion rapide. Le bouton WhatsApp utilise 64 Mo, donc la vidéo passe dans les deux cas. Envoyer un fichier qui tient déjà donne moins de raisons à WhatsApp de le réduire encore en route.',
+        },
+        {
+          question: 'Comment rendre une vidéo assez légère pour l’envoyer par e-mail ?',
+          answer: 'Choisissez le bouton E-mail (25 Mo, la limite de pièces jointes de Gmail pour les comptes personnels) ou saisissez en Mo la limite de votre messagerie. Un fichier au-dessus de la limite partirait comme lien cloud et non comme pièce jointe ; une vidéo de téléphone 1080p de deux minutes tient dans 25 Mo une fois ramenée en 720p.',
+        },
+        {
+          question: 'Pourquoi est-il écrit que la plus petite taille possible est d’environ N Mo ?',
+          answer: 'Chaque seconde de vidéo demande un minimum de bits pour montrer quelque chose de regardable, donc une longue vidéo ne tient pas dans une cible minuscule. Le serveur le vérifie avant d’encoder et vous indique la plus petite taille qui fonctionnerait. Relevez la cible jusqu’à elle, ou coupez d’abord la vidéo : la moitié de la durée demande environ la moitié de la taille.',
         },
         {
           question: 'Compresser une vidéo est-il gratuit, et quelles sont les limites ?',
           answer: 'Par défaut, un visiteur dispose de 5 opérations par jour avec des fichiers jusqu’à 200 Mo et 5 minutes de vidéo, sortie jusqu’en 1080p ; un compte gratuit porte cela à 30 par jour, 1 Go et 20 minutes. Une compression qui échoue est remboursée. Les chiffres en vigueur sont sur la page des tarifs.',
-        },
-        {
-          question: 'Pourquoi la sortie n’est-elle pas plus petite que l’original ?',
-          answer: 'La source était probablement déjà compressée efficacement, ou elle est à un faible débit pour sa résolution. Le CRF ne peut pas descendre sous ce que l’image exige sans un niveau plus bas. Essayez Fichier le plus léger, ou baissez la résolution, ou passez en H.265.',
-        },
-        {
-          question: 'Puis-je compresser une vidéo sans audio ou garder l’audio d’origine intact ?',
-          answer: 'Une source muette reste muette. L’audio d’une piste conservée est toujours réencodé en AAC (MP4) ou Opus (WebM) par cette page ; le convertisseur vidéo complet est l’endroit où définir un débit audio explicite.',
         },
       ],
       related: [
@@ -5900,7 +5930,7 @@ const frToolPages = {
       ],
       embed: {
         title: 'Compresser une vidéo',
-        description: 'Téléversez une vidéo et choisissez un préréglage de qualité inférieur ou un débit plus bas. Conservez le même codec pour le résultat le plus rapide, ou passez en WebM/H.265 pour des fichiers plus légers sur les appareils modernes. Conserver la même résolution donne le résultat le plus naturel.',
+        description: 'Envoyez une vidéo, puis compressez-la par qualité (un niveau) ou jusqu’à une taille cible en Mo, saisie ou fixée par le bouton Discord, WhatsApp ou E-mail. Gardez H.264 pour la lecture la plus large, ou passez à WebM/H.265 pour des fichiers plus légers sur les appareils récents.',
       },
     },
     'video-trimmer': {

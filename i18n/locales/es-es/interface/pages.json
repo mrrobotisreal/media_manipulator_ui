@@ -2825,7 +2825,9 @@
     "aliasHeading": "Guía completa, ejemplos y preguntas frecuentes",
     "aliasLink": "Lee la guía completa de {{name}}",
     "workedExamplesHeading": "Ejemplos prácticos",
-    "whenNotToUseHeading": "Cuándo no usar esta herramienta"
+    "whenNotToUseHeading": "Cuándo no usar esta herramienta",
+    "sizePresetsHeading": "Comprimir a un tamaño",
+    "sizePresetUse": "Usar este tamaño"
   },
   "contentStudioGuide": {
     "summaryTitle": "Cómo funciona Darkroom: guía rápida",

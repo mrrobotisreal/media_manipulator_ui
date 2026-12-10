@@ -2825,7 +2825,9 @@
     "aliasHeading": "מדריך מלא, דוגמאות ושאלות נפוצות",
     "aliasLink": "קראו את המדריך המלא ל-{{name}}",
     "workedExamplesHeading": "דוגמאות עם מספרים אמיתיים",
-    "whenNotToUseHeading": "מתי לא להשתמש בכלי הזה"
+    "whenNotToUseHeading": "מתי לא להשתמש בכלי הזה",
+    "sizePresetsHeading": "דחיסה לגודל מסוים",
+    "sizePresetUse": "להשתמש בגודל הזה"
   },
   "contentStudioGuide": {
     "summaryTitle": "איך Darkroom עובד — מדריך מהיר",

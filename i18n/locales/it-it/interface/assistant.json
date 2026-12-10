@@ -313,7 +313,9 @@
         "px": "px",
         "s": "s",
         "semitones": "semitoni",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Formato della trascrizione",
@@ -396,7 +398,10 @@
         "textSize": "Dimensione testo",
         "textColor": "Colore testo",
         "textGravity": "Posizione testo",
-        "depth": "Profondità"
+        "depth": "Profondità",
+        "targetMB": "Dimensione obiettivo",
+        "targetKB": "Dimensione obiettivo",
+        "preset": "Dimensione predefinita"
       },
       "values": {
         "Center": "Centro",
@@ -472,7 +477,10 @@
         "black": "Nero",
         "remove": "Rimuovi la voce",
         "isolate": "Isola la voce",
-        "split": "Dividi in stem"
+        "split": "Dividi in stem",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
       }
     }
   }

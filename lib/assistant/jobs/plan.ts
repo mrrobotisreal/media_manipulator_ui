@@ -20,6 +20,7 @@ import {
   trimValid,
 } from '@/lib/assistant/toolOptions/requests';
 import type { ConversionFormData } from '@/schemas/types';
+import { MB, VIDEO_TARGET_BOUNDS, compressTags, targetBytesFrom, videoPresetById, videoPresetBytes } from '@/lib/compressPresets';
 import type { SpecializedToolOptions } from '@/lib/useSpecializedMediaTool';
 import type { TranscribeFormData, TranscribeOutputFormat } from '@/lib/useTranscribeFile';
 
@@ -41,7 +42,7 @@ export interface JobEmbed {
 export type FileKind = 'image' | 'video' | 'audio' | 'pdf';
 
 export type JobPlan =
-  | { submit: 'convert'; needs: FileKind[]; request: ConversionFormData }
+  | { submit: 'convert'; needs: FileKind[]; request: ConversionFormData; compress?: ReturnType<typeof compressTags> }
   | { submit: 'specialized'; needs: FileKind[]; request: SpecializedToolOptions }
   | { submit: 'transcribe'; needs: FileKind[]; request: TranscribeFormData };
 
@@ -60,6 +61,14 @@ export const RUNNABLE_FAMILIES = [
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v ? v : undefined);
 const numOf = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
 
+/** MM185: the target a compress link or card names, in bytes (preset wins over targetMB). */
+function videoTargetBytesOf(o: OptionValues): number | null {
+  const preset = videoPresetById(str(o.preset));
+  if (preset) return videoPresetBytes(preset);
+  const mb = numOf(o.targetMB);
+  return mb !== undefined ? targetBytesFrom(mb, MB, VIDEO_TARGET_BOUNDS) : null;
+}
+
 const COMPRESSION_LEVELS = ['smallest', 'balanced', 'high_quality'] as const;
 const RESOLUTIONS = ['keep', '1080', '720', '480'] as const;
 
@@ -71,6 +80,7 @@ export function planJob(family: string, o: OptionValues, embed: JobEmbed): JobPl
   const videoFormat = embed.lockedVideoOutputFormat ?? str(o.format) ?? embed.defaultVideoOutputFormat ?? 'mp4';
   switch (family) {
     case 'video:compress': {
+      const targetSizeBytes = videoTargetBytesOf(o);
       const level = (COMPRESSION_LEVELS as readonly string[]).includes(str(o.level) ?? '') ? (o.level as (typeof COMPRESSION_LEVELS)[number]) : ((COMPRESSION_LEVELS as readonly string[]).includes(embed.defaultVideoCompressionPreset ?? '') ? (embed.defaultVideoCompressionPreset as (typeof COMPRESSION_LEVELS)[number]) : 'balanced');
       const resolution = (RESOLUTIONS as readonly string[]).includes(str(o.resolution) ?? '') ? (o.resolution as (typeof RESOLUTIONS)[number]) : 'keep';
       return {
@@ -83,7 +93,10 @@ export function planJob(family: string, o: OptionValues, embed: JobEmbed): JobPl
           resolution,
           stripAudio: o.stripAudio === true,
           crfOverride: numOf(o.crf) ?? '',
+          // MM185: a preset chip or a typed size (the page's own rule: the preset wins).
+          targetSizeBytes,
         }),
+        compress: compressTags(targetSizeBytes, videoPresetById(str(o.preset))?.id),
       };
     }
     case 'video:resize':
