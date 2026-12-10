@@ -16526,7 +16526,7 @@ const deToolPages = {
         "Beantwortet Fragen zur Website anhand ihrer eigenen Hilfeseiten, sodass eine Frage wie „Welches Tool verkleinert ein Video für eine E-Mail?“ ein konkretes Tool und eine Einstellung als Antwort erhält statt einer allgemeinen Floskel. Medi spricht nur über Media Manipulator und lehnt alles andere höflich ab.",
         "Lässt Sie mit der Büroklammer eine Datei im Guide ablegen. Medi liest die technischen Angaben der Datei aus, etwa Typ, Größe, Dauer, Auflösung und Codecs, und empfiehlt darauf gestützt ein Tool und seine Einstellungen.",
         "Bereitet Aufträge für ein einzelnes Tool vor. Sagen Sie, was Sie möchten, oder legen Sie eine Datei ab und sagen Sie einfach „Mach es“, und Medi zeigt eine Bestätigungskarte mit den Einstellungen in Ihrer Sprache, der Länge der Warteschlange und dem Tageskontingent, das der Auftrag verbrauchen würde. Medi startet nie selbst etwas; allein die Schaltfläche auf der Karte tut das.",
-        "Bearbeitet in Aperture, Darkroom und Motion nach Bitten wie „Mach es düsterer“, „Straff die Pausen“ oder „Lass den Titel von links hereingleiten“. Die Bearbeitung landet als ein einziger Rückgängig-Schritt, mit einer kurzen Begründung für jede Änderung.",
+        "Bearbeitet in Aperture, Darkroom und Motion nach Bitten wie „Mach es düsterer“, „Straff die Pausen“ oder „Lass den Titel von links hereingleiten“. Die Bearbeitung landet als ein einziger Rückgängig-Schritt, mit einer kurzen Begründung für jede Änderung. In Darkroom kann es außerdem aus den Dateien in Ihrer Medienablage einen kurzen Schnitt bauen: „Bearbeitung planen“ schreibt die Schritte auf, „Bauen“ führt sie einzeln aus, und „Ganzen Bau rückgängig machen“ nimmt sie alle zurück.",
         "Prüft die eigene Arbeit mit Zahlen. Nach einer Bearbeitung kann Medi die Vorschau messen, zum Beispiel die Helligkeit und wie viel des Bildes zu reinem Schwarz oder Weiß abgeschnitten ist, oder die Lautheit des Tons, und bis zu drei Runden nachjustieren, wobei jedes Mal der Messwert genannt wird, der sich verändert hat.",
       ],
       flowSteps: [
@@ -16605,7 +16605,7 @@ const deToolPages = {
         },
         {
           question: "Was kostet mich eine Copilot-Bearbeitung?",
-          answer: "Jede Nachricht, die eine Bearbeitung vornimmt, verbraucht eine Ihrer täglichen Copilot-Bearbeitungen; eine ganze Bearbeitung Schritt für Schritt zu planen, verbraucht ein paar. Der Guide, Fragen und Rückgängigmachen sind kostenlos. Die Tageszahl für jeden Tarif steht in der Tabelle auf dieser Seite und auf der Preisseite.",
+          answer: "Jede Nachricht, die eine Bearbeitung vornimmt, verbraucht eine Ihrer täglichen Copilot-Bearbeitungen; eine ganze Bearbeitung Schritt für Schritt zu planen, verbraucht ein paar, und jeder Schritt eines Baus in Darkroom weitere. Das Panel zeigt, was ein Plan oder ein Bau verbraucht, bevor Sie klicken. Der Guide, Fragen und Rückgängigmachen sind kostenlos. Die Tageszahl für jeden Tarif steht in der Tabelle auf dieser Seite und auf der Preisseite.",
         },
         {
           question: "Welche Tools kann Medi für mich einrichten?",

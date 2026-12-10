@@ -16506,7 +16506,7 @@ const esMxToolPages = {
         "Responde preguntas sobre el sitio a partir de sus propias páginas de ayuda, así que una pregunta como qué herramienta reduce un video para mandarlo por correo recibe el nombre de una herramienta y un ajuste, no una respuesta genérica. Solo habla de Media Manipulator y declina con amabilidad cualquier otro tema.",
         "Te permite soltar un archivo en la guía con el clip. Medi lee los datos técnicos del archivo, como su tipo, tamaño, duración, resolución y códecs, y los usa para recomendar una herramienta y su configuración.",
         "Prepara trabajos de una sola herramienta. Di lo que quieres, o suelta un archivo y di simplemente «hazlo», y Medi muestra una tarjeta de confirmación con la configuración en tu idioma, qué tan larga es la cola y qué cuota diaria usaría el trabajo. Nunca inicia nada por sí mismo; el botón de la tarjeta es lo único que lo hace.",
-        "Edita dentro de Aperture, Darkroom y Motion a partir de una petición como «dale un aire más sombrío», «acorta las pausas» o «haz que el título entre deslizándose desde la izquierda». La edición queda como un solo paso de deshacer, con un motivo breve para cada cambio.",
+        "Edita dentro de Aperture, Darkroom y Motion a partir de una petición como «dale un aire más sombrío», «acorta las pausas» o «haz que el título entre deslizándose desde la izquierda». La edición queda como un solo paso de deshacer, con un motivo breve para cada cambio. En Darkroom también puede armar un corte breve con los archivos de tu depósito de medios: «Planear mi edición» escribe los pasos, «Armarlo» los ejecuta uno por uno y «Deshacer todo el armado» los quita todos.",
         "Comprueba su propio trabajo con cifras. Después de una edición puede medir la vista previa, por ejemplo el brillo y qué parte de la imagen queda recortada a negro o a blanco, o la sonoridad del audio, y ajustar hasta en tres rondas, citando cada vez la cifra que cambió.",
       ],
       flowSteps: [
@@ -16585,7 +16585,7 @@ const esMxToolPages = {
         },
         {
           question: "¿Cuánto me cuesta una edición del copiloto?",
-          answer: "Cada mensaje que hace una edición usa una de tus ediciones diarias del copiloto; planificar una edición completa paso a paso usa unas cuantas. La guía, hacer preguntas y deshacer son gratis. La cifra diaria de cada plan está en la tabla de esta página y en la página de precios.",
+          answer: "Cada mensaje que hace una edición usa una de tus ediciones diarias del copiloto; planificar una edición completa paso a paso usa unas cuantas, y cada paso de un armado en Darkroom usa más. El panel muestra lo que usará un plan o un armado antes de que lo presiones. La guía, hacer preguntas y deshacer son gratis. La cifra diaria de cada plan está en la tabla de esta página y en la página de precios.",
         },
         {
           question: "¿Qué herramientas puede configurar Medi por mí?",

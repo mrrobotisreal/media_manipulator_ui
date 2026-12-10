@@ -230,6 +230,14 @@ const rippleDeleteRange = op(
   { startSeconds: time, endSeconds: time },
   'Cut the timeline from startSeconds to endSeconds out of EVERY track and close the gap (endSeconds must be after startSeconds): later clips, captions and markers move left, caption words inside the range go. Use it to remove a pause or a stretch of speech (take the times from the digest\'s pauses or caption words); for several pauses, send one op per pause, LATEST FIRST (each cut moves everything after it left, so an earlier range keeps its digest times). A locked track in the way refuses the whole cut.',
 );
+/** MM210: a media-bin file id (the digest's bin list; same id rule as clips). */
+const assetId = named('asset_id', z.string().regex(/^[A-Za-z0-9_-]{1,64}$/));
+/** MM210: put a file from the media bin on the timeline (the rules of a drag from the bin, `lib/studio/trackRules.ts`). */
+const addClip = op(
+  'add_clip',
+  { assetId, track: trackRef.optional(), start: time.optional(), sourceIn: time.optional(), sourceOut: time.optional() },
+  'Put a file from the media bin on the timeline (assetId from the digest\'s bin list; never invent one). Video and images go on a video track, audio on an audio track; LUT files are graded, not placed. track: V1, A2… (default: the first unlocked track of the right kind). start: timeline seconds (default: after that track\'s last clip); if that slot is taken the clip lands in the nearest free one. sourceIn/sourceOut: the part of the source to use (default the whole file; an image shows for 5 s unless sourceOut sets its length). The new clip\'s id is in the next digest.',
+);
 const setCanvas = op('set_canvas', { aspect: z.enum(CANVAS_ASPECTS) }, 'Change the frame shape (16:9 landscape, 9:16 vertical, 1:1 square, 4:5 portrait).');
 
 export const studioOpSchema = z.discriminatedUnion('op', [
@@ -253,6 +261,7 @@ export const studioOpSchema = z.discriminatedUnion('op', [
   setCaptionWords,
   setCanvas,
   rippleDeleteRange,
+  addClip,
 ] as unknown as [z.ZodObject, z.ZodObject, ...z.ZodObject[]]);
 
 /** The `ops` array of one `apply_edits` call. */
@@ -279,6 +288,7 @@ export const STUDIO_OP_NAMES = [
   'set_caption_words',
   'set_canvas',
   'ripple_delete_range',
+  'add_clip',
 ] as const;
 export type StudioOpName = (typeof STUDIO_OP_NAMES)[number];
 
@@ -337,7 +347,8 @@ export type StudioOp =
     }
   | { op: 'set_caption_words'; reason?: string; cueId: string; emphasis: number[] }
   | { op: 'set_canvas'; reason?: string; aspect: CanvasAspect }
-  | { op: 'ripple_delete_range'; reason?: string; startSeconds: number; endSeconds: number };
+  | { op: 'ripple_delete_range'; reason?: string; startSeconds: number; endSeconds: number }
+  | { op: 'add_clip'; reason?: string; assetId: string; track?: string; start?: number; sourceIn?: number; sourceOut?: number };
 
 /**
  * Rules JSON Schema cannot state on its own field list (`z.toJSONSchema` drops refinements):
@@ -383,6 +394,7 @@ function refinementProblems(ops: StudioOp[]): string[] {
     if (o.op === 'trim' && o.sourceIn === undefined && o.sourceOut === undefined) out.push(`ops[${i}]: trim needs sourceIn or sourceOut`);
     if (o.op === 'set_caption_style' && Object.keys(o).filter((k) => k !== 'op' && k !== 'reason').length < 1) out.push(`ops[${i}]: set_caption_style needs at least one field`);
     if (o.op === 'ripple_delete_range' && !(o.endSeconds > o.startSeconds)) out.push(`ops[${i}]: ripple_delete_range needs endSeconds after startSeconds`);
+    if (o.op === 'add_clip' && o.sourceIn !== undefined && o.sourceOut !== undefined && !(o.sourceOut > o.sourceIn)) out.push(`ops[${i}]: add_clip needs sourceOut after sourceIn`);
   });
   return out;
 }
