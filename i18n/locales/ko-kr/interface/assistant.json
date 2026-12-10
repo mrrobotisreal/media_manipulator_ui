@@ -385,6 +385,9 @@
         "textColor": "텍스트 색상",
         "textGravity": "텍스트 위치",
         "depth": "깊이",
+        "speakers": "화자 라벨 붙이기",
+        "speakerCount": "화자 수",
+        "wordTimings": "단어별 타이밍 (JSON)",
         "targetMB": "목표 크기",
         "targetKB": "목표 크기",
         "preset": "크기 프리셋"

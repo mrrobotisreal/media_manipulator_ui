@@ -399,6 +399,9 @@
         "textColor": "צבע טקסט",
         "textGravity": "מיקום הטקסט",
         "depth": "עומק",
+        "speakers": "תיוג דוברים",
+        "speakerCount": "מספר הדוברים",
+        "wordTimings": "תזמוני מילים (JSON)",
         "targetMB": "גודל יעד",
         "targetKB": "גודל יעד",
         "preset": "גודל מוגדר מראש"

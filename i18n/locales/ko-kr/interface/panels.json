@@ -6,6 +6,7 @@
     "outputFormat": "출력 형식:",
     "language": "언어: {{language}}",
     "duration": "길이: {{duration}}",
+    "speakers": "화자: {{total}}",
     "noAudioStream": "오디오 스트림 없음",
     "noSpeech": "인식 가능한 음성 없음",
     "nothingToTranscribe": "전사할 내용 없음",

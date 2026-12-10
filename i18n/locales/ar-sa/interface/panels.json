@@ -6,6 +6,7 @@
     "outputFormat": "تنسيق الإخراج:",
     "language": "اللغة: {{language}}",
     "duration": "المدة: {{duration}}",
+    "speakers": "المتحدثون: {{total}}",
     "noAudioStream": "لا يوجد مسار صوتي",
     "noSpeech": "لا يوجد كلام يمكن التعرّف عليه",
     "nothingToTranscribe": "لا يوجد ما يمكن تفريغه",

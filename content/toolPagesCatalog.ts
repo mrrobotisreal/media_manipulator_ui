@@ -1771,7 +1771,7 @@ export const CATALOG_TOOL_PAGES: ToolPageContent[] = [
       { question: 'Which languages are supported?', answer: 'Whisper handles dozens of languages and detects the language automatically.' },
       { question: 'How accurate is it?', answer: 'Very good on clear speech. Background noise, crosstalk and heavy accents lower accuracy; denoise first if you can.' },
       { question: 'Is my recording sent to OpenAI?', answer: 'No. The model runs on our own GPU server.' },
-      { question: 'Can I get speaker labels?', answer: 'Not yet. Each segment in the JSON output has a start and an end time.' },
+      { question: 'Can I get speaker labels?', answer: 'Yes, once the form shows Label speakers: tick it and each line is named Speaker 1, Speaker 2 and so on, in every format, in the order the voices first speak. If the option is not on the form, it is not switched on yet. Word timings (JSON) adds every word with its own start and end time.' },
       { question: 'Does this count against my allowance?', answer: 'Yes, as one AI job on the AI allowance, which is separate from the everyday one. Failed jobs are not counted.' },
     ],
     related: [

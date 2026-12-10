@@ -3031,7 +3031,7 @@ const itToolPages = {
         },
         {
           question: 'Posso ottenere le etichette dei parlanti?',
-          answer: 'Non ancora. Ogni segmento dell\'output JSON ha un tempo di inizio e uno di fine.',
+          answer: 'Sì, quando il modulo mostra Etichetta i parlanti: spuntalo e ogni riga viene chiamata Speaker 1, Speaker 2 e così via, in ogni formato, nell\'ordine in cui le voci parlano per la prima volta. Se l\'opzione non è nel modulo, non è ancora attiva. Tempi per parola (JSON) aggiunge ogni parola con il suo tempo di inizio e di fine.',
         },
         {
           question: 'Viene scalato dalla mia quota?',
@@ -6413,7 +6413,7 @@ const itToolPages = {
         'Il comando esatto di estrazione è ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, quindi una traccia stereo a 48 kHz viene ridotta a mono e ricampionata prima che Whisper la veda. Quell\'intermedio costa 32 KB al secondo (circa 1,9 MB al minuto) di disco mentre il lavoro gira e viene rimosso dopo.',
         'whisper-ctranslate2 viene avviato con --model medium --device cuda --compute_type float16 --vad_filter True e --output_format json; l\'API analizza quel JSON e produce da sé il formato che hai scelto. Il modello è un\'impostazione del server (WHISPER_CT2_MODEL), quindi medium è il predefinito, non una promessa.',
         'L\'output VTT inizia con l\'intestazione WEBVTT e numera ogni battuta; i timestamp sono HH:MM:SS.mmm. SRT è lo stesso elenco di battute con la virgola come separatore dei millisecondi. A un segmento la cui fine coincide con l\'inizio viene assegnato mezzo secondo, così i lettori lo mostrano comunque.',
-        'L\'output JSON contiene language, hasAudio, hasSpeech, transcript, durationSeconds e un array segments di {id, start, end, text} con tempi arrotondati al millisecondo. In questo output non ci sono tempi per parola né punteggi di confidenza.',
+        'L\'output JSON contiene language, hasAudio, hasSpeech, transcript, durationSeconds e un array segments di {id, start, end, text} con tempi arrotondati al millisecondo. Spunta Tempi per parola (JSON) e ogni segmento riceve anche un array words di {word, start, end, probability}; con le etichette dei parlanti, ogni segmento e ogni parola indicano anche il loro parlante. Un segmento non ha un punteggio di confidenza proprio.',
         'Per impostazione predefinita gira un solo processo Whisper alla volta (WHISPER_GPU_CONCURRENCY=1), e lo scheduler della GPU controlla la VRAM libera prima di avviarlo; il modello medium in float16 richiede circa 3,5 GB più un margine di 512 MB. Se la scheda è occupata il tuo lavoro attende in coda invece di fallire.',
         'Con il filtro VAD attivo, un file che è tutto musica o parlato molto debole può tornare con "Audio was detected but no recognizable speech was found." Quel messaggio viene scritto nel file della trascrizione, così il download non è mai vuoto.',
       ],
@@ -6450,7 +6450,7 @@ const itToolPages = {
           body: 'Un MP3 a 192 kbps è 24 KB al secondo, quindi 1.080 secondi arrivano a circa 26 MB. I file solo audio sono soggetti allo stesso limite di durata dei video, quindi 18 minuti richiedono un account gratuito (limite di 20 minuti) anziché una sessione ospite (5 minuti). Non c\'è video da saltare, ma il file viene comunque convertito prima in PCM mono a 16 kHz (circa 35 MB su disco, rimossi dopo). La lingua viene rilevata dall\'audio e scritta nel JSON come codice di due lettere, e ogni segmento porta il proprio tempo di inizio e fine. Il JSON è più grande del TXT della stessa registrazione perché ogni segmento è avvolto nel proprio oggetto, ma resta ben sotto il megabyte.',
         },
       ],
-      whenNotToUse: 'Non usarlo quando ti servono tempi per parola, etichette degli oratori o punteggi di confidenza: l\'output non ne ha, solo timestamp a livello di segmento. È anche lo strumento sbagliato per un file il cui audio è musica senza parlato, perché il filtro di attività vocale lo salterà e otterrai un breve messaggio invece del testo della canzone. Se ti serve solo ascoltare il file, o vuoi i sottotitoli tradotti in un\'altra lingua, cerchi un passaggio diverso. E se la registrazione è più lunga di quanto il tuo piano consenta (5 minuti come ospite, 20 minuti con un account gratuito per impostazione predefinita), tagliala prima oppure accedi.',
+      whenNotToUse: 'Non usarlo quando ti servono i nomi veri delle persone sulle righe: le etichette dei parlanti, dove il modulo le offre, dicono Speaker 1, Speaker 2 e così via, e dare loro un nome spetta a te. È anche lo strumento sbagliato per un file il cui audio è musica senza parlato, perché il filtro di attività vocale lo salterà e otterrai un breve messaggio invece del testo della canzone. Se ti serve solo ascoltare il file, o vuoi i sottotitoli tradotti in un\'altra lingua, cerchi un passaggio diverso. E se la registrazione è più lunga di quanto il tuo piano consenta (5 minuti come ospite, 20 minuti con un account gratuito per impostazione predefinita), tagliala prima oppure accedi.',
       whyMediaManipulator: [
         'Scegli VTT, SRT, TXT o JSON prima di caricare, quindi non c\'è un secondo passaggio di conversione dopo che la trascrizione esiste.',
         'Whisper gira sulla nostra GPU con la cache del modello in modalità offline; nessun servizio di riconoscimento vocale esterno riceve l\'audio.',
@@ -6464,7 +6464,11 @@ const itToolPages = {
         },
         {
           question: 'La trascrizione JSON include punteggi di confidenza o tempi per parola?',
-          answer: 'No. Ogni segmento ha un id, un tempo di inizio e di fine in secondi (arrotondati al millisecondo) e il suo testo. Il file registra anche la lingua rilevata, la durata e se è stato trovato parlato, ma non ci sono tempi per parola né probabilità.',
+          answer: 'I tempi per parola sì: scegli JSON e spunta Tempi per parola (JSON), e ogni segmento elenca le sue parole, ciascuna con un tempo di inizio e di fine in secondi e la probabilità che il modello ha dato a quella parola. Senza questa opzione, ogni segmento ha un id, un tempo di inizio e di fine (arrotondati al millisecondo) e il suo testo. Il file registra anche la lingua rilevata, la durata e se è stato trovato parlato; un segmento non ha un punteggio di confidenza proprio.',
+        },
+        {
+          question: 'Posso ottenere le etichette dei parlanti?',
+          answer: 'Quando il modulo mostra Etichetta i parlanti, spuntalo e ogni riga viene chiamata Speaker 1, Speaker 2 e così via, nell\'ordine in cui le voci parlano per la prima volta: un tag di voce su ogni cue VTT, il nome a ogni cambio di parlante in SRT e TXT e un campo speaker su ogni segmento JSON. Puoi impostare il numero di parlanti da 2 a 8 o lasciarlo su automatico. I nomi restano in inglese nel file, e sostituirli con i nomi veri spetta a te. Se non vedi l\'opzione, non è ancora attiva.',
         },
         {
           question: 'Quanto può essere lungo un file da trascrivere?',

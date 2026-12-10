@@ -399,6 +399,9 @@
         "textColor": "Couleur du texte",
         "textGravity": "Position du texte",
         "depth": "Profondeur",
+        "speakers": "Identifier les locuteurs",
+        "speakerCount": "Nombre de locuteurs",
+        "wordTimings": "Minutage par mot (JSON)",
         "targetMB": "Taille cible",
         "targetKB": "Taille cible",
         "preset": "Taille prédéfinie"

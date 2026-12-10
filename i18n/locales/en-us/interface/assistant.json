@@ -392,6 +392,9 @@
         "textColor": "Text colour",
         "textGravity": "Text position",
         "depth": "Depth",
+        "speakers": "Label speakers",
+        "speakerCount": "Number of speakers",
+        "wordTimings": "Word timings (JSON)",
         "targetMB": "Target size",
         "targetKB": "Target size",
         "preset": "Size preset"

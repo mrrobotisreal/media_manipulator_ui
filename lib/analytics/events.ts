@@ -662,6 +662,8 @@ export interface JobStartedProps extends CompressTargetProps {
   source_format?: string;
   /** MM201: a vocal remover stem split's count (2, 4 or 6). */
   stems?: 2 | 4 | 6;
+  /** MM200: transcription only, whether speaker labels were asked for. */
+  speakers?: 'on' | 'off';
 }
 
 export interface JobCompletedProps extends CompressTargetProps {
@@ -674,6 +676,8 @@ export interface JobCompletedProps extends CompressTargetProps {
   queue_wait_ms?: number;
   /** MM201: a stem split repeats the count it started with. */
   stems?: 2 | 4 | 6;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
 export interface JobFailedProps extends CompressTargetProps {
@@ -683,6 +687,8 @@ export interface JobFailedProps extends CompressTargetProps {
   stage?: string;
   /** MM201: a stem split repeats the count it started with. */
   stems?: 2 | 4 | 6;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
 export interface ResultPreviewedProps {
