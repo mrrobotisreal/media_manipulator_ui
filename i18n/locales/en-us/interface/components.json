@@ -196,7 +196,8 @@
     "mediaLength": "Video and audio up to {{duration}}",
     "guestDeleted": "Files deleted after {{period}}",
     "noAccount": "No account needed",
-    "accountKept": "Files kept for the time you chose in Account"
+    "accountKept": "Files kept for the time you chose in Account",
+    "yourFilesLink": "What happens to your file"
   },
   "consentBanner": {
     "label": "Cookie and analytics choices",
