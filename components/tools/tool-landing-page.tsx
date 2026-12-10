@@ -140,7 +140,10 @@ export default function ToolLandingPage({
           {/* MM151: the review composer's "Used: …" chip names this page's tool. */}
           <ReviewToolProvider tool={tool.aliasOf ?? tool.slug} name={aliasPrimary?.name ?? tool.name}>
           {/* MM170: a custom panel (an editor launcher) gets the tool-panel region the generic panel's ToolPanelSection carries. */}
-          {panel ? <div data-section="tool-panel">{panel}</div> : (
+          {/* MM179: below md the panel follows the tagline and the intro follows the panel.
+              The generic panel brings its own my-8; a custom one keeps the 8px it had under
+              the intro (the intro's mb-2) above it, and gets my-8's gap below (desktop unchanged). */}
+          {panel ? <div data-section="tool-panel" className="max-md:mt-2 max-md:mb-8">{panel}</div> : (
           <EmbeddedToolPanelClient
             // THE tool funnel dimension. Passed explicitly from the same toolPages.ts
             // record that renders this page — never derived from the URL, which breaks for

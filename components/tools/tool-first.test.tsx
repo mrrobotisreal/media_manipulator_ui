@@ -92,7 +92,10 @@ describe('MM179 decision 1: the tool page orders the panel before the intro belo
     expect(tokens(intro)).toContain('order-1');
     const panel = wrapper.querySelector('[data-testid="custom-panel"]')!;
     expect(panel.closest('.order-1')).toBeNull();
-    expect(panel.closest('[data-section="tool-panel"]')!.parentElement).toBe(wrapper);
+    const region = panel.closest('[data-section="tool-panel"]')!;
+    expect(region.parentElement).toBe(wrapper);
+    // The gaps on a phone only (max-md:), so the desktop spacing is unchanged.
+    expect(tokens(region)).toEqual(['max-md:mt-2', 'max-md:mb-8']);
   });
 
   it('a guide passed before the intro follows the intro, after the panel, on a phone', () => {
