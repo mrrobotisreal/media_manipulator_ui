@@ -24,6 +24,40 @@ export function countBucket(n: number): string {
   return '200+';
 }
 
+/** MM198: words removed by one transcript cut. */
+export const TRANSCRIPT_WORDS_BUCKETS = ['0', '1', '2-5', '6-20', '21-100', '100+'] as const;
+export type TranscriptWordsBucket = (typeof TRANSCRIPT_WORDS_BUCKETS)[number];
+export function transcriptWordsBucket(n: number): TranscriptWordsBucket {
+  if (n <= 0) return '0';
+  if (n <= 1) return '1';
+  if (n <= 5) return '2-5';
+  if (n <= 20) return '6-20';
+  if (n <= 100) return '21-100';
+  return '100+';
+}
+
+/** MM198: timeline seconds removed by a cut or by "Remove silences". */
+export const CUT_SECONDS_BUCKETS = ['<1s', '1-5s', '5-30s', '30s-2m', '2m+'] as const;
+export type CutSecondsBucket = (typeof CUT_SECONDS_BUCKETS)[number];
+export function cutSecondsBucket(seconds: number): CutSecondsBucket {
+  if (seconds < 1) return '<1s';
+  if (seconds <= 5) return '1-5s';
+  if (seconds <= 30) return '5-30s';
+  if (seconds <= 120) return '30s-2m';
+  return '2m+';
+}
+
+/** MM198: the "Remove silences" threshold (0.3–3 s). */
+export const SILENCE_THRESHOLD_BUCKETS = ['0.3-0.5s', '0.6-1s', '1.1-2s', '2.1-3s'] as const;
+export type SilenceThresholdBucket = (typeof SILENCE_THRESHOLD_BUCKETS)[number];
+export function silenceThresholdBucket(seconds: number): SilenceThresholdBucket {
+  const s = Math.round(seconds * 10) / 10;
+  if (s <= 0.5) return '0.3-0.5s';
+  if (s <= 1) return '0.6-1s';
+  if (s <= 2) return '1.1-2s';
+  return '2.1-3s';
+}
+
 /**
  * Cue count for `studio_captions_generated`. Same boundaries the old
  * caption-lane local helper used, so the data is continuous across the rename.

@@ -96,7 +96,7 @@
       "title": "כלי AI לתמונות",
       "tooltipIntro": "פעולת בינה מלאכותית אחת רצה לכל עבודה, בשרת ה־GPU המקומי שלנו. צינור העיבוד הרגיל של ImageMagick מדולג עבור עבודה זו.",
       "tooltipFacePrivacy": "<strong>פרטיות פנים</strong> — זיהוי והסתרת פנים (טשטוש, פיקסול או ריבוע שחור).",
-      "tooltipRemoveBackground": "<strong>הסרת רקע</strong> — פלט PNG שקוף באמצעות rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>הסרת רקע</strong> — גוזר את הנושא באמצעות rembg + BiRefNet/ISNet/U2Net ומפיק PNG או WebP שקוף, או JPG על רקע לבן או שחור.",
       "tooltipAiUpscale": "<strong>הגדלת AI</strong> — Real-ESRGAN ncnn Vulkan פי 2 או פי 4.",
       "tooltipRedactText": "<strong>השחרת טקסט / מידע מזהה</strong> — השחרה מבוססת OCR.",
       "tooltipRemoveObject": "<strong>הסרת אובייקט</strong> — ציירו מלבנים מעל אובייקטים לא רצויים; LaMa inpainting משחזר את השטח שמאחוריהם.",
@@ -151,7 +151,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "הפלט תמיד יהיה PNG כדי לשמר שקיפות."
+        "formatNote": "PNG ו־WebP שומרים על הרקע השקוף. ל־JPG אין שקיפות, לכן בחרו לבן או שחור מתחת לפורמט.",
+        "jpgWarning": "ל־JPG אין שקיפות: הרקע שנמחק הופך לצבע שתבחרו כאן.",
+        "fillLabel": "צבע רקע ל־JPG",
+        "fill": {
+          "white": "לבן",
+          "black": "שחור"
+        }
       },
       "upscale": {
         "scaleLabel": "קנה מידה",
@@ -195,6 +201,7 @@
         "ocrNote": "השחרת OCR היא מיטב המאמץ. אנא בדקו את הפלט לפני שיתוף."
       },
       "aiActiveNote": "פורמט, מסננים ואפשרויות תמונה רגילות אחרות מדולגים כאשר נבחרת פעולת בינה מלאכותית.",
+      "aiActiveNoteCutout": "מסננים, גוון, שכבת טקסט ואפשרויות תמונה רגילות אחרות מדולגים בהסרת רקע; רק הפורמט חל, עם האיכות שלו ב־WebP וב־JPG.",
       "operationLocked": "מוגדר מראש לכלי זה"
     },
     "textOverlay": {

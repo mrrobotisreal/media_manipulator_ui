@@ -262,7 +262,7 @@
         "title": "AI Image Tools",
         "items": [
           "<strong>Face Blur / Pixelate / Black Box</strong> — automatic face detection with three privacy styles.",
-          "<strong>Remove Background</strong> — outputs a transparent PNG using BiRefNet, ISNet, or U2Net models.",
+          "<strong>Remove Background</strong> — cuts out the subject with BiRefNet, ISNet, or U2Net models, as a transparent PNG or WebP, or a JPG on white or black.",
           "<strong>AI Upscale</strong> — Real-ESRGAN 2x or 4x using photo or anime-tuned models.",
           "<strong>Redact Text / PII</strong> — OCR-based redaction with blackbox, blur, or pixelate styles.",
           "<strong>Remove Object</strong> — draw rectangles over unwanted objects and LaMa inpainting (simple-lama-inpainting) reconstructs the background."
@@ -489,6 +489,10 @@
           "captions": {
             "title": "Captions",
             "body": "Click “Generate” on the caption lane to transcribe your audio into word-timed captions (one AI job). Select a cue to edit its text and timing, then pick one of twelve looks or set the font, colours, outline and animation yourself: karaoke fill, highlight, pop, bounce, word by word, box highlight, fade, typewriter or glow. With Premium or Pro you can drag the boundaries between words to retime them, click a word to emphasise it, use “Re-time from audio” to go back to the transcribed timing, and save your own looks to your account (Premium keeps 10, Pro unlimited). Styling and animation are burned into the video; SRT and VTT files are plain text."
+          },
+          "editByText": {
+            "title": "Edit by text",
+            "body": "Once you have word-timed captions, press Transcript on the timeline toolbar. Your words appear as text, one line per caption, with the spoken word lit as the video plays. Click a word to jump to it, Shift+click another to select everything between, and press Delete or Backspace to cut that stretch from every track; clips, captions and markers after it move up, and one Undo brings it back. Pauses longer than half a second show as chips such as “pause, 1.4 s” that you can cut like words. Remove silences lists every pause over the length you set (0.3 to 3 seconds, 0.8 by default), keeps 0.15 seconds of breath on each side, shows the time you will save, and cuts the ones you leave ticked in one step; check the list first, since music with no speech looks like a pause too. If you move or trim clips another way, the panel says the transcript is out of date and asks you to generate captions again before cutting. Correcting a word’s text still happens on the caption lane."
           },
           "export": {
             "title": "6. Export",
@@ -2210,7 +2214,7 @@
     "pendingFrom": "Premium from {{date}}",
     "proBadge": "Best for Motion",
     "recommended": "Recommended",
-    "motionNote": "Motion, the SVG animation editor, is rolling out. Its allowances are listed so you can see what each plan includes."
+    "motionNote": "Motion, the SVG animation editor, is in beta and open to everyone. Each plan's daily Motion exports are in the table above."
   },
   "account": {
     "title": "Your account",
@@ -2708,7 +2712,8 @@
     "moreTools": "{{category}}: {{count}} more",
     "alsoLine": "Also: {{names}}.",
     "photoEditor": "Photo editor",
-    "apertureTutorial": "{{brand}} tutorial"
+    "apertureTutorial": "{{brand}} tutorial",
+    "mediTutorial": "{{brand}} tutorial"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Breadcrumb",
@@ -2756,6 +2761,8 @@
     "step5": "Preview the composite, then export to MP4, MOV, WebM or MKV and download.",
     "timelineTitle": "Timeline & layers",
     "timelineBody": "The timeline is frame-accurate — the playhead and clip edges snap to the project frame rate. Tracks composite in stacking order, so a clip on a higher track renders over the ones below it. That’s how titles, logos, and picture-in-picture overlays sit on top of your base video.",
+    "editByTextTitle": "Edit by text",
+    "editByTextBody": "Open Transcript on the timeline toolbar to see your captions as text. Click a word to jump there, Shift+click to select a stretch, and press Delete: the words are cut from every track at once and the rest closes up, with captions and markers moving along. Pauses show as chips you can cut the same way, and Remove silences lists every pause over a length you choose (0.8 s to start), keeps a short breath on each side, and cuts the ones you leave ticked in one step. It works from captions with word timings; if you move or trim clips elsewhere, the panel asks you to generate captions again before it cuts.",
     "exportTitle": "Export",
     "exportBody": "Exporting renders the whole sequence — every track, trim, and overlay — on the server. Everyone can export MP4 with H.264 video and AAC audio, or audio-only MP3 and WAV. A free account adds H.265 (HEVC) MP4, about half the file size at the same quality. Premium and Pro add MOV (for Final Cut and iMovie), WebM with VP9 and Opus (made for websites), MKV, Opus audio and .opus files, embedded caption tracks viewers can turn on and off (plain text; styling and animation only survive burn-in), plus Advanced settings: your own container and codec combination, audio bitrate, and mono. WebM exports may wait briefly in a queue for an encoder. Pro adds AV1 (the smallest high-quality files; older devices may not play it), ProRes 422 MOV for handing off to Final Cut, Premiere or Resolve (made from an 8-bit timeline; very large files, so the dialog shows the estimated size), and lossless FLAC and 24-bit WAV for music masters.",
     "limitationsTitle": "Limitations",
@@ -3024,6 +3031,7 @@
     "unmodified": "Used unmodified. Its source code is available at the link above."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "How {{brand}} works",
       "whatItIsTitle": "What it is",

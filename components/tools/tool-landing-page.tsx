@@ -146,6 +146,7 @@ export default function ToolLandingPage({
             defaultOutputFormat={tool.embed.defaultOutputFormat}
             lockedInputFormat={tool.embed.lockedInputFormat}
             lockedOutputFormat={tool.embed.lockedOutputFormat}
+            allowedOutputFormats={tool.embed.allowedOutputFormats}
             allowedInputFormats={tool.embed.allowedInputFormats}
             acceptOverride={tool.embed.acceptOverride}
             defaultAIImageOperation={tool.embed.defaultAIImageOperation}

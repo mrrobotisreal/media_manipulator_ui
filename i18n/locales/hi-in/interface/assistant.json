@@ -186,7 +186,8 @@
           "captionStyle": "कैप्शन की स्टाइल बदली",
           "captionWords_one": "{{count}} कैप्शन शब्द पर ज़ोर दिया",
           "captionWords_other": "{{count}} कैप्शन शब्दों पर ज़ोर दिया",
-          "canvas": "फ़्रेम का अनुपात {{aspect}} किया"
+          "canvas": "फ़्रेम का अनुपात {{aspect}} किया",
+          "rippleRange": "{{from}} से. से {{to}} से. तक {{seconds}} से. काटा गया और खाली जगह बंद की गई"
         },
         "field": {
           "opacity": "अपारदर्शिता",
@@ -323,6 +324,7 @@
         "stemFormat": "आउटपुट फ़ॉर्मैट",
         "upscaleScale": "अपस्केल गुणक",
         "faceMode": "चेहरे पर इफ़ेक्ट",
+        "backgroundFill": "JPG बैकग्राउंड",
         "textDetect": "क्या छिपाना है",
         "textRedaction": "छिपाने की शैली",
         "startTime": "शुरुआत",
@@ -427,7 +429,9 @@
         "treble_boost": "ट्रेबल बूस्ट",
         "video": "वीडियो",
         "vintage": "विंटेज",
-        "vocal": "वोकल"
+        "vocal": "वोकल",
+        "white": "सफ़ेद",
+        "black": "काला"
       }
     }
   }

@@ -189,7 +189,8 @@
           "captionWords_other": "{{count}} parole dei sottotitoli enfatizzate",
           "captionWords_many": "{{count}} parole dei sottotitoli enfatizzate",
           "canvas": "Formato dell’immagine cambiato in {{aspect}}",
-          "keyframes_many": "{{clip}} animata con {{count}} fotogrammi chiave"
+          "keyframes_many": "{{clip}} animata con {{count}} fotogrammi chiave",
+          "rippleRange": "Tagliati {{seconds}} s da {{from}} s a {{to}} s e chiuso lo spazio"
         },
         "field": {
           "opacity": "Opacità",
@@ -327,6 +328,7 @@
         "stemFormat": "Formato di output",
         "upscaleScale": "Fattore di ingrandimento",
         "faceMode": "Effetto sui volti",
+        "backgroundFill": "Sfondo del JPG",
         "textDetect": "Cosa nascondere",
         "textRedaction": "Stile di oscuramento",
         "startTime": "Inizio",
@@ -431,7 +433,9 @@
         "treble_boost": "Potenziamento acuti",
         "video": "Video",
         "vintage": "Vintage",
-        "vocal": "Voce"
+        "vocal": "Voce",
+        "white": "Bianco",
+        "black": "Nero"
       }
     }
   }

@@ -29,6 +29,7 @@
  */
 
 import { stripLocalePrefix } from '@/i18n/locales';
+import type { CutSecondsBucket, SilenceThresholdBucket, TranscriptWordsBucket } from './buckets';
 
 /** 0 critical · 1 high · 2 normal · 3 low. Lower is more important. */
 export type Priority = 0 | 1 | 2 | 3;
@@ -159,6 +160,10 @@ export const EVENTS = {
   STUDIO_CAPTION_LOOK_SAVED: 'studio_caption_look_saved',
   /** MM122: the saved caption look cap was hit (403 caption_looks_limit or Save at the cap). */
   STUDIO_CAPTION_LOOK_LIMIT_HIT: 'studio_caption_look_limit_hit',
+  /** MM198: a cut made by text (transcript panel words or pauses, or Medi's ripple_delete_range). */
+  STUDIO_TRANSCRIPT_CUT: 'studio_transcript_cut',
+  /** MM198: "Remove silences" applied. */
+  STUDIO_SILENCES_REMOVED: 'studio_silences_removed',
   STUDIO_RECOVERY_OFFERED: 'studio_recovery_offered',
   STUDIO_RECOVERY_ACCEPTED: 'studio_recovery_accepted',
   STUDIO_SAVE_CONFLICT: 'studio_save_conflict',
@@ -403,6 +408,8 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   studio_caption_word_edited: PRIORITY_NORMAL,
   studio_caption_look_saved: PRIORITY_NORMAL,
   studio_caption_look_limit_hit: PRIORITY_CRITICAL,
+  studio_transcript_cut: PRIORITY_NORMAL,
+  studio_silences_removed: PRIORITY_NORMAL,
   studio_recovery_offered: PRIORITY_HIGH,
   studio_recovery_accepted: PRIORITY_HIGH,
   studio_save_conflict: PRIORITY_HIGH,
@@ -1090,6 +1097,25 @@ export interface StudioCaptionLookSavedProps extends StudioHostProp {
 export interface StudioCaptionLookLimitHitProps extends StudioHostProp {
   tier: string;
   limit: number;
+}
+
+/**
+ * MM198: one cut made by text. Buckets only, never the words: what was cut is a transcript of
+ * someone's media. `kind`: words, a pause chip, both, or a time range (Medi).
+ */
+export interface StudioTranscriptCutProps extends StudioHostProp {
+  source: 'ui' | 'medi';
+  kind: 'words' | 'pause' | 'mixed' | 'range';
+  wordsBucket: TranscriptWordsBucket;
+  secondsBucket: CutSecondsBucket;
+}
+
+/** MM198: "Remove silences" applied (pauses found at the threshold, how many were cut, time saved). */
+export interface StudioSilencesRemovedProps extends StudioHostProp {
+  foundBucket: string;
+  removedBucket: string;
+  savedSecondsBucket: CutSecondsBucket;
+  thresholdBucket: SilenceThresholdBucket;
 }
 
 /** MM121: the JASSUB caption preview could not start; plain-text captions are shown instead. */
@@ -1922,6 +1948,8 @@ export interface EventPropsMap {
   studio_caption_word_edited: StudioCaptionWordEditedProps;
   studio_caption_look_saved: StudioCaptionLookSavedProps;
   studio_caption_look_limit_hit: StudioCaptionLookLimitHitProps;
+  studio_transcript_cut: StudioTranscriptCutProps;
+  studio_silences_removed: StudioSilencesRemovedProps;
   studio_recovery_offered: StudioRecoveryOfferedProps;
   studio_recovery_accepted: StudioRecoveryAcceptedProps;
   studio_save_conflict: StudioSaveConflictProps;

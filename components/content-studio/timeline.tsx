@@ -23,6 +23,7 @@ import {
   Flag,
   Keyboard,
   Link as LinkIcon,
+  TextQuote,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { trackAcceptsAsset } from '@/lib/studio/trackRules';
@@ -66,6 +67,7 @@ import {
 } from '@/lib/studio/trackHeights';
 import ToolPalette from './tool-palette';
 import { MarkersPanel, RulerMarkers } from './markers-panel';
+import { TranscriptPanel } from './transcript-panel';
 import { speedDialog } from '@/lib/studio/speedDialog';
 import ClipWaveform from './clip-waveform';
 import { useUndoGesture } from './useUndoGesture';
@@ -130,6 +132,8 @@ const Timeline: React.FC = () => {
   const toolMode = useStudioStore((s) => s.toolMode);
   const snapping = useStudioStore((s) => s.snapping);
   const markersPanelOpen = useStudioStore((s) => s.markersPanelOpen);
+  const transcriptPanelOpen = useStudioStore((s) => s.transcriptPanelOpen);
+  const setTranscriptPanelOpen = useStudioStore((s) => s.setTranscriptPanelOpen);
   const lockNotice = useStudioStore((s) => s.lockNotice);
   const projectId = useStudioStore((s) => s.project?.id);
 
@@ -544,6 +548,22 @@ const Timeline: React.FC = () => {
             <Plus className="w-3.5 h-3.5 mr-1" />A
           </Button>
           <CaptionControls projectId={project.id} />
+          {/* MM198: edit by text. */}
+          <Button
+            size="sm"
+            variant="ghost"
+            className={`h-7 ${transcriptPanelOpen ? 'text-primary' : ''}`}
+            aria-pressed={transcriptPanelOpen}
+            onClick={() => {
+              setTranscriptPanelOpen(!transcriptPanelOpen);
+              editSummary.increment('uiInvocations');
+            }}
+            title={t('contentStudio.transcript.toggle')}
+            data-testid="transcript-toggle"
+          >
+            <TextQuote className="w-3.5 h-3.5 mr-1" />
+            {t('contentStudio.transcript.title')}
+          </Button>
         </div>
         <div className="flex items-center gap-2">
           {selected && selectedAudible && (
@@ -617,6 +637,7 @@ const Timeline: React.FC = () => {
       </div>
 
       {markersPanelOpen && <MarkersPanel />}
+      {transcriptPanelOpen && <TranscriptPanel />}
 
       <div className="flex">
         <ToolPalette />
