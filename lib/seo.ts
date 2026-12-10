@@ -891,11 +891,11 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/ai-frame-interpolation',
-    title: 'What Is Frame Interpolation? AI FPS Smoothing Explained',
+    title: 'What Is Frame Interpolation? How AI FPS Smoothing Works',
     description:
       'How AI frame interpolation works, how it compares to basic FPS conversion, when a higher frame rate helps, and which artifacts to watch for.',
     canonicalUrl: buildCanonical('/tutorials/ai-frame-interpolation'),
-    ogTitle: 'What Is Frame Interpolation? AI FPS Smoothing Explained',
+    ogTitle: 'What Is Frame Interpolation? How AI FPS Smoothing Works',
     ogDescription:
       'Smooth video motion with AI frame interpolation. Compare AI interpolation vs basic FPS conversion, learn about RIFE, and see when to pick 48/60/120fps.',
     ogType: 'article',
