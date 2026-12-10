@@ -189,6 +189,13 @@
     "nudgeBodyPremium": "Premium은 4K 내보내기, 우선 처리, 광고 없는 환경을 더해 줘요.",
     "nudgeAction": "혜택 보기"
   },
+  "uploadLimits": {
+    "audioLength": "최대 {{duration}} 오디오",
+    "mediaLength": "최대 {{duration}} 동영상·오디오",
+    "guestDeleted": "파일은 {{period}} 후 삭제",
+    "noAccount": "계정 필요 없음",
+    "accountKept": "파일은 '계정'에서 선택한 기간 동안 보관"
+  },
   "consentBanner": {
     "label": "쿠키 및 분석 선택",
     "body": "저희는 어떤 도구가 사용되고 어디서 문제가 생기는지 파악하기 위해 개인정보를 존중하는 자체 분석을 사용해요. 파일은 절대 포함되지 않으며, 언제든지 설정을 바꿀 수 있어요.",
