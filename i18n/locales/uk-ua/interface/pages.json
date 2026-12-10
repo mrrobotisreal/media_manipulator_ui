@@ -2708,7 +2708,8 @@
     "moreTools": "{{category}}: ще {{count}}",
     "alsoLine": "Також: {{names}}.",
     "photoEditor": "Фоторедактор",
-    "apertureTutorial": "Посібник із {{brand}}"
+    "apertureTutorial": "Посібник із {{brand}}",
+    "mediTutorial": "Посібник із {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Навігаційний ланцюжок",
