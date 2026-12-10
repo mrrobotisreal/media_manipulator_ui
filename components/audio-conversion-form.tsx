@@ -15,7 +15,18 @@ import { useEffect, useState } from "react";
 import { useLocalization } from "@/i18n/useLocalization";
 import type { AudioFormPresets } from "@/components/embedded-tool-panel";
 import { StemFormatSelect, useMediaDuration } from "@/components/stem-format-select";
-import { isStemOperation, type StemFormatChoice } from "@/lib/audio/stemFormat";
+import { isStemFormatChoice, isStemOperation, type StemFormatChoice } from "@/lib/audio/stemFormat";
+import {
+  SPLIT_STEMS_OPERATION,
+  effectiveStemCount,
+  isVocalMode,
+  modeForOperation,
+  operationForMode,
+  type StemCount,
+  type VocalMode,
+} from "@/lib/audio/stems";
+import { VocalModePicker } from "@/components/vocal-mode-picker";
+import { useStems6 } from "@/lib/features/useStems6";
 
 interface TrimRange {
   startTime: number;
@@ -40,8 +51,21 @@ const AudioConversionForm: React.FC<{
   const fx = presets?.effectDefaults;
   // MM81: vocal stems default to "Same as input" (`auto`, resolved by the API). A preset may
   // still pin a concrete stem format (mp3 / flac / wav).
-  const presetStem = presets?.stemFormat;
+  // MM201: a `?o=` link may carry the stem format too (it used to be validated, then dropped).
+  const linkStem = isStemFormatChoice(presets?.options?.stemFormat) ? presets.options.stemFormat : undefined;
+  const presetStem = linkStem ?? presets?.stemFormat;
   const [stemChoice, setStemChoice] = useState<StemFormatChoice>(presetStem ?? 'auto');
+  // MM201: the vocal remover's modes (remove / isolate / split into stems), seeded from the
+  // page's operation and then from a `?o=` link's mode and count.
+  const vocalModes = !!presets?.vocalModes;
+  const linkMode = presets?.options?.vocalMode;
+  const [vocalMode, setVocalMode] = useState<VocalMode>(
+    isVocalMode(linkMode) ? linkMode : modeForOperation(presets?.aiOperation),
+  );
+  const [stemCountChoice, setStemCountChoice] = useState<StemCount>(effectiveStemCount(presets?.options?.stems, true));
+  const sixEnabled = useStems6(vocalModes);
+  // A linked or remembered 6 becomes 4 while the server has six stems off.
+  const stemCount = effectiveStemCount(stemCountChoice, sixEnabled);
   const durationSeconds = useMediaDuration(audioUrl);
   const { control, handleSubmit, setValue, formState: { errors } } = useForm({
     resolver: zodResolver(audioConversionSchema),
@@ -147,13 +171,17 @@ const AudioConversionForm: React.FC<{
       },
       ai: {
         enabled: !!presets?.aiOperation,
-        operation: presets?.aiOperation ?? ('none' as const),
+        operation: vocalModes ? operationForMode(vocalMode) : presets?.aiOperation ?? ('none' as const),
       },
     }, presets?.options ? audioFormDefaults(presets.options) : undefined) as never,
     mode: 'onChange',
   });
 
   const aiOperation = useWatch({ control, name: 'ai.operation' });
+  const changeVocalMode = (next: VocalMode) => {
+    setVocalMode(next);
+    setValue('ai.operation', operationForMode(next), { shouldValidate: true });
+  };
 
   useEffect(() => {
     const active = aiOperation && aiOperation !== 'none';
@@ -161,13 +189,19 @@ const AudioConversionForm: React.FC<{
     // MM81: no forced WAV any more. A vocal stem's format comes from the "Output format"
     // select below (default "Same as input"); other AI audio ops keep the selected format.
   }, [aiOperation, setValue]);
-  const stemActive = isStemOperation(aiOperation);
+  const splitActive = aiOperation === SPLIT_STEMS_OPERATION;
+  const stemActive = isStemOperation(aiOperation) || splitActive;
 
   const onSubmitHandler = (data: unknown) => {
     const formData = data as ConversionFormData;
     if (stemActive) {
       // `auto` is not in the converter's format enum, so it is set after validation.
       (formData as unknown as { format: string }).format = stemChoice;
+    }
+    if (splitActive) {
+      // MM201: the count rides with the operation; the API refuses a split without one.
+      const ai = (formData as unknown as { ai?: Record<string, unknown> }).ai ?? {};
+      (formData as unknown as { ai: Record<string, unknown> }).ai = { ...ai, enabled: true, operation: SPLIT_STEMS_OPERATION, stems: stemCount };
     }
 
     // Add trim data if it exists
@@ -231,6 +265,9 @@ const AudioConversionForm: React.FC<{
                       <li><Trans i18nKey="interface:audioForm.ai.tooltipRemoveNoise" components={{ strong: <strong /> }} /></li>
                       <li><Trans i18nKey="interface:audioForm.ai.tooltipIsolateVocals" components={{ strong: <strong /> }} /></li>
                       <li><Trans i18nKey="interface:audioForm.ai.tooltipRemoveVocals" components={{ strong: <strong /> }} /></li>
+                      {vocalModes && (
+                        <li><Trans i18nKey="interface:audioForm.ai.tooltipSplitStems" components={{ strong: <strong /> }} /></li>
+                      )}
                     </ul>
                   </div>
                 }
@@ -240,7 +277,15 @@ const AudioConversionForm: React.FC<{
               {t('interface:audioForm.ai.intro')}
             </p>
           </div>
-          {presets?.hideOperationSelect && presets.aiOperation ? (
+          {vocalModes ? (
+            <VocalModePicker
+              mode={vocalMode}
+              onModeChange={changeVocalMode}
+              stems={stemCount}
+              onStemsChange={setStemCountChoice}
+              sixEnabled={sixEnabled}
+            />
+          ) : presets?.hideOperationSelect && presets.aiOperation ? (
             <p className="text-sm text-card-foreground" data-testid="audio-ai-preset-chip">
               <span className="font-medium">{t('interface:audioForm.ai.operationLabel')}</span>{' '}
               <span className="inline-block px-2 py-0.5 bg-card border border-border rounded text-xs">

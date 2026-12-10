@@ -8066,13 +8066,14 @@ const ptBrToolPages = {
       metaDescription: 'Remova os vocais de uma música com IA e baixe o instrumental no mesmo formato do seu arquivo, ou em FLAC ou WAV. Faixas de karaokê e de prática, na nossa própria GPU. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Remova os vocais de uma música para karaokê',
       ogDescription: 'Retire o canto de uma música com IA e baixe o instrumental em MP3, FLAC ou WAV.',
-      intro: 'Noites de karaokê, prática de canto e gravações de covers precisam da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU no modo de dois stems, que divide a mixagem em "vocais" e "todo o resto", e retorna o stem com todo o resto. O instrumental volta no mesmo formato do seu arquivo por padrão, então um MP3 de 320 kbps continua um MP3 de 320 kbps em vez de inchar até virar um WAV; FLAC e WAV estão disponíveis quando você quer um arquivo sem perdas para editar.',
+      intro: 'Noites de karaokê, prática de canto e gravações de covers precisam da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU no modo de dois stems, que divide a mixagem em "vocais" e "todo o resto", e retorna o stem com todo o resto. O instrumental volta no mesmo formato do seu arquivo por padrão, então um MP3 de 320 kbps continua um MP3 de 320 kbps em vez de inchar até virar um WAV; FLAC e WAV estão disponíveis quando você quer um arquivo sem perdas para editar. Escolha Separar em stems para receber todas as partes da música em uma única execução, em um ZIP: dois stems (vocais e instrumental), quatro (vocais, bateria, baixo e outros) ou seis com guitarra e piano quando o formulário oferece.',
       whatItDoes: [
         'Roda o Demucs htdemucs com --two-stems=vocals, então o modelo estima só duas partes: o vocal principal e o acompanhamento.',
         'Mantém o stem no_vocals e descarta o stem vocal; o resultado é um único arquivo estéreo com o canto removido.',
         'Resolve "Igual à entrada" para um formato concreto no envio: MP3 continua MP3, AAC/M4A continua AAC/M4A, OGG e Opus continuam como estão, e entradas em WAV, FLAC, AIFF ou ALAC voltam como FLAC.',
         'Grava os stems em MP3 e AAC a 320 kbps, em vez dos 192 kbps que as outras ferramentas de áudio usam, para que a codificação não acrescente perdas audíveis por cima da separação.',
         'Mostra um tamanho estimado de saída para cada opção de formato antes de você começar, com base na duração do seu arquivo.',
+        'Em Separar em stems, faz uma única execução do Demucs para o número escolhido e devolve todos os stems em um ZIP com o nome da sua música, cada um com a mesma regra de formato; o resultado lista os stems com um player para cada um.',
       ],
       flowSteps: [
         {
@@ -8080,16 +8081,16 @@ const ptBrToolPages = {
           description: 'Uma faixa que você possui ou tem licença para usar, em MP3, WAV, FLAC, M4A, AAC, OGG ou Opus.',
         },
         {
-          title: 'Remover vocais vem predefinido',
-          description: 'A operação é fixa; "Formato de saída" vem por padrão como Igual à entrada, com MP3, FLAC e WAV como alternativas.',
+          title: 'Escolha o que manter',
+          description: 'Remover vocais vem selecionado; troque para Isolar vocais ou Separar em stems e escolha o número de stems. O Formato de saída vem como Igual à entrada, com MP3, FLAC e WAV como alternativas.',
         },
         {
           title: 'O Demucs separa a mixagem',
-          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e grava vocals.wav e no_vocals.wav.',
+          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e grava vocals.wav e no_vocals.wav, ou um arquivo por stem em uma separação.',
         },
         {
           title: 'Codifique e baixe',
-          description: 'O stem no_vocals é codificado no formato resolvido e oferecido para download.',
+          description: 'O stem pedido é codificado no formato definido e oferecido para download; uma separação codifica todos os stems e os junta em um ZIP.',
         },
       ],
       advancedDetails: [
@@ -8099,6 +8100,8 @@ const ptBrToolPages = {
         'A regra existe por causa de uma tarefa real: um MP3 de 87 minutos e 68 MB uma vez voltou como um WAV de 880 MB. O PCM não acrescenta nenhuma fidelidade que uma fonte com perdas nunca teve, então o padrão agora nunca aumenta um áudio com perdas para WAV; escolher WAV explicitamente continua sendo respeitado.',
         'A separação nunca é perfeita. Caudas de reverberação do vocal, harmonias de apoio e qualquer coisa que o modelo ouça como "parecido com voz" (alguns leads de sintetizador, assobios) podem vazar para o instrumental, e mixagens densas separam pior do que produções modernas e bem espaçadas.',
         'O formulário avisa quando uma escolha de WAV passaria de 500 MB, já que WAV estéreo de 16 bits a 44,1 kHz tem 176.400 bytes por segundo, cerca de 10,6 MB por minuto.',
+        'Separar em stems com 2 é a mesma execução de dois stems mantendo as duas metades; 4 roda o htdemucs sem --two-stems e mantém vocais, bateria, baixo e outros; 6 roda o modelo de seis fontes htdemucs_6s, que acrescenta guitarra e piano. Seja qual for o número, é uma execução e uma tarefa de IA.',
+        'Bateria, baixo e os demais stems são a estimativa que o modelo faz de cada parte a partir da mixagem pronta, não o multipista em que a música foi gravada, então espere algum vazamento: um chimbal em outros, um sintetizador grave no baixo. Outros contém o que sobra, como teclados, cordas e efeitos. Com seis stems a guitarra é aproveitável e o piano é o stem mais fraco, com mais vazamento e artefatos; os próprios criadores do modelo chamam o modelo de seis fontes de experimental.',
       ],
       whyItMatters: [
         'Versões instrumentais oficiais não existem para a maioria das músicas, e as bases licenciadas costumam ser regravações, e não o arranjo original.',
@@ -8122,6 +8125,10 @@ const ptBrToolPages = {
           title: 'Música de fundo para vídeo',
           description: 'Retire uma base sem vocais de uma música que você tem licença para usar em um projeto do Darkroom.',
         },
+        {
+          title: 'Tocar junto com uma parte silenciada',
+          description: 'Separe a música em quatro stems e tire a bateria ou o baixo no seu editor de áudio para tocar essa parte você mesmo.',
+        },
       ],
       workedExamples: [
         {
@@ -8133,13 +8140,13 @@ const ptBrToolPages = {
           body: 'Um WAV estéreo de 16 bits a 44,1 kHz tem 176.400 bytes por segundo, então 290 segundos dão cerca de 51 MB, ainda dentro do limite de 5 minutos para visitantes. Como a entrada é sem perdas, Igual à entrada resolve para FLAC: o formulário estima o FLAC em aproximadamente 55 por cento do tamanho do PCM, cerca de 28 MB, e o número real depende da música. Escolher WAV retorna o stem como PCM de 16 bits com cerca de 51 MB, o mesmo tamanho da entrada; escolher MP3 dá cerca de 11,6 MB a 320 kbps. Os três vêm do mesmo stem no_vocals, só o codificador muda.',
         },
       ],
-      whenNotToUse: 'Não rode isto em músicas que você não possui ou para as quais não tem licença; você é responsável pelo uso do resultado. Também é a ferramenta errada quando você quer o cantor em vez da banda (essa é a operação isolar vocais no mesmo formulário), quando precisa de uma divisão em quatro partes com bateria, baixo e outros instrumentos (esta página só produz vocais e acompanhamento) ou quando a gravação é fala, e não canto, caso em que as páginas Limpar voz e de ruído de fundo funcionam melhor. Gravações mono muito antigas e bootlegs ao vivo com o vocal vazando em todos os microfones separam mal, então espere fantasmas audíveis nelas.',
+      whenNotToUse: 'Não rode isto em músicas que você não possui ou para as quais não tem licença; você é responsável pelo uso do resultado. É a ferramenta errada quando a gravação é fala, e não canto, caso em que as páginas Limpar voz e de ruído de fundo funcionam melhor, e quando você precisa do multipista original: os stems separados são estimativas tiradas da mixagem pronta, nunca as faixas em que a música foi gravada. Gravações mono muito antigas e bootlegs ao vivo com o vocal vazando em todos os microfones separam mal, então espere fantasmas audíveis nelas.',
       whyMediaManipulator: [
         'A separação roda em uma GPU que nós operamos com o modelo Demucs htdemucs; sua música não é enviada a um serviço externo de stems.',
         'A saída segue o seu arquivo por padrão, com o stem codificado em MP3 ou AAC a 320 kbps, e FLAC ou WAV a um clique de distância.',
         'A estimativa de tamanho de cada formato aparece antes de você começar, então um WAV enorme é uma escolha, não uma surpresa.',
       ],
-      privacyNote: 'Sua música fica armazenada na pasta da tarefa e é passada ao Demucs na nossa própria GPU, que grava os stems de vocal e de acompanhamento em um diretório temporário; só o acompanhamento é codificado no seu download, e o diretório temporário (incluindo o stem vocal descartado) é excluído quando a tarefa termina. O instrumental codificado fica com a tarefa. Os envios de áudio também passam por uma etapa de análise automatizada no nosso servidor, que transcreve o arquivo com Whisper para uma revisão interna guardada com a tarefa. Nenhum provedor de IA terceirizado está envolvido. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+      privacyNote: 'Sua música fica armazenada na pasta da tarefa e é passada ao Demucs na nossa própria GPU, que grava os stems em um diretório temporário; Remover vocais codifica só o acompanhamento no seu download, Separar em stems codifica todos os stems em um ZIP, e o diretório temporário (incluindo qualquer stem que você não pediu) é excluído quando a tarefa termina. O resultado codificado fica com a tarefa. Os envios de áudio também passam por uma etapa de análise automatizada no nosso servidor, que transcreve o arquivo com Whisper para uma revisão interna guardada com a tarefa. Nenhum provedor de IA terceirizado está envolvido. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       faq: [
         {
           question: 'Todo traço do cantor vai sumir?',
@@ -8155,7 +8162,11 @@ const ptBrToolPages = {
         },
         {
           question: 'Posso obter só os vocais em vez da base?',
-          answer: 'Sim, escolha Isolar vocais no menu de operações do conversor de áudio; ele mantém o stem vocals.wav da mesma execução de dois stems do Demucs e descarta o acompanhamento.',
+          answer: 'Sim: escolha Isolar vocais no topo do formulário. Ele mantém o stem vocals.wav da mesma execução de dois stems do Demucs e descarta o acompanhamento. Para manter as duas metades de uma única execução, escolha Separar em stems com 2.',
+        },
+        {
+          question: 'Posso receber bateria, baixo e os outros instrumentos em arquivos separados?',
+          answer: 'Sim: escolha Separar em stems e depois 4. Você recebe vocais, bateria, baixo e outros em um ZIP, e cada stem pode ser ouvido no resultado antes do download. São estimativas separadas da mixagem, não as faixas originais do estúdio, então algum vazamento entre eles é normal. Quando o formulário oferece 6, guitarra e piano também saem de outros; a guitarra é aproveitável, o piano é o stem mais fraco.',
         },
         {
           question: 'Posso enviar um videoclipe em vez de um arquivo de áudio?',
@@ -8163,7 +8174,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Quantas músicas por dia posso separar de graça?',
-          answer: 'Cada música é uma tarefa de IA: por padrão, 3 por dia sem conta, 10 com uma conta gratuita, 100 no Premium e 200 no Pro. A cota de IA é contabilizada separadamente, então separar músicas deixa sua cota comum intacta. As músicas são limitadas a 5 minutos para visitantes e 20 minutos para contas gratuitas, com 2 horas nos planos pagos; /pricing tem a tabela atual.',
+          answer: 'Cada música é uma tarefa de IA, e uma separação também é uma só tarefa, devolva ela dois stems ou seis. A cota de IA é contabilizada separadamente, então separar músicas deixa sua cota comum intacta. Quantas tarefas por dia você tem e a duração máxima da música que pode enviar dependem do seu plano: o formulário mostra os dois ao vivo, e /pricing tem a tabela atual.',
         },
         {
           question: 'É legal fazer uma faixa de karaokê desse jeito?',
@@ -8172,7 +8183,7 @@ const ptBrToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'A remoção de vocais usa a cota de IA; ela e os limites de duração dependem do seu plano e aparecem ao vivo no formulário.',
+          'A remoção de vocais, o isolamento de vocais e a separação em stems usam a cota de IA, e uma separação conta como uma tarefa seja qual for o número de stems; a cota e os limites de duração dependem do seu plano e aparecem ao vivo no formulário.',
         ],
       },
       related: [
@@ -8204,7 +8215,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Remover vocais de uma música',
-        description: 'Envie uma música. Remover vocais já está selecionado, e o instrumental volta no mesmo formato do seu arquivo (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para sem perdas. Pressione converter.',
+        description: 'Envie uma música e escolha o que manter: Remover vocais (o instrumental), Isolar vocais (o canto) ou Separar em stems (cada parte em um ZIP). Os resultados voltam no mesmo formato do seu arquivo (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para sem perdas. Pressione converter.',
       },
     },
 

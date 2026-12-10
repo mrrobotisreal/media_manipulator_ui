@@ -8061,13 +8061,14 @@ const itToolPages = {
       metaDescription: 'Rimuovi la voce da una canzone con l\'IA e scarica la base strumentale nello stesso formato del tuo file, oppure in FLAC o WAV. Basi per karaoke ed esercizio, sulla nostra GPU. I file degli ospiti restano 24 ore; con un account gratuito scegli tu da 24 ore a 2 anni.',
       ogTitle: 'Rimuovi la voce da una canzone per il karaoke',
       ogDescription: 'Elimina il canto da una canzone con l\'IA e scarica la base strumentale in MP3, FLAC o WAV.',
-      intro: 'Serate karaoke, esercizio di canto e registrazioni di cover hanno tutte bisogno della band senza il cantante. Questa pagina fa passare la canzone attraverso Demucs (il modello htdemucs) sulla nostra GPU in modalità a due stem, che divide il mix in "voce" e "tutto il resto", e restituisce lo stem con tutto il resto. La base strumentale torna di default nello stesso formato del tuo file, così un MP3 a 320 kbps resta un MP3 a 320 kbps invece di gonfiarsi in un WAV; FLAC e WAV sono disponibili quando vuoi un file senza perdita per il montaggio.',
+      intro: 'Serate karaoke, esercizio di canto e registrazioni di cover hanno tutte bisogno della band senza il cantante. Questa pagina fa passare la canzone attraverso Demucs (il modello htdemucs) sulla nostra GPU in modalità a due stem, che divide il mix in "voce" e "tutto il resto", e restituisce lo stem con tutto il resto. La base strumentale torna di default nello stesso formato del tuo file, così un MP3 a 320 kbps resta un MP3 a 320 kbps invece di gonfiarsi in un WAV; FLAC e WAV sono disponibili quando vuoi un file senza perdita per il montaggio. Scegli invece Dividi in stem per avere ogni parte della canzone da una sola esecuzione, in un unico ZIP: due stem (voce e base strumentale), quattro (voce, batteria, basso e altro) o sei con chitarra e pianoforte quando il modulo li offre.',
       whatItDoes: [
         'Esegue Demucs htdemucs con --two-stems=vocals, così il modello stima solo due parti: la voce principale e l\'accompagnamento.',
         'Conserva lo stem no_vocals e scarta lo stem vocale; il risultato è un unico file stereo con il canto rimosso.',
         'Risolve "Come l\'input" in un formato concreto al caricamento: MP3 resta MP3, AAC/M4A resta AAC/M4A, OGG e Opus restano com\'erano, e gli input WAV, FLAC, AIFF o ALAC tornano come FLAC.',
         'Scrive gli stem MP3 e AAC a 320 kbps anziché ai 192 kbps usati dagli altri strumenti audio, così la codifica non aggiunge perdita udibile oltre alla separazione.',
         'Mostra una stima della dimensione di output per ogni scelta di formato prima che tu inizi, in base alla durata del tuo file.',
+        'In Dividi in stem, esegue una sola passata di Demucs per il numero che scegli e restituisce ogni stem in uno ZIP con il nome della tua canzone, ognuno con la stessa regola di formato; il risultato elenca gli stem con un lettore per ciascuno.',
       ],
       flowSteps: [
         {
@@ -8075,16 +8076,16 @@ const itToolPages = {
           description: 'Un brano che possiedi o che hai la licenza di usare, in MP3, WAV, FLAC, M4A, AAC, OGG o Opus.',
         },
         {
-          title: 'Rimuovi la voce è preimpostato',
-          description: 'L\'operazione è fissa; "Formato di output" è impostato di default su Come l\'input, con MP3, FLAC e WAV come alternative.',
+          title: 'Scegli cosa tenere',
+          description: 'Rimuovi la voce è selezionato; passa a Isola la voce o a Dividi in stem e scegli il numero di stem. «Formato di output» è per impostazione predefinita Come l\'input, con MP3, FLAC e WAV come alternative.',
         },
         {
           title: 'Demucs separa il mix',
-          description: 'Il modello elabora la canzone in segmenti di 7 secondi sulla nostra GPU e scrive vocals.wav e no_vocals.wav.',
+          description: 'Il modello elabora la canzone in segmenti di 7 secondi sulla nostra GPU e scrive vocals.wav e no_vocals.wav, oppure un file per stem in una divisione.',
         },
         {
           title: 'Codifica e scarica',
-          description: 'Lo stem no_vocals viene codificato nel formato risolto e offerto per il download.',
+          description: 'Lo stem richiesto viene codificato nel formato risolto e offerto per il download; una divisione codifica ogni stem e li raccoglie in uno ZIP.',
         },
       ],
       advancedDetails: [
@@ -8094,6 +8095,8 @@ const itToolPages = {
         'La regola esiste a causa di un lavoro reale: un MP3 di 87 minuti e 68 MB una volta è tornato come WAV di 880 MB. Il PCM non aggiunge alcuna fedeltà che una sorgente con perdita non ha mai avuto, quindi ora il default non ingrandisce mai l\'audio con perdita in WAV; scegliere WAV esplicitamente viene comunque rispettato.',
         'La separazione non è mai perfetta. Le code di riverbero sulla voce, le armonie di accompagnamento e tutto ciò che il modello sente come "simile a una voce" (alcuni lead di sintetizzatore, fischi) possono filtrare nella base strumentale, e i mix densi si separano peggio delle produzioni moderne e ben spaziate.',
         'Il modulo avvisa quando una scelta WAV supererebbe i 500 MB, perché il WAV stereo a 44.1 kHz e 16 bit occupa 176,400 byte al secondo, circa 10.6 MB al minuto.',
+        'Dividi in stem con 2 è la stessa esecuzione a due stem in cui si tengono entrambe le metà; 4 esegue htdemucs senza --two-stems e tiene voce, batteria, basso e altro; 6 esegue il modello a sei sorgenti htdemucs_6s, che aggiunge chitarra e pianoforte. Qualunque sia il numero, è un\'esecuzione e un lavoro IA.',
+        'Batteria, basso e gli altri stem sono la stima che il modello fa di ogni parte a partire dal mix finito, non il multitraccia su cui la canzone è stata registrata, quindi aspettati qualche rientro: un charleston in altro, un synth basso nel basso. Altro contiene ciò che resta, come tastiere, archi ed effetti. Con sei stem la chitarra è utilizzabile e il pianoforte è lo stem più debole, con più rientri e artefatti; gli stessi autori del modello definiscono sperimentale il modello a sei sorgenti.',
       ],
       whyItMatters: [
         'Le versioni strumentali ufficiali non esistono per la maggior parte delle canzoni, e le basi su licenza sono spesso registrate di nuovo anziché essere l\'arrangiamento originale.',
@@ -8117,6 +8120,10 @@ const itToolPages = {
           title: 'Musica di sottofondo per video',
           description: 'Ricava un tappeto senza voce da musica che hai la licenza di usare per un progetto Darkroom.',
         },
+        {
+          title: 'Suonare con una parte esclusa',
+          description: 'Dividi la canzone in quattro stem e togli la batteria o il basso nel tuo editor audio per suonare quella parte tu stesso.',
+        },
       ],
       workedExamples: [
         {
@@ -8128,13 +8135,13 @@ const itToolPages = {
           body: 'Un WAV stereo a 44.1 kHz e 16 bit occupa 176,400 byte al secondo, quindi 290 secondi sono circa 51 MB, ancora entro il limite di 5 minuti per gli ospiti. Poiché l\'input è senza perdita, Come l\'input si risolve in FLAC: il modulo stima il FLAC a circa il 55 percento della dimensione PCM, circa 28 MB, e il valore effettivo dipende dalla musica. Scegliendo WAV si ottiene invece lo stem come PCM a 16 bit di circa 51 MB, la stessa dimensione dell\'input; scegliendo MP3 si ottengono circa 11.6 MB a 320 kbps. Tutti e tre provengono dallo stesso stem no_vocals, cambia solo l\'encoder.',
         },
       ],
-      whenNotToUse: 'Non eseguirlo su musica che non possiedi o per cui non hai una licenza; sei tu il responsabile dell\'uso del risultato. È anche lo strumento sbagliato quando vuoi il cantante anziché la band (quella è l\'operazione Isola la voce nello stesso modulo), quando ti serve una divisione a quattro vie in batteria, basso e altri strumenti (questa pagina produce solo voce e accompagnamento), oppure quando la registrazione è parlato e non canto, che le pagine Pulisci voce e rumore di fondo gestiscono meglio. Le registrazioni mono molto vecchie e i bootleg dal vivo con la voce che filtra in ogni microfono si separano male, quindi lì aspettati fantasmi udibili.',
+      whenNotToUse: 'Non eseguirlo su musica che non possiedi o per cui non hai una licenza; sei tu il responsabile dell\'uso del risultato. È lo strumento sbagliato quando la registrazione è parlato e non canto, che le pagine Pulisci voce e rumore di fondo gestiscono meglio, e quando ti serve il multitraccia originale: gli stem divisi sono stime ricavate dal mix finito, mai le tracce su cui la canzone è stata registrata. Le registrazioni mono molto vecchie e i bootleg dal vivo con la voce che filtra in ogni microfono si separano male, quindi lì aspettati fantasmi udibili.',
       whyMediaManipulator: [
         'La separazione viene eseguita su una GPU gestita da noi con il modello Demucs htdemucs; la tua musica non viene inviata a un servizio di stem esterno.',
         'L\'output segue di default il tuo file, con lo stem MP3 o AAC codificato a 320 kbps, e FLAC o WAV a un clic di distanza.',
         'La stima della dimensione per ogni formato è mostrata prima che tu inizi, così un WAV sovradimensionato è una scelta, non una sorpresa.',
       ],
-      privacyNote: 'La tua canzone viene conservata nella cartella del suo lavoro e passata a Demucs sulla nostra GPU, che scrive gli stem di voce e accompagnamento in una directory di lavoro; solo l\'accompagnamento viene codificato nel tuo download, e la directory di lavoro (compreso lo stem vocale scartato) viene eliminata alla fine del lavoro. La base strumentale codificata viene conservata con il lavoro. I caricamenti audio passano anche attraverso una fase di analisi automatica sul nostro server che trascrive il file con Whisper per una revisione interna conservata con il lavoro. Nessun fornitore di IA di terze parti è coinvolto. I file degli ospiti restano 24 ore; con un account gratuito scegli tu da 24 ore a 2 anni.',
+      privacyNote: 'La tua canzone viene conservata nella cartella del suo lavoro e passata a Demucs sulla nostra GPU, che scrive i suoi stem in una directory di lavoro; Rimuovi la voce codifica nel tuo download solo l\'accompagnamento, Dividi in stem codifica ogni stem in un unico ZIP, e la directory di lavoro (compreso ogni stem che non hai richiesto) viene eliminata alla fine del lavoro. Il risultato codificato viene conservato con il lavoro. I caricamenti audio passano anche attraverso una fase di analisi automatica sul nostro server che trascrive il file con Whisper per una revisione interna conservata con il lavoro. Nessun fornitore di IA di terze parti è coinvolto. I file degli ospiti restano 24 ore; con un account gratuito scegli tu da 24 ore a 2 anni.',
       faq: [
         {
           question: 'Ogni traccia del cantante sparirà?',
@@ -8150,7 +8157,11 @@ const itToolPages = {
         },
         {
           question: 'Posso ottenere solo la voce invece della base?',
-          answer: 'Sì, scegli Isola la voce nel menu delle operazioni del convertitore audio; conserva lo stem vocals.wav della stessa esecuzione Demucs a due stem e scarta l\'accompagnamento.',
+          answer: 'Sì: scegli Isola la voce in cima al modulo. Conserva lo stem vocals.wav della stessa esecuzione Demucs a due stem e scarta l\'accompagnamento. Per tenere entrambe le metà da una sola esecuzione, scegli Dividi in stem con 2.',
+        },
+        {
+          question: 'Posso avere batteria, basso e gli altri strumenti in file separati?',
+          answer: 'Sì: scegli Dividi in stem e poi 4. Ottieni voce, batteria, basso e altro in uno ZIP, e ogni stem si può ascoltare nel risultato prima del download. Sono stime separate dal mix, non le tracce originali dello studio, quindi un po\' di rientri tra loro è normale. Quando il modulo offre 6, anche chitarra e pianoforte escono da altro; la chitarra è utilizzabile, il pianoforte è lo stem più debole.',
         },
         {
           question: 'Posso caricare un video musicale invece di un file audio?',
@@ -8158,7 +8169,7 @@ const itToolPages = {
         },
         {
           question: 'Quante canzoni al giorno posso separare gratis?',
-          answer: 'Ogni canzone è un lavoro IA: di default 3 al giorno senza account, 10 con un account gratuito, 100 su Premium e 200 su Pro. La quota IA è conteggiata a parte, quindi separare canzoni lascia intatta la tua quota standard. Le canzoni sono limitate a 5 minuti per gli ospiti e 20 minuti per gli account gratuiti, con 2 ore sui piani a pagamento; /pricing riporta la tabella aggiornata.',
+          answer: 'Ogni canzone è un lavoro IA, e anche una divisione è un solo lavoro, che restituisca due stem o sei. La quota IA è conteggiata a parte, quindi separare canzoni lascia intatta la tua quota standard. Quanti lavori al giorno hai e quanto può essere lunga la canzone che carichi dipendono dal tuo piano: il modulo li mostra entrambi in tempo reale e /pricing riporta la tabella aggiornata.',
         },
         {
           question: 'È legale creare una base karaoke in questo modo?',
@@ -8167,7 +8178,7 @@ const itToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'La rimozione della voce usa la quota IA; questa e i limiti di durata dipendono dal tuo piano e sono mostrati in tempo reale nel modulo.',
+          'Rimozione della voce, isolamento della voce e divisione in stem usano la quota IA, e una divisione conta come un solo lavoro qualunque sia il numero di stem; la quota e i limiti di durata dipendono dal tuo piano e sono mostrati in tempo reale nel modulo.',
         ],
       },
       related: [
@@ -8199,7 +8210,7 @@ const itToolPages = {
       ],
       embed: {
         title: 'Rimuovi la voce da una canzone',
-        description: 'Carica una canzone. Rimuovi la voce è già selezionato e la base strumentale torna nello stesso formato del tuo file (MP3 resta MP3); scegli FLAC o WAV sotto Formato di output per un file senza perdita. Premi converti.',
+        description: 'Carica una canzone e scegli cosa tenere: Rimuovi la voce (la base strumentale), Isola la voce (il canto) o Dividi in stem (ogni parte in uno ZIP). I risultati tornano nello stesso formato del tuo file (MP3 resta MP3); scegli FLAC o WAV sotto Formato di output per un file senza perdita. Premi converti.',
       },
     },
 

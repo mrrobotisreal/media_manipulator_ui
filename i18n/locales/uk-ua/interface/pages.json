@@ -2290,6 +2290,7 @@
         "ai_voice_cleanup": "Очищення голосу",
         "ai_isolate_vocals": "Виділення вокалу",
         "ai_remove_vocals": "Видалення вокалу",
+        "ai_split_stems": "Розділення на стеми",
         "video_summary": "Зведення відео"
       },
       "deletesOn": "Буде видалено {{date}}",

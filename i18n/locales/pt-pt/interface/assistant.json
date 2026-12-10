@@ -326,6 +326,8 @@
         "trimStart": "Cortar início",
         "trimEnd": "Cortar fim",
         "stemFormat": "Formato de saída",
+        "vocalMode": "Modo",
+        "stems": "Faixas",
         "upscaleScale": "Fator de ampliação",
         "faceMode": "Efeito nos rostos",
         "backgroundFill": "Fundo do JPG",
@@ -435,7 +437,10 @@
         "vintage": "Vintage",
         "vocal": "Voz",
         "white": "Branco",
-        "black": "Preto"
+        "black": "Preto",
+        "remove": "Remover vocais",
+        "isolate": "Isolar vocais",
+        "split": "Separar em faixas"
       }
     }
   }

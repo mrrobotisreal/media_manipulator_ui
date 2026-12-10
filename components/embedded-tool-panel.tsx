@@ -51,6 +51,7 @@ import { DeepLinkContext, useDeepLinkOptions } from '@/lib/assistant/toolOptions
 import type { OptionValues } from '@/lib/assistant/toolOptions/codec';
 import { isVocalStemJob } from '@/lib/results/mp3Download';
 import { isStemFormatChoice, isStemOperation, stemOutputFormat, type StemFormatChoice } from '@/lib/audio/stemFormat';
+import { SPLIT_STEMS_OPERATION, stemsZipName } from '@/lib/audio/stems';
 
 /**
  * Shared loading state for the code-split forms below. Module scope, not
@@ -315,6 +316,8 @@ export interface AudioFormPresets {
   defaultFormat?: string;
   /** MM81: vocal stems' "Output format" choice; absent = "Same as input" (`auto`). */
   stemFormat?: StemFormatChoice;
+  /** MM201: the vocal remover's remove / isolate / split modes instead of a fixed operation. */
+  vocalModes?: boolean;
   /** Lock the output format select (the WAV/FLAC/OGG pages). */
   lockedFormat?: string;
   /** Open and highlight one effect section (`embed.preset` kind 'audio_effect'). */
@@ -759,6 +762,8 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     }
     // MM81: a vocal stem asked for `auto`; name it by what the API resolved (or will).
     const aiOp = (conversionOptions as { ai?: { operation?: string } }).ai?.operation;
+    // MM201: a stem split is one ZIP, named like the API names it.
+    if (aiOp === SPLIT_STEMS_OPERATION) return stemsZipName(originalName);
     if (isStemOperation(aiOp)) {
       return `${nameWithoutExt}.${stemOutputFormat(conversionOptions.format, originalName, selectedFile.type, conversionJob?.options)}`;
     }
@@ -930,6 +935,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
       ? {
           aiOperation: preset.aiOperation,
           hideOperationSelect: preset.hideOperationSelect,
+          vocalModes: preset.vocalModes,
           // MM81: a vocal page's `format` is the stem choice ('auto' = same as input).
           ...(isStemOperation(preset.aiOperation)
             ? { stemFormat: isStemFormatChoice(preset.format) ? preset.format : undefined }

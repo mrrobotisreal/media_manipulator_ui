@@ -47,6 +47,7 @@
       "tooltipRemoveNoise": "<strong>Rimuovi rumore di fondo</strong>: riduzione del rumore DeepFilterNet senza la catena di rifinitura.",
       "tooltipIsolateVocals": "<strong>Isola la voce</strong>: traccia vocale Demucs htdemucs (di default nello stesso formato del tuo file).",
       "tooltipRemoveVocals": "<strong>Rimuovi la voce / Karaoke</strong>: traccia strumentale Demucs.",
+      "tooltipSplitStems": "<strong>Dividi in stem</strong>: una sola esecuzione di Demucs restituisce ogni stem in uno ZIP: 2 (voce, base strumentale) o 4 (voce, batteria, basso, altro).",
       "intro": "Gli strumenti audio IA girano come lavori GPU e possono richiedere più tempo di una conversione normale.",
       "operationLabel": "Operazione",
       "operations": {
@@ -54,7 +55,8 @@
         "clean_voice": "Pulisci voce",
         "remove_background_noise": "Rimuovi rumore di fondo",
         "isolate_vocals": "Isola la voce",
-        "remove_vocals": "Rimuovi la voce / Karaoke"
+        "remove_vocals": "Rimuovi la voce / Karaoke",
+        "split_stems": "Dividi in stem"
       },
       "aiActiveNote": "Bitrate, EQ e le altre opzioni audio standard vengono ignorati quando è selezionata un'operazione IA.",
       "presetLocked": "Preimpostazione di questo strumento"
@@ -71,7 +73,41 @@
       "withEstimate": "{{label}} · circa {{size}}",
       "help": "Le dimensioni sono stime. Un MP3 resta MP3; un file lossless (WAV, FLAC, AIFF) torna come FLAC.",
       "helpNoEstimate": "Un MP3 resta MP3; un file lossless (WAV, FLAC, AIFF) torna come FLAC. Scegli FLAC o WAV per il lossless.",
-      "wavHint": "Il WAV sarà di circa {{size}}. È un download molto pesante; il FLAC è lossless e pesa circa la metà."
+      "wavHint": "Il WAV sarà di circa {{size}}. È un download molto pesante; il FLAC è lossless e pesa circa la metà.",
+      "helpStems": "Ogni stem nello ZIP usa questo formato."
+    },
+    "vocalModes": {
+      "label": "Cosa tenere",
+      "modes": {
+        "remove": {
+          "label": "Rimuovi la voce",
+          "description": "Tieni la musica senza il cantante, per karaoke e basi."
+        },
+        "isolate": {
+          "label": "Isola la voce",
+          "description": "Tieni solo il canto, senza la band."
+        },
+        "split": {
+          "label": "Dividi in stem",
+          "description": "Ogni parte della canzone in un file a sé, in un unico ZIP."
+        }
+      },
+      "countLabel": "Numero di stem",
+      "countOption": "{{count}}",
+      "holds": "{{count}} file: {{stems}}.",
+      "stemNames": {
+        "vocals": "voce",
+        "instrumental": "base strumentale",
+        "drums": "batteria",
+        "bass": "basso",
+        "guitar": "chitarra",
+        "piano": "pianoforte",
+        "other": "altro"
+      },
+      "twoNote": "Voce è il canto; base strumentale è tutto il resto, lo stesso file di Rimuovi la voce.",
+      "estimateNote": "Batteria, basso e gli altri stem sono la stima del modello per ogni parte, non le tracce originali dello studio: aspettati un po' di rientri tra l'uno e l'altro. Altro è ciò che resta: tastiere, synth, archi ed effetti.",
+      "sixNote": "Sei stem aggiungono chitarra e pianoforte. La chitarra è utilizzabile; il pianoforte è lo stem più debole, con più rientri e artefatti.",
+      "oneJob": "Un lavoro IA, qualunque sia il numero di stem."
     }
   },
   "videoForm": {
