@@ -323,6 +323,7 @@
         "stemFormat": "Output format",
         "upscaleScale": "Upscale factor",
         "faceMode": "Face effect",
+        "backgroundFill": "JPG background",
         "textDetect": "What to hide",
         "textRedaction": "Redaction style",
         "startTime": "Start",
@@ -427,7 +428,9 @@
         "treble_boost": "Treble boost",
         "video": "Video",
         "vintage": "Vintage",
-        "vocal": "Vocal"
+        "vocal": "Vocal",
+        "white": "White",
+        "black": "Black"
       }
     }
   }

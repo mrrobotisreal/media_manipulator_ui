@@ -10,6 +10,7 @@ import type {
   EmbeddedMediaKind,
   EmbeddedTask,
   EmbeddedAIImageOperation,
+  EmbeddedImageFormat,
   EmbeddedVideoFormat,
   EmbeddedExtractAudioFormat,
   EmbeddedVideoCompressionPreset,
@@ -150,6 +151,8 @@ export interface ToolPageContent {
     defaultOutputFormat?: string;
     lockedInputFormat?: string;
     lockedOutputFormat?: string;
+    /** Image: the only output formats the format select offers (MM218: the background remover's PNG, WebP, JPG). */
+    allowedOutputFormats?: EmbeddedImageFormat[];
     allowedInputFormats?: string[];
     acceptOverride?: string;
     /** Task preset: the form opens already set up for this page's task. */
@@ -2659,16 +2662,16 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   },
   {
     slug: 'remove-background-from-image',
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-10',
     name: 'Remove Background from Image',
     h1: 'Remove Background from Image Online Free',
     tagline:
-      'Automatically erase the background from any photo and download a clean, transparent PNG cutout.',
+      'Automatically erase the background from any photo and download a clean cutout: transparent PNG or WebP, or JPG on white or black.',
     metaTitle: 'Remove Background from Image Online Free | Media Manipulator',
-    metaDescription: 'Free online background remover. Automatically erase the background from a photo and download a transparent PNG. Runs on our own GPU.',
+    metaDescription: 'Free online background remover. Erase the background from a photo and download a transparent PNG or WebP, or a JPG on white. Runs on our own GPU.',
     ogTitle: 'Remove Background from Image Online Free',
     ogDescription:
-      'Automatically erase the background from any photo and download a transparent PNG cutout. Free, no signup.',
+      'Automatically erase the background from any photo and download a transparent PNG or WebP cutout, or a JPG on white or black. Free, no signup.',
     category: 'image',
     embed: {
       defaultMediaKind: 'image',
@@ -2676,16 +2679,17 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       defaultAIImageOperation: 'remove_background',
       lockedAIImageOperation: true,
       defaultOutputFormat: 'png',
-      lockedOutputFormat: 'png',
+      // MM218: PNG and WebP keep the transparency; JPG is flattened onto white or black.
+      allowedOutputFormats: ['png', 'webp', 'jpg'],
       title: 'Remove the background from an image',
       description:
-        'Upload a photo. This tool is preset to the AI background remover and outputs a transparent PNG. Just upload and convert — the subject is kept and the background is erased.',
+        'Upload a photo. This tool is preset to the AI background remover. Keep PNG or pick WebP for a transparent cutout, or JPG to put the subject on white or black.',
     },
     intro:
-      'This page opens the image converter with the AI operation locked to Remove Background and the output locked to PNG. When you convert, the server hands your file to rembg, an open-source segmentation tool, running on a GPU we own: by default it loads the BiRefNet General model, predicts which pixels belong to the subject, and writes a PNG whose alpha channel is transparent everywhere else. Six other models are selectable in the form (a lighter BiRefNet, a portrait variant, ISNet, and three U2Net builds) for cases where the general model misjudges hair, glass or a person against a busy backdrop.',
+      'This page opens the image converter with the AI operation locked to Remove Background and the output set to PNG, WebP or JPG. When you convert, the server hands your file to rembg, an open-source segmentation tool, running on a GPU we own: by default it loads the BiRefNet General model, predicts which pixels belong to the subject, and writes a PNG whose alpha channel is transparent everywhere else. PNG is returned as it is; for WebP, ImageMagick re-encodes it with the transparency kept, and for JPG, which has no alpha channel, ImageMagick lays the subject on the white or black background you choose. Six other models are selectable in the form (a lighter BiRefNet, a portrait variant, ISNet, and three U2Net builds) for cases where the general model misjudges hair, glass or a person against a busy backdrop.',
     whatItDoes: [
       'Runs rembg with the model you pick (BiRefNet General unless you change it) and returns the subject on a transparent background.',
-      'Always writes PNG, because transparency needs an alpha channel and the API forces the .png extension for this operation.',
+      'Saves PNG (the default) or WebP with a transparent background, or JPG with the background filled in white or black, because JPG has no alpha channel.',
       'Keeps the full pixel dimensions of your upload; the cutout is not resized or cropped.',
       'Executes on our own GPU through ONNX Runtime with CUDA; no image is sent to an outside AI service.',
       'Counts as one everyday job, the same unit as a plain format conversion, not an AI job.',
@@ -2694,13 +2698,13 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       { title: 'Upload a JPG, PNG or WebP', description: 'A single clear subject gives the cleanest mask.' },
       { title: 'Choose a model, or keep the default', description: 'BiRefNet General is preselected; the portrait and human-segmentation models exist for people.' },
       { title: 'rembg segments on the GPU', description: 'rembg i -m <model> input output.png runs with the CUDA ONNX Runtime environment sourced.' },
-      { title: 'Download the transparent PNG', description: 'The result is converted.png in the job output folder.' },
+      { title: 'Download the cutout', description: 'The result is converted.png, .webp or .jpg in the job output folder, in the format you picked.' },
     ],
     advancedDetails: [
       'The call is RemoveBackground in ai_tools.go: a bash shell sources the ONNX Runtime CUDA environment script, sets U2NET_HOME to the server model directory, and runs rembg i -m <model> <input> <output>. Model weights are cached on the server, so the first job after a restart can take a little longer while they load.',
       'Accepted model names are birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg and birefnet-portrait; any other value is rejected before the job starts. An empty value becomes birefnet-general.',
-      'The AI path replaces the ImageMagick pipeline entirely, so the quality number, filters, tint, text overlay and metadata options in the form have no effect on this operation; the output is whatever rembg writes.',
-      'Because the normal exiftool copy step does not run for AI operations, the PNG carries no EXIF from the original. If you need the tags on the cutout, the metadata editor can add them in a second job.',
+      'The AI path replaces the ImageMagick pipeline, so the filters, tint, text overlay and metadata options in the form have no effect on this operation. A PNG is exactly what rembg writes. For WebP and JPG one ImageMagick step runs after rembg and uses the quality number: WebP keeps the alpha channel at that quality, and JPG is flattened with -background white or black, -alpha remove and -alpha off before it is encoded.',
+      'Because the normal exiftool copy step does not run for AI operations, the cutout carries no EXIF from the original. If you need the tags on it, the metadata editor can add them in a second job.',
       'Output size follows the subject: fully transparent regions compress to almost nothing in PNG, so a small product on a large canvas gives a small file while a full-frame subject gives a file close to a lossless PNG of the original.',
     ],
     whyItMatters: [
@@ -2716,15 +2720,15 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     ],
     whyMediaManipulator: [
       'Seven real segmentation models are exposed by name, so you can switch from the general model to a portrait or U2Net build when an edge comes out wrong.',
-      'The output is a plain transparent PNG at full resolution with no watermark and no forced downscale.',
+      'The output is a plain cutout at full resolution with no watermark and no forced downscale, as a transparent PNG or WebP, or as a JPG on white or black.',
       `The model runs on hardware we operate, and the standard tool needs no account. ${RETENTION_PROMISE}.`,
     ],
-    privacyNote: `Your photo is written to uploads/<jobId>/ on our server and read by rembg running on a GPU in the same machine; the cutout goes to outputs/<jobId>/converted.png. No external API is called for the segmentation and nothing from your image is used to train anything. Like every image upload, the file is also examined once by an automated analysis step using a vision model hosted on our server, and that summary is stored with the job. The PNG carries no EXIF from the original because the metadata copy step does not run for AI operations. ${RETENTION_PROMISE}.`,
+    privacyNote: `Your photo is written to uploads/<jobId>/ on our server and read by rembg running on a GPU in the same machine; the cutout goes to outputs/<jobId>/, as converted.png, .webp or .jpg. No external API is called for the segmentation and nothing from your image is used to train anything. Like every image upload, the file is also examined once by an automated analysis step using a vision model hosted on our server, and that summary is stored with the job. The cutout carries no EXIF from the original because the metadata copy step does not run for AI operations. ${RETENTION_PROMISE}.`,
     supportedFormats: {
       supportedInputFormats: ['jpg', 'jpeg', 'png', 'webp'],
-      supportedOutputFormats: ['png'],
+      supportedOutputFormats: ['png', 'webp', 'jpg'],
       processingNotes: [
-        'Output is always a transparent PNG. Background removal runs on our local GPU server, not a third-party API.',
+        'PNG and WebP keep the transparent background; JPG has no transparency, so the background becomes white or black, as you choose. Background removal runs on our local GPU server, not a third-party API.',
       ],
     },
     faq: [
@@ -2739,14 +2743,14 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
           'Keep BiRefNet General for objects, products and most photos. Pick BiRefNet Portrait or U2Net Human Segmentation for people, and BiRefNet General Lite or U2Net Lite when you want a faster pass on a large image.',
       },
       {
-        question: 'Why is the output always PNG?',
+        question: 'Which format should I download?',
         answer:
-          'The API forces a .png extension for this operation because the cutout needs an alpha channel; JPG has none and would show the background as black or white. Convert to another format afterwards if you have flattened it onto a colour.',
+          'PNG, the default, keeps the transparency losslessly and opens everywhere. WebP also keeps the transparency and is usually much smaller, which suits a web page. JPG has no transparency at all, so the removed background becomes white or black, whichever you pick next to the format; choose it when the picture will sit on that colour anyway.',
       },
       {
         question: 'Can I get a white background instead of transparency?',
         answer:
-          'Not directly from this tool. Place the PNG over a white layer in any editor or in Darkroom; the transparent pixels take the colour beneath them.',
+          'Yes. Pick JPG as the format and keep White (or choose Black) in the background choice that appears under it; the removed background is filled with that colour. For any other colour, download a PNG and place it over a layer of that colour in an editor or in Darkroom.',
       },
       {
         question: 'Does it work on hair, fur and glass?',
@@ -2761,7 +2765,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Does the cutout keep my EXIF data?',
         answer:
-          'No. AI operations bypass the exiftool copy that the normal converter performs, so the PNG has no camera, date or GPS tags.',
+          'No. AI operations bypass the exiftool copy that the normal converter performs, so the cutout has no camera, date or GPS tags, whichever format you pick.',
       },
     ],
     related: [
@@ -2784,7 +2788,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       },
     ],
     whenNotToUse:
-      'Skip this tool when the subject is not a single distinct thing: a crowd, a landscape, a pattern, or an interior with no obvious foreground gives the model nothing to separate and the mask will be arbitrary. It is also the wrong tool when you want a soft blur behind a subject rather than transparency, when you need the result as JPG (JPG cannot hold the alpha channel, so you would have to flatten it afterwards), and when the input is a screenshot or a line drawing, where ISNet or a manual selection in an editor works better than a photo-trained model.',
+      'Skip this tool when the subject is not a single distinct thing: a crowd, a landscape, a pattern, or an interior with no obvious foreground gives the model nothing to separate and the mask will be arbitrary. It is also the wrong tool when you want a soft blur behind a subject rather than transparency, when the new background must be a colour other than white or black or a picture (download a PNG and composite it in an editor), and when the input is a screenshot or a line drawing, where ISNet or a manual selection in an editor works better than a photo-trained model.',
     primaryKeyword: 'remove background from image',
     secondaryKeywords: [
       'background remover',

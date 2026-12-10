@@ -262,7 +262,7 @@
         "title": "AI Image Tools",
         "items": [
           "<strong>Face Blur / Pixelate / Black Box</strong> — automatic face detection with three privacy styles.",
-          "<strong>Remove Background</strong> — outputs a transparent PNG using BiRefNet, ISNet, or U2Net models.",
+          "<strong>Remove Background</strong> — cuts out the subject with BiRefNet, ISNet, or U2Net models, as a transparent PNG or WebP, or a JPG on white or black.",
           "<strong>AI Upscale</strong> — Real-ESRGAN 2x or 4x using photo or anime-tuned models.",
           "<strong>Redact Text / PII</strong> — OCR-based redaction with blackbox, blur, or pixelate styles.",
           "<strong>Remove Object</strong> — draw rectangles over unwanted objects and LaMa inpainting (simple-lama-inpainting) reconstructs the background."
