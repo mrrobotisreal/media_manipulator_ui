@@ -291,6 +291,12 @@
     "result": "रिज़ल्ट",
     "runAnother": "एक और चलाएँ",
     "size": "आकार",
+    "sizeSummary": {
+      "sizes": "{{before}} से {{after}}",
+      "smaller": "{{before}} से {{after}}, {{percent}} छोटी",
+      "larger": "{{before}} से {{after}}, मूल से बड़ी",
+      "lowerQuality": "छोटी फ़ाइल के लिए कम क्वालिटी आज़माएँ।"
+    },
     "keepsUntil": "तक रखा जाएगा",
     "loading": "प्रीव्यू लोड हो रहा है…",
     "loadFailed": "रिज़ल्ट लोड नहीं हो सका।",
