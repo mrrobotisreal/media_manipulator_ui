@@ -306,7 +306,7 @@ const REMOVE_BG: AlternativePage = {
           {
             label: 'Fixing the edges by hand',
             them: { text: 'An editor to erase or restore areas and drop in a new background', cite: ['help-use'] },
-            us: 'Not offered; you rerun the job with one of seven segmentation models instead',
+            us: 'Coming soon: a brush to restore or erase edges on the cutout. Until then, rerun the job with another segmentation model',
           },
           {
             label: 'Many images at once',
@@ -384,8 +384,8 @@ const REMOVE_BG: AlternativePage = {
             body: 'There is no public developer API with keys, so a script that called remove.bg cannot simply switch its address to ours.',
           },
           {
-            term: 'Touch-ups by hand',
-            body: 'You cannot paint back a lost strand of hair or erase a leftover patch yourself. Running the job again with a different model is the fix on offer.',
+            term: 'Touch-ups by hand (coming soon)',
+            body: 'A brush to paint back a lost strand of hair or erase a leftover patch is under construction. Until it arrives, running the job again with a different model is the fix on offer.',
           },
           {
             term: 'New backgrounds, shadows or resizing',

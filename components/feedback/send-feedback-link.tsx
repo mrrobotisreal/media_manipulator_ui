@@ -14,8 +14,9 @@ import type { GeneralEntry } from '@/lib/feedback/api';
  * The "Send feedback" entry (design TOOL_FEEDBACK.md §3.3): a footer link next to Contact and
  * a link in Account → Overview. It sits in the site footer, so it costs the first load almost
  * nothing: the sheet is a lazy chunk, and whether the API has feedback on (`FEEDBACK_ENABLED`)
- * is asked after idle through a dynamic import. Until the API says yes, and forever when it
- * says no, the link does not render at all.
+ * is asked after idle through a dynamic import (`GET /api/features`, MM190; the old job probe
+ * only on an API without it). Until the API says yes, and forever when it says no, the link
+ * does not render at all.
  */
 const SendFeedbackSheet = dynamic(() => import('./send-feedback-sheet').then((m) => m.SendFeedbackSheet), {
   ssr: false,
