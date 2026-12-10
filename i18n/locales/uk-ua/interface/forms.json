@@ -96,7 +96,7 @@
       "title": "Інструменти ШІ для зображень",
       "tooltipIntro": "На завдання виконується одна ШІ-операція на нашому локальному GPU-сервері. Для цього завдання стандартний конвеєр ImageMagick пропускається.",
       "tooltipFacePrivacy": "<strong>Приватність облич</strong> — виявлення та приховування облич (розмиття, пікселізація або чорний прямокутник).",
-      "tooltipRemoveBackground": "<strong>Видалення фону</strong> — виводить прозорий PNG за допомогою rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Видалення фону</strong> — вирізає об’єкт за допомогою rembg + BiRefNet/ISNet/U2Net, як прозорий PNG чи WebP або як JPG на білому чи чорному.",
       "tooltipAiUpscale": "<strong>ШІ-збільшення</strong> — Real-ESRGAN ncnn Vulkan 2x або 4x.",
       "tooltipRedactText": "<strong>Приховування тексту / персональних даних</strong> — приховування на основі OCR.",
       "tooltipRemoveObject": "<strong>Видалення об'єкта</strong> — намалюйте прямокутники поверх небажаних об'єктів; інпейнтинг LaMa відновлює область під ними.",
@@ -151,7 +151,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Вивід завжди у форматі PNG, щоб зберегти прозорість."
+        "formatNote": "PNG і WebP зберігають тло прозорим. JPG не має прозорості, тож для нього оберіть білий або чорний під форматом.",
+        "jpgWarning": "JPG не має прозорості: видалене тло стане кольором, який ви оберете тут.",
+        "fillLabel": "Колір тла для JPG",
+        "fill": {
+          "white": "Білий",
+          "black": "Чорний"
+        }
       },
       "upscale": {
         "scaleLabel": "Масштаб",

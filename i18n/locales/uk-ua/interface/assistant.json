@@ -331,6 +331,7 @@
         "stemFormat": "Вихідний формат",
         "upscaleScale": "Коефіцієнт збільшення",
         "faceMode": "Ефект для облич",
+        "backgroundFill": "Тло JPG",
         "textDetect": "Що приховати",
         "textRedaction": "Спосіб приховування",
         "startTime": "Початок",
@@ -435,7 +436,9 @@
         "treble_boost": "Підсилення високих частот",
         "video": "Відео",
         "vintage": "Вінтаж",
-        "vocal": "Вокал"
+        "vocal": "Вокал",
+        "white": "Білий",
+        "black": "Чорний"
       }
     }
   }
