@@ -340,6 +340,7 @@
         "stemFormat": "تنسيق الإخراج",
         "upscaleScale": "معامل التكبير",
         "faceMode": "تأثير الوجه",
+        "backgroundFill": "خلفية JPG",
         "textDetect": "ما يجب إخفاؤه",
         "textRedaction": "نمط الحجب",
         "startTime": "البداية",
@@ -444,7 +445,9 @@
         "treble_boost": "تعزيز الحدة",
         "video": "فيديو",
         "vintage": "عتيق",
-        "vocal": "صوتي"
+        "vocal": "صوتي",
+        "white": "أبيض",
+        "black": "أسود"
       }
     }
   }

@@ -84,7 +84,7 @@ const ptBrToolPages = {
       workedExamples: [
         {
           title: 'Um desenho progressivo de logo de 2 segundos como SVG animado',
-          body: 'Um logotipo em texto com alguns caminhos, com o animador Desenho progressivo ao longo de 2.000 ms, exportado como SVG animado. O desenho progressivo é uma animação de stroke-dasharray e stroke-dashoffset, que o CSS consegue expressar em todos os principais navegadores, então o exportador grava um bloco <style> com @keyframes e nenhum script. O arquivo é o seu SVG mais algumas centenas de bytes de CSS, toca no instante em que entra na página e conta como uma exportação svg_animated: sem conta, é uma das 2 por dia e dentro do limite de 10 segundos de duração para visitantes; com uma conta gratuita, uma das 5. A exportação é uma transformação de texto no seu navegador e termina na hora.',
+          body: 'Um logotipo em texto com alguns caminhos, com o animador Desenho progressivo ao longo de 2.000 ms, exportado como SVG animado. O desenho progressivo é uma animação de stroke-dasharray e stroke-dashoffset, que o CSS consegue expressar em todos os principais navegadores, então o exportador grava um bloco <style> com @keyframes e nenhum script. O arquivo é o seu SVG mais algumas centenas de bytes de CSS, toca no instante em que entra na página e conta como uma exportação svg_animated na cota diária do seu plano (a tabela de planos desta página mostra a cota de cada plano e a animação mais longa que ele pode exportar). A exportação é uma transformação de texto no seu navegador e termina na hora.',
         },
         {
           title: 'Um loop de morph de 400 x 400 como GIF',
@@ -101,7 +101,7 @@ const ptBrToolPages = {
       faq: [
         {
           question: 'O Motion é gratuito?',
-          answer: 'Sim. Abrir o Motion, desenhar, animar, salvar neste navegador e exportar um SVG estático é gratuito, ilimitado e não exige conta. As exportações animadas contam em uma cota diária que depende do seu plano: por padrão, 2 por dia sem conta (só SVG animado), 5 com uma conta gratuita, 30 com o Premium e 150 com o Pro. A tabela de planos desta página mostra a cota atual e os formatos de cada plano.',
+          answer: 'Sim. Abrir o Motion, desenhar, animar, salvar neste navegador e exportar um SVG estático é gratuito, ilimitado e não exige conta. O Motion está em beta e aberto para todos. As exportações animadas contam em uma cota diária que depende do seu plano; a tabela de planos desta página mostra as exportações diárias e os formatos de cada plano, lidos direto dos nossos servidores.',
         },
         {
           question: 'Quais formatos posso exportar?',
@@ -109,7 +109,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Quais são os limites?',
-          answer: 'As exportações animadas são contadas por dia e renovadas à meia-noite UTC; uma exportação recusada não é contabilizada, mas uma exportação que você cancela depois de a contagem ser feita é contabilizada. Visitantes sem conta salvam projetos só no navegador e podem exportar animações de até 10 segundos; uma conta gratuita salva 3 projetos na conta, o Premium 25 e o Pro sem limite. As importações de SVG e Lottie são limitadas a 4 MB cada, e a exportação em GIF a 50 fps e 2 GB de saída. Todos os números atuais estão na tabela de planos desta página e na página de preços.',
+          answer: 'As exportações animadas são contadas por dia e renovadas à meia-noite UTC; uma exportação recusada não é contabilizada, mas uma exportação que você cancela depois de a contagem ser feita é contabilizada. Visitantes sem conta salvam projetos só no navegador. Seu plano define quantas exportações animadas você tem por dia, quantos projetos pode salvar na conta e a duração máxima de uma animação exportada: a tabela de planos desta página mostra tudo isso, lido direto dos nossos servidores, assim como a página de preços. As importações de SVG e Lottie são limitadas a 4 MB cada, e a exportação em GIF a 50 fps e 2 GB de saída.',
         },
         {
           question: 'Posso animar um SVG que já tenho?',
@@ -5310,15 +5310,15 @@ const ptBrToolPages = {
     'remove-background-from-image': {
       name: 'Remover fundo de imagem',
       h1: 'Remover fundo de imagem online grátis',
-      tagline: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte em PNG limpo e transparente.',
+      tagline: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte limpo: PNG ou WebP transparente, ou JPG sobre branco ou preto.',
       metaTitle: 'Remover fundo de imagem online grátis | Media Manipulator',
-      metaDescription: 'Removedor de fundo online gratuito. Apague automaticamente o fundo de qualquer foto e baixe um PNG transparente. Roda na nossa própria GPU, sem IA de terceiros. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+      metaDescription: 'Removedor de fundo online gratuito. Apague o fundo de uma foto e baixe um PNG ou WebP transparente, ou um JPG sobre branco. Roda na nossa própria GPU, sem IA de terceiros. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Remover fundo de imagem online grátis',
-      ogDescription: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte em PNG transparente. Grátis, sem cadastro.',
-      intro: 'Esta página abre o conversor de imagens com a operação de IA fixada em Remover fundo e a saída fixada em PNG. Quando você converte, o servidor entrega seu arquivo ao rembg, uma ferramenta de segmentação de código aberto, rodando em uma GPU que é nossa: por padrão ele carrega o modelo BiRefNet General, prevê quais pixels pertencem ao sujeito e grava um PNG cujo canal alfa é transparente em todo o resto. Outros seis modelos podem ser selecionados no formulário (um BiRefNet mais leve, uma variante para retratos, o ISNet e três versões do U2Net) para os casos em que o modelo geral erra em cabelos, vidro ou uma pessoa diante de um fundo cheio de detalhes.',
+      ogDescription: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte em PNG ou WebP transparente, ou um JPG sobre branco ou preto. Grátis, sem cadastro.',
+      intro: 'Esta página abre o conversor de imagens com a operação de IA fixada em Remover fundo e a saída em PNG, WebP ou JPG. Quando você converte, o servidor entrega seu arquivo ao rembg, uma ferramenta de segmentação de código aberto, rodando em uma GPU que é nossa: por padrão ele carrega o modelo BiRefNet General, prevê quais pixels pertencem ao sujeito e grava um PNG cujo canal alfa é transparente em todo o resto. Outros seis modelos podem ser selecionados no formulário (um BiRefNet mais leve, uma variante para retratos, o ISNet e três versões do U2Net) para os casos em que o modelo geral erra em cabelos, vidro ou uma pessoa diante de um fundo cheio de detalhes.',
       whatItDoes: [
         'Roda o rembg com o modelo que você escolher (BiRefNet General, a menos que você mude) e devolve o sujeito sobre um fundo transparente.',
-        'Sempre grava PNG, porque a transparência precisa de um canal alfa e a API força a extensão .png nesta operação.',
+        'Salva PNG (padrão) ou WebP com o fundo transparente, ou JPG com o fundo preenchido de branco ou preto, porque o JPG não tem canal alfa.',
         'Mantém as dimensões completas em pixels do seu envio; o recorte não é redimensionado nem cortado.',
         'Executa na nossa própria GPU por meio do ONNX Runtime com CUDA; nenhuma imagem é enviada a um serviço de IA externo.',
         'Conta como uma tarefa comum, a mesma unidade de uma conversão de formato simples, e não como uma tarefa de IA.',
@@ -5337,15 +5337,15 @@ const ptBrToolPages = {
           description: 'rembg i -m <model> input output.png roda com o ambiente CUDA do ONNX Runtime carregado.',
         },
         {
-          title: 'Baixe o PNG transparente',
-          description: 'O resultado é o converted.png na pasta de saída da tarefa.',
+          title: 'Baixe o recorte',
+          description: 'O resultado é o converted.png, .webp ou .jpg na pasta de saída da tarefa, no formato que você escolheu.',
         },
       ],
       advancedDetails: [
         'A chamada é RemoveBackground em ai_tools.go: um shell bash carrega o script de ambiente CUDA do ONNX Runtime, define U2NET_HOME como o diretório de modelos do servidor e executa rembg i -m <model> <input> <output>. Os pesos dos modelos ficam em cache no servidor, então a primeira tarefa depois de uma reinicialização pode demorar um pouco mais enquanto eles carregam.',
         'Os nomes de modelo aceitos são birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg e birefnet-portrait; qualquer outro valor é rejeitado antes de a tarefa começar. Um valor vazio vira birefnet-general.',
-        'O caminho de IA substitui por completo o pipeline do ImageMagick, então o número de qualidade, os filtros, a tonalidade, o texto sobreposto e as opções de metadados do formulário não têm efeito nesta operação; a saída é o que o rembg gravar.',
-        'Como a etapa normal de cópia com exiftool não roda em operações de IA, o PNG não carrega nenhum EXIF do original. Se você precisar das tags no recorte, o editor de metadados pode adicioná-las em uma segunda tarefa.',
+        'O caminho de IA substitui o pipeline do ImageMagick, então os filtros, a tonalidade, o texto sobreposto e as opções de metadados do formulário não têm efeito nesta operação. Um PNG é exatamente o que o rembg grava. Para WebP e JPG, uma etapa do ImageMagick roda depois do rembg e usa o número de qualidade: o WebP mantém o canal alfa nessa qualidade, e o JPG é achatado com -background white ou black, -alpha remove e -alpha off antes de ser codificado.',
+        'Como a etapa normal de cópia com exiftool não roda em operações de IA, o recorte não carrega nenhum EXIF do original. Se você precisar das tags nele, o editor de metadados pode adicioná-las em uma segunda tarefa.',
         'O tamanho da saída acompanha o sujeito: regiões totalmente transparentes comprimem para quase nada em PNG, então um produto pequeno em uma tela grande gera um arquivo pequeno, enquanto um sujeito que ocupa o quadro inteiro gera um arquivo próximo de um PNG sem perdas do original.',
       ],
       whyItMatters: [
@@ -5381,13 +5381,13 @@ const ptBrToolPages = {
           body: 'Entrada: uma selfie em WebP de 640 KB, 1080 x 1080, na frente de uma estante de livros. Troque o modelo para BiRefNet Portrait, ajustado para pessoas e cabelos. A saída é um PNG de 1080 x 1080 com a pessoa opaca e as estantes totalmente transparentes. Com 1,17 megapixel, a passagem do modelo é rápida; a maior parte do tempo total é o envio e a gravação do PNG. Como o caminho de IA pula a cópia de metadados, o PNG não tem EXIF, que normalmente é o que você quer em uma imagem de perfil.',
         },
       ],
-      whenNotToUse: 'Pule esta ferramenta quando o sujeito não for uma única coisa distinta: uma multidão, uma paisagem, um padrão ou um interior sem primeiro plano evidente não dão ao modelo nada para separar, e a máscara será arbitrária. Também é a ferramenta errada quando você quer um desfoque suave atrás do sujeito em vez de transparência, quando precisa do resultado em JPG (o JPG não guarda canal alfa, então você teria que achatá-lo depois) e quando a entrada é uma captura de tela ou um desenho de linha, caso em que o ISNet ou uma seleção manual em um editor funciona melhor do que um modelo treinado com fotos.',
+      whenNotToUse: 'Pule esta ferramenta quando o sujeito não for uma única coisa distinta: uma multidão, uma paisagem, um padrão ou um interior sem primeiro plano evidente não dão ao modelo nada para separar, e a máscara será arbitrária. Também é a ferramenta errada quando você quer um desfoque suave atrás do sujeito em vez de transparência, quando o novo fundo precisa ser de uma cor diferente de branco ou preto, ou uma imagem (baixe um PNG e faça a montagem em um editor), e quando a entrada é uma captura de tela ou um desenho de linha, caso em que o ISNet ou uma seleção manual em um editor funciona melhor do que um modelo treinado com fotos.',
       whyMediaManipulator: [
         'Sete modelos reais de segmentação ficam expostos pelo nome, então você pode trocar do modelo geral para uma versão de retrato ou U2Net quando uma borda sai errada.',
-        'A saída é um PNG transparente simples em resolução completa, sem marca d\'água e sem redução forçada.',
+        'A saída é um recorte simples em resolução completa, sem marca d\'água e sem redução forçada, em PNG ou WebP transparente, ou em JPG sobre branco ou preto.',
         'O modelo roda em hardware que nós operamos, e a ferramenta padrão não exige conta. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ],
-      privacyNote: 'Sua foto é gravada em uploads/<jobId>/ no nosso servidor e lida pelo rembg rodando em uma GPU na mesma máquina; o recorte vai para outputs/<jobId>/converted.png. Nenhuma API externa é chamada para a segmentação e nada da sua imagem é usado para treinar coisa alguma. Como todo envio de imagem, o arquivo também é examinado uma vez por uma etapa de análise automática que usa um modelo de visão hospedado no nosso servidor, e esse resumo é armazenado com a tarefa. O PNG não carrega EXIF do original porque a etapa de cópia de metadados não roda em operações de IA. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+      privacyNote: 'Sua foto é gravada em uploads/<jobId>/ no nosso servidor e lida pelo rembg rodando em uma GPU na mesma máquina; o recorte vai para outputs/<jobId>/, como converted.png, .webp ou .jpg. Nenhuma API externa é chamada para a segmentação e nada da sua imagem é usado para treinar coisa alguma. Como todo envio de imagem, o arquivo também é examinado uma vez por uma etapa de análise automática que usa um modelo de visão hospedado no nosso servidor, e esse resumo é armazenado com a tarefa. O recorte não carrega EXIF do original porque a etapa de cópia de metadados não roda em operações de IA. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       faq: [
         {
           question: 'A remoção de fundo é gratuita?',
@@ -5398,12 +5398,12 @@ const ptBrToolPages = {
           answer: 'Mantenha o BiRefNet General para objetos, produtos e a maioria das fotos. Escolha o BiRefNet Portrait ou o U2Net Human Segmentation para pessoas, e o BiRefNet General Lite ou o U2Net Lite quando quiser uma passagem mais rápida em uma imagem grande.',
         },
         {
-          question: 'Por que a saída é sempre PNG?',
-          answer: 'A API força a extensão .png nesta operação porque o recorte precisa de um canal alfa; o JPG não tem nenhum e mostraria o fundo em preto ou branco. Converta para outro formato depois, se você já tiver achatado o recorte sobre uma cor.',
+          question: 'Qual formato devo baixar?',
+          answer: 'O PNG, padrão, mantém a transparência sem perdas e abre em qualquer lugar. O WebP também mantém a transparência e costuma ser bem menor, o que combina com uma página web. O JPG não tem transparência nenhuma, então o fundo removido vira branco ou preto, conforme o que você escolher ao lado do formato; use-o quando a imagem for ficar sobre essa cor de qualquer jeito.',
         },
         {
           question: 'Posso ter um fundo branco em vez de transparência?',
-          answer: 'Não diretamente nesta ferramenta. Coloque o PNG sobre uma camada branca em qualquer editor ou no Darkroom; os pixels transparentes assumem a cor que estiver embaixo.',
+          answer: 'Sim. Escolha JPG como formato e deixe Branco (ou escolha Preto) na opção de fundo que aparece embaixo; o fundo removido é preenchido com essa cor. Para qualquer outra cor, baixe um PNG e coloque-o sobre uma camada dessa cor em um editor ou no Darkroom.',
         },
         {
           question: 'Funciona com cabelo, pelos e vidro?',
@@ -5415,12 +5415,12 @@ const ptBrToolPages = {
         },
         {
           question: 'O recorte mantém meus dados EXIF?',
-          answer: 'Não. As operações de IA pulam a cópia com exiftool que o conversor normal faz, então o PNG não tem tags de câmera, data ou GPS.',
+          answer: 'Não. As operações de IA pulam a cópia com exiftool que o conversor normal faz, então o recorte não tem tags de câmera, data ou GPS, seja qual for o formato escolhido.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'A saída é sempre um PNG transparente. A remoção de fundo roda no nosso servidor GPU local, não em uma API de terceiros.',
+          'PNG e WebP mantêm o fundo transparente; o JPG não tem transparência, então o fundo vira branco ou preto, como você escolher. A remoção de fundo roda no nosso servidor GPU local, não em uma API de terceiros.',
         ],
       },
       related: [
@@ -5452,7 +5452,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Remover o fundo de uma imagem',
-        description: 'Envie uma foto. Esta ferramenta vem predefinida com o removedor de fundo por IA e gera um PNG transparente. Basta enviar e converter: o sujeito é mantido e o fundo é apagado.',
+        description: 'Envie uma foto. Esta ferramenta vem predefinida com o removedor de fundo por IA. Mantenha PNG ou escolha WebP para um recorte transparente, ou JPG para colocar o sujeito sobre branco ou preto.',
       },
     },
     'image-to-pdf': {

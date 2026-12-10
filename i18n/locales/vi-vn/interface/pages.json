@@ -262,7 +262,7 @@
         "title": "Công cụ hình ảnh AI",
         "items": [
           "<strong>Làm mờ / Pixel hóa / Hộp đen khuôn mặt</strong> — tự động phát hiện khuôn mặt với ba kiểu bảo vệ riêng tư.",
-          "<strong>Xóa nền</strong> — xuất PNG trong suốt bằng mô hình BiRefNet, ISNet hoặc U2Net.",
+          "<strong>Xóa nền</strong> — cắt chủ thể bằng mô hình BiRefNet, ISNet hoặc U2Net, xuất PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.",
           "<strong>Nâng cấp bằng AI</strong> — Real-ESRGAN 2x hoặc 4x với mô hình tinh chỉnh cho ảnh chụp hoặc anime.",
           "<strong>Che văn bản / thông tin cá nhân</strong> — che dựa trên OCR với kiểu hộp đen, làm mờ hoặc pixel hóa.",
           "<strong>Xóa đối tượng</strong> — vẽ hình chữ nhật lên đối tượng không mong muốn và inpainting LaMa (simple-lama-inpainting) tái tạo phần nền."
@@ -2214,7 +2214,7 @@
     "pendingFrom": "Premium từ {{date}}",
     "proBadge": "Tốt nhất cho Motion",
     "recommended": "Khuyên dùng",
-    "motionNote": "Motion, trình biên tập hoạt ảnh SVG, đang được triển khai. Hạn mức của nó được liệt kê để bạn thấy mỗi gói bao gồm gì."
+    "motionNote": "Motion, trình biên tập hoạt ảnh SVG, đang ở giai đoạn beta và mở cho mọi người. Số lượt xuất Motion mỗi ngày của từng gói có trong bảng ở trên."
   },
   "account": {
     "title": "Tài khoản của bạn",
@@ -3030,6 +3030,7 @@
     "unmodified": "Được sử dụng nguyên bản. Mã nguồn có sẵn tại liên kết phía trên."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Cách {{brand}} hoạt động",
       "whatItIsTitle": "Nó là gì",

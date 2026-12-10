@@ -27,6 +27,7 @@ const drop = (o: Dict): Dict => Object.fromEntries(Object.entries(o).filter(([, 
 export function imageFormDefaults(o: OptionValues): Dict {
   const ai = drop({
     faceMode: o.faceMode,
+    backgroundFill: o.backgroundFill,
     upscaleScale: o.upscaleScale,
     textDetect: o.textDetect,
     textRedaction: o.textRedaction,

@@ -550,7 +550,7 @@
       "refresh": "Aggiorna il mio piano",
       "confirmedPro": {
         "title": "Benvenuto in Pro",
-        "body": "Il pagamento è andato a buon fine e il tuo piano ora è Pro: i limiti giornalieri più alti e la quota Motion più ampia, man mano che l'editor Motion viene rilasciato."
+        "body": "Il pagamento è andato a buon fine e il tuo piano ora è Pro: i limiti giornalieri più alti e la quota Motion giornaliera più ampia. Motion, l'editor di animazioni SVG, è in beta e aperto a tutti; le esportazioni giornaliere di ogni piano sono nella tabella della pagina dei prezzi."
       }
     },
     "offer": {

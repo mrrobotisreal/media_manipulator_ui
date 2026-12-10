@@ -320,6 +320,7 @@
         "stemFormat": "輸出格式",
         "upscaleScale": "放大倍率",
         "faceMode": "臉部效果",
+        "backgroundFill": "JPG 背景",
         "textDetect": "要隱藏的內容",
         "textRedaction": "遮蔽樣式",
         "startTime": "開始",
@@ -424,7 +425,9 @@
         "treble_boost": "高音增強",
         "video": "影片",
         "vintage": "復古",
-        "vocal": "人聲"
+        "vocal": "人聲",
+        "white": "白色",
+        "black": "黑色"
       }
     }
   }

@@ -262,7 +262,7 @@
         "title": "AI Image Tools",
         "items": [
           "<strong>Face Blur / Pixelate / Black Box</strong> — automatic face detection with three privacy styles.",
-          "<strong>Remove Background</strong> — outputs a transparent PNG using BiRefNet, ISNet, or U2Net models.",
+          "<strong>Remove Background</strong> — cuts out the subject with BiRefNet, ISNet, or U2Net models, as a transparent PNG or WebP, or a JPG on white or black.",
           "<strong>AI Upscale</strong> — Real-ESRGAN 2x or 4x using photo or anime-tuned models.",
           "<strong>Redact Text / PII</strong> — OCR-based redaction with blackbox, blur, or pixelate styles.",
           "<strong>Remove Object</strong> — draw rectangles over unwanted objects and LaMa inpainting (simple-lama-inpainting) reconstructs the background."
@@ -2214,7 +2214,7 @@
     "pendingFrom": "Premium from {{date}}",
     "proBadge": "Best for Motion",
     "recommended": "Recommended",
-    "motionNote": "Motion, the SVG animation editor, is rolling out. Its allowances are listed so you can see what each plan includes."
+    "motionNote": "Motion, the SVG animation editor, is in beta and open to everyone. Each plan's daily Motion exports are in the table above."
   },
   "account": {
     "title": "Your account",
@@ -3030,6 +3030,7 @@
     "unmodified": "Used unmodified. Its source code is available at the link above."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "How {{brand}} works",
       "whatItIsTitle": "What it is",

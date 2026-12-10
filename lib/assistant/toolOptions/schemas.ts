@@ -12,6 +12,8 @@ import { z } from 'zod/v4';
 
 import {
   AUDIO_FORMATS,
+  CUTOUT_FILLS,
+  CUTOUT_FORMATS,
   COMPRESSOR_CODEC_CHOICES,
   COMPRESSOR_CRF,
   COMPRESSOR_FORMATS,
@@ -105,6 +107,13 @@ function imageSpec(p: OptionsSpecInput): OptionsSpec {
       textSize: int(8, 512, { label: 'Text size', unit: 'px', default: 48 }),
       textColor: text(20, { label: 'Text colour', description: 'CSS hex such as #ffffff.', default: '#ffffff' }),
       textGravity: pick(GRAVITIES, { label: 'Text position', default: 'South' }),
+    });
+  }
+  if (ai === 'remove_background') {
+    // MM218: the cutout is PNG or WebP (transparent) or JPG flattened onto white or black.
+    Object.assign(shape, {
+      ...(locked ? {} : { format: pick(CUTOUT_FORMATS, { label: 'Output format', default: 'png' }) }),
+      backgroundFill: pick(CUTOUT_FILLS, { label: 'JPG background', default: 'white' }),
     });
   }
   if (ai === 'face_privacy') Object.assign(shape, { faceMode: pick(['blur', 'pixelate', 'blackbox'] as const, { label: 'Face effect', default: 'blur' }) });

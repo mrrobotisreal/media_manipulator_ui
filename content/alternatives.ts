@@ -148,14 +148,14 @@ const REMOVE_BG: AlternativePage = {
   toolSlug: 'remove-background-from-image',
   metaTitle: 'remove.bg Alternative After the Shutdown | Media Manipulator',
   metaDescription:
-    'remove.bg closed on 1 December 2026. Our background remover turns a JPG, PNG or WebP photo into a transparent PNG, with no account and no watermark.',
+    'remove.bg closed on 1 December 2026. Our background remover turns a photo into a transparent PNG or WebP, or a JPG on white, with no account or watermark.',
   kicker: 'remove.bg alternative',
-  h1: 'A remove.bg alternative for transparent PNG cutouts',
+  h1: 'A remove.bg alternative for transparent cutouts',
   lede: {
     text: {
-      live: 'remove.bg closed its website on 1 December 2026 and now sends visitors to Canva. If all you need is the background gone from a photo, our background remover does that job in the browser: upload a {tool.inputFormats} file and download a transparent PNG, with no account and no watermark.',
+      live: 'remove.bg closed its website on 1 December 2026 and now sends visitors to Canva. If all you need is the background gone from a photo, our background remover does that job in the browser: upload a {tool.inputFormats} file and download a transparent PNG or WebP, or a JPG on white or black, with no account and no watermark.',
       fallback:
-        'remove.bg closed its website on 1 December 2026 and now sends visitors to Canva. If all you need is the background gone from a photo, our background remover does that job in the browser: upload a photo and download a transparent PNG, with no account and no watermark.',
+        'remove.bg closed its website on 1 December 2026 and now sends visitors to Canva. If all you need is the background gone from a photo, our background remover does that job in the browser: upload a photo and download a transparent PNG or WebP, or a JPG on white or black, with no account and no watermark.',
     },
     cite: ['faq', 'live'],
   },
@@ -166,7 +166,7 @@ const REMOVE_BG: AlternativePage = {
       fallback: 'A free daily allowance without signing in',
     },
   },
-  closing: 'One photo in, a transparent PNG out.',
+  closing: 'One photo in, a clean cutout out.',
   disclaimer:
     'Media Manipulator is not affiliated with remove.bg, Kaleido or Canva; their names appear here only to say which service this page compares against.',
   readout: [
@@ -258,7 +258,7 @@ const REMOVE_BG: AlternativePage = {
           },
           {
             term: 'The format you get back',
-            body: 'Transparency only survives in a format with an alpha channel, such as PNG. A JPG download shows a white or black backdrop where the background used to be.',
+            body: 'Transparency only survives in a format with an alpha channel, such as PNG or WebP. A JPG has none, so a good tool lets you choose the colour that fills the gap instead of picking one for you. Ours offers all three: PNG, WebP, and JPG on white or black.',
           },
           {
             term: 'Where the photo goes, and for how long',
@@ -372,8 +372,8 @@ const REMOVE_BG: AlternativePage = {
             body: 'BiRefNet General comes preselected and suits products and most scenes. For a person, the portrait model tends to trace hair more closely.',
           },
           {
-            title: 'Save the PNG',
-            body: 'Everything except the subject is see-through, and the image keeps the width and height of your original.',
+            title: 'Pick a format and save',
+            body: 'PNG and WebP keep everything except the subject see-through; JPG puts the subject on the white or black you choose. The image keeps the width and height of your original.',
           },
         ],
       },
@@ -386,8 +386,8 @@ const REMOVE_BG: AlternativePage = {
         kind: 'terms',
         items: [
           {
-            term: 'Formats other than PNG',
-            body: 'The result is always a PNG, because JPG cannot hold transparency. For a white background, set the PNG on a white layer in any editor and export from there.',
+            term: 'Formats beyond PNG, WebP and JPG',
+            body: 'Those three are the choice: PNG or WebP with the background transparent, or JPG with it filled in white or black. AVIF, GIF or a PSD with layers is a second step in another converter or editor.',
           },
           {
             term: 'Batches',
@@ -403,7 +403,7 @@ const REMOVE_BG: AlternativePage = {
           },
           {
             term: 'New backgrounds, shadows or resizing',
-            body: 'The job removes the background and nothing else. Colour fills, drop shadows and new canvas sizes happen afterwards, in an editor of your choosing.',
+            body: 'Beyond a white or black fill for JPG, the job removes the background and nothing else. Other colours, drop shadows and new canvas sizes happen afterwards, in an editor of your choosing.',
           },
         ],
       },
@@ -437,7 +437,7 @@ const REMOVE_BG: AlternativePage = {
       answer: 'You can upload as a guest. An account adds more cutouts per day and lets you decide how long finished files stay on our server.',
     },
     {
-      question: 'Will the PNG carry a watermark?',
+      question: 'Will the cutout carry a watermark?',
       answer: 'The image comes back exactly as the model cut it, with nothing stamped on it, whichever plan you are on.',
     },
     {
@@ -1067,7 +1067,7 @@ const KAPWING: AlternativePage = {
             toolSlug: 'remove-background-from-image',
             label: 'Cut out a photo',
             body: {
-              text: 'Kapwing lists its image background remover on paid plans only. Ours returns a transparent PNG and counts as an everyday job.',
+              text: 'Kapwing lists its image background remover on paid plans only. Ours returns a transparent PNG or WebP, or a JPG on white or black, and counts as an everyday job.',
               cite: ['pricing'],
             },
           },

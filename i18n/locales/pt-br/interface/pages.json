@@ -262,7 +262,7 @@
         "title": "Ferramentas de IA para imagem",
         "items": [
           "<strong>Desfoque / pixelização / tarja preta em rostos</strong>: detecção automática de rostos com três estilos de privacidade.",
-          "<strong>Remover fundo</strong>: gera um PNG transparente usando os modelos BiRefNet, ISNet ou U2Net.",
+          "<strong>Remover fundo</strong>: recorta o sujeito usando os modelos BiRefNet, ISNet ou U2Net, como PNG ou WebP transparente, ou como JPG sobre branco ou preto.",
           "<strong>Upscale com IA</strong>: Real-ESRGAN em 2x ou 4x com modelos ajustados para fotos ou anime.",
           "<strong>Censurar texto / dados pessoais</strong>: censura baseada em OCR com estilos de tarja preta, desfoque ou pixelização.",
           "<strong>Remover objeto</strong>: desenhe retângulos sobre objetos indesejados e o inpainting LaMa (simple-lama-inpainting) reconstrói o fundo."
@@ -2214,7 +2214,7 @@
     "pendingFrom": "Premium a partir de {{date}}",
     "proBadge": "Melhor para o Motion",
     "recommended": "Recomendado",
-    "motionNote": "O Motion, o editor de animação SVG, está sendo lançado. As cotas dele estão listadas para você ver o que cada plano inclui."
+    "motionNote": "O Motion, o editor de animação SVG, está em beta e aberto para todos. As exportações diárias do Motion de cada plano estão na tabela acima."
   },
   "account": {
     "title": "Sua conta",
@@ -3030,6 +3030,7 @@
     "unmodified": "Usada sem modificações. O código-fonte está disponível no link acima."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Como o {{brand}} funciona",
       "whatItIsTitle": "O que é",

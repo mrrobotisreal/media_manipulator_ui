@@ -4,7 +4,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { TiersResponse } from '@/lib/auth/accountApi';
 import { tiersFixture } from '@/lib/billing/test-utils';
 import { locales } from '@/i18n/locales';
-import { localeBodyCoverage } from '@/i18n/toolPageContent';
+import { getLocalizedToolBySlug, localeBodyCoverage } from '@/i18n/toolPageContent';
+
+/** Languages that write the English word "Beta" for a beta release (MM188 decision 4). */
+const BETA_IS_THE_WORD = new Set(['de-DE', 'es-ES', 'es-MX', 'it-IT', 'pt-BR', 'pt-PT', 'vi-VN']);
 
 const tiers = vi.hoisted(() => ({ value: null as unknown }));
 vi.mock('@/lib/auth/loadTiers', () => ({ loadPublicTiers: async () => tiers.value }));
@@ -33,17 +36,41 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('/tools/motion page (MM48 acceptance 2)', () => {
-  it('renders the H1 without a beta label (MM85), the four-step guide and the FAQ', async () => {
+  it('renders the H1 with the beta chip (MM188), the four-step guide and the FAQ', async () => {
     const html = await render('en');
-    // MM85: "(beta)" lives only in the editor chrome, never on the indexable H1.
-    // MM186: the H1 carries the page's main term (growth spec §3.2).
-    expect(html).toMatch(/<h1[^>]*>Motion: Online SVG Animation Editor<\/h1>/);
-    expect(html).not.toContain('data-testid="motion-beta"');
-    expect(html).not.toMatch(/\bbeta\b/i);
+    // MM186: the H1 carries the page's main term (growth spec §3.2). MM188 (replacing MM85's
+    // "no beta on the H1"): the H1 ends with the "Beta" chip, styled like the editor's.
+    expect(html).toMatch(/<h1[^>]*>Motion: Online SVG Animation Editor <span[^>]*data-testid="motion-beta-chip"[^>]*>Beta<\/span><\/h1>/);
+    expect(html).toMatch(/data-testid="motion-beta-chip"/);
+    const chip = /<span class="([^"]*)" data-testid="motion-beta-chip"/.exec(html)?.[1] ?? '';
+    for (const c of ['rounded-full', 'border-premium/40', 'bg-premium/10', 'uppercase', 'text-premium']) expect(chip).toContain(c);
+    // The meta title stays free of "beta" (MM85 decision 8 still holds for the <title>).
+    const meta = await generateMetadata({ params: Promise.resolve({ lang: 'en' }) });
+    expect(String(meta.title)).not.toMatch(/\bbeta\b/i);
     expect(html).toContain('data-testid="motion-guide"');
     expect((html.match(/<li>/g) ?? []).length).toBeGreaterThanOrEqual(4);
     expect(html).toContain('Which formats can I export?');
     expect(html).toContain('Does it support Lottie?');
+  });
+
+  it.each(locales.map((l) => [l.code, l.prefix]))('shows the beta chip in its own language (%s)', async (code, prefix) => {
+    const html = await render(prefix);
+    const label = /data-testid="motion-beta-chip"[^>]*>([^<]+)<\/span>/.exec(html)?.[1];
+    expect(label, code).toBeTruthy();
+    if (code !== 'en-US') expect(label === 'Beta' ? BETA_IS_THE_WORD.has(code) : true, `${code}: "${label}"`).toBe(true);
+  });
+
+  // MM188 decision 3: the FAQ and the worked examples carry no plan number; they point at the
+  // plan table, which reads /api/tiers. Only caps that are the same on every plan stay as numbers
+  // (4 MB imports, GIF at 50 fps, 2 GB of output), and only in "What are the limits?".
+  it.each(locales.map((l) => [l.code]))('the FAQ and worked examples name no per-plan number (%s)', (code) => {
+    const page = getLocalizedToolBySlug('motion', code)!;
+    const numbers = (s: string) => new Set(s.match(/\d+/g) ?? []);
+    expect([...numbers(page.faq[0].answer)], `${code} "Is Motion free?"`).toEqual([]);
+    expect([...numbers(page.faq[2].answer)].sort(), `${code} "What are the limits?"`).toEqual(['2', '4', '50']);
+    // The draw-on example used to say "one of 2 a day … the 10-second cap … with a free account one of 5".
+    const drawOn = numbers(page.workedExamples?.[0].body ?? '');
+    expect(drawOn.has('5') || drawOn.has('10'), `${code} draw-on example`).toBe(false);
   });
 
   it.each(locales.map((l) => [l.prefix]))('Open Motion links to /motion/new with no locale prefix (%s)', async (prefix) => {
@@ -56,6 +83,8 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
     tiers.value = tiersFixture({ withPro: false });
     const html = await render('en');
     expect(html).toContain('data-testid="motion-plan-table"');
+    // MM188: the scroll box is the containing block of the cells' sr-only labels, or they widen the page at 390 px.
+    expect(html).toMatch(/<div class="relative overflow-x-auto" data-testid="motion-plan-scroll">/);
     expect(html).not.toContain('data-testid="motion-pro-chip"');
     expect(html).not.toMatch(/<th[^>]*data-tier="pro"/);
     // Served numbers, not literals: the fixture's anonymous allowance is 2, premium 30.

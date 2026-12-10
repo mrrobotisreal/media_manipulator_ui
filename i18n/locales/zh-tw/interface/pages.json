@@ -262,7 +262,7 @@
         "title": "AI 圖片工具",
         "items": [
           "<strong>臉部模糊／像素化／黑色方塊</strong>：自動臉部偵測，提供三種隱私樣式。",
-          "<strong>移除背景</strong>：使用 BiRefNet、ISNet 或 U2Net 模型輸出透明 PNG。",
+          "<strong>移除背景</strong>：使用 BiRefNet、ISNet 或 U2Net 模型去背，輸出透明 PNG 或 WebP，或白色、黑色背景的 JPG。",
           "<strong>AI 放大</strong>：Real-ESRGAN 2 倍或 4 倍，使用針對照片或動漫調校的模型。",
           "<strong>遮蔽文字／個資</strong>：以 OCR 為基礎的遮蔽，提供黑色方塊、模糊或像素化樣式。",
           "<strong>移除物件</strong>：在不想要的物件上畫出矩形，LaMa 修復（simple-lama-inpainting）就會重建背景。"
@@ -2214,7 +2214,7 @@
     "pendingFrom": "從 {{date}} 起為 Premium",
     "proBadge": "最適合 Motion",
     "recommended": "建議",
-    "motionNote": "SVG 動畫編輯器 Motion 正在陸續推出。這裡列出它的額度，讓你了解每個方案包含什麼。"
+    "motionNote": "SVG 動畫編輯器 Motion 目前為測試版，開放給所有人使用。每個方案每天的 Motion 匯出次數列在上方表格中。"
   },
   "account": {
     "title": "你的帳號",
@@ -3030,6 +3030,7 @@
     "unmodified": "以未修改的形式使用。其原始碼可在上方連結取得。"
   },
   "motionPage": {
+    "beta": "測試版",
     "guide": {
       "summaryTitle": "{{brand}} 的運作方式",
       "whatItIsTitle": "它是什麼",

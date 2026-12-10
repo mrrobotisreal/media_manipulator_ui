@@ -96,7 +96,7 @@
       "title": "AI 圖片工具",
       "tooltipIntro": "每個工作只執行一項 AI 操作，在我們的本機 GPU 伺服器上進行。該工作會略過標準的 ImageMagick 流程。",
       "tooltipFacePrivacy": "<strong>臉部隱私</strong>：偵測並遮蔽臉部（模糊、像素化或黑色方塊）。",
-      "tooltipRemoveBackground": "<strong>移除背景</strong>：透過 rembg + BiRefNet/ISNet/U2Net 輸出透明 PNG。",
+      "tooltipRemoveBackground": "<strong>移除背景</strong>：透過 rembg + BiRefNet/ISNet/U2Net 去背，輸出透明 PNG 或 WebP，或白色、黑色背景的 JPG。",
       "tooltipAiUpscale": "<strong>AI 放大</strong>：Real-ESRGAN ncnn Vulkan 2 倍或 4 倍。",
       "tooltipRedactText": "<strong>遮蔽文字／個資</strong>：以 OCR 為基礎的遮蔽。",
       "tooltipRemoveObject": "<strong>移除物件</strong>：在不想要的物件上畫出矩形；LaMa 修復會重建其背後的區域。",
@@ -148,7 +148,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net 人像分割"
         },
-        "pngNote": "輸出一律為 PNG，以保留透明度。"
+        "formatNote": "PNG 與 WebP 會保留透明背景。JPG 沒有透明度，請在格式下方選擇白色或黑色。",
+        "jpgWarning": "JPG 沒有透明度：被擦除的背景會變成你在此處選擇的顏色。",
+        "fillLabel": "JPG 背景顏色",
+        "fill": {
+          "white": "白色",
+          "black": "黑色"
+        }
       },
       "upscale": {
         "scaleLabel": "倍率",
@@ -189,6 +195,7 @@
         "ocrNote": "OCR 遮蔽為盡力而為。分享前請先檢查輸出。"
       },
       "aiActiveNote": "選擇 AI 操作時，會略過格式、濾鏡及其他標準圖片選項。",
+      "aiActiveNoteCutout": "移除背景時，會略過濾鏡、色調、文字疊加及其他標準圖片選項；只有格式會生效，WebP 與 JPG 也會使用其品質。",
       "operationLocked": "此工具的預設組"
     },
     "textOverlay": {
