@@ -183,7 +183,8 @@
           "marker": "{{at}}秒にマーカーを追加しました",
           "captionStyle": "字幕のスタイルを変更しました",
           "captionWords_other": "字幕の{{count}}語を強調しました",
-          "canvas": "画面比率を{{aspect}}に変更しました"
+          "canvas": "画面比率を{{aspect}}に変更しました",
+          "rippleRange": "{{from}}秒から{{to}}秒までの{{seconds}}秒をカットし、すき間を詰めました"
         },
         "field": {
           "opacity": "不透明度",
