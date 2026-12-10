@@ -16694,6 +16694,156 @@ const itToolPages = {
         },
       ],
     },
+    // MM203: the recorder page (model-written by Opus 5.5; native review pending).
+    recorder: {
+      "name": "Registratore di schermo, fotocamera e audio",
+      "h1": "Registra lo schermo, la fotocamera o il microfono nel browser",
+      "tagline": "Registra uno schermo, una finestra o una scheda, la webcam o solo la tua voce, riproduci e scorri il risultato, poi scaricalo o invialo direttamente a Darkroom, allo strumento di taglio, al compressore o a un trascrittore.",
+      "metaTitle": "Registratore di schermo, webcam e voce online | Media Manipulator",
+      "metaDescription": "Registra lo schermo, la webcam o il microfono nel browser senza caricare nulla. Scorri il risultato, scaricalo o aprilo in un editor video, uno strumento di taglio o un trascrittore.",
+      "intro": "Questo registratore cattura lo schermo, la fotocamera o il microfono con il motore di registrazione del browser stesso: il file viene creato sul tuo computer e durante la registrazione non viene caricato nulla. La modalità schermo può aggiungere il microfono e, in Chrome ed Edge, l’audio della scheda che condividi. Quando la interrompi, il file viene riorganizzato perché i lettori ne conoscano la durata e possano saltare a qualsiasi punto, e puoi guardarlo prima di decidere cosa farne. Scaricalo, oppure passalo a Darkroom per montarlo, allo strumento di taglio per eliminare inizio e fine, al compressore per alleggerirlo o a un trascrittore per ottenere il testo. Solo quest’ultimo passaggio carica qualcosa, e lo fa attraverso lo strumento scelto esattamente come se avessi selezionato tu il file.",
+      "whatItDoes": [
+        "Registra uno schermo intero, una finestra o una scheda del browser, scelti nella finestra di condivisione del browser stesso, con il microfono se lo desideri.",
+        "Registra l’audio della scheda condivisa in Chrome ed Edge, e l’audio dell’intero computer quando condividi uno schermo su Windows e ChromeOS, mixato con il microfono in un’unica traccia.",
+        "Registra la webcam con o senza microfono, oppure solo il microfono per un memo vocale, un’intervista o una voce fuori campo.",
+        "Mostra un cronometro accanto al limite di durata, il livello del microfono in tempo reale e un conto alla rovescia nell’ultimo minuto prima che la registrazione si fermi da sola.",
+        "Riscrive il contenitore del file finito (senza toccare immagine e audio) perché indichi la durata e abbia punti di ricerca, poi lo riproduce con una barra di avanzamento.",
+        "Salva ogni secondo nello spazio di archiviazione del browser mentre registri: se la pagina si blocca o la scheda si chiude, alla visita successiva ti viene proposto ciò che è stato catturato."
+      ],
+      "flowSteps": [
+        {
+          "title": "Scegli cosa registrare",
+          "description": "Schermo, Fotocamera o Microfono. Schermo e Fotocamera possono aggiungere il microfono; Schermo anche l’audio della scheda dove il browser lo consente."
+        },
+        {
+          "title": "Premi Registra",
+          "description": "Solo ora il browser chiede l’autorizzazione. Per lo schermo apre la sua finestra di condivisione, dove scegli uno schermo, una finestra o una scheda."
+        },
+        {
+          "title": "Registra e interrompi",
+          "description": "Interrompi dalla pagina o dalla barra «Interrompi condivisione» del browser. Vicino al limite compare un conto alla rovescia e al limite la registrazione termina da sola."
+        },
+        {
+          "title": "Riguardala",
+          "description": "Il file riceve durata e punti di ricerca, poi viene riprodotto nella pagina così puoi andare a qualsiasi momento."
+        },
+        {
+          "title": "Tienila o inviala",
+          "description": "Scaricala o aprila in Darkroom, nello strumento di taglio, nel compressore o in un trascrittore con il file già selezionato."
+        }
+      ],
+      "advancedDetails": [
+        "Il MediaRecorder del browser scrive il file a blocchi di un secondo. Chrome, Edge, Firefox e Safari 18.4 o successivi scrivono WebM (video VP8 o VP9, audio Opus); le versioni precedenti di Safari scrivono MP4 (video H.264, audio AAC). Il video è limitato a 2,5 Mbit/s e l’audio a 128 kbit/s, per cui una registrazione dello schermo a 1080p occupa da pochi megabyte a una ventina di megabyte al minuto, a seconda di quanto movimento c’è.",
+        "Il file in diretta di un registratore non indica la durata nell’intestazione e non ha un indice di dove inizia ogni secondo, quindi i lettori non mostrano la durata e non possono saltare. Quando lo interrompi, la libreria open source Mediabunny copia ogni pacchetto in un nuovo contenitore WebM o MP4 che indica la durata e contiene l’indice (Cues e SeekHead per WebM, o una tabella dei campioni MP4). Nulla viene decodificato o ricodificato, quindi immagine e audio sono identici bit per bit; su un portatile recente un file da 79 MB ha richiesto meno di un quarto di secondo nel nostro test.",
+        "Le registrazioni di schermo e fotocamera si fermano a 30 minuti, quelle del microfono a 60. Abbiamo misurato la memoria del browser registrando con queste impostazioni e scelto i limiti perché un portatile con 8 GB di memoria resti ben al sicuro, anche nei browser che tengono tutta la registrazione in memoria fino all’interruzione.",
+        "Ogni blocco da un secondo viene anche scritto nell’archivio IndexedDB del browser appena arriva (nel nostro test ogni scrittura ha richiesto circa 1 ms, al massimo 18 ms). La copia viene eliminata non appena la registrazione finita è nella pagina. Dopo un arresto anomalo ti viene proposta alla visita successiva del registratore, come la sequenza continua di blocchi dall’inizio, e viene dimenticata dopo sette giorni.",
+        "L’invio a un altro strumento mette il file in uno spazio separato del browser riservato a quello specifico strumento e ne apre la pagina, che lo prende una sola volta. Un passaggio non ritirato entro dieci minuti viene scartato. Lo strumento poi carica il file con il suo caricamento normale, applicando i propri limiti di dimensione e durata."
+      ],
+      "whyItMatters": [
+        "La maggior parte dei montaggi inizia con una registrazione, e un registratore che richiede un’installazione o un account aggiunge un passaggio tra te e il montaggio. Qui la registrazione è a un clic dallo strumento che la completa.",
+        "Una registrazione del browser senza durata né punti di ricerca sembra rotta in molti lettori ed editor. Sistemare il contenitore prima del download fa sì che il file si comporti come qualsiasi altro video.",
+        "Nulla della registrazione lascia il tuo computer finché non decidi di inviarla, il che conta quando sullo schermo si vedono email, documenti o il lavoro di un cliente."
+      ],
+      "useCases": [
+        {
+          "title": "Tutorial sui software",
+          "description": "Registra una finestra mentre spieghi, taglia la falsa partenza e comprimila per un ticket o una chat."
+        },
+        {
+          "title": "Video in cui parli in camera",
+          "description": "Riprenditi con la webcam e completa la clip in Darkroom con sottotitoli e musica."
+        },
+        {
+          "title": "Interviste e memo vocali",
+          "description": "Registra il microfono fino a un’ora e invia il file al trascrittore audio per averne una versione testuale."
+        },
+        {
+          "title": "Segnalazioni di bug",
+          "description": "Cattura la scheda in cui qualcosa non va, con il suo audio, e scarica un file che gli sviluppatori possano scorrere."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Una presentazione di 10 minuti con narrazione",
+          "body": "Modalità schermo, una scheda del browser condivisa a 1920 x 1080 con il microfono attivo. Le slide cambiano ogni pochi secondi, quindi il WebM pesa circa 3-5 MB al minuto, circa 30-50 MB in tutto. L’interruzione richiede circa un secondo mentre il contenitore viene riscritto; la riproduzione mostra 10:00 e salta all’istante. Taglia apre quindi lo strumento di taglio con il file selezionato, e il suo taglio senza perdita conserva la qualità."
+        },
+        {
+          "title": "Un’intervista di 45 minuti al microfono",
+          "body": "La modalità microfono registra Opus a 128 kbit/s, circa 1 MB al minuto, quindi 45 minuti occupano circa 43 MB. Il conto alla rovescia non compare mai (il limite è di 60 minuti). Trascrivi apre il trascrittore audio con il file selezionato; caricamento e trascrizione seguono poi le regole abituali di quello strumento."
+        }
+      ],
+      "whenNotToUse": "Non usarlo per registrazioni più lunghe del limite (30 minuti per schermo o fotocamera, 60 per l’audio): dividi la sessione in più parti o usa un registratore desktop come OBS Studio, che scrive direttamente su disco. Su uno smartphone la registrazione dello schermo di solito non è disponibile per le pagine web; usa il registratore di schermo integrato del telefono e carica il file nello strumento che ti serve. Inoltre non disegna sullo schermo, non inserisce la fotocamera in un angolo della registrazione dello schermo e non evidenzia il cursore.",
+      "whyMediaManipulator": [
+        "La registrazione viene creata e conservata nel tuo browser; nulla raggiunge i nostri server finché non la invii.",
+        "Registrare non consuma alcun limite giornaliero; solo lo strumento a cui invii il file conta il proprio lavoro.",
+        "Il file riceve punti di ricerca prima del download, senza ricodifica, quindi mantieni la qualità registrata dal browser.",
+        "Con un clic la registrazione, già selezionata, arriva a Darkroom, allo strumento di taglio, al compressore o a un trascrittore."
+      ],
+      "privacyNote": "Una registrazione viene creata e conservata nel tuo browser, e nulla raggiunge i nostri server finché non la invii a Darkroom, allo strumento di taglio, al compressore o a un trascrittore; da quel momento viene trattata come qualsiasi altro caricamento in quello strumento, e le statistiche non includono mai il file, il suo nome, il titolo di una finestra o il nome di un dispositivo. Il lavoro gira sui nostri server, non su un servizio di transcodifica di terze parti. I file vengono conservati 24 ore per gli ospiti; con un account gratuito scegli da 24 ore a 2 anni. Il file di origine resta intatto e il risultato è un nuovo file.",
+      "faq": [
+        {
+          "question": "Viene caricato qualcosa mentre registro?",
+          "answer": "No. Il browser registra in memoria e nel proprio archivio sul tuo computer. Un file viene caricato solo quando premi uno dei pulsanti di invio, e solo nello strumento scelto. Se lo scarichi e basta, non viene inviato nulla."
+        },
+        {
+          "question": "Posso registrare l’audio del computer o di una scheda?",
+          "answer": "In Chrome ed Edge sì: spunta l’opzione per condividere l’audio della scheda nella finestra di condivisione del browser. Quando condividi un intero schermo su Windows o ChromeOS possono condividere anche l’audio di sistema. Firefox e Safari non lo offrono alle pagine web, quindi lì puoi aggiungere solo il microfono."
+        },
+        {
+          "question": "Perché sul mio telefono non compare l’opzione Schermo?",
+          "answer": "I browser Android non consentono alle pagine web di catturare lo schermo, e la pagina propone solo le modalità che il browser supporta davvero. Fotocamera e Microfono funzionano comunque. Per registrare lo schermo del telefono usa il suo registratore integrato e carica il file nello strumento che ti serve."
+        },
+        {
+          "question": "In che formato è il file?",
+          "answer": "WebM in Chrome, Edge, Firefox e Safari 18.4 o successivi, con video VP8 o VP9 e audio Opus; MP4 con H.264 e AAC nelle versioni precedenti di Safari. Darkroom, lo strumento di taglio, il compressore e i trascrittori accettano entrambi. Se ti serve un MP4 da una registrazione WebM, inviala a Comprimi o aprila in Darkroom ed esporta in MP4."
+        },
+        {
+          "question": "Quanto può durare una registrazione?",
+          "answer": "Trenta minuti per schermo e fotocamera, sessanta per il microfono. La pagina mostra il limite prima di iniziare, fa un conto alla rovescia nell’ultimo minuto e si ferma da sola al limite, conservando tutto ciò che è stato registrato fino a quel momento."
+        },
+        {
+          "question": "Cosa succede se la scheda si blocca durante la registrazione?",
+          "answer": "Ogni secondo viene salvato nel browser man mano che registri. Riapri il registratore nello stesso browser e ti proporrà la registrazione interrotta, sistemata perché si possa riprodurre e scorrere. Scegli Tienila per recuperarla o Eliminala per dimenticarla. Viene proposta per sette giorni."
+        },
+        {
+          "question": "Perché l’autorizzazione viene chiesta solo quando premo Registra?",
+          "answer": "Perché aprire la pagina non accenda mai una fotocamera o un microfono. Se rifiuti, o se il sistema blocca il browser, la pagina spiega come consentirlo nel browser che usi, compresa l’impostazione di macOS Registrazione schermo e audio di sistema."
+        }
+      ],
+      "related": [
+        {
+          "label": "Darkroom",
+          "to": "/tools/content-studio",
+          "description": "Monta la registrazione su una timeline con sottotitoli, titoli e musica."
+        },
+        {
+          "label": "Taglia video",
+          "to": "/tools/video-trimmer",
+          "description": "Elimina l’inizio e la fine di una registrazione dello schermo o della fotocamera senza ricodificare."
+        },
+        {
+          "label": "Comprimi video",
+          "to": "/tools/compress-video",
+          "description": "Rendi leggera una registrazione lunga così da poterla inviare."
+        },
+        {
+          "label": "Trascrivi video",
+          "to": "/tools/transcribe-video",
+          "description": "Trasforma il parlato di una registrazione in sottotitoli o testo."
+        },
+        {
+          "label": "Estrai l’audio da un video",
+          "to": "/tools/extract-audio-from-video",
+          "description": "Tieni solo la narrazione di una registrazione dello schermo come file audio."
+        }
+      ],
+      "embed": {
+        "title": "Registra",
+        "description": "Scegli Schermo, Fotocamera o Microfono, premi Registra e consenti ciò che il browser chiede. Quando interrompi, riproduci, scarica o invia a un altro strumento."
+      },
+      "ogTitle": "Registra lo schermo, la fotocamera o il microfono",
+      "ogDescription": "Un registratore che funziona nel browser: schermo con microfono e audio della scheda, webcam o solo voce. Il file resta sul tuo computer finché non decidi cosa farne."
+    },
   },
 } as const;
 

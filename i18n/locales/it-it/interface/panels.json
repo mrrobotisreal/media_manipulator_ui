@@ -2195,5 +2195,111 @@
       "formatOnly": "Una dimensione obiettivo funziona con JPG o WebP. Il PNG è senza perdita, quindi scegli JPG o WebP come uscita per puntare a una dimensione.",
       "qualityByTarget": "Impostata dalla dimensione obiettivo."
     }
+  },
+  "recorder": {
+    "localNote": "La registrazione avviene in questo browser. Non viene caricato nulla, a meno che tu non invii il file finito a un altro strumento.",
+    "modeLabel": "Cosa registrare",
+    "modes": {
+      "screen": "Schermo",
+      "camera": "Fotocamera",
+      "audio": "Microfono"
+    },
+    "modeHint": {
+      "screen": "Il browser ti chiederà quale schermo, finestra o scheda condividere. Interrompi la registrazione da qui o dalla barra «Interrompi condivisione» del browser.",
+      "camera": "Il browser ti chiederà di usare la fotocamera e, se l’opzione qui sotto è attiva, il microfono.",
+      "audio": "Il browser ti chiederà di usare il microfono."
+    },
+    "noScreen": "La registrazione dello schermo non è disponibile qui perché questo browser non consente alle pagine web di catturare lo schermo. La maggior parte dei browser per smartphone non lo consente; usa un computer con Chrome, Edge, Firefox o Safari.",
+    "options": {
+      "microphone": "Registra anche il microfono",
+      "systemSound": "Registra l’audio della scheda condivisa",
+      "systemSoundHint": "Spunta «Condividi anche l’audio della scheda» (o l’audio di sistema su Windows e ChromeOS) nella finestra di condivisione del browser.",
+      "systemSoundUnavailable": "Questo browser non può registrare l’audio di una scheda o del computer insieme allo schermo; puoi aggiungere solo il microfono. Chrome ed Edge invece possono farlo."
+    },
+    "record": "Registra",
+    "limit": "Fino a {{minutes}} minuti per registrazione.",
+    "stop": "Interrompi",
+    "discard": "Elimina",
+    "level": "Livello del microfono",
+    "finishing": "Preparazione del file…",
+    "countdown": "Mancano {{time}} prima che la registrazione si fermi al limite di durata.",
+    "tryAgain": "Riprova",
+    "refused": {
+      "screen": "La condivisione dello schermo non è stata consentita",
+      "camera": "Impossibile usare la fotocamera",
+      "microphone": "Impossibile usare il microfono"
+    },
+    "help": {
+      "denied": {
+        "screen": "Hai chiuso o annullato la finestra di condivisione. Premi di nuovo «Registra», scegli uno schermo, una finestra o una scheda e premi «Condividi».",
+        "camera": {
+          "chromium": "L’accesso alla fotocamera è bloccato per questo sito. Fai clic sull’icona della fotocamera o delle impostazioni a sinistra della barra degli indirizzi, imposta Fotocamera su «Consenti» e riprova.",
+          "firefox": "L’accesso alla fotocamera è bloccato per questo sito. Fai clic sull’icona della fotocamera barrata nella barra degli indirizzi, rimuovi il blocco e riprova.",
+          "safari": "L’accesso alla fotocamera è bloccato per questo sito. In Safari apri «Impostazioni per questo sito web» (menu Safari), imposta Fotocamera su «Consenti» e riprova.",
+          "other": "L’accesso alla fotocamera è bloccato per questo sito. Consenti la fotocamera per questo sito nelle impostazioni dei siti del browser e riprova."
+        },
+        "microphone": {
+          "chromium": "L’accesso al microfono è bloccato per questo sito. Fai clic sull’icona delle impostazioni a sinistra della barra degli indirizzi, imposta Microfono su «Consenti» e riprova.",
+          "firefox": "L’accesso al microfono è bloccato per questo sito. Fai clic sull’icona del microfono barrato nella barra degli indirizzi, rimuovi il blocco e riprova.",
+          "safari": "L’accesso al microfono è bloccato per questo sito. In Safari apri «Impostazioni per questo sito web» (menu Safari), imposta Microfono su «Consenti» e riprova.",
+          "other": "L’accesso al microfono è bloccato per questo sito. Consenti il microfono per questo sito nelle impostazioni dei siti del browser e riprova."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS non permette al browser di registrare lo schermo. Apri Impostazioni di Sistema > Privacy e sicurezza > Registrazione schermo e audio di sistema, attiva il browser, poi chiudilo e riaprilo.",
+          "camera": "macOS non permette al browser di usare la fotocamera. Apri Impostazioni di Sistema > Privacy e sicurezza > Fotocamera, attiva il browser e ricarica questa pagina.",
+          "microphone": "macOS non permette al browser di usare il microfono. Apri Impostazioni di Sistema > Privacy e sicurezza > Microfono, attiva il browser e ricarica questa pagina."
+        },
+        "windows": {
+          "camera": "Windows non permette alle app di usare la fotocamera. Apri Impostazioni > Privacy e sicurezza > Fotocamera, consenti l’accesso alle app desktop e ricarica questa pagina.",
+          "microphone": "Windows non permette alle app di usare il microfono. Apri Impostazioni > Privacy e sicurezza > Microfono, consenti l’accesso alle app desktop e ricarica questa pagina."
+        },
+        "other": "Il sistema ha bloccato la richiesta. Controlla nelle impostazioni di privacy del sistema che il browser possa registrare lo schermo, la fotocamera o il microfono, poi ricarica questa pagina."
+      },
+      "hostBlocked": "Questa pagina è mostrata all’interno di un altro sito che non consente di registrare qui. Apri Media Manipulator in una scheda a parte per registrare.",
+      "notFound": {
+        "camera": "Nessuna fotocamera trovata. Collegane una o controlla che sia accesa, poi riprova.",
+        "microphone": "Nessun microfono trovato. Collegane uno o controlla che sia acceso, poi riprova."
+      },
+      "busy": "Il dispositivo è in uso da un’altra app o non è riuscito ad avviarsi. Chiudi l’altra app (per esempio una videochiamata) e riprova.",
+      "unsupported": "Questo browser non può registrare. Usa una versione recente di Chrome, Edge, Firefox o Safari.",
+      "failed": "Non è stato possibile avviare la registrazione. Riprova; se continua a non funzionare, ricarica la pagina."
+    },
+    "recovered": {
+      "body": "Una registrazione di circa {{time}} si è interrotta quando la pagina si è chiusa. È ancora in questo browser.",
+      "keep": "Tienila",
+      "discard": "Eliminala"
+    },
+    "result": {
+      "player": "Riproduzione della registrazione",
+      "file": "File",
+      "length": "Durata",
+      "size": "Dimensione",
+      "notSeekable": "Non è stato possibile aggiungere punti di ricerca a questo file, quindi saltare in avanti potrebbe non funzionare in tutti i lettori. Si riproduce dall’inizio e gli strumenti qui sotto lo accettano.",
+      "download": "Scarica",
+      "again": "Registra di nuovo",
+      "sendTitle": "Inviala a un altro strumento",
+      "sendHint": "Lo strumento si apre con questa registrazione già selezionata. Solo allora viene caricata, con i limiti abituali di quello strumento.",
+      "send": {
+        "darkroom": "Modifica in Darkroom",
+        "trim": "Taglia",
+        "compress": "Comprimi",
+        "transcribe": "Trascrivi"
+      },
+      "sendFailed": "Questo browser non ha passato il file. Scaricalo e aprilo nello strumento."
+    },
+    "fileName": {
+      "screen": "Registrazione schermo",
+      "camera": "Registrazione fotocamera",
+      "audio": "Registrazione audio"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Registra lo schermo",
+        "camera": "Registra la fotocamera"
+      },
+      "description": "La registrazione viene aggiunta ai media di questo progetto quando la interrompi."
+    }
   }
 }
