@@ -123,6 +123,8 @@ describe('JobCard (MM116b)', () => {
     expect(h.convert).toHaveBeenCalledWith({
       file: f,
       options: { format: 'mp4', quality: 'low', speed: 1, preserveAspectRatio: true, crf: 31, stripAudio: false, videoCodec: 'h264', height: 720 },
+      // MM185: a compress job carries its analytics tags (by quality here; no target in the params).
+      compress: { compress_mode: 'quality' },
     });
     expect(track).toHaveBeenCalledWith('assistant_job_confirmed', { surface: 'guide', tool: 'compress-video', mode: 'run', quota_metric: 'ops' });
     // The funnel events of the job carry this card's tool, and the page's slug is restored after.

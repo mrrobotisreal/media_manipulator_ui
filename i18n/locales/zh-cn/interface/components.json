@@ -297,7 +297,8 @@
       "sizes": "{{before}} → {{after}}",
       "smaller": "{{before}} → {{after}}，缩小 {{percent}}",
       "larger": "{{before}} → {{after}}，比原文件更大",
-      "lowerQuality": "想要更小的文件，可以试试更低的质量。"
+      "lowerQuality": "想要更小的文件，可以试试更低的质量。",
+      "target": "目标 {{target}}，结果 {{after}}"
     },
     "keepsUntil": "保留至",
     "loading": "正在加载预览…",
@@ -408,7 +409,18 @@
       "next": "下一个",
       "tooLarge": "文件过大，无法在浏览器中预览。",
       "unreadable": "无法在浏览器中读取此压缩包。",
-      "noSingleEntry": "无法从服务器单独下载单个文件，请下载整个压缩包。"
+      "noSingleEntry": "无法从服务器单独下载单个文件，请下载整个压缩包。",
+      "stemsSummary_other": "{{count}}条音轨",
+      "stemNames": {
+        "vocals": "人声",
+        "instrumental": "伴奏",
+        "drums": "鼓",
+        "bass": "贝斯",
+        "guitar": "吉他",
+        "piano": "钢琴",
+        "other": "其他"
+      },
+      "stemsNote": "每条音轨都可以在下载前在这里试听。“下载”保存整个ZIP；每一行的按钮只保存该音轨。"
     },
     "pdf": {
       "title": "PDF预览",
@@ -547,7 +559,7 @@
       "refresh": "刷新我的套餐",
       "confirmedPro": {
         "title": "欢迎使用Pro",
-        "body": "你的付款已成功，你的套餐现在是Pro：最高的每日限额，以及随着Motion编辑器推出而提供的最大Motion额度。"
+        "body": "你的付款已成功，你的套餐现在是Pro：最高的每日限额，以及最大的每日Motion额度。SVG动画编辑器Motion目前为测试版，向所有人开放；每个套餐每天的导出次数见价格页面的表格。"
       }
     },
     "offer": {

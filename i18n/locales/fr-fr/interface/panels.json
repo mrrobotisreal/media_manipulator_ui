@@ -6,6 +6,7 @@
     "outputFormat": "Format de sortie :",
     "language": "Langue : {{language}}",
     "duration": "Durée : {{duration}}",
+    "speakers": "Locuteurs : {{total}}",
     "noAudioStream": "Aucun flux audio",
     "noSpeech": "Aucune parole reconnaissable",
     "nothingToTranscribe": "Rien à transcrire",
@@ -1466,6 +1467,8 @@
       "recent": "Vos projets",
       "signInFormat": "Connectez-vous pour modifier ce format.",
       "decodeFailed": "Cette photo n'a pas pu être ouverte.",
+      "psdNote": "Les fichiers Photoshop (PSD, PSB) s'ouvrent en une seule image aplatie. Les calques, le texte et les effets sont fusionnés tels que Photoshop les a enregistrés la dernière fois.",
+      "psdNoComposite": "Ce fichier Photoshop a été enregistré sans aperçu aplati. Ouvrez-le dans Photoshop, activez « Maximiser la compatibilité », enregistrez-le, puis réessayez.",
       "fromFailed": "Le résultat n'a pas pu être chargé.",
       "replace": {
         "title": "Remplacer la photo enregistrée dans ce navigateur ?",
@@ -2162,6 +2165,36 @@
         "premium": "Les exports de plus de {{mp}} MP sont inclus avec Premium.",
         "pro": "Les exports de plus de {{mp}} MP sont inclus avec Pro."
       }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Compresser selon",
+    "modes": {
+      "quality": "Qualité",
+      "target": "Taille cible"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "E-mail"
+    },
+    "video": {
+      "label": "Ne pas dépasser",
+      "chipsLabel": "Limites de taille des endroits où l’on envoie souvent des vidéos",
+      "empty": "Saisissez une taille ou choisissez où va la vidéo.",
+      "hint": "Le résultat fera {{target}} ou moins. Nous choisissons le débit et, si la taille l’exige, la résolution.",
+      "alreadyUnder": "Ce fichier fait {{size}}, déjà sous {{target}}. Il n’y a rien à compresser : envoyez-le tel quel ou choisissez une taille plus petite.",
+      "tooSmall": "Cette vidéo ne peut pas descendre aussi bas. Le minimum possible est d’environ {{size}}, ou coupez d’abord la vidéo.",
+      "useSmallest": "Utiliser {{size}}",
+      "note": "Deux passes sur la vidéo : la première la mesure, la seconde répartit la taille choisie. Comptez environ deux fois plus de temps qu’une compression par qualité."
+    },
+    "image": {
+      "label": "Ne pas dépasser",
+      "chipsLabel": "Limites de taille courantes pour les images",
+      "empty": "Saisissez une taille en Ko ou choisissez-en une. Laissez vide pour utiliser la valeur de qualité.",
+      "hint": "Le résultat fera {{target}} ou moins. Nous essayons d’abord des qualités, puis réduisons les dimensions si cela ne suffit pas.",
+      "alreadyUnder": "Cette image fait {{size}}, déjà sous {{target}}. Il n’y a rien à compresser : choisissez une taille plus petite.",
+      "formatOnly": "Une taille cible fonctionne avec JPG ou WebP. Le PNG est sans perte : choisissez JPG ou WebP en sortie pour viser une taille.",
+      "qualityByTarget": "Fixée par la taille cible."
     }
   }
 }

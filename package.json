@@ -13,6 +13,7 @@
     "parity": "tsx parity-harness/run.ts",
     "e2e": "playwright test -c e2e/playwright.config.ts",
     "e2e:fixtures": "bash e2e/fixtures/make-fixtures.sh",
+    "e2e:mobile": "playwright test -c e2e/mobile/playwright.config.ts",
     "photo:goldens": "tsx scripts/photo-goldens.ts",
     "dr:roundtrip": "tsx scripts/dr-editor-roundtrip.ts",
     "audit:ads": "node scripts/audit-adsense.mjs",

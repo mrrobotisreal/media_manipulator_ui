@@ -299,7 +299,8 @@
       "sizes": "De {{before}} para {{after}}",
       "smaller": "De {{before}} para {{after}}, {{percent}} menor",
       "larger": "De {{before}} para {{after}}, maior que o original",
-      "lowerQuality": "Experimente uma qualidade mais baixa para ter um arquivo menor."
+      "lowerQuality": "Experimente uma qualidade mais baixa para ter um arquivo menor.",
+      "target": "Alvo {{target}}, resultado {{after}}"
     },
     "keepsUntil": "Guardado até",
     "loading": "Carregando pré-visualização…",
@@ -411,7 +412,19 @@
       "next": "Próximo",
       "tooLarge": "Grande demais para pré-visualizar no navegador.",
       "unreadable": "Não foi possível ler este arquivo compactado no navegador.",
-      "noSingleEntry": "Arquivos individuais não podem ser baixados do servidor, então baixe o arquivo compactado inteiro."
+      "noSingleEntry": "Arquivos individuais não podem ser baixados do servidor, então baixe o arquivo compactado inteiro.",
+      "stemsSummary_one": "{{count}} stem",
+      "stemsSummary_other": "{{count}} stems",
+      "stemNames": {
+        "vocals": "Vocais",
+        "instrumental": "Instrumental",
+        "drums": "Bateria",
+        "bass": "Baixo",
+        "guitar": "Guitarra",
+        "piano": "Piano",
+        "other": "Outros"
+      },
+      "stemsNote": "Cada stem pode ser ouvido aqui antes do download. Baixar salva o ZIP inteiro; o botão de cada linha salva só aquele stem."
     },
     "pdf": {
       "title": "Pré-visualização do PDF",
@@ -550,7 +563,7 @@
       "refresh": "Atualizar meu plano",
       "confirmedPro": {
         "title": "Bem-vindo ao Pro",
-        "body": "Seu pagamento foi aprovado e seu plano agora é o Pro: os maiores limites diários e a maior cota do Motion conforme o editor Motion for sendo lançado."
+        "body": "Seu pagamento foi aprovado e seu plano agora é o Pro: os maiores limites diários e a maior cota diária do Motion. O Motion, o editor de animação SVG, está em beta e aberto para todos; as exportações diárias de cada plano estão na tabela da página de preços."
       }
     },
     "offer": {

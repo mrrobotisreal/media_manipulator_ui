@@ -819,6 +819,21 @@
       "punchy-social": "Rực rỡ cho mạng xã hội",
       "moody": "U tối",
       "golden-hour": "Giờ vàng"
+    },
+    "connector": {
+      "button": "Ứng dụng AI",
+      "title": "Ứng dụng AI đã kết nối",
+      "body": "Ứng dụng AI bạn đã kết nối có thể đọc dự án này và thực hiện các chỉnh sửa bạn yêu cầu. Mỗi chỉnh sửa là một bước bạn có thể hoàn tác.",
+      "linked": "Đã liên kết. Ứng dụng AI đã kết nối của bạn làm việc trên thẻ này.",
+      "linking": "Đang liên kết thẻ này…",
+      "retrying": "Mất kết nối. Thử lại sau {{seconds}} giây.",
+      "replaced": "Một thẻ khác đã tiếp quản dự án này. Giờ các ứng dụng AI làm việc trên thẻ đó.",
+      "off": "Trình kết nối đang tắt.",
+      "linkThisTab": "Liên kết thẻ này thay thế",
+      "manage": "Quản lý ứng dụng đã kết nối",
+      "statusLinked": "đã liên kết",
+      "statusNotLinked": "chưa liên kết",
+      "historyLabel": "Ứng dụng AI: {{step}}"
     }
   },
   "toolPage": {

@@ -76,8 +76,11 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
     aperture: link('/tools/aperture'),
   };
 
+  // MM179: `grid-cols-1` (= minmax(0, 1fr)), not the implicit `auto` track, so a long
+  // translated word or link sizes nothing wider than the screen (at 320px, ten locales were
+  // 12-69px wide before). Same for the popular-tools list below and the converter grid.
   return (
-    <div className="mm-motion-always mx-auto grid max-w-[1600px] gap-6 px-4 pb-12 lg:grid-cols-2" data-testid="home-content">
+    <div className="mm-motion-always mx-auto grid max-w-[1600px] grid-cols-1 gap-6 px-4 pb-12 lg:grid-cols-2" data-testid="home-content">
       <Panel
         level="1"
         as="section"
@@ -165,7 +168,7 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
         title={t('interface:homeContent.popular.title')}
         titleAs="h2"
       >
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {popular.map((tool) => {
             // MM181: Medi's card names what it is, "Medi · AI copilot" (the one editor in this grid).
             const editor = editorForToolSlug(tool.slug);

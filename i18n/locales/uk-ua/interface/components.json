@@ -303,7 +303,8 @@
       "sizes": "З {{before}} до {{after}}",
       "smaller": "З {{before}} до {{after}}, на {{percent}} менше",
       "larger": "З {{before}} до {{after}}, більше за оригінал",
-      "lowerQuality": "Щоб отримати менший файл, спробуйте нижчу якість."
+      "lowerQuality": "Щоб отримати менший файл, спробуйте нижчу якість.",
+      "target": "Ціль {{target}}, результат {{after}}"
     },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
@@ -415,7 +416,21 @@
       "next": "Next",
       "tooLarge": "Too large to preview in the browser.",
       "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive.",
+      "stemsSummary_one": "{{count}} стем",
+      "stemsSummary_few": "{{count}} стеми",
+      "stemsSummary_many": "{{count}} стемів",
+      "stemsSummary_other": "{{count}} стема",
+      "stemNames": {
+        "vocals": "Вокал",
+        "instrumental": "Інструментал",
+        "drums": "Ударні",
+        "bass": "Бас",
+        "guitar": "Гітара",
+        "piano": "Фортепіано",
+        "other": "Інше"
+      },
+      "stemsNote": "Кожен стем можна прослухати тут до завантаження. «Завантажити» зберігає весь ZIP; кнопка в рядку зберігає лише цей стем."
     },
     "pdf": {
       "title": "PDF preview",
@@ -554,7 +569,7 @@
       "refresh": "Оновити мій тариф",
       "confirmedPro": {
         "title": "Вітаємо в Pro",
-        "body": "Платіж пройшов, ваш тариф тепер Pro: найвищі денні ліміти та найбільша квота Motion, поки редактор Motion поступово запускається."
+        "body": "Платіж пройшов, ваш тариф тепер Pro: найвищі денні ліміти та найбільша денна квота Motion. Motion, редактор SVG-анімації, працює в бета-версії й відкритий для всіх; денну кількість експортів для кожного тарифу наведено в таблиці на сторінці цін."
       }
     },
     "offer": {

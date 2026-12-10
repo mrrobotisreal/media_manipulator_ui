@@ -213,6 +213,8 @@ export const EVENTS = {
   // MM103: user presets on the account.
   PHOTO_PRESET_SAVED: 'photo_preset_saved',
   PHOTO_PRESETS_MIGRATED: 'photo_presets_migrated',
+  // MM220: a Photoshop file (PSD, PSB) opened as one flattened picture, or refused.
+  PHOTO_PSD_OPENED: 'photo_psd_opened',
 
   // --- Medi (code name assistant, MM107) --------------------------------------
   // One vocabulary for the guide and the three copilots: every event carries
@@ -238,6 +240,9 @@ export const EVENTS = {
   // MM116b: Medi proposed a single-tool job (the confirmation card was shown) / the visitor pressed its button.
   ASSISTANT_JOB_PROPOSED: 'assistant_job_proposed',
   ASSISTANT_JOB_CONFIRMED: 'assistant_job_confirmed',
+  // MM210: "Build it" carried a Darkroom plan through its steps (started / ended).
+  ASSISTANT_BUILD_STARTED: 'assistant_build_started',
+  ASSISTANT_BUILD_COMPLETED: 'assistant_build_completed',
   ASSISTANT_LIMIT_HIT: 'assistant_limit_hit',
 
   // --- Video / audio summary (MM75) -----------------------------------------
@@ -289,6 +294,14 @@ export const EVENTS = {
   RESULT_FEEDBACK_DETAILED: 'result_feedback_detailed',
   GENERAL_FEEDBACK_OPENED: 'general_feedback_opened',
   GENERAL_FEEDBACK_SENT: 'general_feedback_sent',
+
+  // --- AI app connector (MM208, design DARKROOM_AGENT_MCP.md) -----------------
+  // The consent page's Allow, Account "Connected apps" Disconnect, and each tool call the linked
+  // Darkroom tab answers. `app` is the closed vocabulary the API derives from the app's address,
+  // never the name a client registered. Never a token, a project's content or a tool's arguments.
+  CONNECTOR_CONNECTED: 'connector_connected',
+  CONNECTOR_REVOKED: 'connector_revoked',
+  CONNECTOR_CALL: 'connector_call',
 
   // --- Quality --------------------------------------------------------------
   CLIENT_ERROR: 'client_error',
@@ -448,6 +461,7 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   photo_preset_applied: PRIORITY_NORMAL,
   photo_preset_saved: PRIORITY_NORMAL,
   photo_presets_migrated: PRIORITY_NORMAL,
+  photo_psd_opened: PRIORITY_NORMAL,
   photo_compare_used: PRIORITY_LOW,
   photo_project_saved: PRIORITY_NORMAL,
   photo_export_started: PRIORITY_HIGH,
@@ -472,6 +486,8 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   assistant_auto_apply_toggled: PRIORITY_NORMAL,
   assistant_job_proposed: PRIORITY_NORMAL,
   assistant_job_confirmed: PRIORITY_HIGH,
+  assistant_build_started: PRIORITY_NORMAL,
+  assistant_build_completed: PRIORITY_HIGH,
   assistant_limit_hit: PRIORITY_CRITICAL,
 
   // Video / audio summary (MM75)
@@ -508,6 +524,11 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   result_feedback_detailed: PRIORITY_NORMAL,
   general_feedback_opened: PRIORITY_NORMAL,
   general_feedback_sent: PRIORITY_NORMAL,
+
+  // AI app connector (MM208)
+  connector_connected: PRIORITY_HIGH,
+  connector_revoked: PRIORITY_HIGH,
+  connector_call: PRIORITY_NORMAL,
 
   // Quality
   client_error: PRIORITY_HIGH,
@@ -620,15 +641,32 @@ export interface UploadFailedProps {
   transport?: 'post' | 'presigned_put';
 }
 
-export interface JobStartedProps {
+/**
+ * MM185: how a compression was asked for, on job_started and repeated on its terminal event.
+ * Only compress video / compress image send these.
+ */
+export interface CompressTargetProps {
+  /** `quality` (level or quality number) or `target_size` (a size in bytes). */
+  compress_mode?: 'quality' | 'target_size';
+  /** The size the visitor asked for, in bytes (target_size only). */
+  target_size_bytes?: number;
+  /** The chip that set the size (video discord|whatsapp|email, image 50kb|100kb|200kb|1mb), or `custom`. */
+  target_preset?: string;
+}
+
+export interface JobStartedProps extends CompressTargetProps {
   job_id: string;
   /** A stable hash of the option set, so popular configurations are countable. */
   options_hash?: string;
   target_format?: string;
   source_format?: string;
+  /** MM201: a vocal remover stem split's count (2, 4 or 6). */
+  stems?: 2 | 4 | 6;
+  /** MM200: transcription only, whether speaker labels were asked for. */
+  speakers?: 'on' | 'off';
 }
 
-export interface JobCompletedProps {
+export interface JobCompletedProps extends CompressTargetProps {
   job_id: string;
   /** From lib/analytics/jobTimings, never from component state. */
   duration_ms?: number;
@@ -636,13 +674,21 @@ export interface JobCompletedProps {
   output_format?: string;
   /** Accepted → processing wait on the shared GPU queue, when the API reports it. */
   queue_wait_ms?: number;
+  /** MM201: a stem split repeats the count it started with. */
+  stems?: 2 | 4 | 6;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
-export interface JobFailedProps {
+export interface JobFailedProps extends CompressTargetProps {
   job_id: string;
   duration_ms?: number;
   reason?: string;
   stage?: string;
+  /** MM201: a stem split repeats the count it started with. */
+  stems?: 2 | 4 | 6;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
 export interface ResultPreviewedProps {
@@ -1458,6 +1504,21 @@ export interface PhotoPresetsMigratedProps {
   declined: boolean;
 }
 
+/**
+ * MM220: one Photoshop open attempt (signed in; the server reads the stored composite).
+ * `bits` and `color_mode` come from the API's reading of the file header, and are left
+ * out when it did not answer them. Never a filename or a layer name.
+ */
+export type PhotoPsdOutcome = 'ok' | 'no_composite' | 'too_large' | 'decode_failed';
+export type PhotoPsdColorMode = 'bitmap' | 'gray' | 'indexed' | 'rgb' | 'cmyk' | 'multichannel' | 'duotone' | 'lab' | 'other';
+export interface PhotoPsdOpenedProps {
+  /** `layered` is reserved for MM224. */
+  mode: 'flattened';
+  outcome: PhotoPsdOutcome;
+  bits?: '1' | '8' | '16' | '32';
+  color_mode?: PhotoPsdColorMode;
+}
+
 export interface PhotoCompareUsedProps {
   mode: PhotoCompareMode;
 }
@@ -1671,6 +1732,25 @@ export interface AssistantJobConfirmedProps {
   mode: 'run' | 'open';
   quota_metric: AssistantJobQuotaMetricProp;
 }
+/** MM210: steps of a Medi build, bucketed (never step text). */
+export type AssistantBuildStepsBucket = '0' | '1' | '2-3' | '4-6' | '7-10' | '11+';
+export type AssistantBuildOutcome = 'completed' | 'step_failed' | 'stopped' | 'discarded' | 'limit' | 'error';
+export interface AssistantBuildStartedProps {
+  surface: AssistantSurfaceProp;
+  /** Steps the build will run. */
+  steps_bucket: Exclude<AssistantBuildStepsBucket, '0'>;
+  /** The plan was longer than today's edits left; the build runs up to that point. */
+  capped: boolean;
+  /** Off: each step waits for Apply. */
+  auto_apply: boolean;
+}
+export interface AssistantBuildCompletedProps {
+  surface: AssistantSurfaceProp;
+  steps_bucket: Exclude<AssistantBuildStepsBucket, '0'>;
+  /** Steps that landed. */
+  done_bucket: AssistantBuildStepsBucket;
+  outcome: AssistantBuildOutcome;
+}
 export interface AssistantLimitHitProps {
   surface: AssistantSurfaceProp;
   tier: Tier;
@@ -1826,6 +1906,26 @@ export interface GeneralFeedbackSentProps {
   entry: FeedbackEntryProp;
   general_kind: 'idea' | 'problem' | 'other';
   chars_bucket: FeedbackCharsBucketProp;
+}
+
+/** MM208: the app a connector grant belongs to (from its address, never its registered name). */
+export type ConnectorAppProp = 'claude' | 'chatgpt' | 'other';
+
+export interface ConnectorConnectedProps {
+  app: ConnectorAppProp;
+  /** How many of the three permissions were granted (1-3). */
+  permissions_count: number;
+}
+
+export interface ConnectorRevokedProps {
+  app: ConnectorAppProp;
+  entry: 'account';
+}
+
+export interface ConnectorCallProps {
+  /** The tool's fixed name (`get_project`, `add_text` today). */
+  tool: string;
+  outcome: 'ok' | 'refused' | 'error';
 }
 
 export interface ClientErrorProps {
@@ -1984,6 +2084,7 @@ export interface EventPropsMap {
   photo_preset_applied: PhotoPresetAppliedProps;
   photo_preset_saved: PhotoPresetSavedProps;
   photo_presets_migrated: PhotoPresetsMigratedProps;
+  photo_psd_opened: PhotoPsdOpenedProps;
   photo_compare_used: PhotoCompareUsedProps;
   photo_project_saved: PhotoProjectSavedProps;
   photo_export_started: PhotoExportStartedProps;
@@ -2007,6 +2108,8 @@ export interface EventPropsMap {
   assistant_auto_apply_toggled: AssistantAutoApplyToggledProps;
   assistant_job_proposed: AssistantJobProposedProps;
   assistant_job_confirmed: AssistantJobConfirmedProps;
+  assistant_build_started: AssistantBuildStartedProps;
+  assistant_build_completed: AssistantBuildCompletedProps;
   assistant_limit_hit: AssistantLimitHitProps;
 
   summary_generated: SummaryGeneratedProps;
@@ -2036,6 +2139,10 @@ export interface EventPropsMap {
   result_feedback_detailed: ResultFeedbackDetailedProps;
   general_feedback_opened: GeneralFeedbackOpenedProps;
   general_feedback_sent: GeneralFeedbackSentProps;
+
+  connector_connected: ConnectorConnectedProps;
+  connector_revoked: ConnectorRevokedProps;
+  connector_call: ConnectorCallProps;
 
   client_error: ClientErrorProps;
   web_vital: WebVitalProps;

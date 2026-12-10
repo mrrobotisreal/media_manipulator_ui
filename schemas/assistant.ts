@@ -94,6 +94,8 @@ export const AssistantCapabilitiesSchema = z.union([
     frames: z.boolean(),
     maxFrameBytes: z.number(),
     maxMessageChars: z.number(),
+    // MM210: edits "Plan my edit" and each step of "Build it" spend (the API's config; absent on an older API).
+    costs: z.object({ plan: z.number().int().min(0), buildStep: z.number().int().min(0) }).optional(),
     spendCapReached: z.boolean(),
     // MM113: the build's content hash (persona + capsules + knowledge + op schemas), shown in the panel's info menu.
     promptVersion: z.string().optional(),

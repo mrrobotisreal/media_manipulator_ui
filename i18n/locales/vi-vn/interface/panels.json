@@ -6,6 +6,7 @@
     "outputFormat": "Định dạng đầu ra:",
     "language": "Ngôn ngữ: {{language}}",
     "duration": "Thời lượng: {{duration}}",
+    "speakers": "Người nói: {{total}}",
     "noAudioStream": "Không có luồng âm thanh",
     "noSpeech": "Không có lời nói nhận diện được",
     "nothingToTranscribe": "Không có gì để chép lời",
@@ -1454,6 +1455,8 @@
       "recent": "Dự án của bạn",
       "signInFormat": "Đăng nhập để chỉnh sửa định dạng này.",
       "decodeFailed": "Không thể mở ảnh này.",
+      "psdNote": "Tệp Photoshop (PSD, PSB) được mở thành một ảnh đã gộp phẳng. Các lớp, văn bản và hiệu ứng được gộp đúng như lần lưu cuối cùng trong Photoshop.",
+      "psdNoComposite": "Tệp Photoshop này được lưu mà không có bản xem trước đã gộp phẳng. Hãy mở tệp trong Photoshop, bật “Tối đa hóa khả năng tương thích”, lưu lại rồi thử lại.",
       "fromFailed": "Không thể tải kết quả.",
       "replace": {
         "title": "Thay ảnh đã lưu trong trình duyệt này?",
@@ -2134,6 +2137,36 @@
         "premium": "Xuất ảnh trên {{mp}} MP được bao gồm trong Premium.",
         "pro": "Xuất ảnh trên {{mp}} MP được bao gồm trong Pro."
       }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Nén theo",
+    "modes": {
+      "quality": "Chất lượng",
+      "target": "Dung lượng mục tiêu"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "Email"
+    },
+    "video": {
+      "label": "Giữ tệp không lớn hơn",
+      "chipsLabel": "Giới hạn dung lượng ở những nơi hay gửi video",
+      "empty": "Nhập dung lượng, hoặc chọn nơi bạn sẽ gửi video.",
+      "hint": "Kết quả sẽ là {{target}} hoặc nhỏ hơn. Chúng tôi tự chọn bitrate, và cả độ phân giải nếu dung lượng đòi hỏi.",
+      "alreadyUnder": "Tệp này nặng {{size}}, đã dưới {{target}}. Không có gì để nén: hãy gửi nguyên như vậy hoặc chọn dung lượng nhỏ hơn.",
+      "tooSmall": "Video này không thể nhỏ đến vậy. Mức nhỏ nhất có thể là khoảng {{size}}, hoặc hãy cắt bớt video trước.",
+      "useSmallest": "Dùng {{size}}",
+      "note": "Hai lượt xử lý video: lượt đầu đo video, lượt sau phân bổ dung lượng bạn đặt. Mất khoảng gấp đôi thời gian so với nén theo chất lượng."
+    },
+    "image": {
+      "label": "Giữ ảnh không lớn hơn",
+      "chipsLabel": "Giới hạn dung lượng ảnh thường gặp",
+      "empty": "Nhập dung lượng theo KB hoặc chọn một mức. Để trống để dùng giá trị chất lượng.",
+      "hint": "Kết quả sẽ là {{target}} hoặc nhỏ hơn. Trước tiên chúng tôi thử các mức chất lượng, rồi thu nhỏ kích thước nếu vẫn chưa đủ.",
+      "alreadyUnder": "Ảnh này nặng {{size}}, đã dưới {{target}}. Không có gì để nén: hãy chọn dung lượng nhỏ hơn.",
+      "formatOnly": "Dung lượng mục tiêu dùng được với JPG hoặc WebP. PNG là định dạng không mất dữ liệu, nên hãy chọn đầu ra JPG hoặc WebP để nhắm tới một dung lượng.",
+      "qualityByTarget": "Được đặt theo dung lượng mục tiêu."
     }
   }
 }

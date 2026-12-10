@@ -49,8 +49,10 @@ import {
 } from '@/components/tools/panel-chrome';
 import { DeepLinkContext, useDeepLinkOptions } from '@/lib/assistant/toolOptions/useDeepLink';
 import type { OptionValues } from '@/lib/assistant/toolOptions/codec';
+import type { CompressTargetProps } from '@/lib/analytics/events';
 import { isVocalStemJob } from '@/lib/results/mp3Download';
 import { isStemFormatChoice, isStemOperation, stemOutputFormat, type StemFormatChoice } from '@/lib/audio/stemFormat';
+import { SPLIT_STEMS_OPERATION, stemsZipName } from '@/lib/audio/stems';
 
 /**
  * Shared loading state for the code-split forms below. Module scope, not
@@ -241,6 +243,8 @@ export type EmbeddedAIImageOperation =
 export interface ImageFormPresets {
   defaultOutputFormat?: EmbeddedImageFormat;
   lockedOutputFormat?: EmbeddedImageFormat;
+  /** MM218: the only formats the format select offers (the background remover's PNG, WebP, JPG). */
+  allowedOutputFormats?: EmbeddedImageFormat[];
   defaultAIImageOperation?: EmbeddedAIImageOperation;
   lockedAIImageOperation?: boolean;
   defaultQuality?: number;
@@ -256,6 +260,8 @@ export interface ImageFormPresets {
   defaultFilter?: string;
   /** MM116a: validated `?o=` deep-link options (lib/assistant/toolOptions), win over the defaults. */
   options?: OptionValues;
+  /** MM185: the compress-image page offers a target size in KB (JPG and WebP). */
+  targetSize?: boolean;
 }
 
 /** Output containers/codecs the embedded video converter understands. Mirrors
@@ -313,6 +319,8 @@ export interface AudioFormPresets {
   defaultFormat?: string;
   /** MM81: vocal stems' "Output format" choice; absent = "Same as input" (`auto`). */
   stemFormat?: StemFormatChoice;
+  /** MM201: the vocal remover's remove / isolate / split modes instead of a fixed operation. */
+  vocalModes?: boolean;
   /** Lock the output format select (the WAV/FLAC/OGG pages). */
   lockedFormat?: string;
   /** Open and highlight one effect section (`embed.preset` kind 'audio_effect'). */
@@ -457,6 +465,8 @@ interface EmbeddedToolPanelProps {
    * format select to this value and still submits it.
    */
   lockedOutputFormat?: string;
+  /** Image tasks: the only output formats the format select offers (MM218). */
+  allowedOutputFormats?: EmbeddedImageFormat[];
   /** Default AI image operation to preselect (image tasks only). */
   defaultAIImageOperation?: EmbeddedAIImageOperation;
   /** Lock the AI image operation select so it can't be changed (image tasks). */
@@ -567,6 +577,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
   defaultOutputFormat,
   lockedInputFormat,
   lockedOutputFormat,
+  allowedOutputFormats,
   defaultAIImageOperation,
   lockedAIImageOperation = false,
   defaultQuality,
@@ -707,7 +718,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     if (file) onFileChosen(file);
   }, []);
 
-  const handleConvert = (data: ConversionFormData) => {
+  const handleConvert = (data: ConversionFormData, compress?: CompressTargetProps) => {
     if (!selectedFile) return;
     setConversionOptions(data);
     setConversionJob(null);
@@ -716,7 +727,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     // the clock that produces a real duration. Emitting a "conversion started" event at the
     // click, as the old code did, counted submissions that the server rejected as
     // conversions and made the funnel's success rate look worse than it was.
-    convertMutate({ file: selectedFile, options: data });
+    convertMutate({ file: selectedFile, options: data, compress });
   };
 
   // EXIF page: "Strip everything" in the inspector. Same container as the input (HEIC/TIFF/BMP
@@ -754,6 +765,8 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     }
     // MM81: a vocal stem asked for `auto`; name it by what the API resolved (or will).
     const aiOp = (conversionOptions as { ai?: { operation?: string } }).ai?.operation;
+    // MM201: a stem split is one ZIP, named like the API names it.
+    if (aiOp === SPLIT_STEMS_OPERATION) return stemsZipName(originalName);
     if (isStemOperation(aiOp)) {
       return `${nameWithoutExt}.${stemOutputFormat(conversionOptions.format, originalName, selectedFile.type, conversionJob?.options)}`;
     }
@@ -879,6 +892,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
   const imagePresets: ImageFormPresets = {
     defaultOutputFormat: isImageFormat(defaultOutputFormat) ? defaultOutputFormat : undefined,
     lockedOutputFormat: isImageFormat(lockedOutputFormat) ? lockedOutputFormat : undefined,
+    allowedOutputFormats: allowedOutputFormats?.filter(isImageFormat),
     defaultAIImageOperation,
     lockedAIImageOperation,
     defaultQuality,
@@ -890,6 +904,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     effect: preset?.kind === 'image_effect' ? preset.effect : undefined,
     defaultFilter: preset?.kind === 'image_effect' ? preset.filter : undefined,
     options: deepLink,
+    targetSize: defaultTask === 'compress_image',
   };
 
   const pdfPresets: PdfFormPresets = {
@@ -924,6 +939,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
       ? {
           aiOperation: preset.aiOperation,
           hideOperationSelect: preset.hideOperationSelect,
+          vocalModes: preset.vocalModes,
           // MM81: a vocal page's `format` is the stem choice ('auto' = same as input).
           ...(isStemOperation(preset.aiOperation)
             ? { stemFormat: isStemFormatChoice(preset.format) ? preset.format : undefined }

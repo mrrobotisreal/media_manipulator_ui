@@ -19,10 +19,19 @@
  * a terminal state cannot leak.
  */
 
+import type { CompressTargetProps } from './events';
+
 export interface JobTiming {
+  /** MM200: whether a transcription asked for speaker labels, repeated on its terminal event. */
+  speakers?: 'on' | 'off';
   startedAt: number;
   toolSlug: string | null;
   mediaKind?: string;
+  /**
+   * MM185: how a compression was asked for (`compress_mode`, `target_size_bytes`,
+   * `target_preset`), repeated on the job's terminal event so `output_bytes` reads against it.
+   */
+  compress?: CompressTargetProps;
 }
 
 /** An hour is comfortably longer than the slowest job (AI video restoration) and short
@@ -32,10 +41,10 @@ const MAX_AGE_MS = 60 * 60 * 1000;
 const timings = new Map<string, JobTiming>();
 
 /** Record the start of a job. */
-export function markJobStarted(jobId: string, toolSlug: string | null, mediaKind?: string): void {
+export function markJobStarted(jobId: string, toolSlug: string | null, mediaKind?: string, compress?: CompressTargetProps): void {
   if (!jobId) return;
   sweep();
-  timings.set(jobId, { startedAt: Date.now(), toolSlug, mediaKind });
+  timings.set(jobId, { startedAt: Date.now(), toolSlug, mediaKind, ...(compress ? { compress } : {}) });
 }
 
 /**
@@ -75,6 +84,16 @@ export function takeJobDuration(jobId: string): number | undefined {
 /** The tool slug a job was started under, without consuming it. */
 export function peekJobToolSlug(jobId: string): string | null | undefined {
   return timings.get(jobId)?.toolSlug;
+}
+
+/**
+ * MM200: note that a started transcription did (`on`) or did not (`off`) ask for speaker labels,
+ * so job_completed / job_failed carry the same `speakers` as its job_started. Call it right after
+ * markJobStarted; a job that was never marked is ignored.
+ */
+export function markJobSpeakers(jobId: string, speakers: 'on' | 'off'): void {
+  const timing = timings.get(jobId);
+  if (timing) timing.speakers = speakers;
 }
 
 export function forgetJob(jobId: string): void {

@@ -7,6 +7,13 @@
  *        → after `done {awaiting}` → editResult {applied, errors?, frameAfter?} (not charged)
  *        → the model confirms in a sentence or refines once (another single undo entry).
  *
+ * MM210 "Build it" (editors with `adapter.builds`): a plan's steps run one after another, each a
+ * message carrying `buildStep {index,total}` with a fresh digest, each ONE edit (one undo entry;
+ * the API takes apply_edits away on the step's verify round). The build stops at the first step
+ * that lands no edit (refused, discarded, answered with words only), at a stop, a limit or an
+ * error, or when the user sends their own message. "Undo the whole build" walks the history back
+ * to the state before the first step while the build's edits are still the newest steps.
+ *
  * Frames: attached to a new message only when the adapter asks for it, the user left "Let Medi
  * see the preview" on, and the one-time disclosure is shown (sending a message with the notice
  * on screen acknowledges it); `frameAfter` on the verify loop under the same rule. Frames live in
@@ -17,7 +24,8 @@ import * as React from 'react';
 
 import { EVENTS } from '@/lib/analytics/events';
 import type { AssistantActionKindProp, AssistantSurfaceProp, Tier } from '@/lib/analytics/events';
-import { undoBucket } from '@/lib/assistant/analytics';
+import { buildStepsBucket, undoBucket } from '@/lib/assistant/analytics';
+import type { AssistantBuildOutcome, AssistantBuildStepsBucket } from '@/lib/analytics/events';
 import { blobToBase64 } from '@/lib/assistant/frame';
 import { metricsForBody, metricsFromBlob } from '@/lib/assistant/metrics';
 import { useAssistantStream, type AssistantTrack } from '@/lib/assistant/useAssistantStream';
@@ -55,6 +63,36 @@ export interface StagedEdit {
 export interface RejectedEdit {
   callId: string;
   errors: string[];
+}
+
+/** MM210: the most steps one build runs (the API's `MaxBuildSteps`). */
+export const MAX_BUILD_STEPS = 20;
+
+export type BuildStatus = 'running' | AssistantBuildOutcome;
+
+/** MM210: what the panel shows of a build. `current` is the 1-based step running (or where it ended). */
+export interface BuildView {
+  total: number;
+  current: number;
+  done: number;
+  status: BuildStatus;
+  capped: boolean;
+  undone: boolean;
+  /** The last answer of a finished build (its card sits under it). */
+  endKey: string | null;
+}
+
+interface BuildRun {
+  messages: string[];
+  index: number;
+  phase: 'sending' | 'waiting' | 'over';
+  sentCount: number;
+  landed: boolean;
+  discarded: boolean;
+  tokens: CopilotEditToken[];
+  callIds: string[];
+  appliedAt: number[];
+  capped: boolean;
 }
 
 interface PendingResult {
@@ -108,6 +146,9 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
     stagedRef.current = staged;
   }, [staged]);
 
+  const buildRef = React.useRef<BuildRun | null>(null);
+  const [build, setBuild] = React.useState<BuildView | null>(null);
+
   /** Apply `ev` to the document now (one undo entry) and queue the editResult. */
   const applyNow = React.useCallback(
     (ev: AssistantEditsEvent): boolean => {
@@ -118,6 +159,15 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
         const round = (Math.min(2, roundsThisTurn.current) as 1 | 2);
         track(EVENTS.ASSISTANT_EDITS_APPLIED, { surface, op_count: Math.min(res.opCount, 99), op_kinds: res.opKinds.slice(0, 8).join(','), round });
         noteKeptCandidate(ev.callId, surface, track);
+        const run = buildRef.current;
+        // (`sending` too: a fast stream can deliver the step's edit before `send` resolves.)
+        if (run && run.phase !== 'over' && !run.landed) {
+          run.landed = true;
+          run.tokens.push(res.token);
+          run.callIds.push(ev.callId);
+          run.appliedAt.push(now());
+          setBuild((b) => (b ? { ...b, done: run.tokens.length } : b));
+        }
         setApplied((l) => [...l, { callId: ev.callId, summary: ev.summary, token: res.token, changes: res.changes, ...(ev.reason ? { reason: ev.reason } : {}), ...(res.lines ? { lines: res.lines } : {}), appliedAt: now(), undone: false }]);
         pending.current = { callId: ev.callId, applied: true, visual: a.isVisual ? a.isVisual(ev.ops) : true };
       } else {
@@ -153,6 +203,10 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
   );
 
   const chat = useAssistantStream({ surface: adapter.surface, locale, onEdits, track, deps });
+  const messagesRef = React.useRef(chat.messages);
+  React.useEffect(() => {
+    messagesRef.current = chat.messages;
+  }, [chat.messages]);
   const lastAssistant = [...chat.messages].reverse().find((m) => m.role === 'assistant');
 
   // A limit refusal shows the panel's limit card (until the next message) and is reported once.
@@ -193,13 +247,19 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
       if (!alive) return;
       const metricsBefore = metricsAfter ? lastMetrics.current : undefined;
       if (metricsAfter) lastMetrics.current = metricsAfter;
-      chat.continueEdit({
-        callId: p.callId,
-        applied: p.applied,
-        ...(p.errors?.length ? { errors: p.errors } : {}),
-        ...(frameAfter ? { frameAfter } : {}),
-        ...(metricsBefore && metricsAfter ? { metricsBefore, metricsAfter } : metricsAfter ? { metricsAfter } : {}),
-      });
+      const run = buildRef.current;
+      chat.continueEdit(
+        {
+          callId: p.callId,
+          applied: p.applied,
+          ...(p.errors?.length ? { errors: p.errors } : {}),
+          ...(frameAfter ? { frameAfter } : {}),
+          ...(metricsBefore && metricsAfter ? { metricsBefore, metricsAfter } : metricsAfter ? { metricsAfter } : {}),
+        },
+        'copilot',
+        // A build step's verify round only confirms (the API offers no second edit).
+        run && run.phase !== 'over' ? { index: run.index + 1, total: run.messages.length } : undefined,
+      );
     })();
     return () => {
       alive = false;
@@ -225,6 +285,7 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
       if (!st) return;
       track(EVENTS.ASSISTANT_EDITS_STAGED_DECISION, { surface, decision: 'discarded', op_count: Math.min(st.opCount, 99) });
       setStaged((l) => l.map((x) => (x.callId === callId ? { ...x, state: 'discarded' as const } : x)));
+      if (buildRef.current && buildRef.current.phase !== 'over') buildRef.current.discarded = true;
       pending.current = { callId, applied: false, errors: ['user discarded'], visual: false };
       setTick((n) => n + 1);
     },
@@ -240,9 +301,30 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
     [surface, track],
   );
 
+  const finishBuild = React.useCallback(
+    (outcome: AssistantBuildOutcome, endKey: string | null) => {
+      const run = buildRef.current;
+      if (!run || run.phase === 'over') return;
+      run.phase = 'over';
+      const done = run.tokens.length;
+      track(EVENTS.ASSISTANT_BUILD_COMPLETED, {
+        surface,
+        steps_bucket: buildStepsBucket(run.messages.length) as Exclude<AssistantBuildStepsBucket, '0'>,
+        done_bucket: buildStepsBucket(done),
+        outcome,
+      });
+      // Stopped by the user's own message: the card stays under the step's last answer.
+      const key = endKey ?? [...messagesRef.current].reverse().find((m) => m.role === 'assistant')?.key ?? null;
+      setBuild((b) => (b ? { ...b, status: outcome, done, current: Math.min(run.index + 1, run.messages.length), endKey: key } : b));
+    },
+    [surface, track],
+  );
+
   const send = React.useCallback(
-    async (text: string, opts: { plan?: boolean } = {}): Promise<boolean> => {
+    async (text: string, opts: { plan?: boolean; buildStep?: { index: number; total: number } } = {}): Promise<boolean> => {
       if (!text.trim() || chat.streaming) return false;
+      // The user's own message ends a running build where it is.
+      if (!opts.buildStep && buildRef.current && buildRef.current.phase !== 'over') finishBuild('stopped', null);
       const a = adapterRef.current;
       roundsThisTurn.current = 0;
       setStaged((l) => l.filter((x) => x.state === 'discarded'));
@@ -269,14 +351,96 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
       const pid = a.projectId();
       const ok = chat.send(text, {
         plan: !!opts.plan,
+        ...(opts.buildStep ? { buildStep: opts.buildStep } : {}),
         context: { digest: a.digest(), ...(pid ? { projectId: pid } : {}), ...(metrics ? { metrics } : {}) },
         ...(frame ? { frame } : {}),
       });
       setTick((n) => n + 1);
       return ok;
     },
-    [chat],
+    [chat, finishBuild],
   );
+  const sendRef = React.useRef(send);
+  React.useEffect(() => {
+    sendRef.current = send;
+  }, [send]);
+
+  /** Send step `run.index` of the build (a fresh digest and frame, like any message). */
+  const sendStep = React.useCallback(
+    (run: BuildRun) => {
+      run.phase = 'sending';
+      run.landed = false;
+      run.discarded = false;
+      run.sentCount = messagesRef.current.length;
+      setBuild((b) => (b ? { ...b, current: run.index + 1 } : b));
+      void sendRef.current(run.messages[run.index], { buildStep: { index: run.index + 1, total: run.messages.length } }).then((ok) => {
+        if (buildRef.current !== run || run.phase !== 'sending') return;
+        if (!ok) return finishBuild('stopped', null);
+        run.phase = 'waiting';
+        setTick((n) => n + 1);
+      });
+    },
+    [finishBuild],
+  );
+
+  /**
+   * MM210 "Build it": run `stepMessages` (the plan's steps, already worded as messages) one by one.
+   * `capped`: the plan was longer and the build runs only what today's edits allow.
+   */
+  const startBuild = React.useCallback(
+    (stepMessages: string[], opts: { capped?: boolean } = {}): boolean => {
+      const a = adapterRef.current;
+      const msgs = stepMessages.filter((m) => m.trim()).slice(0, MAX_BUILD_STEPS);
+      if (!a.builds || !msgs.length || chat.streaming || (buildRef.current && buildRef.current.phase !== 'over')) return false;
+      const run: BuildRun = { messages: msgs, index: 0, phase: 'sending', sentCount: 0, landed: false, discarded: false, tokens: [], callIds: [], appliedAt: [], capped: !!opts.capped || stepMessages.length > msgs.length };
+      buildRef.current = run;
+      setBuild({ total: msgs.length, current: 1, done: 0, status: 'running', capped: run.capped, undone: false, endKey: null });
+      track(EVENTS.ASSISTANT_BUILD_STARTED, {
+        surface,
+        steps_bucket: buildStepsBucket(msgs.length) as Exclude<AssistantBuildStepsBucket, '0'>,
+        capped: run.capped,
+        auto_apply: autoApplyRef.current,
+      });
+      sendStep(run);
+      return true;
+    },
+    [chat.streaming, sendStep, surface, track],
+  );
+
+  // A step's turn is over (its verify round included): next step, or the build ends here.
+  const turnSettled = !chat.streaming && !!lastAssistant && lastAssistant.status !== 'streaming' && !(lastAssistant.status === 'complete' && lastAssistant.awaiting);
+  React.useEffect(() => {
+    const run = buildRef.current;
+    if (!run || run.phase !== 'waiting' || !turnSettled || !lastAssistant) return;
+    if (chat.messages.length <= run.sentCount || chat.messages.indexOf(lastAssistant) < run.sentCount) return;
+    if (pending.current || stagedRef.current.some((x) => x.state === 'pending')) return;
+    if (lastAssistant.status === 'stopped') return finishBuild('stopped', lastAssistant.key);
+    if (lastAssistant.status === 'error') return finishBuild(lastAssistant.errorCode === 'limit' ? 'limit' : 'error', lastAssistant.key);
+    if (!run.landed) return finishBuild(run.discarded ? 'discarded' : 'step_failed', lastAssistant.key);
+    if (run.index + 1 >= run.messages.length) return finishBuild('completed', lastAssistant.key);
+    run.index += 1;
+    sendStep(run);
+  }, [turnSettled, lastAssistant, chat.messages, finishBuild, sendStep, tick]);
+
+  /** Whether "Undo the whole build" can act now (the build's edits are still the newest steps). */
+  const canUndoBuild = (): boolean => {
+    const run = buildRef.current;
+    const a = adapterRef.current;
+    return !!run && run.phase === 'over' && !build?.undone && run.tokens.length > 0 && !!a.canUndoChain?.(run.tokens);
+  };
+  const undoBuild = React.useCallback((): boolean => {
+    const run = buildRef.current;
+    const a = adapterRef.current;
+    if (!run || run.phase !== 'over' || !run.tokens.length || !a.undoChain?.(run.tokens)) return false;
+    const ids = new Set(run.callIds);
+    run.callIds.forEach((id, i) => {
+      track(EVENTS.ASSISTANT_EDITS_UNDONE, { surface, within_seconds_bucket: undoBucket(now() - run.appliedAt[i]) });
+      noteUndone(id);
+    });
+    setApplied((l) => l.map((x) => (ids.has(x.callId) ? { ...x, undone: true } : x)));
+    setBuild((b) => (b ? { ...b, undone: true } : b));
+    return true;
+  }, [surface, track, now]);
 
   const undo = React.useCallback(
     (edit: AppliedEdit): boolean => {
@@ -309,12 +473,15 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
     setNotice(false);
   }, []);
   const reset = React.useCallback(() => {
+    if (buildRef.current && buildRef.current.phase !== 'over') finishBuild('stopped', null);
+    buildRef.current = null;
+    setBuild(null);
     chat.reset();
     pending.current = null;
     setApplied([]);
     setRejected([]);
     setStaged([]);
-  }, [chat]);
+  }, [chat, finishBuild]);
 
   return {
     messages: chat.messages,
@@ -331,6 +498,10 @@ export function useCopilot({ adapter, locale, track, tier, deps, now = Date.now,
     discardStaged,
     undo,
     canUndo: (e: AppliedEdit) => !e.undone && adapterRef.current.canUndo(e.token),
+    build,
+    startBuild,
+    undoBuild,
+    canUndoBuild,
     runAction,
     preview,
     setPreview,

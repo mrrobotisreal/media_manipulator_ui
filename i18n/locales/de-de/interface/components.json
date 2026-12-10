@@ -299,7 +299,8 @@
       "sizes": "{{before}} auf {{after}}",
       "smaller": "{{before}} auf {{after}}, {{percent}} kleiner",
       "larger": "{{before}} auf {{after}}, größer als das Original",
-      "lowerQuality": "Wähle eine niedrigere Qualität, um eine kleinere Datei zu bekommen."
+      "lowerQuality": "Wähle eine niedrigere Qualität, um eine kleinere Datei zu bekommen.",
+      "target": "Ziel {{target}}, Ergebnis {{after}}"
     },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
@@ -411,7 +412,19 @@
       "next": "Next",
       "tooLarge": "Too large to preview in the browser.",
       "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive.",
+      "stemsSummary_one": "{{count}} Stem",
+      "stemsSummary_other": "{{count}} Stems",
+      "stemNames": {
+        "vocals": "Gesang",
+        "instrumental": "Instrumental",
+        "drums": "Drums",
+        "bass": "Bass",
+        "guitar": "Gitarre",
+        "piano": "Klavier",
+        "other": "Sonstiges"
+      },
+      "stemsNote": "Jeder Stem lässt sich hier vor dem Download abspielen. „Herunterladen“ speichert die ganze ZIP; die Schaltfläche in einer Zeile speichert nur diesen Stem."
     },
     "pdf": {
       "title": "PDF preview",
@@ -550,7 +563,7 @@
       "refresh": "Meinen Tarif aktualisieren",
       "confirmedPro": {
         "title": "Willkommen bei Pro",
-        "body": "Deine Zahlung war erfolgreich und dein Tarif ist jetzt Pro: die höchsten Tageslimits und das größte Motion-Kontingent, sobald der Motion-Editor ausgerollt wird."
+        "body": "Deine Zahlung war erfolgreich und dein Tarif ist jetzt Pro: die höchsten Tageslimits und das größte tägliche Motion-Kontingent. Motion, der SVG-Animationseditor, ist in der Beta und für alle offen; wie viele Exporte jeder Tarif pro Tag enthält, steht in der Tabelle auf der Preisseite."
       }
     },
     "offer": {

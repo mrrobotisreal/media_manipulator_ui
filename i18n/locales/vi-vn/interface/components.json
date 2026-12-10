@@ -297,7 +297,8 @@
       "sizes": "Từ {{before}} thành {{after}}",
       "smaller": "Từ {{before}} xuống {{after}}, nhỏ hơn {{percent}}",
       "larger": "Từ {{before}} lên {{after}}, lớn hơn bản gốc",
-      "lowerQuality": "Hãy thử chất lượng thấp hơn để có tệp nhỏ hơn."
+      "lowerQuality": "Hãy thử chất lượng thấp hơn để có tệp nhỏ hơn.",
+      "target": "Mục tiêu {{target}}, kết quả {{after}}"
     },
     "keepsUntil": "Lưu đến",
     "loading": "Đang tải bản xem trước…",
@@ -408,7 +409,18 @@
       "next": "Sau",
       "tooLarge": "Quá lớn để xem trước trong trình duyệt.",
       "unreadable": "Không đọc được tệp nén này trong trình duyệt.",
-      "noSingleEntry": "Không thể tải từng tệp riêng lẻ từ máy chủ, hãy tải xuống toàn bộ tệp nén."
+      "noSingleEntry": "Không thể tải từng tệp riêng lẻ từ máy chủ, hãy tải xuống toàn bộ tệp nén.",
+      "stemsSummary_other": "{{count}} stem",
+      "stemNames": {
+        "vocals": "Giọng hát",
+        "instrumental": "Nhạc nền",
+        "drums": "Trống",
+        "bass": "Bass",
+        "guitar": "Guitar",
+        "piano": "Piano",
+        "other": "Khác"
+      },
+      "stemsNote": "Có thể nghe từng stem tại đây trước khi tải xuống. Tải xuống lưu toàn bộ ZIP; nút ở mỗi hàng chỉ lưu stem đó."
     },
     "pdf": {
       "title": "Xem trước PDF",
@@ -547,7 +559,7 @@
       "refresh": "Làm mới gói của tôi",
       "confirmedPro": {
         "title": "Chào mừng đến với Pro",
-        "body": "Thanh toán của bạn đã thành công và gói của bạn hiện là Pro: giới hạn hằng ngày cao nhất, và hạn mức Motion lớn nhất khi trình biên tập Motion ra mắt."
+        "body": "Thanh toán của bạn đã thành công và gói của bạn hiện là Pro: giới hạn hằng ngày cao nhất và hạn mức Motion hằng ngày lớn nhất. Motion, trình biên tập hoạt ảnh SVG, đang ở giai đoạn beta và mở cho mọi người; số lượt xuất mỗi ngày của từng gói có trong bảng trên trang giá."
       }
     },
     "offer": {

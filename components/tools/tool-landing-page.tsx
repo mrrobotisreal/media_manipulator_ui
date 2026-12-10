@@ -16,6 +16,7 @@ import { getServerT } from '@/lib/i18n/server';
 import { getToolPanelShellLabels } from '@/components/tools/tool-panel-shell-labels';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 import { alternativePath, alternativesForTool } from '@/content/alternatives';
+import { SizePresetLink } from '@/components/tools/size-preset-link';
 
 /**
  * Server-rendered tool landing page. All marketing/SEO copy (intro, formats,
@@ -110,16 +111,22 @@ export default function ToolLandingPage({
           </nav>
 
           {/* H1 + tagline + intro */}
-          <header className="mb-6" data-section="tool-header">
+          <header className="md:mb-6" data-section="tool-header">
             <h1 className="text-3xl md:text-4xl font-bold text-card-foreground leading-tight">
               {tool.h1}
               {titleBadge}
             </h1>
             <p className="text-lg text-muted-foreground mt-3 max-w-3xl">{tool.tagline}</p>
           </header>
-          <p className="text-base text-card-foreground mb-2">{tool.intro}</p>
+          {/* MM179: tool first on a phone. Below `md` this wrapper is a flex column and the
+              intro (with any guide after it) takes `order-1`, so the panel comes straight
+              after the tagline and the intro follows it. One copy of the intro, in the
+              server HTML, visible at every width; from `md` up the wrapper is a block and
+              the order is the desktop one, unchanged. */}
+          <div className="flex flex-col md:block" data-testid="tool-first">
+          <p className="order-1 text-base text-card-foreground md:mb-2">{tool.intro}</p>
 
-          {beforeIntroExtra}
+          {beforeIntroExtra ? <div className="order-1">{beforeIntroExtra}</div> : null}
 
           {/* Interactive tool panel (client island, ssr:false). A custom panel
               (e.g. the Content Studio editor) overrides the generic converter.
@@ -134,7 +141,10 @@ export default function ToolLandingPage({
           {/* MM151: the review composer's "Used: …" chip names this page's tool. */}
           <ReviewToolProvider tool={tool.aliasOf ?? tool.slug} name={aliasPrimary?.name ?? tool.name}>
           {/* MM170: a custom panel (an editor launcher) gets the tool-panel region the generic panel's ToolPanelSection carries. */}
-          {panel ? <div data-section="tool-panel">{panel}</div> : (
+          {/* MM179: below md the panel follows the tagline and the intro follows the panel.
+              The generic panel brings its own my-8; a custom one keeps the 8px it had under
+              the intro (the intro's mb-2) above it, and gets my-8's gap below (desktop unchanged). */}
+          {panel ? <div data-section="tool-panel" className="max-md:mt-2 max-md:mb-8">{panel}</div> : (
           <EmbeddedToolPanelClient
             // THE tool funnel dimension. Passed explicitly from the same toolPages.ts
             // record that renders this page — never derived from the URL, which breaks for
@@ -146,6 +156,7 @@ export default function ToolLandingPage({
             defaultOutputFormat={tool.embed.defaultOutputFormat}
             lockedInputFormat={tool.embed.lockedInputFormat}
             lockedOutputFormat={tool.embed.lockedOutputFormat}
+            allowedOutputFormats={tool.embed.allowedOutputFormats}
             allowedInputFormats={tool.embed.allowedInputFormats}
             acceptOverride={tool.embed.acceptOverride}
             defaultAIImageOperation={tool.embed.defaultAIImageOperation}
@@ -182,6 +193,7 @@ export default function ToolLandingPage({
           )}
           </ReviewToolProvider>
           </ToolAnalyticsBoundary>
+          </div>
 
           <RecentStrip toolSlug={tool.slug} className="mt-6 w-full" section="tool-recent" />
 
@@ -322,6 +334,28 @@ export default function ToolLandingPage({
                     <h3 className="font-medium text-card-foreground">{example.title}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{example.body}</p>
                   </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* MM185: one section per size preset, each with its own anchor (#discord, #whatsapp,
+              #email); the panel's chip and the anchor select each other. */}
+          {tool.sizePresets && tool.sizePresets.length > 0 && (
+            <section className="mt-12" aria-label={t('toolLandingPage.sizePresetsHeading')} data-section="tool-size-presets">
+              <SectionHeading>{t('toolLandingPage.sizePresetsHeading')}</SectionHeading>
+              <div className="grid gap-3 md:grid-cols-3">
+                {tool.sizePresets.map((preset) => (
+                  <section
+                    key={preset.id}
+                    id={preset.id}
+                    className="scroll-mt-24 rounded-md border border-edge bg-surface-2/40 p-4 target:border-primary"
+                    data-testid={`size-preset-${preset.id}`}
+                  >
+                    <h3 className="font-medium text-card-foreground">{preset.heading}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{preset.body}</p>
+                    <SizePresetLink id={preset.id}>{t('toolLandingPage.sizePresetUse')}</SizePresetLink>
+                  </section>
                 ))}
               </div>
             </section>

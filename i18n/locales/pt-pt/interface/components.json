@@ -299,7 +299,8 @@
       "sizes": "De {{before}} para {{after}}",
       "smaller": "De {{before}} para {{after}}, {{percent}} mais pequeno",
       "larger": "De {{before}} para {{after}}, maior do que o original",
-      "lowerQuality": "Experimente uma qualidade mais baixa para obter um ficheiro mais pequeno."
+      "lowerQuality": "Experimente uma qualidade mais baixa para obter um ficheiro mais pequeno.",
+      "target": "Alvo {{target}}, resultado {{after}}"
     },
     "keepsUntil": "Guardado até",
     "loading": "A carregar pré-visualização…",
@@ -411,7 +412,19 @@
       "next": "Seguinte",
       "tooLarge": "Demasiado grande para pré-visualizar no navegador.",
       "unreadable": "Não foi possível ler este arquivo no navegador.",
-      "noSingleEntry": "Não é possível transferir ficheiros individuais do servidor, por isso transfira o arquivo completo."
+      "noSingleEntry": "Não é possível transferir ficheiros individuais do servidor, por isso transfira o arquivo completo.",
+      "stemsSummary_one": "{{count}} faixa",
+      "stemsSummary_other": "{{count}} faixas",
+      "stemNames": {
+        "vocals": "Voz",
+        "instrumental": "Instrumental",
+        "drums": "Bateria",
+        "bass": "Baixo",
+        "guitar": "Guitarra",
+        "piano": "Piano",
+        "other": "Outros"
+      },
+      "stemsNote": "Cada faixa pode ser ouvida aqui antes da transferência. Transferir guarda o ZIP completo; o botão de cada linha guarda só essa faixa."
     },
     "pdf": {
       "title": "Pré-visualização do PDF",
@@ -550,7 +563,7 @@
       "refresh": "Atualizar o meu plano",
       "confirmedPro": {
         "title": "Bem-vindo ao Pro",
-        "body": "O seu pagamento foi concluído e o seu plano é agora Pro: os limites diários mais altos e a maior quota do Motion à medida que o editor Motion é lançado."
+        "body": "O seu pagamento foi concluído e o seu plano é agora Pro: os limites diários mais altos e a maior quota diária do Motion. O Motion, o editor de animação SVG, está em beta e aberto a todos; as exportações diárias de cada plano estão na tabela da página de preços."
       }
     },
     "offer": {

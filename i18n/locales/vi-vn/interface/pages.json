@@ -262,7 +262,7 @@
         "title": "Công cụ hình ảnh AI",
         "items": [
           "<strong>Làm mờ / Pixel hóa / Hộp đen khuôn mặt</strong> — tự động phát hiện khuôn mặt với ba kiểu bảo vệ riêng tư.",
-          "<strong>Xóa nền</strong> — xuất PNG trong suốt bằng mô hình BiRefNet, ISNet hoặc U2Net.",
+          "<strong>Xóa nền</strong> — cắt chủ thể bằng mô hình BiRefNet, ISNet hoặc U2Net, xuất PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.",
           "<strong>Nâng cấp bằng AI</strong> — Real-ESRGAN 2x hoặc 4x với mô hình tinh chỉnh cho ảnh chụp hoặc anime.",
           "<strong>Che văn bản / thông tin cá nhân</strong> — che dựa trên OCR với kiểu hộp đen, làm mờ hoặc pixel hóa.",
           "<strong>Xóa đối tượng</strong> — vẽ hình chữ nhật lên đối tượng không mong muốn và inpainting LaMa (simple-lama-inpainting) tái tạo phần nền."
@@ -288,30 +288,97 @@
       ],
       "outro": "Bản tóm tắt và đánh giá an toàn nội dung tự động chạy ngay khi bản chép lời sẵn sàng, để bạn lướt nhanh các bản ghi dài."
     },
-    "privacy": {
-      "title": "Quyền riêng tư & hiệu năng",
-      "security": {
-        "title": "Bảo mật & quyền riêng tư",
-        "items": [
-          "Mọi lượt tải lên đều dùng mã hóa HTTPS",
-          "Bạn chọn thời gian lưu tệp (24 giờ với khách)",
-          "Các công cụ AI của trình chuyển đổi chạy trên máy chủ của chính chúng tôi, nên không nhà cung cấp AI bên thứ ba nào thấy tệp của bạn (Medi, trợ lý AI, là ngoại lệ duy nhất)",
-          "Tự động quét an toàn nội dung để phát hiện tài liệu lạm dụng hoặc bất hợp pháp"
-        ],
-        "linkPrefix": "Xem",
-        "linkText": "Chính sách quyền riêng tư",
-        "linkSuffix": "của chúng tôi để biết đầy đủ chi tiết"
+    "yourFiles": {
+      "title": "Điều gì xảy ra với tệp của bạn",
+      "intro": "Mọi tệp tải lên đều đến với chúng tôi qua kết nối HTTPS được mã hóa, và có thể được bộ quét an toàn nội dung tự động của chúng tôi kiểm tra. Điều gì xảy ra tiếp theo tùy vào công cụ: một số trình chỉnh sửa làm phần lớn công việc ngay trong trình duyệt của bạn, và chỉ có Medi, trợ lý, dùng dịch vụ AI bên ngoài.",
+      "caption": "Với từng loại công cụ: tải lên những gì, công việc chạy ở đâu, còn ai nhận được gì và khi nào bị xóa.",
+      "columns": {
+        "tool": "Công cụ",
+        "uploaded": "Tải lên những gì",
+        "where": "Công việc chạy ở đâu",
+        "others": "Còn ai nhận được gì",
+        "deleted": "Khi nào bị xóa"
       },
-      "quality": {
-        "title": "Chất lượng & hiệu năng",
-        "items": [
-          "FFmpeg và ImageMagick vận hành các quy trình tiêu chuẩn",
-          "Xuất GIF động nối FFmpeg với gifsicle để tạo tệp nhỏ, tối ưu bảng màu",
-          "Tác vụ AI chạy trên GPU NVIDIA chuyên dụng",
-          "Tiến trình thời gian thực được truyền về trình duyệt của bạn",
-          "Lịch sử chuyển đổi trong phiên để bạn xem lại các kết quả gần đây"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Công cụ chuyển đổi",
+          "examples": "Hình ảnh, video, âm thanh, PDF và siêu dữ liệu",
+          "uploaded": "Tệp bạn chọn.",
+          "where": "Máy chủ của chính chúng tôi, với các công cụ như FFmpeg và ImageMagick.",
+          "others": "Không công ty AI nào. Video được lưu trong Amazon S3 do Amazon Web Services vận hành.",
+          "deleted": "Khách: sau 24 giờ. Đã đăng nhập: sau khoảng thời gian bạn chọn. Trình xem siêu dữ liệu xóa bản sao của nó ngay khi báo cáo sẵn sàng."
+        },
+        {
+          "tool": "Công cụ AI",
+          "examples": "Xóa nền, nâng độ phân giải, làm mờ khuôn mặt, xóa vật thể, giọng hát, tạp âm và phục hồi",
+          "uploaded": "Tệp bạn chọn.",
+          "where": "Máy chủ GPU của chính chúng tôi, với các mô hình mở do chúng tôi tự lưu trữ, như Real-ESRGAN, rembg, LaMa và Demucs.",
+          "others": "Không công ty AI nào. Video được lưu trong Amazon S3.",
+          "deleted": "Khách: sau 24 giờ. Đã đăng nhập: sau khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Phiên âm và tóm tắt",
+          "examples": "Bao gồm dịch phụ đề",
+          "uploaded": "Tệp video hoặc âm thanh.",
+          "where": "Máy chủ GPU của chính chúng tôi. Whisper viết bản phiên âm; bản tóm tắt, bước kiểm tra an toàn và dịch phụ đề dùng các mô hình ngôn ngữ chúng tôi chạy bằng Ollama.",
+          "others": "Không công ty AI nào nhận tệp, bản phiên âm hay bản tóm tắt. Video được lưu trong Amazon S3.",
+          "deleted": "Bản phiên âm và bản tóm tắt là kết quả như mọi kết quả khác. Khách: sau 24 giờ. Đã đăng nhập: sau khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Công cụ giọng nói",
+          "examples": "Nhân bản giọng nói, thiết kế giọng nói và đổi giọng",
+          "uploaded": "Bản ghi âm của bạn và đoạn văn bản bạn muốn được đọc.",
+          "where": "Máy chủ GPU của chính chúng tôi, với Chatterbox và Qwen3-TTS.",
+          "others": "Không công ty AI nào, và giọng của bạn không bao giờ được dùng để huấn luyện mô hình. Giọng đã lưu được lưu trong Amazon S3.",
+          "deleted": "Bản ghi âm và giọng nói được tạo: như mọi tệp khác. Giọng đã lưu theo khoảng thời gian bạn chọn, và khi xóa, bản ghi âm của nó bị xóa ngay."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Trình chỉnh sửa video",
+          "uploaded": "Nội dung đa phương tiện bạn thêm vào dự án.",
+          "where": "Việc chỉnh sửa và xem trước chạy trong trình duyệt của bạn; bản sao xem trước, bản xuất và các bước AI được tạo trên máy chủ của chúng tôi.",
+          "others": "Không công ty AI nào, trừ khi bạn hỏi Medi (hàng cuối). Nội dung và dự án được lưu trong Amazon S3.",
+          "deleted": "Khách: sau 24 giờ. Đã đăng nhập: dự án và nội dung của chúng theo khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Trình chỉnh sửa ảnh",
+          "uploaded": "Ảnh, chỉ khi bạn xuất, chọn chủ thể hoặc sửa vết bằng AI, áp dụng chỉnh sửa cho thêm ảnh, hoặc lưu dự án vào tài khoản.",
+          "where": "Các điều chỉnh và bản xem trước chạy trong trình duyệt của bạn; việc xuất chạy trên máy chủ của chúng tôi, còn chọn chủ thể và sửa vết chạy trên máy chủ GPU của chính chúng tôi.",
+          "others": "Không công ty nào khác nhận ảnh của bạn, trừ khi bạn hỏi Medi (hàng cuối).",
+          "deleted": "Không có tài khoản, ảnh ở lại trong trình duyệt của bạn, và tệp tải lên cho một lần xuất hoặc bước AI được giữ 24 giờ. Đã đăng nhập: bản xuất và dự án đã lưu theo khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Motion",
+          "examples": "Trình chỉnh sửa hoạt ảnh SVG",
+          "uploaded": "Không gì cả, trừ khi bạn lưu dự án vào tài khoản.",
+          "where": "Trong trình duyệt của bạn, kể cả việc xuất. Máy chủ của chúng tôi chỉ đếm mỗi lần xuất (định dạng, chiều cao đầu ra, tốc độ khung hình và độ dài) để áp dụng hạn mức hằng ngày.",
+          "others": "Không ai cả, trừ khi bạn hỏi Medi (hàng cuối). Dự án đã lưu được lưu trên máy chủ của chúng tôi và trong Amazon S3.",
+          "deleted": "Không có tài khoản, dự án ở lại trong trình duyệt của bạn. Dự án đã lưu theo khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Medi",
+          "examples": "Trợ lý",
+          "uploaded": "Những gì bạn nhập và trang bạn đang xem; trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án và, khi một chỉnh sửa cần đến, một ảnh xem trước nhỏ.",
+          "where": "Các mô hình Claude của Anthropic, thông qua OpenRouter. Chỉ Anthropic, không chuyển sang nhà cung cấp khác.",
+          "others": "OpenRouter và Anthropic. Medi không gửi tệp gốc của bạn cho họ.",
+          "deleted": "Đã đăng nhập: các cuộc trò chuyện theo khoảng thời gian bạn chọn. Chưa đăng nhập: không được lưu. Chúng tôi không bao giờ lưu ảnh xem trước. Những gì Anthropic giữ lại được mô tả trong Chính sách quyền riêng tư."
+        }
+      ],
+      "providers": "Các nhà cung cấp dịch vụ lưu trữ và mạng của chúng tôi chuyển mọi tệp tải lên đến máy chủ của chúng tôi.",
+      "gpu": {
+        "title": "Máy chủ GPU của chính chúng tôi",
+        "body": "Các công cụ đa phương tiện chạy trên máy chủ do chính chúng tôi vận hành, trong đó có một máy chủ GPU cho công việc AI, với các mô hình mở do chúng tôi tự lưu trữ: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS và các mô hình ngôn ngữ chạy qua Ollama. Với các công cụ đa phương tiện, không nhà cung cấp AI bên thứ ba nào nhận tệp của bạn, và chúng tôi không bao giờ dùng tệp của bạn để huấn luyện mô hình. Medi là ngoại lệ duy nhất trên trang, và hàng của Medi ở trên nói chính xác những gì nó gửi."
+      },
+      "deletion": {
+        "title": "Khi nào tệp bị xóa",
+        "body": "Không có tài khoản, tệp bị xóa 24 giờ sau khi được tạo. Khi đã đăng nhập, bạn chọn bất kỳ khoảng thời gian nào từ 24 giờ đến 2 năm, như nhau trên mọi gói, và có thể xóa một tệp, tất cả tệp hoặc tài khoản của mình sớm hơn. Một quy trình dọn dẹp tự động xóa các tệp hết hạn ngay sau khi khoảng thời gian kết thúc. Chúng tôi không giữ bản sao lưu nội dung đa phương tiện, nên tệp đã xóa không thể khôi phục. Ngoại lệ duy nhất là tài liệu mà pháp luật buộc chúng tôi phải lưu giữ hoặc báo cáo, chẳng hạn nội dung bị nghi là bất hợp pháp."
+      },
+      "medi": {
+        "title": "Medi gửi những gì",
+        "body": "Medi là tính năng duy nhất dùng dịch vụ AI bên ngoài. Tin nhắn của bạn, trang bạn đang xem và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án cùng một ảnh xem trước nhỏ khi một chỉnh sửa cần đến, được gửi qua OpenRouter đến các mô hình Claude của Anthropic. Chúng tôi cài đặt mỗi yêu cầu chỉ đi đến Anthropic, không chuyển sang nhà cung cấp khác và loại trừ các nhà cung cấp thu thập dữ liệu người dùng. Medi không gửi tệp gốc của bạn."
+      },
+      "policy": "Toàn bộ chi tiết có trong <link>Chính sách quyền riêng tư</link>."
     },
     "next": {
       "title": "Tiếp theo đi đâu?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "Những gì chạy trong trình duyệt và những gì chạy trên máy chủ của chúng tôi",
-      "intro": "Không phải mọi thứ đều là tác vụ trên máy chủ. Sự phân chia này quan trọng đối với quyền riêng tư và tốc độ.",
-      "items": [
-        "Công cụ chuyển đổi (hình ảnh, video, âm thanh, PDF, siêu dữ liệu): tệp được tải lên và xử lý trên máy chủ của chúng tôi, theo bảy bước ở trên.",
-        "Aperture: bản xem trước trực tiếp và các điều chỉnh chạy trong trình duyệt của bạn. Ảnh được tải lên khi bạn xuất, chọn chủ thể bằng AI, chữa lành vết hoặc áp dụng chỉnh sửa cho một loạt ảnh, hoặc khi bạn lưu dự án vào tài khoản.",
-        "Motion: dự án và bản xuất được tạo trong trình duyệt của bạn. Máy chủ chỉ tính một lượt xuất có tính hạn mức trước khi trình duyệt của bạn thực hiện nó, để áp dụng hạn mức hằng ngày, và chỉ lưu dự án nếu bạn lưu nó vào tài khoản.",
-        "Darkroom: việc chỉnh sửa và xem trước diễn ra trong trình duyệt của bạn; các lượt xuất được tính vào hạn mức xuất hằng ngày của gói bạn dùng, và các dự án bạn lưu vào tài khoản tuân theo thời gian lưu giữ của bạn.",
-        "Công cụ giọng nói: bản ghi âm và văn bản được xử lý trên máy chủ GPU của chính chúng tôi, và các giọng nói đã lưu nằm trong tài khoản của bạn cho đến khi bạn xóa chúng."
-      ]
-    },
     "failures": {
       "title": "Khi có sự cố",
       "intro": "Hầu hết sự cố thuộc một trong bốn nhóm, và mỗi nhóm có kết quả có thể đoán trước.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "{{brand}} nằm ở đâu trong quy trình này",
-      "body": "{{brand}}, trợ lý AI, là tính năng duy nhất sử dụng dịch vụ AI bên ngoài: tin nhắn của bạn, trang bạn đang xem và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án của bạn được gửi qua OpenRouter đến các mô hình Claude của Anthropic, còn các tệp phương tiện gốc thì không. {{brand}} chỉ chuẩn bị mọi thứ. Khi nó chuẩn bị một tác vụ chuyển đổi, tác vụ đó đi vào lộ trình ở trên tại bước 1, dưới dạng một thẻ xác nhận, và không có gì bắt đầu cho đến khi bạn nhấn nút. Chính sách quyền riêng tư, Mục 1.13, mô tả chính xác những gì {{brand}} gửi đi và lưu trữ."
+      "body": "{{brand}}, trợ lý AI, là tính năng duy nhất sử dụng dịch vụ AI bên ngoài: tin nhắn của bạn, trang bạn đang xem và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án của bạn được gửi qua OpenRouter đến các mô hình Claude của Anthropic, còn các tệp phương tiện gốc thì không. {{brand}} chỉ chuẩn bị mọi thứ. Khi nó chuẩn bị một tác vụ chuyển đổi, tác vụ đó đi vào lộ trình ở trên tại bước 1, dưới dạng một thẻ xác nhận, và không có gì bắt đầu cho đến khi bạn nhấn nút. Chính sách quyền riêng tư, Mục 1.13, mô tả chính xác những gì {{brand}} gửi đi và lưu trữ.",
+      "yourFilesLink": "Mỗi công cụ gửi những gì, theo từng hàng"
     },
     "faq": {
       "title": "Câu hỏi về cách hoạt động",
@@ -752,7 +809,7 @@
             "body": "Bên trong Aperture, Darkroom hoặc Motion, nhấn Ctrl+J và mô tả điều bạn muốn. Mỗi trình chỉnh sửa có sẵn các gợi ý khởi đầu để thử.",
             "steps": [
               "Trong Aperture, hãy thử: sửa ánh sáng, tạo không khí trầm lắng, chỉ giữ lại màu đỏ hoặc phong cách phim cổ điển.",
-              "Trong Darkroom, hãy thử: chỉnh màu kiểu điện ảnh, thêm thanh tên phía dưới, rút ngắn các khoảng lặng hoặc làm giọng nói rõ hơn.",
+              "Trong Darkroom, hãy thử: chỉnh màu kiểu điện ảnh, thêm thanh tên phía dưới, rút ngắn các khoảng lặng, làm giọng nói rõ hơn hoặc dựng một đoạn cắt ngắn từ các tệp trong khay phương tiện của bạn.",
               "Trong Motion, hãy thử: dải chữ dưới trượt vào, làm logo của tôi xuất hiện hoặc tạo hiệu ứng xuất hiện cho chữ này.",
               "Đọc danh sách thay đổi hiện ra, rồi giữ lại, điều chỉnh bằng một tin nhắn tiếp theo hoặc hoàn tác."
             ],
@@ -783,7 +840,7 @@
           },
           "plan": {
             "title": "Lên kế hoạch chỉnh sửa",
-            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn, và bảng cho bạn biết bao nhiêu lượt trước khi bạn nhấn nút."
+            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Trong Darkroom, kế hoạch có nút Dựng thay vào đó: nút này chạy lần lượt từng bước, đọc lại dự án của bạn giữa các bước và dừng ở bước đầu tiên không thể thực hiện. Mỗi bước là một bước hoàn tác riêng, và Hoàn tác toàn bộ bản dựng đưa dự án về như trước bước đầu tiên. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn và mỗi bước dựng dùng thêm; bảng hiển thị cả hai trước khi bạn nhấn bất cứ nút nào. {{brand}} chỉ dựng từ các tệp trong khay phương tiện của bạn, nên không bao giờ tự bịa ra cảnh quay hay nhạc."
           },
           "undo": {
             "title": "Hoàn tác",
@@ -2214,7 +2271,7 @@
     "pendingFrom": "Premium từ {{date}}",
     "proBadge": "Tốt nhất cho Motion",
     "recommended": "Khuyên dùng",
-    "motionNote": "Motion, trình biên tập hoạt ảnh SVG, đang được triển khai. Hạn mức của nó được liệt kê để bạn thấy mỗi gói bao gồm gì."
+    "motionNote": "Motion, trình biên tập hoạt ảnh SVG, đang ở giai đoạn beta và mở cho mọi người. Số lượt xuất Motion mỗi ngày của từng gói có trong bảng ở trên."
   },
   "account": {
     "title": "Tài khoản của bạn",
@@ -2290,6 +2347,7 @@
         "ai_voice_cleanup": "Làm sạch giọng nói",
         "ai_isolate_vocals": "Tách giọng hát",
         "ai_remove_vocals": "Loại bỏ giọng hát",
+        "ai_split_stems": "Tách stem",
         "video_summary": "Tóm tắt video"
       },
       "deletesOn": "Xóa vào {{date}}",
@@ -2618,6 +2676,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Ứng dụng đã kết nối",
+      "intro": "Các ứng dụng AI bạn đã cho phép làm việc với dự án Darkroom của bạn. Ngắt kết nối một ứng dụng sẽ chấm dứt quyền truy cập của nó ngay lập tức.",
+      "loading": "Đang tải các ứng dụng đã kết nối…",
+      "loadFailed": "Không thể tải các ứng dụng đã kết nối. Hãy tải lại trang để thử lại.",
+      "empty": "Chưa có ứng dụng nào được kết nối.",
+      "connected": "Kết nối ngày {{date}}",
+      "lastUsed": "Dùng lần cuối {{date}}",
+      "neverUsed": "Chưa dùng lần nào",
+      "returnsTo": "Trở lại {{host}}",
+      "permissionsLabel": "Có thể",
+      "permissions": {
+        "darkroom:read": "Xem các dự án Darkroom của bạn",
+        "darkroom:edit": "Chỉnh sửa dự án đang mở",
+        "tools:run": "Chạy công cụ"
+      },
+      "disconnect": "Ngắt kết nối",
+      "disconnectTitle": "Ngắt kết nối {{app}}?",
+      "disconnectBody": "{{app}} sẽ mất quyền truy cập tài khoản của bạn ngay lập tức. Để dùng lại, hãy kết nối lại từ ứng dụng.",
+      "disconnectConfirm": "Ngắt kết nối",
+      "cancel": "Hủy",
+      "disconnected": "Đã ngắt kết nối {{app}}.",
+      "disconnectFailed": "Không thể ngắt kết nối {{app}}. Hãy thử lại."
     }
   },
   "homeContent": {
@@ -2712,7 +2794,8 @@
     "moreTools": "{{category}}: thêm {{count}}",
     "alsoLine": "Còn gọi là: {{names}}.",
     "photoEditor": "Trình chỉnh sửa ảnh",
-    "apertureTutorial": "Hướng dẫn {{brand}}"
+    "apertureTutorial": "Hướng dẫn {{brand}}",
+    "mediTutorial": "Hướng dẫn {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Đường dẫn điều hướng",
@@ -2742,7 +2825,9 @@
     "aliasHeading": "Hướng dẫn đầy đủ, ví dụ và câu hỏi thường gặp",
     "aliasLink": "Đọc hướng dẫn đầy đủ về {{name}}",
     "workedExamplesHeading": "Ví dụ thực tế",
-    "whenNotToUseHeading": "Khi nào không nên dùng công cụ này"
+    "whenNotToUseHeading": "Khi nào không nên dùng công cụ này",
+    "sizePresetsHeading": "Nén đến một dung lượng",
+    "sizePresetUse": "Dùng dung lượng này"
   },
   "contentStudioGuide": {
     "summaryTitle": "Cách Darkroom hoạt động — hướng dẫn nhanh",
@@ -3018,7 +3103,7 @@
     "metaTitle": "Giấy phép mã nguồn mở | Media Manipulator",
     "metaDesc": "Mã nguồn mở mà Media Manipulator chạy trong trình duyệt của bạn hoặc ghi vào bản xuất của bạn, kèm từng giấy phép và nơi tìm mã nguồn.",
     "title": "Giấy phép mã nguồn mở",
-    "intro": "Media Manipulator sử dụng các thư viện mã nguồn mở này trong trình duyệt của bạn. Một phần mã của chúng cũng được ghi vào các tệp bạn xuất. Mỗi thư viện được sử dụng theo giấy phép riêng, hiển thị bên dưới cùng thông báo bản quyền và liên kết đến mã nguồn.",
+    "intro": "Media Manipulator sử dụng các thư viện mã nguồn mở này trong trình duyệt của bạn và, ở mục nào có ghi rõ, một mô hình AI có giấy phép mở trên máy chủ riêng của mình. Một phần mã của các thư viện cũng được ghi vào các tệp bạn xuất. Mỗi mục được sử dụng theo giấy phép riêng, hiển thị bên dưới cùng thông báo bản quyền và liên kết đến mã nguồn.",
     "note": "Mô tả thư viện được viết bằng tiếng Anh.",
     "version": "Phiên bản",
     "license": "Giấy phép",
@@ -3027,9 +3112,11 @@
     "licenseText": "Nội dung giấy phép",
     "usedFor": "Dùng cho",
     "embedded": "Thông báo giấy phép của nó được ghi vào tệp xuất ra.",
-    "unmodified": "Được sử dụng nguyên bản. Mã nguồn có sẵn tại liên kết phía trên."
+    "unmodified": "Được sử dụng nguyên bản. Mã nguồn có sẵn tại liên kết phía trên.",
+    "serverSide": "Mô hình này chạy trên máy chủ riêng của chúng tôi, không bao giờ chạy trong trình duyệt của bạn, và được dùng nguyên bản, không sửa đổi."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Cách {{brand}} hoạt động",
       "whatItIsTitle": "Nó là gì",
@@ -3483,5 +3570,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Kết nối ứng dụng AI",
+    "eyebrow": "Kết nối ứng dụng AI",
+    "title": "Cho phép {{app}} dùng tài khoản của bạn?",
+    "intro": "{{app}} đang yêu cầu làm việc với các dự án Darkroom của bạn. Ứng dụng chỉ hành động khi bạn yêu cầu, trong phạm vi các quyền bên dưới.",
+    "loading": "Đang kiểm tra yêu cầu…",
+    "signedOutTitle": "Đăng nhập để tiếp tục",
+    "signedOutBody": "Một ứng dụng AI đang yêu cầu kết nối với tài khoản Media Manipulator của bạn. Đăng nhập để xem ứng dụng yêu cầu gì và quyết định.",
+    "signIn": "Đăng nhập",
+    "permissionsTitle": "{{app}} sẽ có thể",
+    "permissions": {
+      "darkroom:read": "Xem các dự án Darkroom của bạn: tên, clip, track, tiêu đề và phụ đề.",
+      "darkroom:edit": "Chỉnh sửa dự án bạn đang mở trong Darkroom. Mỗi thay đổi là một bước bạn có thể hoàn tác.",
+      "tools:run": "Chạy các công cụ được tính vào hạn mức hằng ngày của gói bạn dùng."
+    },
+    "cannotTitle": "Ứng dụng sẽ không bao giờ có thể",
+    "cannot": "Xóa dự án, bắt đầu xuất video, hay thay đổi tài khoản hoặc thông tin thanh toán của bạn.",
+    "appLabel": "Ứng dụng",
+    "returnLabel": "Đưa bạn trở lại",
+    "unknownApp": "Ứng dụng này không phải Claude hay ChatGPT. Chỉ cho phép nếu bạn biết ai đã tạo ra nó.",
+    "loopbackWarning": "Ứng dụng này chạy trên chính máy tính của bạn ({{host}}). Chỉ cho phép nếu chính bạn vừa bắt đầu kết nối.",
+    "dataNote": "Khi bạn yêu cầu {{app}} làm việc với một dự án, ứng dụng sẽ nhận thông tin chi tiết của dự án đó và kết quả của các công cụ nó chạy. Từ đó, điều khoản và chính sách quyền riêng tư của ứng dụng sẽ được áp dụng.",
+    "privacyLink": "Cách chúng tôi xử lý việc này",
+    "disconnectNote": "Bạn có thể ngắt kết nối bất cứ lúc nào trong Tài khoản, mục Quyền riêng tư & dữ liệu.",
+    "allow": "Cho phép",
+    "deny": "Từ chối",
+    "allowing": "Đang kết nối…",
+    "denying": "Đang hủy…",
+    "redirecting": "Đang đưa bạn trở lại {{app}}…",
+    "goneTitle": "Yêu cầu này đã kết thúc",
+    "goneBody": "Yêu cầu đã được trả lời, hoặc đã hết hạn sau 30 phút. Hãy bắt đầu kết nối lại từ ứng dụng AI.",
+    "offTitle": "Chưa thể kết nối ứng dụng AI",
+    "offBody": "Tài khoản này chưa thể kết nối ứng dụng AI.",
+    "missingTitle": "Không có yêu cầu nào để hiển thị",
+    "missingBody": "Trang này mở ra khi một ứng dụng AI yêu cầu kết nối với tài khoản của bạn. Hãy bắt đầu kết nối từ ứng dụng AI.",
+    "failed": "Đã xảy ra lỗi. Hãy thử lại.",
+    "retry": "Thử lại"
   }
 }

@@ -297,7 +297,8 @@
       "sizes": "{{before}} → {{after}}",
       "smaller": "{{before}} → {{after}}，縮小 {{percent}}",
       "larger": "{{before}} → {{after}}，比原始檔案更大",
-      "lowerQuality": "想要更小的檔案，可以試試較低的品質。"
+      "lowerQuality": "想要更小的檔案，可以試試較低的品質。",
+      "target": "目標 {{target}}，結果 {{after}}"
     },
     "keepsUntil": "保留至",
     "loading": "正在載入預覽…",
@@ -408,7 +409,18 @@
       "next": "下一個",
       "tooLarge": "檔案太大，無法在瀏覽器中預覽。",
       "unreadable": "無法在瀏覽器中讀取這個壓縮檔。",
-      "noSingleEntry": "無法從伺服器下載單一檔案，請下載整個壓縮檔。"
+      "noSingleEntry": "無法從伺服器下載單一檔案，請下載整個壓縮檔。",
+      "stemsSummary_other": "{{count}} 條分軌",
+      "stemNames": {
+        "vocals": "人聲",
+        "instrumental": "伴奏",
+        "drums": "鼓",
+        "bass": "貝斯",
+        "guitar": "吉他",
+        "piano": "鋼琴",
+        "other": "其他"
+      },
+      "stemsNote": "每條分軌都能在下載前於此試聽。「下載」會儲存整個 ZIP；每一列的按鈕只會儲存該分軌。"
     },
     "pdf": {
       "title": "PDF 預覽",
@@ -547,7 +559,7 @@
       "refresh": "重新整理我的方案",
       "confirmedPro": {
         "title": "歡迎加入 Pro",
-        "body": "你的付款已成功，你的方案現在是 Pro：最高的每日限額，以及隨著 Motion 編輯器推出而提供的最大 Motion 額度。"
+        "body": "你的付款已成功，你的方案現在是 Pro：最高的每日限額，以及最大的每日 Motion 額度。SVG 動畫編輯器 Motion 目前為測試版，開放給所有人使用；每個方案每天的匯出次數列在價格頁面的表格中。"
       }
     },
     "offer": {

@@ -12,6 +12,8 @@ import { z } from 'zod/v4';
 
 import {
   AUDIO_FORMATS,
+  CUTOUT_FILLS,
+  CUTOUT_FORMATS,
   COMPRESSOR_CODEC_CHOICES,
   COMPRESSOR_CRF,
   COMPRESSOR_FORMATS,
@@ -33,6 +35,11 @@ import {
   text,
   type OptionShape,
 } from './fields';
+import { IMAGE_TARGET_BOUNDS, KB, MB, VIDEO_SIZE_PRESETS, VIDEO_TARGET_BOUNDS, type VideoPresetId } from '@/lib/compressPresets';
+import { DEFAULT_STEM_COUNT, VOCAL_MODES, modeForOperation } from '@/lib/audio/stems';
+import { MAX_SPEAKER_COUNT, MIN_SPEAKER_COUNT } from '@/lib/transcribeSpeakers';
+
+const VIDEO_PRESET_IDS = VIDEO_SIZE_PRESETS.map((p) => p.id) as [VideoPresetId, ...VideoPresetId[]];
 
 /** The subset of a tool page's embed config (and of the panel's props) that decides its options. */
 export interface OptionsSpecInput {
@@ -40,7 +47,7 @@ export interface OptionsSpecInput {
   slug?: string;
   defaultMediaKind: 'image' | 'video' | 'audio' | 'pdf' | 'document' | string;
   defaultTask?: string;
-  preset?: { kind: string; panel?: string; aiOperation?: string; effect?: string } | undefined;
+  preset?: { kind: string; panel?: string; aiOperation?: string; effect?: string; vocalModes?: boolean } | undefined;
   lockedOutputFormat?: string;
   lockedVideoOutputFormat?: string;
   lockedExtractAudioFormat?: string;
@@ -104,6 +111,13 @@ function imageSpec(p: OptionsSpecInput): OptionsSpec {
       textGravity: pick(GRAVITIES, { label: 'Text position', default: 'South' }),
     });
   }
+  if (ai === 'remove_background') {
+    // MM218: the cutout is PNG or WebP (transparent) or JPG flattened onto white or black.
+    Object.assign(shape, {
+      ...(locked ? {} : { format: pick(CUTOUT_FORMATS, { label: 'Output format', default: 'png' }) }),
+      backgroundFill: pick(CUTOUT_FILLS, { label: 'JPG background', default: 'white' }),
+    });
+  }
   if (ai === 'face_privacy') Object.assign(shape, { faceMode: pick(['blur', 'pixelate', 'blackbox'] as const, { label: 'Face effect', default: 'blur' }) });
   if (ai === 'ai_upscale') Object.assign(shape, { upscaleScale: field(z.union([z.literal(2), z.literal(4)]), { label: 'Upscale factor', description: '2 or 4 times larger.', default: 4 }) });
   if (ai === 'redact_text') {
@@ -114,6 +128,10 @@ function imageSpec(p: OptionsSpecInput): OptionsSpec {
   }
   if (ai === 'none' && !locked) {
     Object.assign(shape, { vectorizeThreshold: int(1, 99, { label: 'Trace threshold', description: 'Only for SVG output: lower keeps less, higher keeps more.', default: 50 }) });
+  }
+  // MM185: the compress-image page can aim at a size (JPG and WebP only).
+  if (p.defaultTask === 'compress_image') {
+    Object.assign(shape, { targetKB: int(IMAGE_TARGET_BOUNDS.min / KB, IMAGE_TARGET_BOUNDS.max / KB, { label: 'Target size', unit: 'KB', description: 'JPG or WebP at most this size; replaces quality.' }) });
   }
   return spec(family, shape);
 }
@@ -150,7 +168,24 @@ function videoSpec(p: OptionsSpecInput): OptionsSpec {
 function audioSpec(p: OptionsSpecInput): OptionsSpec {
   const aiOp = p.preset?.kind === 'audio' ? p.preset.aiOperation : undefined;
   if (aiOp === 'isolate_vocals' || aiOp === 'remove_vocals') {
-    return spec('audio:stems', { stemFormat: pick(['auto', 'mp3', 'flac', 'wav'] as const, { label: 'Output format', description: 'auto keeps the input format.', default: 'auto' }) });
+    const stemFormat = pick(['auto', 'mp3', 'flac', 'wav'] as const, { label: 'Output format', description: 'auto keeps the input format.', default: 'auto' });
+    // MM201: the vocal remover page has three modes; its link carries the mode and the count too.
+    if (p.preset?.kind === 'audio' && p.preset.vocalModes) {
+      return spec('audio:stems', {
+        vocalMode: pick(VOCAL_MODES as readonly ['remove', 'isolate', 'split'], {
+          label: 'Mode',
+          description: 'remove keeps the music, isolate keeps the singer, split returns every stem in one ZIP.',
+          default: modeForOperation(aiOp),
+        }),
+        stems: field(z.union([z.literal(2), z.literal(4), z.literal(6)]), {
+          label: 'Stems',
+          description: 'Only for split: 2 = vocals + instrumental, 4 = vocals, drums, bass, other; 6 adds guitar and piano and is offered only when the server has it on.',
+          default: DEFAULT_STEM_COUNT,
+        }),
+        stemFormat,
+      });
+    }
+    return spec('audio:stems', { stemFormat });
   }
   if (aiOp) return spec('audio:ai', { format: pick(AUDIO_FORMATS, { label: 'Output format', default: 'mp3' }) });
   const locked = !!p.lockedOutputFormat;
@@ -183,6 +218,10 @@ function specializedSpec(task: string, p: OptionsSpecInput): OptionsSpec | null 
         codec: pick(COMPRESSOR_CODEC_CHOICES, { label: 'Codec', description: 'Ignored for WebM (VP9).', default: 'h264' }),
         resolution: pick(COMPRESSION_RESOLUTIONS, { label: 'Resolution', description: 'Maximum height in pixels, or keep the original.', default: 'keep' }),
         stripAudio: bool({ label: 'Remove audio', default: false }),
+        // MM185: compress to a size. targetMB switches the panel to "Target size"; preset names
+        // the chip (its size is the platform limit in lib/compressPresets.ts) and wins over targetMB.
+        targetMB: num(VIDEO_TARGET_BOUNDS.min / MB, VIDEO_TARGET_BOUNDS.max / MB, { label: 'Target size', unit: 'MB', description: 'Result at most this size (two-pass); replaces level and CRF.' }),
+        preset: pick(VIDEO_PRESET_IDS, { label: 'Size preset', description: VIDEO_SIZE_PRESETS.map((p) => `${p.id} = ${p.platform} ${p.megabytes} MB`).join(', ') }),
       });
     case 'video_trimmer':
     case 'mp4_trimmer':
@@ -280,6 +319,14 @@ export function optionsSpecFor(p: OptionsSpecInput): OptionsSpec {
     return spec('transcribe', {
       format: pick(['vtt', 'srt', 'txt', 'json'] as const, { label: 'Transcript format', default: 'vtt' }),
       language: text(12, { label: 'Spoken language', description: 'Leave out to auto-detect, or a code such as en, es, ru.' }),
+      // MM200: offered only while GET /api/features says `speakers`; the page ignores them otherwise.
+      speakers: bool({
+        label: 'Label speakers',
+        description: 'Names each line Speaker 1, Speaker 2... in every format. Only when the page shows the option; otherwise it is not available yet.',
+        default: false,
+      }),
+      speakerCount: int(MIN_SPEAKER_COUNT, MAX_SPEAKER_COUNT, { label: 'Number of speakers', description: 'With speakers on. Leave out for automatic.' }),
+      wordTimings: bool({ label: 'Word timings (JSON)', description: 'JSON only: each segment lists its words with start and end times.', default: false }),
     });
   }
   if (p.transcodeMode) {

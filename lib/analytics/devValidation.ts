@@ -139,6 +139,8 @@ const feedbackSurface = z.enum(['result', 'studio_export', 'photo_export', 'vect
 const feedbackVerdict = z.enum(['up', 'down', 'failed']);
 const feedbackChars = z.enum(['0', '1-99', '100-249', '250+']);
 const feedbackEntry = z.enum(['footer', 'account']);
+// MM208: the connector's closed app vocabulary (the analytics catalog's).
+const connectorApp = z.enum(['claude', 'chatgpt', 'other']);
 
 const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } = {
   page_view: z
@@ -202,26 +204,41 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   job_started: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       options_hash: z.string().optional(),
       target_format: z.string().optional(),
       source_format: z.string().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
+      stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
   job_completed: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       duration_ms: z.number().optional(),
       output_bytes: z.number().optional(),
       output_format: z.string().optional(),
       queue_wait_ms: z.number().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
+      stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
   job_failed: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       duration_ms: z.number().optional(),
       reason: z.string().optional(),
       stage: z.string().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
+      stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
   result_previewed: z
@@ -659,6 +676,14 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   photo_preset_applied: z.object({ preset_id: z.string(), builtin: z.boolean(), scope: z.enum(['builtin', 'server', 'local']) }).strict(),
   photo_preset_saved: z.object({ builtin: z.literal(false), scope: z.enum(['server', 'local']), layers: z.string() }).strict(),
   photo_presets_migrated: z.object({ count: z.string(), declined: z.boolean() }).strict(),
+  photo_psd_opened: z
+    .object({
+      mode: z.literal('flattened'),
+      outcome: z.enum(['ok', 'no_composite', 'too_large', 'decode_failed']),
+      bits: z.enum(['1', '8', '16', '32']).optional(),
+      color_mode: z.enum(['bitmap', 'gray', 'indexed', 'rgb', 'cmyk', 'multichannel', 'duotone', 'lab', 'other']).optional(),
+    })
+    .strict(),
   photo_compare_used: z.object({ mode: z.enum(['hold', 'split', 'wipe']) }).strict(),
   photo_project_saved: z.object({ layers: z.string(), masks: z.string(), heals: z.string(), doc_bytes_bucket: z.string() }).strict(),
   photo_export_started: z
@@ -762,6 +787,17 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   assistant_job_confirmed: z
     .object({ surface: assistantSurface, tool: z.string().regex(/^[a-z0-9-]{1,120}$/), mode: z.enum(['run', 'open']), quota_metric: z.enum(['ops', 'ai_ops']) })
     .strict(),
+  assistant_build_started: z
+    .object({ surface: assistantSurface, steps_bucket: z.enum(['1', '2-3', '4-6', '7-10', '11+']), capped: z.boolean(), auto_apply: z.boolean() })
+    .strict(),
+  assistant_build_completed: z
+    .object({
+      surface: assistantSurface,
+      steps_bucket: z.enum(['1', '2-3', '4-6', '7-10', '11+']),
+      done_bucket: z.enum(['0', '1', '2-3', '4-6', '7-10', '11+']),
+      outcome: z.enum(['completed', 'step_failed', 'stopped', 'discarded', 'limit', 'error']),
+    })
+    .strict(),
   assistant_limit_hit: z
     .object({ surface: assistantSurface, tier: z.enum(['anonymous', 'free', 'premium', 'pro', 'operator']) })
     .strict(),
@@ -854,6 +890,12 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   general_feedback_opened: z.object({ entry: feedbackEntry }).strict(),
   general_feedback_sent: z
     .object({ entry: feedbackEntry, general_kind: z.enum(['idea', 'problem', 'other']), chars_bucket: feedbackChars })
+    .strict(),
+
+  connector_connected: z.object({ app: connectorApp, permissions_count: z.number().int().min(1).max(3) }).strict(),
+  connector_revoked: z.object({ app: connectorApp, entry: z.literal('account') }).strict(),
+  connector_call: z
+    .object({ tool: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/), outcome: z.enum(['ok', 'refused', 'error']) })
     .strict(),
 
   client_error: z

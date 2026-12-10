@@ -829,6 +829,21 @@
       "punchy-social": "Llamativo para redes",
       "moody": "Melancólico",
       "golden-hour": "Hora dorada"
+    },
+    "connector": {
+      "button": "App de IA",
+      "title": "App de IA conectada",
+      "body": "Una app de IA conectada puede leer este proyecto y hacer los cambios que le pidas. Cada cambio es un paso que puedes deshacer.",
+      "linked": "Enlazada. Tu app de IA conectada trabaja en esta pestaña.",
+      "linking": "Enlazando esta pestaña…",
+      "retrying": "Se perdió la conexión. Reintento en {{seconds}} s.",
+      "replaced": "Otra pestaña tomó este proyecto. Las apps de IA trabajan ahora en esa pestaña.",
+      "off": "El conector está desactivado.",
+      "linkThisTab": "Enlazar esta pestaña",
+      "manage": "Administrar apps conectadas",
+      "statusLinked": "enlazada",
+      "statusNotLinked": "sin enlazar",
+      "historyLabel": "App de IA: {{step}}"
     }
   },
   "toolPage": {

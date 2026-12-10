@@ -6,6 +6,7 @@
     "outputFormat": "输出格式：",
     "language": "语言：{{language}}",
     "duration": "时长：{{duration}}",
+    "speakers": "说话人：{{total}}",
     "noAudioStream": "没有音频流",
     "noSpeech": "没有可识别的语音",
     "nothingToTranscribe": "没有可转录的内容",
@@ -1454,6 +1455,8 @@
       "recent": "你的项目",
       "signInFormat": "登录后才能编辑此格式。",
       "decodeFailed": "无法打开此照片。",
+      "psdNote": "Photoshop文件（PSD、PSB）会作为一张拼合图像打开。图层、文字和效果会按Photoshop最后一次保存时的样子合并。",
+      "psdNoComposite": "此Photoshop文件保存时没有拼合预览。请在Photoshop中打开它，开启“最大兼容”，保存后再试一次。",
       "fromFailed": "无法加载结果。",
       "replace": {
         "title": "替换保存在此浏览器中的照片？",
@@ -2134,6 +2137,36 @@
         "premium": "超过 {{mp}} MP 的导出包含在 Premium 中。",
         "pro": "超过 {{mp}} MP 的导出包含在 Pro 中。"
       }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "压缩依据",
+    "modes": {
+      "quality": "画质",
+      "target": "目标大小"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "电子邮件"
+    },
+    "video": {
+      "label": "文件不超过",
+      "chipsLabel": "常见视频发送渠道的大小上限",
+      "empty": "输入大小，或选择视频要发往哪里。",
+      "hint": "结果将不超过 {{target}}。码率由我们决定，大小需要时也会降低分辨率。",
+      "alreadyUnder": "此文件为 {{size}}，已经小于 {{target}}。无需压缩：直接发送，或选择更小的大小。",
+      "tooSmall": "这个视频无法压到这么小。最小约为 {{size}}，也可以先裁剪视频。",
+      "useSmallest": "使用 {{size}}",
+      "note": "对视频处理两遍：第一遍测量视频，第二遍分配你设定的大小。耗时约为按画质压缩的两倍。"
+    },
+    "image": {
+      "label": "图片不超过",
+      "chipsLabel": "常见的图片大小上限",
+      "empty": "输入以 KB 为单位的大小，或选择一个。留空则使用质量数值。",
+      "hint": "结果将不超过 {{target}}。我们先尝试不同质量，不够时再缩小尺寸。",
+      "alreadyUnder": "此图片为 {{size}}，已经小于 {{target}}。无需压缩：请选择更小的大小。",
+      "formatOnly": "目标大小适用于 JPG 或 WebP。PNG 是无损格式，要压到指定大小，请选择 JPG 或 WebP 作为输出格式。",
+      "qualityByTarget": "由目标大小决定。"
     }
   }
 }

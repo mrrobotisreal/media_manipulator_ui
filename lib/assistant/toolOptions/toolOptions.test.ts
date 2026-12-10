@@ -16,7 +16,8 @@ import {
   toBase64Url,
 } from './codec';
 import { optionsFileText, optionsJsonSchema } from './export';
-import { audioFormDefaults, imageFormDefaults, mergeDefaults, pdfFormDefaults, trimOf, videoFormDefaults } from './prefill';
+import { audioFormDefaults, compressorState, imageFormDefaults, mergeDefaults, pdfFormDefaults, trimOf, videoFormDefaults } from './prefill';
+import { compressorRequest } from './requests';
 import { allToolOptionSpecs, optionsSpecForTool, specInputOf } from './registry';
 import { readDeepLinkOptions } from './useDeepLink';
 import { TOOL_SIDECAR_DIR, loadToolSidecar, parseSidecar } from './sidecars';
@@ -54,6 +55,23 @@ describe('option-schema coverage (MM116a decision 1)', () => {
   it('a locked output format is not a free option', () => {
     const webp = optionsSpecForTool(tool('convert-png-to-jpg'));
     expect(webp.kind === 'options' && 'format' in webp.schema.shape).toBe(false);
+  });
+
+  it('MM218: the background remover offers png, webp and jpg and a white or black fill', () => {
+    const spec = optionsSpecForTool(tool('remove-background-from-image'));
+    expect(spec.kind === 'options' && spec.family).toBe('image:remove_background');
+    const props = optionsJsonSchema(spec)!.properties as Record<string, Record<string, unknown>>;
+    expect(props.format).toMatchObject({ enum: ['png', 'webp', 'jpg'], default: 'png' });
+    expect(props.backgroundFill).toMatchObject({ enum: ['white', 'black'], default: 'white' });
+    const ok = decodeOptions(encodeOptions({ format: 'jpg', backgroundFill: 'black' }), spec);
+    expect(ok).toEqual({ ok: true, options: { format: 'jpg', backgroundFill: 'black' } });
+    for (const bad of [{ format: 'gif' }, { format: 'avif' }, { backgroundFill: 'red' }, { backgroundFill: '#ffffff' }]) {
+      expect(decodeOptions(encodeOptions(bad), spec).ok, JSON.stringify(bad)).toBe(false);
+    }
+    // The generic converter, where Remove Background is only one choice, keeps every image format.
+    const generic = optionsJsonSchema(optionsSpecForTool(tool('image-converter')))!.properties as Record<string, Record<string, unknown>>;
+    expect(generic.format.enum).toContain('gif');
+    expect(generic).not.toHaveProperty('backgroundFill');
   });
 
   it('compress-video exposes the real compressor ranges', () => {
@@ -108,6 +126,27 @@ describe('deep link codec (decision 2): valid, invalid, oversized', () => {
     expect(decodeOptions(null, spec)).toMatchObject({ ok: false, reason: 'empty' });
   });
 
+  it('MM185: targetMB and preset round-trip; out-of-range targets and unknown presets are refused', () => {
+    expect(decodeOptions(encodeOptions({ targetMB: 9.5 }), spec)).toEqual({ ok: true, options: { targetMB: 9.5 } });
+    expect(decodeOptions(encodeOptions({ preset: 'discord' }), spec)).toEqual({ ok: true, options: { preset: 'discord' } });
+    const bad = (v: unknown) => decodeOptions(toBase64Url(JSON.stringify(v)), spec);
+    expect(bad({ targetMB: 0 })).toMatchObject({ ok: false, reason: 'invalid' });
+    expect(bad({ targetMB: 60000 })).toMatchObject({ ok: false, reason: 'invalid' });
+    expect(bad({ preset: 'telegram' })).toMatchObject({ ok: false, reason: 'invalid' });
+    const image = optionsSpecForTool(tool('compress-image'));
+    expect(decodeOptions(encodeOptions({ targetKB: 100 }), image)).toEqual({ ok: true, options: { targetKB: 100 } });
+    expect(imageFormDefaults({ targetKB: 100 })).toMatchObject({ targetSizeBytes: 100_000 });
+  });
+
+  it('MM185: a target link reaches the request as targetSizeBytes with no CRF or height', () => {
+    const s = compressorState({ preset: 'email', level: 'smallest', resolution: '720' });
+    expect(s).toMatchObject({ preset: 'email' });
+    const req = compressorRequest({ level: 'smallest', format: 'mp4', codec: 'h264', resolution: '720', stripAudio: false, crfOverride: '', targetSizeBytes: 25_000_000 }) as unknown as Record<string, unknown>;
+    expect(req.targetSizeBytes).toBe(25_000_000);
+    expect(req).not.toHaveProperty('crf');
+    expect(req).not.toHaveProperty('height');
+  });
+
   it('a tool with no options refuses every link', () => {
     expect(decodeOptions(encodeOptions({ a: 1 }), optionsSpecForTool(tool('motion')))).toMatchObject({ ok: false, reason: 'no_options' });
   });
@@ -152,6 +191,7 @@ describe('prefill reaches the form: the form resolver accepts what the schema ac
     ['image-converter', imageFormDefaults, imageConversionSchema, { format: 'jpg', quality: 85, filter: 'none', metadataMode: 'keep' }],
     ['add-text-to-image', imageFormDefaults, imageConversionSchema, { format: 'jpg', quality: 85, filter: 'none', metadataMode: 'keep' }],
     ['ai-image-upscaler', imageFormDefaults, imageConversionSchema, { format: 'jpg', quality: 85, filter: 'none', metadataMode: 'keep', ai: { operation: 'ai_upscale' } }],
+    ['remove-background-from-image', imageFormDefaults, imageConversionSchema, { format: 'png', quality: 85, filter: 'none', metadataMode: 'keep', ai: { operation: 'remove_background' } }],
     ['video-converter', videoFormDefaults, videoConversionSchema, { format: 'mp4', quality: 'medium', speed: 1, preserveAspectRatio: true }],
     ['change-video-speed', videoFormDefaults, videoConversionSchema, { format: 'mp4', quality: 'medium', speed: 1, preserveAspectRatio: true }],
     ['convert-video-to-animated-gif', videoFormDefaults, videoConversionSchema, { format: 'gif', quality: 'medium', speed: 1, preserveAspectRatio: true }],

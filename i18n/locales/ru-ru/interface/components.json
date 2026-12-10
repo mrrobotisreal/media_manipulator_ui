@@ -303,7 +303,8 @@
       "sizes": "С {{before}} до {{after}}",
       "smaller": "С {{before}} до {{after}}, на {{percent}} меньше",
       "larger": "С {{before}} до {{after}}, больше оригинала",
-      "lowerQuality": "Чтобы получить файл поменьше, попробуйте качество пониже."
+      "lowerQuality": "Чтобы получить файл поменьше, попробуйте качество пониже.",
+      "target": "Цель {{target}}, результат {{after}}"
     },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
@@ -415,7 +416,21 @@
       "next": "Next",
       "tooLarge": "Too large to preview in the browser.",
       "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive.",
+      "stemsSummary_one": "{{count}} стем",
+      "stemsSummary_few": "{{count}} стема",
+      "stemsSummary_many": "{{count}} стемов",
+      "stemsSummary_other": "{{count}} стема",
+      "stemNames": {
+        "vocals": "Вокал",
+        "instrumental": "Инструментал",
+        "drums": "Ударные",
+        "bass": "Бас",
+        "guitar": "Гитара",
+        "piano": "Фортепиано",
+        "other": "Прочее"
+      },
+      "stemsNote": "Каждый стем можно прослушать здесь до скачивания. «Скачать» сохраняет весь ZIP; кнопка в строке сохраняет только этот стем."
     },
     "pdf": {
       "title": "PDF preview",
@@ -554,7 +569,7 @@
       "refresh": "Обновить мой тариф",
       "confirmedPro": {
         "title": "Добро пожаловать в Pro",
-        "body": "Платёж прошёл, ваш тариф теперь Pro: самые высокие дневные лимиты и самая большая квота Motion, пока редактор Motion постепенно запускается."
+        "body": "Платёж прошёл, ваш тариф теперь Pro: самые высокие дневные лимиты и самая большая дневная квота Motion. Motion, редактор SVG-анимации, работает в бета-версии и открыт для всех; дневное число экспортов для каждого тарифа указано в таблице на странице цен."
       }
     },
     "offer": {

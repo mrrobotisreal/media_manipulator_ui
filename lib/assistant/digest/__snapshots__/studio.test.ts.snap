@@ -5,6 +5,12 @@ exports[`studio digest (MM109 decision 4) > names every track by label, every cl
 canvas 1920x1080 @ 30 fps · duration 24s · playhead 3s
 captions: none
 selected: clipB
+media bin (5 files, 1 unused; add_clip assetId):
+  still · image "logo.png" · still · unused
+  beach · video "beach.mp4" · 20s · used
+  city · video "city.mp4" · 30s · used
+  song · audio "song.mp3" · 180s · used
+  voice · audio "voiceover.wav" · 24s · used
 track V1 (video) · 2 clips:
   clipA · 0–12s · video "beach.mp4" · src 0–12
   clipB · 12–24s · video "city.mp4" · src 3–15

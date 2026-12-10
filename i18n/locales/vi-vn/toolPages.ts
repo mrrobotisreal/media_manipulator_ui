@@ -85,7 +85,7 @@ const viToolPages = {
       workedExamples: [
         {
           title: 'Logo vẽ dần trong 2 giây dưới dạng SVG động',
-          body: 'Một logo chữ gồm vài đường path với bộ tạo hoạt ảnh Vẽ dần kéo dài 2.000 ms, xuất thành SVG động. Vẽ dần là hoạt ảnh stroke-dasharray và stroke-dashoffset, thứ CSS biểu diễn được trên mọi trình duyệt lớn, nên bộ xuất ghi một khối <style> gồm @keyframes và hoàn toàn không có script. Tệp là SVG của bạn cộng thêm vài trăm byte CSS, phát ngay khi được đưa vào trang, và được tính là một lượt xuất svg_animated: không có tài khoản, đó là một trong 2 lượt mỗi ngày và nằm trong giới hạn độ dài 10 giây dành cho khách; với tài khoản miễn phí, là một trong 5 lượt. Bản xuất là một phép biến đổi chuỗi trong trình duyệt của bạn và hoàn tất ngay lập tức.',
+          body: 'Một logo chữ gồm vài đường path với bộ tạo hoạt ảnh Vẽ dần kéo dài 2.000 ms, xuất thành SVG động. Vẽ dần là hoạt ảnh stroke-dasharray và stroke-dashoffset, thứ CSS biểu diễn được trên mọi trình duyệt lớn, nên bộ xuất ghi một khối <style> gồm @keyframes và hoàn toàn không có script. Tệp là SVG của bạn cộng thêm vài trăm byte CSS, phát ngay khi được đưa vào trang, và được tính là một lượt xuất svg_animated trong hạn mức hằng ngày của gói bạn dùng (bảng gói trên trang này hiển thị hạn mức của từng gói và hoạt ảnh dài nhất có thể xuất). Bản xuất là một phép biến đổi chuỗi trong trình duyệt của bạn và hoàn tất ngay lập tức.',
         },
         {
           title: 'Vòng lặp biến hình 400 x 400 dưới dạng GIF',
@@ -102,7 +102,7 @@ const viToolPages = {
       faq: [
         {
           question: 'Motion có miễn phí không?',
-          answer: 'Có. Mở Motion, vẽ, tạo hoạt ảnh, lưu trong trình duyệt này và xuất SVG tĩnh đều miễn phí, không giới hạn và không cần tài khoản. Xuất hoạt ảnh được tính vào hạn mức hằng ngày tùy theo gói của bạn: mặc định là 2 lượt mỗi ngày khi không có tài khoản (chỉ SVG động), 5 lượt với tài khoản miễn phí, 30 lượt với Premium và 150 lượt với Pro. Bảng gói trên trang này hiển thị hạn mức và định dạng hiện hành của từng gói.',
+          answer: 'Có. Mở Motion, vẽ, tạo hoạt ảnh, lưu trong trình duyệt này và xuất SVG tĩnh đều miễn phí, không giới hạn và không cần tài khoản. Motion đang ở giai đoạn beta và mở cho mọi người. Xuất hoạt ảnh được tính vào hạn mức hằng ngày tùy theo gói của bạn; bảng gói trên trang này lấy trực tiếp từ máy chủ của chúng tôi và hiển thị số lượt xuất mỗi ngày cùng định dạng của từng gói.',
         },
         {
           question: 'Tôi có thể xuất những định dạng nào?',
@@ -110,7 +110,7 @@ const viToolPages = {
         },
         {
           question: 'Giới hạn là gì?',
-          answer: 'Lượt xuất hoạt ảnh được đếm theo ngày và đặt lại vào nửa đêm UTC; lượt xuất bị từ chối không được tính, nhưng lượt xuất bạn hủy sau khi đã bị tính thì vẫn được tính. Khách không có tài khoản chỉ lưu được dự án trong trình duyệt và có thể xuất hoạt ảnh dài tối đa 10 giây; tài khoản miễn phí lưu được 3 dự án vào tài khoản, Premium 25 dự án, Pro không giới hạn. Mỗi tệp SVG và Lottie nhập vào tối đa 4 MB, còn xuất GIF tối đa 50 fps và 2 GB đầu ra. Mọi con số hiện hành đều có trong bảng gói trên trang này và trên trang giá.',
+          answer: 'Lượt xuất hoạt ảnh được đếm theo ngày và đặt lại vào nửa đêm UTC; lượt xuất bị từ chối không được tính, nhưng lượt xuất bạn hủy sau khi đã bị tính thì vẫn được tính. Khách không có tài khoản chỉ lưu được dự án trong trình duyệt. Gói của bạn quyết định bạn có bao nhiêu lượt xuất hoạt ảnh mỗi ngày, lưu được bao nhiêu dự án vào tài khoản và hoạt ảnh xuất ra dài tối đa bao lâu: bảng gói trên trang này lấy trực tiếp từ máy chủ của chúng tôi và hiển thị tất cả các con số đó, trang giá cũng vậy. Mỗi tệp SVG và Lottie nhập vào tối đa 4 MB, còn xuất GIF tối đa 50 fps và 2 GB đầu ra.',
         },
         {
           question: 'Tôi có thể tạo hoạt ảnh cho SVG có sẵn không?',
@@ -3037,7 +3037,7 @@ const viToolPages = {
         },
         {
           question: 'Tôi có thể nhận nhãn người nói không?',
-          answer: 'Chưa. Mỗi đoạn trong đầu ra JSON đều có thời điểm bắt đầu và thời điểm kết thúc.',
+          answer: 'Có, khi biểu mẫu hiện mục Gắn nhãn người nói: đánh dấu và mỗi dòng sẽ được đặt tên Speaker 1, Speaker 2 và cứ thế, ở mọi định dạng, theo thứ tự các giọng lần đầu cất lời. Nếu biểu mẫu không có tùy chọn này, nghĩa là nó chưa được bật. Thời gian từng từ (JSON) thêm mỗi từ cùng thời điểm bắt đầu và kết thúc của riêng nó.',
         },
         {
           question: 'Việc này có bị tính vào hạn mức của tôi không?',
@@ -5013,14 +5013,15 @@ const viToolPages = {
     'compress-image': {
       name: 'Nén ảnh',
       h1: 'Nén ảnh trực tuyến miễn phí',
-      tagline: 'Giảm dung lượng tệp JPG, PNG và WebP để trang web nhanh hơn, tải lên nhẹ hơn và chia sẻ dễ hơn.',
+      tagline: 'Thu nhỏ tệp JPG, PNG và WebP theo chất lượng, hoặc đến một dung lượng tính bằng KB do bạn đặt, cho trang web nhanh hơn và biểu mẫu tải lên có giới hạn.',
       metaTitle: 'Nén ảnh trực tuyến miễn phí | Media Manipulator',
       metaDescription: 'Công cụ nén ảnh trực tuyến miễn phí. Giảm dung lượng tệp JPG, PNG và WebP mà vẫn giữ chất lượng tốt. Không cần đăng ký. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Nén ảnh trực tuyến miễn phí',
       ogDescription: 'Giảm dung lượng tệp JPG, PNG và WebP mà vẫn giữ chất lượng tốt. Miễn phí, nhanh, không cần đăng ký.',
-      intro: 'Nén ảnh nghĩa là mã hóa lại ảnh để cùng một hình ảnh chiếm ít byte hơn. Trang này mở bộ chuyển đổi ảnh với trường chất lượng đã đặt sẵn ở 80 và định dạng đầu ra khớp với tệp bạn tải lên, nên JPG vẫn là JPG và WebP vẫn là WebP. Trên máy chủ của chúng tôi, tác vụ chỉ là một lệnh ImageMagick: tệp được tự động xoay đúng hướng theo cờ xoay EXIF, rồi được ghi ra với -quality 80, hoặc bất kỳ số nào từ 1 đến 100 mà bạn nhập. Với JPG và WebP, chính con số đó quyết định dung lượng tệp. Với PNG, nó bị bỏ qua vì PNG không mất dữ liệu, nên cách thực sự để thu nhỏ một ảnh chụp dạng PNG là chuyển đầu ra sang JPG hoặc WebP.',
+      intro: 'Nén ảnh nghĩa là mã hóa lại ảnh để cùng một hình ảnh chiếm ít byte hơn. Trang này mở bộ chuyển đổi ảnh với trường chất lượng đã đặt sẵn ở 80 và định dạng đầu ra khớp với tệp bạn tải lên, nên JPG vẫn là JPG và WebP vẫn là WebP. Trên máy chủ của chúng tôi, tác vụ chỉ là một lệnh ImageMagick: tệp được tự động xoay đúng hướng theo cờ xoay EXIF, rồi được ghi ra với -quality 80, hoặc bất kỳ số nào từ 1 đến 100 mà bạn nhập. Với JPG và WebP, chính con số đó quyết định dung lượng tệp. Với PNG, nó bị bỏ qua vì PNG không mất dữ liệu, nên cách thực sự để thu nhỏ một ảnh chụp dạng PNG là chuyển đầu ra sang JPG hoặc WebP. Khi một biểu mẫu hay cổng thông tin đặt giới hạn cứng, hãy nhập nó vào ô dung lượng mục tiêu: với JPG hoặc WebP, máy chủ thử các mức chất lượng cho đến khi tệp vừa, và chỉ thu nhỏ kích thước điểm ảnh nếu ngay cả mức chất lượng thấp nhất vẫn quá lớn.',
       whatItDoes: [
         'Mã hóa lại đầu ra JPG và WebP ở chất lượng bạn chọn; biểu mẫu bắt đầu ở mức 80.',
+        'Cũng nén JPG hoặc WebP đến dung lượng mục tiêu bằng KB: máy chủ tìm chất lượng từ 92 xuống 20, rồi thu nhỏ kích thước nếu cần, tối đa bảy lần mã hóa, và không bao giờ trả về tệp lớn hơn mục tiêu.',
         'Giữ định dạng đầu vào trừ khi bạn thay đổi; chuyển ảnh chụp dạng PNG sang WebP hoặc JPG mới là cách tiết kiệm nhiều dung lượng cho PNG.',
         'Có thể giảm kích thước pixel trong cùng một lượt: chiều rộng hoặc chiều cao nhập vào các trường đổi kích thước được áp dụng trước thiết lập chất lượng, nên hai mức tiết kiệm cộng dồn với nhau.',
         'Sao chép lại các thẻ EXIF, IPTC và XMP gốc vào tệp đã nén trừ khi bạn đặt chế độ siêu dữ liệu là loại bỏ.',
@@ -5032,8 +5033,8 @@ const viToolPages = {
           description: 'Bất kỳ tệp nào trong giới hạn mỗi tệp của gói bạn, mặc định 200 MB với khách.',
         },
         {
-          title: 'Chọn mức chất lượng',
-          description: 'Mặc định đặt sẵn 80. Từ 60 đến 75 nén mạnh hơn; từ 90 trở lên giữ lại gần như mọi thứ.',
+          title: 'Chọn mức chất lượng hoặc dung lượng',
+          description: 'Mặc định đặt sẵn 80. Từ 60 đến 75 nén mạnh hơn; hoặc nhập dung lượng bằng KB, hoặc chọn 50 KB, 100 KB, 200 KB hay 1 MB.',
         },
         {
           title: 'ImageMagick mã hóa lại',
@@ -5050,6 +5051,8 @@ const viToolPages = {
         'Đầu ra PNG không bao giờ nhận đối số -quality, nên hạ con số với tác vụ PNG sang PNG chẳng thay đổi gì. Bộ chuyển đổi không chạy pngquant hay bất kỳ bước giảm bảng màu nào; để PNG nhỏ hơn, bạn phải đổi định dạng.',
         'Trong chế độ siêu dữ liệu mặc định, máy chủ chạy exiftool -TagsFromFile <original> -all:all -unsafe trên kết quả, nên các thẻ máy ảnh, ống kính, ngày chụp và GPS vẫn còn sau khi nén. Chọn chế độ loại bỏ thì máy chủ chạy exiftool -all= trên đầu ra.',
         'Nếu bạn đặt đổi kích thước, bước này diễn ra trước khi áp dụng chất lượng. Chỉ có chiều rộng thì giữ tỷ lệ khung hình; có cả chiều rộng và chiều cao thì ép đúng khung đó ngay cả khi tỷ lệ khác.',
+        'Dung lượng mục tiêu chạy cùng một lệnh nhiều lần với các thiết lập khác nhau: trước là chất lượng 92, rồi chất lượng 20; nếu 20 vừa, một phép tìm kiếm nhị phân giữa hai mức tìm ra chất lượng cao nhất còn vừa, còn nếu không, kích thước được thu nhỏ bằng -resize ở chất lượng 20 cho đến khi một kích thước vừa. Tối đa bảy lần mã hóa, và bản tốt nhất dưới mục tiêu (kích thước lớn nhất, rồi chất lượng cao nhất) được giữ lại.',
+        'Dung lượng mục tiêu tính theo hệ thập phân: 100 KB là 100.000 byte, cũng dưới giới hạn của biểu mẫu hiểu là 102.400. Chỉ JPG và WebP nhận mục tiêu; đầu ra PNG bị từ chối kèm ghi chú chọn JPG hoặc WebP, vì PNG không mất dữ liệu không có chất lượng để đánh đổi.',
         'Bộ lọc, tông màu và chữ phủ cũng có trong cùng biểu mẫu: bộ lọc được áp dụng ngay sau khi đổi kích thước, còn tông màu và chữ phủ được thêm sau cùng, sau thiết lập chất lượng.',
       ],
       whyItMatters: [
@@ -5068,7 +5071,7 @@ const viToolPages = {
         },
         {
           title: 'Cổng nộp hồ sơ',
-          description: 'Đáp ứng giới hạn 2 MB cho ảnh chân dung hoặc ảnh giấy tờ mà không thấy giảm chất lượng.',
+          description: 'Đáp ứng giới hạn 50 KB, 100 KB hoặc 2 MB cho ảnh chân dung hoặc ảnh giấy tờ bằng cách nhập nó làm dung lượng mục tiêu.',
         },
         {
           title: 'Bản sao làm việc',
@@ -5088,6 +5091,7 @@ const viToolPages = {
       whenNotToUse: 'Đừng dùng nén có mất dữ liệu cho ảnh bạn vẫn định chỉnh sửa nhiều, cho tệp PNG mà bạn cần giữ độ trong suốt ở dạng PNG (chuyển sang JPG sẽ làm phẳng kênh alpha), hoặc cho ảnh chụp màn hình chứa chữ nhỏ, nơi chất lượng thấp hơn 85 nhiều khiến chữ bị nhòe. Nếu tệp lớn chỉ vì kích thước pixel, công cụ đổi kích thước ảnh là bước đầu tiên tốt hơn; nếu mục tiêu của bạn là quyền riêng tư chứ không phải dung lượng, công cụ xóa EXIF loại bỏ các thẻ mà không động đến pixel. Và một ảnh JPG đã được lưu ở chất lượng 70 sẽ không nhỏ đi bao nhiêu ở mức 80; mỗi lần lưu lại chỉ thêm mất mát mà không đem lại lợi ích tương xứng.',
       whyMediaManipulator: [
         'Lệnh thực sự được chạy được ghi rõ trên trang này, kể cả việc PNG bỏ qua con số chất lượng, nên bạn không phải đoán vì sao một tệp không nhỏ đi.',
+        'Dung lượng mục tiêu bằng KB là mức trần, không phải phỏng đoán: máy chủ chỉ giữ kết quả bằng hoặc dưới mức đó, và chặn trước khi tải lên một tệp vốn đã đủ nhỏ.',
         'Các tùy chọn chất lượng, đổi kích thước, định dạng và siêu dữ liệu nằm trong một biểu mẫu và một lần tải lên, và không có hình mờ nào được thêm vào.',
         'Không cần cài đặt gì và không cần tài khoản với công cụ tiêu chuẩn. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ],
@@ -5114,8 +5118,8 @@ const viToolPages = {
           answer: 'Không, trừ khi bạn nhập chiều rộng hoặc chiều cao. Khi cả hai trường để trống, kích thước pixel không đổi và chỉ cách mã hóa thay đổi.',
         },
         {
-          question: 'Tôi có thể nén nhiều ảnh cùng lúc không?',
-          answer: 'Mỗi lần tải lên là một lượt xử lý với một tệp đầu ra. Hãy chạy công cụ một lần cho mỗi ảnh; mỗi lượt được tính là một tác vụ thường trong hạn mức hằng ngày.',
+          question: 'Làm sao nén ảnh xuống 100 KB hoặc 50 KB?',
+          answer: 'Nhập dung lượng vào ô dung lượng mục tiêu, hoặc chọn nút 50 KB, 100 KB, 200 KB hay 1 MB, và giữ đầu ra là JPG hoặc WebP. Máy chủ thử các mức chất lượng trước rồi đến kích thước nhỏ hơn, tối đa bảy lần, và trả về ảnh tốt nhất bằng hoặc dưới dung lượng đó. Tệp đã nhỏ hơn sẽ bị chặn trước khi tải lên. Mỗi ảnh là một tác vụ.',
         },
         {
           question: 'WebP có luôn nhỏ hơn JPG ở cùng chất lượng không?',
@@ -5156,7 +5160,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Nén ảnh',
-        description: 'Tải ảnh lên và hạ thanh trượt chất lượng để thu nhỏ tệp. Định dạng đầu ra mặc định giữ nguyên, hoặc chuyển sang WebP để có dung lượng nhỏ nhất. Chất lượng khoảng 75–85 là mức cân bằng tốt.',
+        description: 'Tải ảnh lên và hạ mức chất lượng để thu nhỏ tệp, hoặc nhập dung lượng mục tiêu bằng KB (hay chọn 50 KB, 100 KB, 200 KB hoặc 1 MB) cho JPG hoặc WebP. Chuyển sang WebP để có dung lượng nhỏ nhất; chất lượng khoảng 75–85 là cân bằng tốt.',
       },
     },
     'image-resizer': {
@@ -5311,15 +5315,15 @@ const viToolPages = {
     'remove-background-from-image': {
       name: 'Xóa nền ảnh',
       h1: 'Xóa nền ảnh trực tuyến miễn phí',
-      tagline: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt PNG trong suốt, sạch sẽ.',
+      tagline: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt sạch sẽ: PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.',
       metaTitle: 'Xóa nền ảnh trực tuyến miễn phí | Media Manipulator',
-      metaDescription: 'Công cụ xóa nền ảnh trực tuyến miễn phí. Tự động xóa nền của mọi bức ảnh và tải về PNG trong suốt. Chạy trên GPU của chúng tôi, không dùng AI của bên thứ ba. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+      metaDescription: 'Công cụ xóa nền ảnh trực tuyến miễn phí. Tự động xóa nền của mọi bức ảnh và tải về PNG hoặc WebP trong suốt, hoặc JPG nền trắng. Chạy trên GPU của chúng tôi, không dùng AI của bên thứ ba. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Xóa nền ảnh trực tuyến miễn phí',
-      ogDescription: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt PNG trong suốt. Miễn phí, không cần đăng ký.',
-      intro: 'Trang này mở bộ chuyển đổi ảnh với thao tác AI được khóa ở Xóa nền và đầu ra được khóa ở PNG. Khi bạn chuyển đổi, máy chủ giao tệp của bạn cho rembg, một công cụ phân đoạn mã nguồn mở, chạy trên GPU do chúng tôi sở hữu: theo mặc định, nó tải mô hình BiRefNet General, dự đoán điểm ảnh nào thuộc về chủ thể và ghi ra một tệp PNG có kênh alpha trong suốt ở mọi chỗ còn lại. Biểu mẫu còn cho chọn sáu mô hình khác (một bản BiRefNet nhẹ hơn, một biến thể chân dung, ISNet và ba bản dựng U2Net) cho những trường hợp mô hình tổng quát xử lý sai tóc, đồ thủy tinh hoặc người đứng trước phông nền rối mắt.',
+      ogDescription: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen. Miễn phí, không cần đăng ký.',
+      intro: 'Trang này mở bộ chuyển đổi ảnh với thao tác AI được khóa ở Xóa nền và đầu ra có thể chọn PNG, WebP hoặc JPG. Khi bạn chuyển đổi, máy chủ giao tệp của bạn cho rembg, một công cụ phân đoạn mã nguồn mở, chạy trên GPU do chúng tôi sở hữu: theo mặc định, nó tải mô hình BiRefNet General, dự đoán điểm ảnh nào thuộc về chủ thể và ghi ra một tệp PNG có kênh alpha trong suốt ở mọi chỗ còn lại. Biểu mẫu còn cho chọn sáu mô hình khác (một bản BiRefNet nhẹ hơn, một biến thể chân dung, ISNet và ba bản dựng U2Net) cho những trường hợp mô hình tổng quát xử lý sai tóc, đồ thủy tinh hoặc người đứng trước phông nền rối mắt.',
       whatItDoes: [
         'Chạy rembg với mô hình bạn chọn (BiRefNet General nếu bạn không đổi) và trả về chủ thể trên nền trong suốt.',
-        'Luôn ghi ra PNG, vì độ trong suốt cần kênh alpha và API bắt buộc phần mở rộng .png cho thao tác này.',
+        'Lưu PNG (mặc định) hoặc WebP với nền trong suốt, hoặc JPG với nền được tô trắng hay đen, vì JPG không có kênh alpha.',
         'Giữ nguyên kích thước điểm ảnh đầy đủ của tệp tải lên; ảnh cắt không bị đổi kích thước hay cắt xén.',
         'Thực thi trên GPU của chính chúng tôi qua ONNX Runtime với CUDA; không có ảnh nào được gửi đến dịch vụ AI bên ngoài.',
         'Được tính là một tác vụ thường, cùng đơn vị với một lần chuyển đổi định dạng thông thường, không phải tác vụ AI.',
@@ -5338,15 +5342,15 @@ const viToolPages = {
           description: 'Lệnh rembg i -m <model> input output.png chạy sau khi môi trường CUDA của ONNX Runtime được nạp.',
         },
         {
-          title: 'Tải xuống PNG trong suốt',
-          description: 'Kết quả là converted.png trong thư mục đầu ra của tác vụ.',
+          title: 'Tải xuống ảnh cắt',
+          description: 'Kết quả là converted.png, .webp hoặc .jpg trong thư mục đầu ra của tác vụ, tùy định dạng bạn chọn.',
         },
       ],
       advancedDetails: [
         'Lời gọi là RemoveBackground trong ai_tools.go: một shell bash nạp script môi trường CUDA của ONNX Runtime, đặt U2NET_HOME thành thư mục mô hình trên máy chủ và chạy rembg i -m <model> <input> <output>. Trọng số mô hình được lưu đệm trên máy chủ, nên tác vụ đầu tiên sau khi khởi động lại có thể lâu hơn một chút trong lúc chúng được tải.',
         'Các tên mô hình được chấp nhận là birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg và birefnet-portrait; mọi giá trị khác đều bị từ chối trước khi tác vụ bắt đầu. Giá trị trống sẽ thành birefnet-general.',
-        'Nhánh AI thay thế hoàn toàn quy trình ImageMagick, nên số chất lượng, bộ lọc, màu phủ, chữ phủ và các tùy chọn siêu dữ liệu trong biểu mẫu không có tác dụng với thao tác này; đầu ra chính là những gì rembg ghi ra.',
-        'Vì bước sao chép bằng exiftool thông thường không chạy với các thao tác AI, tệp PNG không mang EXIF nào từ ảnh gốc. Nếu bạn cần các thẻ đó trên ảnh cắt, trình chỉnh sửa siêu dữ liệu có thể thêm chúng trong một tác vụ thứ hai.',
+        'Nhánh AI thay thế quy trình ImageMagick, nên bộ lọc, màu phủ, chữ phủ và các tùy chọn siêu dữ liệu trong biểu mẫu không có tác dụng với thao tác này. PNG chính là những gì rembg ghi ra. WebP và JPG đi qua một bước ImageMagick sau rembg, dùng số chất lượng: WebP giữ kênh alpha ở mức chất lượng đó, còn JPG được làm phẳng bằng -background white hoặc black, -alpha remove và -alpha off trước khi mã hóa.',
+        'Vì bước sao chép bằng exiftool thông thường không chạy với các thao tác AI, ảnh cắt không mang EXIF nào từ ảnh gốc. Nếu bạn cần các thẻ đó trên ảnh cắt, trình chỉnh sửa siêu dữ liệu có thể thêm chúng trong một tác vụ thứ hai.',
         'Dung lượng đầu ra phụ thuộc vào chủ thể: các vùng hoàn toàn trong suốt nén gần như về không trong PNG, nên một sản phẩm nhỏ trên khung lớn cho tệp nhỏ, còn chủ thể chiếm trọn khung hình cho tệp gần bằng một bản PNG không mất dữ liệu của ảnh gốc.',
       ],
       whyItMatters: [
@@ -5382,13 +5386,13 @@ const viToolPages = {
           body: 'Đầu vào: một ảnh selfie WebP 640 KB, 1080 x 1080, chụp trước kệ sách. Chuyển mô hình sang BiRefNet Portrait, được tinh chỉnh cho người và tóc. Đầu ra là một tệp PNG 1080 x 1080 với người hiện rõ hoàn toàn và các kệ sách hoàn toàn trong suốt. Với 1,17 megapixel, lượt chạy mô hình diễn ra nhanh; phần lớn thời gian thực tế là việc tải lên và ghi PNG. Vì nhánh AI bỏ qua bước sao chép siêu dữ liệu, tệp PNG không có EXIF, thường là điều bạn muốn cho ảnh hồ sơ.',
         },
       ],
-      whenNotToUse: 'Đừng dùng công cụ này khi chủ thể không phải là một vật riêng biệt duy nhất: một đám đông, một phong cảnh, một họa tiết hay một không gian nội thất không có tiền cảnh rõ ràng khiến mô hình không có gì để tách, và mặt nạ sẽ tùy tiện. Đây cũng là công cụ không phù hợp khi bạn muốn làm mờ nhẹ phía sau chủ thể thay vì làm trong suốt, khi bạn cần kết quả ở dạng JPG (JPG không chứa được kênh alpha, nên bạn sẽ phải làm phẳng ảnh sau đó), và khi đầu vào là ảnh chụp màn hình hoặc hình vẽ nét, nơi ISNet hoặc thao tác chọn thủ công trong trình chỉnh sửa hiệu quả hơn một mô hình được huấn luyện trên ảnh chụp.',
+      whenNotToUse: 'Đừng dùng công cụ này khi chủ thể không phải là một vật riêng biệt duy nhất: một đám đông, một phong cảnh, một họa tiết hay một không gian nội thất không có tiền cảnh rõ ràng khiến mô hình không có gì để tách, và mặt nạ sẽ tùy tiện. Đây cũng là công cụ không phù hợp khi bạn muốn làm mờ nhẹ phía sau chủ thể thay vì làm trong suốt, khi nền mới cần một màu khác trắng hoặc đen, hay một hình ảnh (hãy tải PNG về và ghép trong trình chỉnh sửa), và khi đầu vào là ảnh chụp màn hình hoặc hình vẽ nét, nơi ISNet hoặc thao tác chọn thủ công trong trình chỉnh sửa hiệu quả hơn một mô hình được huấn luyện trên ảnh chụp.',
       whyMediaManipulator: [
         'Bảy mô hình phân đoạn thực thụ được hiển thị theo tên, nên bạn có thể chuyển từ mô hình tổng quát sang bản chân dung hoặc bản U2Net khi một đường viền ra sai.',
-        'Đầu ra là một tệp PNG trong suốt thuần túy ở độ phân giải đầy đủ, không hình mờ và không bị ép giảm kích thước.',
+        'Đầu ra là ảnh cắt ở độ phân giải đầy đủ, không hình mờ và không bị ép giảm kích thước: PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.',
         'Mô hình chạy trên phần cứng do chúng tôi vận hành, và công cụ tiêu chuẩn không cần tài khoản. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ],
-      privacyNote: 'Ảnh của bạn được ghi vào uploads/<jobId>/ trên máy chủ của chúng tôi và được rembg đọc, chạy trên GPU trong cùng máy; ảnh cắt được ghi vào outputs/<jobId>/converted.png. Không có API bên ngoài nào được gọi để phân đoạn và không có gì từ ảnh của bạn được dùng để huấn luyện bất cứ thứ gì. Như mọi ảnh tải lên, tệp cũng được kiểm tra một lần bởi một bước phân tích tự động dùng mô hình thị giác chạy trên máy chủ của chúng tôi, và bản tóm tắt đó được lưu cùng tác vụ. Tệp PNG không mang EXIF từ ảnh gốc vì bước sao chép siêu dữ liệu không chạy với các thao tác AI. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+      privacyNote: 'Ảnh của bạn được ghi vào uploads/<jobId>/ trên máy chủ của chúng tôi và được rembg đọc, chạy trên GPU trong cùng máy; ảnh cắt được ghi vào outputs/<jobId>/ dưới dạng converted.png, .webp hoặc .jpg. Không có API bên ngoài nào được gọi để phân đoạn và không có gì từ ảnh của bạn được dùng để huấn luyện bất cứ thứ gì. Như mọi ảnh tải lên, tệp cũng được kiểm tra một lần bởi một bước phân tích tự động dùng mô hình thị giác chạy trên máy chủ của chúng tôi, và bản tóm tắt đó được lưu cùng tác vụ. Ảnh cắt không mang EXIF từ ảnh gốc vì bước sao chép siêu dữ liệu không chạy với các thao tác AI. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       faq: [
         {
           question: 'Xóa nền có miễn phí không?',
@@ -5399,12 +5403,12 @@ const viToolPages = {
           answer: 'Giữ BiRefNet General cho đồ vật, sản phẩm và hầu hết ảnh chụp. Chọn BiRefNet Portrait hoặc U2Net Human Segmentation cho ảnh người, và BiRefNet General Lite hoặc U2Net Lite khi bạn muốn xử lý nhanh hơn trên ảnh lớn.',
         },
         {
-          question: 'Vì sao đầu ra luôn là PNG?',
-          answer: 'API bắt buộc phần mở rộng .png cho thao tác này vì ảnh cắt cần kênh alpha; JPG không có kênh này và sẽ hiển thị nền thành màu đen hoặc trắng. Hãy chuyển sang định dạng khác sau đó nếu bạn đã làm phẳng ảnh lên một nền màu.',
+          question: 'Tôi nên tải về định dạng nào?',
+          answer: 'PNG, định dạng mặc định, giữ độ trong suốt không mất dữ liệu và mở được ở hầu hết mọi nơi. WebP cũng giữ độ trong suốt và thường nhỏ hơn nhiều, nên hợp với trang web. JPG hoàn toàn không có độ trong suốt, nên phần nền đã xóa sẽ thành màu trắng hoặc đen bạn chọn cạnh định dạng; hãy chọn nó khi ảnh đằng nào cũng sẽ được đặt trên màu đó.',
         },
         {
           question: 'Tôi có thể nhận nền trắng thay vì nền trong suốt không?',
-          answer: 'Không trực tiếp từ công cụ này. Hãy đặt tệp PNG lên một lớp trắng trong bất kỳ trình chỉnh sửa nào hoặc trong Darkroom; các điểm ảnh trong suốt sẽ mang màu của lớp bên dưới.',
+          answer: 'Có. Chọn định dạng JPG và giữ màu trắng trong lựa chọn nền hiện ra bên dưới (hoặc chọn đen); phần nền đã xóa sẽ được tô bằng màu đó. Với màu khác, hãy tải PNG về và đặt nó lên một lớp màu đó trong bất kỳ trình chỉnh sửa nào hoặc trong Darkroom.',
         },
         {
           question: 'Công cụ có xử lý được tóc, lông và đồ thủy tinh không?',
@@ -5416,12 +5420,12 @@ const viToolPages = {
         },
         {
           question: 'Ảnh cắt có giữ dữ liệu EXIF của tôi không?',
-          answer: 'Không. Các thao tác AI bỏ qua bước sao chép bằng exiftool mà bộ chuyển đổi thông thường thực hiện, nên tệp PNG không có thẻ máy ảnh, ngày tháng hay GPS.',
+          answer: 'Không. Các thao tác AI bỏ qua bước sao chép bằng exiftool mà bộ chuyển đổi thông thường thực hiện, nên dù bạn chọn định dạng nào, ảnh cắt cũng không có thẻ máy ảnh, ngày tháng hay GPS.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'Đầu ra luôn là PNG trong suốt. Xóa nền chạy trên máy chủ GPU cục bộ của chúng tôi, không qua API của bên thứ ba.',
+          'PNG và WebP giữ nền trong suốt; JPG không có độ trong suốt, nên nền sẽ thành màu trắng hoặc đen bạn chọn. Xóa nền chạy trên máy chủ GPU cục bộ của chúng tôi, không qua API của bên thứ ba.',
         ],
       },
       related: [
@@ -5453,7 +5457,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Xóa nền khỏi ảnh',
-        description: 'Tải lên một bức ảnh. Công cụ này được đặt sẵn ở chế độ xóa nền bằng AI và xuất ra PNG trong suốt. Chỉ cần tải lên và chuyển đổi — chủ thể được giữ lại và nền bị xóa.',
+        description: 'Tải lên một bức ảnh. Công cụ này được đặt sẵn ở chế độ xóa nền bằng AI. Giữ PNG hoặc chọn WebP để có ảnh cắt trong suốt, hoặc chọn JPG để chủ thể nằm trên nền trắng hay đen.',
       },
     },
     'image-to-pdf': {
@@ -5758,17 +5762,18 @@ const viToolPages = {
     'compress-video': {
       name: 'Nén video',
       h1: 'Nén video trực tuyến mà không làm hỏng chất lượng',
-      tagline: 'Giảm dung lượng tệp MP4, WebM, MOV, MKV và AVI cho web, email, mạng xã hội và tải lên đám mây.',
+      tagline: 'Thu nhỏ tệp MP4, WebM, MOV, MKV và AVI theo chất lượng, hoặc đến một dung lượng tính bằng MB do bạn đặt cho Discord, WhatsApp, email và web.',
       metaTitle: 'Nén video trực tuyến (miễn phí) | Media Manipulator',
       metaDescription: 'Công cụ nén video trực tuyến miễn phí. Giảm dung lượng tệp MP4, WebM, MOV, MKV và AVI mà vẫn giữ chất lượng tốt. Không cần đăng ký. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Nén video trực tuyến mà không làm hỏng chất lượng',
       ogDescription: 'Thu nhỏ tệp video MP4, WebM, MOV và AVI cho web mà vẫn giữ chất lượng xem tốt.',
-      intro: 'Một tệp video lớn là do bitrate của nó: số bit mà bộ mã hóa dùng cho mỗi giây cảnh quay. Điện thoại và phần mềm quay màn hình dùng bit rất hào phóng, vì vậy một clip 1080p ngắn có thể nặng hàng chục hoặc hàng trăm megabyte. Trang này mở một trình nén với ba tùy chọn thay vì trình chuyển đổi đầy đủ: mức nén, định dạng chứa đầu ra, cùng độ phân giải và codec tùy chọn. Trên máy chủ của chúng tôi, tác vụ là một lệnh FFmpeg duy nhất: mã hóa lại hình ảnh ở mức chất lượng không đổi (CRF) tương ứng với mức nén, mã hóa lại âm thanh thành AAC hoặc Opus, và ghi kết quả với chỉ mục ở đầu tệp để video bắt đầu phát trước khi tải xong hoàn toàn.',
+      intro: 'Một tệp video lớn là do bitrate của nó: số bit mà bộ mã hóa dùng cho mỗi giây cảnh quay. Điện thoại và phần mềm quay màn hình dùng bit rất hào phóng, vì vậy một clip 1080p ngắn có thể nặng hàng chục hoặc hàng trăm megabyte. Trang này mở một trình nén gọn nhẹ thay cho trình chuyển đổi đầy đủ, với hai cách yêu cầu. Theo chất lượng, bạn chọn mức nén và FFmpeg mã hóa lại hình ảnh với thiết lập chất lượng cố định (CRF), nên dung lượng phụ thuộc vào nội dung. Theo dung lượng mục tiêu, bạn nhập mức tối đa tệp được phép nặng, hoặc chọn nút Discord, WhatsApp hay Email, và FFmpeg mã hóa hai lượt với bitrate tính từ độ dài video để kết quả bằng hoặc dưới con số đó. Cả hai cách đều mã hóa lại âm thanh sang AAC hoặc Opus và ghi tệp MP4 với chỉ mục ở đầu, để video bắt đầu phát trước khi tải xong.',
       whatItDoes: [
         'Mã hóa lại video ở một mức chất lượng cố định thay vì bitrate cố định: Tệp nhỏ nhất là CRF 31, Cân bằng là CRF 26 và Chất lượng cao là CRF 22.',
         'Xuất ra MP4 (mặc định H.264, hoặc H.265/HEVC khi bạn chọn) hoặc WebM (VP9 với âm thanh Opus).',
         'Có thể thu nhỏ hình ảnh xuống 1080p, 720p hoặc 480p ngay trong cùng một lượt mà vẫn giữ tỷ lệ khung hình.',
         'Có thể bỏ hẳn track âm thanh để có tệp nhỏ nhất có thể.',
+        'Cũng nén đến một dung lượng mục tiêu: nhập dung lượng bằng MB hoặc chọn một mức có sẵn, và lần mã hóa hai lượt sẽ bằng hoặc dưới mức đó, hạ độ phân giải xuống 1080p, 720p hoặc 480p khi dung lượng quá nhỏ so với bản gốc. Kết quả không bao giờ lớn hơn mục tiêu.',
         'Chấp nhận tệp tải lên MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG và MPG; trang chuyển đổi đầy đủ xử lý ProRes và các định dạng dựng phim khác.',
       ],
       flowSteps: [
@@ -5777,8 +5782,8 @@ const viToolPages = {
           description: 'Trình duyệt đưa tệp thẳng vào kho lưu trữ của chúng tôi, rồi yêu cầu API bắt đầu tác vụ.',
         },
         {
-          title: 'Chọn mức nén',
-          description: 'Cân bằng được chọn sẵn. Tệp nhỏ nhất đánh đổi chi tiết nhìn thấy được để lấy kích thước; Chất lượng cao giữ lại nhiều chi tiết hơn.',
+          title: 'Chọn chất lượng hoặc dung lượng mục tiêu',
+          description: 'Cân bằng được chọn sẵn. Với giới hạn cứng, chuyển sang Dung lượng mục tiêu và nhập số MB hoặc chọn Discord, WhatsApp hay Email.',
         },
         {
           title: 'Tùy chọn đổi định dạng, độ phân giải hoặc codec',
@@ -5786,7 +5791,7 @@ const viToolPages = {
         },
         {
           title: 'FFmpeg mã hóa lại',
-          description: 'libx264, libx265 hoặc libvpx-vp9 với CRF theo mức bạn chọn, cùng âm thanh AAC hoặc Opus và faststart cho MP4.',
+          description: 'libx264, libx265 hoặc libvpx-vp9 với CRF theo mức bạn chọn, hoặc hai lượt với bitrate tính sẵn cho một mục tiêu, cùng âm thanh AAC hoặc Opus.',
         },
         {
           title: 'Tải xuống tệp nhỏ hơn',
@@ -5800,6 +5805,9 @@ const viToolPages = {
         'Lựa chọn độ phân giải trở thành scale=-1:1080, scale=-1:720 hoặc scale=-1:480: chiều cao cố định, chiều rộng được tính từ tỷ lệ khung hình của nguồn. Chiều cao được áp dụng đúng như đã chọn, nên chọn 1080p cho nguồn 720p sẽ phóng to video và làm tệp lớn hơn chứ không nhỏ đi; hãy chọn chiều cao bằng hoặc thấp hơn nguồn.',
         'Tùy chọn bỏ track âm thanh thêm -an. Nếu không, âm thanh được mã hóa lại bằng bộ mã hóa AAC gốc của FFmpeg ở bitrate mặc định (không truyền -b:a; với stereo thường khoảng 128 kbps), chỉ chiếm một phần nhỏ của tệp ở mọi mức nén.',
         'Việc nén dựa trên CRF, nên kích thước đầu ra phụ thuộc vào nội dung: slide tĩnh nén được mạnh hơn nhiều so với cảnh pháo giấy hay mặt nước. Máy chủ kiểm tra CRF nằm trong khoảng 0 đến 51 và mức nén là một trong ba tên hợp lệ trước khi bắt đầu mã hóa.',
+        'Dung lượng mục tiêu là mã hóa hai lượt. Lượt 1 phân tích video khi tắt âm thanh và ghi một tệp thống kê; lượt 2 mã hóa ở bitrate trung bình đã tính (-b:v với -pass 2 cho libx264 và libvpx-vp9, x265-params pass=2 cho libx265). Ngân sách là mục tiêu trừ 4% cho độ lệch của bộ điều khiển bitrate và phần phụ của container, rồi trừ âm thanh, vốn giảm từ 128 xuống 32 kbps khi mục tiêu nhỏ lại. Không thể kết hợp dung lượng mục tiêu với CRF hay bitrate.',
+        'Bộ lập kế hoạch tính xem mỗi điểm ảnh của mỗi khung hình sẽ nhận bao nhiêu bit, và hạ cạnh ngắn xuống 1080, 720 hoặc 480 khi quá ít (0,05 bit mỗi điểm ảnh cho H.264, 0,035 cho H.265 và VP9); nó không bao giờ phóng to. Nếu tệp đã mã hóa vẫn vượt mục tiêu, nó chạy thêm một lần với bitrate giảm theo phần vượt; nếu vẫn vượt, tệp bị xóa và tác vụ thất bại, và tác vụ thất bại trả lại lượt thao tác trong ngày của nó.',
+        'Trước khi mã hóa, máy chủ kiểm tra tệp tải lên. Khi mục tiêu thấp hơn mức độ dài video cho phép (ít nhất 100 kbps cho hình ảnh cộng âm thanh nhỏ nhất và phần phụ của container), yêu cầu bị từ chối ngay cùng dung lượng nhỏ nhất có thể dùng, để bạn tăng mục tiêu hoặc cắt bớt video.',
         'Tệp tải lên cũng được đưa vào hàng đợi phân tích nội dung tự động mà mọi lượt chuyển đổi tiêu chuẩn đều trải qua: các khung hình được lấy mẫu và mô tả bằng một mô hình thị giác cục bộ, và âm thanh được chép lời trên phần cứng của chính chúng tôi. Kết quả phân tích được lưu cùng tác vụ, không được chia sẻ.',
       ],
       whyItMatters: [
@@ -5810,7 +5818,7 @@ const viToolPages = {
       useCases: [
         {
           title: 'Email và chat',
-          description: 'Đưa một đoạn quay điện thoại dài 1 phút xuống dưới giới hạn 25 MB hoặc 100 MB mà không cần gửi liên kết chia sẻ riêng.',
+          description: 'Đưa một đoạn quay điện thoại dài 1 phút xuống dưới giới hạn 20, 25 hoặc 64 MB bằng nút tương ứng, không cần gửi liên kết chia sẻ riêng.',
         },
         {
           title: 'Video nổi bật và vòng lặp nền cho trang web',
@@ -5836,8 +5844,26 @@ const viToolPages = {
         },
       ],
       whenNotToUse: 'Đừng nén một tệp mà bạn vẫn định chỉnh sửa hoặc chỉnh màu; mỗi lần mã hóa lại đều mất chi tiết, và trình dựng phim cần bản gốc hoặc một bản trung gian ProRes từ trình chuyển đổi đầy đủ. Đừng dùng công cụ này để làm clip phát được trên một thiết bị cụ thể nếu vấn đề nằm ở định dạng chứa chứ không phải kích thước; trình chuyển đổi video đổi định dạng mà không giảm chất lượng. Nếu mục tiêu duy nhất của bạn là cắt ra một đoạn, công cụ cắt video sao chép các luồng mà không mã hóa lại, vừa nhanh hơn vừa không mất dữ liệu. Và nếu tệp lớn vì nó dài, nén sẽ giúp ít hơn bạn mong đợi; một bản ghi 20 phút ở CRF 26 vẫn là một bản ghi 20 phút.',
+      sizePresets: [
+        {
+          id: 'discord',
+          heading: 'Nén video cho Discord (20 MB)',
+          body: 'Tài liệu dành cho nhà phát triển của Discord đặt giới hạn tải lên mặc định là 20 MiB cho mọi người dùng, nên nút Discord nhắm 20 MB, thấp hơn một chút. Một clip 1080p dài một phút ở dung lượng này ra 720p với khoảng 2,4 Mbps cho hình ảnh, xem trong cửa sổ chat vẫn rõ. Nếu tài khoản hay máy chủ của bạn cho phép nhiều hơn, hãy nhập con số đó.',
+        },
+        {
+          id: 'whatsapp',
+          heading: 'Nén video cho WhatsApp (64 MB)',
+          body: 'Trung tâm trợ giúp của WhatsApp nêu 64 MB là giới hạn video mặc định với kết nối chậm và 100 MB với kết nối nhanh, nên nút WhatsApp dùng 64 MB, giới hạn mà mọi người gửi đều đáp ứng. Một clip 1080p dài ba phút vừa ở 720p, và tệp đã vừa sẵn cho WhatsApp ít lý do hơn để thu nhỏ lại trên đường gửi.',
+        },
+        {
+          id: 'email',
+          heading: 'Nén video để gửi email (25 MB)',
+          body: 'Gmail cho phép 25 MB tệp đính kèm với tài khoản cá nhân và biến mọi thứ lớn hơn thành liên kết Google Drive. Các dịch vụ thư khác có giới hạn riêng; hãy nhập giới hạn của họ nếu thấp hơn. Nút Email nhắm 25 MB, chứa được khoảng hai phút video điện thoại 1080p ở 720p. Nếu thư có tệp đính kèm khác, hãy nhập dung lượng nhỏ hơn để chừa chỗ cho chúng.',
+        },
+      ],
       whyMediaManipulator: [
         'Giá trị CRF của từng mức được ghi rõ trên trang này, nên bạn có thể đoán trước mức Tệp nhỏ nhất sẽ ảnh hưởng thế nào đến cảnh quay nhiều chi tiết mà không cần chờ kết quả.',
+        'Dung lượng mục tiêu là một lời hứa, không phải ước tính: kết quả không bao giờ lớn hơn con số bạn đặt, và dung lượng mà video không thể đạt bị từ chối trước khi bạn phải chờ, kèm mức nhỏ nhất có thể dùng.',
         'H.265 trong MP4 được gắn thẻ hvc1 mà trình phát của Apple yêu cầu, điều nhiều trình nén trực tuyến bỏ quên.',
         'Việc mã hóa chạy trên máy chủ của chính chúng tôi bằng FFmpeg; không có gì được giao cho dịch vụ xử lý bên ngoài, và không có hình mờ nào được thêm vào.',
         'Mỗi lần nén được tính là một tác vụ thường trong hạn mức hằng ngày: mặc định 5 lượt mỗi ngày khi không có tài khoản, 30 lượt với tài khoản miễn phí. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
@@ -5854,23 +5880,27 @@ const viToolPages = {
         },
         {
           question: 'Tệp sẽ nhỏ đi bao nhiêu?',
-          answer: 'Điều đó phụ thuộc vào bitrate của nguồn và nội dung. Một clip điện thoại ở 12 Mbps còn nhiều dư địa và giảm mạnh ở CRF 26; một tệp đã được mã hóa ở bitrate vừa phải thì giảm ít, vì CRF chỉ dùng đúng lượng bit mà hình ảnh cần. Hạ xuống 720p và bỏ âm thanh luôn có ích.',
+          answer: 'Điều đó phụ thuộc vào bitrate của nguồn và nội dung. Một clip điện thoại ở 12 Mbps còn nhiều dư địa và giảm mạnh ở CRF 26; một tệp đã được mã hóa ở bitrate vừa phải thì giảm ít, vì CRF chỉ dùng đúng lượng bit mà hình ảnh cần. Hạ xuống 720p và bỏ âm thanh luôn có ích. Nếu bạn cần một con số cụ thể, hãy dùng Dung lượng mục tiêu và kết quả sẽ bằng hoặc dưới con số đó.',
         },
         {
-          question: 'Trình nén có thêm hình mờ hoặc thay đổi tốc độ khung hình không?',
-          answer: 'Không. Tốc độ khung hình, thời lượng và tỷ lệ khung hình được giữ nguyên, và không có gì được vẽ lên hình. Chỉ codec, CRF, chiều cao tùy chọn và việc bỏ âm thanh tùy chọn là thay đổi.',
+          question: 'Làm sao nén video cho Discord?',
+          answer: 'Chuyển trình nén sang Dung lượng mục tiêu và chọn nút Discord, nhắm 20 MB, ngay dưới giới hạn tải lên mặc định của Discord cho mọi người. Máy chủ mã hóa hai lượt để tệp bằng hoặc dưới dung lượng đó, giữ nguyên tốc độ khung hình, và chỉ hạ độ phân giải khi clip quá dài so với dung lượng đó ở độ phân giải gốc.',
+        },
+        {
+          question: 'Video lớn nhất tôi có thể gửi qua WhatsApp là bao nhiêu?',
+          answer: 'Trung tâm trợ giúp của WhatsApp nêu 64 MB ở 480p với kết nối chậm và 100 MB ở 720p với kết nối nhanh. Nút WhatsApp dùng 64 MB, nên video gửi được trong cả hai trường hợp. Gửi một tệp đã vừa sẵn giúp WhatsApp ít lý do hơn để thu nhỏ lại trên đường gửi.',
+        },
+        {
+          question: 'Làm sao để video đủ nhỏ để gửi email?',
+          answer: 'Chọn nút Email (25 MB, giới hạn đính kèm của Gmail cho tài khoản cá nhân) hoặc nhập giới hạn của nhà cung cấp bạn dùng bằng MB. Tệp vượt giới hạn sẽ được gửi dưới dạng liên kết đám mây thay vì tệp đính kèm; một video điện thoại 1080p dài hai phút vừa 25 MB sau khi hạ xuống 720p.',
+        },
+        {
+          question: 'Vì sao nó báo dung lượng nhỏ nhất có thể là khoảng N MB?',
+          answer: 'Mỗi giây video cần một lượng bit tối thiểu để hiển thị thứ gì đó xem được, nên video dài không thể vừa một mục tiêu quá nhỏ. Máy chủ kiểm tra điều này trước khi mã hóa và cho bạn biết dung lượng nhỏ nhất có thể dùng. Hãy tăng mục tiêu lên mức đó, hoặc cắt bớt video trước: một nửa độ dài cần khoảng một nửa dung lượng.',
         },
         {
           question: 'Nén video có miễn phí không, và giới hạn là gì?',
           answer: 'Mặc định, khách có 5 tác vụ thường mỗi ngày với tệp tối đa 200 MB và 5 phút video, đầu ra tối đa 1080p; tài khoản miễn phí nâng lên 30 lượt mỗi ngày, 1 GB và 20 phút. Lượt nén thất bại được hoàn lại. Các con số hiện hành có trên trang giá.',
-        },
-        {
-          question: 'Vì sao đầu ra không nhỏ hơn bản gốc?',
-          answer: 'Nguồn có lẽ đã được nén hiệu quả từ trước, hoặc có bitrate thấp so với độ phân giải. CRF không thể xuống dưới mức hình ảnh cần nếu không chọn mức nén thấp hơn. Hãy thử Tệp nhỏ nhất, hoặc hạ độ phân giải, hoặc chuyển sang H.265.',
-        },
-        {
-          question: 'Tôi có thể nén video không có âm thanh, hoặc giữ nguyên âm thanh gốc không?',
-          answer: 'Nguồn không có tiếng vẫn sẽ không có tiếng. Âm thanh trong track được giữ lại luôn được trang này mã hóa lại thành AAC (MP4) hoặc Opus (WebM); trình chuyển đổi video đầy đủ là nơi bạn đặt bitrate âm thanh cụ thể.',
         },
       ],
       related: [
@@ -5907,7 +5937,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Nén video',
-        description: 'Tải video lên và chọn một thiết lập chất lượng nhỏ hơn hoặc bitrate thấp hơn. Giữ nguyên codec để có kết quả nhanh nhất, hoặc chuyển sang WebM/H.265 để có tệp nhỏ hơn trên thiết bị hiện đại. Giữ nguyên độ phân giải cho kết quả trông tự nhiên nhất.',
+        description: 'Tải video lên, rồi nén theo chất lượng (một mức) hoặc đến dung lượng mục tiêu bằng MB, do bạn nhập hoặc đặt bằng nút Discord, WhatsApp hay Email. Giữ H.264 để phát được rộng rãi nhất, hoặc chuyển sang WebM/H.265 để có tệp nhỏ hơn trên thiết bị hiện đại.',
       },
     },
     'video-trimmer': {
@@ -6389,7 +6419,7 @@ const viToolPages = {
         'Lệnh tách âm thanh chính xác là ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, nên một track stereo 48 kHz được gộp về mono và lấy mẫu lại trước khi đến Whisper. Tệp trung gian đó chiếm 32 KB mỗi giây (khoảng 1,9 MB mỗi phút) dung lượng đĩa trong lúc tác vụ chạy và bị xóa sau đó.',
         'whisper-ctranslate2 được khởi chạy với --model medium --device cuda --compute_type float16 --vad_filter True và --output_format json; API phân tích JSON đó và tự tạo định dạng bạn đã chọn. Mô hình là một thiết lập của máy chủ (WHISPER_CT2_MODEL), nên medium là mặc định, không phải một cam kết.',
         'Đầu ra VTT bắt đầu bằng tiêu đề WEBVTT và đánh số từng dòng phụ đề; dấu thời gian có dạng HH:MM:SS.mmm. SRT là cùng danh sách dòng phụ đề nhưng dùng dấu phẩy để ngăn cách mili giây. Đoạn nào có thời điểm kết thúc bằng thời điểm bắt đầu sẽ được cho thêm nửa giây để trình phát vẫn hiển thị.',
-        'Đầu ra JSON chứa language, hasAudio, hasSpeech, transcript, durationSeconds và một mảng segments gồm {id, start, end, text} với thời gian làm tròn đến mili giây. Đầu ra này không có thời gian theo từng từ và không có điểm tin cậy.',
+        'Đầu ra JSON chứa language, hasAudio, hasSpeech, transcript, durationSeconds và một mảng segments gồm {id, start, end, text} với thời gian làm tròn đến mili giây. Đánh dấu Thời gian từng từ (JSON) thì mỗi đoạn còn có thêm mảng words gồm {word, start, end, probability}; khi gắn nhãn người nói, mỗi đoạn và mỗi từ cũng ghi rõ người nói. Bản thân đoạn không có điểm tin cậy riêng.',
         'Mặc định mỗi lần chỉ chạy một tiến trình Whisper (WHISPER_GPU_CONCURRENCY=1), và bộ lập lịch GPU kiểm tra VRAM còn trống trước khi bắt đầu; mô hình medium ở float16 cần khoảng 3,5 GB cộng 512 MB dự phòng. Nếu card đang bận, tác vụ của bạn chờ trong hàng đợi thay vì thất bại.',
         'Khi bật bộ lọc VAD, một tệp toàn nhạc hoặc lời nói rất nhỏ có thể trả về thông báo "Audio was detected but no recognizable speech was found." (phát hiện có âm thanh nhưng không tìm thấy lời nói nhận diện được). Thông báo đó được ghi vào tệp bản chép lời để tệp tải xuống không bao giờ trống.',
       ],
@@ -6426,7 +6456,7 @@ const viToolPages = {
           body: 'Một tệp MP3 192 kbps tương đương 24 KB mỗi giây, nên 1.080 giây vào khoảng 26 MB. Tệp chỉ có âm thanh bị áp cùng giới hạn thời lượng như video, nên 18 phút cần tài khoản miễn phí (giới hạn 20 phút) thay vì phiên khách (5 phút). Không có video để bỏ qua, nhưng tệp vẫn được chuyển thành PCM mono 16 kHz trước (khoảng 35 MB trên đĩa, bị xóa sau đó). Ngôn ngữ được nhận diện từ âm thanh và ghi vào JSON dưới dạng mã hai chữ cái, và mỗi đoạn mang thời điểm bắt đầu và kết thúc riêng. Tệp JSON lớn hơn tệp TXT của cùng bản ghi vì mỗi đoạn được bọc trong một đối tượng riêng, nhưng vẫn nhỏ hơn một megabyte khá nhiều.',
         },
       ],
-      whenNotToUse: 'Đừng dùng công cụ này khi bạn cần thời gian theo từng từ, nhãn người nói hoặc điểm tin cậy: đầu ra không có những thứ đó, chỉ có dấu thời gian ở cấp đoạn. Đây cũng không phải công cụ phù hợp cho tệp mà âm thanh là nhạc không có lời nói, vì bộ lọc phát hiện giọng nói sẽ bỏ qua và bạn sẽ nhận một thông báo ngắn thay vì lời bài hát. Nếu bạn chỉ cần nghe tệp, hoặc muốn dịch phụ đề sang ngôn ngữ khác, bạn đang cần một bước khác. Và nếu bản ghi dài hơn mức gói của bạn cho phép (mặc định 5 phút với khách, 20 phút với tài khoản miễn phí), hãy cắt bớt trước hoặc đăng nhập.',
+      whenNotToUse: 'Đừng dùng công cụ này khi bạn cần tên thật của mọi người trên các dòng: nhãn người nói, ở nơi biểu mẫu có cung cấp, ghi Speaker 1, Speaker 2 và cứ thế, còn đặt tên cho họ là việc của bạn. Đây cũng không phải công cụ phù hợp cho tệp mà âm thanh là nhạc không có lời nói, vì bộ lọc phát hiện giọng nói sẽ bỏ qua và bạn sẽ nhận một thông báo ngắn thay vì lời bài hát. Nếu bạn chỉ cần nghe tệp, hoặc muốn dịch phụ đề sang ngôn ngữ khác, bạn đang cần một bước khác. Và nếu bản ghi dài hơn mức gói của bạn cho phép (mặc định 5 phút với khách, 20 phút với tài khoản miễn phí), hãy cắt bớt trước hoặc đăng nhập.',
       whyMediaManipulator: [
         'Bạn chọn VTT, SRT, TXT hoặc JSON trước khi tải lên, nên không cần bước chuyển đổi thứ hai sau khi đã có bản chép lời.',
         'Whisper chạy trên GPU của chính chúng tôi với bộ nhớ đệm mô hình đặt ở chế độ ngoại tuyến; không dịch vụ nhận dạng giọng nói bên ngoài nào nhận được âm thanh.',
@@ -6440,7 +6470,11 @@ const viToolPages = {
         },
         {
           question: 'Bản chép lời JSON có điểm tin cậy hoặc thời gian theo từng từ không?',
-          answer: 'Không. Mỗi đoạn có id, thời điểm bắt đầu và kết thúc tính bằng giây (làm tròn đến mili giây) và nội dung văn bản. Tệp cũng ghi lại ngôn ngữ nhận diện được, thời lượng và việc có tìm thấy lời nói hay không, nhưng không có thời gian theo từng từ và không có xác suất.',
+          answer: 'Thời gian từng từ thì có: chọn JSON và đánh dấu Thời gian từng từ (JSON), mỗi đoạn sẽ liệt kê các từ của nó, mỗi từ có thời điểm bắt đầu và kết thúc tính bằng giây cùng xác suất mà mô hình gán cho từ đó. Không có tùy chọn này, mỗi đoạn có id, thời điểm bắt đầu và kết thúc (làm tròn đến mili giây) và nội dung văn bản. Tệp cũng ghi lại ngôn ngữ nhận diện được, thời lượng và việc có tìm thấy lời nói hay không; bản thân đoạn không có điểm tin cậy riêng.',
+        },
+        {
+          question: 'Tôi có thể nhận nhãn người nói không?',
+          answer: 'Khi biểu mẫu hiện mục Gắn nhãn người nói, hãy đánh dấu và mỗi dòng sẽ được đặt tên Speaker 1, Speaker 2 và cứ thế, theo thứ tự các giọng lần đầu cất lời: một thẻ giọng trên mỗi cue VTT, tên ở mỗi lần đổi người nói trong SRT và TXT, và trường speaker trên mỗi đoạn JSON. Bạn có thể đặt số người nói từ 2 đến 8 hoặc để tự động. Trong tệp, tên vẫn giữ bằng tiếng Anh, còn thay bằng tên thật là việc của bạn. Nếu bạn không thấy tùy chọn này, nghĩa là nó chưa được bật.',
         },
         {
           question: 'Tôi có thể chép lời tệp dài bao nhiêu?',
@@ -8067,13 +8101,14 @@ const viToolPages = {
       metaDescription: 'Loại bỏ giọng hát khỏi bài hát bằng AI và tải bản nhạc nền về cùng định dạng với tệp của bạn, hoặc FLAC hoặc WAV. Bản karaoke và bản luyện tập, trên GPU của chúng tôi. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Loại bỏ giọng hát khỏi bài hát để làm karaoke',
       ogDescription: 'Loại bỏ tiếng hát khỏi bài hát bằng AI và tải bản nhạc nền về dạng MP3, FLAC hoặc WAV.',
-      intro: 'Những buổi tối karaoke, luyện hát và thu bản cover đều cần ban nhạc mà không có ca sĩ. Trang này đưa bài hát qua Demucs (mô hình htdemucs) trên GPU của chúng tôi ở chế độ hai stem, tách bản phối thành "giọng hát" và "mọi thứ còn lại", rồi trả về stem mọi thứ còn lại. Bản nhạc nền mặc định trả về cùng định dạng với tệp của bạn, nên một tệp MP3 320 kbps vẫn là MP3 320 kbps thay vì phình to thành WAV; FLAC và WAV luôn sẵn sàng khi bạn muốn một tệp không mất dữ liệu để chỉnh sửa.',
+      intro: 'Những buổi tối karaoke, luyện hát và thu bản cover đều cần ban nhạc mà không có ca sĩ. Trang này đưa bài hát qua Demucs (mô hình htdemucs) trên GPU của chúng tôi ở chế độ hai stem, tách bản phối thành "giọng hát" và "mọi thứ còn lại", rồi trả về stem mọi thứ còn lại. Bản nhạc nền mặc định trả về cùng định dạng với tệp của bạn, nên một tệp MP3 320 kbps vẫn là MP3 320 kbps thay vì phình to thành WAV; FLAC và WAV luôn sẵn sàng khi bạn muốn một tệp không mất dữ liệu để chỉnh sửa. Hãy chọn Tách thành stem để nhận mọi phần của bài hát từ một lượt chạy, trong một tệp ZIP: hai stem (giọng hát và nhạc nền), bốn (giọng hát, trống, bass và khác), hoặc sáu với guitar và piano khi biểu mẫu có cung cấp.',
       whatItDoes: [
         'Chạy Demucs htdemucs với --two-stems=vocals, nên mô hình chỉ ước tính hai phần: giọng hát chính và phần đệm.',
         'Giữ stem no_vocals và bỏ stem giọng hát; kết quả là một tệp stereo đã loại bỏ tiếng hát.',
         'Quy "Giống tệp gốc" về một định dạng cụ thể khi tải lên: MP3 vẫn là MP3, AAC/M4A vẫn là AAC/M4A, OGG và Opus giữ nguyên, còn đầu vào WAV, FLAC, AIFF hoặc ALAC trả về dạng FLAC.',
         'Ghi stem MP3 và AAC ở 320 kbps thay vì 192 kbps như các công cụ âm thanh khác, để bước mã hóa không thêm suy hao nghe thấy được lên trên quá trình tách.',
         'Hiển thị dung lượng đầu ra ước tính cho từng lựa chọn định dạng trước khi bạn bắt đầu, dựa trên độ dài tệp của bạn.',
+        'Ở chế độ Tách thành stem, chạy Demucs một lượt cho số stem bạn chọn và trả về mọi stem trong một tệp ZIP mang tên bài hát của bạn, mỗi stem theo cùng quy tắc định dạng; kết quả liệt kê các stem, mỗi stem có trình phát riêng.',
       ],
       flowSteps: [
         {
@@ -8081,16 +8116,16 @@ const viToolPages = {
           description: 'Một bản nhạc bạn sở hữu hoặc được cấp phép sử dụng, ở dạng MP3, WAV, FLAC, M4A, AAC, OGG hoặc Opus.',
         },
         {
-          title: 'Loại bỏ giọng hát được đặt sẵn',
-          description: 'Thao tác được cố định; "Định dạng đầu ra" mặc định là Giống tệp gốc, với MP3, FLAC và WAV là các lựa chọn khác.',
+          title: 'Chọn phần giữ lại',
+          description: 'Loại bỏ giọng hát đang được chọn; chuyển sang Tách giọng hát hoặc Tách thành stem và chọn số stem. Định dạng đầu ra mặc định là Giống đầu vào, với MP3, FLAC và WAV là các lựa chọn khác.',
         },
         {
           title: 'Demucs tách bản phối',
-          description: 'Mô hình xử lý bài hát theo từng đoạn 7 giây trên GPU của chúng tôi và ghi ra vocals.wav và no_vocals.wav.',
+          description: 'Mô hình xử lý bài hát theo từng đoạn 7 giây trên GPU của chúng tôi và ghi vocals.wav và no_vocals.wav, hoặc mỗi stem một tệp khi tách.',
         },
         {
           title: 'Mã hóa và tải xuống',
-          description: 'Stem no_vocals được mã hóa theo định dạng đã xác định và sẵn sàng để tải xuống.',
+          description: 'Stem bạn yêu cầu được mã hóa theo định dạng đã xác định và sẵn sàng để tải xuống; khi tách, mọi stem đều được mã hóa và gộp vào một ZIP.',
         },
       ],
       advancedDetails: [
@@ -8100,6 +8135,8 @@ const viToolPages = {
         'Quy tắc này ra đời từ một tác vụ có thật: một tệp MP3 87 phút, 68 MB từng trả về thành tệp WAV 880 MB. PCM không thêm được độ trung thực mà một nguồn mất dữ liệu chưa từng có, nên giờ đây mặc định không bao giờ phóng to âm thanh mất dữ liệu thành WAV; việc chủ động chọn WAV vẫn được đáp ứng.',
         'Việc tách không bao giờ hoàn hảo. Đuôi tiếng vang của giọng hát, bè hòa âm và bất cứ thứ gì mô hình nghe như "giống giọng người" (một số tiếng synth lead, tiếng huýt sáo) có thể lọt vào bản nhạc nền, và các bản phối dày đặc tách kém hơn các bản sản xuất hiện đại, thoáng.',
         'Biểu mẫu cảnh báo khi lựa chọn WAV sẽ vượt quá 500 MB, vì WAV 44,1 kHz stereo 16-bit là 176.400 byte mỗi giây, khoảng 10,6 MB mỗi phút.',
+        'Tách thành stem với 2 là cùng lượt chạy hai stem nhưng giữ cả hai nửa; 4 chạy htdemucs không có --two-stems và giữ giọng hát, trống, bass và khác; 6 chạy mô hình sáu nguồn htdemucs_6s, thêm guitar và piano. Dù số stem là bao nhiêu, đó vẫn là một lượt chạy và một tác vụ AI.',
+        'Trống, bass và các stem còn lại là ước tính của mô hình cho từng phần từ bản phối hoàn chỉnh, không phải bản thu nhiều track mà bài hát được ghi âm, nên sẽ có chút lẫn tiếng: tiếng hi-hat trong khác, tiếng synth trầm trong bass. Khác chứa mọi thứ còn lại, như phím, dây và hiệu ứng. Với sáu stem, guitar dùng được và piano là stem yếu nhất, lẫn tiếng và nhiễu nhiều nhất; chính những người tạo ra mô hình cũng gọi mô hình sáu nguồn là thử nghiệm.',
       ],
       whyItMatters: [
         'Hầu hết bài hát không có bản nhạc nền chính thức, và các bản backing track có bản quyền thường được thu âm lại thay vì giữ bản phối gốc.',
@@ -8123,6 +8160,10 @@ const viToolPages = {
           title: 'Nhạc nền cho video',
           description: 'Lấy một nền nhạc không lời từ nhạc bạn được cấp phép sử dụng cho dự án Darkroom.',
         },
+        {
+          title: 'Chơi cùng với một phần bị tắt',
+          description: 'Tách bài hát thành bốn stem rồi bỏ trống hoặc bass trong trình chỉnh sửa âm thanh để tự chơi phần đó.',
+        },
       ],
       workedExamples: [
         {
@@ -8134,13 +8175,13 @@ const viToolPages = {
           body: 'Một tệp WAV stereo 16-bit 44,1 kHz là 176.400 byte mỗi giây, nên 290 giây là khoảng 51 MB, vẫn trong giới hạn 5 phút cho khách. Vì đầu vào không mất dữ liệu, Giống tệp gốc được xác định là FLAC: biểu mẫu ước tính tệp FLAC khoảng 55 phần trăm kích thước PCM, khoảng 28 MB, và con số thực tế tùy vào bản nhạc. Chọn WAV thay vào đó sẽ trả stem về dạng PCM 16-bit khoảng 51 MB, bằng kích thước đầu vào; chọn MP3 cho khoảng 11,6 MB ở 320 kbps. Cả ba đều từ cùng một stem no_vocals, chỉ khác bộ mã hóa.',
         },
       ],
-      whenNotToUse: 'Đừng dùng công cụ này với nhạc bạn không sở hữu hoặc không có giấy phép; bạn chịu trách nhiệm về cách sử dụng kết quả. Đây cũng là công cụ không phù hợp khi bạn muốn giữ ca sĩ thay vì ban nhạc (đó là thao tác tách giọng hát trong cùng biểu mẫu), khi bạn cần tách bốn phần thành trống, bass và các nhạc cụ khác (trang này chỉ tạo ra giọng hát và phần đệm), hoặc khi bản ghi là lời nói thay vì tiếng hát, vốn được các trang Làm sạch giọng nói và tiếng ồn nền xử lý tốt hơn. Các bản thu mono rất cũ và bản thu lén buổi diễn trực tiếp có giọng hát lọt vào mọi micro sẽ tách kém, nên hãy chờ đợi những tiếng vọng mờ nghe thấy được ở đó.',
+      whenNotToUse: 'Đừng dùng công cụ này với nhạc bạn không sở hữu hoặc không có giấy phép; bạn chịu trách nhiệm về cách sử dụng kết quả. Đây là công cụ không phù hợp khi bản ghi là lời nói thay vì tiếng hát, vốn được các trang Làm sạch giọng nói và tiếng ồn nền xử lý tốt hơn, và khi bạn cần bản thu nhiều track gốc: các stem tách ra là ước tính từ bản phối hoàn chỉnh, không bao giờ là các track mà bài hát được ghi âm. Các bản thu mono rất cũ và bản thu lén buổi diễn trực tiếp có giọng hát lọt vào mọi micro sẽ tách kém, nên hãy chờ đợi những tiếng vọng mờ nghe thấy được ở đó.',
       whyMediaManipulator: [
         'Việc tách chạy trên GPU do chúng tôi vận hành với mô hình Demucs htdemucs; nhạc của bạn không được gửi đến dịch vụ tách stem bên ngoài.',
         'Mặc định đầu ra theo tệp của bạn, với stem MP3 hoặc AAC được mã hóa ở 320 kbps, và FLAC hoặc WAV chỉ cách một cú nhấp.',
         'Dung lượng ước tính cho từng định dạng được hiển thị trước khi bạn bắt đầu, nên một tệp WAV quá lớn là lựa chọn của bạn, không phải điều bất ngờ.',
       ],
-      privacyNote: 'Bài hát của bạn được lưu trong thư mục tác vụ và chuyển cho Demucs trên GPU của chính chúng tôi, mô hình này ghi stem giọng hát và stem phần đệm vào thư mục nháp; chỉ phần đệm được mã hóa thành tệp tải xuống của bạn, và thư mục nháp (kể cả stem giọng hát bị bỏ đi) bị xóa khi tác vụ kết thúc. Bản nhạc nền đã mã hóa được giữ cùng tác vụ. Tệp âm thanh tải lên cũng đi qua một bước phân tích tự động trên máy chủ của chúng tôi, bước này chép lời tệp bằng Whisper cho một lượt rà soát nội bộ được giữ cùng tác vụ. Không có nhà cung cấp AI bên thứ ba nào tham gia. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+      privacyNote: 'Bài hát của bạn được lưu trong thư mục tác vụ và chuyển cho Demucs trên GPU của chính chúng tôi, mô hình này ghi các stem vào thư mục nháp; Loại bỏ giọng hát chỉ mã hóa phần đệm thành tệp tải xuống của bạn, Tách thành stem mã hóa mọi stem vào một tệp ZIP, và thư mục nháp (kể cả mọi stem bạn không yêu cầu) bị xóa khi tác vụ kết thúc. Kết quả đã mã hóa được giữ cùng tác vụ. Tệp âm thanh tải lên cũng đi qua một bước phân tích tự động trên máy chủ của chúng tôi, bước này chép lời tệp bằng Whisper cho một lượt rà soát nội bộ được giữ cùng tác vụ. Không có nhà cung cấp AI bên thứ ba nào tham gia. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       faq: [
         {
           question: 'Mọi dấu vết của ca sĩ có biến mất hết không?',
@@ -8156,7 +8197,11 @@ const viToolPages = {
         },
         {
           question: 'Tôi có thể lấy riêng giọng hát thay vì phần nhạc nền không?',
-          answer: 'Có, hãy chọn Tách giọng hát trong menu thao tác của bộ chuyển đổi âm thanh; thao tác này giữ stem vocals.wav từ cùng lượt chạy Demucs hai stem và bỏ phần đệm.',
+          answer: 'Có: hãy chọn Tách giọng hát ở đầu biểu mẫu. Chế độ này giữ stem vocals.wav từ cùng lượt chạy Demucs hai stem và bỏ phần đệm. Để giữ cả hai nửa từ một lượt chạy, hãy chọn Tách thành stem với 2.',
+        },
+        {
+          question: 'Tôi có thể nhận trống, bass và các nhạc cụ khác thành tệp riêng không?',
+          answer: 'Có: hãy chọn Tách thành stem rồi chọn 4. Bạn nhận được giọng hát, trống, bass và khác trong một tệp ZIP, và có thể nghe từng stem trong kết quả trước khi tải xuống. Đây là các ước tính được tách từ bản phối, không phải các track gốc từ phòng thu, nên giữa chúng có chút lẫn tiếng là bình thường. Khi biểu mẫu có 6, guitar và piano cũng được tách khỏi khác; guitar dùng được, piano là stem yếu nhất.',
         },
         {
           question: 'Tôi có thể tải lên video ca nhạc thay vì tệp âm thanh không?',
@@ -8164,7 +8209,7 @@ const viToolPages = {
         },
         {
           question: 'Mỗi ngày tôi có thể tách miễn phí bao nhiêu bài hát?',
-          answer: 'Mỗi bài hát là một tác vụ AI: mặc định 3 mỗi ngày khi không có tài khoản, 10 với tài khoản miễn phí, 100 với Premium và 200 với Pro. Hạn mức tác vụ AI được tính riêng, nên việc tách bài hát không ảnh hưởng đến hạn mức tác vụ thường của bạn. Bài hát bị giới hạn 5 phút với khách và 20 phút với tài khoản miễn phí, 2 giờ với các gói trả phí; /pricing có bảng hiện hành.',
+          answer: 'Mỗi bài hát là một tác vụ AI, và một lần tách cũng chỉ là một tác vụ, dù trả về hai stem hay sáu. Hạn mức tác vụ AI được tính riêng, nên việc tách bài hát không ảnh hưởng đến hạn mức tác vụ thường của bạn. Số tác vụ mỗi ngày và độ dài tối đa của bài hát bạn có thể tải lên tùy theo gói của bạn: biểu mẫu hiển thị trực tiếp cả hai, và /pricing có bảng hiện hành.',
         },
         {
           question: 'Tạo bản karaoke theo cách này có hợp pháp không?',
@@ -8173,7 +8218,7 @@ const viToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'Loại bỏ giọng hát dùng hạn mức tác vụ AI; hạn mức này và giới hạn độ dài tùy theo gói của bạn và được hiển thị trực tiếp trong biểu mẫu.',
+          'Loại bỏ giọng hát, tách giọng hát và tách thành stem đều dùng hạn mức tác vụ AI, và một lần tách được tính là một tác vụ dù có bao nhiêu stem; hạn mức này và giới hạn độ dài tùy theo gói của bạn và được hiển thị trực tiếp trong biểu mẫu.',
         ],
       },
       related: [
@@ -8205,7 +8250,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Loại bỏ giọng hát khỏi bài hát',
-        description: 'Tải bài hát lên. Loại bỏ giọng hát đã được chọn sẵn, và bản nhạc nền trả về cùng định dạng với tệp của bạn (MP3 vẫn là MP3); chọn FLAC hoặc WAV trong Định dạng đầu ra để có tệp không mất dữ liệu. Nhấn chuyển đổi.',
+        description: 'Tải bài hát lên và chọn phần giữ lại: Loại bỏ giọng hát (nhạc nền), Tách giọng hát (tiếng hát) hoặc Tách thành stem (mọi phần trong một ZIP). Kết quả trả về cùng định dạng với tệp của bạn (MP3 vẫn là MP3); chọn FLAC hoặc WAV trong Định dạng đầu ra để có tệp không mất dữ liệu. Nhấn chuyển đổi.',
       },
     },
 
@@ -16528,7 +16573,7 @@ const viToolPages = {
         "Trả lời câu hỏi về trang web dựa trên các trang trợ giúp của chính trang, nên một câu hỏi như công cụ nào thu nhỏ video để gửi email sẽ nhận được tên một công cụ cụ thể và một thiết lập, chứ không phải câu trả lời chung chung. Nó chỉ nói về Media Manipulator và lịch sự từ chối mọi chủ đề khác.",
         "Cho phép bạn thả một tệp vào trợ lý hướng dẫn bằng biểu tượng kẹp giấy. Medi đọc các thông số kỹ thuật của tệp, chẳng hạn loại, kích thước, thời lượng, độ phân giải và codec, rồi dùng chúng để đề xuất công cụ và thiết lập.",
         "Chuẩn bị các tác vụ dùng một công cụ. Hãy nói điều bạn muốn, hoặc thả một tệp và nói cứ chạy đi, rồi Medi hiển thị một thẻ xác nhận với các thiết lập bằng ngôn ngữ của bạn, hàng đợi dài bao lâu và tác vụ sẽ dùng hạn mức hằng ngày nào. Nó không bao giờ tự bắt đầu việc gì; chỉ có nút trên thẻ mới làm được điều đó.",
-        "Chỉnh sửa bên trong Aperture, Darkroom và Motion theo những yêu cầu như làm cho ảnh u buồn hơn, rút ngắn các khoảng lặng hoặc cho tiêu đề trượt vào từ bên trái. Chỉnh sửa được ghi thành một bước hoàn tác, kèm một lý do ngắn cho từng thay đổi.",
+        "Chỉnh sửa bên trong Aperture, Darkroom và Motion theo những yêu cầu như làm cho ảnh u buồn hơn, rút ngắn các khoảng lặng hoặc cho tiêu đề trượt vào từ bên trái. Chỉnh sửa được ghi thành một bước hoàn tác, kèm một lý do ngắn cho từng thay đổi. Trong Darkroom, nó còn có thể dựng một đoạn cắt ngắn từ các tệp trong khay phương tiện của bạn: Lên kế hoạch chỉnh sửa viết ra các bước, Dựng chạy từng bước một và Hoàn tác toàn bộ bản dựng gỡ bỏ tất cả cùng lúc.",
         "Tự kiểm tra kết quả bằng số liệu. Sau một chỉnh sửa, nó có thể đo bản xem trước, ví dụ độ sáng và tỷ lệ phần ảnh bị cắt về đen hoặc trắng, hoặc độ to của âm thanh, rồi điều chỉnh tối đa ba vòng, mỗi lần đều dẫn ra con số đã thay đổi.",
       ],
       flowSteps: [
@@ -16607,7 +16652,7 @@ const viToolPages = {
         },
         {
           question: "Một chỉnh sửa bằng copilot tốn của tôi bao nhiêu?",
-          answer: "Mỗi tin nhắn tạo ra một chỉnh sửa dùng một lượt chỉnh sửa bằng copilot hằng ngày của bạn; lập kế hoạch cho cả một chỉnh sửa theo từng bước sẽ dùng vài lượt. Trợ lý hướng dẫn, việc đặt câu hỏi và hoàn tác đều miễn phí. Số lượt hằng ngày của từng gói có trong bảng trên trang này và trên trang bảng giá.",
+          answer: "Mỗi tin nhắn tạo ra một chỉnh sửa dùng một lượt chỉnh sửa bằng copilot hằng ngày của bạn; lập kế hoạch cho cả một chỉnh sửa theo từng bước sẽ dùng vài lượt, và mỗi bước dựng trong Darkroom dùng thêm. Bảng cho biết một kế hoạch hoặc một lần dựng sẽ dùng bao nhiêu trước khi bạn nhấn nút. Trợ lý hướng dẫn, việc đặt câu hỏi và hoàn tác đều miễn phí. Số lượt hằng ngày của từng gói có trong bảng trên trang này và trên trang bảng giá.",
         },
         {
           question: "Medi có thể thiết lập sẵn những công cụ nào cho tôi?",
