@@ -97,7 +97,7 @@ export function TranscriptView({ result, analysis, isLoading, isAnalysisLoading,
                 </>
               )}
               {result.durationSeconds ? ` • ${t('transcribeResultView.duration', { duration: formatDuration(result.durationSeconds) })}` : ''}
-              {result.speakerCount ? ` • ${t('transcribeResultView.speakers', { count: result.speakerCount })}` : ''}
+              {result.speakerCount ? ` • ${t('transcribeResultView.speakers', { total: result.speakerCount })}` : ''}
             </p>
           </div>
         </div>

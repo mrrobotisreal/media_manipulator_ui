@@ -358,7 +358,10 @@
         "textSize": "Textgröße",
         "textColor": "Textfarbe",
         "textGravity": "Textposition",
-        "depth": "Tiefe"
+        "depth": "Tiefe",
+        "speakers": "Sprecher kennzeichnen",
+        "speakerCount": "Anzahl der Sprecher",
+        "wordTimings": "Wortzeiten (JSON)"
       },
       "values": {
         "Center": "Mitte",

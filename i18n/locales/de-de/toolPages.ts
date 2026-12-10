@@ -1871,7 +1871,7 @@ const deToolPages = {
         'Der genaue Extraktionsbefehl ist ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, eine Stereospur mit 48 kHz wird also auf Mono zusammengelegt und neu abgetastet, bevor Whisper sie sieht. Diese Zwischendatei kostet 32 KB pro Sekunde (etwa 1,9 MB pro Minute) Speicherplatz, während der Auftrag läuft, und wird danach entfernt.',
         'whisper-ctranslate2 wird mit --model medium --device cuda --compute_type float16 --vad_filter True und --output_format json gestartet; die API liest dieses JSON und erzeugt Ihr gewähltes Format selbst. Das Modell ist eine Servereinstellung (WHISPER_CT2_MODEL), medium ist also der Standard, kein Versprechen.',
         'VTT-Ausgabe beginnt mit dem WEBVTT-Header und nummeriert jeden Cue; Zeitstempel sind HH:MM:SS.mmm. SRT ist dieselbe Cue-Liste mit Kommas als Millisekundentrenner. Ein Segment, dessen Ende gleich seinem Start ist, erhält eine halbe Sekunde, damit Player es trotzdem anzeigen.',
-        'JSON-Ausgabe enthält language, hasAudio, hasSpeech, transcript, durationSeconds und ein Array segments aus {id, start, end, text} mit auf die Millisekunde gerundeten Zeiten. Es gibt in dieser Ausgabe keine Zeiten pro Wort und keine Konfidenzwerte.',
+        'JSON-Ausgabe enthält language, hasAudio, hasSpeech, transcript, durationSeconds und ein Array segments aus {id, start, end, text} mit auf die Millisekunde gerundeten Zeiten. Kreuzen Sie „Wortzeiten (JSON)“ an, dann erhält jedes Segment zusätzlich ein Array words aus {word, start, end, probability}; mit Sprecherkennzeichnung nennen jedes Segment und jedes Wort auch ihren Sprecher. Ein Segment hat keinen eigenen Konfidenzwert.',
         'Standardmäßig läuft nur ein Whisper-Prozess gleichzeitig (WHISPER_GPU_CONCURRENCY=1), und der GPU-Scheduler prüft vor dem Start den freien VRAM; das Modell medium in float16 braucht etwa 3,5 GB plus 512 MB Reserve. Ist die Karte belegt, wartet Ihr Auftrag in der Warteschlange, statt fehlzuschlagen.',
         'Mit eingeschaltetem VAD-Filter kann eine Datei, die nur Musik oder sehr leise Sprache enthält, mit „Audio was detected but no recognizable speech was found.“ zurückkommen. Diese Meldung wird in die Transkriptdatei geschrieben, sodass der Download nie leer ist.',
       ],
@@ -1908,7 +1908,7 @@ const deToolPages = {
           body: 'Ein MP3 mit 192 kbps sind 24 KB pro Sekunde, 1.080 Sekunden ergeben also etwa 26 MB. Reine Audiodateien unterliegen demselben Längenlimit wie Video, 18 Minuten brauchen also ein kostenloses Konto (Grenze 20 Minuten) statt einer Gastsitzung (5 Minuten). Es gibt kein Video zu überspringen, aber die Datei wird trotzdem zuerst in Mono-PCM mit 16 kHz umgewandelt (etwa 35 MB auf der Festplatte, danach entfernt). Die Sprache wird aus dem Audio erkannt und als zweibuchstabiger Code ins JSON geschrieben, und jedes Segment trägt seine eigene Start- und Endzeit. Das JSON ist größer als die TXT derselben Aufnahme, weil jedes Segment in ein eigenes Objekt gehüllt ist, bleibt aber deutlich unter einem Megabyte.',
         },
       ],
-      whenNotToUse: 'Verwenden Sie dies nicht, wenn Sie Zeiten pro Wort, Sprecherkennzeichnungen oder Konfidenzwerte brauchen: Die Ausgabe hat nichts davon, nur Zeitstempel auf Segmentebene. Es ist auch das falsche Tool für eine Datei, deren Audio Musik ohne Sprache ist, da der Sprachaktivitätsfilter sie überspringt und Sie statt Liedtexten eine kurze Meldung erhalten. Wenn Sie die Datei nur anhören möchten oder Untertitel in eine andere Sprache übersetzt haben wollen, suchen Sie einen anderen Schritt. Und wenn die Aufnahme länger ist, als Ihr Tarif erlaubt (standardmäßig 5 Minuten als Gast, 20 Minuten mit einem kostenlosen Konto), trimmen Sie sie zuerst oder melden Sie sich an.',
+      whenNotToUse: 'Verwenden Sie dies nicht, wenn Sie die echten Namen der Personen an den Zeilen brauchen: Sprecherkennzeichnungen sagen, wo das Formular sie anbietet, Speaker 1, Speaker 2 und so weiter, und sie zu benennen ist Ihre Sache. Es ist auch das falsche Tool für eine Datei, deren Audio Musik ohne Sprache ist, da der Sprachaktivitätsfilter sie überspringt und Sie statt Liedtexten eine kurze Meldung erhalten. Wenn Sie die Datei nur anhören möchten oder Untertitel in eine andere Sprache übersetzt haben wollen, suchen Sie einen anderen Schritt. Und wenn die Aufnahme länger ist, als Ihr Tarif erlaubt (standardmäßig 5 Minuten als Gast, 20 Minuten mit einem kostenlosen Konto), trimmen Sie sie zuerst oder melden Sie sich an.',
       whyMediaManipulator: [
         'Sie wählen VTT, SRT, TXT oder JSON vor dem Upload, es gibt also keinen zweiten Konvertierungsschritt, nachdem das Transkript existiert.',
         'Whisper läuft auf unserer eigenen GPU mit dem Modell-Cache im Offline-Modus; kein externer Sprachdienst erhält das Audio.',
@@ -1922,7 +1922,11 @@ const deToolPages = {
         },
         {
           question: 'Enthält das JSON-Transkript Konfidenzwerte oder Zeiten pro Wort?',
-          answer: 'Nein. Jedes Segment hat eine id, eine Start- und Endzeit in Sekunden (auf die Millisekunde gerundet) und seinen Text. Die Datei hält auch die erkannte Sprache, die Dauer und ob Sprache gefunden wurde fest, aber es gibt keine Zeiten pro Wort und keine Wahrscheinlichkeiten.',
+          answer: 'Wortzeiten ja: Wählen Sie JSON und kreuzen Sie „Wortzeiten (JSON)“ an, dann listet jedes Segment seine Wörter auf, jedes mit Start- und Endzeit in Sekunden und der Wahrscheinlichkeit, die das Modell diesem Wort gegeben hat. Ohne diese Option hat jedes Segment eine id, eine Start- und Endzeit (auf die Millisekunde gerundet) und seinen Text. Die Datei hält auch die erkannte Sprache, die Dauer und ob Sprache gefunden wurde fest; ein Segment hat keinen eigenen Konfidenzwert.',
+        },
+        {
+          question: 'Kann ich Sprecherkennzeichnungen erhalten?',
+          answer: 'Wenn das Formular „Sprecher kennzeichnen“ zeigt, kreuzen Sie es an, und jede Zeile wird mit Speaker 1, Speaker 2 und so weiter benannt, in der Reihenfolge, in der die Stimmen zuerst sprechen: ein Stimmen-Tag an jedem VTT-Cue, der Name bei jedem Sprecherwechsel in SRT und TXT und ein Feld speaker an jedem JSON-Segment. Sie können die Anzahl der Sprecher von 2 bis 8 festlegen oder auf „Automatisch“ lassen. Die Namen bleiben in der Datei englisch, und echte Namen an ihre Stelle zu setzen, ist Ihre Sache. Wenn Sie die Option nicht sehen, ist sie noch nicht eingeschaltet.',
         },
         {
           question: 'Wie lang darf eine Datei sein, die ich transkribiere?',
@@ -6527,7 +6531,7 @@ const deToolPages = {
         },
         {
           question: 'Kann ich Sprecherkennzeichnungen erhalten?',
-          answer: 'Noch nicht. Jedes Segment in der JSON-Ausgabe hat eine Start- und eine Endzeit.',
+          answer: 'Ja, sobald das Formular „Sprecher kennzeichnen“ zeigt: Kreuzen Sie es an, und jede Zeile wird in jedem Format mit Speaker 1, Speaker 2 und so weiter benannt, in der Reihenfolge, in der die Stimmen zuerst sprechen. Steht die Option nicht im Formular, ist sie noch nicht eingeschaltet. „Wortzeiten (JSON)“ fügt jedes Wort mit seiner eigenen Start- und Endzeit hinzu.',
         },
         {
           question: 'Zählt das gegen mein Kontingent?',
