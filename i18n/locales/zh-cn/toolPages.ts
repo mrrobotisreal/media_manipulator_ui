@@ -5315,7 +5315,7 @@ const zhCnToolPages = {
       metaDescription: '免费在线背景移除工具。自动擦除任意照片的背景，下载透明PNG或WebP，或白底JPG。运行在我们自己的GPU上，不使用第三方AI。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。',
       ogTitle: '在线免费移除图片背景',
       ogDescription: '自动擦除任意照片的背景，下载透明PNG或WebP抠图，或白色、黑色背景的JPG。免费，无需注册。',
-      intro: '本页面会打开图片转换器，并将AI操作锁定为“移除背景”，输出可选PNG、WebP或JPG。转换时，服务器会把你的文件交给rembg（一款开源分割工具），它运行在我们自有的GPU上：默认情况下，它会加载BiRefNet General模型，预测哪些像素属于主体，然后写出一个PNG，主体以外的区域在其Alpha通道中全部透明。PNG会原样交付；WebP由ImageMagick重新编码并保留透明度；JPG没有Alpha通道，ImageMagick会把主体放到你选择的白色或黑色背景上。表单中还可以选择另外六个模型（一个更轻量的BiRefNet、一个人像版本、ISNet，以及三个U2Net版本），以应对通用模型误判头发、玻璃或杂乱背景前人物的情况。',
+      intro: '本页面会打开图片转换器，并将AI操作锁定为“移除背景”，输出可选PNG、WebP或JPG。转换时，服务器会把你的文件交给rembg（一款开源分割工具），它运行在我们自有的GPU上：默认情况下，它会加载BiRefNet General模型，预测哪些像素属于主体，然后写出一个PNG，主体以外的区域在其Alpha通道中全部透明。表单中还可以选择另外六个模型（一个更轻量的BiRefNet、一个人像版本、ISNet，以及三个U2Net版本），以应对通用模型误判头发、玻璃或杂乱背景前人物的情况。',
       whatItDoes: [
         '用你选择的模型运行rembg（除非你更改，否则为BiRefNet General），返回置于透明背景上的主体。',
         '可保存为PNG（默认）或WebP并保留透明背景，也可保存为JPG并用白色或黑色填充背景，因为JPG没有Alpha通道。',

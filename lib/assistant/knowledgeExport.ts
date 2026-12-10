@@ -249,7 +249,6 @@ function opensFacts(tool: ToolPageContent): string[] {
   if (fmt) out.push(`Output format is fixed to ${fmt}.`);
   else if (e.defaultOutputFormat || e.defaultVideoOutputFormat || e.defaultExtractAudioFormat)
     out.push(`Default output format: ${e.defaultOutputFormat ?? e.defaultVideoOutputFormat ?? e.defaultExtractAudioFormat}.`);
-  if (e.allowedOutputFormats?.length) out.push(`Output formats offered: ${e.allowedOutputFormats.join(', ')}.`);
   if (e.lockedInputFormat) out.push(`Input format is fixed to ${e.lockedInputFormat}.`);
   if (e.allowedInputFormats?.length) out.push(`Accepted inputs: ${e.allowedInputFormats.join(', ')}.`);
   if (e.defaultAIImageOperation) out.push(`AI image operation preselected: ${e.defaultAIImageOperation}.`);

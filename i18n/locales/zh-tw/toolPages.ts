@@ -5316,7 +5316,7 @@ const zhTwToolPages = {
       metaDescription: '免費線上背景移除工具。自動擦除任何相片的背景，下載透明 PNG 或 WebP，或白底 JPG。執行在我們自己的 GPU 上，不使用第三方 AI。訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。',
       ogTitle: '線上免費移除圖片背景',
       ogDescription: '自動擦除任何相片的背景，下載透明 PNG 或 WebP 去背圖，或白色、黑色背景的 JPG。免費，無需註冊。',
-      intro: '本頁會開啟圖片轉換器，並將 AI 操作鎖定為「移除背景」，輸出可選 PNG、WebP 或 JPG。轉換時，伺服器會把你的檔案交給開源分割工具 rembg，在我們自有的 GPU 上執行：預設會載入 BiRefNet General 模型，預測哪些像素屬於主體，並寫出一張除主體外 Alpha 通道全為透明的 PNG。PNG 會原樣交付；WebP 由 ImageMagick 重新編碼並保留透明度；JPG 沒有 Alpha 通道，ImageMagick 會把主體放到你選擇的白色或黑色背景上。表單中還可選擇另外六種模型（較輕量的 BiRefNet、人像變體、ISNet，以及三種 U2Net 版本），適用於通用模型誤判頭髮、玻璃或雜亂背景前人物的情況。',
+      intro: '本頁會開啟圖片轉換器，並將 AI 操作鎖定為「移除背景」，輸出可選 PNG、WebP 或 JPG。轉換時，伺服器會把你的檔案交給開源分割工具 rembg，在我們自有的 GPU 上執行：預設會載入 BiRefNet General 模型，預測哪些像素屬於主體，並寫出一張除主體外 Alpha 通道全為透明的 PNG。表單中還可選擇另外六種模型（較輕量的 BiRefNet、人像變體、ISNet，以及三種 U2Net 版本），適用於通用模型誤判頭髮、玻璃或雜亂背景前人物的情況。',
       whatItDoes: [
         '以你選擇的模型（若未變更則為 BiRefNet General）執行 rembg，並傳回置於透明背景上的主體。',
         '可儲存為 PNG（預設）或 WebP 並保留透明背景，也可儲存為 JPG 並以白色或黑色填滿背景，因為 JPG 沒有 Alpha 通道。',

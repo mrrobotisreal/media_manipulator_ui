@@ -109,8 +109,8 @@ function imageSpec(p: OptionsSpecInput): OptionsSpec {
   if (ai === 'remove_background') {
     // MM218: the cutout is PNG or WebP (transparent) or JPG flattened onto white or black.
     Object.assign(shape, {
-      ...(locked ? {} : { format: pick(CUTOUT_FORMATS, { label: 'Output format', description: 'png and webp keep the transparency; jpg has none, so the background becomes backgroundFill.', default: 'png' }) }),
-      backgroundFill: pick(CUTOUT_FILLS, { label: 'JPG background', description: 'Only for jpg: the colour where the background was.', default: 'white' }),
+      ...(locked ? {} : { format: pick(CUTOUT_FORMATS, { label: 'Output format', default: 'png' }) }),
+      backgroundFill: pick(CUTOUT_FILLS, { label: 'JPG background', default: 'white' }),
     });
   }
   if (ai === 'face_privacy') Object.assign(shape, { faceMode: pick(['blur', 'pixelate', 'blackbox'] as const, { label: 'Face effect', default: 'blur' }) });
