@@ -1,8 +1,8 @@
 ---
 id: "tighten-pauses"
 editor: "studio"
-title: "Tighten pauses with markers"
-intents: ["remove the pauses", "tighten the edit", "cut out silences", "make it faster paced", "jump cuts"]
+title: "Tighten the pauses"
+intents: ["tighten the pauses", "remove the pauses", "tighten the edit", "cut out silences", "remove dead air", "make it faster paced", "jump cuts"]
 difficulty: "intermediate"
 ops_example: true
 tools: ["content-studio", "transcribe-video"]
@@ -10,27 +10,27 @@ tools: ["content-studio", "transcribe-video"]
 
 ## When to use
 
-Talking-head videos with long gaps.
+Talking-head videos, interviews and tutorials with long gaps between sentences.
 
 ## What a pro does and why
 
-Jump cuts remove silence so speech keeps moving. Without word timings Medi cannot hear the pauses; in v1 it marks the spots the user points out (or that are visible as gaps in the waveform) and splits there, and the user deletes the gap with ripple delete. Each cut should keep about 0.1 to 0.2 s of breath so speech does not sound clipped.
+Jump cuts remove silence so speech keeps moving. Each cut keeps about 0.15 s of breath on both sides so speech does not sound clipped. Medi finds the pauses from caption word timings: the digest's `pauses` line lists the longest ones with the exact range to cut. `ripple_delete_range` cuts that range out of every track and closes the gap, so the voice, the picture, the music, the captions and the markers stay in sync; all the cuts of one answer are a single undo step. Send the cuts latest first, because each cut moves everything after it.
 
 ## Ops
 
 ```json
 {
-  "summary": "Mark pauses to cut",
-  "reason": "The long pauses slow the pace, so I mark them as candidates to cut",
+  "summary": "Tighten two pauses",
+  "reason": "The digest lists two pauses over 1.5 s, so I cut each down to a breath",
   "ops": [
-    {"op": "add_marker", "at": 14.2, "label": "Pause start"},
-    {"op": "add_marker", "at": 15.9, "label": "Pause end"}
+    {"op": "ripple_delete_range", "startSeconds": 7.15, "endSeconds": 8.85},
+    {"op": "ripple_delete_range", "startSeconds": 2.75, "endSeconds": 4.65}
   ]
 }
 ```
 
-Then ask before deleting: `split` at both marks and `delete_clip` with `ripple` true removes the gap. Ask first because deleting is destructive.
+No captions, captions without word timings, or a digest that says the captions are out of date: offer `generate_captions` with `suggest_action` instead of guessing where the pauses are. A long stretch of music with no speech also looks like a pause; when the digest shows a music track, mention it, or leave the longest gap alone and say why.
 
 ## How to adjust
 
-Too choppy: leave 0.3 s. Want automatic silence removal: say it is not available yet; captions with timings help find pauses.
+Too choppy: cut less (leave 0.3 s each side). Want to choose: the transcript panel's Remove silences lists every pause with a tick box and a length threshold (0.3 to 3 s). One pause only: cut just that range.

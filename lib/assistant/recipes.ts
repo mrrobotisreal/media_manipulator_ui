@@ -527,6 +527,12 @@ export const STUDIO_OP_SPECS: Record<string, OpSpec> = {
     },
   },
   set_canvas: { required: { aspect: oneOf(['16:9', '9:16', '1:1', '4:5']) } },
+  ripple_delete_range: {
+    required: { startSeconds: range(0, 86_400), endSeconds: range(0, 86_400) },
+    extra: (o, p, e) => {
+      if (!((o.endSeconds as number) > (o.startSeconds as number))) e.push(`${p}: endSeconds must be after startSeconds`);
+    },
+  },
 };
 
 // Motion recipes are checked against the op schema (MM110, lib/assistant/ops/vector.ts).

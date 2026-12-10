@@ -550,7 +550,7 @@
       "refresh": "Atualizar o meu plano",
       "confirmedPro": {
         "title": "Bem-vindo ao Pro",
-        "body": "O seu pagamento foi concluído e o seu plano é agora Pro: os limites diários mais altos e a maior quota do Motion à medida que o editor Motion é lançado."
+        "body": "O seu pagamento foi concluído e o seu plano é agora Pro: os limites diários mais altos e a maior quota diária do Motion. O Motion, o editor de animação SVG, está em beta e aberto a todos; as exportações diárias de cada plano estão na tabela da página de preços."
       }
     },
     "offer": {

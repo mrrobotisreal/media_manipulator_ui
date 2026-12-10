@@ -23,6 +23,18 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // MM198: Darkroom edit by text (transcript panel, pause chips, Remove silences, Medi ripple_delete_range).
+  {
+    id: '2026-12-10-darkroom-edit-by-text',
+    date: '2026-12-10',
+    title: 'Darkroom: cut your video by editing the transcript',
+    body: 'Darkroom has a transcript panel. Once a project has word-timed captions, press Transcript on the timeline toolbar to read them as text: click a word to jump there, select a stretch and press Delete, and those seconds are cut from every track at once while captions and markers move with the edit. Pauses show as chips you can cut the same way, and Remove silences lists every pause over a length you pick, keeps a short breath on each side and cuts the ones you leave ticked as a single undo step. Ask Medi to tighten the pauses and it now makes the cuts itself. If clips are moved or trimmed another way, the panel asks for fresh captions before it cuts.',
+    tags: ['new'],
+    links: [
+      { label: 'Darkroom', href: '/tools/content-studio' },
+      { label: 'Darkroom tutorial', href: '/tutorials/content-studio' },
+    ],
+  },
   // MM191: Darkroom's "Isolate music" passed the wrong mode; the transcribe-audio page claimed word timings.
   {
     id: '2026-12-09-isolate-music-and-transcript-timings',

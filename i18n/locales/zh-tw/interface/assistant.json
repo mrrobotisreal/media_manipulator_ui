@@ -183,7 +183,8 @@
           "marker": "已在 {{at}} 秒加入標記",
           "captionStyle": "已修改字幕樣式",
           "captionWords_other": "已強調 {{count}} 個字幕字詞",
-          "canvas": "已將畫面比例改為 {{aspect}}"
+          "canvas": "已將畫面比例改為 {{aspect}}",
+          "rippleRange": "已剪掉從 {{from}} 秒到 {{to}} 秒的 {{seconds}} 秒，並補上空隙"
         },
         "field": {
           "opacity": "不透明度",
@@ -319,6 +320,7 @@
         "stemFormat": "輸出格式",
         "upscaleScale": "放大倍率",
         "faceMode": "臉部效果",
+        "backgroundFill": "JPG 背景",
         "textDetect": "要隱藏的內容",
         "textRedaction": "遮蔽樣式",
         "startTime": "開始",
@@ -423,7 +425,9 @@
         "treble_boost": "高音增強",
         "video": "影片",
         "vintage": "復古",
-        "vocal": "人聲"
+        "vocal": "人聲",
+        "white": "白色",
+        "black": "黑色"
       }
     }
   }

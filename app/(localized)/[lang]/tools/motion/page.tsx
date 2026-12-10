@@ -4,7 +4,7 @@ import { buildToolMetadata } from '@/lib/metadata';
 import { ToolJsonLd } from '@/components/seo/tool-json-ld';
 import ToolLandingPage from '@/components/tools/tool-landing-page';
 import MotionLauncher from '@/components/vector/landing/recent-projects';
-import { MotionGuide, MotionPlans } from '@/components/vector/landing/motion-landing';
+import { MotionBetaChip, MotionGuide, MotionPlans } from '@/components/vector/landing/motion-landing';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 import { getLocaleDef } from '@/i18n/locales';
 import { loadPublicTiers } from '@/lib/auth/loadTiers';
@@ -15,7 +15,8 @@ import { MOTION_BRAND } from '@/lib/vector/brand';
 // MM48: Motion's public landing page. The editor itself is the chromeless
 // /motion/[projectId] route (no ads, noindex); this page is a normal localized,
 // indexable tool page (`/tools/motion`) with original copy, a guide, the plan
-// table and a FAQ.
+// table and a FAQ. MM188: the H1 carries the "Beta" chip (Motion is in beta and
+// open to everyone; there is no feature switch).
 // The plan table comes from GET /api/tiers, revalidated like /pricing.
 export const revalidate = 300;
 
@@ -42,6 +43,7 @@ export default async function MotionToolRoute({ params }: PageParams) {
       <ToolLandingPage
         tool={tool}
         locale={locale}
+        titleBadge={<MotionBetaChip locale={locale} />}
         beforeIntroExtra={<MotionGuide locale={locale} />}
         panel={
           <MotionLauncher

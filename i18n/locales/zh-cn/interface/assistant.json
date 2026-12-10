@@ -183,7 +183,8 @@
           "marker": "已在 {{at}} 秒添加标记",
           "captionStyle": "已修改字幕样式",
           "captionWords_other": "已强调 {{count}} 个字幕词",
-          "canvas": "已将画面比例改为 {{aspect}}"
+          "canvas": "已将画面比例改为 {{aspect}}",
+          "rippleRange": "剪掉了从 {{from}} 秒到 {{to}} 秒的 {{seconds}} 秒，并合拢了空隙"
         },
         "field": {
           "opacity": "不透明度",
@@ -319,6 +320,7 @@
         "stemFormat": "输出格式",
         "upscaleScale": "放大倍数",
         "faceMode": "人脸效果",
+        "backgroundFill": "JPG背景",
         "textDetect": "隐藏内容",
         "textRedaction": "遮盖样式",
         "startTime": "开始",
@@ -423,7 +425,9 @@
         "treble_boost": "高音增强",
         "video": "视频",
         "vintage": "怀旧",
-        "vocal": "人声"
+        "vocal": "人声",
+        "white": "白色",
+        "black": "黑色"
       }
     }
   }
