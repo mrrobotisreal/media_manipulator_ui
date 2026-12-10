@@ -120,6 +120,15 @@
     "deleteAccount": "계정 삭제",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "편집기",
+    "descriptor": {
+      "studio": "동영상 편집기",
+      "photo": "사진 편집기",
+      "vector": "SVG 애니메이터",
+      "assistant": "AI 코파일럿"
+    }
+  },
   "languageSelector": {
     "label": "언어",
     "current": "현재 언어: {{language}}",
