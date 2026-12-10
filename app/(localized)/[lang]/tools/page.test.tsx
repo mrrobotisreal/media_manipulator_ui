@@ -53,4 +53,18 @@ describe('/tools featured editors (MM189)', () => {
     expect(medi).toContain('>Medi<');
     expect(medi).not.toContain('AI copilot');
   });
+
+  it('"New here?" links Medi\'s tutorial after the three editors\' (MM189)', async () => {
+    const html = await render();
+    const learn = html.slice(html.indexOf('data-section="tools-learn-more"'));
+    const at = (href: string) => learn.indexOf(`href="${href}"`);
+    for (const href of ['/tutorials/content-studio', '/tutorials/motion', '/tutorials/aperture', '/tutorials/medi']) expect(at(href), href).toBeGreaterThan(0);
+    expect(at('/tutorials/medi')).toBeGreaterThan(at('/tutorials/aperture'));
+    expect(learn).toMatch(/href="\/tutorials\/medi"[^>]*>[\s\S]*?Medi tutorial/);
+    expect(learn).not.toContain('{{brand}}');
+
+    const ru = await render('ru');
+    expect(ru).toContain('href="/ru/tutorials/medi"');
+    expect(ru).not.toContain('{{brand}}');
+  });
 });

@@ -241,6 +241,10 @@ export default async function ToolsIndexPage({ params }: PageParams) {
                 <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials/aperture', locale)}>
                   {t('toolsIndex.apertureTutorial', { values: { brand: PHOTO_BRAND } })}
                 </InteractiveHoverLink>
+                {/* MM189: Medi's tutorial beside the three editors'. */}
+                <InteractiveHoverLink tone="quiet" href={localizeHref('/tutorials/medi', locale)}>
+                  {t('toolsIndex.mediTutorial', { values: { brand: MEDI_EDITOR.brand } })}
+                </InteractiveHoverLink>
                 <InteractiveHoverLink tone="quiet" href={localizeHref('/how-it-works', locale)}>
                   {t('toolsIndex.howItWorks')}
                 </InteractiveHoverLink>
