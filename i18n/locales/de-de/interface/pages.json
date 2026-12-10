@@ -262,7 +262,7 @@
         "title": "KI-Bildwerkzeuge",
         "items": [
           "<strong>Gesichtsunschärfe / Verpixelung / Schwarzer Balken</strong> — automatische Gesichtserkennung mit drei Datenschutzstilen.",
-          "<strong>Hintergrund entfernen</strong> — erzeugt ein transparentes PNG mit BiRefNet-, ISNet- oder U2Net-Modellen.",
+          "<strong>Hintergrund entfernen</strong> — stellt das Motiv mit BiRefNet-, ISNet- oder U2Net-Modellen frei, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.",
           "<strong>KI-Hochskalierung</strong> — Real-ESRGAN 2x oder 4x mit foto- oder anime-optimierten Modellen.",
           "<strong>Text/personenbezogene Daten schwärzen</strong> — OCR-basierte Schwärzung mit schwarzem Balken, Weichzeichnung oder Verpixelung.",
           "<strong>Objekt entfernen</strong> — Rechtecke über unerwünschten Objekten aufziehen, LaMa-Inpainting (simple-lama-inpainting) rekonstruiert den Hintergrund."
@@ -510,6 +510,10 @@
           "captions": {
             "title": "Untertitel",
             "body": "Klicken Sie in der Untertitelspur auf „Generieren“, um Ihr Audio in wortgenau getimte Untertitel zu transkribieren (ein KI-Auftrag). Wählen Sie einen Eintrag aus, um Text und Timing zu bearbeiten, und nehmen Sie dann einen von zwölf Stilen oder legen Sie Schrift, Farben, Kontur und Animation selbst fest: Karaoke-Füllung, Hervorhebung, Pop, Hüpfen, Wort für Wort, Box-Hervorhebung, Einblenden, Schreibmaschine oder Leuchten. Mit Premium oder Pro können Sie die Grenzen zwischen Wörtern ziehen, um sie neu zu timen, ein Wort anklicken, um es zu betonen, mit „Timing aus Audio“ zum transkribierten Timing zurückkehren und eigene Stile in Ihrem Konto speichern (Premium behält 10, Pro unbegrenzt). Styling und Animation werden ins Video eingebrannt; SRT- und VTT-Dateien enthalten nur Text."
+          },
+          "editByText": {
+            "title": "Per Text schneiden",
+            "body": "Sobald Sie Untertitel mit Wort-Timings haben, drücken Sie in der Timeline-Werkzeugleiste auf Transkript. Ihre Wörter erscheinen als Text, eine Zeile pro Untertitel, und das gerade gesprochene Wort leuchtet während der Wiedergabe auf. Klicken Sie auf ein Wort, um dorthin zu springen, wählen Sie mit Umschalt+Klick auf ein anderes alles dazwischen aus und drücken Sie Entf oder die Rücktaste, um diesen Abschnitt aus allen Spuren zu schneiden; Clips, Untertitel und Marker danach rücken auf, und ein einziges Rückgängig holt alles zurück. Pausen über einer halben Sekunde erscheinen als Chips wie „Pause, 1,4 s“, die Sie wie Wörter schneiden können. „Stille entfernen“ listet jede Pause über der eingestellten Länge auf (0,3 bis 3 Sekunden, standardmäßig 0,8), lässt auf beiden Seiten 0,15 Sekunden zum Atmen stehen, zeigt die eingesparte Zeit und schneidet die angehakten in einem Schritt; prüfen Sie die Liste vorher, denn Musik ohne Sprache sieht ebenfalls wie eine Pause aus. Wenn Sie Clips auf andere Weise verschieben oder trimmen, meldet das Panel, dass das Transkript veraltet ist, und bittet Sie, die Untertitel neu zu generieren, bevor es schneidet. Den Text eines Wortes korrigieren Sie weiterhin in der Untertitelspur."
           }
         }
       },
@@ -2210,7 +2214,7 @@
     "pendingFrom": "Premium ab dem {{date}}",
     "proBadge": "Am besten für Motion",
     "recommended": "Empfohlen",
-    "motionNote": "Motion, der SVG-Animationseditor, wird gerade ausgerollt. Die Kontingente sind bereits aufgeführt, damit du siehst, was jeder Tarif enthält."
+    "motionNote": "Motion, der SVG-Animationseditor, ist in der Beta und für alle offen. Wie viele Motion-Exporte jeder Tarif pro Tag enthält, steht in der Tabelle oben."
   },
   "account": {
     "title": "Ihr Konto",
@@ -2708,7 +2712,8 @@
     "moreTools": "{{category}}: {{count}} weitere",
     "alsoLine": "Auch: {{names}}.",
     "photoEditor": "Fotoeditor",
-    "apertureTutorial": "{{brand}}-Tutorial"
+    "apertureTutorial": "{{brand}}-Tutorial",
+    "mediTutorial": "{{brand}}-Tutorial"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Brotkrumen-Navigation",
@@ -2756,6 +2761,8 @@
     "step5": "Sehen Sie sich die Komposition in der Vorschau an, exportieren Sie sie dann als MP4, MOV, WebM oder MKV und laden Sie sie herunter.",
     "timelineTitle": "Zeitleiste & Ebenen",
     "timelineBody": "Die Zeitleiste ist bildgenau — Abspielkopf und Clip-Kanten rasten an der Bildrate des Projekts ein. Spuren werden in Stapelreihenfolge zusammengesetzt, sodass ein Clip auf einer höheren Spur über den darunterliegenden gerendert wird. So liegen Titel, Logos und Bild-in-Bild-Überlagerungen über Ihrem Basisvideo.",
+    "editByTextTitle": "Per Text schneiden",
+    "editByTextBody": "Öffnen Sie in der Timeline-Werkzeugleiste das Transkript, um Ihre Untertitel als Text zu sehen. Klicken Sie auf ein Wort, um dorthin zu springen, wählen Sie mit Umschalt+Klick einen Abschnitt aus und drücken Sie Entf: Die Wörter werden auf einmal aus allen Spuren geschnitten, der Rest rückt nach, und Untertitel und Marker wandern mit. Pausen erscheinen als Chips, die Sie genauso schneiden, und „Stille entfernen“ listet jede Pause über einer von Ihnen gewählten Länge auf (anfangs 0,8 s), lässt auf beiden Seiten einen kurzen Atemzug stehen und schneidet alle angehakten in einem Schritt. Das funktioniert mit Untertiteln mit Wort-Timings; wenn Sie Clips an anderer Stelle verschieben oder trimmen, bittet das Panel Sie, die Untertitel neu zu generieren, bevor es schneidet.",
     "exportTitle": "Export",
     "exportBody": "Der Export rendert die gesamte Sequenz — jede Spur, jeden Schnitt und jede Überlagerung — auf dem Server. Alle können MP4 mit H.264-Video und AAC-Audio oder reines Audio als MP3 und WAV exportieren. Ein kostenloses Konto fügt H.265-MP4 (HEVC) hinzu, bei gleicher Qualität etwa halb so groß. Premium und Pro fügen MOV (für Final Cut und iMovie), WebM mit VP9 und Opus (ideal für Websites), MKV, Opus-Audio und .opus-Dateien sowie eingebettete Untertitelspuren hinzu, die sich beim Abspielen ein- und ausschalten lassen (reiner Text; Stil und Animation bleiben nur beim Einbrennen erhalten), dazu erweiterte Einstellungen: eine eigene Kombination aus Container und Codecs, die Audio-Bitrate und Mono. WebM-Exporte können kurz in einer Warteschlange auf einen Encoder warten. Pro ergänzt AV1 (die kleinsten Dateien in hoher Qualität; ältere Geräte spielen es eventuell nicht ab), ProRes 422 MOV für die Übergabe an Final Cut, Premiere oder Resolve (aus einer 8-Bit-Timeline; sehr große Dateien, deshalb zeigt der Dialog die geschätzte Größe) sowie verlustfreies FLAC und WAV mit 24 Bit für Musik-Master.",
     "limitationsTitle": "Einschränkungen",
@@ -3024,6 +3031,7 @@
     "unmodified": "Unverändert verwendet. Ihr Quellcode ist unter dem obigen Link verfügbar."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "So funktioniert {{brand}}",
       "whatItIsTitle": "Was es ist",

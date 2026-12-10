@@ -87,7 +87,7 @@ const deToolPages = {
       workedExamples: [
         {
           title: 'Eine 2-sekündige Logo-Konturzeichnung als animiertes SVG',
-          body: 'Eine Wortmarke aus wenigen Pfaden mit dem Animator „Konturzeichnung“ über 2.000 ms, exportiert als animiertes SVG. Konturzeichnung ist eine stroke-dasharray- und stroke-dashoffset-Animation, die CSS in jedem großen Browser ausdrücken kann, daher schreibt der Exporter einen <style>-Block mit @keyframes und gar kein Skript. Die Datei ist Ihr SVG plus ein paar hundert Bytes CSS, sie spielt, sobald sie in der Seite ist, und zählt als ein svg_animated-Export: ohne Konto einer von 2 pro Tag und innerhalb der Längengrenze von 10 Sekunden für Besucher; mit einem kostenlosen Konto einer von 5. Der Export ist eine Zeichenkettenumwandlung in Ihrem Browser und ist sofort fertig.',
+          body: 'Eine Wortmarke aus wenigen Pfaden mit dem Animator „Konturzeichnung“ über 2.000 ms, exportiert als animiertes SVG. Konturzeichnung ist eine stroke-dasharray- und stroke-dashoffset-Animation, die CSS in jedem großen Browser ausdrücken kann, daher schreibt der Exporter einen <style>-Block mit @keyframes und gar kein Skript. Die Datei ist Ihr SVG plus ein paar hundert Bytes CSS, sie spielt, sobald sie in der Seite ist, und zählt als ein svg_animated-Export auf das Tageskontingent Ihres Tarifs (die Tariftabelle auf dieser Seite zeigt das Kontingent jedes Tarifs und die längste Animation, die er exportieren kann). Der Export ist eine Zeichenkettenumwandlung in Ihrem Browser und ist sofort fertig.',
         },
         {
           title: 'Eine Morph-Schleife mit 400 x 400 als GIF',
@@ -104,7 +104,7 @@ const deToolPages = {
       faq: [
         {
           question: 'Ist Motion kostenlos?',
-          answer: 'Ja. Motion zu öffnen, zu zeichnen, zu animieren, in diesem Browser zu speichern und ein statisches SVG zu exportieren ist kostenlos, unbegrenzt und braucht kein Konto. Animierte Exporte zählen zu einem Tageskontingent, das von Ihrem Tarif abhängt: standardmäßig 2 pro Tag ohne Konto (nur animiertes SVG), 5 mit einem kostenlosen Konto, 30 mit Premium und 150 mit Pro. Die Tariftabelle auf dieser Seite zeigt das aktuelle Kontingent und die Formate jedes Tarifs.',
+          answer: 'Ja. Motion zu öffnen, zu zeichnen, zu animieren, in diesem Browser zu speichern und ein statisches SVG zu exportieren ist kostenlos, unbegrenzt und braucht kein Konto. Motion ist in der Beta und für alle offen. Animierte Exporte zählen zu einem Tageskontingent, das von Ihrem Tarif abhängt; die Tariftabelle auf dieser Seite zeigt die täglichen Exporte und die Formate jedes Tarifs, direkt von unseren Servern.',
         },
         {
           question: 'Welche Formate kann ich exportieren?',
@@ -112,7 +112,7 @@ const deToolPages = {
         },
         {
           question: 'Welche Limits gibt es?',
-          answer: 'Animierte Exporte werden pro Tag gezählt und um Mitternacht UTC zurückgesetzt; ein abgelehnter Export wird nicht gezählt, ein Export, den Sie nach der Zählung abbrechen, hingegen schon. Besucher ohne Konto speichern Projekte nur in ihrem Browser und können Animationen bis zu 10 Sekunden Länge exportieren; ein kostenloses Konto speichert 3 Projekte im Konto, Premium 25, Pro ohne Limit. SVG- und Lottie-Importe sind auf je 4 MB begrenzt, der GIF-Export auf 50 fps und 2 GB Ausgabe. Alle aktuellen Zahlen stehen in der Tariftabelle auf dieser Seite und auf der Preisseite.',
+          answer: 'Animierte Exporte werden pro Tag gezählt und um Mitternacht UTC zurückgesetzt; ein abgelehnter Export wird nicht gezählt, ein Export, den Sie nach der Zählung abbrechen, hingegen schon. Besucher ohne Konto speichern Projekte nur in ihrem Browser. Ihr Tarif legt fest, wie viele animierte Exporte Sie pro Tag erhalten, wie viele Projekte Sie im Konto speichern können und wie lang eine exportierte Animation höchstens sein darf: All das zeigt die Tariftabelle auf dieser Seite, direkt von unseren Servern, und ebenso die Preisseite. SVG- und Lottie-Importe sind auf je 4 MB begrenzt, der GIF-Export auf 50 fps und 2 GB Ausgabe.',
         },
         {
           question: 'Kann ich ein vorhandenes SVG animieren?',
@@ -198,7 +198,7 @@ const deToolPages = {
         'Setzt Spuren in Stapelreihenfolge zusammen, mit Zuschnitt, Einpassen, Transformation, einer Farbkorrektur im Lumetri-Stil (Belichtung, Kontrast, Sättigung, Farbtemperatur, Tönung, Dynamik), 3D-LUTs, Chroma-Key mit Pipette, Deckkraft und acht Füllmethoden.',
         'Animiert Position, Skalierung, Drehung, Deckkraft, Lautstärke, Panorama und Effektparameter mit Keyframes und fünf Easing-Kurven; bietet fünfzehn Übergänge und Titelclips aus Text- und Formebenen.',
         'Mischt Audio über Fader pro Spur, Panorama, Dreiband-EQ und Kompressor mit Live-Pegelanzeigen, dazu Ducking sowie Lautheits-Presets für Streaming, Podcast und Broadcast auf dem Master-Bus.',
-        'Erzeugt Untertitel mit Whisper auf unserer GPU, lässt Sie diese in einer Untertitelspur bearbeiten und exportiert sie ins Bild eingebrannt oder als SRT- oder VTT-Begleitdatei.',
+        'Erzeugt Untertitel mit Whisper auf unserer GPU, lässt Sie diese in einer Untertitelspur bearbeiten und exportiert sie ins Bild eingebrannt oder als SRT- oder VTT-Begleitdatei; im Transkript-Panel schneiden Sie das Video, indem Sie Wörter oder Pausen löschen, und „Stille entfernen“ strafft alle Lücken in einem Schritt.',
         'Exportiert Video als MP4, MOV, WebM oder MKV und reine Audioprojekte als MP3, WAV, Opus oder FLAC, in Zeichenflächengröße oder skaliert auf 720, 1080, 1440 oder 2160 Zeilen; der Exportdialog zeigt, welche Formate Ihr Tarif enthält, und ein Export-Panel führt Fortschritt und erneutes Rendern.',
       ],
       flowSteps: [
@@ -793,15 +793,15 @@ const deToolPages = {
     'remove-background-from-image': {
       name: 'Hintergrund aus Bild entfernen',
       h1: 'Hintergrund aus Bild online kostenlos entfernen',
-      tagline: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie einen sauberen, transparenten PNG-Ausschnitt herunter.',
+      tagline: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie einen sauberen Ausschnitt herunter: transparentes PNG oder WebP oder JPG auf Weiß oder Schwarz.',
       metaTitle: "Hintergrund entfernen: Bild freistellen | Media Manipulator",
-      metaDescription: "Kostenloser Hintergrundentferner. Entfernen Sie den Hintergrund eines Fotos automatisch und laden Sie ein transparentes PNG. Läuft auf unserer eigenen GPU.",
+      metaDescription: 'Kostenloser Hintergrundentferner. Entfernen Sie den Hintergrund eines Fotos und laden Sie PNG oder WebP mit Transparenz oder JPG auf Weiß. Eigene GPU.',
       ogTitle: "Hintergrund entfernen: Bild freistellen",
-      ogDescription: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie einen transparenten PNG-Ausschnitt herunter. Kostenlos, ohne Anmeldung.',
-      intro: 'Diese Seite öffnet den Bildkonverter mit der KI-Operation fest auf „Hintergrund entfernen“ und der Ausgabe fest auf PNG. Beim Konvertieren übergibt der Server Ihre Datei an rembg, ein Open-Source-Segmentierungstool, das auf einer GPU in unserem Besitz läuft: Standardmäßig lädt es das Modell BiRefNet General, bestimmt, welche Pixel zum Motiv gehören, und schreibt ein PNG, dessen Alphakanal überall sonst transparent ist. Sechs weitere Modelle sind im Formular wählbar (ein leichteres BiRefNet, eine Porträtvariante, ISNet und drei U2Net-Builds) für Fälle, in denen das allgemeine Modell Haare, Glas oder eine Person vor unruhigem Hintergrund falsch einschätzt.',
+      ogDescription: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie den Ausschnitt als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz herunter. Kostenlos, ohne Anmeldung.',
+      intro: 'Diese Seite öffnet den Bildkonverter mit der KI-Operation fest auf „Hintergrund entfernen“ und der Ausgabe auf PNG, WebP oder JPG. Beim Konvertieren übergibt der Server Ihre Datei an rembg, ein Open-Source-Segmentierungstool, das auf einer GPU in unserem Besitz läuft: Standardmäßig lädt es das Modell BiRefNet General, bestimmt, welche Pixel zum Motiv gehören, und schreibt ein PNG, dessen Alphakanal überall sonst transparent ist. Sechs weitere Modelle sind im Formular wählbar (ein leichteres BiRefNet, eine Porträtvariante, ISNet und drei U2Net-Builds) für Fälle, in denen das allgemeine Modell Haare, Glas oder eine Person vor unruhigem Hintergrund falsch einschätzt.',
       whatItDoes: [
         'Führt rembg mit dem gewählten Modell aus (BiRefNet General, sofern Sie es nicht ändern) und liefert das Motiv auf transparentem Hintergrund.',
-        'Schreibt immer PNG, weil Transparenz einen Alphakanal braucht und die API für diese Operation die Endung .png erzwingt.',
+        'Speichert PNG (Standard) oder WebP mit transparentem Hintergrund oder JPG mit weiß oder schwarz gefülltem Hintergrund, weil JPG keinen Alphakanal hat.',
         'Behält die vollen Pixelmaße Ihres Uploads; der Ausschnitt wird weder skaliert noch zugeschnitten.',
         'Läuft auf unserer eigenen GPU über ONNX Runtime mit CUDA; kein Bild wird an einen externen KI-Dienst gesendet.',
         'Zählt als ein Standardauftrag, dieselbe Einheit wie eine einfache Formatkonvertierung, nicht als KI-Auftrag.',
@@ -820,15 +820,15 @@ const deToolPages = {
           description: 'rembg i -m <model> input output.png läuft mit geladener CUDA-ONNX-Runtime-Umgebung.',
         },
         {
-          title: 'Transparentes PNG herunterladen',
-          description: 'Das Ergebnis ist converted.png im Ausgabeordner des Auftrags.',
+          title: 'Ausschnitt herunterladen',
+          description: 'Das Ergebnis ist converted.png, .webp oder .jpg im Ausgabeordner des Auftrags, im gewählten Format.',
         },
       ],
       advancedDetails: [
         'Der Aufruf ist RemoveBackground in ai_tools.go: Eine Bash-Shell lädt das ONNX-Runtime-CUDA-Umgebungsskript, setzt U2NET_HOME auf das Modellverzeichnis des Servers und führt rembg i -m <model> <input> <output> aus. Die Modellgewichte sind auf dem Server zwischengespeichert, daher kann der erste Auftrag nach einem Neustart etwas länger dauern, während sie geladen werden.',
         'Zulässige Modellnamen sind birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg und birefnet-portrait; jeder andere Wert wird vor dem Start des Auftrags abgelehnt. Ein leerer Wert wird zu birefnet-general.',
-        'Der KI-Pfad ersetzt die ImageMagick-Pipeline vollständig, daher haben Qualitätszahl, Filter, Tönung, Textüberlagerung und Metadatenoptionen im Formular bei dieser Operation keine Wirkung; die Ausgabe ist das, was rembg schreibt.',
-        'Da der normale exiftool-Kopierschritt bei KI-Operationen nicht läuft, trägt das PNG kein EXIF des Originals. Wenn Sie die Tags auf dem Ausschnitt brauchen, kann der Metadaten-Editor sie in einem zweiten Auftrag hinzufügen.',
+        'Der KI-Pfad ersetzt die ImageMagick-Pipeline, daher haben Filter, Tönung, Textüberlagerung und Metadatenoptionen im Formular bei dieser Operation keine Wirkung. Ein PNG ist genau das, was rembg schreibt. Für WebP und JPG läuft nach rembg ein ImageMagick-Schritt, der die Qualitätszahl verwendet: WebP behält den Alphakanal bei dieser Qualität, und JPG wird mit -background white oder black, -alpha remove und -alpha off auf die Farbe reduziert, bevor es kodiert wird.',
+        'Da der normale exiftool-Kopierschritt bei KI-Operationen nicht läuft, trägt der Ausschnitt kein EXIF des Originals. Wenn Sie die Tags darauf brauchen, kann der Metadaten-Editor sie in einem zweiten Auftrag hinzufügen.',
         'Die Ausgabegröße folgt dem Motiv: Vollständig transparente Bereiche komprimieren in PNG auf fast nichts, ein kleines Produkt auf großer Fläche ergibt also eine kleine Datei, während ein formatfüllendes Motiv eine Datei nahe an einem verlustfreien PNG des Originals ergibt.',
       ],
       whyItMatters: [
@@ -864,13 +864,13 @@ const deToolPages = {
           body: 'Eingabe: ein WebP-Selfie mit 640 KB und 1080 x 1080 vor einem Bücherregal. Stellen Sie das Modell auf BiRefNet Portrait um, das auf Personen und Haare abgestimmt ist. Die Ausgabe ist ein PNG mit 1080 x 1080, in dem die Person deckend und die Regale vollständig transparent sind. Bei 1,17 Megapixeln ist der Modelldurchlauf schnell; der größte Teil der Gesamtzeit entfällt auf den Upload und das Schreiben des PNG. Da der KI-Pfad das Kopieren der Metadaten überspringt, hat das PNG kein EXIF, was bei einem Profilbild meist erwünscht ist.',
         },
       ],
-      whenNotToUse: 'Lassen Sie dieses Tool aus, wenn das Motiv kein einzelnes klar abgegrenztes Objekt ist: Eine Menschenmenge, eine Landschaft, ein Muster oder ein Innenraum ohne offensichtlichen Vordergrund gibt dem Modell nichts zu trennen, und die Maske wird willkürlich. Es ist auch das falsche Tool, wenn Sie hinter einem Motiv eine weiche Unschärfe statt Transparenz möchten, wenn Sie das Ergebnis als JPG brauchen (JPG kann keinen Alphakanal speichern, Sie müssten es also anschließend auf eine Farbe reduzieren) und wenn die Eingabe ein Screenshot oder eine Strichzeichnung ist, wo ISNet oder eine manuelle Auswahl in einem Editor besser funktioniert als ein auf Fotos trainiertes Modell.',
+      whenNotToUse: 'Lassen Sie dieses Tool aus, wenn das Motiv kein einzelnes klar abgegrenztes Objekt ist: Eine Menschenmenge, eine Landschaft, ein Muster oder ein Innenraum ohne offensichtlichen Vordergrund gibt dem Modell nichts zu trennen, und die Maske wird willkürlich. Es ist auch das falsche Tool, wenn Sie hinter einem Motiv eine weiche Unschärfe statt Transparenz möchten, wenn der neue Hintergrund eine andere Farbe als Weiß oder Schwarz oder ein Bild sein soll (laden Sie ein PNG herunter und montieren Sie es in einem Editor) und wenn die Eingabe ein Screenshot oder eine Strichzeichnung ist, wo ISNet oder eine manuelle Auswahl in einem Editor besser funktioniert als ein auf Fotos trainiertes Modell.',
       whyMediaManipulator: [
         'Sieben echte Segmentierungsmodelle sind namentlich wählbar, sodass Sie vom allgemeinen Modell zu einem Porträt- oder U2Net-Build wechseln können, wenn eine Kante falsch herauskommt.',
-        'Die Ausgabe ist ein einfaches transparentes PNG in voller Auflösung ohne Wasserzeichen und ohne erzwungene Verkleinerung.',
+        'Die Ausgabe ist ein einfacher Ausschnitt in voller Auflösung ohne Wasserzeichen und ohne erzwungene Verkleinerung, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.',
         'Das Modell läuft auf Hardware, die wir betreiben, und das Standardtool braucht kein Konto. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       ],
-      privacyNote: 'Ihr Foto wird nach uploads/<jobId>/ auf unserem Server geschrieben und von rembg gelesen, das auf einer GPU in derselben Maschine läuft; der Ausschnitt geht nach outputs/<jobId>/converted.png. Für die Segmentierung wird keine externe API aufgerufen, und nichts aus Ihrem Bild wird zum Trainieren verwendet. Wie jeder Bild-Upload wird die Datei außerdem einmal von einem automatisierten Analyseschritt mit einem auf unserem Server gehosteten Bildmodell untersucht, und diese Zusammenfassung wird beim Auftrag gespeichert. Das PNG trägt kein EXIF des Originals, weil der Metadaten-Kopierschritt bei KI-Operationen nicht läuft. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
+      privacyNote: 'Ihr Foto wird nach uploads/<jobId>/ auf unserem Server geschrieben und von rembg gelesen, das auf einer GPU in derselben Maschine läuft; der Ausschnitt geht nach outputs/<jobId>/, als converted.png, .webp oder .jpg. Für die Segmentierung wird keine externe API aufgerufen, und nichts aus Ihrem Bild wird zum Trainieren verwendet. Wie jeder Bild-Upload wird die Datei außerdem einmal von einem automatisierten Analyseschritt mit einem auf unserem Server gehosteten Bildmodell untersucht, und diese Zusammenfassung wird beim Auftrag gespeichert. Der Ausschnitt trägt kein EXIF des Originals, weil der Metadaten-Kopierschritt bei KI-Operationen nicht läuft. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       faq: [
         {
           question: 'Ist das Entfernen des Hintergrunds kostenlos?',
@@ -881,12 +881,12 @@ const deToolPages = {
           answer: 'Behalten Sie BiRefNet General für Objekte, Produkte und die meisten Fotos. Wählen Sie BiRefNet Portrait oder U2Net Human Segmentation für Personen und BiRefNet General Lite oder U2Net Lite, wenn Sie einen schnelleren Durchlauf bei einem großen Bild möchten.',
         },
         {
-          question: 'Warum ist die Ausgabe immer PNG?',
-          answer: 'Die API erzwingt für diese Operation die Endung .png, weil der Ausschnitt einen Alphakanal braucht; JPG hat keinen und würde den Hintergrund schwarz oder weiß zeigen. Konvertieren Sie anschließend in ein anderes Format, wenn Sie das Bild auf eine Farbe reduziert haben.',
+          question: 'Welches Format soll ich herunterladen?',
+          answer: 'PNG, der Standard, behält die Transparenz verlustfrei und öffnet sich überall. WebP behält die Transparenz ebenfalls und ist meist deutlich kleiner, was zu einer Webseite passt. JPG hat gar keine Transparenz, daher wird der entfernte Hintergrund weiß oder schwarz, je nachdem, was Sie neben dem Format wählen; nehmen Sie es, wenn das Bild ohnehin auf dieser Farbe steht.',
         },
         {
           question: 'Kann ich statt Transparenz einen weißen Hintergrund bekommen?',
-          answer: 'Nicht direkt mit diesem Tool. Legen Sie das PNG in einem beliebigen Editor oder in Darkroom über eine weiße Ebene; die transparenten Pixel nehmen die Farbe darunter an.',
+          answer: 'Ja. Wählen Sie JPG als Format und behalten Sie Weiß (oder wählen Sie Schwarz) in der Hintergrundauswahl darunter; der entfernte Hintergrund wird mit dieser Farbe gefüllt. Für jede andere Farbe laden Sie ein PNG herunter und legen es in einem Editor oder in Darkroom über eine Ebene in dieser Farbe.',
         },
         {
           question: 'Funktioniert es bei Haaren, Fell und Glas?',
@@ -898,12 +898,12 @@ const deToolPages = {
         },
         {
           question: 'Behält der Ausschnitt meine EXIF-Daten?',
-          answer: 'Nein. KI-Operationen umgehen das exiftool-Kopieren, das der normale Konverter ausführt, daher hat das PNG keine Kamera-, Datums- oder GPS-Tags.',
+          answer: 'Nein. KI-Operationen umgehen das exiftool-Kopieren, das der normale Konverter ausführt, daher hat der Ausschnitt keine Kamera-, Datums- oder GPS-Tags, egal welches Format Sie wählen.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'Die Ausgabe ist immer ein transparentes PNG. Das Entfernen des Hintergrunds läuft auf unserem lokalen GPU-Server, nicht über eine Drittanbieter-API.',
+          'PNG und WebP behalten den transparenten Hintergrund; JPG hat keine Transparenz, daher wird der Hintergrund weiß oder schwarz, wie Sie wählen. Das Entfernen des Hintergrunds läuft auf unserem lokalen GPU-Server, nicht über eine Drittanbieter-API.',
         ],
       },
       related: [
@@ -935,7 +935,7 @@ const deToolPages = {
       ],
       embed: {
         title: 'Hintergrund aus einem Bild entfernen',
-        description: 'Laden Sie ein Foto hoch. Dieses Tool ist auf den KI-Hintergrundentferner voreingestellt und gibt ein transparentes PNG aus. Einfach hochladen und konvertieren: Das Motiv bleibt erhalten, der Hintergrund wird entfernt.',
+        description: 'Laden Sie ein Foto hoch. Dieses Tool ist auf den KI-Hintergrundentferner voreingestellt. Behalten Sie PNG oder wählen Sie WebP für einen transparenten Ausschnitt, oder JPG, um das Motiv auf Weiß oder Schwarz zu setzen.',
       },
     },
     'image-to-pdf': {

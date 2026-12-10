@@ -262,7 +262,7 @@
         "title": "Ferramentas de imagem com IA",
         "items": [
           "<strong>Desfocar / pixelizar / caixa preta em rostos</strong>: deteção automática de rostos com três estilos de privacidade.",
-          "<strong>Remover fundo</strong>: produz um PNG transparente com os modelos BiRefNet, ISNet ou U2Net.",
+          "<strong>Remover fundo</strong>: recorta o motivo com os modelos BiRefNet, ISNet ou U2Net, como PNG ou WebP transparente, ou como JPG sobre branco ou preto.",
           "<strong>Ampliação por IA</strong>: Real-ESRGAN 2x ou 4x com modelos ajustados a fotografia ou anime.",
           "<strong>Censurar texto / dados pessoais</strong>: censura baseada em OCR com estilos de caixa preta, desfocagem ou pixelização.",
           "<strong>Remover objeto</strong>: desenhe retângulos sobre objetos indesejados e o preenchimento LaMa (simple-lama-inpainting) reconstrói o fundo."
@@ -510,6 +510,10 @@
           "captions": {
             "title": "Legendas",
             "body": "Clique em «Gerar» na faixa de legendas para transcrever o seu áudio em legendas sincronizadas palavra a palavra (uma tarefa de IA). Selecione uma legenda para editar o texto e o tempo e, depois, escolha um dos doze estilos ou defina o tipo de letra, as cores, o contorno e a animação: preenchimento karaoke, destaque, pop, ressalto, palavra a palavra, destaque em caixa, desvanecimento, máquina de escrever ou brilho. Com o Premium ou o Pro pode arrastar os limites entre as palavras para as ressincronizar, clicar numa palavra para a enfatizar, usar «Ressincronizar pelo áudio» para voltar ao tempo transcrito e guardar os seus próprios estilos na sua conta (o Premium guarda 10, o Pro sem limite). O estilo e a animação ficam gravados no vídeo; os ficheiros SRT e VTT contêm apenas texto."
+          },
+          "editByText": {
+            "title": "Editar pelo texto",
+            "body": "Quando tiver legendas com o tempo de cada palavra, prima Transcrição na barra de ferramentas da linha temporal. As suas palavras aparecem como texto, uma linha por legenda, e a palavra dita acende-se durante a reprodução. Clique numa palavra para ir até ela, Shift+clique noutra para selecionar tudo o que está entre as duas, e prima Delete ou Backspace para cortar esse troço de todas as faixas; os clipes, legendas e marcadores seguintes avançam, e um único Anular repõe tudo. As pausas com mais de meio segundo aparecem como etiquetas do tipo «pausa, 1,4 s», que pode cortar como palavras. Remover silêncios lista cada pausa mais longa do que a duração definida (de 0,3 a 3 segundos, 0,8 por predefinição), mantém 0,15 segundos de respiração de cada lado, mostra o tempo poupado e corta num só passo as que deixar marcadas; verifique a lista antes, porque música sem fala também parece uma pausa. Se mover ou aparar clipes de outra forma, o painel avisa que a transcrição está desatualizada e pede-lhe que gere novamente as legendas antes de cortar. A correção do texto de uma palavra continua a fazer-se na faixa de legendas."
           }
         }
       },
@@ -2210,7 +2214,7 @@
     "pendingFrom": "Premium a partir de {{date}}",
     "proBadge": "Ideal para o Motion",
     "recommended": "Recomendado",
-    "motionNote": "O Motion, o editor de animação SVG, está a ser lançado. As suas quotas estão listadas para que possa ver o que cada plano inclui."
+    "motionNote": "O Motion, o editor de animação SVG, está em beta e aberto a todos. As exportações diárias do Motion de cada plano estão na tabela acima."
   },
   "account": {
     "title": "A sua conta",
@@ -2708,7 +2712,8 @@
     "moreTools": "{{category}}: mais {{count}}",
     "alsoLine": "Também: {{names}}.",
     "photoEditor": "Editor de fotografias",
-    "apertureTutorial": "Tutorial do {{brand}}"
+    "apertureTutorial": "Tutorial do {{brand}}",
+    "mediTutorial": "Tutorial do {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Navegação estrutural",
@@ -2756,6 +2761,8 @@
     "step5": "Pré-visualize a composição e exporte para MP4, MOV, WebM ou MKV e transfira.",
     "timelineTitle": "Linha temporal e camadas",
     "timelineBody": "A linha temporal é exata ao fotograma: o cursor de reprodução e as extremidades dos clipes ajustam-se à taxa de fotogramas do projeto. As pistas compõem-se por ordem de empilhamento, pelo que um clipe numa pista superior é renderizado por cima dos que estão por baixo. É assim que títulos, logótipos e sobreposições de imagem na imagem ficam por cima do seu vídeo base.",
+    "editByTextTitle": "Editar pelo texto",
+    "editByTextBody": "Abra Transcrição na barra de ferramentas da linha temporal para ver as legendas como texto. Clique numa palavra para ir até ela, selecione um troço com Shift+clique e prima Delete: as palavras são cortadas de todas as faixas de uma só vez e o resto junta-se, com as legendas e os marcadores a acompanhar o corte. As pausas aparecem como etiquetas que se cortam da mesma forma, e Remover silêncios lista cada pausa mais longa do que a duração escolhida (0,8 s para começar), mantém uma breve respiração de cada lado e corta num só passo as que deixar marcadas. Funciona com legendas que têm o tempo de cada palavra; se mover ou aparar clipes noutro sítio, o painel pede-lhe que gere novamente as legendas antes de cortar.",
     "exportTitle": "Exportação",
     "exportBody": "A exportação renderiza toda a sequência (todas as pistas, cortes e sobreposições) no servidor. Qualquer pessoa pode exportar em MP4 com vídeo H.264 e áudio AAC, ou só áudio em MP3 e WAV. Uma conta gratuita acrescenta MP4 em H.265 (HEVC), com cerca de metade do tamanho para a mesma qualidade. O Premium e o Pro acrescentam MOV (para Final Cut e iMovie), WebM com VP9 e Opus (pensado para sites), MKV, áudio Opus e ficheiros .opus, faixas de legendas incorporadas que quem vê liga e desliga (texto simples: o estilo e a animação só se mantêm se forem gravados no vídeo), além de definições avançadas: a sua própria combinação de contentor e codecs, o débito de áudio e o mono. As exportações WebM podem aguardar um momento na fila por um codificador. O Pro acrescenta AV1 (os ficheiros mais leves em alta qualidade; dispositivos mais antigos podem não o reproduzir), ProRes 422 MOV para entregar o projeto ao Final Cut, Premiere ou Resolve (criado a partir de uma linha temporal de 8 bits; ficheiros muito grandes, por isso a caixa de diálogo mostra o tamanho estimado) e FLAC sem perdas e WAV de 24 bits para masters de música.",
     "limitationsTitle": "Limitações",
@@ -3024,6 +3031,7 @@
     "unmodified": "Utilizada sem modificações. O seu código-fonte está disponível na ligação acima."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Como funciona o {{brand}}",
       "whatItIsTitle": "O que é",

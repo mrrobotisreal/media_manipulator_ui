@@ -550,7 +550,7 @@
       "refresh": "Actualizar mi plan",
       "confirmedPro": {
         "title": "Te damos la bienvenida a Pro",
-        "body": "Tu pago se realizó y tu plan ahora es Pro: los límites diarios más altos y la mayor asignación de Motion a medida que se despliega el editor Motion."
+        "body": "Tu pago se realizó y tu plan ahora es Pro: los límites diarios más altos y la mayor asignación diaria de Motion. Motion, el editor de animaciones SVG, está en beta y abierto a todo el mundo; las exportaciones diarias de cada plan aparecen en la tabla de la página de precios."
       }
     },
     "offer": {

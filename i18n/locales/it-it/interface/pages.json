@@ -262,7 +262,7 @@
         "title": "Strumenti immagine IA",
         "items": [
           "<strong>Sfocatura / pixel / riquadro nero sui volti</strong>: rilevamento automatico dei volti con tre stili di privacy.",
-          "<strong>Rimuovi sfondo</strong>: produce un PNG trasparente con i modelli BiRefNet, ISNet o U2Net.",
+          "<strong>Rimuovi sfondo</strong>: scontorna il soggetto con i modelli BiRefNet, ISNet o U2Net, come PNG o WebP trasparente, oppure come JPG su bianco o nero.",
           "<strong>Upscaling IA</strong>: Real-ESRGAN 2x o 4x con modelli ottimizzati per foto o anime.",
           "<strong>Oscura testo / dati personali</strong>: oscuramento basato su OCR con riquadro nero, sfocatura o pixel.",
           "<strong>Rimuovi oggetto</strong>: disegna dei rettangoli sugli oggetti indesiderati e l'inpainting LaMa (simple-lama-inpainting) ricostruisce lo sfondo."
@@ -510,6 +510,10 @@
           "captions": {
             "title": "Sottotitoli",
             "body": "Fai clic su «Genera» nella traccia dei sottotitoli per trascrivere l'audio in sottotitoli sincronizzati parola per parola (un lavoro IA). Seleziona un sottotitolo per modificarne testo e tempi, poi scegli uno dei dodici stili o imposta tu carattere, colori, contorno e animazione: riempimento karaoke, evidenziazione, pop, rimbalzo, parola per parola, evidenziazione a riquadro, dissolvenza, macchina da scrivere o bagliore. Con Premium o Pro puoi trascinare i confini tra le parole per risincronizzarle, fare clic su una parola per enfatizzarla, usare «Risincronizza dall'audio» per tornare ai tempi trascritti e salvare i tuoi stili nel tuo account (Premium ne conserva 10, Pro senza limiti). Stile e animazione vengono impressi nel video; i file SRT e VTT contengono solo testo."
+          },
+          "editByText": {
+            "title": "Montare dal testo",
+            "body": "Quando hai sottotitoli con i tempi di ogni parola, premi Trascrizione nella barra strumenti della timeline. Le tue parole compaiono come testo, una riga per sottotitolo, e la parola pronunciata si illumina durante la riproduzione. Fai clic su una parola per andarci, Maiusc+clic su un’altra per selezionare tutto ciò che sta in mezzo, poi premi Canc o Backspace per tagliare quel tratto da tutte le tracce; clip, sottotitoli e marcatori successivi avanzano, e un solo Annulla lo ripristina. Le pause più lunghe di mezzo secondo compaiono come etichette del tipo «pausa, 1,4 s», che puoi tagliare come parole. Rimuovi silenzi elenca ogni pausa più lunga della durata impostata (da 0,3 a 3 secondi, 0,8 di default), lascia 0,15 secondi di respiro su entrambi i lati, mostra il tempo risparmiato e taglia in un solo passaggio quelle che lasci spuntate; controlla prima l’elenco, perché anche la musica senza parlato sembra una pausa. Se sposti o rifili clip in un altro modo, il pannello avvisa che la trascrizione non è aggiornata e ti chiede di generare di nuovo i sottotitoli prima di tagliare. Il testo di una parola si corregge sempre nella corsia dei sottotitoli."
           }
         }
       },
@@ -2210,7 +2214,7 @@
     "pendingFrom": "Premium dal {{date}}",
     "proBadge": "Il migliore per Motion",
     "recommended": "Consigliato",
-    "motionNote": "Motion, l'editor di animazioni SVG, è in fase di rilascio. Le sue quote sono elencate così puoi vedere cosa include ogni piano."
+    "motionNote": "Motion, l'editor di animazioni SVG, è in beta e aperto a tutti. Le esportazioni Motion giornaliere di ogni piano sono nella tabella qui sopra."
   },
   "account": {
     "title": "Il tuo account",
@@ -2708,7 +2712,8 @@
     "moreTools": "{{category}}: altri {{count}}",
     "alsoLine": "Anche: {{names}}.",
     "photoEditor": "Editor di foto",
-    "apertureTutorial": "Tutorial di {{brand}}"
+    "apertureTutorial": "Tutorial di {{brand}}",
+    "mediTutorial": "Tutorial di {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Percorso di navigazione",
@@ -2756,6 +2761,8 @@
     "step5": "Guarda l'anteprima del composito, poi esporta in MP4, MOV, WebM o MKV e scarica.",
     "timelineTitle": "Timeline e livelli",
     "timelineBody": "La timeline è precisa al fotogramma: il cursore e i bordi delle clip si agganciano alla frequenza fotogrammi del progetto. Le tracce si compongono in ordine di impilamento, quindi una clip su una traccia superiore viene renderizzata sopra quelle sottostanti. È così che titoli, loghi e sovrapposizioni picture-in-picture stanno sopra il tuo video di base.",
+    "editByTextTitle": "Montare dal testo",
+    "editByTextBody": "Apri Trascrizione nella barra strumenti della timeline per vedere i sottotitoli come testo. Fai clic su una parola per andarci, seleziona un tratto con Maiusc+clic e premi Canc: le parole vengono tagliate da tutte le tracce insieme e il resto si ricompatta, con sottotitoli e marcatori che seguono il taglio. Le pause compaiono come etichette che si tagliano allo stesso modo, e Rimuovi silenzi elenca ogni pausa più lunga della durata che scegli (0,8 s per iniziare), lascia un breve respiro su entrambi i lati e taglia in un solo passaggio quelle che lasci spuntate. Funziona con sottotitoli che hanno i tempi di ogni parola; se sposti o rifili clip altrove, il pannello ti chiede di generare di nuovo i sottotitoli prima di tagliare.",
     "exportTitle": "Esportazione",
     "exportBody": "L'esportazione renderizza l'intera sequenza (ogni traccia, taglio e sovrapposizione) sul server. Chiunque può esportare in MP4 con video H.264 e audio AAC, oppure solo audio in MP3 e WAV. Un account gratuito aggiunge l'MP4 in H.265 (HEVC), circa metà dimensione a parità di qualità. Premium e Pro aggiungono MOV (per Final Cut e iMovie), WebM con VP9 e Opus (pensato per i siti web), MKV, l'audio Opus e i file .opus, tracce di sottotitoli incorporate che chi guarda attiva o disattiva (testo semplice: stile e animazione restano solo se impressi nel video), più le impostazioni avanzate: una combinazione di contenitore e codec a tua scelta, il bitrate audio e il mono. Le esportazioni WebM possono attendere un attimo in coda per un encoder. Pro aggiunge AV1 (i file più leggeri in alta qualità; i dispositivi meno recenti potrebbero non riprodurlo), ProRes 422 MOV per consegnare il progetto a Final Cut, Premiere o Resolve (ricavato da una timeline a 8 bit; file molto grandi, per questo la finestra mostra la dimensione stimata) e FLAC senza perdita e WAV a 24 bit per i master musicali.",
     "limitationsTitle": "Limitazioni",
@@ -3024,6 +3031,7 @@
     "unmodified": "Usata senza modifiche. Il suo codice sorgente è disponibile al link qui sopra."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Come funziona {{brand}}",
       "whatItIsTitle": "Cos'è",

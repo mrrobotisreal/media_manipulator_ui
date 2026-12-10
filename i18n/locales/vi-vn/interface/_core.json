@@ -120,6 +120,15 @@
     "deleteAccount": "Xóa tài khoản",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "Trình chỉnh sửa",
+    "descriptor": {
+      "studio": "Trình chỉnh sửa video",
+      "photo": "Trình chỉnh sửa ảnh",
+      "vector": "Trình tạo hoạt ảnh SVG",
+      "assistant": "Trợ lý AI"
+    }
+  },
   "languageSelector": {
     "label": "Ngôn ngữ",
     "current": "Ngôn ngữ hiện tại: {{language}}",

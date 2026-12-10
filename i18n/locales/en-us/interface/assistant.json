@@ -186,7 +186,8 @@
           "captionStyle": "Restyled the captions",
           "captionWords_one": "Emphasised {{count}} caption word",
           "captionWords_other": "Emphasised {{count}} caption words",
-          "canvas": "Changed the frame to {{aspect}}"
+          "canvas": "Changed the frame to {{aspect}}",
+          "rippleRange": "Cut {{seconds}} s from {{from}} s to {{to}} s and closed the gap"
         },
         "field": {
           "opacity": "Opacity",
@@ -323,6 +324,7 @@
         "stemFormat": "Output format",
         "upscaleScale": "Upscale factor",
         "faceMode": "Face effect",
+        "backgroundFill": "JPG background",
         "textDetect": "What to hide",
         "textRedaction": "Redaction style",
         "startTime": "Start",
@@ -427,7 +429,9 @@
         "treble_boost": "Treble boost",
         "video": "Video",
         "vintage": "Vintage",
-        "vocal": "Vocal"
+        "vocal": "Vocal",
+        "white": "White",
+        "black": "Black"
       }
     }
   }

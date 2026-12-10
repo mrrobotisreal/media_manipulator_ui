@@ -183,7 +183,8 @@
           "marker": "{{at}}초에 마커를 추가했어요",
           "captionStyle": "자막 스타일을 바꿨어요",
           "captionWords_other": "자막 단어 {{count}}개를 강조했어요",
-          "canvas": "화면 비율을 {{aspect}}(으)로 바꿨어요"
+          "canvas": "화면 비율을 {{aspect}}(으)로 바꿨어요",
+          "rippleRange": "{{from}}초부터 {{to}}초까지 {{seconds}}초를 잘라 내고 빈틈을 메웠어요"
         },
         "field": {
           "opacity": "불투명도",
@@ -319,6 +320,7 @@
         "stemFormat": "출력 형식",
         "upscaleScale": "업스케일 배율",
         "faceMode": "얼굴 효과",
+        "backgroundFill": "JPG 배경",
         "textDetect": "가릴 대상",
         "textRedaction": "가리기 방식",
         "startTime": "시작",
@@ -423,7 +425,9 @@
         "treble_boost": "고음 강조",
         "video": "동영상",
         "vintage": "빈티지",
-        "vocal": "보컬"
+        "vocal": "보컬",
+        "white": "흰색",
+        "black": "검은색"
       }
     }
   }

@@ -129,6 +129,15 @@
     "deleteAccount": "מחיקת החשבון",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "עורכים",
+    "descriptor": {
+      "studio": "עורך וידאו",
+      "photo": "עורך תמונות",
+      "vector": "מנפיש SVG",
+      "assistant": "עוזר בינה מלאכותית"
+    }
+  },
   "languageSelector": {
     "label": "שפה",
     "current": "השפה הנוכחית: {{language}}",

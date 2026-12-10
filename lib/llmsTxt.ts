@@ -93,7 +93,7 @@ const PLANS = [
     name: `Pro (${planPriceText('pro')}, cancel any time)`,
     ops: '700 everyday jobs and 200 AI jobs a day (two separate allowances)',
     file: 'the same file, length and output limits as Premium',
-    extras: 'everything in Premium, and the largest Motion allowance as the Motion editor rolls out',
+    extras: `everything in Premium, and the largest daily ${MOTION_BRAND} allowance (${MOTION_BRAND}, the SVG animation editor, is in beta and open to everyone; each plan's daily exports are in the table on the pricing page)`,
   },
 ] as const;
 

@@ -129,6 +129,15 @@
     "deleteAccount": "Удалить аккаунт",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "Редакторы",
+    "descriptor": {
+      "studio": "Видеоредактор",
+      "photo": "Фоторедактор",
+      "vector": "SVG-аниматор",
+      "assistant": "ИИ-помощник"
+    }
+  },
   "languageSelector": {
     "label": "Язык",
     "current": "Текущий язык: {{language}}",

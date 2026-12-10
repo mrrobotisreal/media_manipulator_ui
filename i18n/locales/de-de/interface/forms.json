@@ -96,7 +96,7 @@
       "title": "KI-Bild-Tools",
       "tooltipIntro": "Pro Auftrag läuft eine KI-Operation auf unserem lokalen GPU-Server. Die standardmäßige ImageMagick-Pipeline wird für diesen Auftrag übersprungen.",
       "tooltipFacePrivacy": "<strong>Gesichter unkenntlich machen</strong> — erkennt und verdeckt Gesichter (weichzeichnen, pixeln oder schwarz überdecken).",
-      "tooltipRemoveBackground": "<strong>Hintergrund entfernen</strong> — erzeugt ein transparentes PNG mittels rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Hintergrund entfernen</strong> — stellt das Motiv mit rembg + BiRefNet/ISNet/U2Net frei, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.",
       "tooltipAiUpscale": "<strong>KI-Hochskalierung</strong> — Real-ESRGAN ncnn Vulkan 2x oder 4x.",
       "tooltipRedactText": "<strong>Text / personenbezogene Daten schwärzen</strong> — OCR-basierte Schwärzung.",
       "tooltipRemoveObject": "<strong>Objekt entfernen</strong> — zeichnen Sie Rechtecke über unerwünschte Objekte; LaMa-Inpainting rekonstruiert den dahinterliegenden Bereich.",
@@ -149,7 +149,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Die Ausgabe ist immer PNG, damit die Transparenz erhalten bleibt."
+        "formatNote": "PNG und WebP behalten den Hintergrund transparent. JPG hat keine Transparenz, wählen Sie dafür unter dem Format Weiß oder Schwarz.",
+        "jpgWarning": "JPG hat keine Transparenz: Der entfernte Hintergrund wird zu der Farbe, die Sie hier wählen.",
+        "fillLabel": "Hintergrundfarbe für JPG",
+        "fill": {
+          "white": "Weiß",
+          "black": "Schwarz"
+        }
       },
       "upscale": {
         "scaleLabel": "Skalierung",
@@ -191,6 +197,7 @@
         "ocrNote": "Die OCR-Schwärzung erfolgt nach bestem Ermessen. Bitte prüfen Sie das Ergebnis, bevor Sie es weitergeben."
       },
       "aiActiveNote": "Format, Filter und andere Standard-Bildoptionen werden übersprungen, wenn eine KI-Operation ausgewählt ist.",
+      "aiActiveNoteCutout": "Filter, Tönung, Textüberlagerung und andere Standard-Bildoptionen werden beim Entfernen des Hintergrunds übersprungen; nur das Format gilt, bei WebP und JPG mit seiner Qualität.",
       "operationLocked": "Voreinstellung für dieses Tool"
     },
     "textOverlay": {
