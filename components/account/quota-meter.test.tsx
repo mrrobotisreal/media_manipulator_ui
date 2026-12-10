@@ -181,6 +181,44 @@ describe('nav meters (MM90)', () => {
     expect(h.track).toHaveBeenLastCalledWith('quota_warning_shown', { limit: 30, remaining: 1, scope: 'ops' });
   });
 
+  it.each(['ops', 'ai_ops'] as const)(
+    'MM206: %s while loading is a quiet placeholder named "Loading your allowance", never dashes',
+    (metric) => {
+      h.auth = auth('anonymous', { loading: true, user: null });
+      renderEn(<QuotaMeter metric={metric} />);
+      const el = meter(metric)!;
+      // No dash of any kind in the page text: "— / —" is what Grok read on the 404 header.
+      expect(el.textContent).not.toMatch(/[\u2012-\u2015\u2212-]/);
+      expect(el.querySelector('[data-testid="quota-meter-readout"]')).toBeNull();
+      expect(el.querySelector('[data-testid="quota-meter-placeholder"]')).not.toBeNull();
+      // Named, so a screen reader hears what the box is; not a control yet.
+      expect(screen.getByRole('progressbar', { name: 'Loading your allowance' })).toBe(el);
+      expect(el.getAttribute('aria-hidden')).toBeNull();
+      expect(screen.queryByRole('button')).toBeNull();
+      expect(screen.queryByRole('link')).toBeNull();
+    },
+  );
+
+  it('MM206: when the limits cannot be loaded at all, neither meter is shown', () => {
+    // Loading has finished (the usage request failed) and no allowance is known.
+    h.auth = auth('anonymous', { allowanceOf: () => 0 });
+    renderEn(<AccountMenu />);
+    expect(meter('ops')).toBeNull();
+    expect(meter('ai_ops')).toBeNull();
+    expect(document.body.textContent).not.toContain('/');
+    // The sign-in button still renders: only the counter goes.
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy();
+  });
+
+  it('MM206: a meter hidden for want of limits comes back once they arrive', () => {
+    h.auth = auth('free', { allowanceOf: () => 0 });
+    const { rerender } = renderEn(<QuotaMeter />);
+    expect(meter('ops')).toBeNull();
+    h.auth = auth('free');
+    rerender(<I18nextProvider i18n={createI18nInstance('en-US')}><QuotaMeter /></I18nextProvider>);
+    expect(meter('ops')!.textContent).toBe('Jobs 0 / 30');
+  });
+
   it('renders nothing outside the provider', () => {
     h.auth = null;
     const { container } = renderEn(<QuotaMeter metric="ai_ops" />);
