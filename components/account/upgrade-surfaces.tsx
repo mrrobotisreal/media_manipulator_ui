@@ -7,9 +7,7 @@ import { analytics, EVENTS } from '@/lib/analytics';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { useUpgradeAction } from '@/lib/billing/useUpgradeAction';
 import { isPaidTier } from '@/lib/auth/accountApi';
-import { formatBytes } from '@/lib/auth/formatLimits';
 import { useLocalization } from '@/i18n/useLocalization';
-import { cn } from '@/lib/utils';
 import { spendPostResultSlot } from '@/lib/prompts/postResultSlot';
 
 /**
@@ -23,62 +21,6 @@ import { spendPostResultSlot } from '@/lib/prompts/postResultSlot';
  *   - The post-conversion nudge fires at most once per browser session, and
  *     only after a download that actually succeeded.
  */
-
-/**
- * The file-size line under a file picker.
- *
- * Shows the caller's own cap, and — for anyone who is not already at the top
- * tier — one short clause naming what would raise it. No second number: the
- * account panel shows the full comparison, and a literal here would be a
- * duplicate of the server's truth.
- */
-export const UploadLimitHint: React.FC<{ className?: string }> = ({ className }) => {
-  const auth = useAuth();
-  const { t } = useLocalization(['interface']);
-  const upgrade = useUpgradeAction('file_limit_hint');
-
-  // Outside the provider (/embed, /dr) there is no tier and never will be, so
-  // render nothing at all — that decision is synchronous and shifts nothing.
-  if (!auth) return null;
-
-  // Inside the provider the line is ALWAYS reserved, empty until the tier
-  // resolves. Appending it afterwards grew the tool panel and pushed every
-  // section below it: measured as 0.069 CLS on /tools/compress-video desktop
-  // before this, 0 after. Rendering a guessed limit and correcting it would
-  // also read as a bait, so an empty reserved line is the only honest option.
-  const ready = !auth.loading && auth.limits !== null;
-  const size = ready ? formatBytes(auth.limits!.maxFileBytes) : '';
-  const upsell =
-    // File size is a limit Pro does not raise (MM40 decision 3): paid tiers see no upsell.
-    !ready || isPaidTier(auth.tier) || !upgrade.visible
-      ? null
-      : auth.tier === 'anonymous'
-        ? t('interface:upgradeSurfaces.fileLimitMoreFree')
-        : t('interface:upgradeSurfaces.fileLimitMorePremium');
-
-  return (
-    <p className={cn('num min-h-4 text-xs leading-4 text-muted-foreground', className)}>
-      {ready ? t('interface:upgradeSurfaces.fileLimit', { size }) : null}
-      {upsell ? (
-        <>
-          {' · '}
-          <button
-            type="button"
-            // `upgrade_cta_clicked` (priority 0) fires inside the hook, with `placement`
-            // matching the `source` passed to openAuth so the analytics dimension and the
-            // auth attribution cannot drift apart. Routing: anonymous -> signup modal,
-            // free -> Checkout.
-            onClick={upgrade.run}
-            disabled={upgrade.busy}
-            className="underline decoration-muted-foreground/40 underline-offset-2 hover:text-foreground"
-          >
-            {upsell}
-          </button>
-        </>
-      ) : null}
-    </p>
-  );
-};
 
 /*
  * One nudge per browser session, so every tool shares the budget. MM151: the budget is the

@@ -28,6 +28,7 @@ import { stripLocalePrefix } from "@/i18n/locales";
 import React from "react";
 import { cn } from "@/lib/utils";
 import { NAV_ICON_CONTROL } from "@/components/nav-control";
+import { EditorsNavMenu, EditorsSheetGroup, isEditorPath } from "@/components/editors-nav";
 
 /**
  * A nav link is active when the URL exactly matches its href, or — for any
@@ -47,6 +48,9 @@ const isNavActive = (currentPath: string, linkHref: string): boolean => {
 // row has no room for them: with them, the links need 1297px (English) to
 // 1432px (Russian) on one line, which either wrapped two-word links onto two
 // lines or pushed the row off-screen on a 1280-1440px laptop.
+//
+// MM181: the "Editors" menu (components/editors-nav.tsx) follows Tools in both the desktop row
+// and the sheet; it is not a link, so it is not in this list.
 const NAV_LINKS: { key: string; href: string; desktop?: false; labelKey?: string }[] = [
   { key: "home", href: "/" },
   { key: "tools", href: "/tools" },
@@ -63,6 +67,17 @@ const NAV_LINKS: { key: string; href: string; desktop?: false; labelKey?: string
   { key: "termsOfService", href: "/terms-of-service", desktop: false },
   // { key: "blog", href: "/blog" },
 ];
+
+// The desktop row's link type, colour and underline; the Editors trigger reuses it.
+// MM181: py-3 makes each link 44px tall (was 36px), and the underline moved from bottom-1 to
+// bottom-2 so it sits exactly where it did; the row's width is unchanged.
+const DESKTOP_LINK =
+  "relative whitespace-nowrap px-3 py-3 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] " +
+  // Grows from the inline start: left in LTR, right in Arabic/Hebrew.
+  "after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 ltr:after:origin-left rtl:after:origin-right after:bg-primary " +
+  "after:transition-transform after:duration-[var(--dur-base)] after:ease-[var(--ease-instrument)]";
+const DESKTOP_LINK_ACTIVE = "font-semibold text-foreground after:scale-x-100";
+const DESKTOP_LINK_IDLE = "font-medium text-muted-foreground hover:text-foreground after:scale-x-0";
 
 const ThemeToggle = () => {
   const { t } = useLocalization("accessibility");
@@ -104,9 +119,12 @@ const TopNav: React.FC = () => {
     title: t(link.labelKey ?? `interface:topNav.${link.key}`),
     desktop: link.desktop !== false,
   }));
+  // The Editors trigger reads as active on any editor's page (`/tools/aperture`, ...), where
+  // "Tools" stays lit too: the editors live under /tools.
+  const editorsActive = isEditorPath(neutralPath);
 
   return (
-    <nav data-site-header data-section="site-nav" className="sticky top-0 z-50 w-full border-b border-edge bg-surface-0/92 shadow-[0_1px_0_var(--edge-highlight)]">
+    <nav data-site-header data-section="site-nav" className="mm-motion-always sticky top-0 z-50 w-full border-b border-edge bg-surface-0/92 shadow-[0_1px_0_var(--edge-highlight)]">
       <div className="container mx-auto flex h-14 items-center justify-between px-4 md:h-16">
         <Link href={localized("/")} className="flex min-w-0 items-center gap-3 hover:opacity-90 transition-opacity" aria-label={t("accessibility:topNav.homeLink")}>
           {/* Was an unsized 80x80 image tag (22% of a 360px viewport, and a CLS
@@ -143,25 +161,25 @@ const TopNav: React.FC = () => {
             {components.filter((component) => component.desktop).map((component) => {
               const active = component.active;
               return (
-                <NavigationMenuItem key={component.key}>
-                  <NavigationMenuLink asChild>
-                    <Link
-                      href={component.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "relative whitespace-nowrap px-3 py-2 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)]",
-                        // Grows from the inline start: left in LTR, right in Arabic/Hebrew.
-                        "after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 ltr:after:origin-left rtl:after:origin-right after:bg-primary",
-                        "after:transition-transform after:duration-[var(--dur-base)] after:ease-[var(--ease-instrument)]",
-                        active
-                          ? "font-semibold text-foreground after:scale-x-100"
-                          : "font-medium text-muted-foreground hover:text-foreground after:scale-x-0"
-                      )}
-                    >
-                      {component.title}
-                    </Link>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
+                <React.Fragment key={component.key}>
+                  <NavigationMenuItem>
+                    <NavigationMenuLink asChild>
+                      <Link
+                        href={component.href}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(DESKTOP_LINK, active ? DESKTOP_LINK_ACTIVE : DESKTOP_LINK_IDLE)}
+                      >
+                        {component.title}
+                      </Link>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                  {component.key === "tools" ? (
+                    <EditorsNavMenu
+                      neutralPath={neutralPath}
+                      triggerClassName={cn(DESKTOP_LINK, editorsActive ? DESKTOP_LINK_ACTIVE : DESKTOP_LINK_IDLE)}
+                    />
+                  ) : null}
+                </React.Fragment>
               );
             })}
           </NavigationMenuList>
@@ -185,7 +203,7 @@ const TopNav: React.FC = () => {
                 <span className="sr-only">{t("accessibility:topNav.openMenu")}</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="bottom" className="h-auto max-h-[80dvh]">
+            <SheetContent side="bottom" className="mm-motion-always h-auto max-h-[80dvh]">
               <SheetHeader>
                 <SheetTitle>{t("interface:topNav.navigationLabel")}</SheetTitle>
               </SheetHeader>
@@ -193,20 +211,25 @@ const TopNav: React.FC = () => {
                 {components.map((component) => {
                   const active = component.active;
                   return (
-                    <Link
-                      key={component.key}
-                      href={component.href}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 text-lg transition-colors",
-                        active
-                          ? "border-s-2 border-s-primary bg-surface-2 font-semibold text-foreground"
-                          : "font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground"
-                      )}
-                    >
-                      {component.title}
-                    </Link>
+                    <React.Fragment key={component.key}>
+                      <Link
+                        href={component.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setIsOpen(false)}
+                        className={cn(
+                          "flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 text-lg transition-colors",
+                          active
+                            ? "border-s-2 border-s-primary bg-surface-2 font-semibold text-foreground"
+                            : "font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground"
+                        )}
+                      >
+                        {component.title}
+                      </Link>
+                      {/* MM181: the four editors, right after Tools. */}
+                      {component.key === "tools" ? (
+                        <EditorsSheetGroup neutralPath={neutralPath} onNavigate={() => setIsOpen(false)} />
+                      ) : null}
+                    </React.Fragment>
                   );
                 })}
                 <AccountSheetLinks onNavigate={() => setIsOpen(false)} />

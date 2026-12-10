@@ -80,7 +80,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Trascina qui il tuo {{hint}}",
-    "selectHint": "oppure clicca per sceglierlo dal computer. I file degli ospiti restano 24 ore; con un account gratuito scegli tu da 24 ore a 2 anni.",
+    "selectHint": "oppure clicca per sceglierlo dal computer",
     "selectFile": "Seleziona file",
     "removeFile": "Rimuovi file",
     "uploadingPercent": "Caricamento {{percent}}%",
@@ -110,7 +110,7 @@
       "audio": "audio",
       "pdf": "PDF"
     },
-    "selectHint": "oppure clicca per sceglierlo dal computer. I file degli ospiti restano 24 ore; con un account gratuito scegli tu da 24 ore a 2 anni.",
+    "selectHint": "oppure clicca per sceglierlo dal computer",
     "selectFile": "Seleziona file",
     "removeFile": "Rimuovi file",
     "uploadingPercent": "Caricamento {{percent}}%",
