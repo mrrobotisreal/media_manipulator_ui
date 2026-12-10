@@ -11,7 +11,7 @@ import { EditorIcon } from '@/components/editor-icon';
 import { FeaturedEditorCard } from '@/components/featured-editor-card';
 import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
 import ToolCatalog, { type ToolCatalogLabels } from '@/components/tools/tool-catalog';
-import { buildCatalogTools } from '@/components/tools/tool-catalog-data';
+import { buildCatalogTools, toCatalogEditor } from '@/components/tools/tool-catalog-data';
 import { resolveLangParam } from '@/lib/i18n/routeLocale';
 import { defaultLocale, localizeHref } from '@/i18n/locales';
 import { getServerMetadataT, getServerT } from '@/lib/i18n/server';
@@ -81,6 +81,9 @@ export default async function ToolsIndexPage({ params }: PageParams) {
     // with the rest of the server-only `toolsIndex.*` strings.
     alsoLine: t('toolsIndex.alsoLine'),
   });
+  // MM189: the search finds Medi (by name or by "AI copilot") and opens /tools/medi; it stays
+  // out of the grid, which lists tools, not editors.
+  const searchEditors = medi ? [toCatalogEditor(medi, t(editorDescriptorKey(MEDI_EDITOR.id)))] : [];
   // Resolved here because `toolsIndex.*` lives in the server-only `pages`
   // shard; the client catalog cannot translate them itself. The two templated
   // strings are passed with their placeholders intact (the server `t` leaves
@@ -200,7 +203,7 @@ export default async function ToolsIndexPage({ params }: PageParams) {
             )}
 
             {/* The catalog: search, category tabs, every tool grouped. */}
-            <ToolCatalog tools={catalogTools} labels={catalogLabels} />
+            <ToolCatalog tools={catalogTools} labels={catalogLabels} editors={searchEditors} />
 
             {/* Privacy / file-handling. MM155 decision 6: no animation; the MM147 raised
                 surface instead of a coral wash, so coral stays with the active tab and the

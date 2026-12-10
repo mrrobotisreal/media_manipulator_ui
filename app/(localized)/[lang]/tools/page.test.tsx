@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { cleanup, fireEvent, render as mount, screen, within } from '@testing-library/react';
 
 vi.mock('next/link', () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -13,6 +14,8 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }), usePat
 vi.mock('@/lib/analytics', () => ({ analytics: { track: vi.fn() }, EVENTS: { FEATURE_USED: 'feature_used' } }));
 
 import ToolsIndexPage from './page';
+
+afterEach(cleanup);
 
 const render = async (lang = 'en') => renderToStaticMarkup(await ToolsIndexPage({ params: Promise.resolve({ lang }) }));
 
@@ -66,5 +69,16 @@ describe('/tools featured editors (MM189)', () => {
     const ru = await render('ru');
     expect(ru).toContain('href="/ru/tutorials/medi"');
     expect(ru).not.toContain('{{brand}}');
+  });
+
+  it('the page\'s search finds Medi and opens /tools/medi; the grid never lists it (MM189)', async () => {
+    mount(await ToolsIndexPage({ params: Promise.resolve({ lang: 'en' }) }));
+    const catalog = screen.getByTestId('tool-catalog');
+    expect(within(catalog).queryByTestId('tool-card-medi')).toBeNull();
+    expect(catalog.querySelector('a[href="/tools/medi"]')).toBeNull();
+    fireEvent.change(screen.getByTestId('tool-catalog-search'), { target: { value: 'medi' } });
+    const hit = within(catalog).getByTestId('tool-card-medi');
+    expect(hit.getAttribute('href')).toBe('/tools/medi');
+    expect(hit.textContent).toContain('AI copilot');
   });
 });
