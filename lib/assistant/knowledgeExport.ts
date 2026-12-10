@@ -292,6 +292,7 @@ function toolDoc(tool: ToolPageContent): string {
     details.push(...bullets(f.processingNotes), '');
   }
   if (tool.advancedDetails?.length) details.push('### Technical details', '', ...bullets(tool.advancedDetails), '');
+  if (tool.sizePresets?.length) details.push('### Size presets', '', ...tool.sizePresets.map((p) => `- ${p.heading} (\`#${p.id}\`): ${p.body}`), '');
   if (tool.whenNotToUse) details.push('### When not to use it', '', tool.whenNotToUse, '');
   details.push('### Use cases', '', ...tool.useCases.map((u) => `- ${u.title}: ${u.description}`), '');
   if (tool.faq.length) details.push('### FAQ', '', ...tool.faq.flatMap((q) => [`Q: ${q.question}`, `A: ${q.answer}`, '']));

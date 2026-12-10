@@ -2742,7 +2742,9 @@
     "aliasHeading": "Full guide, examples and FAQ",
     "aliasLink": "Read the full guide for {{name}}",
     "workedExamplesHeading": "Worked examples",
-    "whenNotToUseHeading": "When not to use this"
+    "whenNotToUseHeading": "When not to use this",
+    "sizePresetsHeading": "Compress to a size",
+    "sizePresetUse": "Use this size"
   },
   "contentStudioGuide": {
     "summaryTitle": "How Darkroom works — quick guide",

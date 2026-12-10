@@ -23,6 +23,7 @@ export function proseBlocks(t: ToolPageContent): string[] {
     ...t.useCases.flatMap((u) => [u.title, u.description]),
     ...(t.workedExamples ?? []).flatMap((e) => [e.title, e.body]),
     t.whenNotToUse ?? '',
+    ...(t.sizePresets ?? []).flatMap((p) => [p.heading, p.body]),
     ...t.whyMediaManipulator,
     t.privacyNote,
     ...t.faq.flatMap((f) => [f.question, f.answer]),
