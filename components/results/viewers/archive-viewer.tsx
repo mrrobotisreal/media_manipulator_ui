@@ -13,6 +13,7 @@ import { mimeForFileName } from '@/lib/results/describe';
 import { saveBlobToDisk } from '@/lib/results/save';
 import { useResultBlob } from '@/lib/results/useResultBlob';
 import { cn } from '@/lib/utils';
+import { isStemArchive, sortStemEntries, stemOfEntry } from '@/lib/audio/stems';
 import { ImageViewer } from './image-viewer';
 import type { ViewerProps } from './types';
 import { KIND_ICONS, UnknownViewer } from './unknown-viewer';
@@ -62,6 +63,57 @@ function GalleryCell({ entry, store, onOpen }: { entry: ArchiveEntry; store: Ent
         {entry.path.split('/').pop()}
       </span>
     </button>
+  );
+}
+
+/**
+ * MM201: one stem of a "Split into stems" ZIP: its name, size, a player and its own download.
+ * The player's bytes are inflated only when the row mounts, one entry at a time.
+ */
+function StemRow({ entry, store, label, fileName, sizeLabel, downloadLabel, onPlay, onDownload }: {
+  entry: ArchiveEntry;
+  store: EntryUrlStore;
+  label: string;
+  fileName: string;
+  sizeLabel: string;
+  downloadLabel: string;
+  onPlay: () => void;
+  onDownload: () => void;
+}) {
+  const url = useEntryUrl(store, entry, true);
+  const played = useRef(false);
+  return (
+    <li className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:gap-4" data-testid="stem-row" data-stem={stemOfEntry(entry.path) ?? undefined}>
+      <div className="min-w-0 sm:w-36 sm:shrink-0">
+        <p className="font-medium text-foreground">{label}</p>
+        <p className="truncate text-xs text-muted-foreground" title={fileName}>{sizeLabel}</p>
+      </div>
+      {url ? (
+        <audio
+          src={url}
+          controls
+          preload="metadata"
+          aria-label={label}
+          className="h-10 w-full min-w-0 flex-1"
+          onPlay={() => {
+            if (played.current) return;
+            played.current = true;
+            onPlay();
+          }}
+        />
+      ) : (
+        <span className="h-10 flex-1" />
+      )}
+      <button
+        type="button"
+        onClick={onDownload}
+        aria-label={downloadLabel}
+        className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-lg border border-control px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2 sm:self-auto"
+      >
+        <Download aria-hidden="true" className="size-4" />
+        <span className="sm:sr-only">{downloadLabel}</span>
+      </button>
+    </li>
   );
 }
 
@@ -125,13 +177,14 @@ export function ArchiveViewer(props: ViewerProps) {
   if (!archive) {
     return (
       <p role="status" className="flex items-center gap-2 text-muted-foreground">
-        <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+        <Loader2 aria-hidden="true" className="size-4 animate-spin" />
         {t('resultPanel.loading')}
       </p>
     );
   }
 
   const files = entries.filter((e) => !e.isDir);
+  const stems = isStemArchive(entries) ? sortStemEntries(files) : null;
   const openImage = (entry: ArchiveEntry) => {
     const url = store.acquire(entry);
     if (!url) return;
@@ -159,6 +212,36 @@ export function ArchiveViewer(props: ViewerProps) {
       else next.add(path);
       return next;
     });
+  if (stems) {
+    // MM201: a stem split reads as a mixer-less track list: one player per stem.
+    return (
+      <div className="flex w-full flex-col gap-3" data-testid="stem-list">
+        <p className="text-sm text-muted-foreground">{t('resultPanel.archive.stemsSummary', { count: stems.length })}</p>
+        <ul className="divide-y divide-edge rounded-lg border border-edge">
+          {stems.map((entry) => {
+            const stem = stemOfEntry(entry.path);
+            const label = stem ? t(`resultPanel.archive.stemNames.${stem}`) : entry.path;
+            const name = entry.path.split('/').pop() ?? entry.path;
+            return (
+              <StemRow
+                key={entry.path}
+                entry={entry}
+                store={store}
+                label={label}
+                fileName={name}
+                sizeLabel={formatFileSize(entry.size)}
+                downloadLabel={t('resultPanel.archive.downloadEntry', { name: label })}
+                onPlay={() => onEntryOpen?.('audio')}
+                onDownload={() => downloadEntry(entry)}
+              />
+            );
+          })}
+        </ul>
+        <p className="text-xs text-muted-foreground">{t('resultPanel.archive.stemsNote')}</p>
+      </div>
+    );
+  }
+
   const lightboxIndex = lightbox ? images.findIndex((e) => e.path === lightbox.entry.path) : -1;
   const step = (delta: number) => {
     if (!images.length || lightboxIndex < 0) return;
