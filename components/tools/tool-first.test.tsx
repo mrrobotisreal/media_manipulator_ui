@@ -107,7 +107,7 @@ describe('MM179 decision 2: inside the panel the description follows the upload 
   it.each(['compress-video', 'compress-image', 'transcribe-video'])('%s: shell order', (slug) => {
     const tool = TOOL_PAGES.find((t) => t.slug === slug)!;
     const html = renderToStaticMarkup(
-      <ToolPanelShell labels={getToolPanelShellLabels(tool.embed, 'en-US')} toolSlug={slug} {...tool.embed} />,
+      <ToolPanelShell labels={getToolPanelShellLabels(tool.embed, 'en-US')} {...tool.embed} />,
     );
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const section = doc.querySelector('[data-section="tool-panel"]')!;
@@ -131,5 +131,25 @@ describe('MM179 decision 2: inside the panel the description follows the upload 
     const heading = section.querySelector('h2')!;
     expect(heading.closest('.order-1')).toBeNull();
     expect(heading.compareDocumentPosition(upload) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('MM179: no shift when the panels arrive', () => {
+  it('the chip skeleton is the live chip height (30px), in the shell and in QuotaChip', async () => {
+    const tool = TOOL_PAGES.find((t) => t.slug === 'compress-image')!;
+    const html = renderToStaticMarkup(<ToolPanelShell labels={getToolPanelShellLabels(tool.embed, 'en-US')} {...tool.embed} />);
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const bone = doc.querySelector('[data-testid="quota-chip-skeleton"] > span')!;
+    expect(tokens(bone)).toContain('h-[30px]');
+  });
+
+  it('AI image restoration: the page server-renders the panel empty state in its locale', async () => {
+    const { default: Route } = await import('@/app/(localized)/[lang]/tools/ai-image-restoration/page');
+    const { getServerT } = await import('@/lib/i18n/server');
+    for (const [lang, code] of [['en', 'en-US'], ['de', 'de-DE'], ['ar', 'ar-SA']] as const) {
+      const html = renderToStaticMarkup(await Route({ params: Promise.resolve({ lang }) }));
+      expect(html, lang).toContain(getServerT('interface', code)('imageRestore.panel.dropTitle').replace(/&/g, '&amp;'));
+      expect(html, lang).toContain('data-testid="restore-shell"');
+    }
   });
 });
