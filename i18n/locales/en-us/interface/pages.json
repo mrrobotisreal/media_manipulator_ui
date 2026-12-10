@@ -3024,6 +3024,7 @@
     "unmodified": "Used unmodified. Its source code is available at the link above."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "How {{brand}} works",
       "whatItIsTitle": "What it is",

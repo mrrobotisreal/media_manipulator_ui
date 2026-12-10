@@ -22,6 +22,27 @@ type T = ReturnType<typeof getServerT>;
 const brand = { values: { brand: MOTION_BRAND } };
 const K = 'motionPage';
 
+/**
+ * MM188: the "Beta" chip after the page's H1 (passed as `titleBadge`), styled like the editor's
+ * chip (`vector-beta-chip`). Motion has no feature switch: it is in beta and open to everyone.
+ * The leading space keeps the H1's text "… Editor Beta", not "…EditorBeta", for crawlers and
+ * screen readers.
+ */
+export function MotionBetaChip({ locale }: { locale: string }) {
+  const t = getServerT('interface', locale);
+  return (
+    <>
+      {' '}
+      <span
+        className="ms-1 inline-block whitespace-nowrap rounded-full border border-premium/40 bg-premium/10 px-2.5 py-1 align-middle text-xs font-medium uppercase leading-none tracking-wider text-premium"
+        data-testid="motion-beta-chip"
+      >
+        {t(`${K}.beta`)}
+      </span>
+    </>
+  );
+}
+
 /** The four-step guide under the intro (a native <details>, open, like Darkroom's). */
 export function MotionGuide({ locale }: { locale: string }) {
   const t = getServerT('interface', locale);

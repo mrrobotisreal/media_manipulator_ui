@@ -546,7 +546,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: `Is ${MOTION_BRAND} free?`,
         answer:
-          `Yes. Opening ${MOTION_BRAND}, drawing, animating, saving in this browser and exporting a static SVG are free, unlimited and need no account. Animated exports count toward a daily allowance that depends on your plan: by default 2 a day without an account (animated SVG only), 5 with a free account, 30 with Premium and 150 with Pro. The plan table on this page shows each plan's live allowance and formats.`,
+          // MM188: no plan number here; the plan table on this page reads them from /api/tiers.
+          `Yes. Opening ${MOTION_BRAND}, drawing, animating, saving in this browser and exporting a static SVG are free, unlimited and need no account. ${MOTION_BRAND} is in beta and open to everyone. Animated exports count toward a daily allowance that depends on your plan; the plan table on this page shows each plan's daily exports and formats, read live from our servers.`,
       },
       {
         question: 'Which formats can I export?',
@@ -556,7 +557,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'What are the limits?',
         answer:
-          'Animated exports are counted per day and reset at midnight UTC; a refused export is not counted, but an export you cancel after the count has been taken is. Visitors without an account save projects only in their browser and can export animations up to 10 seconds long; a free account saves 3 projects to the account, Premium 25, Pro without limit. SVG and Lottie imports are capped at 4 MB each, GIF export at 50 fps and 2 GB of output. Every current number is in the plan table on this page and on the pricing page.',
+          // MM188: the per-plan numbers live in the plan table; only caps that are the same on every plan stay here.
+          'Animated exports are counted per day and reset at midnight UTC; a refused export is not counted, but an export you cancel after the count has been taken is. Visitors without an account save projects only in their browser. Your plan sets how many animated exports you get each day, how many projects you can save to your account and the longest animation you can export: the plan table on this page shows each of these, read live from our servers, and so does the pricing page. SVG and Lottie imports are capped at 4 MB each, GIF export at 50 fps and 2 GB of output.',
       },
       {
         question: 'Can I animate an SVG I already have?',
@@ -611,7 +613,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         title: 'A 2-second logo draw-on as animated SVG',
         body:
-          'A wordmark of a few paths with the Draw on animator across 2,000 ms, exported as animated SVG. Draw-on is a stroke-dasharray and stroke-dashoffset animation, which CSS can express in every major browser, so the exporter writes a <style> block of @keyframes and no script at all. The file is your SVG plus a few hundred bytes of CSS, it plays the moment it is in the page, and it counts as one svg_animated export: without an account that is one of 2 a day and within the 10-second length cap for visitors; with a free account one of 5. The export is a string transform in your browser and completes at once.',
+          'A wordmark of a few paths with the Draw on animator across 2,000 ms, exported as animated SVG. Draw-on is a stroke-dasharray and stroke-dashoffset animation, which CSS can express in every major browser, so the exporter writes a <style> block of @keyframes and no script at all. The file is your SVG plus a few hundred bytes of CSS, it plays the moment it is in the page, and it counts as one svg_animated export against your plan\'s daily allowance (the plan table on this page shows each plan\'s number and the longest animation it can export). The export is a string transform in your browser and completes at once.',
       },
       {
         title: 'A 400 x 400 morph loop as a GIF',
