@@ -95,7 +95,7 @@
         "noneLeft": "No edits left today, so the build can’t start. They come back at midnight UTC.",
         "running": "Building: step {{n}} of {{total}}…",
         "waiting": "Step {{n}} of {{total}} is waiting for Apply.",
-        "completed": "The build is done. Each step is its own undo step, or undo them all at once.",
+        "completed": "The build is done. Undo any step on its own, or the whole build at once.",
         "cappedDone": "The rest of the plan is still above: press “Do this step” on each when you have edits again.",
         "failed": "Step {{n}} of {{total}} could not be done, so the build stopped there.",
         "stopped": "The build stopped at step {{n}} of {{total}}.",
