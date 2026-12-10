@@ -94,7 +94,7 @@ function StemRow({ entry, store, label, fileName, sizeLabel, downloadLabel, onPl
           controls
           preload="metadata"
           aria-label={label}
-          className="h-10 w-full min-w-0 flex-1"
+          className="h-10 w-full min-w-0 sm:flex-1"
           onPlay={() => {
             if (played.current) return;
             played.current = true;
@@ -102,7 +102,7 @@ function StemRow({ entry, store, label, fileName, sizeLabel, downloadLabel, onPl
           }}
         />
       ) : (
-        <span className="h-10 flex-1" />
+        <span className="h-10 sm:flex-1" />
       )}
       <button
         type="button"

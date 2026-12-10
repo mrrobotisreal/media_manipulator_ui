@@ -809,7 +809,7 @@
             "body": "Drücken Sie in Aperture, Darkroom oder Motion Ctrl+J und beschreiben Sie, was Sie möchten. Jeder Editor bietet Vorschläge zum Ausprobieren.",
             "steps": [
               "Probieren Sie in Aperture „Licht korrigieren“, „Düstere Stimmung erzeugen“, „Nur das Rot behalten“ oder „Vintage-Filmlook“.",
-              "Probieren Sie in Darkroom „Kinolook-Farbkorrektur“, „Bauchbinde hinzufügen“, „Pausen straffen“ oder „Stimme klarer machen“.",
+              "Probieren Sie in Darkroom „Kinolook-Farbkorrektur“, „Bauchbinde hinzufügen“, „Pausen straffen“, „Stimme klarer machen“ oder „Kurzen Schnitt bauen“ aus den Dateien in Ihrer Medienablage.",
               "Probieren Sie in Motion „Bauchbinde, die hereingleitet“, „Mein Logo enthüllen“ oder „Diesen Text einblenden“.",
               "Lesen Sie die Änderungsliste, die erscheint, und behalten Sie die Änderung dann, passen Sie sie mit einer weiteren Nachricht an oder machen Sie sie rückgängig."
             ],
@@ -840,7 +840,7 @@
           },
           "plan": {
             "title": "Bearbeitung planen",
-            "body": "Bei einer größeren Änderung lässt „Bearbeitung planen“ {{brand}} zuerst die gesamte Bearbeitung als Schritte aufschreiben. Sie können einen einzelnen Schritt ausführen oder alle. Ein Plan verbraucht mehrere Ihrer täglichen Bearbeitungen, und das Panel zeigt Ihnen, wie viele, bevor Sie klicken."
+            "body": "Bei einer größeren Änderung lässt „Bearbeitung planen“ {{brand}} zuerst die gesamte Bearbeitung als Schritte aufschreiben. Sie können einen einzelnen Schritt ausführen oder alle. In Darkroom hat der Plan stattdessen die Schaltfläche „Bauen“: Sie führt die Schritte nacheinander aus, liest Ihr Projekt zwischen ihnen neu ein und hält beim ersten Schritt an, der sich nicht ausführen lässt. Jeder Schritt ist ein eigener Rückgängig-Schritt, und „Ganzen Bau rückgängig machen“ stellt das Projekt so wieder her, wie es vor dem ersten war. Ein Plan verbraucht mehrere Ihrer täglichen Bearbeitungen und jeder Schritt eines Baus weitere; das Panel zeigt beides, bevor Sie etwas anklicken. {{brand}} baut nur aus den Dateien in Ihrer Medienablage und erfindet daher nie Videomaterial oder Musik."
           },
           "undo": {
             "title": "Rückgängig",

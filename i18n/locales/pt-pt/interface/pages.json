@@ -809,7 +809,7 @@
             "body": "Dentro do Aperture, do Darkroom ou do Motion, prima Ctrl+J e descreva o que pretende. Cada editor tem sugestões iniciais para experimentar.",
             "steps": [
               "No Aperture, experimente corrigir a iluminação, dar-lhe um ambiente sombrio, manter só o vermelho ou look de película vintage.",
-              "No Darkroom, experimente correção de cor cinematográfica, adicionar um oráculo, encurtar as pausas ou tornar a voz mais nítida.",
+              "No Darkroom, experimente correção de cor cinematográfica, adicionar um oráculo, encurtar as pausas, tornar a voz mais nítida ou montar um vídeo curto com os ficheiros do seu painel de multimédia.",
               "No Motion, experimente um oráculo que entra a deslizar, revelar o meu logótipo ou animar a entrada deste texto.",
               "Leia a lista de alterações que aparece e depois mantenha-a, ajuste-a com uma nova mensagem ou anule-a."
             ],
@@ -840,7 +840,7 @@
           },
           "plan": {
             "title": "Planear a minha edição",
-            "body": "Para uma alteração maior, Planear a minha edição faz com que o {{brand}} escreva primeiro toda a edição em passos. Pode fazer um único passo, ou todos. Um plano utiliza várias das suas edições diárias, e o painel indica quantas antes de premir o botão."
+            "body": "Para uma alteração maior, Planear a minha edição faz com que o {{brand}} escreva primeiro toda a edição em passos. Pode fazer um único passo, ou todos. No Darkroom, o plano tem antes um botão Montar: executa os passos um a seguir ao outro, volta a ler o seu projeto entre eles e para no primeiro passo que não é possível fazer. Cada passo é um passo de anulação próprio, e Anular a montagem inteira deixa o projeto como estava antes do primeiro. Um plano utiliza várias das suas edições diárias e cada passo de uma montagem utiliza mais; o painel mostra ambas as coisas antes de premir qualquer botão. O {{brand}} só monta com os ficheiros do seu painel de multimédia, por isso nunca inventa imagens nem música."
           },
           "undo": {
             "title": "Anular",

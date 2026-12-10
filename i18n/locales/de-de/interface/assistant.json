@@ -81,6 +81,32 @@
       "doAll": "Alle Schritte ausführen",
       "doStepMessage": "Schritt {{n}} ausführen: {{step}}",
       "doAllMessage": "Alle Schritte des Plans ausführen.",
+      "build": {
+        "button": "Bauen",
+        "stepCount_one": "{{count}} Schritt",
+        "stepCount_other": "{{count}} Schritte",
+        "editCount_one": "{{count}} Bearbeitung",
+        "editCount_other": "{{count}} Bearbeitungen",
+        "cost": "{{steps}}, {{edits}} aus Ihrem heutigen Kontingent (der Plan ist schon bezahlt).",
+        "costUnlimited": "{{steps}}. Ihre Bearbeitungen sind unbegrenzt.",
+        "capped_one": "Sie haben heute noch {{count}} Bearbeitung, daher läuft der Bau bis Schritt {{n}}.",
+        "capped_other": "Sie haben heute noch {{count}} Bearbeitungen, daher läuft der Bau bis Schritt {{n}}.",
+        "cappedMax": "Ein Bau umfasst höchstens {{max}} Schritte, daher läuft dieser bis Schritt {{n}}.",
+        "noneLeft": "Heute sind keine Bearbeitungen mehr übrig, daher kann der Bau nicht starten. Sie stehen ab Mitternacht UTC wieder zur Verfügung.",
+        "running": "Wird gebaut: Schritt {{n}} von {{total}} …",
+        "waiting": "Schritt {{n}} von {{total}} wartet auf „Anwenden“.",
+        "completed": "Der Bau ist fertig. Machen Sie einzelne Schritte rückgängig oder den ganzen Bau auf einmal.",
+        "cappedDone": "Der Rest des Plans steht weiter oben: Klicken Sie bei jedem Schritt auf „Diesen Schritt ausführen“, sobald Sie wieder Bearbeitungen haben.",
+        "failed": "Schritt {{n}} von {{total}} ließ sich nicht ausführen, daher hat der Bau dort angehalten.",
+        "stopped": "Der Bau hat bei Schritt {{n}} von {{total}} angehalten.",
+        "discarded": "Sie haben Schritt {{n}} von {{total}} verworfen, daher hat der Bau dort angehalten.",
+        "limit": "Bei Schritt {{n}} von {{total}} waren die heutigen Bearbeitungen aufgebraucht, daher hat der Bau angehalten.",
+        "error": "Bei Schritt {{n}} von {{total}} ist etwas schiefgegangen, daher hat der Bau angehalten.",
+        "kept": "Die Schritte davor bleiben erhalten. Machen Sie sie einzeln oder alle auf einmal rückgängig.",
+        "undoAll": "Ganzen Bau rückgängig machen",
+        "undoneAll": "Der ganze Bau ist rückgängig gemacht: Das Projekt ist wieder so wie vor Schritt 1.",
+        "nextExport": "Weiter: Exportieren"
+      },
       "applied": "{{brand}}: {{summary}}",
       "undo": "Rückgängig",
       "undone": "Rückgängig gemacht.",
@@ -114,7 +140,8 @@
           "cinematic": "Kinolook-Farbkorrektur",
           "lowerThird": "Bauchbinde hinzufügen",
           "pauses": "Pausen straffen",
-          "voice": "Stimme klarer machen"
+          "voice": "Stimme klarer machen",
+          "buildCut": "Kurzen Schnitt bauen"
         },
         "vector": {
           "lowerThird": "Bauchbinde, die hereingleitet",
@@ -187,7 +214,9 @@
           "captionWords_one": "{{count}} Untertitelwort betont",
           "captionWords_other": "{{count}} Untertitelwörter betont",
           "canvas": "Bildformat auf {{aspect}} geändert",
-          "rippleRange": "{{seconds}} s von {{from}} s bis {{to}} s geschnitten und die Lücke geschlossen"
+          "rippleRange": "{{seconds}} s von {{from}} s bis {{to}} s geschnitten und die Lücke geschlossen",
+          "addClip": "{{name}} bei {{at}} s auf {{track}} hinzugefügt",
+          "addClipEnd": "{{name}} am Ende von {{track}} hinzugefügt"
         },
         "field": {
           "opacity": "Deckkraft",

@@ -81,6 +81,7 @@ import {
   fitInGaps,
   placeInTrack,
   cutTracksAt,
+  DEFAULT_IMAGE_SECONDS,
 } from '@/lib/studio/timelineOps';
 
 /**
@@ -123,8 +124,8 @@ const HISTORY_CAP = 100; // undo depth (ADR ui/0001); oldest snapshot dropped be
 const DEFAULT_ZOOM = 80; // pixels per second
 const MIN_ZOOM = 10;
 const MAX_ZOOM = 400;
-/** Default hold for a freshly placed still image (ADR-0008). */
-export const DEFAULT_IMAGE_SECONDS = 5;
+/** Default hold for a freshly placed still image (ADR-0008); lives in timelineOps so Medi's add_clip shares it. */
+export { DEFAULT_IMAGE_SECONDS };
 const MAX_VOLUME = 2; // +6dB ceiling (Premiere-style boost), matches Zod + Go clamp
 const MIN_CAPTION_SECONDS = 0.3;
 
@@ -970,6 +971,8 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
     const res = applyStudioOps(before, ops, {
       assetKind: (id) => s.assets[id]?.asset.mediaKind,
       assetDuration: (id) => s.assets[id]?.asset.durationSeconds,
+      assetReady: (id) => s.assets[id]?.status === 'ready',
+      assetHasAudio: (id) => !!s.assets[id]?.asset.hasAudio,
       lockedViolation,
       signedIn: opts?.signedIn,
       captionWordEdit: opts?.captionWordEdit,

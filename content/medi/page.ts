@@ -14,7 +14,7 @@ import { MOTION_BRAND } from '@/lib/vector/brand';
 
 const B = MEDI_BRAND;
 
-export const MEDI_PAGES_REVIEWED = '2026-11-05';
+export const MEDI_PAGES_REVIEWED = '2026-12-10';
 
 export const MEDI_PAGE: Omit<ToolPageContent, 'lastReviewed' | 'aliasOf'> = {
   slug: 'medi',
@@ -37,7 +37,7 @@ export const MEDI_PAGE: Omit<ToolPageContent, 'lastReviewed' | 'aliasOf'> = {
     `Answers questions about the site from its own help pages, so a question such as which tool shrinks a video for email gets a named tool and a setting, not a generic reply. It only talks about Media Manipulator and politely declines anything else.`,
     `Lets you drop a file on the guide with the paperclip. ${B} reads the file's technical details, such as its type, size, duration, resolution and codecs, and uses them to recommend a tool and its settings.`,
     `Prepares single-tool jobs. Say what you want, or drop a file and say just run it, and ${B} shows a confirmation card with the settings in your language, how long the queue is and which daily allowance the job would use. It never starts anything itself; the card's button is the only thing that does.`,
-    `Edits inside ${PHOTO_BRAND}, Darkroom and ${MOTION_BRAND} from a request like make it moodier, tighten the pauses or slide the title in from the left. The edit lands as one undo step, with a short reason for every change.`,
+    `Edits inside ${PHOTO_BRAND}, Darkroom and ${MOTION_BRAND} from a request like make it moodier, tighten the pauses or slide the title in from the left. The edit lands as one undo step, with a short reason for every change. In Darkroom it can also build a short cut from the files in your media bin: Plan my edit writes the steps, Build it runs them one by one, and Undo the whole build takes them all back.`,
     `Checks its own work with numbers. After an edit it can measure the preview, for example brightness and how much of the picture is clipped to black or white, or the loudness of audio, and adjust for up to three rounds, each time citing the figure that moved.`,
   ],
   flowSteps: [
@@ -92,7 +92,7 @@ export const MEDI_PAGE: Omit<ToolPageContent, 'lastReviewed' | 'aliasOf'> = {
     },
     {
       question: `What does a copilot edit cost me?`,
-      answer: `Each message that makes an edit uses one of your daily copilot edits; planning a whole edit step by step uses a few. The guide, asking questions and undoing are free. The daily number for each plan is in the table on this page and on the pricing page.`,
+      answer: `Each message that makes an edit uses one of your daily copilot edits; planning a whole edit step by step uses a few, and each step of a Darkroom build uses more. The panel shows what a plan or a build will use before you press it. The guide, asking questions and undoing are free. The daily number for each plan is in the table on this page and on the pricing page.`,
     },
     {
       question: `Which tools can ${B} set up for me?`,

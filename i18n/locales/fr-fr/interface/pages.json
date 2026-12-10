@@ -809,7 +809,7 @@
             "body": "Dans Aperture, Darkroom ou Motion, appuyez sur Ctrl+J et décrivez ce que vous voulez. Chaque éditeur propose des suggestions de départ à essayer.",
             "steps": [
               "Dans Aperture, essayez « corrige la lumière », « donne une ambiance sombre », « ne garde que le rouge » ou « style pellicule vintage ».",
-              "Dans Darkroom, essayez « étalonnage cinéma », « ajoute un bandeau », « resserre les pauses » ou « rends la voix plus claire ».",
+              "Dans Darkroom, essayez « étalonnage cinéma », « ajoute un bandeau », « resserre les pauses », « rends la voix plus claire » ou « faire un court montage » à partir des fichiers de votre chutier.",
               "Dans Motion, essayez « un bandeau titre qui glisse », « révèle mon logo » ou « anime l'apparition de ce texte ».",
               "Lisez la liste des modifications qui s'affiche, puis conservez-la, ajustez-la avec un message de suivi ou annulez-la."
             ],
@@ -840,7 +840,7 @@
           },
           "plan": {
             "title": "Planifier ma retouche",
-            "body": "Pour un changement plus important, Planifier ma retouche demande à {{brand}} de rédiger d'abord toute la modification sous forme d'étapes. Vous pouvez effectuer une seule étape, ou toutes. Un plan utilise plusieurs de vos modifications quotidiennes, et le panneau vous indique combien avant que vous n'appuyiez sur le bouton."
+            "body": "Pour un changement plus important, Planifier ma retouche demande à {{brand}} de rédiger d'abord toute la modification sous forme d'étapes. Vous pouvez effectuer une seule étape, ou toutes. Dans Darkroom, le plan propose à la place un bouton Monter : il exécute les étapes l'une après l'autre, relit votre projet entre chacune et s'arrête à la première étape impossible à effectuer. Chaque étape est sa propre étape d'annulation, et Annuler tout le montage remet le projet dans l'état où il était avant la première. Un plan utilise plusieurs de vos modifications quotidiennes et chaque étape d'un montage en utilise d'autres ; le panneau vous montre les deux avant que vous n'appuyiez sur quoi que ce soit. {{brand}} ne monte qu'avec les fichiers de votre chutier, il n'invente donc jamais d'images ni de musique."
           },
           "undo": {
             "title": "Annuler",

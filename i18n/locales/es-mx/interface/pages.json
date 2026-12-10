@@ -809,7 +809,7 @@
             "body": "En Aperture, Darkroom o Motion, presiona Ctrl+J y describe lo que quieres. Cada editor tiene sugerencias para empezar.",
             "steps": [
               "En Aperture, prueba con corregir la iluminación, darle un ambiente sombrío, conservar solo el rojo o estilo de película vintage.",
-              "En Darkroom, prueba con gradación de color cinematográfica, agregar un cintillo inferior, recortar las pausas o hacer la voz más clara.",
+              "En Darkroom, prueba con gradación de color cinematográfica, agregar un cintillo inferior, recortar las pausas, hacer la voz más clara o armar un corte breve con los archivos de tu depósito de medios.",
               "En Motion, prueba con un cintillo inferior que entra deslizándose, revela mi logo o anima la entrada de este texto.",
               "Lee la lista de cambios que aparece y luego consérvala, ajústala con un mensaje de seguimiento o deshazla."
             ],
@@ -840,7 +840,7 @@
           },
           "plan": {
             "title": "Planear mi edición",
-            "body": "Para un cambio más grande, «Planear mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. Un plan usa varias de tus ediciones diarias, y el panel te dice cuántas antes de que lo presiones."
+            "body": "Para un cambio más grande, «Planear mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. En Darkroom, el plan tiene en su lugar un botón «Armarlo»: ejecuta los pasos uno tras otro, vuelve a leer tu proyecto entre ellos y se detiene en el primer paso que no se puede hacer. Cada paso es su propio paso de deshacer, y «Deshacer todo el armado» deja el proyecto como estaba antes del primero. Un plan usa varias de tus ediciones diarias y cada paso de un armado usa más; el panel te muestra ambas cosas antes de que presiones nada. {{brand}} solo arma con los archivos de tu depósito de medios, así que nunca inventa video ni música."
           },
           "undo": {
             "title": "Deshacer",
