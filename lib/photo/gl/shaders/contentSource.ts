@@ -1,9 +1,10 @@
 /**
  * MM221: composite one content (text) layer raster onto the image, the GLSL twin of
  * `compositeContentPixel` (lib/photo/text/raster.ts) and of `composite_content` in
- * scripts/server/photo_render.py. The layer texture (`uPrev`, premultiplied RGBA, NEAREST) covers
- * only the layer's pixel region `uP[0]` = (x0, y0, w, h) in output pixels; `uSize` is the output
- * size. W3C compositing: the blend applies where the backdrop is opaque, the source colour where it
+ * scripts/server/photo_render.py. The layer texture (`uPrev`, premultiplied RGBA) covers only the
+ * layer's pixel region `uP[0]` = (x0, y0, w, h) in output pixels at `uP[1].x` = S texels per
+ * pixel; each output pixel is the mean of its S×S texels (the server's supersampled coverage,
+ * `canvasRaster.ts` downsamplePremultiplied). `uSize` is the output size. W3C compositing: the blend applies where the backdrop is opaque, the source colour where it
  * is not, then source-over; opacity × mask scales the layer's alpha.
  */
 export const CONTENT_FRAG = `#version 300 es
@@ -32,7 +33,17 @@ void main() {
   vec2 px = vUV * uSize;
   vec2 luv = (px - uP[0].xy) / uP[0].zw;
   if (luv.x < 0.0 || luv.y < 0.0 || luv.x >= 1.0 || luv.y >= 1.0) { fragColor = src; return; }
-  vec4 L = texture(uPrev, luv);
+  int S = int(uP[1].x + 0.5);
+  ivec2 base = ivec2(floor(px - uP[0].xy)) * S;
+  vec4 L = vec4(0.0);
+  for (int j = 0; j < 4; j++) {
+    if (j >= S) break;
+    for (int i = 0; i < 4; i++) {
+      if (i >= S) break;
+      L += texelFetch(uPrev, base + ivec2(i, j), 0);
+    }
+  }
+  L /= float(S * S);
   float mv = uHasMask == 1 ? texture(uMask, vUV).r : 1.0;
   float a = L.a * clamp(uOpacity * mv, 0.0, 1.0);
   if (a <= 0.0 || L.a <= 0.0) { fragColor = src; return; }

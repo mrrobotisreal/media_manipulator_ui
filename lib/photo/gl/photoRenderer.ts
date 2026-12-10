@@ -40,12 +40,20 @@ const UNIFORMS = [
   'uFillColor', 'uDir', 'uSigma', 'uInvert', 'uA', 'uU',
 ] as const;
 
+/** A content layer's pixel region in the output and its raster's supersampling factor. */
+type ContentRegion = { x0: number; y0: number; w: number; h: number; s: number };
+
 /** What the preview should draw besides the layer stack. */
 export interface RenderOptions {
   /** Mask view of the selected layer's mask: overlay (red where 0) or the mask alone. */
   maskView?: MaskView;
   /** Layer whose mask the view shows. */
   viewLayerId?: string | null;
+  /**
+   * MM221: draw text layers without supersampling (1×) while the user drags a box or a slider,
+   * then at full quality once the gesture ends: a big soft shadow costs ~16× at 4×.
+   */
+  draft?: boolean;
 }
 
 /** R8 mask texture + framebuffer. */
@@ -86,7 +94,7 @@ export class PhotoRenderer {
   private detailTmpSize = '';
   private dehazeGrid: Target | null = null;
   /** MM221: text layer rasters by layer id; re-made only when the layer object or the output size changes. */
-  private contentTex = new Map<string, { layer: ContentLayer; w: number; h: number; tex: WebGLTexture | null; region: { x0: number; y0: number; w: number; h: number } | null }>();
+  private contentTex = new Map<string, { layer: ContentLayer; w: number; h: number; draft: boolean; tex: WebGLTexture | null; region: ContentRegion | null }>();
   /** Counts mask-texture computes (tests and the cache-hit check read it). */
   get maskComputes(): number {
     return this.masks.computes;
@@ -516,13 +524,13 @@ export class PhotoRenderer {
         continue;
       }
       if (p.kind === 'content') {
-        const ct = this.contentTexture(p.layer);
+        const ct = this.contentTexture(p.layer, options.draft === true);
         if (!ct) continue;
         const prog = this.program('T_CONTENT', CONTENT_FRAG);
         const out = this.targets[which];
         const region = ct.region;
         this.pass(prog, input, out, () => {
-          gl.uniform4fv(prog.loc.uP, new Float32Array([region.x0, region.y0, region.w, region.h]));
+          gl.uniform4fv(prog.loc.uP, new Float32Array([region.x0, region.y0, region.w, region.h, region.s, 0, 0, 0]));
           gl.uniform2f(prog.loc.uSize, this.width, this.height);
           gl.uniform1f(prog.loc.uOpacity, p.layer.opacity);
           gl.uniform1i(prog.loc.uBlend, CONTENT_BLEND_INDEX[p.layer.blend]);
@@ -591,24 +599,26 @@ export class PhotoRenderer {
   }
 
   /** MM221: the layer's raster texture at the current output size (Canvas 2D Path2D, `canvasRaster.ts`). */
-  private contentTexture(layer: ContentLayer): { tex: WebGLTexture; region: { x0: number; y0: number; w: number; h: number } } | null {
+  private contentTexture(layer: ContentLayer, draft: boolean): { tex: WebGLTexture; region: ContentRegion } | null {
     const gl = this.gl;
     const hit = this.contentTex.get(layer.id);
-    if (hit && hit.layer === layer && hit.w === this.width && hit.h === this.height) return hit.tex && hit.region ? { tex: hit.tex, region: hit.region } : null;
+    // A full-quality raster serves a draft frame too; a draft raster is redrawn once the gesture ends.
+    if (hit && hit.layer === layer && hit.w === this.width && hit.h === this.height && (draft || !hit.draft)) return hit.tex && hit.region ? { tex: hit.tex, region: hit.region } : null;
     if (hit?.tex) gl.deleteTexture(hit.tex);
-    const r = rasterizeTextLayerCanvas(layer, this.width, this.height);
+    const r = rasterizeTextLayerCanvas(layer, this.width, this.height, undefined, draft ? 1 : undefined);
     let tex: WebGLTexture | null = null;
     if (r) {
       tex = gl.createTexture() as WebGLTexture;
       gl.bindTexture(gl.TEXTURE_2D, tex);
+      // The S× canvas, premultiplied on upload; CONTENT_FRAG averages each output pixel's S×S texels.
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, r.canvas as TexImageSource);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) gl.texParameteri(gl.TEXTURE_2D, k, v);
     }
-    const region = r ? { x0: r.x0, y0: r.y0, w: r.w, h: r.h } : null;
-    this.contentTex.set(layer.id, { layer, w: this.width, h: this.height, tex, region });
+    const region = r ? { x0: r.x0, y0: r.y0, w: r.w, h: r.h, s: r.s } : null;
+    this.contentTex.set(layer.id, { layer, w: this.width, h: this.height, draft, tex, region });
     return tex && region ? { tex, region } : null;
   }
 

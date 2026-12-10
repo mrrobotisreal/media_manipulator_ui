@@ -189,6 +189,8 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const dirty = usePhotoStore((s) => s.dirty);
   const canUndo = usePhotoStore((s) => s.past.length > 0 && s.gestureDepth === 0);
   const canRedo = usePhotoStore((s) => s.future.length > 0 && s.gestureDepth === 0);
+  // MM221: text layers draw at draft quality while a drag or slider gesture is live.
+  const gestureLive = usePhotoStore((s) => s.gestureDepth > 0);
 
   const [source, setSource] = React.useState<PhotoSourceInfo | null>(null);
   const [originalFile, setOriginalFile] = React.useState<File | null>(null);
@@ -1318,6 +1320,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
             fetchMaskBlob={fetchMaskBlob}
             toolActive={mode === 'develop' && tool !== 'none' && tool !== 'eyedropper'}
             ignoreCrop={mode === 'develop' && tool === 'crop'}
+            draft={gestureLive}
             overlay={({ view, iw, ih, wrap }) =>
               mode === 'compose' ? <ComposeOverlay view={view} iw={iw} ih={ih} wrap={wrap} /> : <ToolOverlay view={view} iw={iw} ih={ih} wrap={wrap} source={{ width: source.width, height: source.height }} />
             }

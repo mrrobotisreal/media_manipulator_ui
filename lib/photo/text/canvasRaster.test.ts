@@ -8,7 +8,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { parsePhotoDoc, isContentLayer, type TextLayer } from '@/lib/photo/photoTypes';
-import { drawTextLayer, rasterizeTextLayerCanvas, tracePath, type CanvasEnv, type PathSink } from './canvasRaster';
+import { SUPERSAMPLE, downsamplePremultiplied, drawTextLayer, rasterizeTextLayerCanvas, supersampleFor, tracePath, type CanvasEnv, type PathSink } from './canvasRaster';
+import { CONTENT_FRAG } from '@/lib/photo/gl/shaders/contentSource';
 import { parseGlyphPath } from './glyphPath';
 import { layerDrawList, layerRegion } from './raster';
 
@@ -62,11 +63,41 @@ describe('canvas text raster (WebGL preview)', () => {
     const r = rasterizeTextLayerCanvas(layer, 256, 192, env)!;
     const list = layerDrawList(layer, 256, 192)!;
     expect({ x0: r.x0, y0: r.y0, w: r.w, h: r.h }).toEqual(layerRegion(list, 256, 192));
+    expect(r.s).toBe(SUPERSAMPLE);
+    expect([(r.canvas as OffscreenCanvas).width, (r.canvas as OffscreenCanvas).height]).toEqual([r.w * r.s, r.h * r.s]);
     const main = log.filter((l) => /^(fill|stroke|drawImage)/.test(l));
     // the shadow scratch canvas draws first (fill + stroke into tmp), then the main context:
     // drawImage (shadow) → stroke (outline) → fill (glyphs)
     expect(main.slice(-3).map((l) => l.split(':')[0])).toEqual(['drawImage', 'stroke', 'fill']);
     expect(main.at(-1)).toContain('rgba(');
+  });
+
+  it('the content shader averages up to SUPERSAMPLE × SUPERSAMPLE texels', () => {
+    // CONTENT_FRAG's loops are bounded at 4; a larger SUPERSAMPLE would silently drop texels.
+    expect(SUPERSAMPLE).toBeLessThanOrEqual(4);
+    expect(CONTENT_FRAG).toContain('for (int j = 0; j < 4; j++)');
+    expect(CONTENT_FRAG).toContain('texelFetch(uPrev');
+  });
+
+  it('supersamples like the server and averages down premultiplied', () => {
+    expect(supersampleFor(300, 120)).toBe(SUPERSAMPLE);
+    expect(supersampleFor(4000, 3000)).toBe(1);
+    expect(supersampleFor(2000, 1500) * 2000 * supersampleFor(2000, 1500) * 1500).toBeLessThanOrEqual(1 << 24);
+    // 2x2 → 1 pixel: one opaque red sample, one half-transparent white, two empty.
+    const src = [255, 0, 0, 255, 255, 255, 255, 128, 0, 0, 0, 0, 9, 9, 9, 0];
+    const px = downsamplePremultiplied(src, 1, 1, 2);
+    expect(Array.from(px)).toEqual([Math.round((255 * 255 + 255 * 128) / (4 * 255)), Math.round((255 * 128) / (4 * 255)), Math.round((255 * 128) / (4 * 255)), Math.round((255 + 128) / 4)]);
+    // The traced path is scaled with the canvas.
+    const layer = golden('text_latin_outline_shadow');
+    const list = layerDrawList(layer, 256, 192)!;
+    const a = new Rec();
+    const b = new Rec();
+    tracePath(a, list.glyphs.slice(0, 1), 10, 20);
+    tracePath(b, list.glyphs.slice(0, 1), 10, 20, 0, 0, 4);
+    const [ax, ay] = a.ops[0].slice(1).split(',').map(Number);
+    const [bx, by] = b.ops[0].slice(1).split(',').map(Number);
+    expect(bx).toBeCloseTo(ax * 4, 9);
+    expect(by).toBeCloseTo(ay * 4, 9);
   });
 
   it('a background box is filled before anything else', () => {
