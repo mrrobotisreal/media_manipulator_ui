@@ -1467,7 +1467,7 @@
       "signInFormat": "Connectez-vous pour modifier ce format.",
       "decodeFailed": "Cette photo n'a pas pu être ouverte.",
       "psdNote": "Les fichiers Photoshop (PSD, PSB) s'ouvrent en une seule image aplatie. Les calques, le texte et les effets sont fusionnés tels que Photoshop les a enregistrés la dernière fois.",
-      "psdNoComposite": "Ce fichier Photoshop a été enregistré sans aperçu aplati. Ouvrez-le dans Photoshop, activez « Optimiser la compatibilité », enregistrez-le, puis réessayez.",
+      "psdNoComposite": "Ce fichier Photoshop a été enregistré sans aperçu aplati. Ouvrez-le dans Photoshop, activez « Maximiser la compatibilité », enregistrez-le, puis réessayez.",
       "fromFailed": "Le résultat n'a pas pu être chargé.",
       "replace": {
         "title": "Remplacer la photo enregistrée dans ce navigateur ?",
