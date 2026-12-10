@@ -110,16 +110,22 @@ export default function ToolLandingPage({
           </nav>
 
           {/* H1 + tagline + intro */}
-          <header className="mb-6" data-section="tool-header">
+          <header className="md:mb-6" data-section="tool-header">
             <h1 className="text-3xl md:text-4xl font-bold text-card-foreground leading-tight">
               {tool.h1}
               {titleBadge}
             </h1>
             <p className="text-lg text-muted-foreground mt-3 max-w-3xl">{tool.tagline}</p>
           </header>
-          <p className="text-base text-card-foreground mb-2">{tool.intro}</p>
+          {/* MM179: tool first on a phone. Below `md` this wrapper is a flex column and the
+              intro (with any guide after it) takes `order-1`, so the panel comes straight
+              after the tagline and the intro follows it. One copy of the intro, in the
+              server HTML, visible at every width; from `md` up the wrapper is a block and
+              the order is the desktop one, unchanged. */}
+          <div className="flex flex-col md:block" data-testid="tool-first">
+          <p className="order-1 text-base text-card-foreground md:mb-2">{tool.intro}</p>
 
-          {beforeIntroExtra}
+          {beforeIntroExtra ? <div className="order-1">{beforeIntroExtra}</div> : null}
 
           {/* Interactive tool panel (client island, ssr:false). A custom panel
               (e.g. the Content Studio editor) overrides the generic converter.
@@ -182,6 +188,7 @@ export default function ToolLandingPage({
           )}
           </ReviewToolProvider>
           </ToolAnalyticsBoundary>
+          </div>
 
           <RecentStrip toolSlug={tool.slug} className="mt-6 w-full" section="tool-recent" />
 
