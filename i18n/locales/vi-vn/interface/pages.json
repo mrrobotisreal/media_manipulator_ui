@@ -752,7 +752,7 @@
             "body": "Bên trong Aperture, Darkroom hoặc Motion, nhấn Ctrl+J và mô tả điều bạn muốn. Mỗi trình chỉnh sửa có sẵn các gợi ý khởi đầu để thử.",
             "steps": [
               "Trong Aperture, hãy thử: sửa ánh sáng, tạo không khí trầm lắng, chỉ giữ lại màu đỏ hoặc phong cách phim cổ điển.",
-              "Trong Darkroom, hãy thử: chỉnh màu kiểu điện ảnh, thêm thanh tên phía dưới, rút ngắn các khoảng lặng hoặc làm giọng nói rõ hơn.",
+              "Trong Darkroom, hãy thử: chỉnh màu kiểu điện ảnh, thêm thanh tên phía dưới, rút ngắn các khoảng lặng, làm giọng nói rõ hơn hoặc dựng một đoạn cắt ngắn từ các tệp trong khay phương tiện của bạn.",
               "Trong Motion, hãy thử: dải chữ dưới trượt vào, làm logo của tôi xuất hiện hoặc tạo hiệu ứng xuất hiện cho chữ này.",
               "Đọc danh sách thay đổi hiện ra, rồi giữ lại, điều chỉnh bằng một tin nhắn tiếp theo hoặc hoàn tác."
             ],
@@ -783,7 +783,7 @@
           },
           "plan": {
             "title": "Lên kế hoạch chỉnh sửa",
-            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn, và bảng cho bạn biết bao nhiêu lượt trước khi bạn nhấn nút."
+            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Trong Darkroom, kế hoạch có nút Dựng thay vào đó: nút này chạy lần lượt từng bước, đọc lại dự án của bạn giữa các bước và dừng ở bước đầu tiên không thể thực hiện. Mỗi bước là một bước hoàn tác riêng, và Hoàn tác toàn bộ bản dựng đưa dự án về như trước bước đầu tiên. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn và mỗi bước dựng dùng thêm; bảng hiển thị cả hai trước khi bạn nhấn bất cứ nút nào. {{brand}} chỉ dựng từ các tệp trong khay phương tiện của bạn, nên không bao giờ tự bịa ra cảnh quay hay nhạc."
           },
           "undo": {
             "title": "Hoàn tác",
