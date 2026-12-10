@@ -53,6 +53,7 @@ import type { CompressTargetProps } from '@/lib/analytics/events';
 import { isVocalStemJob } from '@/lib/results/mp3Download';
 import { isStemFormatChoice, isStemOperation, stemOutputFormat, type StemFormatChoice } from '@/lib/audio/stemFormat';
 import { SPLIT_STEMS_OPERATION, stemsZipName } from '@/lib/audio/stems';
+import { useRecorderHandoff } from '@/lib/recorder/useRecorderHandoff';
 
 /**
  * Shared loading state for the code-split forms below. Module scope, not
@@ -678,7 +679,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [effectiveKind]);
 
-  const onFileChosen = (file: File) => {
+  const onFileChosen = (file: File, source?: 'recorder') => {
     setSelectedFile(file);
     setConversionJob(null);
     setConversionOptions(null);
@@ -692,6 +693,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     trackFileChoice(trackTool, file, fileKind, {
       unsupported: fileKind === 'unknown',
       limitBytes: auth?.limits?.maxFileBytes,
+      ...(source ? { source } : {}),
     });
   };
 
@@ -847,6 +849,10 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     lockedExtractAudioFormat,
     transcribeMode,
   });
+
+  // MM203: a recording sent here from /tools/recorder is chosen like a picked file. The
+  // focused panels (trimmer, compressor) take it in their own shell instead.
+  useRecorderHandoff(toolSlug, (file) => onFileChosen(file, 'recorder'), !specializedPanel);
   // MM178: what the upload box's limits line states (the same call the server shell makes).
   const uploadLimits = describeUploadLimits({
     defaultMediaKind,

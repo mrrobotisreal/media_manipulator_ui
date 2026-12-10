@@ -2285,6 +2285,13 @@
       "screen": "Screen recording",
       "camera": "Camera recording",
       "audio": "Audio recording"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Record your screen",
+        "camera": "Record your camera"
+      },
+      "description": "The recording is added to this project's media when you stop."
     }
   }
 }

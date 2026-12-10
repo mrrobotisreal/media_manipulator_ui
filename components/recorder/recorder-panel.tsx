@@ -6,7 +6,6 @@ import { Camera, Circle, HardDrive, Info, Mic, MonitorUp } from 'lucide-react';
 
 import { Segmented } from '@/components/darkroom/segmented';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
 import { useLocalization } from '@/i18n/useLocalization';
 import { availableModes } from '@/lib/recorder/capture';
 import { dropRecovered, findRecovered, type Recovered } from '@/lib/recorder/journal';
@@ -14,6 +13,7 @@ import { fileLabelKey } from '@/lib/recorder/naming';
 import { limitMinutes, formatClock } from '@/lib/recorder/limits';
 import { recoverRecording } from '@/lib/recorder/session';
 import { isRecorderMode, type RecorderMode } from '@/lib/recorder/types';
+import { RecorderOptions } from './recorder-options';
 import { RecorderRefusalHelp } from './recorder-refusal';
 import { RecorderResult } from './recorder-result';
 import { RecorderStage } from './recorder-stage';
@@ -151,28 +151,14 @@ export default function RecorderPanel({ modes: modesOverride, systemAudio: syste
       ) : (
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">{t(`recorder.modeHint.${mode}`)}</p>
-          {mode !== 'audio' && (
-            <div className="space-y-3 rounded-lg border border-edge bg-surface-1 p-4">
-              <label className="flex items-center justify-between gap-4 text-sm">
-                <span className="text-foreground">{t('recorder.options.microphone')}</span>
-                <Switch checked={microphone} onCheckedChange={setMicrophone} aria-label={t('recorder.options.microphone')} />
-              </label>
-              {mode === 'screen' &&
-                (canSystem ? (
-                  <label className="flex items-center justify-between gap-4 text-sm">
-                    <span className="text-foreground">
-                      {t('recorder.options.systemSound')}
-                      <span className="mt-0.5 block text-xs text-muted-foreground">{t('recorder.options.systemSoundHint')}</span>
-                    </span>
-                    <Switch checked={systemSound} onCheckedChange={setSystemSound} aria-label={t('recorder.options.systemSound')} />
-                  </label>
-                ) : (
-                  <p className="text-xs text-muted-foreground" data-testid="recorder-no-system-sound">
-                    {t('recorder.options.systemSoundUnavailable')}
-                  </p>
-                ))}
-            </div>
-          )}
+          <RecorderOptions
+            mode={mode}
+            canSystem={canSystem}
+            microphone={microphone}
+            onMicrophone={setMicrophone}
+            systemSound={systemSound}
+            onSystemSound={setSystemSound}
+          />
           {rec.refusal && <RecorderRefusalHelp refusal={rec.refusal} onRetry={record} />}
           <div className="flex flex-wrap items-center gap-3">
             <Button size="lg" onClick={record} data-track={`recorder.record.${mode}`}>

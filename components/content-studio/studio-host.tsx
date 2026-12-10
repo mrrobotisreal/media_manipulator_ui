@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Clapperboard, Sparkles, Plus, ArrowLeft, Clock, Loader2 } from 'lucide-react';
+import { Clapperboard, Sparkles, Plus, ArrowLeft, Clock, Loader2, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/select';
 import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
-import { analytics, EVENTS } from '@/lib/analytics';
+import { analytics, EVENTS, normalizeMediaKind, safeFileExtension, sizeInMb } from '@/lib/analytics';
 import { studioHost } from '@/lib/studio/telemetry';
 import { clampCanvas } from '@/lib/studio/exportOptions';
 import { useCreateProject, useRecentProjects } from '@/lib/useStudioProject';
@@ -20,6 +20,8 @@ import Editor from './editor';
 import FocusableEditorShell from './focusable-editor-shell';
 import { useFocusMode } from './useFocusMode';
 import { Panel } from '@/components/darkroom/panel';
+import { useRecorderHandoff } from '@/lib/recorder/useRecorderHandoff';
+import { usePendingStudioRecording } from '@/lib/recorder/pendingStudioRecording';
 // import Breadcrumbs from '../tool-landing-page';
 // import { useToolPages } from '@/i18n/useToolPages';
 // import type { ToolPageContent } from '@/content/toolPages';
@@ -67,6 +69,14 @@ const ContentStudioPage: React.FC<ContentStudioPageProps> = ({ embedded = false 
   // the Editor instance mounted, so editing state survives the toggle.
   const focusMode = useFocusMode();
   const { enterFocus, exitFocus } = focusMode;
+
+  // MM203: a recording sent from /tools/recorder ("Edit in Darkroom"). It waits until a
+  // project is created or opened; that project's media bin uploads it (record-menu.tsx).
+  const setPendingRecording = usePendingStudioRecording((s) => s.set);
+  useRecorderHandoff('content-studio', (file) => {
+    setPendingRecording(file);
+    trackHandoffChoice(file);
+  });
 
   // Creating or opening a project goes straight to the full-page editor, like
   // Aperture and Motion (Mitch, 2026-11-05). The CreaTV embed stays inline.
@@ -129,6 +139,34 @@ const ContentStudioPage: React.FC<ContentStudioPageProps> = ({ embedded = false 
   );
 };
 
+/** The recorder hand-off is the tool funnel's file choice for Darkroom (`source: recorder`). */
+function trackHandoffChoice(file: File) {
+  analytics.track(
+    EVENTS.FILE_SELECTED,
+    {
+      file_extension: safeFileExtension(file.name),
+      size_bytes: file.size,
+      file_size_mb: sizeInMb(file.size),
+      media_kind: normalizeMediaKind(file.type.split('/')[0]),
+      source: 'recorder',
+    },
+    { tool_slug: 'content-studio', media_kind: normalizeMediaKind(file.type.split('/')[0]) },
+  );
+}
+
+/** Shown on the entry screen while a recording from the recorder waits for a project. */
+function PendingRecordingNote() {
+  const { t } = useLocalization('interface');
+  const file = usePendingStudioRecording((s) => s.file);
+  if (!file) return null;
+  return (
+    <p role="status" className="mb-4 flex items-start gap-2 rounded-md border border-data/40 bg-data/10 px-3 py-2 text-sm text-foreground" data-testid="studio-pending-recording">
+      <Video className="mt-0.5 size-4 shrink-0 text-data" aria-hidden="true" />
+      <span>{t('contentStudio.recordingWaiting', { name: file.name })}</span>
+    </p>
+  );
+}
+
 const EntryScreen: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => {
   const { t, formatDate } = useLocalization('interface');
   const recents = useRecentProjects();
@@ -166,6 +204,8 @@ const EntryScreen: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
   };
 
   return (
+    <>
+    <PendingRecordingNote />
     <div className="grid gap-6 lg:grid-cols-3" data-section="studio-projects">
       {/* new project */}
       <form onSubmit={submit} className="space-y-4 rounded-lg border border-edge border-l-2 border-l-data bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] sm:p-6">
@@ -274,6 +314,7 @@ const EntryScreen: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
         )}
       </Panel>
     </div>
+    </>
   );
 };
 
