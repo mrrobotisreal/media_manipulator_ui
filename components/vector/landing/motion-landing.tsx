@@ -112,7 +112,9 @@ function PlanTableView({ table, t }: { table: PlanTable; t: T }) {
       </td>
     ));
   return (
-    <div className="overflow-x-auto">
+    // `relative` makes this scroll box the containing block of the cells' sr-only labels (absolutely
+    // positioned); without it they escaped it and widened the page at 390 px (MM188).
+    <div className="relative overflow-x-auto" data-testid="motion-plan-scroll">
       <table className="w-full min-w-[560px] border-collapse text-start" data-testid="motion-plan-table">
         <caption className="sr-only">{t(`${K}.plans.caption`, brand)}</caption>
         <thead>

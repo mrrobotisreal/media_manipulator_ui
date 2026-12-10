@@ -83,6 +83,8 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
     tiers.value = tiersFixture({ withPro: false });
     const html = await render('en');
     expect(html).toContain('data-testid="motion-plan-table"');
+    // MM188: the scroll box is the containing block of the cells' sr-only labels, or they widen the page at 390 px.
+    expect(html).toMatch(/<div class="relative overflow-x-auto" data-testid="motion-plan-scroll">/);
     expect(html).not.toContain('data-testid="motion-pro-chip"');
     expect(html).not.toMatch(/<th[^>]*data-tier="pro"/);
     // Served numbers, not literals: the fixture's anonymous allowance is 2, premium 30.
