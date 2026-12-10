@@ -1547,7 +1547,8 @@
       "redEye": "Rote Augen",
       "detail": "Detail",
       "presets": "Voreinstellungen",
-      "history": "Verlauf"
+      "history": "Verlauf",
+      "text": "Text"
     },
     "slider": {
       "reset": "Zurücksetzen",
@@ -1721,7 +1722,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminanz",
-        "color": "Farbe"
+        "color": "Farbe",
+        "multiply": "Multiplizieren",
+        "screen": "Negativ multiplizieren",
+        "overlay": "Ineinanderkopieren"
       },
       "duplicate": "Duplizieren",
       "delete": "Löschen",
@@ -2086,7 +2090,27 @@
         "maskGesture": "Maskeneinstellung",
         "geometryGesture": "Geometrieeinstellung",
         "layerGesture": "Ebeneneinstellung",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Text hinzufügen",
+        "editText": "Text bearbeiten",
+        "moveText": "Text verschieben",
+        "resizeText": "Textgröße ändern",
+        "rotateText": "Text drehen",
+        "lockText": "Text fixieren",
+        "unlockText": "Text lösen",
+        "alignText": "Text ausrichten",
+        "textColor": "Textfarbe",
+        "background": "Hintergrundfeld",
+        "bold": "Fett",
+        "font": "Schriftart",
+        "fontSize": "Schriftgröße",
+        "letterSpacing": "Zeichenabstand",
+        "lineHeight": "Zeilenabstand",
+        "outline": "Kontur",
+        "shadow": "Schatten",
+        "uppercase": "Großbuchstaben",
+        "wrap": "Zeilenumbruch",
+        "textGesture": "Texteinstellung"
       }
     },
     "shortcuts": {
@@ -2156,6 +2180,102 @@
       "sizes": {
         "premium": "Exporte über {{mp}} MP sind im Premium-Tarif enthalten.",
         "pro": "Exporte über {{mp}} MP sind im Pro-Tarif enthalten."
+      }
+    },
+    "compose": {
+      "modeLabel": "Bearbeitungsmodus",
+      "mode": {
+        "develop": "Entwickeln",
+        "compose": "Gestalten"
+      },
+      "toolsLabel": "Gestaltungswerkzeuge",
+      "tool": {
+        "move": "Verschieben und transformieren",
+        "text": "Text: Klicken Sie ins Foto, um Text zu platzieren"
+      },
+      "addText": "Text hinzufügen",
+      "defaultText": "Ihr Text",
+      "placeholder": "Text eingeben",
+      "noSelection": "Wählen Sie eine Textebene im Foto oder unter „Ebenen“ aus oder fügen Sie eine hinzu.",
+      "loadingFonts": "Schriften werden geladen…",
+      "limit": "Textebenen: {{used}} von {{limit}}",
+      "limitReached_one": "Ihr Tarif erlaubt {{count}} Textebene pro Foto.",
+      "limitReached_other": "Ihr Tarif erlaubt {{count}} Textebenen pro Foto.",
+      "text": "Text",
+      "font": "Schriftart",
+      "bold": "Fett",
+      "uppercase": "Großbuchstaben",
+      "size": "Größe",
+      "lineHeight": "Zeilenabstand",
+      "letterSpacing": "Zeichenabstand",
+      "align": "Ausrichtung",
+      "alignOption": {
+        "left": "Links",
+        "center": "Zentriert",
+        "right": "Rechts"
+      },
+      "vAlign": "Vertikal",
+      "vAlignOption": {
+        "top": "Oben",
+        "middle": "Mitte",
+        "bottom": "Unten"
+      },
+      "wrap": "Umbruch",
+      "wrapOption": {
+        "box": "Im Rahmen",
+        "none": "Kein Umbruch"
+      },
+      "style": "Stil",
+      "fill": "Farbe",
+      "opacity": "Deckkraft",
+      "outline": "Kontur",
+      "outlineColor": "Konturfarbe",
+      "outlineWidth": "Konturstärke",
+      "shadow": "Schatten",
+      "shadowColor": "Schattenfarbe",
+      "shadowX": "Schatten waagerecht",
+      "shadowY": "Schatten senkrecht",
+      "shadowBlur": "Schattenweichheit",
+      "background": "Hintergrundfeld",
+      "backgroundColor": "Feldfarbe",
+      "padding": "Innenabstand",
+      "radius": "Eckenrundung",
+      "backgroundMode": "Feldform",
+      "backgroundModeOption": {
+        "block": "Ein Feld",
+        "line": "Pro Zeile"
+      },
+      "box": "Position",
+      "rotate": "Drehung",
+      "boxWidth": "Rahmenbreite",
+      "lock": "Im Foto fixieren",
+      "unlock": "Lösen",
+      "scaleHandle": "Größe ändern",
+      "rotateHandle": "Drehen",
+      "kindText": "Textebene",
+      "kindAdjustment": "Einstellungsebene",
+      "layerText": "Text",
+      "layerNamed": "Text: {{text}}",
+      "batchNote": "Textebenen werden unverändert übernommen: Jedes Foto erhält dieselben Schriften und Zeilenumbrüche.",
+      "param": {
+        "text": "Text",
+        "family": "Schriftart",
+        "weight": "Schriftstärke",
+        "size": "Größe",
+        "lineHeight": "Zeilenabstand",
+        "letterSpacing": "Zeichenabstand",
+        "align": "Ausrichtung",
+        "vAlign": "Vertikale Ausrichtung",
+        "wrap": "Umbruch",
+        "fill": "Farbe",
+        "outline": "Kontur",
+        "shadow": "Schatten",
+        "background": "Hintergrundfeld",
+        "uppercase": "Großbuchstaben",
+        "box": "Position",
+        "opacity": "Deckkraft",
+        "blend": "Füllmethode",
+        "enabled": "Sichtbar"
       }
     }
   },

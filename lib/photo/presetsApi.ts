@@ -12,10 +12,10 @@
  */
 import { authedFetch } from '@/lib/auth/authedFetch';
 import { getBaseURL } from '@/lib/utils';
-import { layerSchema } from '@/lib/photo/photoTypes';
+import { photoLayerSchema } from '@/lib/photo/photoTypes';
 import { PhotoApiError, type FetchLike } from '@/lib/photo/projectsApi';
 import { USER_PRESET_CATEGORIES, USER_PRESET_NAME_MAX, type UserPreset, type UserPresetCategoryId, listUserPresets, deleteUserPreset } from '@/lib/photo/presets/userStore';
-import type { AdjustmentLayer } from '@/lib/photo/photoTypes';
+import type { PhotoLayer } from '@/lib/photo/photoTypes';
 
 export interface ServerPreset {
   id: string;
@@ -23,7 +23,7 @@ export interface ServerPreset {
   category: UserPresetCategoryId | null;
   revision: number;
   hasThumbnail: boolean;
-  layers: AdjustmentLayer[];
+  layers: PhotoLayer[];
   updatedAt: string;
   createdAt: string;
 }
@@ -56,10 +56,10 @@ export const isPresetLimit = (e: unknown): e is PhotoApiError => e instanceof Ph
 export function presetOf(raw: Record<string, unknown>): ServerPreset | null {
   const cat = raw.category;
   const category = (USER_PRESET_CATEGORIES as readonly unknown[]).includes(cat) ? (cat as UserPresetCategoryId) : null;
-  const layers: AdjustmentLayer[] = [];
+  const layers: PhotoLayer[] = [];
   if (Array.isArray(raw.layers)) {
     for (const l of raw.layers) {
-      const p = layerSchema.safeParse(l);
+      const p = photoLayerSchema.safeParse(l);
       if (p.success) layers.push(p.data);
     }
   }
@@ -74,7 +74,7 @@ export async function listServerPresets(fetchImpl: FetchLike = authedFetch, full
   return { presets, limit: n(body.limit, -1), used: n(body.used, presets.length) };
 }
 
-export async function createServerPreset(input: { name: string; category?: UserPresetCategoryId | null; layers: AdjustmentLayer[] }, fetchImpl: FetchLike = authedFetch): Promise<ServerPreset> {
+export async function createServerPreset(input: { name: string; category?: UserPresetCategoryId | null; layers: PhotoLayer[] }, fetchImpl: FetchLike = authedFetch): Promise<ServerPreset> {
   const body = await call(fetchImpl, base(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

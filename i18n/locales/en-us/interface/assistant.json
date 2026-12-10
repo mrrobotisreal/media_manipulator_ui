@@ -169,7 +169,9 @@
         "flip": "Flipped the photo",
         "crop": "Cropped the photo",
         "cropAspect": "Cropped to {{aspect}}",
-        "cropReset": "Removed the crop"
+        "cropReset": "Removed the crop",
+        "addText": "Added a text layer",
+        "updateText": "Changed {{layer}}"
       },
       "colors": {
         "red": "red",

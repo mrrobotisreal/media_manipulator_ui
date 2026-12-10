@@ -173,7 +173,9 @@
         "flip": "Photo retournée",
         "crop": "Photo recadrée",
         "cropAspect": "Photo recadrée au format {{aspect}}",
-        "cropReset": "Recadrage supprimé"
+        "cropReset": "Recadrage supprimé",
+        "addText": "Calque de texte ajouté",
+        "updateText": "Calque {{layer}} modifié"
       },
       "colors": {
         "red": "le rouge",

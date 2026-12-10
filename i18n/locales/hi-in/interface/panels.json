@@ -1547,7 +1547,8 @@
       "redEye": "रेड-आई",
       "detail": "डिटेल",
       "presets": "प्रीसेट",
-      "history": "हिस्ट्री"
+      "history": "हिस्ट्री",
+      "text": "टेक्स्ट"
     },
     "slider": {
       "reset": "रीसेट",
@@ -1721,7 +1722,10 @@
       "blendMode": {
         "normal": "सामान्य",
         "luminosity": "ल्यूमिनोसिटी",
-        "color": "रंग"
+        "color": "रंग",
+        "multiply": "मल्टीप्लाई",
+        "screen": "स्क्रीन",
+        "overlay": "ओवरले"
       },
       "duplicate": "डुप्लिकेट करें",
       "delete": "डिलीट करें",
@@ -2086,7 +2090,27 @@
         "maskGesture": "मास्क सेटिंग",
         "geometryGesture": "ज्यामिति सेटिंग",
         "layerGesture": "लेयर सेटिंग",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "टेक्स्ट जोड़ें",
+        "editText": "टेक्स्ट बदलें",
+        "moveText": "टेक्स्ट खिसकाएँ",
+        "resizeText": "टेक्स्ट का आकार बदलें",
+        "rotateText": "टेक्स्ट घुमाएँ",
+        "lockText": "टेक्स्ट लॉक करें",
+        "unlockText": "टेक्स्ट अनलॉक करें",
+        "alignText": "टेक्स्ट संरेखित करें",
+        "textColor": "टेक्स्ट का रंग",
+        "background": "बैकग्राउंड बॉक्स",
+        "bold": "बोल्ड",
+        "font": "फ़ॉन्ट",
+        "fontSize": "फ़ॉन्ट आकार",
+        "letterSpacing": "अक्षर अंतराल",
+        "lineHeight": "पंक्ति अंतराल",
+        "outline": "आउटलाइन",
+        "shadow": "छाया",
+        "uppercase": "सभी बड़े अक्षर",
+        "wrap": "पंक्ति रैप",
+        "textGesture": "टेक्स्ट सेटिंग"
       }
     },
     "shortcuts": {
@@ -2156,6 +2180,102 @@
       "sizes": {
         "premium": "{{mp}} MP से अधिक के एक्सपोर्ट Premium में शामिल हैं।",
         "pro": "{{mp}} MP से अधिक के एक्सपोर्ट Pro में शामिल हैं।"
+      }
+    },
+    "compose": {
+      "modeLabel": "एडिटिंग मोड",
+      "mode": {
+        "develop": "डेवलप",
+        "compose": "कंपोज़"
+      },
+      "toolsLabel": "कंपोज़ टूल",
+      "tool": {
+        "move": "खिसकाएँ और बदलें",
+        "text": "टेक्स्ट: टेक्स्ट रखने के लिए फ़ोटो पर क्लिक करें"
+      },
+      "addText": "टेक्स्ट जोड़ें",
+      "defaultText": "आपका टेक्स्ट",
+      "placeholder": "अपना टेक्स्ट लिखें",
+      "noSelection": "फ़ोटो पर या लेयर में कोई टेक्स्ट लेयर चुनें, या नई जोड़ें।",
+      "loadingFonts": "फ़ॉन्ट लोड हो रहे हैं…",
+      "limit": "टेक्स्ट लेयर: {{limit}} में से {{used}}",
+      "limitReached_one": "आपका प्लान हर फ़ोटो पर {{count}} टेक्स्ट लेयर की अनुमति देता है।",
+      "limitReached_other": "आपका प्लान हर फ़ोटो पर {{count}} टेक्स्ट लेयर की अनुमति देता है।",
+      "text": "टेक्स्ट",
+      "font": "फ़ॉन्ट",
+      "bold": "बोल्ड",
+      "uppercase": "सभी बड़े अक्षर",
+      "size": "आकार",
+      "lineHeight": "पंक्ति अंतराल",
+      "letterSpacing": "अक्षर अंतराल",
+      "align": "संरेखण",
+      "alignOption": {
+        "left": "बाएँ",
+        "center": "बीच में",
+        "right": "दाएँ"
+      },
+      "vAlign": "लंबवत स्थिति",
+      "vAlignOption": {
+        "top": "ऊपर",
+        "middle": "बीच में",
+        "bottom": "नीचे"
+      },
+      "wrap": "रैप",
+      "wrapOption": {
+        "box": "बॉक्स के अंदर",
+        "none": "रैप नहीं"
+      },
+      "style": "स्टाइल",
+      "fill": "रंग",
+      "opacity": "ओपेसिटी",
+      "outline": "आउटलाइन",
+      "outlineColor": "आउटलाइन का रंग",
+      "outlineWidth": "आउटलाइन की मोटाई",
+      "shadow": "छाया",
+      "shadowColor": "छाया का रंग",
+      "shadowX": "छाया की क्षैतिज दूरी",
+      "shadowY": "छाया की लंबवत दूरी",
+      "shadowBlur": "छाया की कोमलता",
+      "background": "बैकग्राउंड बॉक्स",
+      "backgroundColor": "बॉक्स का रंग",
+      "padding": "पैडिंग",
+      "radius": "कोनों की गोलाई",
+      "backgroundMode": "बॉक्स का आकार",
+      "backgroundModeOption": {
+        "block": "एक बॉक्स",
+        "line": "हर पंक्ति पर"
+      },
+      "box": "स्थिति",
+      "rotate": "घुमाव",
+      "boxWidth": "बॉक्स की चौड़ाई",
+      "lock": "फ़ोटो पर लॉक करें",
+      "unlock": "अनलॉक करें",
+      "scaleHandle": "आकार बदलें",
+      "rotateHandle": "घुमाएँ",
+      "kindText": "टेक्स्ट लेयर",
+      "kindAdjustment": "समायोजन लेयर",
+      "layerText": "टेक्स्ट",
+      "layerNamed": "टेक्स्ट: {{text}}",
+      "batchNote": "टेक्स्ट लेयर जैसी हैं वैसी ही लागू होती हैं: हर फ़ोटो में वही फ़ॉन्ट और वही पंक्ति-विराम आते हैं।",
+      "param": {
+        "text": "टेक्स्ट",
+        "family": "फ़ॉन्ट",
+        "weight": "फ़ॉन्ट मोटाई",
+        "size": "आकार",
+        "lineHeight": "पंक्ति अंतराल",
+        "letterSpacing": "अक्षर अंतराल",
+        "align": "संरेखण",
+        "vAlign": "लंबवत संरेखण",
+        "wrap": "रैप",
+        "fill": "रंग",
+        "outline": "आउटलाइन",
+        "shadow": "छाया",
+        "background": "बैकग्राउंड बॉक्स",
+        "uppercase": "सभी बड़े अक्षर",
+        "box": "स्थिति",
+        "opacity": "ओपेसिटी",
+        "blend": "ब्लेंड मोड",
+        "enabled": "दिखाई दे"
       }
     }
   },

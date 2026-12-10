@@ -19,7 +19,7 @@ import {
 } from '@/lib/photo/batch';
 import { onBatchStarted } from '@/lib/photo/seams';
 import { photoAccept } from '@/lib/photo/psd';
-import type { PhotoDoc } from '@/lib/photo/photoTypes';
+import { isContentLayer, type PhotoDoc } from '@/lib/photo/photoTypes';
 
 /** How a batch run ended (MM101): rows that produced a file, failed rows, wall-clock ms, and the refusal code when the batch itself was refused. */
 export interface BatchFinish {
@@ -128,6 +128,7 @@ export function BatchApply({ doc, options, photoBatch, signedIn, renderReady, ps
     <section className="space-y-2 rounded-md border border-edge p-3" aria-label={t('photo.batch.title')} data-testid="batch-apply">
       <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('photo.batch.title')}</h3>
       <p className="text-xs text-muted-foreground">{t('photo.batch.body')}</p>
+      {doc.layers.some(isContentLayer) ? <p className="text-xs text-muted-foreground" data-testid="batch-text-note">{t('photo.compose.batchNote')}</p> : null}
       {blocked === 'sign_in' && !wall ? <p className="text-xs" data-testid="batch-signin">{t('photo.batch.signIn')} {upgrade}</p> : null}
       {wall === 'sign_in' ? <p role="status" className="text-xs" data-testid="batch-signin">{t('photo.batch.signIn')} {upgrade}</p> : null}
       {wall === 'limit' ? (

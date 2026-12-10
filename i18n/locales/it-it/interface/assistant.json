@@ -173,7 +173,9 @@
         "flip": "Ho capovolto la foto",
         "crop": "Ho ritagliato la foto",
         "cropAspect": "Ho ritagliato in formato {{aspect}}",
-        "cropReset": "Ho rimosso il ritaglio"
+        "cropReset": "Ho rimosso il ritaglio",
+        "addText": "Ho aggiunto uno strato di testo",
+        "updateText": "Ho modificato {{layer}}"
       },
       "colors": {
         "red": "il rosso",

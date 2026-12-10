@@ -1535,7 +1535,8 @@
       "redEye": "紅眼",
       "detail": "細節",
       "presets": "預設集",
-      "history": "歷程記錄"
+      "history": "歷程記錄",
+      "text": "文字"
     },
     "slider": {
       "reset": "重設",
@@ -1709,7 +1710,10 @@
       "blendMode": {
         "normal": "正常",
         "luminosity": "明度",
-        "color": "色彩"
+        "color": "色彩",
+        "multiply": "色彩增值",
+        "screen": "濾色",
+        "overlay": "覆蓋"
       },
       "duplicate": "複製",
       "delete": "刪除",
@@ -2072,7 +2076,27 @@
         "maskGesture": "遮色片設定",
         "geometryGesture": "幾何設定",
         "layerGesture": "圖層設定",
-        "medi": "{{brand}}：{{summary}}"
+        "medi": "{{brand}}：{{summary}}",
+        "addText": "新增文字",
+        "editText": "編輯文字",
+        "moveText": "移動文字",
+        "resizeText": "調整文字大小",
+        "rotateText": "旋轉文字",
+        "lockText": "鎖定文字",
+        "unlockText": "解除鎖定文字",
+        "alignText": "對齊文字",
+        "textColor": "文字顏色",
+        "background": "背景框",
+        "bold": "粗體",
+        "font": "字型",
+        "fontSize": "字級",
+        "letterSpacing": "字距",
+        "lineHeight": "行距",
+        "outline": "外框",
+        "shadow": "陰影",
+        "uppercase": "全部大寫",
+        "wrap": "自動換行",
+        "textGesture": "文字設定"
       }
     },
     "shortcuts": {
@@ -2136,6 +2160,101 @@
       "sizes": {
         "premium": "超過 {{mp}} MP 的匯出包含在 Premium 中。",
         "pro": "超過 {{mp}} MP 的匯出包含在 Pro 中。"
+      }
+    },
+    "compose": {
+      "modeLabel": "編輯模式",
+      "mode": {
+        "develop": "沖印",
+        "compose": "排版"
+      },
+      "toolsLabel": "排版工具",
+      "tool": {
+        "move": "移動與變形",
+        "text": "文字：點按相片即可放置文字"
+      },
+      "addText": "新增文字",
+      "defaultText": "在此輸入文字",
+      "placeholder": "輸入文字",
+      "noSelection": "請在相片上或圖層中選取文字圖層，或新增一個。",
+      "loadingFonts": "正在載入字型…",
+      "limit": "文字圖層：{{used}}/{{limit}}",
+      "limitReached_other": "你的方案每張相片最多可新增 {{count}} 個文字圖層。",
+      "text": "文字",
+      "font": "字型",
+      "bold": "粗體",
+      "uppercase": "全部大寫",
+      "size": "大小",
+      "lineHeight": "行距",
+      "letterSpacing": "字距",
+      "align": "對齊",
+      "alignOption": {
+        "left": "靠左",
+        "center": "置中",
+        "right": "靠右"
+      },
+      "vAlign": "垂直位置",
+      "vAlignOption": {
+        "top": "上方",
+        "middle": "中間",
+        "bottom": "下方"
+      },
+      "wrap": "換行",
+      "wrapOption": {
+        "box": "在框內換行",
+        "none": "不換行"
+      },
+      "style": "樣式",
+      "fill": "顏色",
+      "opacity": "不透明度",
+      "outline": "外框",
+      "outlineColor": "外框顏色",
+      "outlineWidth": "外框粗細",
+      "shadow": "陰影",
+      "shadowColor": "陰影顏色",
+      "shadowX": "陰影水平位移",
+      "shadowY": "陰影垂直位移",
+      "shadowBlur": "陰影柔和度",
+      "background": "背景框",
+      "backgroundColor": "背景框顏色",
+      "padding": "內距",
+      "radius": "圓角",
+      "backgroundMode": "背景框形狀",
+      "backgroundModeOption": {
+        "block": "整段一個框",
+        "line": "每行一個框"
+      },
+      "box": "位置",
+      "rotate": "旋轉",
+      "boxWidth": "文字框寬度",
+      "lock": "鎖定在相片上",
+      "unlock": "解除鎖定",
+      "scaleHandle": "調整大小",
+      "rotateHandle": "旋轉",
+      "kindText": "文字圖層",
+      "kindAdjustment": "調整圖層",
+      "layerText": "文字",
+      "layerNamed": "文字：{{text}}",
+      "batchNote": "文字圖層會原樣套用：每張相片都使用相同的字型和相同的換行。",
+      "param": {
+        "text": "文字",
+        "family": "字型",
+        "weight": "字重",
+        "size": "大小",
+        "lineHeight": "行距",
+        "letterSpacing": "字距",
+        "align": "對齊",
+        "vAlign": "垂直對齊",
+        "wrap": "換行",
+        "fill": "顏色",
+        "outline": "外框",
+        "shadow": "陰影",
+        "background": "背景框",
+        "uppercase": "全部大寫",
+        "box": "位置",
+        "opacity": "不透明度",
+        "blend": "混合模式",
+        "enabled": "顯示"
       }
     }
   },

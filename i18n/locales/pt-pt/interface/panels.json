@@ -1547,7 +1547,8 @@
       "redEye": "Olhos vermelhos",
       "detail": "Detalhe",
       "presets": "Predefinições",
-      "history": "Histórico"
+      "history": "Histórico",
+      "text": "Texto"
     },
     "slider": {
       "reset": "Redefinir",
@@ -1721,7 +1722,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminosidade",
-        "color": "Cor"
+        "color": "Cor",
+        "multiply": "Multiplicar",
+        "screen": "Ecrã",
+        "overlay": "Sobrepor"
       },
       "duplicate": "Duplicar",
       "delete": "Eliminar",
@@ -2088,7 +2092,27 @@
         "maskGesture": "Definição da máscara",
         "geometryGesture": "Definição da geometria",
         "layerGesture": "Definição da camada",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Adicionar texto",
+        "editText": "Editar texto",
+        "moveText": "Mover texto",
+        "resizeText": "Redimensionar texto",
+        "rotateText": "Rodar texto",
+        "lockText": "Bloquear texto",
+        "unlockText": "Desbloquear texto",
+        "alignText": "Alinhar texto",
+        "textColor": "Cor do texto",
+        "background": "Fundo do texto",
+        "bold": "Negrito",
+        "font": "Tipo de letra",
+        "fontSize": "Tamanho do tipo de letra",
+        "letterSpacing": "Espaçamento entre letras",
+        "lineHeight": "Espaçamento entre linhas",
+        "outline": "Contorno",
+        "shadow": "Sombra",
+        "uppercase": "Tudo em maiúsculas",
+        "wrap": "Quebra de linha",
+        "textGesture": "Ajuste do texto"
       }
     },
     "shortcuts": {
@@ -2164,6 +2188,103 @@
       "sizes": {
         "premium": "As exportações acima de {{mp}} MP estão incluídas no Premium.",
         "pro": "As exportações acima de {{mp}} MP estão incluídas no Pro."
+      }
+    },
+    "compose": {
+      "modeLabel": "Modo de edição",
+      "mode": {
+        "develop": "Revelação",
+        "compose": "Composição"
+      },
+      "toolsLabel": "Ferramentas de composição",
+      "tool": {
+        "move": "Mover e transformar",
+        "text": "Texto: clique na fotografia para colocar o texto"
+      },
+      "addText": "Adicionar texto",
+      "defaultText": "O seu texto",
+      "placeholder": "Escreva o seu texto",
+      "noSelection": "Selecione uma camada de texto na fotografia ou em Camadas, ou adicione uma.",
+      "loadingFonts": "A carregar os tipos de letra…",
+      "limit": "Camadas de texto: {{used}} de {{limit}}",
+      "limitReached_one": "O seu plano permite {{count}} camada de texto por fotografia.",
+      "limitReached_many": "O seu plano permite {{count}} camadas de texto por fotografia.",
+      "limitReached_other": "O seu plano permite {{count}} camadas de texto por fotografia.",
+      "text": "Texto",
+      "font": "Tipo de letra",
+      "bold": "Negrito",
+      "uppercase": "Tudo em maiúsculas",
+      "size": "Tamanho",
+      "lineHeight": "Espaçamento entre linhas",
+      "letterSpacing": "Espaçamento entre letras",
+      "align": "Alinhamento",
+      "alignOption": {
+        "left": "À esquerda",
+        "center": "Ao centro",
+        "right": "À direita"
+      },
+      "vAlign": "Alinhamento vertical",
+      "vAlignOption": {
+        "top": "Em cima",
+        "middle": "No meio",
+        "bottom": "Em baixo"
+      },
+      "wrap": "Quebra de linha",
+      "wrapOption": {
+        "box": "Dentro da caixa",
+        "none": "Sem quebra"
+      },
+      "style": "Estilo",
+      "fill": "Cor",
+      "opacity": "Opacidade",
+      "outline": "Contorno",
+      "outlineColor": "Cor do contorno",
+      "outlineWidth": "Espessura do contorno",
+      "shadow": "Sombra",
+      "shadowColor": "Cor da sombra",
+      "shadowX": "Deslocamento horizontal da sombra",
+      "shadowY": "Deslocamento vertical da sombra",
+      "shadowBlur": "Suavidade da sombra",
+      "background": "Fundo do texto",
+      "backgroundColor": "Cor do fundo",
+      "padding": "Margem interna",
+      "radius": "Arredondamento dos cantos",
+      "backgroundMode": "Formato do fundo",
+      "backgroundModeOption": {
+        "block": "Um único bloco",
+        "line": "Por linha"
+      },
+      "box": "Posição",
+      "rotate": "Rotação",
+      "boxWidth": "Largura da caixa",
+      "lock": "Bloquear na fotografia",
+      "unlock": "Desbloquear",
+      "scaleHandle": "Redimensionar",
+      "rotateHandle": "Rodar",
+      "kindText": "Camada de texto",
+      "kindAdjustment": "Camada de ajuste",
+      "layerText": "Texto",
+      "layerNamed": "Texto: {{text}}",
+      "batchNote": "As camadas de texto são aplicadas tal como estão: todas as fotografias recebem os mesmos tipos de letra e as mesmas quebras de linha.",
+      "param": {
+        "text": "Texto",
+        "family": "Tipo de letra",
+        "weight": "Peso",
+        "size": "Tamanho",
+        "lineHeight": "Espaçamento entre linhas",
+        "letterSpacing": "Espaçamento entre letras",
+        "align": "Alinhamento",
+        "vAlign": "Alinhamento vertical",
+        "wrap": "Quebra de linha",
+        "fill": "Cor",
+        "outline": "Contorno",
+        "shadow": "Sombra",
+        "background": "Fundo do texto",
+        "uppercase": "Tudo em maiúsculas",
+        "box": "Posição",
+        "opacity": "Opacidade",
+        "blend": "Modo de mistura",
+        "enabled": "Visível"
       }
     }
   },

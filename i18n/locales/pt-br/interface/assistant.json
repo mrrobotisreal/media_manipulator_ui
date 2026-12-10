@@ -173,7 +173,9 @@
         "flip": "Espelhei a foto",
         "crop": "Cortei a foto",
         "cropAspect": "Cortei para {{aspect}}",
-        "cropReset": "Removi o corte"
+        "cropReset": "Removi o corte",
+        "addText": "Adicionei uma camada de texto",
+        "updateText": "Alterei a camada {{layer}}"
       },
       "colors": {
         "red": "vermelho",

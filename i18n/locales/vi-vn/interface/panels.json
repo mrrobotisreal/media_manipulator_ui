@@ -1535,7 +1535,8 @@
       "redEye": "Mắt đỏ",
       "detail": "Chi tiết",
       "presets": "Cài đặt sẵn",
-      "history": "Lịch sử"
+      "history": "Lịch sử",
+      "text": "Chữ"
     },
     "slider": {
       "reset": "Đặt lại",
@@ -1709,7 +1710,10 @@
       "blendMode": {
         "normal": "Bình thường",
         "luminosity": "Độ chói",
-        "color": "Màu"
+        "color": "Màu",
+        "multiply": "Nhân",
+        "screen": "Màn chắn",
+        "overlay": "Phủ"
       },
       "duplicate": "Nhân đôi",
       "delete": "Xóa",
@@ -2072,7 +2076,27 @@
         "maskGesture": "Thiết lập mặt nạ",
         "geometryGesture": "Thiết lập hình học",
         "layerGesture": "Thiết lập lớp",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Thêm chữ",
+        "editText": "Sửa chữ",
+        "moveText": "Di chuyển chữ",
+        "resizeText": "Đổi kích thước chữ",
+        "rotateText": "Xoay chữ",
+        "lockText": "Khóa chữ",
+        "unlockText": "Mở khóa chữ",
+        "alignText": "Căn chỉnh chữ",
+        "textColor": "Màu chữ",
+        "background": "Nền chữ",
+        "bold": "In đậm",
+        "font": "Phông chữ",
+        "fontSize": "Cỡ chữ",
+        "letterSpacing": "Khoảng cách ký tự",
+        "lineHeight": "Giãn dòng",
+        "outline": "Viền",
+        "shadow": "Bóng",
+        "uppercase": "Viết hoa toàn bộ",
+        "wrap": "Xuống dòng",
+        "textGesture": "Thiết lập chữ"
       }
     },
     "shortcuts": {
@@ -2136,6 +2160,101 @@
       "sizes": {
         "premium": "Xuất ảnh trên {{mp}} MP được bao gồm trong Premium.",
         "pro": "Xuất ảnh trên {{mp}} MP được bao gồm trong Pro."
+      }
+    },
+    "compose": {
+      "modeLabel": "Chế độ chỉnh sửa",
+      "mode": {
+        "develop": "Hậu kỳ",
+        "compose": "Bố cục"
+      },
+      "toolsLabel": "Công cụ bố cục",
+      "tool": {
+        "move": "Di chuyển và biến đổi",
+        "text": "Chữ: nhấp vào ảnh để đặt chữ"
+      },
+      "addText": "Thêm chữ",
+      "defaultText": "Chữ của bạn",
+      "placeholder": "Nhập chữ của bạn",
+      "noSelection": "Chọn một lớp chữ trên ảnh hoặc trong Lớp, hoặc thêm lớp mới.",
+      "loadingFonts": "Đang tải phông chữ…",
+      "limit": "Lớp chữ: {{used}}/{{limit}}",
+      "limitReached_other": "Gói của bạn cho phép {{count}} lớp chữ trên mỗi ảnh.",
+      "text": "Nội dung",
+      "font": "Phông chữ",
+      "bold": "In đậm",
+      "uppercase": "Viết hoa toàn bộ",
+      "size": "Cỡ",
+      "lineHeight": "Giãn dòng",
+      "letterSpacing": "Khoảng cách ký tự",
+      "align": "Căn chỉnh",
+      "alignOption": {
+        "left": "Trái",
+        "center": "Giữa",
+        "right": "Phải"
+      },
+      "vAlign": "Theo chiều dọc",
+      "vAlignOption": {
+        "top": "Trên",
+        "middle": "Giữa",
+        "bottom": "Dưới"
+      },
+      "wrap": "Xuống dòng",
+      "wrapOption": {
+        "box": "Trong khung",
+        "none": "Không xuống dòng"
+      },
+      "style": "Kiểu",
+      "fill": "Màu",
+      "opacity": "Độ mờ đục",
+      "outline": "Viền",
+      "outlineColor": "Màu viền",
+      "outlineWidth": "Độ dày viền",
+      "shadow": "Bóng",
+      "shadowColor": "Màu bóng",
+      "shadowX": "Độ lệch ngang của bóng",
+      "shadowY": "Độ lệch dọc của bóng",
+      "shadowBlur": "Độ mềm của bóng",
+      "background": "Nền chữ",
+      "backgroundColor": "Màu nền",
+      "padding": "Khoảng đệm",
+      "radius": "Bo góc",
+      "backgroundMode": "Kiểu nền",
+      "backgroundModeOption": {
+        "block": "Một khối",
+        "line": "Theo từng dòng"
+      },
+      "box": "Vị trí",
+      "rotate": "Góc xoay",
+      "boxWidth": "Chiều rộng khung",
+      "lock": "Khóa trên ảnh",
+      "unlock": "Mở khóa",
+      "scaleHandle": "Đổi kích thước",
+      "rotateHandle": "Xoay",
+      "kindText": "Lớp chữ",
+      "kindAdjustment": "Lớp chỉnh sửa",
+      "layerText": "Chữ",
+      "layerNamed": "Chữ: {{text}}",
+      "batchNote": "Lớp chữ được áp dụng nguyên trạng: mọi ảnh đều dùng cùng phông chữ và cùng cách xuống dòng.",
+      "param": {
+        "text": "Nội dung",
+        "family": "Phông chữ",
+        "weight": "Độ đậm",
+        "size": "Cỡ",
+        "lineHeight": "Giãn dòng",
+        "letterSpacing": "Khoảng cách ký tự",
+        "align": "Căn chỉnh",
+        "vAlign": "Căn chỉnh dọc",
+        "wrap": "Xuống dòng",
+        "fill": "Màu",
+        "outline": "Viền",
+        "shadow": "Bóng",
+        "background": "Nền chữ",
+        "uppercase": "Viết hoa toàn bộ",
+        "box": "Vị trí",
+        "opacity": "Độ mờ đục",
+        "blend": "Chế độ hòa trộn",
+        "enabled": "Hiển thị"
       }
     }
   },

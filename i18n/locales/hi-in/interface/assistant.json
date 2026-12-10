@@ -169,7 +169,9 @@
         "flip": "फ़ोटो पलट दी",
         "crop": "फ़ोटो क्रॉप की",
         "cropAspect": "{{aspect}} पर क्रॉप किया",
-        "cropReset": "क्रॉप हटाया"
+        "cropReset": "क्रॉप हटाया",
+        "addText": "टेक्स्ट लेयर जोड़ी",
+        "updateText": "{{layer}} बदला"
       },
       "colors": {
         "red": "लाल",

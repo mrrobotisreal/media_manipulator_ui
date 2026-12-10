@@ -52,10 +52,12 @@ export interface PhotoCanvasProps {
   toolActive?: boolean;
   /** Show the whole post-rotate canvas (crop ignored) while the crop tool edits it. */
   ignoreCrop?: boolean;
+  /** MM221: a drag or slider gesture is live: text layers draw at draft quality until it ends. */
+  draft?: boolean;
 }
 
 /** Canvas viewport: WebGL2 preview (or CPU fallback), wheel/pinch zoom, drag pan, split view, eyedropper. */
-export function PhotoCanvas({ source, doc, showOriginal, split, onSplitChange, picking, onPick, onReducedPreview, onRendered, handleRef, maskView = 'off', viewLayerId = null, fetchMaskBlob, overlay, toolActive = false, ignoreCrop = false }: PhotoCanvasProps) {
+export function PhotoCanvas({ source, doc, showOriginal, split, onSplitChange, picking, onPick, onReducedPreview, onRendered, handleRef, maskView = 'off', viewLayerId = null, fetchMaskBlob, overlay, toolActive = false, ignoreCrop = false, draft = false }: PhotoCanvasProps) {
   const { t } = useLocalization('interface');
   const wrapRef = React.useRef<HTMLDivElement>(null);
   const glRef = React.useRef<HTMLCanvasElement>(null);
@@ -192,7 +194,7 @@ export function PhotoCanvas({ source, doc, showOriginal, split, onSplitChange, p
     const id = requestAnimationFrame(() => {
       const effective = showOriginal ? { layers: [], geometry: undefined, masks: undefined } : (renderDoc as NonNullable<typeof renderDoc>);
       if (mode === 'gl' && renderer.current) {
-        renderer.current.render(showOriginal ? { ...doc, layers: [], masks: undefined, geometry: { ...doc.geometry, rotate: 0, flipH: false, flipV: false, perspective: null, crop: null } } : (renderDoc as NonNullable<typeof renderDoc>), { maskView, viewLayerId });
+        renderer.current.render(showOriginal ? { ...doc, layers: [], masks: undefined, geometry: { ...doc.geometry, rotate: 0, flipH: false, flipV: false, perspective: null, crop: null } } : (renderDoc as NonNullable<typeof renderDoc>), { maskView, viewLayerId, draft });
       } else if (mode === 'cpu' && cpuRef.current && origRef.current) {
         const sz = cpuPreviewSize(source.width, source.height);
         const tmp = document.createElement('canvas');
@@ -211,7 +213,7 @@ export function PhotoCanvas({ source, doc, showOriginal, split, onSplitChange, p
       onRendered();
     });
     return () => cancelAnimationFrame(id);
-  }, [source, doc, renderDoc, showOriginal, mode, onRendered, maskView, viewLayerId, assetTick]);
+  }, [source, doc, renderDoc, showOriginal, mode, onRendered, maskView, viewLayerId, assetTick, draft]);
 
   // Keep the fit when the viewport resizes.
   React.useEffect(() => {

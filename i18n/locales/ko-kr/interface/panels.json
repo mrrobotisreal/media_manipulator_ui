@@ -1535,7 +1535,8 @@
       "redEye": "적목 현상",
       "detail": "디테일",
       "presets": "프리셋",
-      "history": "작업 내역"
+      "history": "작업 내역",
+      "text": "텍스트"
     },
     "slider": {
       "reset": "재설정",
@@ -1709,7 +1710,10 @@
       "blendMode": {
         "normal": "표준",
         "luminosity": "광도",
-        "color": "색상"
+        "color": "색상",
+        "multiply": "곱하기",
+        "screen": "스크린",
+        "overlay": "오버레이"
       },
       "duplicate": "복제",
       "delete": "삭제",
@@ -2072,7 +2076,27 @@
         "maskGesture": "마스크 설정",
         "geometryGesture": "기하학 설정",
         "layerGesture": "레이어 설정",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "텍스트 추가",
+        "editText": "텍스트 편집",
+        "moveText": "텍스트 이동",
+        "resizeText": "텍스트 크기 조정",
+        "rotateText": "텍스트 회전",
+        "lockText": "텍스트 잠금",
+        "unlockText": "텍스트 잠금 해제",
+        "alignText": "텍스트 정렬",
+        "textColor": "글자 색",
+        "background": "배경 상자",
+        "bold": "굵게",
+        "font": "글꼴",
+        "fontSize": "글꼴 크기",
+        "letterSpacing": "자간",
+        "lineHeight": "줄 간격",
+        "outline": "외곽선",
+        "shadow": "그림자",
+        "uppercase": "모두 대문자",
+        "wrap": "줄 바꿈",
+        "textGesture": "텍스트 설정"
       }
     },
     "shortcuts": {
@@ -2136,6 +2160,101 @@
       "sizes": {
         "premium": "{{mp}}MP를 초과하는 내보내기는 Premium에 포함됩니다.",
         "pro": "{{mp}}MP를 초과하는 내보내기는 Pro에 포함됩니다."
+      }
+    },
+    "compose": {
+      "modeLabel": "편집 모드",
+      "mode": {
+        "develop": "현상",
+        "compose": "구성"
+      },
+      "toolsLabel": "구성 도구",
+      "tool": {
+        "move": "이동 및 변형",
+        "text": "텍스트: 사진을 클릭해 텍스트를 배치하세요"
+      },
+      "addText": "텍스트 추가",
+      "defaultText": "여기에 텍스트",
+      "placeholder": "텍스트를 입력하세요",
+      "noSelection": "사진이나 레이어 패널에서 텍스트 레이어를 선택하거나 새로 추가하세요.",
+      "loadingFonts": "글꼴을 불러오는 중…",
+      "limit": "텍스트 레이어: {{used}}/{{limit}}",
+      "limitReached_other": "현재 요금제에서는 사진 한 장에 텍스트 레이어를 {{count}}개까지 추가할 수 있습니다.",
+      "text": "텍스트",
+      "font": "글꼴",
+      "bold": "굵게",
+      "uppercase": "모두 대문자",
+      "size": "크기",
+      "lineHeight": "줄 간격",
+      "letterSpacing": "자간",
+      "align": "정렬",
+      "alignOption": {
+        "left": "왼쪽",
+        "center": "가운데",
+        "right": "오른쪽"
+      },
+      "vAlign": "세로 위치",
+      "vAlignOption": {
+        "top": "위",
+        "middle": "가운데",
+        "bottom": "아래"
+      },
+      "wrap": "줄 바꿈",
+      "wrapOption": {
+        "box": "상자 안에서",
+        "none": "줄 바꿈 안 함"
+      },
+      "style": "스타일",
+      "fill": "색상",
+      "opacity": "불투명도",
+      "outline": "외곽선",
+      "outlineColor": "외곽선 색",
+      "outlineWidth": "외곽선 두께",
+      "shadow": "그림자",
+      "shadowColor": "그림자 색",
+      "shadowX": "그림자 가로 위치",
+      "shadowY": "그림자 세로 위치",
+      "shadowBlur": "그림자 부드러움",
+      "background": "배경 상자",
+      "backgroundColor": "상자 색",
+      "padding": "안쪽 여백",
+      "radius": "모서리 둥글기",
+      "backgroundMode": "상자 모양",
+      "backgroundModeOption": {
+        "block": "하나로",
+        "line": "줄마다"
+      },
+      "box": "위치",
+      "rotate": "회전",
+      "boxWidth": "상자 너비",
+      "lock": "사진에 고정",
+      "unlock": "고정 해제",
+      "scaleHandle": "크기 조정",
+      "rotateHandle": "회전",
+      "kindText": "텍스트 레이어",
+      "kindAdjustment": "보정 레이어",
+      "layerText": "텍스트",
+      "layerNamed": "텍스트: {{text}}",
+      "batchNote": "텍스트 레이어는 그대로 적용됩니다. 모든 사진에 같은 글꼴과 같은 줄 바꿈이 쓰입니다.",
+      "param": {
+        "text": "텍스트",
+        "family": "글꼴",
+        "weight": "굵기",
+        "size": "크기",
+        "lineHeight": "줄 간격",
+        "letterSpacing": "자간",
+        "align": "정렬",
+        "vAlign": "세로 정렬",
+        "wrap": "줄 바꿈",
+        "fill": "색상",
+        "outline": "외곽선",
+        "shadow": "그림자",
+        "background": "배경 상자",
+        "uppercase": "모두 대문자",
+        "box": "위치",
+        "opacity": "불투명도",
+        "blend": "혼합 모드",
+        "enabled": "표시"
       }
     }
   },

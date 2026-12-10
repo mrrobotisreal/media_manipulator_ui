@@ -1547,7 +1547,8 @@
       "redEye": "Yeux rouges",
       "detail": "Détail",
       "presets": "Préréglages",
-      "history": "Historique"
+      "history": "Historique",
+      "text": "Texte"
     },
     "slider": {
       "reset": "Réinitialiser",
@@ -1721,7 +1722,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminosité",
-        "color": "Couleur"
+        "color": "Couleur",
+        "multiply": "Produit",
+        "screen": "Superposition",
+        "overlay": "Incrustation"
       },
       "duplicate": "Dupliquer",
       "delete": "Supprimer",
@@ -2088,7 +2092,27 @@
         "maskGesture": "Réglage du masque",
         "geometryGesture": "Réglage de la géométrie",
         "layerGesture": "Réglage du calque",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Ajouter du texte",
+        "editText": "Modifier le texte",
+        "moveText": "Déplacer le texte",
+        "resizeText": "Redimensionner le texte",
+        "rotateText": "Faire pivoter le texte",
+        "lockText": "Verrouiller le texte",
+        "unlockText": "Déverrouiller le texte",
+        "alignText": "Aligner le texte",
+        "textColor": "Couleur du texte",
+        "background": "Fond du texte",
+        "bold": "Gras",
+        "font": "Police",
+        "fontSize": "Taille de police",
+        "letterSpacing": "Espacement des lettres",
+        "lineHeight": "Interligne",
+        "outline": "Contour",
+        "shadow": "Ombre",
+        "uppercase": "Tout en majuscules",
+        "wrap": "Retour à la ligne",
+        "textGesture": "Réglage du texte"
       }
     },
     "shortcuts": {
@@ -2164,6 +2188,103 @@
       "sizes": {
         "premium": "Les exports de plus de {{mp}} MP sont inclus avec Premium.",
         "pro": "Les exports de plus de {{mp}} MP sont inclus avec Pro."
+      }
+    },
+    "compose": {
+      "modeLabel": "Mode d'édition",
+      "mode": {
+        "develop": "Développement",
+        "compose": "Composition"
+      },
+      "toolsLabel": "Outils de composition",
+      "tool": {
+        "move": "Déplacer et transformer",
+        "text": "Texte : cliquez sur la photo pour placer du texte"
+      },
+      "addText": "Ajouter du texte",
+      "defaultText": "Votre texte",
+      "placeholder": "Saisissez votre texte",
+      "noSelection": "Sélectionnez un calque de texte sur la photo ou dans Calques, ou ajoutez-en un.",
+      "loadingFonts": "Chargement des polices…",
+      "limit": "Calques de texte : {{used}} sur {{limit}}",
+      "limitReached_one": "Votre formule permet {{count}} calque de texte par photo.",
+      "limitReached_many": "Votre formule permet {{count}} calques de texte par photo.",
+      "limitReached_other": "Votre formule permet {{count}} calques de texte par photo.",
+      "text": "Texte",
+      "font": "Police",
+      "bold": "Gras",
+      "uppercase": "Tout en majuscules",
+      "size": "Taille",
+      "lineHeight": "Interligne",
+      "letterSpacing": "Espacement des lettres",
+      "align": "Alignement",
+      "alignOption": {
+        "left": "À gauche",
+        "center": "Centré",
+        "right": "À droite"
+      },
+      "vAlign": "Alignement vertical",
+      "vAlignOption": {
+        "top": "En haut",
+        "middle": "Au milieu",
+        "bottom": "En bas"
+      },
+      "wrap": "Retour à la ligne",
+      "wrapOption": {
+        "box": "Dans le cadre",
+        "none": "Aucun"
+      },
+      "style": "Apparence",
+      "fill": "Couleur",
+      "opacity": "Opacité",
+      "outline": "Contour",
+      "outlineColor": "Couleur du contour",
+      "outlineWidth": "Épaisseur du contour",
+      "shadow": "Ombre",
+      "shadowColor": "Couleur de l'ombre",
+      "shadowX": "Décalage horizontal de l'ombre",
+      "shadowY": "Décalage vertical de l'ombre",
+      "shadowBlur": "Douceur de l'ombre",
+      "background": "Fond du texte",
+      "backgroundColor": "Couleur du fond",
+      "padding": "Marge intérieure",
+      "radius": "Arrondi des coins",
+      "backgroundMode": "Forme du fond",
+      "backgroundModeOption": {
+        "block": "Un seul bloc",
+        "line": "Par ligne"
+      },
+      "box": "Emplacement",
+      "rotate": "Angle",
+      "boxWidth": "Largeur du cadre",
+      "lock": "Verrouiller sur la photo",
+      "unlock": "Déverrouiller",
+      "scaleHandle": "Redimensionner",
+      "rotateHandle": "Faire pivoter",
+      "kindText": "Calque de texte",
+      "kindAdjustment": "Calque de réglage",
+      "layerText": "Texte",
+      "layerNamed": "Texte : {{text}}",
+      "batchNote": "Les calques de texte sont appliqués tels quels : chaque photo reçoit les mêmes polices et les mêmes retours à la ligne.",
+      "param": {
+        "text": "Texte",
+        "family": "Police",
+        "weight": "Graisse",
+        "size": "Taille",
+        "lineHeight": "Interligne",
+        "letterSpacing": "Espacement des lettres",
+        "align": "Alignement",
+        "vAlign": "Alignement vertical",
+        "wrap": "Retour à la ligne",
+        "fill": "Couleur",
+        "outline": "Contour",
+        "shadow": "Ombre",
+        "background": "Fond du texte",
+        "uppercase": "Tout en majuscules",
+        "box": "Emplacement",
+        "opacity": "Opacité",
+        "blend": "Mode de fusion",
+        "enabled": "Affiché"
       }
     }
   },

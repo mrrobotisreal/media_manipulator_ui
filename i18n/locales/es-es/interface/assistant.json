@@ -172,7 +172,9 @@
         "flip": "He volteado la foto",
         "crop": "He recortado la foto",
         "cropAspect": "He recortado a {{aspect}}",
-        "cropReset": "He quitado el recorte"
+        "cropReset": "He quitado el recorte",
+        "addText": "He añadido una capa de texto",
+        "updateText": "He modificado la capa {{layer}}"
       },
       "colors": {
         "red": "rojo",
