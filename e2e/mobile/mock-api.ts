@@ -25,7 +25,7 @@ const anonymousLimits = {
   resultRetentionHours: 24,
   adsRemoved: false,
 };
-const tiers = {
+export const tiers = {
   tiers: [
     { tier: 'anonymous', limits: anonymousLimits },
     { tier: 'free', limits: { ...anonymousLimits, opsPerDay: 30, aiOpsPerDay: 10, maxFileBytes: GB, maxVideoSeconds: 1200, resultRetentionHours: 168 } },

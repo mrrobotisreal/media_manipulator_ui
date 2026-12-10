@@ -6,8 +6,10 @@ import { defineConfig } from '@playwright/test';
  *
  * Drives `next dev` (or any build) at phone width with the API mocked inside the browser
  * (`page.route`, e2e/mobile/mock-api.ts), so it needs no stack, no account and no fixture
- * files. Start the UI first, pointed at the mock origin so nothing reaches a real API:
+ * files. Start the mock server (for the UI server's own reads, e.g. /pricing's tiers) and the
+ * UI, pointed at the mock origin so nothing reaches a real API:
  *
+ *   npx tsx e2e/mobile/mock-server.ts 4179 &
  *   NEXT_PUBLIC_API_BASE_URL=http://localhost:4179/api \
  *   NEXT_PUBLIC_ANALYTICS_BASE_URL=http://localhost:4179 npx next dev -p 3179
  *   E2E_BASE_URL=http://localhost:3179 E2E_MOCK_ORIGIN=http://localhost:4179 npm run e2e:mobile
