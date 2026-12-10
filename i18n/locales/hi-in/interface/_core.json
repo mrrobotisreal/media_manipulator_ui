@@ -123,6 +123,15 @@
     "deleteAccount": "अकाउंट हटाएँ",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "एडिटर",
+    "descriptor": {
+      "studio": "वीडियो एडिटर",
+      "photo": "फ़ोटो एडिटर",
+      "vector": "SVG एनिमेटर",
+      "assistant": "AI कोपायलट"
+    }
+  },
   "languageSelector": {
     "label": "भाषा",
     "current": "वर्तमान भाषा: {{language}}",
