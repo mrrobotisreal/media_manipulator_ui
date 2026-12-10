@@ -367,6 +367,7 @@
         "stemFormat": "Формат вывода",
         "upscaleScale": "Коэффициент увеличения",
         "faceMode": "Эффект для лиц",
+        "backgroundFill": "Фон JPG",
         "textDetect": "Что скрыть",
         "textRedaction": "Способ скрытия",
         "startTime": "Начало",
@@ -471,7 +472,9 @@
         "treble_boost": "Усиление высоких",
         "video": "Видео",
         "vintage": "Винтаж",
-        "vocal": "Вокал"
+        "vocal": "Вокал",
+        "white": "Белый",
+        "black": "Черный"
       }
     }
   }

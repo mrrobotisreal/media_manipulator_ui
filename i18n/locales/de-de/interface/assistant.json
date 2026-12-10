@@ -353,6 +353,7 @@
         "stemFormat": "Ausgabeformat",
         "upscaleScale": "Hochskalierungsfaktor",
         "faceMode": "Gesichtseffekt",
+        "backgroundFill": "JPG-Hintergrund",
         "textDetect": "Was ausgeblendet wird",
         "textRedaction": "Schwärzungsstil",
         "startTime": "Start",
@@ -457,7 +458,9 @@
         "treble_boost": "Höhenanhebung",
         "video": "Video",
         "vintage": "Vintage",
-        "vocal": "Gesang"
+        "vocal": "Gesang",
+        "white": "Weiß",
+        "black": "Schwarz"
       }
     }
   }

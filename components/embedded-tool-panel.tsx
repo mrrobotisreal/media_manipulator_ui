@@ -241,6 +241,8 @@ export type EmbeddedAIImageOperation =
 export interface ImageFormPresets {
   defaultOutputFormat?: EmbeddedImageFormat;
   lockedOutputFormat?: EmbeddedImageFormat;
+  /** MM218: the only formats the format select offers (the background remover's PNG, WebP, JPG). */
+  allowedOutputFormats?: EmbeddedImageFormat[];
   defaultAIImageOperation?: EmbeddedAIImageOperation;
   lockedAIImageOperation?: boolean;
   defaultQuality?: number;
@@ -457,6 +459,8 @@ interface EmbeddedToolPanelProps {
    * format select to this value and still submits it.
    */
   lockedOutputFormat?: string;
+  /** Image tasks: the only output formats the format select offers (MM218). */
+  allowedOutputFormats?: EmbeddedImageFormat[];
   /** Default AI image operation to preselect (image tasks only). */
   defaultAIImageOperation?: EmbeddedAIImageOperation;
   /** Lock the AI image operation select so it can't be changed (image tasks). */
@@ -567,6 +571,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
   defaultOutputFormat,
   lockedInputFormat,
   lockedOutputFormat,
+  allowedOutputFormats,
   defaultAIImageOperation,
   lockedAIImageOperation = false,
   defaultQuality,
@@ -879,6 +884,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
   const imagePresets: ImageFormPresets = {
     defaultOutputFormat: isImageFormat(defaultOutputFormat) ? defaultOutputFormat : undefined,
     lockedOutputFormat: isImageFormat(lockedOutputFormat) ? lockedOutputFormat : undefined,
+    allowedOutputFormats: allowedOutputFormats?.filter(isImageFormat),
     defaultAIImageOperation,
     lockedAIImageOperation,
     defaultQuality,

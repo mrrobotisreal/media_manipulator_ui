@@ -6,6 +6,7 @@ import ToolLandingPage from '@/components/tools/tool-landing-page';
 import ImageRestoreHostClient from '@/components/image-restore/image-restore-host-client';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 import { resolveLangParam } from '@/lib/i18n/routeLocale';
+import { getServerT } from '@/lib/i18n/server';
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -25,11 +26,21 @@ export default async function AiImageRestorationRoute({ params }: PageParams) {
   // MM86: the localized entry (English where the locale has no override).
   const tool = getLocalizedToolBySlug('ai-image-restoration', locale);
   if (!tool) notFound();
+  const t = getServerT('interface', locale);
 
   return (
     <>
       <ToolJsonLd tool={tool} locale={locale} />
-      <ToolLandingPage tool={tool} panel={<ImageRestoreHostClient />} locale={locale} />
+      <ToolLandingPage
+        tool={tool}
+        // MM179: the panel's empty state is server-rendered in the page's locale.
+        panel={
+          <ImageRestoreHostClient
+            labels={{ dropTitle: t('imageRestore.panel.dropTitle'), dropHint: t('imageRestore.panel.dropHint') }}
+          />
+        }
+        locale={locale}
+      />
     </>
   );
 }

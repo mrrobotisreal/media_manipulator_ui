@@ -353,6 +353,7 @@
         "stemFormat": "आउटपुट फ़ॉर्मैट",
         "upscaleScale": "अपस्केल गुणक",
         "faceMode": "चेहरे पर इफ़ेक्ट",
+        "backgroundFill": "JPG बैकग्राउंड",
         "textDetect": "क्या छिपाना है",
         "textRedaction": "छिपाने की शैली",
         "startTime": "शुरुआत",
@@ -457,7 +458,9 @@
         "treble_boost": "ट्रेबल बूस्ट",
         "video": "वीडियो",
         "vintage": "विंटेज",
-        "vocal": "वोकल"
+        "vocal": "वोकल",
+        "white": "सफ़ेद",
+        "black": "काला"
       }
     }
   }

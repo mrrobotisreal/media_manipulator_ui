@@ -96,7 +96,7 @@
       "title": "AI 이미지 도구",
       "tooltipIntro": "작업당 하나의 AI 작업이 저희 로컬 GPU 서버에서 실행됩니다. 해당 작업에서는 표준 ImageMagick 파이프라인을 건너뜁니다.",
       "tooltipFacePrivacy": "<strong>얼굴 보호</strong> — 얼굴을 감지해 가립니다(흐림, 픽셀화 또는 검은 상자).",
-      "tooltipRemoveBackground": "<strong>배경 제거</strong> — rembg + BiRefNet/ISNet/U2Net으로 투명 PNG를 출력합니다.",
+      "tooltipRemoveBackground": "<strong>배경 제거</strong> — rembg + BiRefNet/ISNet/U2Net으로 피사체를 잘라 내 투명 PNG나 WebP, 또는 흰색이나 검은색 배경의 JPG로 출력합니다.",
       "tooltipAiUpscale": "<strong>AI 업스케일</strong> — Real-ESRGAN ncnn Vulkan 2배 또는 4배.",
       "tooltipRedactText": "<strong>텍스트 / 개인정보 가리기</strong> — OCR 기반 가리기.",
       "tooltipRemoveObject": "<strong>개체 제거</strong> — 원하지 않는 개체 위에 사각형을 그리면 LaMa 인페인팅이 그 뒤의 영역을 다시 채웁니다.",
@@ -148,7 +148,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "투명도를 유지하기 위해 출력은 항상 PNG입니다."
+        "formatNote": "PNG와 WebP는 배경을 투명하게 유지합니다. JPG에는 투명도가 없으니 형식 아래에서 흰색이나 검은색을 고르세요.",
+        "jpgWarning": "JPG에는 투명도가 없습니다. 지운 배경은 여기서 고른 색이 됩니다.",
+        "fillLabel": "JPG 배경색",
+        "fill": {
+          "white": "흰색",
+          "black": "검은색"
+        }
       },
       "upscale": {
         "scaleLabel": "배율",
@@ -189,6 +195,7 @@
         "ocrNote": "OCR 가리기는 최선을 다하지만 완벽하지 않을 수 있습니다. 공유하기 전에 출력물을 확인해 주세요."
       },
       "aiActiveNote": "AI 작업을 선택하면 형식, 필터 등 표준 이미지 옵션은 건너뜁니다.",
+      "aiActiveNoteCutout": "배경 제거에서는 필터, 색조, 텍스트 오버레이 등 표준 이미지 옵션은 건너뜁니다. 형식만 적용되며, WebP와 JPG에는 품질도 적용됩니다.",
       "operationLocked": "이 도구의 프리셋"
     },
     "textOverlay": {

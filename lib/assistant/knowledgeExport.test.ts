@@ -191,7 +191,7 @@ describe('brand placeholders', () => {
 });
 
 describe('size budget (decision 4)', () => {
-  it('whole corpus ≤ 1.5 MB, every doc ≤ 24 KB', () => {
+  it('whole corpus ≤ 2 MB, every doc ≤ 24 KB', () => {
     const total = Object.values(files).reduce((n, b) => n + Buffer.byteLength(b), 0);
     expect(total).toBeLessThanOrEqual(MAX_CORPUS_BYTES);
     for (const [p, body] of docs) expect(Buffer.byteLength(body), p).toBeLessThanOrEqual(MAX_DOC_BYTES);

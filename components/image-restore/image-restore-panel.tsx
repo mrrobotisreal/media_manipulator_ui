@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, Circle, Loader2, RotateCcw, Upload, XCircle } from 'lucide-react';
+import { CheckCircle2, Circle, Loader2, RotateCcw, XCircle } from 'lucide-react';
 import { useLocalization } from '@/i18n/useLocalization';
 import useImageRestoreCapabilities from '@/lib/useImageRestoreCapabilities';
 import useImageRestore from '@/lib/useImageRestore';
@@ -16,6 +16,7 @@ import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
 import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import { QuotaChip } from '@/components/quota-chip';
+import { RESTORE_PANEL_ROOT, RestoreDropzone, RestoreShell } from './restore-dropzone';
 
 const FIXED_STAGE_KEYS = new Set(['queued', 'prepare', 'package', 'completed']);
 
@@ -24,7 +25,7 @@ const stageIcon = (status: TranscodeJobStage['status']) => {
     case 'completed':
       return <CheckCircle2 className="w-4 h-4 text-data shrink-0" aria-hidden="true" />;
     case 'processing':
-      return <Loader2 className="w-4 h-4 text-primary animate-spin motion-reduce:animate-none shrink-0" aria-hidden="true" />;
+      return <Loader2 className="w-4 h-4 text-primary animate-spin shrink-0" aria-hidden="true" />;
     case 'failed':
       return <XCircle className="w-4 h-4 text-destructive shrink-0" aria-hidden="true" />;
     case 'skipped':
@@ -113,11 +114,9 @@ const ImageRestorePanel: React.FC = () => {
   const canSubmit = !!file && totalSelected > 0 && !restore.isPending && !jobId;
 
   if (capabilitiesQuery.isLoading) {
-    return (
-      <div className="my-6 rounded-lg border border-border bg-background/40 p-8 text-center text-sm text-muted-foreground">
-        {t('imageRestore.panel.loading')}
-      </div>
-    );
+    // MM179: the empty state while the capabilities load (the loader's stand-in is the same),
+    // so the drop box appears once and the text under the panel never moves.
+    return <RestoreShell title={t('imageRestore.panel.dropTitle')} hint={t('imageRestore.panel.dropHint')} />;
   }
   if (caps && !caps.enabled) {
     return (
@@ -128,14 +127,14 @@ const ImageRestorePanel: React.FC = () => {
   }
 
   return (
-    <div className="my-6 space-y-6">
+    <div className={RESTORE_PANEL_ROOT}>
       <QuotaChip task="image_restoration" />
       {/* Step 1 — file */}
       {!file && (
-        <div
-          className={`rounded-lg border-2 border-dashed p-10 text-center transition-colors motion-reduce:transition-none cursor-pointer ${
-            isDragOver ? 'border-primary bg-primary/10' : 'border-border bg-background/40 hover:border-primary/60'
-          }`}
+        <RestoreDropzone
+          title={t('imageRestore.panel.dropTitle')}
+          hint={t('imageRestore.panel.dropHint')}
+          isDragOver={isDragOver}
           onDragOver={(e) => {
             e.preventDefault();
             setIsDragOver(true);
@@ -153,9 +152,6 @@ const ImageRestorePanel: React.FC = () => {
             if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click();
           }}
         >
-          <Upload className="w-8 h-8 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
-          <p className="font-medium">{t('imageRestore.panel.dropTitle')}</p>
-          <p className="text-sm text-muted-foreground mt-1">{t('imageRestore.panel.dropHint')}</p>
           <input
             ref={fileInputRef}
             type="file"
@@ -163,7 +159,7 @@ const ImageRestorePanel: React.FC = () => {
             className="hidden"
             onChange={(e) => acceptFile(e.target.files?.[0])}
           />
-        </div>
+        </RestoreDropzone>
       )}
       {fileError && <p className="text-sm text-destructive">{fileError}</p>}
 
@@ -227,7 +223,7 @@ const ImageRestorePanel: React.FC = () => {
                   type="button"
                   disabled={restore.isPending}
                   onClick={() => setScale(opt.value)}
-                  className={`rounded-md border px-4 py-1.5 text-sm transition-colors motion-reduce:transition-none ${
+                  className={`rounded-md border px-4 py-1.5 text-sm transition-colors ${
                     scale === opt.value ? 'border-primary bg-primary/10 font-medium' : 'border-input hover:bg-muted'
                   }`}
                 >
@@ -249,7 +245,7 @@ const ImageRestorePanel: React.FC = () => {
               </p>
               <div className="w-full bg-muted rounded-full h-2">
                 <div
-                  className="bg-primary h-2 rounded-full transition-all duration-300 motion-reduce:transition-none"
+                  className="bg-primary h-2 rounded-full transition-all duration-300"
                   style={{ width: `${restore.uploadProgress}%` }}
                 />
               </div>
@@ -273,7 +269,7 @@ const ImageRestorePanel: React.FC = () => {
                   },
                 })
               }
-              className="w-full rounded-md bg-primary px-4 py-2.5 text-primary-foreground font-medium hover:bg-[var(--accent-primary-hover)] disabled:bg-surface-3 disabled:cursor-not-allowed transition-colors motion-reduce:transition-none"
+              className="w-full rounded-md bg-primary px-4 py-2.5 text-primary-foreground font-medium hover:bg-[var(--accent-primary-hover)] disabled:bg-surface-3 disabled:cursor-not-allowed transition-colors"
             >
               {t('imageRestore.panel.submit', { count: totalSelected })}
             </button>
@@ -304,7 +300,7 @@ const ImageRestorePanel: React.FC = () => {
           {job.status === 'processing' || job.status === 'pending' ? (
             <div className="w-full bg-muted rounded-full h-2">
               <div
-                className="bg-primary h-2 rounded-full transition-all duration-300 motion-reduce:transition-none"
+                className="bg-primary h-2 rounded-full transition-all duration-300"
                 style={{ width: `${job.progress ?? 0}%` }}
               />
             </div>

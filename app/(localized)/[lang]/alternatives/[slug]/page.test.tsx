@@ -71,7 +71,7 @@ describe('MM175: the route', () => {
   it('renders remove-bg: one H1, the tool action, the disclaimer, the sources', async () => {
     const html = await render('remove-bg');
     expect(html.match(/<h1\b/g)).toHaveLength(1);
-    expect(html).toContain('A remove.bg alternative for transparent PNG cutouts');
+    expect(html).toContain('A remove.bg alternative for transparent cutouts');
     expect(html).toContain('href="/tools/remove-background-from-image"');
     expect(html).toContain('data-track="alt.cta:open-tool"');
     expect(html).toContain('not affiliated with remove.bg');

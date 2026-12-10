@@ -829,6 +829,21 @@
       "silencesDone_one": "Removed {{count}} pause ({{seconds}} s). Undo brings it back.",
       "silencesDone_other": "Removed {{count}} pauses ({{seconds}} s). Undo brings them back.",
       "cancel": "Cancel"
+    },
+    "connector": {
+      "button": "AI app",
+      "title": "Connected AI app",
+      "body": "An AI app you connected can read this project and make edits you ask it for. Each edit is one step you can undo.",
+      "linked": "Linked. Your connected AI app works on this tab.",
+      "linking": "Linking this tab…",
+      "retrying": "Connection lost. Retrying in {{seconds}} s.",
+      "replaced": "Another tab took over this project. AI apps now work on that tab.",
+      "off": "The connector is switched off.",
+      "linkThisTab": "Link this tab instead",
+      "manage": "Manage connected apps",
+      "statusLinked": "linked",
+      "statusNotLinked": "not linked",
+      "historyLabel": "AI app: {{step}}"
     }
   },
   "toolPage": {

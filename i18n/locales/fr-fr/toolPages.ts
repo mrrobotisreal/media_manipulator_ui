@@ -5304,15 +5304,15 @@ const frToolPages = {
     'remove-background-from-image': {
       name: 'Supprimer l’arrière-plan d’une image',
       h1: 'Supprimer l’arrière-plan d’une image en ligne gratuitement',
-      tagline: 'Effacez automatiquement l’arrière-plan de n’importe quelle photo et téléchargez un détourage PNG net et transparent.',
+      tagline: 'Effacez automatiquement l’arrière-plan de n’importe quelle photo et téléchargez un détourage net : PNG ou WebP transparent, ou JPG sur blanc ou noir.',
       metaTitle: 'Supprimer l’arrière-plan d’une image en ligne | Media Manipulator',
-      metaDescription: 'Suppression d’arrière-plan gratuite en ligne. Effacez automatiquement l’arrière-plan de n’importe quelle photo et téléchargez un PNG transparent. Fonctionne sur notre propre GPU, sans IA tierce. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
+      metaDescription: 'Suppression d’arrière-plan gratuite en ligne. Effacez l’arrière-plan d’une photo et téléchargez un PNG ou WebP transparent, ou un JPG sur blanc. Fonctionne sur notre propre GPU, sans IA tierce. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       ogTitle: 'Supprimer l’arrière-plan d’une image en ligne gratuitement',
-      ogDescription: 'Effacez automatiquement l’arrière-plan de n’importe quelle photo et téléchargez un détourage PNG transparent. Gratuit, sans inscription.',
-      intro: 'Cette page ouvre le convertisseur d’images avec l’opération IA verrouillée sur Supprimer l’arrière-plan et la sortie verrouillée sur PNG. Lorsque vous convertissez, le serveur confie votre fichier à rembg, un outil de segmentation open source qui s’exécute sur un GPU qui nous appartient : par défaut, il charge le modèle BiRefNet General, prédit quels pixels appartiennent au sujet et écrit un PNG dont le canal alpha est transparent partout ailleurs. Six autres modèles sont sélectionnables dans le formulaire (un BiRefNet plus léger, une variante portrait, ISNet et trois versions de U2Net) pour les cas où le modèle général se trompe sur les cheveux, le verre ou une personne devant un arrière-plan chargé.',
+      ogDescription: 'Effacez automatiquement l’arrière-plan de n’importe quelle photo et téléchargez un détourage PNG ou WebP transparent, ou un JPG sur blanc ou noir. Gratuit, sans inscription.',
+      intro: 'Cette page ouvre le convertisseur d’images avec l’opération IA verrouillée sur Supprimer l’arrière-plan et la sortie en PNG, WebP ou JPG. Lorsque vous convertissez, le serveur confie votre fichier à rembg, un outil de segmentation open source qui s’exécute sur un GPU qui nous appartient : par défaut, il charge le modèle BiRefNet General, prédit quels pixels appartiennent au sujet et écrit un PNG dont le canal alpha est transparent partout ailleurs. Six autres modèles sont sélectionnables dans le formulaire (un BiRefNet plus léger, une variante portrait, ISNet et trois versions de U2Net) pour les cas où le modèle général se trompe sur les cheveux, le verre ou une personne devant un arrière-plan chargé.',
       whatItDoes: [
         'Exécute rembg avec le modèle que vous choisissez (BiRefNet General sauf si vous le changez) et renvoie le sujet sur un fond transparent.',
-        'Écrit toujours un PNG, car la transparence a besoin d’un canal alpha et l’API impose l’extension .png pour cette opération.',
+        'Enregistre un PNG (par défaut) ou un WebP au fond transparent, ou un JPG au fond rempli de blanc ou de noir, car le JPG n’a pas de canal alpha.',
         'Conserve les dimensions complètes en pixels de votre fichier ; le détourage n’est ni redimensionné ni recadré.',
         'S’exécute sur notre propre GPU via ONNX Runtime avec CUDA ; aucune image n’est envoyée à un service d’IA extérieur.',
         'Compte comme une tâche courante, la même unité qu’une simple conversion de format, et non comme une tâche IA.',
@@ -5331,15 +5331,15 @@ const frToolPages = {
           description: 'rembg i -m <model> input output.png s’exécute avec l’environnement CUDA ONNX Runtime chargé.',
         },
         {
-          title: 'Téléchargez le PNG transparent',
-          description: 'Le résultat est converted.png dans le dossier de sortie de la tâche.',
+          title: 'Téléchargez le détourage',
+          description: 'Le résultat est converted.png, .webp ou .jpg dans le dossier de sortie de la tâche, au format choisi.',
         },
       ],
       advancedDetails: [
         'L’appel est RemoveBackground dans ai_tools.go : un shell bash charge le script d’environnement CUDA d’ONNX Runtime, définit U2NET_HOME sur le répertoire des modèles du serveur et exécute rembg i -m <model> <input> <output>. Les poids des modèles sont mis en cache sur le serveur ; la première tâche après un redémarrage peut donc prendre un peu plus de temps pendant leur chargement.',
         'Les noms de modèle acceptés sont birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg et birefnet-portrait ; toute autre valeur est rejetée avant le démarrage de la tâche. Une valeur vide devient birefnet-general.',
-        'Le chemin IA remplace entièrement le pipeline ImageMagick ; la valeur de qualité, les filtres, la teinte, le texte en surimpression et les options de métadonnées du formulaire n’ont donc aucun effet sur cette opération : la sortie est exactement ce que rembg écrit.',
-        'Comme l’étape habituelle de copie exiftool ne s’exécute pas pour les opérations IA, le PNG ne contient aucune donnée EXIF de l’original. Si vous avez besoin des balises sur le détourage, l’éditeur de métadonnées peut les ajouter dans une seconde tâche.',
+        'Le chemin IA remplace le pipeline ImageMagick ; les filtres, la teinte, le texte en surimpression et les options de métadonnées du formulaire n’ont donc aucun effet sur cette opération. Un PNG est exactement ce que rembg écrit. Pour le WebP et le JPG, une étape ImageMagick s’exécute après rembg et utilise la valeur de qualité : le WebP garde le canal alpha à cette qualité, et le JPG est aplati avec -background white ou black, -alpha remove et -alpha off avant d’être encodé.',
+        'Comme l’étape habituelle de copie exiftool ne s’exécute pas pour les opérations IA, le détourage ne contient aucune donnée EXIF de l’original. Si vous avez besoin des balises dessus, l’éditeur de métadonnées peut les ajouter dans une seconde tâche.',
         'La taille de sortie dépend du sujet : les zones entièrement transparentes se compressent presque à rien en PNG, donc un petit produit sur une grande zone donne un petit fichier, tandis qu’un sujet plein cadre donne un fichier proche d’un PNG sans perte de l’original.',
       ],
       whyItMatters: [
@@ -5375,13 +5375,13 @@ const frToolPages = {
           body: 'Entrée : un selfie WebP de 640 Ko, 1080 x 1080, devant une bibliothèque. Passez le modèle sur BiRefNet Portrait, réglé pour les personnes et les cheveux. La sortie est un PNG de 1080 x 1080 avec la personne opaque et les étagères entièrement transparentes. À 1,17 mégapixel, la passe du modèle est rapide ; l’essentiel du temps total est l’import et l’écriture du PNG. Comme le chemin IA saute la copie des métadonnées, le PNG n’a aucune donnée EXIF, ce qui est généralement ce que l’on veut pour une photo de profil.',
         },
       ],
-      whenNotToUse: 'Évitez cet outil lorsque le sujet n’est pas un élément unique et distinct : une foule, un paysage, un motif ou un intérieur sans premier plan évident ne donne au modèle rien à séparer, et le masque sera arbitraire. Ce n’est pas non plus le bon outil si vous voulez un flou doux derrière un sujet plutôt que de la transparence, si vous avez besoin du résultat en JPG (le JPG ne peut pas contenir de canal alpha, vous devriez donc l’aplatir ensuite) et si l’entrée est une capture d’écran ou un dessin au trait, pour lesquels ISNet ou une sélection manuelle dans un éditeur fonctionne mieux qu’un modèle entraîné sur des photos.',
+      whenNotToUse: 'Évitez cet outil lorsque le sujet n’est pas un élément unique et distinct : une foule, un paysage, un motif ou un intérieur sans premier plan évident ne donne au modèle rien à séparer, et le masque sera arbitraire. Ce n’est pas non plus le bon outil si vous voulez un flou doux derrière un sujet plutôt que de la transparence, si le nouveau fond doit être d’une autre couleur que le blanc ou le noir, ou une image (téléchargez un PNG et faites le montage dans un éditeur), et si l’entrée est une capture d’écran ou un dessin au trait, pour lesquels ISNet ou une sélection manuelle dans un éditeur fonctionne mieux qu’un modèle entraîné sur des photos.',
       whyMediaManipulator: [
         'Sept vrais modèles de segmentation sont exposés par leur nom, pour que vous puissiez passer du modèle général à une version portrait ou U2Net lorsqu’un contour sort mal.',
-        'La sortie est un simple PNG transparent en pleine résolution, sans filigrane et sans réduction forcée.',
+        'La sortie est un simple détourage en pleine résolution, sans filigrane et sans réduction forcée, en PNG ou WebP transparent, ou en JPG sur blanc ou noir.',
         'Le modèle tourne sur du matériel que nous exploitons, et l’outil standard ne nécessite aucun compte. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       ],
-      privacyNote: 'Votre photo est écrite dans uploads/<jobId>/ sur notre serveur et lue par rembg qui s’exécute sur un GPU de la même machine ; le détourage est enregistré dans outputs/<jobId>/converted.png. Aucune API externe n’est appelée pour la segmentation et rien de votre image ne sert à entraîner quoi que ce soit. Comme tout import d’image, le fichier est aussi examiné une fois par une étape d’analyse automatisée utilisant un modèle de vision hébergé sur notre serveur, et ce résumé est stocké avec la tâche. Le PNG ne contient aucune donnée EXIF de l’original, car l’étape de copie des métadonnées ne s’exécute pas pour les opérations IA. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
+      privacyNote: 'Votre photo est écrite dans uploads/<jobId>/ sur notre serveur et lue par rembg qui s’exécute sur un GPU de la même machine ; le détourage est enregistré dans outputs/<jobId>/, en converted.png, .webp ou .jpg. Aucune API externe n’est appelée pour la segmentation et rien de votre image ne sert à entraîner quoi que ce soit. Comme tout import d’image, le fichier est aussi examiné une fois par une étape d’analyse automatisée utilisant un modèle de vision hébergé sur notre serveur, et ce résumé est stocké avec la tâche. Le détourage ne contient aucune donnée EXIF de l’original, car l’étape de copie des métadonnées ne s’exécute pas pour les opérations IA. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       faq: [
         {
           question: 'La suppression d’arrière-plan est-elle gratuite ?',
@@ -5392,12 +5392,12 @@ const frToolPages = {
           answer: 'Gardez BiRefNet General pour les objets, les produits et la plupart des photos. Choisissez BiRefNet Portrait ou U2Net Human Segmentation pour les personnes, et BiRefNet General Lite ou U2Net Lite lorsque vous voulez une passe plus rapide sur une grande image.',
         },
         {
-          question: 'Pourquoi la sortie est-elle toujours en PNG ?',
-          answer: 'L’API impose l’extension .png pour cette opération, car le détourage a besoin d’un canal alpha ; le JPG n’en a pas et afficherait l’arrière-plan en noir ou en blanc. Convertissez ensuite vers un autre format une fois l’image aplatie sur une couleur.',
+          question: 'Quel format dois-je télécharger ?',
+          answer: 'Le PNG, par défaut, garde la transparence sans perte et s’ouvre partout. Le WebP garde aussi la transparence et pèse généralement bien moins, ce qui convient à une page web. Le JPG n’a aucune transparence : l’arrière-plan supprimé devient blanc ou noir, selon ce que vous choisissez à côté du format ; prenez-le quand l’image sera de toute façon posée sur cette couleur.',
         },
         {
           question: 'Puis-je obtenir un fond blanc au lieu de la transparence ?',
-          answer: 'Pas directement avec cet outil. Placez le PNG sur un calque blanc dans n’importe quel éditeur ou dans Darkroom ; les pixels transparents prennent la couleur située dessous.',
+          answer: 'Oui. Choisissez JPG comme format et gardez Blanc (ou choisissez Noir) dans le choix de fond qui apparaît dessous ; l’arrière-plan supprimé est rempli de cette couleur. Pour toute autre couleur, téléchargez un PNG et placez-le sur un calque de cette couleur dans un éditeur ou dans Darkroom.',
         },
         {
           question: 'Cela fonctionne-t-il sur les cheveux, la fourrure et le verre ?',
@@ -5409,12 +5409,12 @@ const frToolPages = {
         },
         {
           question: 'Le détourage conserve-t-il mes données EXIF ?',
-          answer: 'Non. Les opérations IA contournent la copie exiftool qu’effectue le convertisseur normal ; le PNG n’a donc aucune balise d’appareil, de date ou de GPS.',
+          answer: 'Non. Les opérations IA contournent la copie exiftool qu’effectue le convertisseur normal ; le détourage n’a donc aucune balise d’appareil, de date ou de GPS, quel que soit le format choisi.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'La sortie est toujours un PNG transparent. La suppression d’arrière-plan s’exécute sur notre serveur GPU local, pas sur une API tierce.',
+          'Le PNG et le WebP gardent l’arrière-plan transparent ; le JPG n’a pas de transparence, l’arrière-plan devient donc blanc ou noir, selon votre choix. La suppression d’arrière-plan s’exécute sur notre serveur GPU local, pas sur une API tierce.',
         ],
       },
       related: [
@@ -5446,7 +5446,7 @@ const frToolPages = {
       ],
       embed: {
         title: 'Supprimer l’arrière-plan d’une image',
-        description: 'Importez une photo. Cet outil est préréglé sur la suppression d’arrière-plan par IA et produit un PNG transparent. Il suffit d’importer et de convertir : le sujet est conservé et l’arrière-plan est effacé.',
+        description: 'Importez une photo. Cet outil est préréglé sur la suppression d’arrière-plan par IA. Gardez PNG ou choisissez WebP pour un détourage transparent, ou JPG pour poser le sujet sur blanc ou noir.',
       },
     },
     'image-to-pdf': {

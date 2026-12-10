@@ -25,6 +25,7 @@ import {
   type LocalProject,
 } from '@/lib/photo/localProject';
 import { classifyPhotoRoute, isJobId, isLikelyServerOnlyFormat, nameFromFile } from '@/lib/photo/projects';
+import { isPhotoshopFile, psdInfoOfError, psdOpenedProps, psdOutcomeOf, undecodedOpen } from '@/lib/photo/psd';
 import {
   createPhotoProject,
   fetchProjectImage,
@@ -67,7 +68,7 @@ import { DetailPanel } from './panels/detail-panel';
 import { PresetsPanel } from './panels/presets-panel';
 import { HistoryPanel } from './panels/history-panel';
 import { ShortcutsSheet } from './shortcuts-sheet';
-import { ConflictDialog, DraftDialog, LocalBanner, ReplaceLocalDialog, UploadOffer } from './dialogs';
+import { ConflictDialog, DraftDialog, LocalBanner, PsdNotice, ReplaceLocalDialog, UploadOffer } from './dialogs';
 import { ExportDialog } from './export-dialog';
 import { LayersPanel, panelForLayer, type PanelId } from './layers-panel';
 import { OpenScreen } from './open-screen';
@@ -209,6 +210,8 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const [thumb, setThumb] = React.useState<import('@/lib/photo/colorMath').FloatImage | null>(null);
   const [assistantCaps, setAssistantCaps] = React.useState<AssistantCapabilities | null>(null);
   const [copilotOpen, setCopilotOpen] = React.useState(false);
+  /** MM220: a Photoshop file just opened; its notice stays until dismissed or another photo opens. */
+  const [psdNotice, setPsdNotice] = React.useState(false);
   const copilotOn = photoCopilotOn(assistantCaps);
   useKeptSessionEnd('photo'); // MM113: leaving the editor reports Medi edits that survived
   const phone = useMediaQuery('(max-width: 767px)');
@@ -431,9 +434,14 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       }
       localDecode.current = src !== null;
       const projName = nameFromFile(file.name, t('photo.untitled'));
+      setPsdNotice(false);
       if (!src) {
-        if (!signed) {
-          setOpenError(isLikelyServerOnlyFormat(file) ? t('photo.open.signInFormat') : t('photo.open.decodeFailed'));
+        // MM220: a Photoshop file follows the HEIC path (signed in only), and only while the
+        // server reads PSD (`capabilities.psd`; unknown yet = let the server answer).
+        const psd = isPhotoshopFile(file);
+        const next = undecodedOpen(file, { signedIn: signed, serverOnly: isLikelyServerOnlyFormat(file), psdReadable: caps ? caps.psd : null });
+        if (next !== 'upload') {
+          setOpenError(next === 'sign_in' ? t('photo.open.signInFormat') : t('photo.open.decodeFailed'));
           setLoading(false);
           return;
         }
@@ -446,10 +454,16 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
           setIsLocal(false);
           beginEditing(proxy, file, proj.id, proj.doc, proj.name || projName, proj.revision);
           pa.created(file, proxy);
+          if (psd) {
+            pa.track(EVENTS.PHOTO_PSD_OPENED, psdOpenedProps('ok', proj.psd));
+            setPsdNotice(true);
+          }
           window.history.replaceState(null, '', `/photo/${proj.id}`);
           setSaveState('saved');
-        } catch {
-          setOpenError(t('photo.open.decodeFailed'));
+        } catch (err) {
+          const outcome = psd ? psdOutcomeOf(err) : null;
+          if (outcome) pa.track(EVENTS.PHOTO_PSD_OPENED, psdOpenedProps(outcome, psdInfoOfError(err)));
+          setOpenError(outcome === 'no_composite' ? t('photo.open.psdNoComposite') : t('photo.open.decodeFailed'));
           setLoading(false);
           setSaveState('error');
         }
@@ -493,7 +507,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
           setIsLocal(true);
         });
     },
-    [beginEditing, decode, signedIn, t, pa, reportProjectsGate],
+    [beginEditing, decode, signedIn, t, pa, reportProjectsGate, caps],
   );
 
   // First load once Firebase has answered.
@@ -929,6 +943,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
               window.location.assign(`/photo/${id}`);
             }}
             error={openError}
+            psd={caps?.psd === true}
           />
         )}
         <ReplaceLocalDialog
@@ -1060,6 +1075,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
         </Button>
       </header>
 
+      {psdNotice ? <PsdNotice onDismiss={() => setPsdNotice(false)} /> : null}
       {isLocal && signedIn !== true ? (
         <LocalBanner count={freeProjects} cta={<PhotoUpgradeCta cta={projectsCta} placement="aperture_projects" ctaId="aperture_projects_signup" tier={tierName} track={pa} />} onShown={() => reportProjectsGate('local_banner')} />
       ) : null}
