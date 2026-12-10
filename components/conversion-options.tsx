@@ -42,7 +42,9 @@ const ConversionOptions: React.FC<{
   lockedAudioFormat?: string;
   /** Highlight one block (the page's subject): image crop/filter, video speed, audio speed/volume/trim. */
   emphasis?: 'crop' | 'filter' | 'speed' | 'volume' | 'trim';
-}> = ({ fileType, control, onCropClick, onTrimClick, cropStatus, trimStatus, lockedFormat, allowedFormats, formatAddon, lockedVideoFormat, emphasizeResize, lockedAudioFormat, emphasis }) => {
+  /** MM185 (image): a target size is set, so the quality number is not sent and the field is off. */
+  qualityDisabled?: boolean;
+}> = ({ fileType, control, onCropClick, onTrimClick, cropStatus, trimStatus, lockedFormat, allowedFormats, formatAddon, lockedVideoFormat, emphasizeResize, lockedAudioFormat, emphasis, qualityDisabled }) => {
   const { t } = useLocalization('interface');
   const ring = (key: NonNullable<typeof emphasis>) => (emphasis === key ? ' ring-2 ring-primary' : '');
 
@@ -130,14 +132,21 @@ const ConversionOptions: React.FC<{
                   min="1"
                   max="100"
                   value={value || ''}
+                  disabled={qualityDisabled}
+                  aria-disabled={qualityDisabled}
                   onChange={(e) => {
                     const val = e.target.value;
                     onChange(val === '' ? undefined : Number(val));
                   }}
-                  className="w-full p-2 border border-input rounded-lg bg-input text-card-foreground focus:ring-2 focus:ring-ring"
+                  className="w-full p-2 border border-input rounded-lg bg-input text-card-foreground focus:ring-2 focus:ring-ring disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               )}
             />
+            {qualityDisabled && (
+              <p className="mt-1 text-xs text-muted-foreground" data-testid="quality-by-target">
+                {t('compressTarget.image.qualityByTarget')}
+              </p>
+            )}
           </div>
         </div>
 

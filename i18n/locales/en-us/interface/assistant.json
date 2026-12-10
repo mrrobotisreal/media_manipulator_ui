@@ -306,7 +306,9 @@
         "px": "px",
         "s": "s",
         "semitones": "semitones",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Transcript format",
@@ -392,7 +394,10 @@
         "depth": "Depth",
         "speakers": "Label speakers",
         "speakerCount": "Number of speakers",
-        "wordTimings": "Word timings (JSON)"
+        "wordTimings": "Word timings (JSON)",
+        "targetMB": "Target size",
+        "targetKB": "Target size",
+        "preset": "Size preset"
       },
       "values": {
         "Center": "Center",
@@ -468,7 +473,10 @@
         "black": "Black",
         "remove": "Remove vocals",
         "isolate": "Isolate vocals",
-        "split": "Split into stems"
+        "split": "Split into stems",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
       }
     }
   }

@@ -313,7 +313,9 @@
         "px": "px",
         "s": "שנ׳",
         "semitones": "חצאי טונים",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "פורמט תמליל",
@@ -399,7 +401,10 @@
         "depth": "עומק",
         "speakers": "תיוג דוברים",
         "speakerCount": "מספר הדוברים",
-        "wordTimings": "תזמוני מילים (JSON)"
+        "wordTimings": "תזמוני מילים (JSON)",
+        "targetMB": "גודל יעד",
+        "targetKB": "גודל יעד",
+        "preset": "גודל מוגדר מראש"
       },
       "values": {
         "Center": "מרכז",
@@ -475,7 +480,10 @@
         "black": "שחור",
         "remove": "הסרת שירה",
         "isolate": "בידוד שירה",
-        "split": "פיצול לסטמים"
+        "split": "פיצול לסטמים",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "אימייל"
       }
     }
   }

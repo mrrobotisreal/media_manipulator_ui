@@ -299,7 +299,8 @@
       "sizes": "De {{before}} à {{after}}",
       "smaller": "De {{before}} à {{after}}, {{percent}} plus léger",
       "larger": "De {{before}} à {{after}}, plus lourd que l'original",
-      "lowerQuality": "Essayez une qualité plus basse pour obtenir un fichier plus léger."
+      "lowerQuality": "Essayez une qualité plus basse pour obtenir un fichier plus léger.",
+      "target": "Cible {{target}}, résultat {{after}}"
     },
     "keepsUntil": "Conservé jusqu'au",
     "loading": "Chargement de l'aperçu…",

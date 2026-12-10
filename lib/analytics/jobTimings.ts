@@ -19,12 +19,19 @@
  * a terminal state cannot leak.
  */
 
+import type { CompressTargetProps } from './events';
+
 export interface JobTiming {
   /** MM200: whether a transcription asked for speaker labels, repeated on its terminal event. */
   speakers?: 'on' | 'off';
   startedAt: number;
   toolSlug: string | null;
   mediaKind?: string;
+  /**
+   * MM185: how a compression was asked for (`compress_mode`, `target_size_bytes`,
+   * `target_preset`), repeated on the job's terminal event so `output_bytes` reads against it.
+   */
+  compress?: CompressTargetProps;
 }
 
 /** An hour is comfortably longer than the slowest job (AI video restoration) and short
@@ -34,10 +41,10 @@ const MAX_AGE_MS = 60 * 60 * 1000;
 const timings = new Map<string, JobTiming>();
 
 /** Record the start of a job. */
-export function markJobStarted(jobId: string, toolSlug: string | null, mediaKind?: string): void {
+export function markJobStarted(jobId: string, toolSlug: string | null, mediaKind?: string, compress?: CompressTargetProps): void {
   if (!jobId) return;
   sweep();
-  timings.set(jobId, { startedAt: Date.now(), toolSlug, mediaKind });
+  timings.set(jobId, { startedAt: Date.now(), toolSlug, mediaKind, ...(compress ? { compress } : {}) });
 }
 
 /**

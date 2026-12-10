@@ -2166,5 +2166,35 @@
         "pro": "Le esportazioni oltre {{mp}} MP sono incluse in Pro."
       }
     }
+  },
+  "compressTarget": {
+    "modeLabel": "Comprimi per",
+    "modes": {
+      "quality": "Qualità",
+      "target": "Dimensione obiettivo"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "Email"
+    },
+    "video": {
+      "label": "Rendi il file non più grande di",
+      "chipsLabel": "Limiti di dimensione dei posti dove si mandano più spesso i video",
+      "empty": "Scrivi una dimensione o scegli dove andrà il video.",
+      "hint": "Il risultato sarà di {{target}} o meno. Scegliamo noi il bitrate e, se la dimensione lo richiede, la risoluzione.",
+      "alreadyUnder": "Questo file pesa {{size}}, già sotto {{target}}. Non c’è niente da comprimere: invialo così com’è o scegli una dimensione più piccola.",
+      "tooSmall": "Questo video non può diventare così piccolo. Il minimo possibile è circa {{size}}, oppure taglia prima il video.",
+      "useSmallest": "Usa {{size}}",
+      "note": "Due passate sul video: la prima lo misura, la seconda distribuisce la dimensione impostata. Richiede circa il doppio del tempo della compressione per qualità."
+    },
+    "image": {
+      "label": "Rendi l’immagine non più grande di",
+      "chipsLabel": "Limiti di dimensione comuni per le immagini",
+      "empty": "Scrivi una dimensione in KB o scegline una. Lascia vuoto per usare il valore di qualità.",
+      "hint": "Il risultato sarà di {{target}} o meno. Prima proviamo diverse qualità, poi riduciamo le dimensioni se non basta.",
+      "alreadyUnder": "Questa immagine pesa {{size}}, già sotto {{target}}. Non c’è niente da comprimere: scegli una dimensione più piccola.",
+      "formatOnly": "Una dimensione obiettivo funziona con JPG o WebP. Il PNG è senza perdita, quindi scegli JPG o WebP come uscita per puntare a una dimensione.",
+      "qualityByTarget": "Impostata dalla dimensione obiettivo."
+    }
   }
 }

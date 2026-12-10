@@ -303,7 +303,8 @@
       "sizes": "С {{before}} до {{after}}",
       "smaller": "С {{before}} до {{after}}, на {{percent}} меньше",
       "larger": "С {{before}} до {{after}}, больше оригинала",
-      "lowerQuality": "Чтобы получить файл поменьше, попробуйте качество пониже."
+      "lowerQuality": "Чтобы получить файл поменьше, попробуйте качество пониже.",
+      "target": "Цель {{target}}, результат {{after}}"
     },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",

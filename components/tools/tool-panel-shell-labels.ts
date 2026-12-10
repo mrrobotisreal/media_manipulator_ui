@@ -7,7 +7,7 @@ import {
   describeUploadLimits,
   type PanelChromeInput,
 } from '@/components/tools/panel-chrome';
-import { UPLOAD_LIMITS_KEYS, uploadLimitsSizers, type UploadLimitsTranslate } from '@/lib/auth/uploadLimitsCopy';
+import { UPLOAD_LIMITS_KEYS, YOUR_FILES_PATH, uploadLimitsSizers, type UploadLimitsTranslate } from '@/lib/auth/uploadLimitsCopy';
 import type { ToolPanelShellLabels } from '@/components/tools/tool-panel-shell';
 
 /**
@@ -31,7 +31,7 @@ export function getToolPanelShellLabels(
   const sizers = uploadLimitsSizers({ ...describeUploadLimits(input), locale: loc, t: tr });
   const pending = tr(UPLOAD_LIMITS_KEYS.pending);
   return {
-    uploadLimits: { pending, sizers: [pending, sizers.guest, sizers.account] },
+    uploadLimits: { pending, sizers: [pending, sizers.guest, sizers.account], yourFilesHref: localizeHref(YOUR_FILES_PATH, loc) },
     specialized: focused
       ? {
           dropHere: t('specializedToolShell.dropHere', { values: { hint: t(focused.hintKey) } }),

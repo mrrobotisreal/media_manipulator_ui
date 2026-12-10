@@ -208,6 +208,9 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       options_hash: z.string().optional(),
       target_format: z.string().optional(),
       source_format: z.string().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
       stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
@@ -219,6 +222,9 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       output_bytes: z.number().optional(),
       output_format: z.string().optional(),
       queue_wait_ms: z.number().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
       stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
@@ -229,6 +235,9 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       duration_ms: z.number().optional(),
       reason: z.string().optional(),
       stage: z.string().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
       stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),

@@ -16,6 +16,7 @@ import { getServerT } from '@/lib/i18n/server';
 import { getToolPanelShellLabels } from '@/components/tools/tool-panel-shell-labels';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 import { alternativePath, alternativesForTool } from '@/content/alternatives';
+import { SizePresetLink } from '@/components/tools/size-preset-link';
 
 /**
  * Server-rendered tool landing page. All marketing/SEO copy (intro, formats,
@@ -333,6 +334,28 @@ export default function ToolLandingPage({
                     <h3 className="font-medium text-card-foreground">{example.title}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{example.body}</p>
                   </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* MM185: one section per size preset, each with its own anchor (#discord, #whatsapp,
+              #email); the panel's chip and the anchor select each other. */}
+          {tool.sizePresets && tool.sizePresets.length > 0 && (
+            <section className="mt-12" aria-label={t('toolLandingPage.sizePresetsHeading')} data-section="tool-size-presets">
+              <SectionHeading>{t('toolLandingPage.sizePresetsHeading')}</SectionHeading>
+              <div className="grid gap-3 md:grid-cols-3">
+                {tool.sizePresets.map((preset) => (
+                  <section
+                    key={preset.id}
+                    id={preset.id}
+                    className="scroll-mt-24 rounded-md border border-edge bg-surface-2/40 p-4 target:border-primary"
+                    data-testid={`size-preset-${preset.id}`}
+                  >
+                    <h3 className="font-medium text-card-foreground">{preset.heading}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{preset.body}</p>
+                    <SizePresetLink id={preset.id}>{t('toolLandingPage.sizePresetUse')}</SizePresetLink>
+                  </section>
                 ))}
               </div>
             </section>

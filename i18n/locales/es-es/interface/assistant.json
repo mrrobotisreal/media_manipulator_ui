@@ -313,7 +313,9 @@
         "px": "px",
         "s": "s",
         "semitones": "semitonos",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Formato de la transcripción",
@@ -399,7 +401,10 @@
         "depth": "Profundidad",
         "speakers": "Etiquetar hablantes",
         "speakerCount": "Número de hablantes",
-        "wordTimings": "Tiempos por palabra (JSON)"
+        "wordTimings": "Tiempos por palabra (JSON)",
+        "targetMB": "Tamaño objetivo",
+        "targetKB": "Tamaño objetivo",
+        "preset": "Tamaño predefinido"
       },
       "values": {
         "Center": "Centro",
@@ -475,7 +480,10 @@
         "black": "Negro",
         "remove": "Quitar voz",
         "isolate": "Aislar voz",
-        "split": "Separar en pistas"
+        "split": "Separar en pistas",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Correo"
       }
     }
   }

@@ -7,33 +7,19 @@ import { PageFaq } from '@/components/page-faq';
 import { MEDI_BRAND } from '@/lib/assistant/brand';
 import { CalendarClock, CloudUpload, Cpu, Eye, ListOrdered, Monitor, Trash2, type LucideIcon } from 'lucide-react';
 import { JourneyBeams } from '@/components/how-it-works/journey-beams';
+import { YourFilesSection, YOUR_FILES_ID } from '@/components/how-it-works/your-files-section';
 import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { cn } from '@/lib/utils';
-
-/**
- * Render a localised list whose source values may contain inline <strong> /
- * <em> markup. `i18n` is the only safe way to express these — using `dangerouslySetInnerHTML`
- * would defeat the point of structured strings.
- */
-const RichList: React.FC<{ items: string[] }> = ({ items }) => (
-  <>
-    {items.map((item, idx) => (
-      <li key={idx}>
-        <ServerTrans i18nKey="_inline" defaults={item} components={{ strong: <strong />, em: <em /> }} />
-      </li>
-    ))}
-  </>
-);
 
 /**
  * MM157 (Magic UI, same rules as MM148/MM155/MM156). The focal moment is the journey: the
  * seven real stages of a job (browser, upload, queue, GPU server, result, retention,
  * deletion) drawn as nodes joined by hairlines, with Magic UI Animated Beams running node to
  * node on a slow loop once the page is idle (JourneyBeams). A row above the stage list on
- * desktop, the stage list itself as a vertical rail on phones. The capability, AI and privacy
- * panels get a quiet coral spotlight; the "Where to next?" links are interactive hover links.
- * The root carries `.mm-motion-always`.
+ * desktop, the stage list itself as a vertical rail on phones. The capability and AI panels and
+ * the notes under the MM193 "What happens to your file" table get a quiet coral spotlight;
+ * the "Where to next?" links are interactive hover links. The root carries `.mm-motion-always`.
  */
 const STAGE_ICONS: LucideIcon[] = [Monitor, CloudUpload, ListOrdered, Cpu, Eye, CalendarClock, Trash2];
 
@@ -70,10 +56,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
   const aiImageItems = t('howItWorks.ai.image.items', { returnObjects: true }) as string[];
   const aiAudioItems = t('howItWorks.ai.audio.items', { returnObjects: true }) as string[];
   const transcriptionItems = t('howItWorks.transcription.items', { returnObjects: true }) as string[];
-  const securityItems = t('howItWorks.privacy.security.items', { returnObjects: true }) as string[];
-  const qualityItems = t('howItWorks.privacy.quality.items', { returnObjects: true }) as string[];
   const stages = t('howItWorks.journey.stages', { returnObjects: true }) as Array<{ title: string; body: string }>;
-  const whereItems = t('howItWorks.where.items', { returnObjects: true }) as string[];
   const failureItems = t('howItWorks.failures.items', { returnObjects: true }) as string[];
   const faqItems = t('howItWorks.faq.items', { returnObjects: true }) as Array<{ q: string; a: string }>;
   const medi = { values: { brand: MEDI_BRAND } };
@@ -213,39 +196,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <p className="text-muted-foreground mt-4">{t('howItWorks.transcription.outro')}</p>
             </Panel>
 
-            <QuietCard>
-              <Panel level="2" as="section" data-section="how-privacy">
-                <h2 className="text-2xl font-semibold mb-4 text-card-foreground">{t('howItWorks.privacy.title')}</h2>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.privacy.security.title')}</h3>
-                    <ul className="text-muted-foreground space-y-1">
-                      <RichList items={securityItems} />
-                      <li>• {t('howItWorks.privacy.security.linkPrefix')}{' '}
-                        <Link href={localizeHref('/privacy-policy', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary">
-                          {t('howItWorks.privacy.security.linkText')}
-                        </Link>
-                        {' '}{t('howItWorks.privacy.security.linkSuffix')}
-                      </li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-2 text-card-foreground">{t('howItWorks.privacy.quality.title')}</h3>
-                    <ul className="text-muted-foreground space-y-1">
-                      {qualityItems.map((item, idx) => <li key={idx}>• {item}</li>)}
-                    </ul>
-                  </div>
-                </div>
-              </Panel>
-            </QuietCard>
-
-            <Panel level="2" as="section" data-section="how-where">
-              <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.where.title')}</h2>
-              <p className="text-muted-foreground mb-3">{t('howItWorks.where.intro')}</p>
-              <ul className="text-muted-foreground space-y-2">
-                {whereItems.map((item) => <li key={item}>• {item}</li>)}
-              </ul>
-            </Panel>
+            <YourFilesSection locale={locale} />
 
             <Panel level="2" as="section" data-section="how-failures">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.failures.title')}</h2>
@@ -258,11 +209,15 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
               </p>
             </Panel>
 
-            <Panel level="2" as="section" data-section="how-medi">
+            <Panel level="2" as="section" id="medi" data-section="how-medi" className="scroll-mt-24">
               <h2 className="text-2xl font-semibold mb-2 text-card-foreground">{t('howItWorks.medi.title', medi)}</h2>
               <p className="text-muted-foreground">{t('howItWorks.medi.body', medi)}</p>
-              <p className="text-muted-foreground mt-3">
+              <p className="text-muted-foreground mt-3 flex flex-wrap gap-x-6 gap-y-2">
                 <Link href={localizeHref('/tools/medi', loc)} className={link}>{MEDI_BRAND}</Link>
+                {/* MM193 decision 6: Medi's row sits beside every other tool's in one table. */}
+                <Link href={`${localizeHref('/how-it-works', loc)}#${YOUR_FILES_ID}`} className={link} data-track="how.medi:your-files">
+                  {t('howItWorks.medi.yourFilesLink')}
+                </Link>
               </p>
             </Panel>
 

@@ -16,7 +16,7 @@ import type { EmbedPreset } from '@/content/toolPages';
 import type { EmbeddedMediaKind, EmbeddedTask } from '@/components/embedded-tool-panel';
 import type { UsageMetric } from '@/lib/auth/accountApi';
 import { quotaMetricForTask } from '@/lib/auth/quotaMetric';
-import { lengthKindForAccept, type UploadLengthKind } from '@/lib/auth/uploadLimitsCopy';
+import { lengthKindForAccept, splitAtRetention, type UploadLengthKind } from '@/lib/auth/uploadLimitsCopy';
 
 /**
  * MM88: the static chrome of the embedded tool panel, shared by the live panel
@@ -440,5 +440,29 @@ export function UploadLimitsStack({
       ))}
       <p>{children}</p>
     </div>
+  );
+}
+
+/**
+ * MM193 decision 6: the line's text with its retention fact ("Files deleted after …", "Files kept
+ * for the time you chose", or the whole pending sentence) as a link to How it works, "What
+ * happens to your file". Shared by the live line and the server shell so the two stay element
+ * for element. The link adds no words, so the reserved height is the same.
+ */
+export function UploadLimitsText({ text, retention, href }: { text: string; retention: string | null; href: string }) {
+  const parts = splitAtRetention({ text, retention });
+  if (!parts) return <>{text}</>;
+  return (
+    <>
+      {parts.before}
+      <Link
+        href={href}
+        data-track="tool.upload-limits:your-files"
+        className="underline decoration-muted-foreground/40 underline-offset-2 hover:text-foreground"
+      >
+        {parts.fact}
+      </Link>
+      {parts.after}
+    </>
   );
 }

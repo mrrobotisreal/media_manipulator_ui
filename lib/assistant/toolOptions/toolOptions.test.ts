@@ -16,7 +16,8 @@ import {
   toBase64Url,
 } from './codec';
 import { optionsFileText, optionsJsonSchema } from './export';
-import { audioFormDefaults, imageFormDefaults, mergeDefaults, pdfFormDefaults, trimOf, videoFormDefaults } from './prefill';
+import { audioFormDefaults, compressorState, imageFormDefaults, mergeDefaults, pdfFormDefaults, trimOf, videoFormDefaults } from './prefill';
+import { compressorRequest } from './requests';
 import { allToolOptionSpecs, optionsSpecForTool, specInputOf } from './registry';
 import { readDeepLinkOptions } from './useDeepLink';
 import { TOOL_SIDECAR_DIR, loadToolSidecar, parseSidecar } from './sidecars';
@@ -123,6 +124,27 @@ describe('deep link codec (decision 2): valid, invalid, oversized', () => {
     expect(decodeOptions(toBase64Url('{oops'), spec)).toMatchObject({ ok: false, reason: 'not_json' });
     expect(decodeOptions('', spec)).toMatchObject({ ok: false, reason: 'empty' });
     expect(decodeOptions(null, spec)).toMatchObject({ ok: false, reason: 'empty' });
+  });
+
+  it('MM185: targetMB and preset round-trip; out-of-range targets and unknown presets are refused', () => {
+    expect(decodeOptions(encodeOptions({ targetMB: 9.5 }), spec)).toEqual({ ok: true, options: { targetMB: 9.5 } });
+    expect(decodeOptions(encodeOptions({ preset: 'discord' }), spec)).toEqual({ ok: true, options: { preset: 'discord' } });
+    const bad = (v: unknown) => decodeOptions(toBase64Url(JSON.stringify(v)), spec);
+    expect(bad({ targetMB: 0 })).toMatchObject({ ok: false, reason: 'invalid' });
+    expect(bad({ targetMB: 60000 })).toMatchObject({ ok: false, reason: 'invalid' });
+    expect(bad({ preset: 'telegram' })).toMatchObject({ ok: false, reason: 'invalid' });
+    const image = optionsSpecForTool(tool('compress-image'));
+    expect(decodeOptions(encodeOptions({ targetKB: 100 }), image)).toEqual({ ok: true, options: { targetKB: 100 } });
+    expect(imageFormDefaults({ targetKB: 100 })).toMatchObject({ targetSizeBytes: 100_000 });
+  });
+
+  it('MM185: a target link reaches the request as targetSizeBytes with no CRF or height', () => {
+    const s = compressorState({ preset: 'email', level: 'smallest', resolution: '720' });
+    expect(s).toMatchObject({ preset: 'email' });
+    const req = compressorRequest({ level: 'smallest', format: 'mp4', codec: 'h264', resolution: '720', stripAudio: false, crfOverride: '', targetSizeBytes: 25_000_000 }) as unknown as Record<string, unknown>;
+    expect(req.targetSizeBytes).toBe(25_000_000);
+    expect(req).not.toHaveProperty('crf');
+    expect(req).not.toHaveProperty('height');
   });
 
   it('a tool with no options refuses every link', () => {

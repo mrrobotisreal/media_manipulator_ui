@@ -2,12 +2,13 @@
 
 import * as React from 'react';
 
-import { UploadLimitsStack } from '@/components/tools/panel-chrome';
+import { UploadLimitsStack, UploadLimitsText } from '@/components/tools/panel-chrome';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { isPaidTier } from '@/lib/auth/accountApi';
 import {
   UPLOAD_LIMITS_KEYS,
   UPLOAD_LIMITS_SEPARATOR,
+  YOUR_FILES_PATH,
   uploadLimitsCopy,
   uploadLimitsPending,
   uploadLimitsSizers,
@@ -17,6 +18,7 @@ import {
 } from '@/lib/auth/uploadLimitsCopy';
 import { useUpgradeAction } from '@/lib/billing/useUpgradeAction';
 import { useLocalization } from '@/i18n/useLocalization';
+import { useLocalizedHref } from '@/i18n/useLocalizedHref';
 
 export interface UploadLimitsLineProps {
   /** Which length cap applies (`lengthKindForAccept(accept)`); null prints no length. */
@@ -32,6 +34,7 @@ export interface UploadLimitsLineProps {
  * MM178: the visitor's limits beside the upload box, before they pick a file: largest file,
  * longest video or audio, the daily allowance this tool spends, and how long the files are
  * kept. Every number is the server's (`useAuth().limits`); the words are `uploadLimitsCopy`.
+ * MM193: the "how long files are kept" fact links to How it works, "What happens to your file".
  *
  * Replaces MM40's UploadLimitHint and keeps its "larger files need ..." link (placement
  * `file_limit_hint`). While the limits are unknown, or their request failed, it shows the
@@ -41,6 +44,7 @@ export function UploadLimitsLine({ length, metric, keepsFiles = true, className 
   const auth = useAuth();
   const { t, language } = useLocalization(['interface']);
   const upgrade = useUpgradeAction('file_limit_hint');
+  const localized = useLocalizedHref();
   const locale = language?.code ?? 'en-US';
   const tr = t as unknown as UploadLimitsTranslate;
 
@@ -51,6 +55,7 @@ export function UploadLimitsLine({ length, metric, keepsFiles = true, className 
   const ready = !auth.loading && auth.limits !== null;
   const copy = uploadLimitsCopy({ limits: auth.limits, tier: auth.tier, ready, length, metric, keepsFiles, locale, t: tr });
   const sizers = uploadLimitsSizers({ length, metric, keepsFiles, locale, t: tr });
+
   const upsell =
     // File size is a limit Pro does not raise (MM40 decision 3): paid tiers see no upsell.
     copy.state === 'pending' || isPaidTier(auth.tier) || !upgrade.visible
@@ -59,7 +64,8 @@ export function UploadLimitsLine({ length, metric, keepsFiles = true, className 
 
   return (
     <UploadLimitsStack sizers={[uploadLimitsPending(tr, keepsFiles), sizers.guest, sizers.account]} className={className}>
-      {copy.text}
+      {/* MM193: the retention fact links to How it works, "What happens to your file". */}
+      <UploadLimitsText text={copy.text} retention={copy.retention} href={localized(YOUR_FILES_PATH)} />
       {upsell ? (
         <>
           {UPLOAD_LIMITS_SEPARATOR}

@@ -103,6 +103,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
         output_bytes: job.resultSizeBytes,
         output_format: resultFormatOf(job.resultFileName),
         queue_wait_ms: typeof job.queueWaitMs === 'number' ? job.queueWaitMs : undefined,
+        ...timing?.compress,
         ...stems,
         ...(timing?.speakers ? { speakers: timing.speakers } : {}),
       };
@@ -116,6 +117,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
           duration_ms: durationMs,
           reason: 'processing_failed',
           stage: stageOf(job.currentStage),
+          ...timing?.compress,
           ...stems,
           ...(timing?.speakers ? { speakers: timing.speakers } : {}),
         },

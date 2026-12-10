@@ -133,7 +133,7 @@ function JobCardBody({ callId, params, locale, file: fileProp, track, onOpen, jo
     previousSlug.current = getToolSlug();
     setContext({ tool_slug: p.tool });
     setRunning(true);
-    if (plan.submit === 'convert') convert.mutate({ file, options: plan.request });
+    if (plan.submit === 'convert') convert.mutate({ file, options: plan.request, compress: plan.compress });
     else if (plan.submit === 'specialized') specialized.mutate({ file, options: plan.request });
     else transcribe.mutate({ file, options: plan.request });
   };

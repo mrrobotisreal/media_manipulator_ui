@@ -57,6 +57,8 @@ export interface DescribableJob {
    * does not report waits can never produce a claim about one.
    */
   queueWaitMs?: number;
+  /** MM185: the options the job ran with (the API echoes them); read for `targetSizeBytes`. */
+  options?: Record<string, unknown>;
 }
 
 export interface ResultOriginal {
@@ -102,6 +104,8 @@ export interface ResultDescriptor {
    * size line leads with the saving. Absent for every other task.
    */
   compression?: true;
+  /** MM185: the size a compress-to-a-target job was asked to fit (bytes). */
+  targetBytes?: number;
 }
 
 export interface DescribeInput {
@@ -399,5 +403,12 @@ export function describe(input: DescribeInput): ResultDescriptor {
     ...(job.strippedCount ? { strippedCount: job.strippedCount } : {}),
     ...(typeof job.queueWaitMs === 'number' && job.queueWaitMs >= 0 ? { queueWaitMs: job.queueWaitMs } : {}),
     ...(isCompressionTask(task) ? { compression: true as const } : {}),
+    ...(targetBytesOf(job.options) ? { targetBytes: targetBytesOf(job.options) } : {}),
   };
+}
+
+/** MM185: a job's `options.targetSizeBytes`, when it is a positive number. */
+export function targetBytesOf(options: Record<string, unknown> | undefined): number | undefined {
+  const v = options?.targetSizeBytes;
+  return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : undefined;
 }
