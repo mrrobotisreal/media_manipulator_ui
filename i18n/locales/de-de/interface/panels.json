@@ -80,7 +80,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Legen Sie Ihre {{hint}}-Datei hier ab",
-    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.",
+    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen",
     "selectFile": "Datei auswählen",
     "removeFile": "Datei entfernen",
     "uploadingPercent": "Wird hochgeladen {{percent}}%",
@@ -110,7 +110,7 @@
       "audio": "Audio",
       "pdf": "PDF"
     },
-    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.",
+    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen",
     "selectFile": "Datei auswählen",
     "removeFile": "Datei entfernen",
     "uploadingPercent": "Wird hochgeladen {{percent}}%",
