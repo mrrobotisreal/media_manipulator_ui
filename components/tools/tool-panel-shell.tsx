@@ -8,6 +8,7 @@ import {
   ToolPanelFormats,
   ToolPanelIntro,
   ToolPanelSection,
+  UploadLimitsStack,
   describePanelChrome,
   dropzoneClass,
   type FormatLabels,
@@ -39,9 +40,9 @@ import {
  *
  * What differs from the live empty state, on purpose: the button is `disabled` (it cannot
  * open a picker before the island exists) and the section is `aria-busy`. The quota chip
- * and the upload-limit line depend on the visitor's tier, so the shell renders exactly what
- * those two render while the tier resolves (a 28px chip skeleton, an empty 16px line), and
- * the live panel fills the same boxes.
+ * and the upload-limits line depend on the visitor's tier, so the shell renders exactly what
+ * those two render while the tier resolves (a 28px chip skeleton; the retention sentence
+ * over the line's height-holding stand-ins, MM178), and the live panel fills the same boxes.
  */
 export interface ToolPanelShellLabels extends FormatLabels {
   sectionAria: string;
@@ -54,6 +55,11 @@ export interface ToolPanelShellLabels extends FormatLabels {
    * one of its focused panels (`SPECIALIZED_DROPZONES`). Absent for every other page.
    */
   specialized?: { dropHere: string; selectHint: string; selectFile: string };
+  /**
+   * MM178: the upload-limits line while the tier resolves: the retention sentence, and the
+   * stand-ins that hold the line's final height (`UploadLimitsLine`, `uploadLimitsSizers`).
+   */
+  uploadLimits: { pending: string; sizers: readonly string[] };
   footerHref: string;
   footerPrefix: string;
   footerLink: string;
@@ -106,6 +112,7 @@ export function ToolPanelShell({
             dragDrop={labels.specialized.dropHere}
             selectHint={labels.specialized.selectHint}
             selectFile={labels.specialized.selectFile}
+            uploadLimits={labels.uploadLimits}
           />
         </div>
       ) : chrome.specializedPanel ? null : (
@@ -115,7 +122,7 @@ export function ToolPanelShell({
           dragDrop={labels.dragDrop}
           selectHint={labels.selectHint}
           selectFile={labels.selectFile}
-          limitLine
+          uploadLimits={labels.uploadLimits}
         />
       )}
       <ToolPanelFooter
@@ -146,14 +153,14 @@ function Dropzone({
   dragDrop,
   selectHint,
   selectFile,
-  limitLine,
+  uploadLimits,
 }: {
   accept: string;
   dragDrop: string;
   selectHint: string;
   selectFile: string;
-  /** The generic panel's UploadLimitHint slot: empty and reserved while the tier resolves. */
-  limitLine?: boolean;
+  /** = UploadLimitsLine while the tier resolves: the retention sentence over the stand-ins. */
+  uploadLimits: ToolPanelShellLabels['uploadLimits'];
 }) {
   return (
     <div className={dropzoneClass(false)} data-section="tool-upload">
@@ -162,9 +169,9 @@ function Dropzone({
         {selectFile}
       </button>
       <input type="file" accept={accept} disabled className="hidden" aria-label={selectFile} />
-      {limitLine ? (
-        <p className="num min-h-4 text-xs leading-4 text-muted-foreground mt-3" aria-hidden="true" />
-      ) : null}
+      <UploadLimitsStack className="mt-3" sizers={uploadLimits.sizers}>
+        {uploadLimits.pending}
+      </UploadLimitsStack>
     </div>
   );
 }

@@ -79,7 +79,7 @@
   },
   "specializedToolShell": {
     "dropHere": "将你的{{hint}}拖放到此处",
-    "selectHint": "或点击从电脑中选择。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。",
+    "selectHint": "或点击从电脑中选择",
     "selectFile": "选择文件",
     "removeFile": "移除文件",
     "uploadingPercent": "上传中{{percent}}%",
@@ -109,7 +109,7 @@
       "audio": "音频",
       "pdf": "PDF"
     },
-    "selectHint": "或点击从电脑中选择。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。",
+    "selectHint": "或点击从电脑中选择",
     "selectFile": "选择文件",
     "removeFile": "移除文件",
     "uploadingPercent": "上传中{{percent}}%",
