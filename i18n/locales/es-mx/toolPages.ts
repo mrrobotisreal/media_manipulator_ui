@@ -211,7 +211,7 @@ const esMxToolPages = {
         'Compone las pistas en orden de apilamiento con recorte, ajuste al cuadro, transformación, una corrección de color al estilo Lumetri (exposición, contraste, saturación, temperatura, tinte, intensidad), LUT 3D, chroma key con gotero, opacidad y ocho modos de fusión.',
         'Anima posición, escala, rotación, opacidad, volumen, paneo y parámetros de efectos con fotogramas clave y cinco curvas de suavizado; agrega quince transiciones y clips de título creados con capas de texto y de forma.',
         'Mezcla el audio con fader, paneo, ecualizador de tres bandas y compresor por pista con medidores en tiempo real, además de atenuación automática (ducking) y preajustes de sonoridad para streaming, podcast y transmisión en el bus maestro.',
-        'Genera subtítulos con Whisper en nuestra GPU, te deja editarlos en un carril de subtítulos y los exporta incrustados en la imagen o como un archivo SRT o VTT aparte.',
+        'Genera subtítulos con Whisper en nuestra GPU, te deja editarlos en un carril de subtítulos y los exporta incrustados en la imagen o como un archivo SRT o VTT aparte; el panel de transcripción corta el video al borrar palabras o pausas, y Eliminar silencios acorta todos los huecos en un solo paso.',
         'Exporta MP4 en H.264 o HEVC con audio AAC, o MP3 o WAV, al tamaño del lienzo o escalado a 720, 1080, 1440 o 2160 líneas, y mantiene un panel de exportaciones con el progreso y la opción de volver a renderizar.',
       ],
       flowSteps: [

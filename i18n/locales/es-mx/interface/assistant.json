@@ -189,7 +189,8 @@
           "captionWords_other": "{{count}} palabras de subtítulos enfatizadas",
           "captionWords_many": "{{count}} palabras de subtítulos enfatizadas",
           "canvas": "Formato de imagen cambiado a {{aspect}}",
-          "keyframes_many": "{{clip}} animado con {{count}} fotogramas clave"
+          "keyframes_many": "{{clip}} animado con {{count}} fotogramas clave",
+          "rippleRange": "Se cortaron {{seconds}} s de {{from}} s a {{to}} s y se cerró el hueco"
         },
         "field": {
           "opacity": "Opacidad",
