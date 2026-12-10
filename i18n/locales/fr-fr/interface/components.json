@@ -191,6 +191,13 @@
     "nudgeBodyPremium": "Premium ajoute les exports 4K, le traitement prioritaire et la suppression des publicités.",
     "nudgeAction": "Voir les avantages"
   },
+  "uploadLimits": {
+    "audioLength": "Audio jusqu'à {{duration}}",
+    "mediaLength": "Vidéo et audio jusqu'à {{duration}}",
+    "guestDeleted": "Fichiers supprimés après {{period}}",
+    "noAccount": "Aucun compte requis",
+    "accountKept": "Fichiers conservés pendant la durée choisie dans Compte"
+  },
   "consentBanner": {
     "label": "Choix relatifs aux cookies et aux statistiques",
     "body": "Nous utilisons des statistiques internes respectueuses de la vie privée pour savoir quels outils sont utilisés et où ils échouent. Vos fichiers n'en font jamais partie, et vous pouvez changer d'avis à tout moment.",

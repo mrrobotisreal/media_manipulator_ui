@@ -46,6 +46,7 @@ import { DownloadStatusLine } from '@/components/results/download-status';
 import { describe as describeResult } from '@/lib/results/describe';
 import { peekResultBlob } from '@/lib/results/useResultBlob';
 import { QuotaChip } from '@/components/quota-chip';
+import { UploadLimitsLine } from '@/components/account/upload-limits-line';
 import { RecentStrip } from '@/components/history/recent-strip';
 import {
   EVENTS,
@@ -816,6 +817,9 @@ const FileConverterAppInner: React.FC = () => {
                   {t('interface:home.upload.chooseFile')}
                 </InteractiveHoverButton>
                 <p className="num mt-4 text-xs text-muted-foreground">image · video · audio</p>
+                {/* MM178: the visitor's limits and how long files are kept. The home box takes
+                    video and audio, so the length cap applies; it spends an everyday job. */}
+                <UploadLimitsLine className="mt-2 max-w-xl" length="media" metric="ops" />
                 {/* Visually hidden but still in the a11y tree, so it needs
                     its own name — the visible button is a sibling, not a label. */}
                 <input

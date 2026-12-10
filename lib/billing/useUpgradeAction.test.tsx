@@ -30,7 +30,7 @@ vi.mock('@/lib/auth/accountApi', async (orig) => ({
 }));
 
 import { resetPurchasableCacheForTests, useUpgradeAction } from './useUpgradeAction';
-import { UploadLimitHint } from '@/components/account/upgrade-surfaces';
+import { UploadLimitsLine } from '@/components/account/upload-limits-line';
 
 const Probe: React.FC<{ placement: string }> = ({ placement }) => {
   const a = useUpgradeAction(placement);
@@ -91,15 +91,15 @@ describe('useUpgradeAction routing', () => {
   });
 });
 
-describe('UploadLimitHint upgrade link', () => {
+describe('UploadLimitsLine upgrade link (MM178 keeps UploadLimitHint\'s)', () => {
   it('anonymous sees the link and it opens signup; premium sees only the limit', async () => {
     const auth = authAs('anonymous');
-    const { unmount } = render(<UploadLimitHint />);
+    const { unmount } = render(<UploadLimitsLine length={null} metric="ops" />);
     fireEvent.click(screen.getByText('interface:upgradeSurfaces.fileLimitMoreFree'));
     expect(auth.openAuth).toHaveBeenCalledWith({ intent: 'signup', source: 'file_limit_hint' });
     unmount();
     authAs('premium');
-    render(<UploadLimitHint />);
+    render(<UploadLimitsLine length={null} metric="ops" />);
     expect(screen.queryByRole('button')).toBeNull();
   });
 });

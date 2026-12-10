@@ -79,7 +79,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Thả {{hint}} của bạn vào đây",
-    "selectHint": "hoặc nhấp để chọn từ máy tính. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.",
+    "selectHint": "hoặc nhấp để chọn từ máy tính",
     "selectFile": "Chọn tệp",
     "removeFile": "Gỡ tệp",
     "uploadingPercent": "Đang tải lên {{percent}}%",
@@ -109,7 +109,7 @@
       "audio": "âm thanh",
       "pdf": "PDF"
     },
-    "selectHint": "hoặc nhấp để chọn từ máy tính. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.",
+    "selectHint": "hoặc nhấp để chọn từ máy tính",
     "selectFile": "Chọn tệp",
     "removeFile": "Gỡ tệp",
     "uploadingPercent": "Đang tải lên {{percent}}%",

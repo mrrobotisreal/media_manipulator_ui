@@ -189,6 +189,13 @@
     "nudgeBodyPremium": "Premium 另外提供 4K 匯出、優先處理與無廣告體驗。",
     "nudgeAction": "看看你能獲得什麼"
   },
+  "uploadLimits": {
+    "audioLength": "音訊最長 {{duration}}",
+    "mediaLength": "影片和音訊最長 {{duration}}",
+    "guestDeleted": "檔案在 {{period}}後刪除",
+    "noAccount": "不需要帳號",
+    "accountKept": "檔案依你在「帳號」中選擇的時間保留"
+  },
   "consentBanner": {
     "label": "Cookie 與分析選項",
     "body": "我們使用尊重隱私的第一方分析，以了解哪些工具被使用、在哪裡出了問題。你的檔案絕不會包含在內，而且你隨時可以變更這項設定。",

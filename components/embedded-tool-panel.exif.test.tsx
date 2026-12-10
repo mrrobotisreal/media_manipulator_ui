@@ -48,7 +48,7 @@ vi.mock('@/i18n/useLocalization', () => ({
 }));
 vi.mock('@/i18n/useLocalizedHref', () => ({ useLocalizedHref: () => (p: string) => p }));
 vi.mock('@/lib/auth/AuthProvider', () => ({ useAuth: () => null }));
-vi.mock('@/components/account/upgrade-surfaces', () => ({ UploadLimitHint: () => null, useUpgradeNudge: () => () => undefined }));
+vi.mock('@/components/account/upgrade-surfaces', () => ({ useUpgradeNudge: () => () => undefined }));
 vi.mock('@/lib/analytics', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
   normalizeMediaKind: (k: string) => k,

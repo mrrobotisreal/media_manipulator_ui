@@ -85,7 +85,8 @@ afterEach(cleanup);
 /** Element tree with classes, minus attributes that legitimately differ. */
 function skeleton(el: Element): string {
   const attrs = [...el.attributes]
-    .filter((a) => ['class', 'type', 'accept', 'href'].includes(a.name))
+    // data-sizer: MM178's height-holding stand-ins must be the same text in shell and panel.
+    .filter((a) => ['class', 'type', 'accept', 'href', 'data-sizer'].includes(a.name))
     .map((a) => `${a.name}="${a.value}"`)
     .join(' ');
   const kids = [...el.children].map(skeleton).join('');
@@ -110,7 +111,7 @@ const compress = tool('compress-image');
 describe('MM88 tool shell', () => {
   // Generic converter (plain, and with the locked-format box) and the three indexed pages
   // that mount a focused SpecializedToolShell panel.
-  it.each(['compress-image', 'convert-png-to-jpg', 'compress-video', 'video-trimmer', 'extract-audio-from-video', 'mp4-to-mp3'])(
+  it.each(['compress-image', 'convert-png-to-jpg', 'compress-video', 'video-trimmer', 'extract-audio-from-video', 'mp4-to-mp3', 'ai-image-upscaler', 'isolate-vocals-from-song', 'transcribe-video'])(
     '%s: the shell is the live empty panel, element for element (no jump on hydration)', (slug) => {
     const page = tool(slug);
     const props = { toolSlug: page.slug, ...page.embed };
@@ -154,6 +155,23 @@ describe('MM88 tool shell', () => {
       if (l.code !== 'en-US') expect(labels.dragDrop, l.code).not.toBe(en.dragDrop);
       expect(labels.footerHref, l.code).toBe(l.code === 'en-US' ? '/' : `/${l.prefix}`);
     }
+  });
+
+  it('MM178: the upload-limits line in the shell is the retention sentence over the stand-ins, in every locale', () => {
+    for (const l of locales) {
+      const labels = getToolPanelShellLabels(tool('compress-video').embed, l.code);
+      const t = getServerT('interface', l.code);
+      expect(labels.uploadLimits.pending, l.code).toBe(t('common.retentionPromiseShort'));
+      expect(labels.uploadLimits.sizers, l.code).toHaveLength(3);
+      for (const s of labels.uploadLimits.sizers) {
+        expect(s, l.code).not.toContain('{{');
+        expect(s, l.code).not.toMatch(/interface:|uploadLimits\./);
+      }
+    }
+    const { container } = render(<ToolPanelShell labels={getToolPanelShellLabels(tool('compress-video').embed, 'en-US')} {...tool('compress-video').embed} />);
+    const line = container.querySelector('[data-upload-limits] > p')!;
+    expect(line.textContent).toBe(getServerT('interface', 'en-US')('common.retentionPromiseShort'));
+    expect(line.textContent).not.toMatch(/\d+\s*(MB|GB|min)/);
   });
 
   it('prerenders (renderToStaticMarkup) with no client runtime', () => {
