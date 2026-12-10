@@ -285,9 +285,15 @@
     },
     "compare": "Compare",
     "original": "Original",
-    "result": "Result",
+    "result": "Ergebnis",
     "runAnother": "Run another",
-    "size": "Size",
+    "size": "Größe",
+    "sizeSummary": {
+      "sizes": "{{before}} auf {{after}}",
+      "smaller": "{{before}} auf {{after}}, {{percent}} kleiner",
+      "larger": "{{before}} auf {{after}}, größer als das Original",
+      "lowerQuality": "Wähle eine niedrigere Qualität, um eine kleinere Datei zu bekommen."
+    },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
     "loadFailed": "Could not load the result.",

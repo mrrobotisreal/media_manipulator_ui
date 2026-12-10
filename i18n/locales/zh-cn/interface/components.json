@@ -286,6 +286,12 @@
     "result": "结果",
     "runAnother": "再来一次",
     "size": "大小",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}，缩小 {{percent}}",
+      "larger": "{{before}} → {{after}}，比原文件更大",
+      "lowerQuality": "想要更小的文件，可以试试更低的质量。"
+    },
     "keepsUntil": "保留至",
     "loading": "正在加载预览…",
     "loadFailed": "无法加载结果。",

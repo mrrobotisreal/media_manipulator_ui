@@ -170,6 +170,8 @@ interface ConversionHistoryItem {
   /** MM81: the AI operation, when one ran (offers "Download as MP3" on a WAV stem). */
   aiOperation?: string;
   originalUrl: string;
+  /** MM182: byte size of the uploaded original, for the result's before/after size line. */
+  originalSizeBytes?: number;
   startedAt: number;
   completedAt?: number;
   status: 'processing' | 'completed' | 'failed';
@@ -206,6 +208,7 @@ interface PendingConversionDetails {
   format: string;
   aiOperation?: string;
   originalUrl: string;
+  originalSizeBytes?: number;
   startedAt: number;
 }
 
@@ -339,6 +342,7 @@ const FileConverterAppInner: React.FC = () => {
           format: pending.format,
           aiOperation: pending.aiOperation,
           originalUrl: pending.originalUrl,
+          originalSizeBytes: pending.originalSizeBytes,
           startedAt: pending.startedAt,
           status: 'processing',
         },
@@ -507,6 +511,7 @@ const FileConverterAppInner: React.FC = () => {
       format: outputFormat,
       aiOperation: aiOp,
       originalUrl: URL.createObjectURL(selectedFile),
+      originalSizeBytes: selectedFile.size,
       startedAt: Date.now(),
     };
     setConversionOptions(data); // Store the conversion options
@@ -548,6 +553,7 @@ const FileConverterAppInner: React.FC = () => {
       outputFileName,
       format: data.format,
       originalUrl: URL.createObjectURL(selectedFile),
+      originalSizeBytes: selectedFile.size,
       startedAt: Date.now(),
     };
     setConversionOptions({ format: data.format } as unknown as ConversionFormData);
@@ -722,6 +728,7 @@ const FileConverterAppInner: React.FC = () => {
         file: null,
         objectUrl: activeHistoryItem.originalUrl,
         fileName: activeHistoryItem.fileName,
+        sizeBytes: activeHistoryItem.originalSizeBytes,
         kind: originalKind,
       },
     });

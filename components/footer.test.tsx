@@ -43,6 +43,21 @@ describe('footer (MM48 decision 9)', () => {
   });
 });
 
+describe('footer language links (MM174)', () => {
+  it('renders the server-built list it is handed, inside the footer', () => {
+    render(<Footer languageLinks={<nav aria-label="Language" data-testid="langs"><span lang="de-DE">Deutsch</span></nav>} />);
+    const nav = screen.getByTestId('langs');
+    expect(nav.closest('footer')).not.toBeNull();
+    expect(screen.getByRole('navigation', { name: 'Language' })).toBe(nav);
+    expect(nav.textContent).toBe('Deutsch');
+  });
+
+  it('renders nothing extra without one (chromeless or translator)', () => {
+    render(<Footer />);
+    expect(screen.queryByRole('navigation', { name: 'Language' })).toBeNull();
+  });
+});
+
 describe('footer Cookie settings (MM82 decision 4)', () => {
   it('reopens Google’s consent message when it is present', () => {
     const showRevocationMessage = vi.fn();

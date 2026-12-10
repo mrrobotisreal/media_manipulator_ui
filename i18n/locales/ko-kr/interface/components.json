@@ -286,6 +286,12 @@
     "result": "결과",
     "runAnother": "다른 작업 실행",
     "size": "크기",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}, {{percent}} 감소",
+      "larger": "{{before}} → {{after}}, 원본보다 커졌습니다",
+      "lowerQuality": "파일을 더 작게 만들려면 품질을 낮춰 보세요."
+    },
     "keepsUntil": "보관 기한",
     "loading": "미리보기 불러오는 중…",
     "loadFailed": "결과를 불러올 수 없습니다.",

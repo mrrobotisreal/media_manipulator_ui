@@ -286,6 +286,12 @@
     "result": "結果",
     "runAnother": "再執行一次",
     "size": "大小",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}，縮小 {{percent}}",
+      "larger": "{{before}} → {{after}}，比原始檔案更大",
+      "lowerQuality": "想要更小的檔案，可以試試較低的品質。"
+    },
     "keepsUntil": "保留至",
     "loading": "正在載入預覽…",
     "loadFailed": "無法載入結果。",

@@ -288,10 +288,16 @@
       "noRecharge": "Повторне завантаження не запускає завдання знову й нічого не списує."
     },
     "compare": "Compare",
-    "original": "Original",
-    "result": "Result",
+    "original": "Оригінал",
+    "result": "Результат",
     "runAnother": "Run another",
-    "size": "Size",
+    "size": "Розмір",
+    "sizeSummary": {
+      "sizes": "З {{before}} до {{after}}",
+      "smaller": "З {{before}} до {{after}}, на {{percent}} менше",
+      "larger": "З {{before}} до {{after}}, більше за оригінал",
+      "lowerQuality": "Щоб отримати менший файл, спробуйте нижчу якість."
+    },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
     "loadFailed": "Could not load the result.",

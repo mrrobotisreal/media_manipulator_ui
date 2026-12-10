@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from 'lucide
 import { Segmented } from '@/components/darkroom/segmented';
 import { Stat } from '@/components/darkroom/stat';
 import { useLocalization } from '@/i18n/useLocalization';
+import { formatDelta } from '@/lib/results/compare';
 import { PLAYBACK_RATES, useSyncedVideos } from '@/lib/results/useSyncedVideos';
 import { cn } from '@/lib/utils';
 import { CompareSlider } from './compare-slider';
@@ -22,6 +23,9 @@ export interface VideoCompareProps {
   /** Override the A/B labels (default Original / Result). MM04 passes e.g. Original / Restored. */
   originalLabel?: string;
   resultLabel?: string;
+  /** MM182: byte sizes for the size readout (as in the image compare); hidden when both are unknown. */
+  originalSizeBytes?: number;
+  resultSizeBytes?: number;
   className?: string;
 }
 
@@ -42,9 +46,11 @@ export function VideoCompare({
   targetFps,
   originalLabel,
   resultLabel,
+  originalSizeBytes,
+  resultSizeBytes,
   className,
 }: VideoCompareProps) {
-  const { t } = useLocalization('interface');
+  const { t, formatFileSize } = useLocalization('interface');
   const name = useId();
   const sync = useSyncedVideos();
   const { state } = sync;
@@ -119,6 +125,9 @@ export function VideoCompare({
   const fpsB = state.fpsB ?? null;
   const showFps = fpsA !== null || fpsB !== null || !!targetFps;
   const fpsLabel = (v: number) => t('resultPanel.compareModes.fpsValue', { fps: String(v) });
+  const showSizes = originalSizeBytes !== undefined || resultSizeBytes !== undefined;
+  const sizeDelta = formatDelta(originalSizeBytes, resultSizeBytes);
+  const bytesText = (n?: number) => (n === undefined ? '—' : formatFileSize(n));
   const iconBtn =
     'inline-flex size-11 items-center justify-center rounded-md border border-edge text-foreground transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-primary';
 
@@ -203,6 +212,17 @@ export function VideoCompare({
           {state.soundOn ? <Volume2 aria-hidden="true" className="size-4" /> : <VolumeX aria-hidden="true" className="size-4" />}
         </button>
       </div>
+      {showSizes && (
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2" data-testid="video-compare-stats">
+          <Stat label={`${labelA} · ${t('resultPanel.size')}`} value={bytesText(originalSizeBytes)} />
+          <Stat
+            label={`${labelB} · ${t('resultPanel.size')}`}
+            value={sizeDelta ? `${bytesText(resultSizeBytes)} (${sizeDelta})` : bytesText(resultSizeBytes)}
+            accent={sizeDelta?.startsWith('−') ? 'data' : 'default'}
+            wrap
+          />
+        </div>
+      )}
     </div>
   );
 }

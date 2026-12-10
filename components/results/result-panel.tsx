@@ -29,6 +29,7 @@ import { makeThumbnail, thumbnailable } from '@/lib/history/thumbnail';
 import { useResultBlob } from '@/lib/results/useResultBlob';
 import { useResultDownload } from '@/lib/results/useResultDownload';
 import { isDownloadGuarded } from '@/lib/results/downloadController';
+import { summarizeSize } from '@/lib/results/sizeSummary';
 import { cn } from '@/lib/utils';
 import { compareFor, readCompareMode, writeCompareMode, type CompareMode as CompareViewMode } from './compare';
 import { resetResultAnalyticsForTests, useResultAnalytics, type ResultSurface } from './result-analytics';
@@ -296,7 +297,7 @@ function ResultPanelBody({
   active,
   bare = false,
 }: BodyProps) {
-  const { t, formatFileSize, formatDate, formatTime } = useLocalization(['interface']);
+  const { t, formatFileSize, formatNumber, formatDate, formatTime } = useLocalization(['interface']);
   const { track, toolSlug } = useToolAnalytics();
   const groupName = useId();
   // Keyed by job so a new job starts on its own first view without an effect.
@@ -461,10 +462,32 @@ function ResultPanelBody({
   }, [descriptor.expiresAt, formatDate, formatTime]);
 
   const original = descriptor.original;
+  // MM182: the result's size is the job's (every standard job reports it), else the bytes the
+  // page already loaded for the viewer (older jobs, an API that does not send it yet); a result
+  // the page never fetched (file card, inline-streamed video) has none to show.
+  const resultSizeBytes = descriptor.sizeBytes ?? loadedBlob?.size ?? seedBlob?.size ?? undefined;
+  const originalSizeBytes = original?.file?.size ?? original?.sizeBytes;
+  const sizeSummary = summarizeSize({ before: originalSizeBytes, after: resultSizeBytes, compression: descriptor.compression });
+  let sizeText: string | null = null;
+  if (sizeSummary?.key === 'resultOnly') {
+    sizeText = formatFileSize(sizeSummary.after);
+  } else if (sizeSummary) {
+    const before = formatFileSize(sizeSummary.before);
+    const after = formatFileSize(sizeSummary.after);
+    sizeText =
+      sizeSummary.key === 'smaller'
+        ? t('resultPanel.sizeSummary.smaller', {
+            before,
+            after,
+            percent: formatNumber((sizeSummary.savedPercent ?? 0) / 100, { style: 'percent', maximumFractionDigits: 0 }),
+          })
+        : t(`resultPanel.sizeSummary.${sizeSummary.key}`, { before, after });
+  }
+  const sizeHint = sizeSummary && sizeSummary.key !== 'resultOnly' && sizeSummary.lowerQualityHint;
   const sideDescriptor =
     shown === 'original' && original
       ? { kind: original.kind, fileName: original.file?.name ?? original.fileName ?? descriptor.fileName, mime: original.file?.type || original.mime || 'application/octet-stream', sizeBytes: original.file?.size }
-      : { kind: descriptor.kind, fileName: descriptor.fileName, mime: descriptor.mime, sizeBytes: descriptor.sizeBytes };
+      : { kind: descriptor.kind, fileName: descriptor.fileName, mime: descriptor.mime, sizeBytes: resultSizeBytes };
   const sideEntry = shown === 'original' ? viewerFor(sideDescriptor.kind) : resultViewer;
   const Viewer = sideEntry.component;
 
@@ -506,9 +529,9 @@ function ResultPanelBody({
           src: originalUrl,
           fileName: descriptor.original?.file?.name ?? descriptor.original?.fileName ?? descriptor.fileName,
           mime: descriptor.original?.file?.type || descriptor.original?.mime || 'application/octet-stream',
-          sizeBytes: descriptor.original?.file?.size,
+          sizeBytes: originalSizeBytes,
         }}
-        result={{ src: blobState.url, fileName: descriptor.fileName, mime: descriptor.mime, sizeBytes: descriptor.sizeBytes }}
+        result={{ src: blobState.url, fileName: descriptor.fileName, mime: descriptor.mime, sizeBytes: resultSizeBytes }}
       />
     );
   } else {
@@ -540,11 +563,23 @@ function ResultPanelBody({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {descriptor.sizeBytes !== undefined && (
-            <Stat label={t('resultPanel.size')} value={formatFileSize(descriptor.sizeBytes)} />
+          {sizeText && (
+            <Stat
+              label={t('resultPanel.size')}
+              value={sizeText}
+              wrap
+              accent={sizeSummary?.key !== 'resultOnly' && sizeSummary?.emphasis ? 'data' : 'default'}
+              data-testid="result-size"
+              data-size-summary={sizeSummary?.key}
+            />
           )}
           {expires && <Stat label={t('resultPanel.keepsUntil')} value={expires} />}
         </div>
+        {sizeHint && (
+          <p className="basis-full text-sm text-muted-foreground" data-testid="result-size-hint">
+            {t('resultPanel.sizeSummary.lowerQuality')}
+          </p>
+        )}
       </header>
 
       <div
