@@ -293,7 +293,9 @@
         "px": "px",
         "s": "ث",
         "semitones": "نصف نغمة",
-        "x": "×"
+        "x": "×",
+        "MB": "ميجابايت",
+        "KB": "كيلوبايت"
       },
       "fields": {
         "format": "تنسيق النص المفرَّغ",
@@ -374,7 +376,10 @@
         "textSize": "حجم النص",
         "textColor": "لون النص",
         "textGravity": "موضع النص",
-        "depth": "العمق"
+        "depth": "العمق",
+        "targetMB": "الحجم المستهدف",
+        "targetKB": "الحجم المستهدف",
+        "preset": "حجم جاهز"
       },
       "values": {
         "Center": "الوسط",
@@ -447,7 +452,10 @@
         "vintage": "عتيق",
         "vocal": "صوتي",
         "white": "أبيض",
-        "black": "أسود"
+        "black": "أسود",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "البريد الإلكتروني"
       }
     }
   }

@@ -307,7 +307,8 @@
       "sizes": "من {{before}} إلى {{after}}",
       "smaller": "من {{before}} إلى {{after}}، أصغر بنسبة {{percent}}",
       "larger": "من {{before}} إلى {{after}}، أكبر من الأصلي",
-      "lowerQuality": "جرّب جودة أقل للحصول على ملف أصغر."
+      "lowerQuality": "جرّب جودة أقل للحصول على ملف أصغر.",
+      "target": "المستهدف {{target}}، النتيجة {{after}}"
     },
     "keepsUntil": "يُحفظ حتى",
     "loading": "جارٍ تحميل المعاينة…",
