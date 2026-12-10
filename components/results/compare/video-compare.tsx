@@ -219,6 +219,7 @@ export function VideoCompare({
             label={`${labelB} · ${t('resultPanel.size')}`}
             value={sizeDelta ? `${bytesText(resultSizeBytes)} (${sizeDelta})` : bytesText(resultSizeBytes)}
             accent={sizeDelta?.startsWith('−') ? 'data' : 'default'}
+            wrap
           />
         </div>
       )}
