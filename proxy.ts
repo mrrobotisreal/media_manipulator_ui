@@ -40,9 +40,18 @@ import { isSupportedPrefix, translatorHomeLocale } from './i18n/locales';
  * the path with a trailing slash, so `/ru/sign-up-later` is untouched.
  */
 const ENGLISH_ONLY_PATHS = ['/sign-up'];
+/**
+ * Whole trees that exist in English only (MM175: the comparison pages, which are not
+ * translated). Any path below the prefix, so `/de/alternatives/remove-bg` goes to the English
+ * page; `/de/alternatives-x` and `/de/alternatives` itself (no index page) are untouched.
+ */
+const ENGLISH_ONLY_PREFIXES = ['/alternatives/'];
 
 export function isEnglishOnlyPath(path: string): boolean {
-  return ENGLISH_ONLY_PATHS.some((p) => path === p || path === `${p}/`);
+  return (
+    ENGLISH_ONLY_PATHS.some((p) => path === p || path === `${p}/`) ||
+    ENGLISH_ONLY_PREFIXES.some((p) => path.startsWith(p) && path.length > p.length)
+  );
 }
 
 export function proxy(request: NextRequest) {
@@ -80,10 +89,11 @@ export function proxy(request: NextRequest) {
 
   // Any registered prefix (i18n/locales.ts) — already locale-prefixed.
   if (first && isSupportedPrefix(first)) {
-    // MM145: /sign-up is English only until MM146 translates it. A localized QR or
-    // campaign link permanently redirects to the English page with its query string
-    // (`?m=hoodie`, utm_*) intact; a page-level redirect could not see the query on a
-    // prerendered page. Translator deployments keep their own locale's view.
+    // MM145: /sign-up is English only until MM146 translates it (MM175: so are the
+    // /alternatives/ pages). A localized QR or campaign link permanently redirects to the
+    // English page with its query string (`?m=hoodie`, utm_*) intact; a page-level redirect
+    // could not see the query on a prerendered page. Translator deployments keep their own
+    // locale's view.
     if (!translatorHome && isEnglishOnlyPath(pathname.slice(first.length + 1))) {
       // A plain URL rather than nextUrl.clone(): NextURL re-applies the request's trailing
       // slash, and the English page is canonical without one.
