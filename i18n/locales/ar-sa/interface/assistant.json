@@ -379,6 +379,8 @@
         "trimStart": "بداية القص",
         "trimEnd": "نهاية القص",
         "stemFormat": "تنسيق الإخراج",
+        "vocalMode": "الوضع",
+        "stems": "المسارات",
         "upscaleScale": "معامل التكبير",
         "faceMode": "تأثير الوجه",
         "backgroundFill": "خلفية JPG",
@@ -488,7 +490,10 @@
         "vintage": "عتيق",
         "vocal": "صوتي",
         "white": "أبيض",
-        "black": "أسود"
+        "black": "أسود",
+        "remove": "إزالة الغناء",
+        "isolate": "عزل الغناء",
+        "split": "التقسيم إلى مسارات"
       }
     }
   }

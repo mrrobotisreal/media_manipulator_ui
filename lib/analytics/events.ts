@@ -647,6 +647,8 @@ export interface JobStartedProps {
   options_hash?: string;
   target_format?: string;
   source_format?: string;
+  /** MM201: a vocal remover stem split's count (2, 4 or 6). */
+  stems?: 2 | 4 | 6;
 }
 
 export interface JobCompletedProps {
@@ -657,6 +659,8 @@ export interface JobCompletedProps {
   output_format?: string;
   /** Accepted → processing wait on the shared GPU queue, when the API reports it. */
   queue_wait_ms?: number;
+  /** MM201: a stem split repeats the count it started with. */
+  stems?: 2 | 4 | 6;
 }
 
 export interface JobFailedProps {
@@ -664,6 +668,8 @@ export interface JobFailedProps {
   duration_ms?: number;
   reason?: string;
   stage?: string;
+  /** MM201: a stem split repeats the count it started with. */
+  stems?: 2 | 4 | 6;
 }
 
 export interface ResultPreviewedProps {

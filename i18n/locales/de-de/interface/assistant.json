@@ -351,6 +351,8 @@
         "trimStart": "Anfang kürzen",
         "trimEnd": "Ende kürzen",
         "stemFormat": "Ausgabeformat",
+        "vocalMode": "Modus",
+        "stems": "Anzahl der Stems",
         "upscaleScale": "Hochskalierungsfaktor",
         "faceMode": "Gesichtseffekt",
         "backgroundFill": "JPG-Hintergrund",
@@ -460,7 +462,10 @@
         "vintage": "Vintage",
         "vocal": "Gesang",
         "white": "Weiß",
-        "black": "Schwarz"
+        "black": "Schwarz",
+        "remove": "Gesang entfernen",
+        "isolate": "Gesang isolieren",
+        "split": "In Stems aufteilen"
       }
     }
   }

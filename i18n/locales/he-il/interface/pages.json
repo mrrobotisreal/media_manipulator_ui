@@ -2290,6 +2290,7 @@
         "ai_voice_cleanup": "ניקוי קול",
         "ai_isolate_vocals": "בידוד שירה",
         "ai_remove_vocals": "הסרת שירה",
+        "ai_split_stems": "פיצול לסטמים",
         "video_summary": "סיכום וידאו"
       },
       "deletesOn": "תימחק ב-{{date}}",

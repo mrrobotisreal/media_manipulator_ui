@@ -10,7 +10,7 @@ vi.mock('@/i18n/useLocalization', () => ({
   useLocalization: () => ({
     t: (key: string, opts?: Record<string, string | number>) => {
       const found = key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], en);
-      const archive = en.resultPanel.archive as Record<string, string>;
+      const archive = en.resultPanel.archive as unknown as Record<string, string>;
       const plural = opts?.count !== undefined ? archive[`${key.split('.').pop()}_${opts.count === 1 ? 'one' : 'other'}`] : undefined;
       const text = typeof plural === 'string' ? plural : typeof found === 'string' ? found : key;
       return text.replace(/\{\{(\w+)\}\}/g, (_, k: string) => String(opts?.[k] ?? ''));
@@ -76,6 +76,36 @@ describe('ArchiveViewer', () => {
     expect(await screen.findByTestId('archive-fallback')).toBeTruthy();
     expect(screen.getAllByText(/Too large to preview in the browser/).length).toBeGreaterThan(0);
     expect(fetchPreview).not.toHaveBeenCalled();
+  });
+
+  it('MM201: a stem split lists one player per stem, in the API order, with its own download', async () => {
+    const stems = zipSync({
+      'Song_other.mp3': strToU8('o'),
+      'Song_bass.mp3': strToU8('b'),
+      'Song_vocals.mp3': strToU8('v'),
+      'Song_drums.mp3': strToU8('d'),
+    });
+    fetchPreview.mockResolvedValue(new Blob([stems as BlobPart], { type: 'application/zip' }));
+    const d = describeResult({ job: { id: 'a5', resultFileName: 'Song_stems.zip' }, task: 'audio_converter' });
+    expect(d.kind).toBe('archive');
+    render(<ResultPanel descriptor={d} />);
+    const list = await screen.findByTestId('stem-list');
+    expect(list.textContent).toContain('4 stems');
+    const rows = await screen.findAllByTestId('stem-row');
+    expect(rows.map((r) => r.getAttribute('data-stem'))).toEqual(['vocals', 'drums', 'bass', 'other']);
+    expect(rows.map((r) => r.querySelector('p')!.textContent)).toEqual(['Vocals', 'Drums', 'Bass', 'Other']);
+    await waitFor(() => expect(list.querySelectorAll('audio').length).toBe(4));
+    expect(screen.getByRole('button', { name: 'Download Drums' })).toBeTruthy();
+    expect(screen.getByText(en.resultPanel.archive.stemsNote)).toBeTruthy();
+  });
+
+  it('MM201: a ZIP with any non-stem file keeps the ordinary archive list', async () => {
+    const mixed = zipSync({ 'Song_vocals.mp3': strToU8('v'), 'Song_drums.mp3': strToU8('d'), 'cover.png': strToU8('p') });
+    fetchPreview.mockResolvedValue(new Blob([mixed as BlobPart], { type: 'application/zip' }));
+    const d = describeResult({ job: { id: 'a6', resultFileName: 'Song_stems.zip' } });
+    render(<ResultPanel descriptor={d} />);
+    await screen.findByTestId('archive-viewer');
+    expect(screen.queryByTestId('stem-list')).toBeNull();
   });
 
   it('falls back for a non-archive', async () => {
