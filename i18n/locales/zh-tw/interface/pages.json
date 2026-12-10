@@ -2210,7 +2210,7 @@
     "pendingFrom": "從 {{date}} 起為 Premium",
     "proBadge": "最適合 Motion",
     "recommended": "建議",
-    "motionNote": "SVG 動畫編輯器 Motion 正在陸續推出。這裡列出它的額度，讓你了解每個方案包含什麼。"
+    "motionNote": "SVG 動畫編輯器 Motion 目前為測試版，開放給所有人使用。每個方案每天的 Motion 匯出次數列在上方表格中。"
   },
   "account": {
     "title": "你的帳號",
@@ -3024,6 +3024,7 @@
     "unmodified": "以未修改的形式使用。其原始碼可在上方連結取得。"
   },
   "motionPage": {
+    "beta": "測試版",
     "guide": {
       "summaryTitle": "{{brand}} 的運作方式",
       "whatItIsTitle": "它是什麼",
