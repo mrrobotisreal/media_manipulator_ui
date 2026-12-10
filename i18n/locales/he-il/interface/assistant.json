@@ -327,6 +327,7 @@
         "stemFormat": "פורמט פלט",
         "upscaleScale": "פקטור הגדלה",
         "faceMode": "אפקט פנים",
+        "backgroundFill": "רקע JPG",
         "textDetect": "מה להסתיר",
         "textRedaction": "סגנון השחרה",
         "startTime": "התחלה",
@@ -431,7 +432,9 @@
         "treble_boost": "הגברת טרבל",
         "video": "וידאו",
         "vintage": "וינטג׳",
-        "vocal": "ווקאלי"
+        "vocal": "ווקאלי",
+        "white": "לבן",
+        "black": "שחור"
       }
     }
   }
