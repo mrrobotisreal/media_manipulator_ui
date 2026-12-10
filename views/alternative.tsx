@@ -3,9 +3,10 @@
 // A React Server Component, ISR like /pricing: our limits and prices are filled from
 // GET /api/tiers at build/revalidate time (lib/alternatives/live.ts), so the prerendered
 // HTML carries the real numbers and no literal. English only, no ads, no embedded tool:
-// the one primary action opens the tool page. The only motion is the hero's status board
-// (two lamps, CSS keyframes in app/globals.css), which runs whatever prefers-reduced-motion
-// says (the root carries .mm-motion-always).
+// the one primary action opens the tool page, and a `tools` block (MM187) links the other tool
+// pages a comparison talks about. The only motion is the hero's status board (its lamps, CSS
+// keyframes in app/globals.css), which runs whatever prefers-reduced-motion says (the root
+// carries .mm-motion-always).
 
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -109,7 +110,7 @@ function StatusBoard({ page, ctx, numbering }: { page: AlternativePage; ctx: Liv
                 <span
                   className={cn(
                     'num text-xs uppercase tracking-[0.08em]',
-                    row.state === 'open' ? 'text-data' : 'text-muted-foreground',
+                    row.state === 'open' ? 'text-data' : row.state === 'limited' ? 'text-premium' : 'text-muted-foreground',
                   )}
                 >
                   {row.value}
@@ -209,6 +210,31 @@ function Block({
       </div>
     );
   }
+  if (block.kind === 'tools') {
+    return (
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2" data-testid="alt-tools">
+        {block.items.map((item) => (
+          <li key={item.toolSlug} className="flex flex-col gap-1.5 rounded-lg border border-edge bg-surface-2/40 p-4">
+            <Link
+              href={`/tools/${item.toolSlug}`}
+              data-track="alt.tool:open"
+              data-track-value={item.toolSlug.slice(0, 32)}
+              className={cn(LINK, 'group inline-flex w-fit items-center gap-1.5 font-semibold')}
+            >
+              {item.label}
+              <ArrowRight
+                aria-hidden="true"
+                className="size-3.5 transition-transform duration-[var(--dur-base)] ease-[var(--ease-instrument)] group-hover:translate-x-0.5"
+              />
+            </Link>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <Text para={item.body} ctx={ctx} numbering={numbering} />
+            </p>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ol className="mt-6 grid gap-4 md:grid-cols-3">
       {block.steps.map((step, i) => (
@@ -264,6 +290,7 @@ export function AlternativeView({ page, ctx }: { page: AlternativePage; ctx: Liv
     if (b?.kind === 'terms') allParas.push(...b.items.map((i) => i.body));
     if (b?.kind === 'comparison') allParas.push(...b.rows.flatMap((r) => [r.them, r.us]));
     if (b?.kind === 'steps') allParas.push(...b.steps.map((s) => s.body));
+    if (b?.kind === 'tools') allParas.push(...b.items.map((i) => i.body));
   }
   allParas.push(...page.faq.map((f) => f.answer));
   const numbering = sourceNumbering(page, allParas);
