@@ -96,7 +96,7 @@
       "title": "Ferramentas de imagem com IA",
       "tooltipIntro": "Por tarefa é executada uma operação de IA, no nosso servidor GPU local. A cadeia normal do ImageMagick é ignorada nessa tarefa.",
       "tooltipFacePrivacy": "<strong>Privacidade de rostos</strong>: deteta e oculta rostos (desfocagem, pixelização ou caixa preta).",
-      "tooltipRemoveBackground": "<strong>Remover fundo</strong>: produz um PNG transparente através de rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Remover fundo</strong>: recorta o motivo através de rembg + BiRefNet/ISNet/U2Net, como PNG ou WebP transparente, ou como JPG sobre branco ou preto.",
       "tooltipAiUpscale": "<strong>Ampliação por IA</strong>: Real-ESRGAN ncnn Vulkan 2x ou 4x.",
       "tooltipRedactText": "<strong>Censurar texto / dados pessoais</strong>: censura baseada em OCR.",
       "tooltipRemoveObject": "<strong>Remover objeto</strong>: desenhe retângulos sobre objetos indesejados; o preenchimento LaMa reconstrói a área por trás deles.",
@@ -149,7 +149,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "A saída é sempre PNG, para preservar a transparência."
+        "formatNote": "O PNG e o WebP mantêm o fundo transparente. O JPG não tem transparência, por isso escolha branco ou preto para ele por baixo do formato.",
+        "jpgWarning": "O JPG não tem transparência: o fundo removido passa a ser a cor que escolher aqui.",
+        "fillLabel": "Cor de fundo do JPG",
+        "fill": {
+          "white": "Branco",
+          "black": "Preto"
+        }
       },
       "upscale": {
         "scaleLabel": "Escala",
