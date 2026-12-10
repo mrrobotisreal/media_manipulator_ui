@@ -5013,14 +5013,15 @@ const viToolPages = {
     'compress-image': {
       name: 'Nén ảnh',
       h1: 'Nén ảnh trực tuyến miễn phí',
-      tagline: 'Giảm dung lượng tệp JPG, PNG và WebP để trang web nhanh hơn, tải lên nhẹ hơn và chia sẻ dễ hơn.',
+      tagline: 'Thu nhỏ tệp JPG, PNG và WebP theo chất lượng, hoặc đến một dung lượng tính bằng KB do bạn đặt, cho trang web nhanh hơn và biểu mẫu tải lên có giới hạn.',
       metaTitle: 'Nén ảnh trực tuyến miễn phí | Media Manipulator',
       metaDescription: 'Công cụ nén ảnh trực tuyến miễn phí. Giảm dung lượng tệp JPG, PNG và WebP mà vẫn giữ chất lượng tốt. Không cần đăng ký. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Nén ảnh trực tuyến miễn phí',
       ogDescription: 'Giảm dung lượng tệp JPG, PNG và WebP mà vẫn giữ chất lượng tốt. Miễn phí, nhanh, không cần đăng ký.',
-      intro: 'Nén ảnh nghĩa là mã hóa lại ảnh để cùng một hình ảnh chiếm ít byte hơn. Trang này mở bộ chuyển đổi ảnh với trường chất lượng đã đặt sẵn ở 80 và định dạng đầu ra khớp với tệp bạn tải lên, nên JPG vẫn là JPG và WebP vẫn là WebP. Trên máy chủ của chúng tôi, tác vụ chỉ là một lệnh ImageMagick: tệp được tự động xoay đúng hướng theo cờ xoay EXIF, rồi được ghi ra với -quality 80, hoặc bất kỳ số nào từ 1 đến 100 mà bạn nhập. Với JPG và WebP, chính con số đó quyết định dung lượng tệp. Với PNG, nó bị bỏ qua vì PNG không mất dữ liệu, nên cách thực sự để thu nhỏ một ảnh chụp dạng PNG là chuyển đầu ra sang JPG hoặc WebP.',
+      intro: 'Nén ảnh nghĩa là mã hóa lại ảnh để cùng một hình ảnh chiếm ít byte hơn. Trang này mở bộ chuyển đổi ảnh với trường chất lượng đã đặt sẵn ở 80 và định dạng đầu ra khớp với tệp bạn tải lên, nên JPG vẫn là JPG và WebP vẫn là WebP. Trên máy chủ của chúng tôi, tác vụ chỉ là một lệnh ImageMagick: tệp được tự động xoay đúng hướng theo cờ xoay EXIF, rồi được ghi ra với -quality 80, hoặc bất kỳ số nào từ 1 đến 100 mà bạn nhập. Với JPG và WebP, chính con số đó quyết định dung lượng tệp. Với PNG, nó bị bỏ qua vì PNG không mất dữ liệu, nên cách thực sự để thu nhỏ một ảnh chụp dạng PNG là chuyển đầu ra sang JPG hoặc WebP. Khi một biểu mẫu hay cổng thông tin đặt giới hạn cứng, hãy nhập nó vào ô dung lượng mục tiêu: với JPG hoặc WebP, máy chủ thử các mức chất lượng cho đến khi tệp vừa, và chỉ thu nhỏ kích thước điểm ảnh nếu ngay cả mức chất lượng thấp nhất vẫn quá lớn.',
       whatItDoes: [
         'Mã hóa lại đầu ra JPG và WebP ở chất lượng bạn chọn; biểu mẫu bắt đầu ở mức 80.',
+        'Cũng nén JPG hoặc WebP đến dung lượng mục tiêu bằng KB: máy chủ tìm chất lượng từ 92 xuống 20, rồi thu nhỏ kích thước nếu cần, tối đa bảy lần mã hóa, và không bao giờ trả về tệp lớn hơn mục tiêu.',
         'Giữ định dạng đầu vào trừ khi bạn thay đổi; chuyển ảnh chụp dạng PNG sang WebP hoặc JPG mới là cách tiết kiệm nhiều dung lượng cho PNG.',
         'Có thể giảm kích thước pixel trong cùng một lượt: chiều rộng hoặc chiều cao nhập vào các trường đổi kích thước được áp dụng trước thiết lập chất lượng, nên hai mức tiết kiệm cộng dồn với nhau.',
         'Sao chép lại các thẻ EXIF, IPTC và XMP gốc vào tệp đã nén trừ khi bạn đặt chế độ siêu dữ liệu là loại bỏ.',
@@ -5032,8 +5033,8 @@ const viToolPages = {
           description: 'Bất kỳ tệp nào trong giới hạn mỗi tệp của gói bạn, mặc định 200 MB với khách.',
         },
         {
-          title: 'Chọn mức chất lượng',
-          description: 'Mặc định đặt sẵn 80. Từ 60 đến 75 nén mạnh hơn; từ 90 trở lên giữ lại gần như mọi thứ.',
+          title: 'Chọn mức chất lượng hoặc dung lượng',
+          description: 'Mặc định đặt sẵn 80. Từ 60 đến 75 nén mạnh hơn; hoặc nhập dung lượng bằng KB, hoặc chọn 50 KB, 100 KB, 200 KB hay 1 MB.',
         },
         {
           title: 'ImageMagick mã hóa lại',
@@ -5050,6 +5051,8 @@ const viToolPages = {
         'Đầu ra PNG không bao giờ nhận đối số -quality, nên hạ con số với tác vụ PNG sang PNG chẳng thay đổi gì. Bộ chuyển đổi không chạy pngquant hay bất kỳ bước giảm bảng màu nào; để PNG nhỏ hơn, bạn phải đổi định dạng.',
         'Trong chế độ siêu dữ liệu mặc định, máy chủ chạy exiftool -TagsFromFile <original> -all:all -unsafe trên kết quả, nên các thẻ máy ảnh, ống kính, ngày chụp và GPS vẫn còn sau khi nén. Chọn chế độ loại bỏ thì máy chủ chạy exiftool -all= trên đầu ra.',
         'Nếu bạn đặt đổi kích thước, bước này diễn ra trước khi áp dụng chất lượng. Chỉ có chiều rộng thì giữ tỷ lệ khung hình; có cả chiều rộng và chiều cao thì ép đúng khung đó ngay cả khi tỷ lệ khác.',
+        'Dung lượng mục tiêu chạy cùng một lệnh nhiều lần với các thiết lập khác nhau: trước là chất lượng 92, rồi chất lượng 20; nếu 20 vừa, một phép tìm kiếm nhị phân giữa hai mức tìm ra chất lượng cao nhất còn vừa, còn nếu không, kích thước được thu nhỏ bằng -resize ở chất lượng 20 cho đến khi một kích thước vừa. Tối đa bảy lần mã hóa, và bản tốt nhất dưới mục tiêu (kích thước lớn nhất, rồi chất lượng cao nhất) được giữ lại.',
+        'Dung lượng mục tiêu tính theo hệ thập phân: 100 KB là 100.000 byte, cũng dưới giới hạn của biểu mẫu hiểu là 102.400. Chỉ JPG và WebP nhận mục tiêu; đầu ra PNG bị từ chối kèm ghi chú chọn JPG hoặc WebP, vì PNG không mất dữ liệu không có chất lượng để đánh đổi.',
         'Bộ lọc, tông màu và chữ phủ cũng có trong cùng biểu mẫu: bộ lọc được áp dụng ngay sau khi đổi kích thước, còn tông màu và chữ phủ được thêm sau cùng, sau thiết lập chất lượng.',
       ],
       whyItMatters: [
@@ -5068,7 +5071,7 @@ const viToolPages = {
         },
         {
           title: 'Cổng nộp hồ sơ',
-          description: 'Đáp ứng giới hạn 2 MB cho ảnh chân dung hoặc ảnh giấy tờ mà không thấy giảm chất lượng.',
+          description: 'Đáp ứng giới hạn 50 KB, 100 KB hoặc 2 MB cho ảnh chân dung hoặc ảnh giấy tờ bằng cách nhập nó làm dung lượng mục tiêu.',
         },
         {
           title: 'Bản sao làm việc',
@@ -5088,6 +5091,7 @@ const viToolPages = {
       whenNotToUse: 'Đừng dùng nén có mất dữ liệu cho ảnh bạn vẫn định chỉnh sửa nhiều, cho tệp PNG mà bạn cần giữ độ trong suốt ở dạng PNG (chuyển sang JPG sẽ làm phẳng kênh alpha), hoặc cho ảnh chụp màn hình chứa chữ nhỏ, nơi chất lượng thấp hơn 85 nhiều khiến chữ bị nhòe. Nếu tệp lớn chỉ vì kích thước pixel, công cụ đổi kích thước ảnh là bước đầu tiên tốt hơn; nếu mục tiêu của bạn là quyền riêng tư chứ không phải dung lượng, công cụ xóa EXIF loại bỏ các thẻ mà không động đến pixel. Và một ảnh JPG đã được lưu ở chất lượng 70 sẽ không nhỏ đi bao nhiêu ở mức 80; mỗi lần lưu lại chỉ thêm mất mát mà không đem lại lợi ích tương xứng.',
       whyMediaManipulator: [
         'Lệnh thực sự được chạy được ghi rõ trên trang này, kể cả việc PNG bỏ qua con số chất lượng, nên bạn không phải đoán vì sao một tệp không nhỏ đi.',
+        'Dung lượng mục tiêu bằng KB là mức trần, không phải phỏng đoán: máy chủ chỉ giữ kết quả bằng hoặc dưới mức đó, và chặn trước khi tải lên một tệp vốn đã đủ nhỏ.',
         'Các tùy chọn chất lượng, đổi kích thước, định dạng và siêu dữ liệu nằm trong một biểu mẫu và một lần tải lên, và không có hình mờ nào được thêm vào.',
         'Không cần cài đặt gì và không cần tài khoản với công cụ tiêu chuẩn. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ],
@@ -5114,8 +5118,8 @@ const viToolPages = {
           answer: 'Không, trừ khi bạn nhập chiều rộng hoặc chiều cao. Khi cả hai trường để trống, kích thước pixel không đổi và chỉ cách mã hóa thay đổi.',
         },
         {
-          question: 'Tôi có thể nén nhiều ảnh cùng lúc không?',
-          answer: 'Mỗi lần tải lên là một lượt xử lý với một tệp đầu ra. Hãy chạy công cụ một lần cho mỗi ảnh; mỗi lượt được tính là một tác vụ thường trong hạn mức hằng ngày.',
+          question: 'Làm sao nén ảnh xuống 100 KB hoặc 50 KB?',
+          answer: 'Nhập dung lượng vào ô dung lượng mục tiêu, hoặc chọn nút 50 KB, 100 KB, 200 KB hay 1 MB, và giữ đầu ra là JPG hoặc WebP. Máy chủ thử các mức chất lượng trước rồi đến kích thước nhỏ hơn, tối đa bảy lần, và trả về ảnh tốt nhất bằng hoặc dưới dung lượng đó. Tệp đã nhỏ hơn sẽ bị chặn trước khi tải lên. Mỗi ảnh là một tác vụ.',
         },
         {
           question: 'WebP có luôn nhỏ hơn JPG ở cùng chất lượng không?',
@@ -5156,7 +5160,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Nén ảnh',
-        description: 'Tải ảnh lên và hạ thanh trượt chất lượng để thu nhỏ tệp. Định dạng đầu ra mặc định giữ nguyên, hoặc chuyển sang WebP để có dung lượng nhỏ nhất. Chất lượng khoảng 75–85 là mức cân bằng tốt.',
+        description: 'Tải ảnh lên và hạ mức chất lượng để thu nhỏ tệp, hoặc nhập dung lượng mục tiêu bằng KB (hay chọn 50 KB, 100 KB, 200 KB hoặc 1 MB) cho JPG hoặc WebP. Chuyển sang WebP để có dung lượng nhỏ nhất; chất lượng khoảng 75–85 là cân bằng tốt.',
       },
     },
     'image-resizer': {
@@ -5758,17 +5762,18 @@ const viToolPages = {
     'compress-video': {
       name: 'Nén video',
       h1: 'Nén video trực tuyến mà không làm hỏng chất lượng',
-      tagline: 'Giảm dung lượng tệp MP4, WebM, MOV, MKV và AVI cho web, email, mạng xã hội và tải lên đám mây.',
+      tagline: 'Thu nhỏ tệp MP4, WebM, MOV, MKV và AVI theo chất lượng, hoặc đến một dung lượng tính bằng MB do bạn đặt cho Discord, WhatsApp, email và web.',
       metaTitle: 'Nén video trực tuyến (miễn phí) | Media Manipulator',
       metaDescription: 'Công cụ nén video trực tuyến miễn phí. Giảm dung lượng tệp MP4, WebM, MOV, MKV và AVI mà vẫn giữ chất lượng tốt. Không cần đăng ký. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Nén video trực tuyến mà không làm hỏng chất lượng',
       ogDescription: 'Thu nhỏ tệp video MP4, WebM, MOV và AVI cho web mà vẫn giữ chất lượng xem tốt.',
-      intro: 'Một tệp video lớn là do bitrate của nó: số bit mà bộ mã hóa dùng cho mỗi giây cảnh quay. Điện thoại và phần mềm quay màn hình dùng bit rất hào phóng, vì vậy một clip 1080p ngắn có thể nặng hàng chục hoặc hàng trăm megabyte. Trang này mở một trình nén với ba tùy chọn thay vì trình chuyển đổi đầy đủ: mức nén, định dạng chứa đầu ra, cùng độ phân giải và codec tùy chọn. Trên máy chủ của chúng tôi, tác vụ là một lệnh FFmpeg duy nhất: mã hóa lại hình ảnh ở mức chất lượng không đổi (CRF) tương ứng với mức nén, mã hóa lại âm thanh thành AAC hoặc Opus, và ghi kết quả với chỉ mục ở đầu tệp để video bắt đầu phát trước khi tải xong hoàn toàn.',
+      intro: 'Một tệp video lớn là do bitrate của nó: số bit mà bộ mã hóa dùng cho mỗi giây cảnh quay. Điện thoại và phần mềm quay màn hình dùng bit rất hào phóng, vì vậy một clip 1080p ngắn có thể nặng hàng chục hoặc hàng trăm megabyte. Trang này mở một trình nén gọn nhẹ thay cho trình chuyển đổi đầy đủ, với hai cách yêu cầu. Theo chất lượng, bạn chọn mức nén và FFmpeg mã hóa lại hình ảnh với thiết lập chất lượng cố định (CRF), nên dung lượng phụ thuộc vào nội dung. Theo dung lượng mục tiêu, bạn nhập mức tối đa tệp được phép nặng, hoặc chọn nút Discord, WhatsApp hay Email, và FFmpeg mã hóa hai lượt với bitrate tính từ độ dài video để kết quả bằng hoặc dưới con số đó. Cả hai cách đều mã hóa lại âm thanh sang AAC hoặc Opus và ghi tệp MP4 với chỉ mục ở đầu, để video bắt đầu phát trước khi tải xong.',
       whatItDoes: [
         'Mã hóa lại video ở một mức chất lượng cố định thay vì bitrate cố định: Tệp nhỏ nhất là CRF 31, Cân bằng là CRF 26 và Chất lượng cao là CRF 22.',
         'Xuất ra MP4 (mặc định H.264, hoặc H.265/HEVC khi bạn chọn) hoặc WebM (VP9 với âm thanh Opus).',
         'Có thể thu nhỏ hình ảnh xuống 1080p, 720p hoặc 480p ngay trong cùng một lượt mà vẫn giữ tỷ lệ khung hình.',
         'Có thể bỏ hẳn track âm thanh để có tệp nhỏ nhất có thể.',
+        'Cũng nén đến một dung lượng mục tiêu: nhập dung lượng bằng MB hoặc chọn một mức có sẵn, và lần mã hóa hai lượt sẽ bằng hoặc dưới mức đó, hạ độ phân giải xuống 1080p, 720p hoặc 480p khi dung lượng quá nhỏ so với bản gốc. Kết quả không bao giờ lớn hơn mục tiêu.',
         'Chấp nhận tệp tải lên MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG và MPG; trang chuyển đổi đầy đủ xử lý ProRes và các định dạng dựng phim khác.',
       ],
       flowSteps: [
@@ -5777,8 +5782,8 @@ const viToolPages = {
           description: 'Trình duyệt đưa tệp thẳng vào kho lưu trữ của chúng tôi, rồi yêu cầu API bắt đầu tác vụ.',
         },
         {
-          title: 'Chọn mức nén',
-          description: 'Cân bằng được chọn sẵn. Tệp nhỏ nhất đánh đổi chi tiết nhìn thấy được để lấy kích thước; Chất lượng cao giữ lại nhiều chi tiết hơn.',
+          title: 'Chọn chất lượng hoặc dung lượng mục tiêu',
+          description: 'Cân bằng được chọn sẵn. Với giới hạn cứng, chuyển sang Dung lượng mục tiêu và nhập số MB hoặc chọn Discord, WhatsApp hay Email.',
         },
         {
           title: 'Tùy chọn đổi định dạng, độ phân giải hoặc codec',
@@ -5786,7 +5791,7 @@ const viToolPages = {
         },
         {
           title: 'FFmpeg mã hóa lại',
-          description: 'libx264, libx265 hoặc libvpx-vp9 với CRF theo mức bạn chọn, cùng âm thanh AAC hoặc Opus và faststart cho MP4.',
+          description: 'libx264, libx265 hoặc libvpx-vp9 với CRF theo mức bạn chọn, hoặc hai lượt với bitrate tính sẵn cho một mục tiêu, cùng âm thanh AAC hoặc Opus.',
         },
         {
           title: 'Tải xuống tệp nhỏ hơn',
@@ -5800,6 +5805,9 @@ const viToolPages = {
         'Lựa chọn độ phân giải trở thành scale=-1:1080, scale=-1:720 hoặc scale=-1:480: chiều cao cố định, chiều rộng được tính từ tỷ lệ khung hình của nguồn. Chiều cao được áp dụng đúng như đã chọn, nên chọn 1080p cho nguồn 720p sẽ phóng to video và làm tệp lớn hơn chứ không nhỏ đi; hãy chọn chiều cao bằng hoặc thấp hơn nguồn.',
         'Tùy chọn bỏ track âm thanh thêm -an. Nếu không, âm thanh được mã hóa lại bằng bộ mã hóa AAC gốc của FFmpeg ở bitrate mặc định (không truyền -b:a; với stereo thường khoảng 128 kbps), chỉ chiếm một phần nhỏ của tệp ở mọi mức nén.',
         'Việc nén dựa trên CRF, nên kích thước đầu ra phụ thuộc vào nội dung: slide tĩnh nén được mạnh hơn nhiều so với cảnh pháo giấy hay mặt nước. Máy chủ kiểm tra CRF nằm trong khoảng 0 đến 51 và mức nén là một trong ba tên hợp lệ trước khi bắt đầu mã hóa.',
+        'Dung lượng mục tiêu là mã hóa hai lượt. Lượt 1 phân tích video khi tắt âm thanh và ghi một tệp thống kê; lượt 2 mã hóa ở bitrate trung bình đã tính (-b:v với -pass 2 cho libx264 và libvpx-vp9, x265-params pass=2 cho libx265). Ngân sách là mục tiêu trừ 4% cho độ lệch của bộ điều khiển bitrate và phần phụ của container, rồi trừ âm thanh, vốn giảm từ 128 xuống 32 kbps khi mục tiêu nhỏ lại. Không thể kết hợp dung lượng mục tiêu với CRF hay bitrate.',
+        'Bộ lập kế hoạch tính xem mỗi điểm ảnh của mỗi khung hình sẽ nhận bao nhiêu bit, và hạ cạnh ngắn xuống 1080, 720 hoặc 480 khi quá ít (0,05 bit mỗi điểm ảnh cho H.264, 0,035 cho H.265 và VP9); nó không bao giờ phóng to. Nếu tệp đã mã hóa vẫn vượt mục tiêu, nó chạy thêm một lần với bitrate giảm theo phần vượt; nếu vẫn vượt, tệp bị xóa và tác vụ thất bại, và tác vụ thất bại trả lại lượt thao tác trong ngày của nó.',
+        'Trước khi mã hóa, máy chủ kiểm tra tệp tải lên. Khi mục tiêu thấp hơn mức độ dài video cho phép (ít nhất 100 kbps cho hình ảnh cộng âm thanh nhỏ nhất và phần phụ của container), yêu cầu bị từ chối ngay cùng dung lượng nhỏ nhất có thể dùng, để bạn tăng mục tiêu hoặc cắt bớt video.',
         'Tệp tải lên cũng được đưa vào hàng đợi phân tích nội dung tự động mà mọi lượt chuyển đổi tiêu chuẩn đều trải qua: các khung hình được lấy mẫu và mô tả bằng một mô hình thị giác cục bộ, và âm thanh được chép lời trên phần cứng của chính chúng tôi. Kết quả phân tích được lưu cùng tác vụ, không được chia sẻ.',
       ],
       whyItMatters: [
@@ -5810,7 +5818,7 @@ const viToolPages = {
       useCases: [
         {
           title: 'Email và chat',
-          description: 'Đưa một đoạn quay điện thoại dài 1 phút xuống dưới giới hạn 25 MB hoặc 100 MB mà không cần gửi liên kết chia sẻ riêng.',
+          description: 'Đưa một đoạn quay điện thoại dài 1 phút xuống dưới giới hạn 20, 25 hoặc 64 MB bằng nút tương ứng, không cần gửi liên kết chia sẻ riêng.',
         },
         {
           title: 'Video nổi bật và vòng lặp nền cho trang web',
@@ -5836,8 +5844,26 @@ const viToolPages = {
         },
       ],
       whenNotToUse: 'Đừng nén một tệp mà bạn vẫn định chỉnh sửa hoặc chỉnh màu; mỗi lần mã hóa lại đều mất chi tiết, và trình dựng phim cần bản gốc hoặc một bản trung gian ProRes từ trình chuyển đổi đầy đủ. Đừng dùng công cụ này để làm clip phát được trên một thiết bị cụ thể nếu vấn đề nằm ở định dạng chứa chứ không phải kích thước; trình chuyển đổi video đổi định dạng mà không giảm chất lượng. Nếu mục tiêu duy nhất của bạn là cắt ra một đoạn, công cụ cắt video sao chép các luồng mà không mã hóa lại, vừa nhanh hơn vừa không mất dữ liệu. Và nếu tệp lớn vì nó dài, nén sẽ giúp ít hơn bạn mong đợi; một bản ghi 20 phút ở CRF 26 vẫn là một bản ghi 20 phút.',
+      sizePresets: [
+        {
+          id: 'discord',
+          heading: 'Nén video cho Discord (20 MB)',
+          body: 'Tài liệu dành cho nhà phát triển của Discord đặt giới hạn tải lên mặc định là 20 MiB cho mọi người dùng, nên nút Discord nhắm 20 MB, thấp hơn một chút. Một clip 1080p dài một phút ở dung lượng này ra 720p với khoảng 2,4 Mbps cho hình ảnh, xem trong cửa sổ chat vẫn rõ. Nếu tài khoản hay máy chủ của bạn cho phép nhiều hơn, hãy nhập con số đó.',
+        },
+        {
+          id: 'whatsapp',
+          heading: 'Nén video cho WhatsApp (64 MB)',
+          body: 'Trung tâm trợ giúp của WhatsApp nêu 64 MB là giới hạn video mặc định với kết nối chậm và 100 MB với kết nối nhanh, nên nút WhatsApp dùng 64 MB, giới hạn mà mọi người gửi đều đáp ứng. Một clip 1080p dài ba phút vừa ở 720p, và tệp đã vừa sẵn cho WhatsApp ít lý do hơn để thu nhỏ lại trên đường gửi.',
+        },
+        {
+          id: 'email',
+          heading: 'Nén video để gửi email (25 MB)',
+          body: 'Gmail cho phép 25 MB tệp đính kèm với tài khoản cá nhân và biến mọi thứ lớn hơn thành liên kết Google Drive. Các dịch vụ thư khác có giới hạn riêng; hãy nhập giới hạn của họ nếu thấp hơn. Nút Email nhắm 25 MB, chứa được khoảng hai phút video điện thoại 1080p ở 720p. Nếu thư có tệp đính kèm khác, hãy nhập dung lượng nhỏ hơn để chừa chỗ cho chúng.',
+        },
+      ],
       whyMediaManipulator: [
         'Giá trị CRF của từng mức được ghi rõ trên trang này, nên bạn có thể đoán trước mức Tệp nhỏ nhất sẽ ảnh hưởng thế nào đến cảnh quay nhiều chi tiết mà không cần chờ kết quả.',
+        'Dung lượng mục tiêu là một lời hứa, không phải ước tính: kết quả không bao giờ lớn hơn con số bạn đặt, và dung lượng mà video không thể đạt bị từ chối trước khi bạn phải chờ, kèm mức nhỏ nhất có thể dùng.',
         'H.265 trong MP4 được gắn thẻ hvc1 mà trình phát của Apple yêu cầu, điều nhiều trình nén trực tuyến bỏ quên.',
         'Việc mã hóa chạy trên máy chủ của chính chúng tôi bằng FFmpeg; không có gì được giao cho dịch vụ xử lý bên ngoài, và không có hình mờ nào được thêm vào.',
         'Mỗi lần nén được tính là một tác vụ thường trong hạn mức hằng ngày: mặc định 5 lượt mỗi ngày khi không có tài khoản, 30 lượt với tài khoản miễn phí. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
@@ -5854,23 +5880,27 @@ const viToolPages = {
         },
         {
           question: 'Tệp sẽ nhỏ đi bao nhiêu?',
-          answer: 'Điều đó phụ thuộc vào bitrate của nguồn và nội dung. Một clip điện thoại ở 12 Mbps còn nhiều dư địa và giảm mạnh ở CRF 26; một tệp đã được mã hóa ở bitrate vừa phải thì giảm ít, vì CRF chỉ dùng đúng lượng bit mà hình ảnh cần. Hạ xuống 720p và bỏ âm thanh luôn có ích.',
+          answer: 'Điều đó phụ thuộc vào bitrate của nguồn và nội dung. Một clip điện thoại ở 12 Mbps còn nhiều dư địa và giảm mạnh ở CRF 26; một tệp đã được mã hóa ở bitrate vừa phải thì giảm ít, vì CRF chỉ dùng đúng lượng bit mà hình ảnh cần. Hạ xuống 720p và bỏ âm thanh luôn có ích. Nếu bạn cần một con số cụ thể, hãy dùng Dung lượng mục tiêu và kết quả sẽ bằng hoặc dưới con số đó.',
         },
         {
-          question: 'Trình nén có thêm hình mờ hoặc thay đổi tốc độ khung hình không?',
-          answer: 'Không. Tốc độ khung hình, thời lượng và tỷ lệ khung hình được giữ nguyên, và không có gì được vẽ lên hình. Chỉ codec, CRF, chiều cao tùy chọn và việc bỏ âm thanh tùy chọn là thay đổi.',
+          question: 'Làm sao nén video cho Discord?',
+          answer: 'Chuyển trình nén sang Dung lượng mục tiêu và chọn nút Discord, nhắm 20 MB, ngay dưới giới hạn tải lên mặc định của Discord cho mọi người. Máy chủ mã hóa hai lượt để tệp bằng hoặc dưới dung lượng đó, giữ nguyên tốc độ khung hình, và chỉ hạ độ phân giải khi clip quá dài so với dung lượng đó ở độ phân giải gốc.',
+        },
+        {
+          question: 'Video lớn nhất tôi có thể gửi qua WhatsApp là bao nhiêu?',
+          answer: 'Trung tâm trợ giúp của WhatsApp nêu 64 MB ở 480p với kết nối chậm và 100 MB ở 720p với kết nối nhanh. Nút WhatsApp dùng 64 MB, nên video gửi được trong cả hai trường hợp. Gửi một tệp đã vừa sẵn giúp WhatsApp ít lý do hơn để thu nhỏ lại trên đường gửi.',
+        },
+        {
+          question: 'Làm sao để video đủ nhỏ để gửi email?',
+          answer: 'Chọn nút Email (25 MB, giới hạn đính kèm của Gmail cho tài khoản cá nhân) hoặc nhập giới hạn của nhà cung cấp bạn dùng bằng MB. Tệp vượt giới hạn sẽ được gửi dưới dạng liên kết đám mây thay vì tệp đính kèm; một video điện thoại 1080p dài hai phút vừa 25 MB sau khi hạ xuống 720p.',
+        },
+        {
+          question: 'Vì sao nó báo dung lượng nhỏ nhất có thể là khoảng N MB?',
+          answer: 'Mỗi giây video cần một lượng bit tối thiểu để hiển thị thứ gì đó xem được, nên video dài không thể vừa một mục tiêu quá nhỏ. Máy chủ kiểm tra điều này trước khi mã hóa và cho bạn biết dung lượng nhỏ nhất có thể dùng. Hãy tăng mục tiêu lên mức đó, hoặc cắt bớt video trước: một nửa độ dài cần khoảng một nửa dung lượng.',
         },
         {
           question: 'Nén video có miễn phí không, và giới hạn là gì?',
           answer: 'Mặc định, khách có 5 tác vụ thường mỗi ngày với tệp tối đa 200 MB và 5 phút video, đầu ra tối đa 1080p; tài khoản miễn phí nâng lên 30 lượt mỗi ngày, 1 GB và 20 phút. Lượt nén thất bại được hoàn lại. Các con số hiện hành có trên trang giá.',
-        },
-        {
-          question: 'Vì sao đầu ra không nhỏ hơn bản gốc?',
-          answer: 'Nguồn có lẽ đã được nén hiệu quả từ trước, hoặc có bitrate thấp so với độ phân giải. CRF không thể xuống dưới mức hình ảnh cần nếu không chọn mức nén thấp hơn. Hãy thử Tệp nhỏ nhất, hoặc hạ độ phân giải, hoặc chuyển sang H.265.',
-        },
-        {
-          question: 'Tôi có thể nén video không có âm thanh, hoặc giữ nguyên âm thanh gốc không?',
-          answer: 'Nguồn không có tiếng vẫn sẽ không có tiếng. Âm thanh trong track được giữ lại luôn được trang này mã hóa lại thành AAC (MP4) hoặc Opus (WebM); trình chuyển đổi video đầy đủ là nơi bạn đặt bitrate âm thanh cụ thể.',
         },
       ],
       related: [
@@ -5907,7 +5937,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Nén video',
-        description: 'Tải video lên và chọn một thiết lập chất lượng nhỏ hơn hoặc bitrate thấp hơn. Giữ nguyên codec để có kết quả nhanh nhất, hoặc chuyển sang WebM/H.265 để có tệp nhỏ hơn trên thiết bị hiện đại. Giữ nguyên độ phân giải cho kết quả trông tự nhiên nhất.',
+        description: 'Tải video lên, rồi nén theo chất lượng (một mức) hoặc đến dung lượng mục tiêu bằng MB, do bạn nhập hoặc đặt bằng nút Discord, WhatsApp hay Email. Giữ H.264 để phát được rộng rãi nhất, hoặc chuyển sang WebM/H.265 để có tệp nhỏ hơn trên thiết bị hiện đại.',
       },
     },
     'video-trimmer': {
