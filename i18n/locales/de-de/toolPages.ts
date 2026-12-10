@@ -16683,6 +16683,156 @@ const deToolPages = {
         },
       ],
     },
+    // MM203: the recorder page (model-written by Opus 5.5; native review pending).
+    recorder: {
+      "name": "Bildschirm-, Kamera- und Audiorecorder",
+      "h1": "Bildschirm, Kamera oder Mikrofon im Browser aufnehmen",
+      "tagline": "Nehmen Sie einen Bildschirm, ein Fenster oder einen Tab, Ihre Webcam oder nur Ihre Stimme auf, spielen Sie das Ergebnis ab und springen Sie darin, dann laden Sie es herunter oder senden es direkt an Darkroom, den Trimmer, den Kompressor oder eine Transkription.",
+      "metaTitle": "Bildschirm online aufnehmen, Webcam- und Sprachrecorder | Media Manipulator",
+      "metaDescription": "Nehmen Sie Bildschirm, Webcam oder Mikrofon im Browser auf, ohne Upload. Springen Sie im Ergebnis, laden Sie es herunter oder öffnen Sie es im Videoeditor, Trimmer oder Transkribierer.",
+      "intro": "Dieser Recorder nimmt Ihren Bildschirm, Ihre Kamera oder Ihr Mikrofon mit der eigenen Aufnahmefunktion des Browsers auf. Die Datei entsteht also auf Ihrem Computer, und während der Aufnahme wird nichts hochgeladen. Im Bildschirmmodus können Sie Ihr Mikrofon hinzufügen und in Chrome und Edge auch den Ton des geteilten Tabs. Wenn Sie stoppen, wird die Datei aufbereitet, damit Player ihre Länge kennen und zu jeder Stelle springen können, und Sie können sie ansehen, bevor Sie entscheiden, was damit geschieht. Laden Sie sie herunter oder geben Sie sie an Darkroom zum Schneiden, an den Trimmer zum Kürzen der Enden, an den Kompressor zum Verkleinern oder an eine Transkription, um den gesprochenen Text zu erhalten. Nur dieser letzte Schritt lädt etwas hoch, und zwar über das gewählte Tool genau so, als hätten Sie die Datei selbst ausgewählt.",
+      "whatItDoes": [
+        "Nimmt einen ganzen Bildschirm, ein Fenster oder einen Browser-Tab auf, ausgewählt im eigenen Freigabedialog des Browsers, auf Wunsch mit Ihrem Mikrofon.",
+        "Nimmt in Chrome und Edge den Ton des geteilten Tabs auf und beim Teilen eines ganzen Bildschirms unter Windows und ChromeOS den Ton des ganzen Computers, mit dem Mikrofon zu einer Spur gemischt.",
+        "Nimmt Ihre Webcam mit oder ohne Mikrofon auf oder nur das Mikrofon für eine Sprachnotiz, ein Interview oder ein Voiceover.",
+        "Zeigt eine laufende Uhr neben dem Zeitlimit, einen Live-Mikrofonpegel und in der letzten Minute einen Countdown, bevor die Aufnahme von selbst endet.",
+        "Schreibt den Container der fertigen Datei neu (ohne Bild oder Ton anzutasten), damit sie eine angegebene Länge und Sprungmarken hat, und spielt sie mit einer Zeitleiste ab.",
+        "Legt während der Aufnahme jede Sekunde im Speicher des Browsers ab; stürzt die Seite ab oder schließt sich der Tab, bietet der nächste Besuch das bereits Aufgenommene an."
+      ],
+      "flowSteps": [
+        {
+          "title": "Wählen, was aufgenommen wird",
+          "description": "Bildschirm, Kamera oder Mikrofon. Bildschirm und Kamera können das Mikrofon hinzufügen; Bildschirm auch den Ton des Tabs, wo der Browser es erlaubt."
+        },
+        {
+          "title": "Auf „Aufnehmen“ drücken",
+          "description": "Erst jetzt fragt der Browser nach der Erlaubnis. Für den Bildschirm öffnet er seinen Freigabedialog, in dem Sie Bildschirm, Fenster oder Tab wählen."
+        },
+        {
+          "title": "Aufnehmen und stoppen",
+          "description": "Stoppen Sie auf der Seite oder über die Leiste „Freigabe beenden“ des Browsers. Kurz vor dem Limit erscheint ein Countdown, und am Limit endet die Aufnahme von selbst."
+        },
+        {
+          "title": "Prüfen",
+          "description": "Die Datei erhält eine Länge und Sprungmarken und wird dann auf der Seite abgespielt, damit Sie zu jedem Moment springen können."
+        },
+        {
+          "title": "Behalten oder weitergeben",
+          "description": "Laden Sie sie herunter oder öffnen Sie sie in Darkroom, im Trimmer, im Kompressor oder in einer Transkription, mit der Datei bereits ausgewählt."
+        }
+      ],
+      "advancedDetails": [
+        "Der MediaRecorder des Browsers schreibt die Datei in Stücken von einer Sekunde. Chrome, Edge, Firefox und Safari ab 18.4 schreiben WebM (Video VP8 oder VP9, Ton Opus); ältere Safari-Versionen schreiben MP4 (Video H.264, Ton AAC). Video ist auf 2,5 Mbit/s begrenzt und Ton auf 128 kbit/s, sodass eine 1080p-Bildschirmaufnahme je nach Bewegung zwischen wenigen und etwa zwanzig Megabyte pro Minute belegt.",
+        "Die laufende Datei eines Recorders hat keine Länge im Header und keinen Index, wo jede Sekunde beginnt, deshalb zeigen Player keine Dauer an und können nicht springen. Wenn Sie stoppen, kopiert die Open-Source-Bibliothek Mediabunny jedes Paket in einen neuen WebM- oder MP4-Container, der die Länge angibt und den Index enthält (WebM-Cues und SeekHead oder eine MP4-Sample-Tabelle). Nichts wird dekodiert oder neu kodiert, Bild und Ton bleiben also bitgenau gleich; auf einem aktuellen Laptop brauchte eine 79-MB-Datei in unserem Test weniger als eine Viertelsekunde.",
+        "Bildschirm- und Kameraaufnahmen enden nach 30 Minuten, Mikrofonaufnahmen nach 60 Minuten. Wir haben den Speicherbedarf des Browsers bei diesen Raten gemessen und die Grenzen so gewählt, dass ein Laptop mit 8 GB Arbeitsspeicher entspannt bleibt, auch in Browsern, die die ganze Aufnahme bis zum Stopp im Speicher halten.",
+        "Jedes Sekundenstück wird beim Eintreffen auch im IndexedDB-Speicher des Browsers abgelegt (in unserem Test etwa 1 ms pro Schreibvorgang, höchstens 18 ms). Die Kopie wird gelöscht, sobald die fertige Aufnahme auf der Seite liegt. Nach einem Absturz wird sie beim nächsten Besuch des Recorders angeboten, als lückenlose Folge von Stücken ab dem Anfang, und nach sieben Tagen vergessen.",
+        "Beim Senden an ein anderes Tool wird die Datei in einem eigenen Browser-Speicher für genau dieses Tool abgelegt und dessen Seite geöffnet, die sie genau einmal übernimmt. Eine Übergabe, die nicht innerhalb von zehn Minuten abgeholt wird, verfällt. Das Tool lädt die Datei dann über seinen normalen Upload hoch, mit seinen eigenen Grenzen für Größe und Länge."
+      ],
+      "whyItMatters": [
+        "Die meisten Bearbeitungen beginnen mit einer Aufnahme, und ein Recorder, der eine Installation oder ein Konto verlangt, ist ein Schritt mehr zwischen Ihnen und dem Schnitt. Hier ist die Aufnahme einen Klick von dem Tool entfernt, das sie fertigstellt.",
+        "Eine Browseraufnahme ohne Länge und Sprungmarken wirkt in vielen Playern und Editoren defekt. Wird der Container vor dem Download repariert, verhält sich die Datei wie jedes andere Video.",
+        "Von der Aufnahme verlässt nichts Ihren Computer, bis Sie sie senden; das zählt, wenn auf dem Bildschirm E-Mails, Dokumente oder Kundenarbeit zu sehen sind."
+      ],
+      "useCases": [
+        {
+          "title": "Software-Anleitungen",
+          "description": "Nehmen Sie ein Fenster mit Ihrer Erklärung auf, kürzen Sie den Fehlstart und komprimieren Sie das Ergebnis für ein Ticket oder einen Chat."
+        },
+        {
+          "title": "Clips vor der Kamera",
+          "description": "Nehmen Sie sich mit der Webcam auf und stellen Sie den Clip in Darkroom mit Untertiteln und Musik fertig."
+        },
+        {
+          "title": "Interviews und Sprachnotizen",
+          "description": "Nehmen Sie bis zu einer Stunde mit dem Mikrofon auf und senden Sie die Datei an die Audio-Transkription für eine Textfassung."
+        },
+        {
+          "title": "Fehlerberichte",
+          "description": "Halten Sie den Tab fest, in dem etwas schiefgeht, mit seinem Ton, und laden Sie eine Datei herunter, in der die Entwicklerin oder der Entwickler springen kann."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Eine zehnminütige Folienpräsentation mit Erklärung",
+          "body": "Bildschirmmodus, ein Browser-Tab in 1920 x 1080 geteilt, Mikrofon an. Die Folien wechseln alle paar Sekunden, daher ergibt das WebM etwa 3 bis 5 MB pro Minute, insgesamt rund 30 bis 50 MB. Das Stoppen dauert etwa eine Sekunde, während der Container neu geschrieben wird; die Wiedergabe zeigt 10:00 und springt sofort. Kürzen öffnet dann den Trimmer mit der Datei ausgewählt, und sein verlustfreier Schnitt erhält die Qualität."
+        },
+        {
+          "title": "Ein 45-minütiges Interview am Mikrofon",
+          "body": "Der Mikrofonmodus nimmt Opus mit 128 kbit/s auf, fast 1 MB pro Minute, 45 Minuten sind also etwa 43 MB. Der Countdown erscheint nicht (das Limit liegt bei 60 Minuten). Transkribieren öffnet die Audio-Transkription mit der Datei ausgewählt; Upload und Transkription folgen dann den üblichen Regeln dieses Tools."
+        }
+      ],
+      "whenNotToUse": "Verwenden Sie ihn nicht für Aufnahmen, die länger als das Limit sind (30 Minuten Bildschirm oder Kamera, 60 Minuten Ton): Teilen Sie die Sitzung in mehrere Aufnahmen oder nehmen Sie einen Desktop-Recorder wie OBS Studio, der direkt auf die Festplatte schreibt. Auf einem Handy wird Webseiten die Bildschirmaufnahme meist gar nicht angeboten; nutzen Sie die eingebaute Bildschirmaufnahme des Handys und laden Sie die Datei in das passende Tool hoch. Außerdem zeichnet er nicht auf dem Bildschirm, setzt Ihre Kamera nicht in eine Ecke der Bildschirmaufnahme und hebt den Mauszeiger nicht hervor.",
+      "whyMediaManipulator": [
+        "Die Aufnahme entsteht und bleibt in Ihrem Browser; nichts erreicht unsere Server, bis Sie sie weitergeben.",
+        "Aufnehmen verbraucht nichts von einem Tageskontingent; nur das Tool, an das Sie die Datei senden, zählt seine eigene Arbeit.",
+        "Die Datei erhält vor dem Download Sprungmarken, ohne neu kodiert zu werden, Sie behalten also die Qualität, die der Browser aufgenommen hat.",
+        "Ein Klick bringt die Aufnahme bereits ausgewählt in Darkroom, den Trimmer, den Kompressor oder eine Transkription."
+      ],
+      "privacyNote": "Eine Aufnahme entsteht und bleibt in Ihrem Browser, und nichts davon erreicht unsere Server, bis Sie sie an Darkroom, den Trimmer, den Kompressor oder eine Transkription senden; ab dann wird sie wie jeder andere Upload in dieses Tool behandelt, und die Analyse enthält nie die Datei, ihren Namen, einen Fenstertitel oder einen Gerätenamen. Die Arbeit läuft auf unseren eigenen Servern, nicht bei einem Transkodierungsdienst Dritter. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre. Ihre Quelldatei bleibt unangetastet, und das Ergebnis ist eine neue Datei.",
+      "faq": [
+        {
+          "question": "Wird während der Aufnahme etwas hochgeladen?",
+          "answer": "Nein. Der Browser nimmt in den Arbeitsspeicher und in seinen eigenen Speicher auf Ihrem Computer auf. Eine Datei wird nur hochgeladen, wenn Sie eine der Senden-Schaltflächen drücken, und dann nur in das gewählte Tool. Laden Sie sie nur herunter, wird gar nichts gesendet."
+        },
+        {
+          "question": "Kann ich den Ton des Computers oder eines Tabs aufnehmen?",
+          "answer": "In Chrome und Edge ja: Setzen Sie im Freigabedialog des Browsers das Häkchen für den Tab-Ton. Beim Teilen eines ganzen Bildschirms unter Windows und ChromeOS können sie auch den Systemton teilen. Firefox und Safari bieten das Webseiten nicht an, dort können Sie nur das Mikrofon hinzufügen."
+        },
+        {
+          "question": "Warum gibt es auf meinem Handy keinen Bildschirmmodus?",
+          "answer": "Android-Browser lassen Webseiten den Bildschirm nicht aufnehmen, und die Seite bietet nur Modi an, die der Browser wirklich unterstützt. Kamera und Mikrofon funktionieren weiterhin. Für eine Bildschirmaufnahme am Handy nutzen Sie dessen eingebauten Recorder und laden die Datei in das passende Tool hoch."
+        },
+        {
+          "question": "Welches Format hat die Datei?",
+          "answer": "WebM in Chrome, Edge, Firefox und Safari ab 18.4, mit Video in VP8 oder VP9 und Ton in Opus; MP4 mit H.264 und AAC in älteren Safari-Versionen. Darkroom, der Trimmer, der Kompressor und die Transkriptionen nehmen beides an. Brauchen Sie MP4 aus einer WebM-Aufnahme, senden Sie sie an Komprimieren oder öffnen Sie sie in Darkroom und exportieren Sie MP4."
+        },
+        {
+          "question": "Wie lang darf eine Aufnahme sein?",
+          "answer": "Dreißig Minuten für Bildschirm und Kamera, sechzig für das Mikrofon. Die Seite zeigt das Limit vor dem Start, zählt in der letzten Minute herunter und stoppt am Limit von selbst, wobei alles bis dahin Aufgenommene erhalten bleibt."
+        },
+        {
+          "question": "Was passiert, wenn der Tab während der Aufnahme abstürzt?",
+          "answer": "Jede Sekunde wird beim Aufnehmen im Browser gesichert. Öffnen Sie den Recorder erneut im selben Browser, dann bietet er die unterbrochene Aufnahme an, so aufbereitet, dass sie abspielt und springen kann. Wählen Sie „Behalten“, um sie zurückzuholen, oder „Verwerfen“, um sie zu vergessen. Sie wird sieben Tage lang angeboten."
+        },
+        {
+          "question": "Warum wird erst beim Drücken auf „Aufnehmen“ nach der Erlaubnis gefragt?",
+          "answer": "Damit das Öffnen der Seite niemals eine Kamera oder ein Mikrofon einschaltet. Lehnen Sie ab oder blockiert das System den Browser, erklärt die Seite, wie Sie es in Ihrem Browser erlauben, einschließlich der macOS-Einstellung Bildschirm- & Systemaudioaufnahme."
+        }
+      ],
+      "related": [
+        {
+          "label": "Darkroom",
+          "to": "/tools/content-studio",
+          "description": "Bearbeiten Sie die Aufnahme auf einer Zeitleiste mit Untertiteln, Titeln und Musik."
+        },
+        {
+          "label": "Video-Trimmer",
+          "to": "/tools/video-trimmer",
+          "description": "Schneiden Sie Anfang und Ende einer Bildschirm- oder Kameraaufnahme ohne Neukodierung ab."
+        },
+        {
+          "label": "Video komprimieren",
+          "to": "/tools/compress-video",
+          "description": "Machen Sie eine lange Aufnahme klein genug zum Versenden."
+        },
+        {
+          "label": "Video transkribieren",
+          "to": "/tools/transcribe-video",
+          "description": "Machen Sie aus dem Gesprochenen einer Aufnahme Untertitel oder Text."
+        },
+        {
+          "label": "Audio aus Video extrahieren",
+          "to": "/tools/extract-audio-from-video",
+          "description": "Behalten Sie von einer Bildschirmaufnahme nur die Erklärung als Audiodatei."
+        }
+      ],
+      "embed": {
+        "title": "Aufnehmen",
+        "description": "Wählen Sie Bildschirm, Kamera oder Mikrofon, drücken Sie „Aufnehmen“ und erlauben Sie, was der Browser fragt. Nach dem Stoppen spielen Sie die Aufnahme ab, laden sie herunter oder senden sie an ein anderes Tool."
+      },
+      "ogTitle": "Bildschirm, Kamera oder Mikrofon aufnehmen",
+      "ogDescription": "Ein Recorder, der im Browser läuft: Bildschirm mit Mikrofon und Tab-Ton, Webcam oder nur die Stimme. Die Datei bleibt auf Ihrem Computer, bis Sie entscheiden, was damit geschieht."
+    },
   },
 } as const;
 

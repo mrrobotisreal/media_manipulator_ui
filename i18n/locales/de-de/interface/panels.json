@@ -2187,5 +2187,111 @@
       "formatOnly": "Eine Zielgröße funktioniert mit JPG oder WebP. PNG ist verlustfrei; wählen Sie also JPG oder WebP als Ausgabe, um eine Größe anzusteuern.",
       "qualityByTarget": "Wird durch die Zielgröße bestimmt."
     }
+  },
+  "recorder": {
+    "localNote": "Die Aufnahme entsteht in diesem Browser. Hochgeladen wird nichts, bis Sie die fertige Datei an ein anderes Tool senden.",
+    "modeLabel": "Was aufnehmen",
+    "modes": {
+      "screen": "Bildschirm",
+      "camera": "Kamera",
+      "audio": "Mikrofon"
+    },
+    "modeHint": {
+      "screen": "Ihr Browser fragt, welchen Bildschirm, welches Fenster oder welchen Tab Sie teilen möchten. Beenden können Sie hier oder über die Leiste „Freigabe beenden“ des Browsers.",
+      "camera": "Ihr Browser fragt nach der Kamera und, wenn der Schalter unten an ist, nach dem Mikrofon.",
+      "audio": "Ihr Browser fragt nach dem Mikrofon."
+    },
+    "noScreen": "Bildschirmaufnahme wird hier nicht angeboten, weil dieser Browser Webseiten den Bildschirm nicht aufnehmen lässt. Die meisten Handy-Browser können das nicht; nutzen Sie einen Computer mit Chrome, Edge, Firefox oder Safari.",
+    "options": {
+      "microphone": "Auch das Mikrofon aufnehmen",
+      "systemSound": "Ton des geteilten Tabs aufnehmen",
+      "systemSoundHint": "Setzen Sie im Freigabedialog des Browsers das Häkchen bei „Tab-Audio ebenfalls teilen“ (oder Systemaudio unter Windows und ChromeOS).",
+      "systemSoundUnavailable": "Dieser Browser kann den Ton eines Tabs oder des Computers nicht mit dem Bildschirm aufnehmen; nur das Mikrofon lässt sich hinzufügen. Chrome und Edge können es."
+    },
+    "record": "Aufnehmen",
+    "limit": "Bis zu {{minutes}} Minuten pro Aufnahme.",
+    "stop": "Stopp",
+    "discard": "Verwerfen",
+    "level": "Mikrofonpegel",
+    "finishing": "Datei wird vorbereitet…",
+    "countdown": "Noch {{time}}, dann endet die Aufnahme am Zeitlimit.",
+    "tryAgain": "Erneut versuchen",
+    "refused": {
+      "screen": "Die Bildschirmfreigabe wurde nicht erlaubt",
+      "camera": "Die Kamera konnte nicht verwendet werden",
+      "microphone": "Das Mikrofon konnte nicht verwendet werden"
+    },
+    "help": {
+      "denied": {
+        "screen": "Sie haben den Freigabedialog geschlossen oder abgebrochen. Drücken Sie erneut auf „Aufnehmen“, wählen Sie einen Bildschirm, ein Fenster oder einen Tab und drücken Sie „Teilen“.",
+        "camera": {
+          "chromium": "Der Kamerazugriff ist für diese Website blockiert. Klicken Sie links in der Adressleiste auf das Kamera- oder Einstellungssymbol, stellen Sie Kamera auf „Zulassen“ und versuchen Sie es erneut.",
+          "firefox": "Der Kamerazugriff ist für diese Website blockiert. Klicken Sie in der Adressleiste auf das durchgestrichene Kamerasymbol, heben Sie die Sperre auf und versuchen Sie es erneut.",
+          "safari": "Der Kamerazugriff ist für diese Website blockiert. Öffnen Sie in Safari „Einstellungen für diese Website“ (Menü Safari), stellen Sie Kamera auf „Erlauben“ und versuchen Sie es erneut.",
+          "other": "Der Kamerazugriff ist für diese Website blockiert. Erlauben Sie die Kamera für diese Website in den Website-Einstellungen Ihres Browsers und versuchen Sie es erneut."
+        },
+        "microphone": {
+          "chromium": "Der Mikrofonzugriff ist für diese Website blockiert. Klicken Sie links in der Adressleiste auf das Einstellungssymbol, stellen Sie Mikrofon auf „Zulassen“ und versuchen Sie es erneut.",
+          "firefox": "Der Mikrofonzugriff ist für diese Website blockiert. Klicken Sie in der Adressleiste auf das durchgestrichene Mikrofonsymbol, heben Sie die Sperre auf und versuchen Sie es erneut.",
+          "safari": "Der Mikrofonzugriff ist für diese Website blockiert. Öffnen Sie in Safari „Einstellungen für diese Website“ (Menü Safari), stellen Sie Mikrofon auf „Erlauben“ und versuchen Sie es erneut.",
+          "other": "Der Mikrofonzugriff ist für diese Website blockiert. Erlauben Sie das Mikrofon für diese Website in den Website-Einstellungen Ihres Browsers und versuchen Sie es erneut."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS lässt Ihren Browser den Bildschirm nicht aufnehmen. Öffnen Sie Systemeinstellungen > Datenschutz & Sicherheit > Bildschirm- & Systemaudioaufnahme, schalten Sie Ihren Browser ein, beenden Sie ihn und öffnen Sie ihn erneut.",
+          "camera": "macOS lässt Ihren Browser die Kamera nicht verwenden. Öffnen Sie Systemeinstellungen > Datenschutz & Sicherheit > Kamera, schalten Sie Ihren Browser ein und laden Sie diese Seite neu.",
+          "microphone": "macOS lässt Ihren Browser das Mikrofon nicht verwenden. Öffnen Sie Systemeinstellungen > Datenschutz & Sicherheit > Mikrofon, schalten Sie Ihren Browser ein und laden Sie diese Seite neu."
+        },
+        "windows": {
+          "camera": "Windows lässt Apps die Kamera nicht verwenden. Öffnen Sie Einstellungen > Datenschutz und Sicherheit > Kamera, erlauben Sie Desktop-Apps den Zugriff und laden Sie diese Seite neu.",
+          "microphone": "Windows lässt Apps das Mikrofon nicht verwenden. Öffnen Sie Einstellungen > Datenschutz und Sicherheit > Mikrofon, erlauben Sie Desktop-Apps den Zugriff und laden Sie diese Seite neu."
+        },
+        "other": "Ihr System hat die Anfrage blockiert. Prüfen Sie in den Datenschutzeinstellungen des Systems, ob Ihr Browser Bildschirm, Kamera oder Mikrofon aufnehmen darf, und laden Sie diese Seite neu."
+      },
+      "hostBlocked": "Diese Seite wird in einer anderen Website angezeigt, die hier keine Aufnahme erlaubt. Öffnen Sie Media Manipulator in einem eigenen Tab, um aufzunehmen.",
+      "notFound": {
+        "camera": "Keine Kamera gefunden. Schließen Sie eine an oder prüfen Sie, ob sie eingeschaltet ist, und versuchen Sie es erneut.",
+        "microphone": "Kein Mikrofon gefunden. Schließen Sie eines an oder prüfen Sie, ob es eingeschaltet ist, und versuchen Sie es erneut."
+      },
+      "busy": "Das Gerät wird von einer anderen App verwendet oder konnte nicht starten. Schließen Sie die andere App (etwa einen Videoanruf) und versuchen Sie es erneut.",
+      "unsupported": "Dieser Browser kann nicht aufnehmen. Verwenden Sie eine aktuelle Version von Chrome, Edge, Firefox oder Safari.",
+      "failed": "Die Aufnahme konnte nicht starten. Versuchen Sie es erneut; schlägt es weiter fehl, laden Sie die Seite neu."
+    },
+    "recovered": {
+      "body": "Eine Aufnahme von etwa {{time}} wurde unterbrochen, als die Seite geschlossen wurde. Sie liegt noch in diesem Browser.",
+      "keep": "Behalten",
+      "discard": "Verwerfen"
+    },
+    "result": {
+      "player": "Wiedergabe der Aufnahme",
+      "file": "Datei",
+      "length": "Länge",
+      "size": "Größe",
+      "notSeekable": "Diese Datei konnte keine Sprungmarken erhalten, daher funktioniert Vorspulen nicht in jedem Player. Sie spielt von Anfang an, und die Tools unten nehmen sie an.",
+      "download": "Herunterladen",
+      "again": "Neu aufnehmen",
+      "sendTitle": "Weitergeben",
+      "sendHint": "Das Tool öffnet sich mit dieser Aufnahme bereits ausgewählt. Hochgeladen wird sie erst dann, mit den üblichen Grenzen dieses Tools.",
+      "send": {
+        "darkroom": "In Darkroom bearbeiten",
+        "trim": "Kürzen",
+        "compress": "Komprimieren",
+        "transcribe": "Transkribieren"
+      },
+      "sendFailed": "Dieser Browser hat die Datei nicht übergeben. Laden Sie sie stattdessen herunter und öffnen Sie sie im Tool."
+    },
+    "fileName": {
+      "screen": "Bildschirmaufnahme",
+      "camera": "Kameraaufnahme",
+      "audio": "Audioaufnahme"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Bildschirm aufnehmen",
+        "camera": "Kamera aufnehmen"
+      },
+      "description": "Wenn Sie stoppen, wird die Aufnahme zu den Medien dieses Projekts hinzugefügt."
+    }
   }
 }
