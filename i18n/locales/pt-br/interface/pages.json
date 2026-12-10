@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Apps conectados",
+      "intro": "Apps de IA que você permitiu trabalhar com seus projetos do Darkroom. Desconectar um encerra o acesso dele na hora.",
+      "loading": "Carregando seus apps conectados…",
+      "loadFailed": "Não foi possível carregar seus apps conectados. Recarregue a página para tentar de novo.",
+      "empty": "Nenhum app conectado.",
+      "connected": "Conectado em {{date}}",
+      "lastUsed": "Último uso em {{date}}",
+      "neverUsed": "Ainda não usado",
+      "returnsTo": "Volta para {{host}}",
+      "permissionsLabel": "Pode",
+      "permissions": {
+        "darkroom:read": "Ver seus projetos do Darkroom",
+        "darkroom:edit": "Editar o projeto aberto",
+        "tools:run": "Executar ferramentas"
+      },
+      "disconnect": "Desconectar",
+      "disconnectTitle": "Desconectar {{app}}?",
+      "disconnectBody": "{{app}} perde o acesso à sua conta na hora. Para usá-lo de novo, conecte-o outra vez pelo app.",
+      "disconnectConfirm": "Desconectar",
+      "cancel": "Cancelar",
+      "disconnected": "{{app}} foi desconectado.",
+      "disconnectFailed": "Não foi possível desconectar {{app}}. Tente de novo."
     }
   },
   "homeContent": {
@@ -3485,5 +3509,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Conectar um app de IA",
+    "eyebrow": "Conectar um app de IA",
+    "title": "Permitir que {{app}} use sua conta?",
+    "intro": "{{app}} está pedindo para trabalhar com seus projetos do Darkroom. Ele só age quando você pede, com as permissões abaixo.",
+    "loading": "Verificando o pedido…",
+    "signedOutTitle": "Entre para continuar",
+    "signedOutBody": "Um app de IA está pedindo para se conectar à sua conta do Media Manipulator. Entre para ver o que ele pede e decidir.",
+    "signIn": "Entrar",
+    "permissionsTitle": "{{app}} poderá",
+    "permissions": {
+      "darkroom:read": "Ver seus projetos do Darkroom: nomes, clipes, faixas, títulos e legendas.",
+      "darkroom:edit": "Editar o projeto que você tem aberto no Darkroom. Cada alteração é um passo que você pode desfazer.",
+      "tools:run": "Executar ferramentas que contam para o limite diário do seu plano."
+    },
+    "cannotTitle": "Ele nunca poderá",
+    "cannot": "Excluir um projeto, iniciar uma exportação ou alterar sua conta ou cobrança.",
+    "appLabel": "Aplicativo",
+    "returnLabel": "Leva você de volta para",
+    "unknownApp": "Este app não é o Claude nem o ChatGPT. Só permita se você souber quem o criou.",
+    "loopbackWarning": "Este app roda no seu próprio computador ({{host}}). Só permita se foi você quem iniciou a conexão agora mesmo.",
+    "dataNote": "Quando você pede para {{app}} trabalhar em um projeto, ele recebe os detalhes desse projeto e os resultados das ferramentas que executa. A partir daí, valem os termos e a política de privacidade dele.",
+    "privacyLink": "Como tratamos isso",
+    "disconnectNote": "Você pode desconectá-lo a qualquer momento em Conta, na aba Privacidade e dados.",
+    "allow": "Permitir",
+    "deny": "Recusar",
+    "allowing": "Conectando…",
+    "denying": "Cancelando…",
+    "redirecting": "Levando você de volta para {{app}}…",
+    "goneTitle": "Este pedido terminou",
+    "goneBody": "Ele já foi respondido ou expirou depois de 30 minutos. Inicie a conexão de novo pelo app de IA.",
+    "offTitle": "Ainda não é possível conectar apps de IA",
+    "offBody": "Esta conta ainda não pode conectar apps de IA.",
+    "missingTitle": "Nenhum pedido para mostrar",
+    "missingBody": "Esta página abre quando um app de IA pede para se conectar à sua conta. Inicie a conexão pelo app de IA.",
+    "failed": "Algo deu errado. Tente de novo.",
+    "retry": "Tentar de novo"
   }
 }
