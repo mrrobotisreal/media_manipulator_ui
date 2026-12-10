@@ -829,6 +829,21 @@
       "punchy-social": "Percutant pour les réseaux",
       "moody": "Sombre",
       "golden-hour": "Heure dorée"
+    },
+    "connector": {
+      "button": "App d'IA",
+      "title": "App d'IA connectée",
+      "body": "Une app d'IA connectée peut lire ce projet et effectuer les modifications que vous lui demandez. Chaque modification est une étape que vous pouvez annuler.",
+      "linked": "Lié. Votre app d'IA connectée travaille sur cet onglet.",
+      "linking": "Liaison de cet onglet…",
+      "retrying": "Connexion perdue. Nouvel essai dans {{seconds}} s.",
+      "replaced": "Un autre onglet a pris le relais sur ce projet. Les apps d'IA travaillent désormais sur cet onglet-là.",
+      "off": "Le connecteur est désactivé.",
+      "linkThisTab": "Lier plutôt cet onglet",
+      "manage": "Gérer les apps connectées",
+      "statusLinked": "lié",
+      "statusNotLinked": "non lié",
+      "historyLabel": "App d'IA : {{step}}"
     }
   },
   "toolPage": {

@@ -81,6 +81,29 @@
       "doAll": "Thực hiện tất cả các bước",
       "doStepMessage": "Thực hiện bước {{n}}: {{step}}",
       "doAllMessage": "Thực hiện tất cả các bước trong kế hoạch.",
+      "build": {
+        "button": "Dựng",
+        "stepCount_other": "{{count}} bước",
+        "editCount_other": "{{count}} lượt chỉnh sửa",
+        "cost": "{{steps}}, dùng {{edits}} trong hạn mức hôm nay (kế hoạch đã được tính rồi).",
+        "costUnlimited": "{{steps}}. Lượt chỉnh sửa của bạn không giới hạn.",
+        "capped_other": "Hôm nay bạn còn {{count}} lượt chỉnh sửa, nên quá trình dựng chạy đến bước {{n}}.",
+        "cappedMax": "Mỗi lần dựng chạy tối đa {{max}} bước, nên lần này chạy đến bước {{n}}.",
+        "noneLeft": "Hôm nay bạn đã hết lượt chỉnh sửa nên chưa thể bắt đầu dựng. Lượt sẽ được làm mới vào nửa đêm theo giờ UTC.",
+        "running": "Đang dựng: bước {{n}} trên {{total}}…",
+        "waiting": "Bước {{n}} trên {{total}} đang chờ bạn nhấn Áp dụng.",
+        "completed": "Đã dựng xong. Hoàn tác riêng từng bước, hoặc toàn bộ bản dựng cùng lúc.",
+        "cappedDone": "Phần còn lại của kế hoạch vẫn ở phía trên: khi có lượt chỉnh sửa trở lại, hãy nhấn “Thực hiện bước này” ở từng bước.",
+        "failed": "Không thể thực hiện bước {{n}} trên {{total}}, nên quá trình dựng dừng ở đó.",
+        "stopped": "Quá trình dựng đã dừng ở bước {{n}} trên {{total}}.",
+        "discarded": "Bạn đã bỏ qua bước {{n}} trên {{total}}, nên quá trình dựng dừng ở đó.",
+        "limit": "Lượt chỉnh sửa hôm nay đã hết ở bước {{n}} trên {{total}}, nên quá trình dựng dừng lại.",
+        "error": "Đã có lỗi ở bước {{n}} trên {{total}}, nên quá trình dựng dừng lại.",
+        "kept": "Các bước trước đó vẫn được giữ. Hoàn tác từng bước một, hoặc tất cả cùng lúc.",
+        "undoAll": "Hoàn tác toàn bộ bản dựng",
+        "undoneAll": "Đã hoàn tác toàn bộ bản dựng: dự án đã trở lại như trước bước 1.",
+        "nextExport": "Tiếp theo: xuất"
+      },
       "applied": "{{brand}}: {{summary}}",
       "undo": "Hoàn tác",
       "undone": "Đã hoàn tác.",
@@ -113,7 +136,8 @@
           "cinematic": "Chỉnh màu kiểu điện ảnh",
           "lowerThird": "Thêm thanh tên phía dưới",
           "pauses": "Rút ngắn các khoảng lặng",
-          "voice": "Làm giọng nói rõ hơn"
+          "voice": "Làm giọng nói rõ hơn",
+          "buildCut": "Dựng một đoạn cắt ngắn"
         },
         "vector": {
           "lowerThird": "Dải chữ dưới trượt vào",
@@ -184,7 +208,9 @@
           "captionStyle": "Đã đổi kiểu phụ đề",
           "captionWords_other": "Đã nhấn mạnh {{count}} từ trong phụ đề",
           "canvas": "Đã đổi tỉ lệ khung hình thành {{aspect}}",
-          "rippleRange": "đã cắt {{seconds}} giây từ {{from}} giây đến {{to}} giây và khép khoảng trống"
+          "rippleRange": "đã cắt {{seconds}} giây từ {{from}} giây đến {{to}} giây và khép khoảng trống",
+          "addClip": "Đã thêm {{name}} vào {{track}} tại {{at}} giây",
+          "addClipEnd": "Đã thêm {{name}} vào cuối {{track}}"
         },
         "field": {
           "opacity": "Độ mờ đục",
@@ -273,7 +299,9 @@
         "px": "px",
         "s": "giây",
         "semitones": "nửa cung",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Định dạng bản chép lời",
@@ -318,8 +346,11 @@
         "trimStart": "Cắt đầu",
         "trimEnd": "Cắt cuối",
         "stemFormat": "Định dạng đầu ra",
+        "vocalMode": "Chế độ",
+        "stems": "Stem",
         "upscaleScale": "Hệ số phóng to",
         "faceMode": "Hiệu ứng khuôn mặt",
+        "backgroundFill": "Nền JPG",
         "textDetect": "Nội dung cần ẩn",
         "textRedaction": "Kiểu che",
         "startTime": "Bắt đầu",
@@ -353,7 +384,10 @@
         "textSize": "Cỡ chữ",
         "textColor": "Màu chữ",
         "textGravity": "Vị trí chữ",
-        "depth": "Độ sâu"
+        "depth": "Độ sâu",
+        "targetMB": "Dung lượng mục tiêu",
+        "targetKB": "Dung lượng mục tiêu",
+        "preset": "Dung lượng đặt sẵn"
       },
       "values": {
         "Center": "Giữa",
@@ -424,7 +458,15 @@
         "treble_boost": "Tăng âm cao",
         "video": "Video",
         "vintage": "Cổ điển xưa",
-        "vocal": "Giọng hát"
+        "vocal": "Giọng hát",
+        "white": "Trắng",
+        "black": "Đen",
+        "remove": "Loại bỏ giọng hát",
+        "isolate": "Tách giọng hát",
+        "split": "Tách thành stem",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
       }
     }
   }

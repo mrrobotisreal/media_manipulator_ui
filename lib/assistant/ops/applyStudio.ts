@@ -30,6 +30,7 @@ import { presetById, presetEffects } from '@/lib/studio/audioPresets';
 import { lookById, withLook, isLookEffectId } from '@/lib/studio/looks';
 import { DEFAULT_TITLE_FONT_FAMILY } from '@/lib/studio/titleFonts';
 import {
+  DEFAULT_IMAGE_SECONDS,
   MIN_CLIP_SECONDS,
   clampRange,
   cutTracksAt,
@@ -44,14 +45,19 @@ import {
 import type { CopilotRejectReason } from '@/lib/assistant/copilot/types';
 import { studioOpsProblems, type StudioOp, type StudioTitleStyle, type TitleTemplate } from './studio';
 import { planRippleDelete } from '@/lib/studio/rippleRange';
+import { trackAcceptsAsset } from '@/lib/studio/trackRules';
 import { carryTranscriptFingerprint } from '@/lib/studio/transcriptFingerprint';
 
 /** Locked-track rule shared with the store (a locked track's clips may not change). */
 export type LockedCheck = (before: StudioProject, after: StudioProject) => string | null;
 
 export interface StudioOpsContext {
-  /** Kind of each asset in the bin (image clips cannot be retimed or frozen). */
+  /** Kind of each asset in the bin (image clips cannot be retimed or frozen; undefined = not in the bin). */
   assetKind: (assetId: string) => 'video' | 'audio' | 'image' | 'lut' | undefined;
+  /** MM210: whether the bin's file is ready to place (a drag from the bin needs it; absent = ready). */
+  assetReady?: (assetId: string) => boolean;
+  /** MM210: whether the file has a sound stream (a placed clip gets volume 1 like a drag); absent = no. */
+  assetHasAudio?: (assetId: string) => boolean;
   /** Source length of an asset in seconds (trim bound), undefined when unknown. */
   assetDuration: (assetId: string) => number | undefined;
   lockedViolation: LockedCheck;
@@ -437,12 +443,72 @@ function runOp(p: StudioProject, o: StudioOp, ctx: StudioOpsContext, newId: () =
       const captions = p.captions.map((c) => (c.id === cue.id ? { ...c, words: next } : c));
       return { project: { ...p, captions, captionsEnabled: true }, touched: [] };
     }
+    case 'add_clip':
+      return addClip(p, o, ctx, newId);
     case 'set_canvas': {
       const preset = CANVAS_PRESETS.find((c) => c.key === o.aspect)!;
       if (p.width === preset.width && p.height === preset.height) throw new OpError('validation', `the canvas is already ${o.aspect}`);
       return { project: { ...p, width: preset.width, height: preset.height }, touched: [] };
     }
   }
+}
+
+// --- add_clip (MM210) ---------------------------------------------------------------------------
+
+/**
+ * Put a bin file on the timeline by the rules of a drag from the bin (`trackAcceptsAsset`,
+ * `addClipFromAsset` / `addClipFromAssetToTrack` in the store): video and images on a video track,
+ * audio on an audio track, LUTs never; a file still uploading is refused; a locked track is
+ * refused (never silently skipped when named). Default start: after the track's last clip; a taken
+ * slot moves the clip to the nearest free one (`fitInGaps`), so nothing is overlapped.
+ */
+function addClip(p: StudioProject, o: Extract<StudioOp, { op: 'add_clip' }>, ctx: StudioOpsContext, newId: () => string): { project: StudioProject; touched: string[] } {
+  const kind = ctx.assetKind(o.assetId);
+  if (!kind) throw new OpError('unknown_id', `no file ${JSON.stringify(o.assetId)} in the media bin; use an id from the digest's bin list (Medi cannot add footage, music or images that are not in the bin)`);
+  if (kind === 'lut') throw new OpError('validation', `${o.assetId} is a LUT; LUTs are graded onto clips in the Effects panel, not placed on the timeline`);
+  if (ctx.assetReady && !ctx.assetReady(o.assetId)) throw new OpError('validation', `${o.assetId} is still uploading or processing (or failed); wait until it is ready in the bin`);
+  const trackKind = kind === 'audio' ? 'audio' : 'video';
+  const tracks = ensureBaseTracks(p.tracks);
+  let target: StudioTrack | undefined;
+  if (o.track) {
+    target = findTrack({ ...p, tracks }, o.track);
+    if (!trackAcceptsAsset(target.kind, kind)) throw new OpError('validation', `a ${kind} file cannot go on ${target.kind} track ${trackLabel(target)}`);
+    if (target.locked) throw new OpError('locked', `track ${trackLabel(target)} is locked; unlock it first or use another ${trackKind} track`);
+  } else {
+    target = tracks.filter((t) => t.kind === trackKind && !t.locked).sort((a, b) => a.index - b.index)[0];
+    if (!target) throw new OpError('locked', `every ${trackKind} track is locked; unlock one first`);
+  }
+  const isImage = kind === 'image';
+  const len = ctx.assetDuration(o.assetId);
+  const sourceIn = isImage ? 0 : (o.sourceIn ?? 0);
+  let sourceOut: number;
+  if (isImage) {
+    // A still has no source length: sourceOut (minus sourceIn) is how long it shows.
+    sourceOut = o.sourceOut !== undefined ? o.sourceOut - (o.sourceIn ?? 0) : DEFAULT_IMAGE_SECONDS;
+  } else {
+    const full = len !== undefined && len > 0 ? len : DEFAULT_IMAGE_SECONDS;
+    if (sourceIn >= full - MIN_CLIP_SECONDS) throw new OpError('validation', `sourceIn=${sourceIn} is past the end of the file (${round(full)} s)`);
+    if (o.sourceOut !== undefined && len !== undefined && len > 0 && o.sourceOut > len + 1e-3) {
+      throw new OpError('validation', `sourceOut=${o.sourceOut} is past the end of the file (${round(len)} s)`);
+    }
+    sourceOut = o.sourceOut ?? full;
+  }
+  if (sourceOut < sourceIn + MIN_CLIP_SECONDS) throw new OpError('validation', 'sourceOut must be after sourceIn');
+  const dur = sourceOut - sourceIn;
+  const busy = target.clips.map((c) => ({ start: c.timelineStart, end: clipEnd(c) }));
+  const after = target.clips.reduce((m, c) => Math.max(m, clipEnd(c)), 0);
+  const start = fitInGaps(busy, dur, o.start ?? after);
+  const clip: StudioClip = {
+    id: newId(),
+    assetId: o.assetId,
+    streamIndex: 0,
+    timelineStart: round(start),
+    sourceIn,
+    sourceOut,
+    ...(!isImage && ctx.assetHasAudio?.(o.assetId) ? { volume: 1 } : {}),
+  };
+  const tid = target.id;
+  return { project: { ...p, tracks: tracks.map((t) => (t.id === tid ? { ...t, clips: [...t.clips, clip] } : t)) }, touched: [clip.id] };
 }
 
 // --- titles ------------------------------------------------------------------------------------

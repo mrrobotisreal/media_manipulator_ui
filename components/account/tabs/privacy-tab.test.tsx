@@ -11,6 +11,8 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: h.push, replace: v
 vi.mock('@/i18n/useLocalizedHref', () => ({ useLocalizedHref: () => (p: string) => p }));
 vi.mock('@/lib/auth/AuthProvider', () => ({ useAuth: () => ({ signOut: h.signOut }) }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+// MM208: the Connected apps section has its own suite (connected-apps.test.tsx).
+vi.mock('@/components/account/tabs/connected-apps', () => ({ ConnectedApps: () => null }));
 vi.mock('@/lib/results/save', () => ({ saveBlobToDisk: h.save }));
 vi.mock('@/lib/firebase', () => ({
   getCurrentIdToken: async () => 'tok',

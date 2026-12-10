@@ -262,7 +262,7 @@
         "title": "AI 圖片工具",
         "items": [
           "<strong>臉部模糊／像素化／黑色方塊</strong>：自動臉部偵測，提供三種隱私樣式。",
-          "<strong>移除背景</strong>：使用 BiRefNet、ISNet 或 U2Net 模型輸出透明 PNG。",
+          "<strong>移除背景</strong>：使用 BiRefNet、ISNet 或 U2Net 模型去背，輸出透明 PNG 或 WebP，或白色、黑色背景的 JPG。",
           "<strong>AI 放大</strong>：Real-ESRGAN 2 倍或 4 倍，使用針對照片或動漫調校的模型。",
           "<strong>遮蔽文字／個資</strong>：以 OCR 為基礎的遮蔽，提供黑色方塊、模糊或像素化樣式。",
           "<strong>移除物件</strong>：在不想要的物件上畫出矩形，LaMa 修復（simple-lama-inpainting）就會重建背景。"
@@ -288,30 +288,97 @@
       ],
       "outro": "逐字稿準備好後，會自動執行摘要與內容安全審閱，讓你快速瀏覽長時間的錄音。"
     },
-    "privacy": {
-      "title": "隱私與效能",
-      "security": {
-        "title": "安全與隱私",
-        "items": [
-          "所有上傳都使用 HTTPS 加密",
-          "檔案保留多久由你決定（訪客為 24 小時）",
-          "轉換器的 AI 工具在我們自己的伺服器上執行，因此沒有第三方 AI 供應商會看到你的檔案（助理 Medi 是唯一的例外）",
-          "自動內容安全掃描，檢查濫用或非法內容"
-        ],
-        "linkPrefix": "完整細節請參閱我們的",
-        "linkText": "隱私權政策",
-        "linkSuffix": ""
+    "yourFiles": {
+      "title": "你的檔案會經歷什麼",
+      "intro": "每次上傳都會透過加密的 HTTPS 連線傳給我們，上傳內容可能會經過我們的自動內容安全掃描。之後的情況取決於工具：有些編輯器的大部分工作都在你的瀏覽器中完成，只有助理 Medi 會使用外部 AI 服務。",
+      "caption": "每類工具：上傳什麼、在哪裡處理、還有誰會收到內容、何時刪除。",
+      "columns": {
+        "tool": "工具",
+        "uploaded": "上傳什麼",
+        "where": "在哪裡處理",
+        "others": "還有誰會收到",
+        "deleted": "何時刪除"
       },
-      "quality": {
-        "title": "品質與效能",
-        "items": [
-          "FFmpeg 與 ImageMagick 驅動標準流程",
-          "動態 GIF 匯出將 FFmpeg 與 gifsicle 串接，產生小巧且調色盤最佳化的檔案",
-          "AI 工作在專用的 NVIDIA GPU 上執行",
-          "即時進度串流回你的瀏覽器",
-          "工作階段轉換記錄，讓你可以重新檢視最近的結果"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "轉換工具",
+          "examples": "圖片、影片、音訊、PDF 和中繼資料",
+          "uploaded": "你選擇的檔案。",
+          "where": "我們自己的伺服器，使用 FFmpeg、ImageMagick 等工具。",
+          "others": "沒有任何 AI 公司。影片儲存在由 Amazon Web Services 營運的 Amazon S3 中。",
+          "deleted": "訪客：24 小時後。已登入：在你選擇的期限結束後。中繼資料檢視器會在報告產生後立即刪除其副本。"
+        },
+        {
+          "tool": "AI 工具",
+          "examples": "移除背景、放大、臉部模糊、移除物件、人聲、降噪和修復",
+          "uploaded": "你選擇的檔案。",
+          "where": "我們自己的 GPU 伺服器，使用我們自行託管的開放模型，例如 Real-ESRGAN、rembg、LaMa 和 Demucs。",
+          "others": "沒有任何 AI 公司。影片儲存在 Amazon S3 中。",
+          "deleted": "訪客：24 小時後。已登入：在你選擇的期限結束後。"
+        },
+        {
+          "tool": "轉錄和摘要",
+          "examples": "包括字幕翻譯",
+          "uploaded": "影片或音訊檔案。",
+          "where": "我們自己的 GPU 伺服器。轉錄由 Whisper 完成；摘要、安全審查和字幕翻譯使用我們透過 Ollama 執行的語言模型。",
+          "others": "沒有任何 AI 公司會收到檔案、轉錄或摘要。影片儲存在 Amazon S3 中。",
+          "deleted": "轉錄和摘要與其他結果一樣處理。訪客：24 小時後。已登入：在你選擇的期限結束後。"
+        },
+        {
+          "tool": "語音工具",
+          "examples": "聲音複製、聲音設計器和變聲器",
+          "uploaded": "你的錄音和要朗讀的文字。",
+          "where": "我們自己的 GPU 伺服器，使用 Chatterbox 和 Qwen3-TTS。",
+          "others": "沒有任何 AI 公司，你的聲音也絕不會被用來訓練模型。儲存的聲音存放在 Amazon S3 中。",
+          "deleted": "錄音和產生的語音：與其他檔案相同。儲存的聲音遵循你選擇的期限，刪除後其錄音會立即移除。"
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "影片編輯器",
+          "uploaded": "你加入專案的媒體。",
+          "where": "編輯和預覽在你的瀏覽器中進行；預覽副本、匯出和 AI 步驟在我們的伺服器上完成。",
+          "others": "沒有任何 AI 公司，除非你詢問 Medi（見最後一列）。媒體和專案儲存在 Amazon S3 中。",
+          "deleted": "訪客：24 小時後。已登入：專案及其媒體遵循你選擇的期限。"
+        },
+        {
+          "tool": "Aperture",
+          "examples": "相片編輯器",
+          "uploaded": "相片，僅在你匯出、用 AI 選取主體或修復斑點、把編輯套用到更多相片，或把專案儲存到帳號時上傳。",
+          "where": "調整和預覽在你的瀏覽器中進行；匯出在我們的伺服器上完成，主體選取和修復在我們自己的 GPU 伺服器上完成。",
+          "others": "沒有其他公司會收到你的相片，除非你詢問 Medi（見最後一列）。",
+          "deleted": "沒有帳號時，相片留在你的瀏覽器中，為匯出或 AI 步驟上傳的內容保留 24 小時。已登入：匯出和已儲存的專案遵循你選擇的期限。"
+        },
+        {
+          "tool": "Motion",
+          "examples": "SVG 動畫編輯器",
+          "uploaded": "不上傳任何內容，除非你把專案儲存到帳號。",
+          "where": "在你的瀏覽器中完成，包括匯出。我們的伺服器只計算每次匯出（格式、輸出高度、影格率和長度），以執行每日額度。",
+          "others": "沒有任何人，除非你詢問 Medi（見最後一列）。已儲存的專案存放在我們的伺服器和 Amazon S3 中。",
+          "deleted": "沒有帳號時，專案留在你的瀏覽器中。已儲存的專案遵循你選擇的期限。"
+        },
+        {
+          "tool": "Medi",
+          "examples": "助理",
+          "uploaded": "你輸入的內容和你所在的頁面；在編輯器中，還包括專案的簡短摘要，以及編輯需要時的一張小預覽圖。",
+          "where": "Anthropic 的 Claude 模型，透過 OpenRouter 存取。只傳給 Anthropic，不會改用其他供應商。",
+          "others": "OpenRouter 和 Anthropic。Medi 不會把你的原始檔案傳給它們。",
+          "deleted": "已登入：對話遵循你選擇的期限。未登入：不儲存。我們從不儲存預覽圖。Anthropic 保留哪些內容，請見隱私權政策。"
+        }
+      ],
+      "providers": "我們的主機和網路供應商會把每次上傳傳送到我們的伺服器。",
+      "gpu": {
+        "title": "我們自己的 GPU 伺服器",
+        "body": "媒體工具在我們自己營運的伺服器上執行，其中包括一台用於 AI 處理的 GPU 伺服器，使用我們自行託管的開放模型：Whisper、Real-ESRGAN、rembg、LaMa、Demucs、Chatterbox、Qwen3-TTS，以及透過 Ollama 提供的語言模型。對於媒體工具，沒有任何第三方 AI 供應商會收到你的檔案，我們也絕不會用你的檔案訓練模型。Medi 是本站唯一的例外，上方它那一列準確說明了它傳送的內容。"
+      },
+      "deletion": {
+        "title": "檔案何時刪除",
+        "body": "沒有帳號時，檔案會在建立 24 小時後刪除。登入後，你可以選擇 24 小時到 2 年之間的任何期限，所有方案都一樣，也可以提前刪除某個檔案、所有檔案或你的帳號。自動清理會在期限結束後不久移除過期檔案。我們不保留媒體備份，因此已刪除的檔案無法復原。唯一的例外是法律要求我們保留或通報的資料，例如涉嫌違法的內容。"
+      },
+      "medi": {
+        "title": "Medi 傳送什麼",
+        "body": "Medi 是唯一使用外部 AI 服務的功能。你的訊息、你所在的頁面，以及在編輯器中專案的簡短摘要和編輯需要時的一張小預覽圖，會透過 OpenRouter 傳送到 Anthropic 的 Claude 模型。我們把每個請求都設定為只傳給 Anthropic，不會改用其他供應商，並排除會收集使用者資料的供應商。Medi 不會傳送你的原始檔案。"
+      },
+      "policy": "完整說明請見<link>隱私權政策</link>。"
     },
     "next": {
       "title": "接下來要去哪裡？",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "哪些在你的瀏覽器中執行，哪些在我們的伺服器上執行",
-      "intro": "並不是所有東西都是伺服器工作。這種分工對隱私與速度都很重要。",
-      "items": [
-        "轉換工具（圖片、影片、音訊、PDF、中繼資料）：檔案會上傳並在我們的伺服器上處理，依循上述七個步驟。",
-        "Aperture：即時預覽與調整在你的瀏覽器中執行。當你匯出、用 AI 選取主體、修復斑點或把編輯套用到一批照片時，或把專案儲存到帳號時，照片才會上傳。",
-        "Motion：專案與匯出都在你的瀏覽器中製作。伺服器只會在你的瀏覽器執行需計次的匯出之前先計次一次，以執行每日額度，並且只有在你把專案儲存到帳號時才會儲存它。",
-        "Darkroom：編輯與預覽在你的瀏覽器中進行；匯出會計入你方案的每日匯出額度，而你儲存到帳號的專案則遵循你的保留期限。",
-        "語音工具：錄音與文字在我們自己的 GPU 伺服器上處理，已儲存的語音則保留在你的帳號中，直到你刪除為止。"
-      ]
-    },
     "failures": {
       "title": "出問題的時候",
       "intro": "大多數問題都屬於以下四類之一，而每一類都有可預期的結果。",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "{{brand}} 的定位",
-      "body": "助理 {{brand}} 是唯一使用外部 AI 服務的功能：你的訊息、你所在的頁面，以及在編輯器中你專案的簡短摘要，會經由 OpenRouter 傳送給 Anthropic 的 Claude 模型，原始媒體檔案則不會。{{brand}} 只負責準備。當它準備一個轉換工作時，該工作會以確認卡片的形式，從第 1 步進入上述路徑，在你按下按鈕之前什麼都不會開始。隱私權政策第 1.13 節詳細說明了 {{brand}} 會傳送與儲存哪些內容。"
+      "body": "助理 {{brand}} 是唯一使用外部 AI 服務的功能：你的訊息、你所在的頁面，以及在編輯器中你專案的簡短摘要，會經由 OpenRouter 傳送給 Anthropic 的 Claude 模型，原始媒體檔案則不會。{{brand}} 只負責準備。當它準備一個轉換工作時，該工作會以確認卡片的形式，從第 1 步進入上述路徑，在你按下按鈕之前什麼都不會開始。隱私權政策第 1.13 節詳細說明了 {{brand}} 會傳送與儲存哪些內容。",
+      "yourFilesLink": "每個工具傳送什麼，逐列說明"
     },
     "faq": {
       "title": "關於運作方式的問題",
@@ -752,7 +809,7 @@
             "body": "在 Aperture、Darkroom 或 Motion 中，按 Ctrl+J 並描述你想要的效果。每個編輯器都有可以嘗試的入門提示。",
             "steps": [
               "在 Aperture 中，試試「修正光線」、「營造憂鬱氛圍」、「只保留紅色」或「復古底片風格」。",
-              "在 Darkroom 中，試試「電影感調色」、「加入下三分之一字幕條」、「縮短停頓」或「讓人聲更清楚」。",
+              "在 Darkroom 中，試試「電影感調色」、「加入下三分之一字幕條」、「縮短停頓」、「讓人聲更清楚」，或用媒體庫裡的檔案「剪一支短片」。",
               "在 Motion 中，試試「滑入的下方字幕條」、「讓我的標誌登場」或「為這段文字加入進場動畫」。",
               "閱讀出現的變更清單，然後保留它、用後續訊息調整它，或將它復原。"
             ],
@@ -783,7 +840,7 @@
           },
           "plan": {
             "title": "規劃我的編輯",
-            "body": "對於較大的變更，「規劃我的編輯」會讓 {{brand}} 先把整個編輯寫成一系列步驟。你可以只執行其中一個步驟，也可以全部執行。一次規劃會用掉你數次每日編輯，面板會在你按下之前告訴你次數。"
+            "body": "對於較大的變更，「規劃我的編輯」會讓 {{brand}} 先把整個編輯寫成一系列步驟。你可以只執行其中一個步驟，也可以全部執行。在 Darkroom 中，規劃改為提供「開始剪輯」按鈕：它會逐一執行各個步驟，每步之間重新讀取你的專案，遇到第一個無法完成的步驟就停下。每一步都是獨立的復原步驟，「復原整個剪輯」會讓專案回到第一步之前的樣子。一次規劃會用掉你數次每日編輯，剪輯的每一步還會再用掉一些；在你按下任何按鈕之前，面板會同時顯示這兩項。{{brand}} 只用媒體庫裡的檔案剪輯，所以絕不會憑空捏造畫面或音樂。"
           },
           "undo": {
             "title": "復原",
@@ -2290,6 +2347,7 @@
         "ai_voice_cleanup": "人聲清理",
         "ai_isolate_vocals": "人聲分離",
         "ai_remove_vocals": "人聲移除",
+        "ai_split_stems": "分軌拆分",
         "video_summary": "影片摘要"
       },
       "deletesOn": "將於 {{date}} 刪除",
@@ -2618,6 +2676,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "已連結的應用程式",
+      "intro": "你允許處理 Darkroom 專案的 AI 應用程式。中斷連結後，該應用程式的存取權會立即結束。",
+      "loading": "正在載入已連結的應用程式…",
+      "loadFailed": "無法載入已連結的應用程式。請重新載入頁面再試一次。",
+      "empty": "沒有已連結的應用程式。",
+      "connected": "連結於 {{date}}",
+      "lastUsed": "上次使用：{{date}}",
+      "neverUsed": "尚未使用",
+      "returnsTo": "返回至 {{host}}",
+      "permissionsLabel": "可以",
+      "permissions": {
+        "darkroom:read": "查看你的 Darkroom 專案",
+        "darkroom:edit": "編輯開啟中的專案",
+        "tools:run": "執行工具"
+      },
+      "disconnect": "中斷連結",
+      "disconnectTitle": "要中斷 {{app}} 的連結嗎？",
+      "disconnectBody": "{{app}} 會立即失去你帳號的存取權。如需再次使用，請從該應用程式重新連結。",
+      "disconnectConfirm": "中斷連結",
+      "cancel": "取消",
+      "disconnected": "已中斷 {{app}} 的連結。",
+      "disconnectFailed": "無法中斷 {{app}} 的連結。請再試一次。"
     }
   },
   "homeContent": {
@@ -2712,7 +2794,8 @@
     "moreTools": "{{category}}：另外 {{count}} 個",
     "alsoLine": "另稱：{{names}}。",
     "photoEditor": "照片編輯器",
-    "apertureTutorial": "{{brand}} 教學"
+    "apertureTutorial": "{{brand}} 教學",
+    "mediTutorial": "{{brand}} 教學"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "導覽路徑",
@@ -2742,7 +2825,9 @@
     "aliasHeading": "完整指南、範例與常見問題",
     "aliasLink": "閱讀 {{name}} 的完整指南",
     "workedExamplesHeading": "實際範例",
-    "whenNotToUseHeading": "何時不適合使用此工具"
+    "whenNotToUseHeading": "何時不適合使用此工具",
+    "sizePresetsHeading": "壓縮到指定大小",
+    "sizePresetUse": "使用這個大小"
   },
   "contentStudioGuide": {
     "summaryTitle": "Darkroom 的運作方式：快速指南",
@@ -3484,5 +3569,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "連結 AI 應用程式",
+    "eyebrow": "連結 AI 應用程式",
+    "title": "允許 {{app}} 使用你的帳號嗎？",
+    "intro": "{{app}} 要求處理你的 Darkroom 專案。它只會在你要求時動作，且僅限下列權限。",
+    "loading": "正在檢查要求…",
+    "signedOutTitle": "登入後繼續",
+    "signedOutBody": "有一個 AI 應用程式要求連結你的 Media Manipulator 帳號。登入後即可查看它要求的內容並做出決定。",
+    "signIn": "登入",
+    "permissionsTitle": "{{app}} 將能夠",
+    "permissions": {
+      "darkroom:read": "查看你的 Darkroom 專案：名稱、素材、軌道、標題和字幕。",
+      "darkroom:edit": "編輯你在 Darkroom 中開啟的專案。每次變更都是一個可以復原的步驟。",
+      "tools:run": "執行會計入你方案每日額度的工具。"
+    },
+    "cannotTitle": "它永遠無法",
+    "cannot": "刪除專案、開始匯出，或變更你的帳號或帳單。",
+    "appLabel": "應用程式",
+    "returnLabel": "返回至",
+    "unknownApp": "此應用程式不是 Claude 或 ChatGPT。只有在你知道開發者是誰時才允許。",
+    "loopbackWarning": "此應用程式在你自己的電腦上執行（{{host}}）。只有在你剛剛親自開始連結時才允許。",
+    "dataNote": "當你請 {{app}} 處理某個專案時，它會收到該專案的詳細資料，以及它執行的工具結果。此後適用該應用程式自己的條款和隱私權政策。",
+    "privacyLink": "我們如何處理這些資訊",
+    "disconnectNote": "你可以隨時在「帳號」的「隱私與資料」中中斷連結。",
+    "allow": "允許",
+    "deny": "拒絕",
+    "allowing": "正在連結…",
+    "denying": "正在取消…",
+    "redirecting": "正在返回 {{app}}…",
+    "goneTitle": "此要求已結束",
+    "goneBody": "它已獲得回覆，或已在 30 分鐘後過期。請從 AI 應用程式重新開始連結。",
+    "offTitle": "暫時無法連結 AI 應用程式",
+    "offBody": "此帳號暫時無法連結 AI 應用程式。",
+    "missingTitle": "沒有可顯示的要求",
+    "missingBody": "當有 AI 應用程式要求連結你的帳號時，就會開啟此頁面。請從 AI 應用程式開始連結。",
+    "failed": "發生錯誤。請再試一次。",
+    "retry": "再試一次"
   }
 }

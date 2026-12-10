@@ -81,6 +81,35 @@
       "doAll": "Esegui tutti i passaggi",
       "doStepMessage": "Esegui il passaggio {{n}}: {{step}}",
       "doAllMessage": "Esegui tutti i passaggi del piano.",
+      "build": {
+        "button": "Montalo",
+        "stepCount_one": "{{count}} passaggio",
+        "stepCount_many": "{{count}} passaggi",
+        "stepCount_other": "{{count}} passaggi",
+        "editCount_one": "{{count}} modifica",
+        "editCount_many": "{{count}} modifiche",
+        "editCount_other": "{{count}} modifiche",
+        "cost": "{{steps}}, {{edits}} dal tuo limite di oggi (il piano è già pagato).",
+        "costUnlimited": "{{steps}}. Le tue modifiche sono illimitate.",
+        "capped_one": "Oggi ti resta {{count}} modifica, quindi il montaggio arriva fino al passaggio {{n}}.",
+        "capped_many": "Oggi ti restano {{count}} modifiche, quindi il montaggio arriva fino al passaggio {{n}}.",
+        "capped_other": "Oggi ti restano {{count}} modifiche, quindi il montaggio arriva fino al passaggio {{n}}.",
+        "cappedMax": "Un montaggio esegue al massimo {{max}} passaggi, quindi questo arriva fino al passaggio {{n}}.",
+        "noneLeft": "Oggi non ti restano modifiche, quindi il montaggio non può partire. Si ricaricano a mezzanotte UTC.",
+        "running": "Montaggio in corso: passaggio {{n}} di {{total}}…",
+        "waiting": "Il passaggio {{n}} di {{total}} aspetta che tu prema Applica.",
+        "completed": "Il montaggio è pronto. Annulla un passaggio alla volta, oppure tutto il montaggio in un colpo.",
+        "cappedDone": "Il resto del piano è ancora qui sopra: premi «Esegui questo passaggio» su ciascuno quando avrai di nuovo modifiche.",
+        "failed": "Non è stato possibile eseguire il passaggio {{n}} di {{total}}, quindi il montaggio si è fermato lì.",
+        "stopped": "Il montaggio si è fermato al passaggio {{n}} di {{total}}.",
+        "discarded": "Hai scartato il passaggio {{n}} di {{total}}, quindi il montaggio si è fermato lì.",
+        "limit": "Le modifiche di oggi sono finite al passaggio {{n}} di {{total}}, quindi il montaggio si è fermato.",
+        "error": "Qualcosa è andato storto al passaggio {{n}} di {{total}}, quindi il montaggio si è fermato.",
+        "kept": "I passaggi precedenti restano. Annullali uno alla volta, oppure tutti insieme.",
+        "undoAll": "Annulla tutto il montaggio",
+        "undoneAll": "Tutto il montaggio è annullato: il progetto è tornato com'era prima del passaggio 1.",
+        "nextExport": "Avanti: esporta"
+      },
       "applied": "{{brand}}: {{summary}}",
       "undo": "Annulla",
       "undone": "Annullato.",
@@ -115,7 +144,8 @@
           "cinematic": "Color grading cinematografico",
           "lowerThird": "Aggiungi un sottopancia",
           "pauses": "Accorcia le pause",
-          "voice": "Rendi la voce più chiara"
+          "voice": "Rendi la voce più chiara",
+          "buildCut": "Monta un breve video"
         },
         "vector": {
           "lowerThird": "Sottopancia che scivola dentro",
@@ -190,7 +220,9 @@
           "captionWords_many": "{{count}} parole dei sottotitoli enfatizzate",
           "canvas": "Formato dell’immagine cambiato in {{aspect}}",
           "keyframes_many": "{{clip}} animata con {{count}} fotogrammi chiave",
-          "rippleRange": "Tagliati {{seconds}} s da {{from}} s a {{to}} s e chiuso lo spazio"
+          "rippleRange": "Tagliati {{seconds}} s da {{from}} s a {{to}} s e chiuso lo spazio",
+          "addClip": "{{name}} aggiunto a {{track}} a {{at}} s",
+          "addClipEnd": "{{name}} aggiunto alla fine di {{track}}"
         },
         "field": {
           "opacity": "Opacità",
@@ -281,7 +313,9 @@
         "px": "px",
         "s": "s",
         "semitones": "semitoni",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Formato della trascrizione",
@@ -326,8 +360,11 @@
         "trimStart": "Taglia inizio",
         "trimEnd": "Taglia fine",
         "stemFormat": "Formato di output",
+        "vocalMode": "Modalità",
+        "stems": "Stem",
         "upscaleScale": "Fattore di ingrandimento",
         "faceMode": "Effetto sui volti",
+        "backgroundFill": "Sfondo del JPG",
         "textDetect": "Cosa nascondere",
         "textRedaction": "Stile di oscuramento",
         "startTime": "Inizio",
@@ -361,7 +398,10 @@
         "textSize": "Dimensione testo",
         "textColor": "Colore testo",
         "textGravity": "Posizione testo",
-        "depth": "Profondità"
+        "depth": "Profondità",
+        "targetMB": "Dimensione obiettivo",
+        "targetKB": "Dimensione obiettivo",
+        "preset": "Dimensione predefinita"
       },
       "values": {
         "Center": "Centro",
@@ -432,7 +472,15 @@
         "treble_boost": "Potenziamento acuti",
         "video": "Video",
         "vintage": "Vintage",
-        "vocal": "Voce"
+        "vocal": "Voce",
+        "white": "Bianco",
+        "black": "Nero",
+        "remove": "Rimuovi la voce",
+        "isolate": "Isola la voce",
+        "split": "Dividi in stem",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
       }
     }
   }

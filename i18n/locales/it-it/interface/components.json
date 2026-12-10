@@ -299,7 +299,8 @@
       "sizes": "Da {{before}} a {{after}}",
       "smaller": "Da {{before}} a {{after}}, {{percent}} più leggero",
       "larger": "Da {{before}} a {{after}}, più pesante dell'originale",
-      "lowerQuality": "Prova una qualità più bassa per ottenere un file più leggero."
+      "lowerQuality": "Prova una qualità più bassa per ottenere un file più leggero.",
+      "target": "Obiettivo {{target}}, risultato {{after}}"
     },
     "keepsUntil": "Conservato fino al",
     "loading": "Caricamento dell'anteprima…",
@@ -411,7 +412,19 @@
       "next": "Successivo",
       "tooLarge": "Troppo grande per l'anteprima nel browser.",
       "unreadable": "Impossibile leggere questo archivio nel browser.",
-      "noSingleEntry": "I singoli file non possono essere scaricati dal server, quindi scarica l'archivio completo."
+      "noSingleEntry": "I singoli file non possono essere scaricati dal server, quindi scarica l'archivio completo.",
+      "stemsSummary_one": "{{count}} stem",
+      "stemsSummary_other": "{{count}} stem",
+      "stemNames": {
+        "vocals": "Voce",
+        "instrumental": "Base strumentale",
+        "drums": "Batteria",
+        "bass": "Basso",
+        "guitar": "Chitarra",
+        "piano": "Pianoforte",
+        "other": "Altro"
+      },
+      "stemsNote": "Ogni stem si può ascoltare qui prima del download. Scarica salva l'intero ZIP; il pulsante di una riga salva solo quello stem."
     },
     "pdf": {
       "title": "Anteprima PDF",

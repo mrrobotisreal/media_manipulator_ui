@@ -262,7 +262,7 @@
         "title": "KI-Bildwerkzeuge",
         "items": [
           "<strong>Gesichtsunschärfe / Verpixelung / Schwarzer Balken</strong> — automatische Gesichtserkennung mit drei Datenschutzstilen.",
-          "<strong>Hintergrund entfernen</strong> — erzeugt ein transparentes PNG mit BiRefNet-, ISNet- oder U2Net-Modellen.",
+          "<strong>Hintergrund entfernen</strong> — stellt das Motiv mit BiRefNet-, ISNet- oder U2Net-Modellen frei, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.",
           "<strong>KI-Hochskalierung</strong> — Real-ESRGAN 2x oder 4x mit foto- oder anime-optimierten Modellen.",
           "<strong>Text/personenbezogene Daten schwärzen</strong> — OCR-basierte Schwärzung mit schwarzem Balken, Weichzeichnung oder Verpixelung.",
           "<strong>Objekt entfernen</strong> — Rechtecke über unerwünschten Objekten aufziehen, LaMa-Inpainting (simple-lama-inpainting) rekonstruiert den Hintergrund."
@@ -288,30 +288,97 @@
       ],
       "outro": "Sobald das Transkript fertig ist, laufen automatisch eine Zusammenfassung und eine Inhaltssicherheitsprüfung, damit Sie lange Aufnahmen schnell überblicken können."
     },
-    "privacy": {
-      "title": "Datenschutz & Leistung",
-      "security": {
-        "title": "Sicherheit & Datenschutz",
-        "items": [
-          "Alle Uploads nutzen HTTPS-Verschlüsselung",
-          "Sie bestimmen, wie lange Dateien aufbewahrt werden (24 Stunden für Gäste)",
-          "Die KI-Werkzeuge des Konverters laufen auf unseren eigenen Servern, daher sieht kein KI-Anbieter Dritter Ihre Dateien (Medi, der Assistent, ist die einzige Ausnahme)",
-          "Automatische Inhaltssicherheitsprüfung auf missbräuchliches oder illegales Material"
-        ],
-        "linkPrefix": "Weitere Einzelheiten finden Sie in unserer",
-        "linkText": "Datenschutzerklärung",
-        "linkSuffix": "."
+    "yourFiles": {
+      "title": "Was mit Ihrer Datei passiert",
+      "intro": "Jeder Upload gelangt über eine verschlüsselte HTTPS-Verbindung zu uns, und Uploads können von unserer automatischen Inhaltssicherheitsprüfung geprüft werden. Was danach passiert, hängt vom Werkzeug ab: Einige Editoren erledigen den Großteil ihrer Arbeit in Ihrem Browser, und nur Medi, der Assistent, nutzt einen externen KI-Dienst.",
+      "caption": "Für jede Art von Werkzeug: was hochgeladen wird, wo die Arbeit läuft, wer sonst etwas erhält und wann es gelöscht wird.",
+      "columns": {
+        "tool": "Werkzeug",
+        "uploaded": "Was hochgeladen wird",
+        "where": "Wo die Arbeit läuft",
+        "others": "Wer sonst etwas erhält",
+        "deleted": "Wann es gelöscht wird"
       },
-      "quality": {
-        "title": "Qualität & Leistung",
-        "items": [
-          "FFmpeg und ImageMagick treiben die Standard-Pipelines an",
-          "Der Export animierter GIFs verkettet FFmpeg mit gifsicle für kleine, palettenoptimierte Dateien",
-          "KI-Aufträge laufen auf einer dedizierten NVIDIA-GPU",
-          "Echtzeit-Fortschritt wird an Ihren Browser übertragen",
-          "Sitzungs-Konvertierungsverlauf, damit Sie aktuelle Ergebnisse erneut aufrufen können"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Konverter-Werkzeuge",
+          "examples": "Bild, Video, Audio, PDF und Metadaten",
+          "uploaded": "Die Datei, die Sie auswählen.",
+          "where": "Unsere eigenen Server, mit Werkzeugen wie FFmpeg und ImageMagick.",
+          "others": "Kein KI-Unternehmen. Videos werden in Amazon S3 gespeichert, betrieben von Amazon Web Services.",
+          "deleted": "Gäste: nach 24 Stunden. Angemeldet: nach der Zeit, die Sie wählen. Der Metadaten-Viewer löscht seine Kopie, sobald der Bericht fertig ist."
+        },
+        {
+          "tool": "KI-Werkzeuge",
+          "examples": "Hintergrund entfernen, Hochskalieren, Gesichter verpixeln, Objekte entfernen, Gesang, Rauschen und Restaurierung",
+          "uploaded": "Die Datei, die Sie auswählen.",
+          "where": "Unser eigener GPU-Server, mit offenen Modellen, die wir selbst hosten, etwa Real-ESRGAN, rembg, LaMa und Demucs.",
+          "others": "Kein KI-Unternehmen. Videos werden in Amazon S3 gespeichert.",
+          "deleted": "Gäste: nach 24 Stunden. Angemeldet: nach der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Transkription und Zusammenfassungen",
+          "examples": "Einschließlich Untertitelübersetzung",
+          "uploaded": "Die Video- oder Audiodatei.",
+          "where": "Unser eigener GPU-Server. Whisper schreibt das Transkript; die Zusammenfassung, die Sicherheitsprüfung und die Untertitelübersetzung nutzen Sprachmodelle, die wir mit Ollama betreiben.",
+          "others": "Kein KI-Unternehmen erhält die Datei, das Transkript oder die Zusammenfassung. Videos werden in Amazon S3 gespeichert.",
+          "deleted": "Transkripte und Zusammenfassungen sind Ergebnisse wie alle anderen. Gäste: nach 24 Stunden. Angemeldet: nach der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Stimmwerkzeuge",
+          "examples": "Stimmklonen, Stimmdesigner und Stimmverwandler",
+          "uploaded": "Ihre Aufnahme und der Text, der gesprochen werden soll.",
+          "where": "Unser eigener GPU-Server, mit Chatterbox und Qwen3-TTS.",
+          "others": "Kein KI-Unternehmen, und Ihre Stimme wird nie zum Trainieren eines Modells verwendet. Gespeicherte Stimmen liegen in Amazon S3.",
+          "deleted": "Aufnahmen und erzeugte Sprache: wie jede andere Datei. Eine gespeicherte Stimme folgt der Zeit, die Sie wählen, und beim Löschen wird ihre Aufnahme sofort entfernt."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Videoeditor",
+          "uploaded": "Die Medien, die Sie einem Projekt hinzufügen.",
+          "where": "Bearbeitung und Vorschau laufen in Ihrem Browser; Vorschaukopien, Exporte und KI-Schritte entstehen auf unseren Servern.",
+          "others": "Kein KI-Unternehmen, außer Sie fragen Medi (letzte Zeile). Medien und Projekte werden in Amazon S3 gespeichert.",
+          "deleted": "Gäste: nach 24 Stunden. Angemeldet: Projekte und ihre Medien folgen der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Fotoeditor",
+          "uploaded": "Das Foto, nur wenn Sie exportieren, ein Motiv auswählen oder Stellen per KI reparieren, Ihre Bearbeitungen auf weitere Fotos anwenden oder ein Projekt in Ihrem Konto speichern.",
+          "where": "Anpassungen und Vorschau laufen in Ihrem Browser; Exporte laufen auf unseren Servern, Motivauswahl und Reparatur auf unserem eigenen GPU-Server.",
+          "others": "Kein anderes Unternehmen erhält Ihre Fotos, außer Sie fragen Medi (letzte Zeile).",
+          "deleted": "Ohne Konto bleibt das Foto in Ihrem Browser, und der Upload für einen Export oder KI-Schritt wird 24 Stunden aufbewahrt. Angemeldet: Exporte und gespeicherte Projekte folgen der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Motion",
+          "examples": "SVG-Animationseditor",
+          "uploaded": "Nichts, außer Sie speichern ein Projekt in Ihrem Konto.",
+          "where": "In Ihrem Browser, Exporte eingeschlossen. Unser Server zählt nur jeden Export (Format, Ausgabehöhe, Bildrate und Länge), um das Tageskontingent anzuwenden.",
+          "others": "Niemand, außer Sie fragen Medi (letzte Zeile). Ein gespeichertes Projekt liegt auf unseren Servern und in Amazon S3.",
+          "deleted": "Ohne Konto bleiben Projekte in Ihrem Browser. Gespeicherte Projekte folgen der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Medi",
+          "examples": "Der Assistent",
+          "uploaded": "Was Sie eingeben und die Seite, auf der Sie sind; in einem Editor eine kurze Zusammenfassung Ihres Projekts und, wenn eine Bearbeitung es erfordert, ein kleines Vorschaubild.",
+          "where": "Die Claude-Modelle von Anthropic, erreicht über OpenRouter. Nur Anthropic, ohne Ausweichen auf andere Anbieter.",
+          "others": "OpenRouter und Anthropic. Medi sendet ihnen nicht Ihre Originaldateien.",
+          "deleted": "Angemeldet: Unterhaltungen folgen der Zeit, die Sie wählen. Nicht angemeldet: nicht gespeichert. Vorschaubilder speichern wir nie. Was Anthropic aufbewahrt, steht in der Datenschutzerklärung."
+        }
+      ],
+      "providers": "Unsere Hosting- und Netzwerkanbieter transportieren jeden Upload auf dem Weg zu unseren Servern.",
+      "gpu": {
+        "title": "Unser eigener GPU-Server",
+        "body": "Die Medienwerkzeuge laufen auf Servern, die wir selbst betreiben, darunter ein GPU-Server für die KI-Arbeit, mit offenen Modellen, die wir selbst hosten: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS und Sprachmodelle über Ollama. Bei den Medienwerkzeugen erhält kein KI-Anbieter Dritter Ihre Datei, und wir verwenden Ihre Dateien nie zum Trainieren eines Modells. Medi ist die einzige Ausnahme auf der Website, und seine Zeile oben sagt genau, was er sendet."
+      },
+      "deletion": {
+        "title": "Wann Dateien gelöscht werden",
+        "body": "Ohne Konto werden Dateien 24 Stunden nach ihrer Erstellung gelöscht. Angemeldet wählen Sie einen Zeitraum von 24 Stunden bis 2 Jahre, in jedem Tarif gleich, und Sie können eine Datei, alle Ihre Dateien oder Ihr Konto schon früher löschen. Eine automatische Bereinigung entfernt abgelaufene Dateien kurz nach Ablauf des Zeitraums. Wir bewahren keine Sicherungen von Medien auf, daher lässt sich eine gelöschte Datei nicht wiederherstellen. Die einzige Ausnahme ist Material, das wir nach dem Gesetz aufbewahren oder melden müssen, etwa mutmaßlich illegale Inhalte."
+      },
+      "medi": {
+        "title": "Was Medi sendet",
+        "body": "Medi ist die einzige Funktion, die einen externen KI-Dienst nutzt. Ihre Nachricht, die Seite, auf der Sie sind, und in einem Editor eine kurze Zusammenfassung Ihres Projekts sowie ein kleines Vorschaubild, wenn eine Bearbeitung es erfordert, gehen über OpenRouter an die Claude-Modelle von Anthropic. Wir stellen jede Anfrage so ein, dass sie nur an Anthropic geht, ohne Ausweichen auf andere Anbieter und unter Ausschluss von Anbietern, die Nutzerdaten sammeln. Medi sendet nicht Ihre Originaldateien."
+      },
+      "policy": "Alle Einzelheiten stehen in der <link>Datenschutzerklärung</link>."
     },
     "next": {
       "title": "Wie geht es weiter?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "Was in Ihrem Browser läuft und was auf unseren Servern",
-      "intro": "Nicht alles ist ein Serverauftrag. Die Aufteilung ist wichtig für den Datenschutz und für die Geschwindigkeit.",
-      "items": [
-        "Konverter-Tools (Bild, Video, Audio, PDF, Metadaten): Die Datei wird hochgeladen und auf unseren Servern verarbeitet, nach den sieben Schritten oben.",
-        "Aperture: Die Live-Vorschau und die Anpassungen laufen in Ihrem Browser. Ein Foto wird hochgeladen, wenn Sie exportieren, ein Motiv per KI auswählen, Stellen reparieren oder Ihre Bearbeitungen auf einen Stapel anwenden, oder wenn Sie ein Projekt in Ihrem Konto speichern.",
-        "Motion: Projekte und Exporte entstehen in Ihrem Browser. Der Server zählt lediglich einen anrechenbaren Export, bevor Ihr Browser ihn ausführt, um das Tageskontingent durchzusetzen, und speichert ein Projekt nur, wenn Sie es in Ihrem Konto speichern.",
-        "Darkroom: Bearbeitung und Vorschau finden in Ihrem Browser statt; Exporte werden auf das tägliche Exportkontingent Ihres Tarifs angerechnet, und Projekte, die Sie in Ihrem Konto speichern, folgen Ihrer Aufbewahrungsdauer.",
-        "Stimmwerkzeuge: Aufnahmen und Text werden auf unserem eigenen GPU-Server verarbeitet, und gespeicherte Stimmen bleiben in Ihrem Konto, bis Sie sie löschen."
-      ]
-    },
     "failures": {
       "title": "Wenn etwas schiefgeht",
       "intro": "Die meisten Probleme fallen in eine von vier Gruppen, und jede hat einen vorhersehbaren Ausgang.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "Wo {{brand}} ins Bild passt",
-      "body": "{{brand}}, der Assistent, ist die einzige Funktion, die einen externen KI-Dienst nutzt: Ihre Nachricht, die Seite, auf der Sie sich befinden, und in einem Editor eine kurze Zusammenfassung Ihres Projekts gehen über OpenRouter an die Claude-Modelle von Anthropic, die Original-Mediendateien hingegen nicht. {{brand}} bereitet nur vor. Wenn er einen Konverterauftrag vorbereitet, tritt der Auftrag bei Schritt 1 als Bestätigungskarte in den oben beschriebenen Weg ein, und nichts startet, bevor Sie auf die Schaltfläche klicken. Die Datenschutzerklärung beschreibt in Abschnitt 1.13 genau, was {{brand}} sendet und speichert."
+      "body": "{{brand}}, der Assistent, ist die einzige Funktion, die einen externen KI-Dienst nutzt: Ihre Nachricht, die Seite, auf der Sie sich befinden, und in einem Editor eine kurze Zusammenfassung Ihres Projekts gehen über OpenRouter an die Claude-Modelle von Anthropic, die Original-Mediendateien hingegen nicht. {{brand}} bereitet nur vor. Wenn er einen Konverterauftrag vorbereitet, tritt der Auftrag bei Schritt 1 als Bestätigungskarte in den oben beschriebenen Weg ein, und nichts startet, bevor Sie auf die Schaltfläche klicken. Die Datenschutzerklärung beschreibt in Abschnitt 1.13 genau, was {{brand}} sendet und speichert.",
+      "yourFilesLink": "Was jedes Werkzeug sendet, Zeile für Zeile"
     },
     "faq": {
       "title": "Fragen zur Funktionsweise",
@@ -752,7 +809,7 @@
             "body": "Drücken Sie in Aperture, Darkroom oder Motion Ctrl+J und beschreiben Sie, was Sie möchten. Jeder Editor bietet Vorschläge zum Ausprobieren.",
             "steps": [
               "Probieren Sie in Aperture „Licht korrigieren“, „Düstere Stimmung erzeugen“, „Nur das Rot behalten“ oder „Vintage-Filmlook“.",
-              "Probieren Sie in Darkroom „Kinolook-Farbkorrektur“, „Bauchbinde hinzufügen“, „Pausen straffen“ oder „Stimme klarer machen“.",
+              "Probieren Sie in Darkroom „Kinolook-Farbkorrektur“, „Bauchbinde hinzufügen“, „Pausen straffen“, „Stimme klarer machen“ oder „Kurzen Schnitt bauen“ aus den Dateien in Ihrer Medienablage.",
               "Probieren Sie in Motion „Bauchbinde, die hereingleitet“, „Mein Logo enthüllen“ oder „Diesen Text einblenden“.",
               "Lesen Sie die Änderungsliste, die erscheint, und behalten Sie die Änderung dann, passen Sie sie mit einer weiteren Nachricht an oder machen Sie sie rückgängig."
             ],
@@ -783,7 +840,7 @@
           },
           "plan": {
             "title": "Bearbeitung planen",
-            "body": "Bei einer größeren Änderung lässt „Bearbeitung planen“ {{brand}} zuerst die gesamte Bearbeitung als Schritte aufschreiben. Sie können einen einzelnen Schritt ausführen oder alle. Ein Plan verbraucht mehrere Ihrer täglichen Bearbeitungen, und das Panel zeigt Ihnen, wie viele, bevor Sie klicken."
+            "body": "Bei einer größeren Änderung lässt „Bearbeitung planen“ {{brand}} zuerst die gesamte Bearbeitung als Schritte aufschreiben. Sie können einen einzelnen Schritt ausführen oder alle. In Darkroom hat der Plan stattdessen die Schaltfläche „Bauen“: Sie führt die Schritte nacheinander aus, liest Ihr Projekt zwischen ihnen neu ein und hält beim ersten Schritt an, der sich nicht ausführen lässt. Jeder Schritt ist ein eigener Rückgängig-Schritt, und „Ganzen Bau rückgängig machen“ stellt das Projekt so wieder her, wie es vor dem ersten war. Ein Plan verbraucht mehrere Ihrer täglichen Bearbeitungen und jeder Schritt eines Baus weitere; das Panel zeigt beides, bevor Sie etwas anklicken. {{brand}} baut nur aus den Dateien in Ihrer Medienablage und erfindet daher nie Videomaterial oder Musik."
           },
           "undo": {
             "title": "Rückgängig",
@@ -2290,6 +2347,7 @@
         "ai_voice_cleanup": "Stimmenbereinigung",
         "ai_isolate_vocals": "Gesangsisolierung",
         "ai_remove_vocals": "Gesangsentfernung",
+        "ai_split_stems": "Stem-Trennung",
         "video_summary": "Videozusammenfassung"
       },
       "deletesOn": "Wird am {{date}} gelöscht",
@@ -2618,6 +2676,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Verbundene Apps",
+      "intro": "KI-Apps, denen Sie die Arbeit mit Ihren Darkroom-Projekten erlaubt haben. Eine getrennte App verliert sofort den Zugriff.",
+      "loading": "Verbundene Apps werden geladen…",
+      "loadFailed": "Verbundene Apps konnten nicht geladen werden. Laden Sie die Seite neu.",
+      "empty": "Keine Apps verbunden.",
+      "connected": "Verbunden am {{date}}",
+      "lastUsed": "Zuletzt genutzt am {{date}}",
+      "neverUsed": "Noch nicht genutzt",
+      "returnsTo": "Leitet zurück zu {{host}}",
+      "permissionsLabel": "Darf",
+      "permissions": {
+        "darkroom:read": "Darkroom-Projekte sehen",
+        "darkroom:edit": "Das geöffnete Projekt bearbeiten",
+        "tools:run": "Werkzeuge ausführen"
+      },
+      "disconnect": "Trennen",
+      "disconnectTitle": "{{app}} trennen?",
+      "disconnectBody": "{{app}} verliert sofort den Zugriff auf Ihr Konto. Um die App wieder zu nutzen, verbinden Sie sie erneut aus der App heraus.",
+      "disconnectConfirm": "Trennen",
+      "cancel": "Abbrechen",
+      "disconnected": "{{app}} wurde getrennt.",
+      "disconnectFailed": "{{app}} konnte nicht getrennt werden. Versuchen Sie es erneut."
     }
   },
   "homeContent": {
@@ -2712,7 +2794,8 @@
     "moreTools": "{{category}}: {{count}} weitere",
     "alsoLine": "Auch: {{names}}.",
     "photoEditor": "Fotoeditor",
-    "apertureTutorial": "{{brand}}-Tutorial"
+    "apertureTutorial": "{{brand}}-Tutorial",
+    "mediTutorial": "{{brand}}-Tutorial"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Brotkrumen-Navigation",
@@ -2742,7 +2825,9 @@
     "aliasHeading": "Vollständige Anleitung, Beispiele und FAQ",
     "aliasLink": "Die vollständige Anleitung zu {{name}} lesen",
     "workedExamplesHeading": "Rechenbeispiele",
-    "whenNotToUseHeading": "Wann Sie dieses Tool nicht verwenden sollten"
+    "whenNotToUseHeading": "Wann Sie dieses Tool nicht verwenden sollten",
+    "sizePresetsHeading": "Auf eine Größe komprimieren",
+    "sizePresetUse": "Diese Größe verwenden"
   },
   "contentStudioGuide": {
     "summaryTitle": "So funktioniert Darkroom — Kurzanleitung",
@@ -3484,5 +3569,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "KI-App verbinden",
+    "eyebrow": "KI-App verbinden",
+    "title": "{{app}} Zugriff auf Ihr Konto erlauben?",
+    "intro": "{{app}} möchte mit Ihren Darkroom-Projekten arbeiten. Die App handelt nur, wenn Sie sie darum bitten, und nur mit den unten genannten Berechtigungen.",
+    "loading": "Anfrage wird geprüft…",
+    "signedOutTitle": "Melden Sie sich an, um fortzufahren",
+    "signedOutBody": "Eine KI-App möchte sich mit Ihrem Media-Manipulator-Konto verbinden. Melden Sie sich an, um zu sehen, was sie anfragt, und zu entscheiden.",
+    "signIn": "Anmelden",
+    "permissionsTitle": "{{app}} kann dann",
+    "permissions": {
+      "darkroom:read": "Ihre Darkroom-Projekte sehen: Namen, Clips, Spuren, Titel und Untertitel.",
+      "darkroom:edit": "Das in Darkroom geöffnete Projekt bearbeiten. Jede Änderung ist ein Schritt, den Sie rückgängig machen können.",
+      "tools:run": "Werkzeuge ausführen, die auf das Tageskontingent Ihres Tarifs angerechnet werden."
+    },
+    "cannotTitle": "Niemals möglich ist",
+    "cannot": "Ein Projekt löschen, einen Export starten oder Ihr Konto oder Ihre Abrechnung ändern.",
+    "appLabel": "App",
+    "returnLabel": "Leitet Sie zurück zu",
+    "unknownApp": "Diese App ist weder Claude noch ChatGPT. Erlauben Sie den Zugriff nur, wenn Sie wissen, wer sie entwickelt hat.",
+    "loopbackWarning": "Diese App läuft auf Ihrem eigenen Computer ({{host}}). Erlauben Sie den Zugriff nur, wenn Sie die Verbindung gerade selbst gestartet haben.",
+    "dataNote": "Wenn Sie {{app}} bitten, an einem Projekt zu arbeiten, erhält die App die Details dieses Projekts und die Ergebnisse der Werkzeuge, die sie ausführt. Danach gelten ihre eigenen Nutzungsbedingungen und Datenschutzbestimmungen.",
+    "privacyLink": "Wie wir damit umgehen",
+    "disconnectNote": "Sie können sie jederzeit trennen: Konto → Datenschutz & Daten.",
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "allowing": "Verbindung wird hergestellt…",
+    "denying": "Wird abgebrochen…",
+    "redirecting": "Sie werden zu {{app}} zurückgeleitet…",
+    "goneTitle": "Diese Anfrage ist beendet",
+    "goneBody": "Sie wurde bereits beantwortet oder ist nach 30 Minuten abgelaufen. Starten Sie die Verbindung erneut in der KI-App.",
+    "offTitle": "KI-Apps können noch nicht verbunden werden",
+    "offBody": "Dieses Konto kann noch keine KI-Apps verbinden.",
+    "missingTitle": "Keine Anfrage vorhanden",
+    "missingBody": "Diese Seite öffnet sich, wenn eine KI-App sich mit Ihrem Konto verbinden möchte. Starten Sie die Verbindung in der KI-App.",
+    "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+    "retry": "Erneut versuchen"
   }
 }

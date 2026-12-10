@@ -5012,14 +5012,15 @@ const ptBrToolPages = {
     'compress-image': {
       name: 'Comprimir imagem',
       h1: 'Comprimir imagem online grátis',
-      tagline: 'Reduza o tamanho de arquivos JPG, PNG e WebP para sites mais rápidos, envios menores e compartilhamento mais fácil.',
+      tagline: 'Reduza arquivos JPG, PNG e WebP por qualidade, ou até um tamanho em KB que você define, para sites mais rápidos e formulários de envio com limite.',
       metaTitle: 'Comprimir imagem online grátis | Media Manipulator',
       metaDescription: 'Compressor de imagens online gratuito. Reduza o tamanho de arquivos JPG, PNG e WebP mantendo boa qualidade. Sem cadastro. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Comprimir imagem online grátis',
       ogDescription: 'Reduza o tamanho de arquivos JPG, PNG e WebP mantendo boa qualidade. Grátis, rápido e sem cadastro.',
-      intro: 'Comprimir uma imagem significa recodificá-la para que a mesma imagem ocupe menos bytes. Esta página abre o conversor de imagens com o campo de qualidade já definido em 80 e o formato de saída igual ao do seu envio, então um JPG continua JPG e um WebP continua WebP. No nosso servidor, a tarefa é um único comando do ImageMagick: o arquivo é orientado automaticamente a partir do marcador de rotação EXIF e depois gravado com -quality 80, ou com o número entre 1 e 100 que você digitar. Para JPG e WebP, esse número é o que decide o tamanho do arquivo. Para PNG, ele é ignorado, porque o PNG é sem perdas, então a verdadeira alavanca para uma foto em PNG é mudar a saída para JPG ou WebP.',
+      intro: 'Comprimir uma imagem significa recodificá-la para que a mesma imagem ocupe menos bytes. Esta página abre o conversor de imagens com o campo de qualidade já definido em 80 e o formato de saída igual ao do seu envio, então um JPG continua JPG e um WebP continua WebP. No nosso servidor, a tarefa é um único comando do ImageMagick: o arquivo é orientado automaticamente a partir do marcador de rotação EXIF e depois gravado com -quality 80, ou com o número entre 1 e 100 que você digitar. Para JPG e WebP, esse número é o que decide o tamanho do arquivo. Para PNG, ele é ignorado, porque o PNG é sem perdas, então a verdadeira alavanca para uma foto em PNG é mudar a saída para JPG ou WebP. Quando um formulário ou portal impõe um limite rígido, digite-o no campo de tamanho-alvo: para um JPG ou WebP o servidor testa qualidades até o arquivo caber, e só reduz as dimensões em pixels se nem a qualidade mais baixa bastar.',
       whatItDoes: [
         'Recodifica a saída em JPG e WebP na qualidade que você escolher; o formulário começa em 80.',
+        'Também comprime um JPG ou WebP até um tamanho-alvo em KB: o servidor busca a qualidade de 92 a 20 e, se preciso, reduz as dimensões, em no máximo sete codificações, e nunca devolve um arquivo acima do alvo.',
         'Mantém o formato de entrada, a menos que você o mude; passar uma foto em PNG para WebP ou JPG é de onde vem a grande economia para PNG.',
         'Pode reduzir as dimensões em pixels na mesma passagem: uma largura ou altura digitada nos campos de redimensionamento é aplicada antes da configuração de qualidade, então as duas economias se somam.',
         'Copia as tags EXIF, IPTC e XMP originais de volta para o arquivo comprimido, a menos que você defina o modo de metadados como remover.',
@@ -5031,8 +5032,8 @@ const ptBrToolPages = {
           description: 'Qualquer arquivo até o limite por arquivo do seu plano, que é de 200 MB para visitantes por padrão.',
         },
         {
-          title: 'Escolha um número de qualidade',
-          description: '80 é o valor predefinido. De 60 a 75 reduz mais; 90 ou acima mantém quase tudo.',
+          title: 'Escolha uma qualidade ou um tamanho',
+          description: '80 é o valor predefinido. De 60 a 75 reduz mais; ou digite um tamanho em KB, ou escolha 50 KB, 100 KB, 200 KB ou 1 MB.',
         },
         {
           title: 'O ImageMagick recodifica',
@@ -5049,6 +5050,8 @@ const ptBrToolPages = {
         'A saída em PNG nunca recebe um argumento -quality, então diminuir o número em uma tarefa de PNG para PNG não muda nada. O conversor não executa pngquant nem nenhuma redução de paleta; para deixar um PNG menor, você muda o formato dele.',
         'No modo padrão de metadados, o servidor executa exiftool -TagsFromFile <original> -all:all -unsafe no resultado, então as tags de câmera, lente, data e GPS sobrevivem à compressão. Escolher remover executa exiftool -all= na saída.',
         'Um redimensionamento, se você definir um, acontece antes de a qualidade ser aplicada. A largura sozinha mantém a proporção; largura mais altura força exatamente essa caixa, mesmo quando a proporção é diferente.',
+        'Um tamanho-alvo executa o mesmo comando várias vezes com ajustes diferentes: primeiro qualidade 92, depois qualidade 20; se 20 couber, uma busca binária entre as duas encontra a maior qualidade que cabe, e se não couber, as dimensões são reduzidas com -resize na qualidade 20 até um tamanho caber. São feitas no máximo sete codificações, e a melhor abaixo do alvo (as maiores dimensões, depois a maior qualidade) é mantida.',
+        'Os tamanhos-alvo são decimais: 100 KB são 100.000 bytes, o que também fica abaixo do limite de um formulário que quer dizer 102.400. Só JPG e WebP aceitam um alvo; a saída PNG é recusada com um aviso para escolher JPG ou WebP, porque um PNG sem perdas não tem qualidade para ceder.',
         'Filtros, uma tonalidade e uma sobreposição de texto estão disponíveis no mesmo formulário: um filtro é aplicado logo após o redimensionamento, e a tonalidade e a sobreposição de texto são adicionadas por último, depois da configuração de qualidade.',
       ],
       whyItMatters: [
@@ -5067,7 +5070,7 @@ const ptBrToolPages = {
         },
         {
           title: 'Portais de inscrição',
-          description: 'Cumpra um limite de 2 MB para foto de rosto ou de documento sem perda visível.',
+          description: 'Cumpra um limite de 50 KB, 100 KB ou 2 MB para foto de rosto ou de documento digitando-o como tamanho-alvo.',
         },
         {
           title: 'Cópias de trabalho',
@@ -5087,6 +5090,7 @@ const ptBrToolPages = {
       whenNotToUse: 'Não use compressão com perdas em uma imagem que você ainda pretende editar bastante, em um PNG cuja transparência você precisa manter como PNG (mudar para JPG achata o canal alfa) ou em capturas de tela com texto pequeno, em que uma qualidade muito abaixo de 85 faz as letras borrarem. Se o arquivo é grande só por causa das dimensões em pixels, o redimensionador de imagens é o melhor primeiro passo; se o seu objetivo é privacidade em vez de tamanho, o removedor de EXIF elimina as tags sem tocar nos pixels. E um JPG que já foi salvo na qualidade 70 não fica muito menor em 80; cada novo salvamento adiciona perda sem um ganho correspondente.',
       whyMediaManipulator: [
         'O comando que roda está escrito nesta página, inclusive o fato de que o PNG ignora o número de qualidade, então você não fica adivinhando por que um arquivo não encolheu.',
+        'Um tamanho-alvo em KB é um teto, não um palpite: o servidor só mantém um resultado nesse tamanho ou abaixo, e barra antes do envio um arquivo que já é pequeno o bastante.',
         'Os controles de qualidade, redimensionamento, formato e metadados ficam em um só formulário e um só envio, e nenhuma marca d\'água é adicionada.',
         'Nada para instalar e sem conta para a ferramenta padrão. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ],
@@ -5113,8 +5117,8 @@ const ptBrToolPages = {
           answer: 'Não, a menos que você digite uma largura ou uma altura. Com os dois campos vazios, as dimensões em pixels não mudam e só a codificação muda.',
         },
         {
-          question: 'Posso comprimir várias imagens de uma vez?',
-          answer: 'Cada envio é uma tarefa com um arquivo de saída. Execute a ferramenta uma vez por imagem; cada tarefa conta como uma operação da cota diária.',
+          question: 'Como comprimo uma imagem para 100 KB ou 50 KB?',
+          answer: 'Digite o tamanho no campo de tamanho-alvo, ou escolha o botão 50 KB, 100 KB, 200 KB ou 1 MB, e mantenha a saída em JPG ou WebP. O servidor testa primeiro qualidades e depois dimensões menores, no máximo sete tentativas, e devolve a melhor imagem nesse tamanho ou abaixo. Um arquivo que já está abaixo é barrado antes do envio. Cada imagem é um trabalho.',
         },
         {
           question: 'O WebP é sempre menor que o JPG na mesma qualidade?',
@@ -5155,7 +5159,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Comprimir uma imagem',
-        description: 'Envie uma imagem e diminua o controle de qualidade para reduzir o arquivo. O formato de saída continua o mesmo por padrão, ou mude para WebP para o menor tamanho. Uma qualidade em torno de 75–85 é um bom equilíbrio.',
+        description: 'Envie uma imagem e diminua o número de qualidade para reduzir o arquivo, ou digite um tamanho-alvo em KB (ou escolha 50 KB, 100 KB, 200 KB ou 1 MB) para um JPG ou WebP. Mude para WebP para o menor tamanho; uma qualidade em torno de 75–85 é um bom equilíbrio.',
       },
     },
     'image-resizer': {
@@ -5310,15 +5314,15 @@ const ptBrToolPages = {
     'remove-background-from-image': {
       name: 'Remover fundo de imagem',
       h1: 'Remover fundo de imagem online grátis',
-      tagline: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte em PNG limpo e transparente.',
+      tagline: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte limpo: PNG ou WebP transparente, ou JPG sobre branco ou preto.',
       metaTitle: 'Remover fundo de imagem online grátis | Media Manipulator',
-      metaDescription: 'Removedor de fundo online gratuito. Apague automaticamente o fundo de qualquer foto e baixe um PNG transparente. Roda na nossa própria GPU, sem IA de terceiros. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+      metaDescription: 'Removedor de fundo online gratuito. Apague o fundo de uma foto e baixe um PNG ou WebP transparente, ou um JPG sobre branco. Roda na nossa própria GPU, sem IA de terceiros. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Remover fundo de imagem online grátis',
-      ogDescription: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte em PNG transparente. Grátis, sem cadastro.',
-      intro: 'Esta página abre o conversor de imagens com a operação de IA fixada em Remover fundo e a saída fixada em PNG. Quando você converte, o servidor entrega seu arquivo ao rembg, uma ferramenta de segmentação de código aberto, rodando em uma GPU que é nossa: por padrão ele carrega o modelo BiRefNet General, prevê quais pixels pertencem ao sujeito e grava um PNG cujo canal alfa é transparente em todo o resto. Outros seis modelos podem ser selecionados no formulário (um BiRefNet mais leve, uma variante para retratos, o ISNet e três versões do U2Net) para os casos em que o modelo geral erra em cabelos, vidro ou uma pessoa diante de um fundo cheio de detalhes.',
+      ogDescription: 'Apague automaticamente o fundo de qualquer foto e baixe um recorte em PNG ou WebP transparente, ou um JPG sobre branco ou preto. Grátis, sem cadastro.',
+      intro: 'Esta página abre o conversor de imagens com a operação de IA fixada em Remover fundo e a saída em PNG, WebP ou JPG. Quando você converte, o servidor entrega seu arquivo ao rembg, uma ferramenta de segmentação de código aberto, rodando em uma GPU que é nossa: por padrão ele carrega o modelo BiRefNet General, prevê quais pixels pertencem ao sujeito e grava um PNG cujo canal alfa é transparente em todo o resto. Outros seis modelos podem ser selecionados no formulário (um BiRefNet mais leve, uma variante para retratos, o ISNet e três versões do U2Net) para os casos em que o modelo geral erra em cabelos, vidro ou uma pessoa diante de um fundo cheio de detalhes.',
       whatItDoes: [
         'Roda o rembg com o modelo que você escolher (BiRefNet General, a menos que você mude) e devolve o sujeito sobre um fundo transparente.',
-        'Sempre grava PNG, porque a transparência precisa de um canal alfa e a API força a extensão .png nesta operação.',
+        'Salva PNG (padrão) ou WebP com o fundo transparente, ou JPG com o fundo preenchido de branco ou preto, porque o JPG não tem canal alfa.',
         'Mantém as dimensões completas em pixels do seu envio; o recorte não é redimensionado nem cortado.',
         'Executa na nossa própria GPU por meio do ONNX Runtime com CUDA; nenhuma imagem é enviada a um serviço de IA externo.',
         'Conta como uma tarefa comum, a mesma unidade de uma conversão de formato simples, e não como uma tarefa de IA.',
@@ -5337,15 +5341,15 @@ const ptBrToolPages = {
           description: 'rembg i -m <model> input output.png roda com o ambiente CUDA do ONNX Runtime carregado.',
         },
         {
-          title: 'Baixe o PNG transparente',
-          description: 'O resultado é o converted.png na pasta de saída da tarefa.',
+          title: 'Baixe o recorte',
+          description: 'O resultado é o converted.png, .webp ou .jpg na pasta de saída da tarefa, no formato que você escolheu.',
         },
       ],
       advancedDetails: [
         'A chamada é RemoveBackground em ai_tools.go: um shell bash carrega o script de ambiente CUDA do ONNX Runtime, define U2NET_HOME como o diretório de modelos do servidor e executa rembg i -m <model> <input> <output>. Os pesos dos modelos ficam em cache no servidor, então a primeira tarefa depois de uma reinicialização pode demorar um pouco mais enquanto eles carregam.',
         'Os nomes de modelo aceitos são birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg e birefnet-portrait; qualquer outro valor é rejeitado antes de a tarefa começar. Um valor vazio vira birefnet-general.',
-        'O caminho de IA substitui por completo o pipeline do ImageMagick, então o número de qualidade, os filtros, a tonalidade, o texto sobreposto e as opções de metadados do formulário não têm efeito nesta operação; a saída é o que o rembg gravar.',
-        'Como a etapa normal de cópia com exiftool não roda em operações de IA, o PNG não carrega nenhum EXIF do original. Se você precisar das tags no recorte, o editor de metadados pode adicioná-las em uma segunda tarefa.',
+        'O caminho de IA substitui o pipeline do ImageMagick, então os filtros, a tonalidade, o texto sobreposto e as opções de metadados do formulário não têm efeito nesta operação. Um PNG é exatamente o que o rembg grava. Para WebP e JPG, uma etapa do ImageMagick roda depois do rembg e usa o número de qualidade: o WebP mantém o canal alfa nessa qualidade, e o JPG é achatado com -background white ou black, -alpha remove e -alpha off antes de ser codificado.',
+        'Como a etapa normal de cópia com exiftool não roda em operações de IA, o recorte não carrega nenhum EXIF do original. Se você precisar das tags nele, o editor de metadados pode adicioná-las em uma segunda tarefa.',
         'O tamanho da saída acompanha o sujeito: regiões totalmente transparentes comprimem para quase nada em PNG, então um produto pequeno em uma tela grande gera um arquivo pequeno, enquanto um sujeito que ocupa o quadro inteiro gera um arquivo próximo de um PNG sem perdas do original.',
       ],
       whyItMatters: [
@@ -5381,13 +5385,13 @@ const ptBrToolPages = {
           body: 'Entrada: uma selfie em WebP de 640 KB, 1080 x 1080, na frente de uma estante de livros. Troque o modelo para BiRefNet Portrait, ajustado para pessoas e cabelos. A saída é um PNG de 1080 x 1080 com a pessoa opaca e as estantes totalmente transparentes. Com 1,17 megapixel, a passagem do modelo é rápida; a maior parte do tempo total é o envio e a gravação do PNG. Como o caminho de IA pula a cópia de metadados, o PNG não tem EXIF, que normalmente é o que você quer em uma imagem de perfil.',
         },
       ],
-      whenNotToUse: 'Pule esta ferramenta quando o sujeito não for uma única coisa distinta: uma multidão, uma paisagem, um padrão ou um interior sem primeiro plano evidente não dão ao modelo nada para separar, e a máscara será arbitrária. Também é a ferramenta errada quando você quer um desfoque suave atrás do sujeito em vez de transparência, quando precisa do resultado em JPG (o JPG não guarda canal alfa, então você teria que achatá-lo depois) e quando a entrada é uma captura de tela ou um desenho de linha, caso em que o ISNet ou uma seleção manual em um editor funciona melhor do que um modelo treinado com fotos.',
+      whenNotToUse: 'Pule esta ferramenta quando o sujeito não for uma única coisa distinta: uma multidão, uma paisagem, um padrão ou um interior sem primeiro plano evidente não dão ao modelo nada para separar, e a máscara será arbitrária. Também é a ferramenta errada quando você quer um desfoque suave atrás do sujeito em vez de transparência, quando o novo fundo precisa ser de uma cor diferente de branco ou preto, ou uma imagem (baixe um PNG e faça a montagem em um editor), e quando a entrada é uma captura de tela ou um desenho de linha, caso em que o ISNet ou uma seleção manual em um editor funciona melhor do que um modelo treinado com fotos.',
       whyMediaManipulator: [
         'Sete modelos reais de segmentação ficam expostos pelo nome, então você pode trocar do modelo geral para uma versão de retrato ou U2Net quando uma borda sai errada.',
-        'A saída é um PNG transparente simples em resolução completa, sem marca d\'água e sem redução forçada.',
+        'A saída é um recorte simples em resolução completa, sem marca d\'água e sem redução forçada, em PNG ou WebP transparente, ou em JPG sobre branco ou preto.',
         'O modelo roda em hardware que nós operamos, e a ferramenta padrão não exige conta. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ],
-      privacyNote: 'Sua foto é gravada em uploads/<jobId>/ no nosso servidor e lida pelo rembg rodando em uma GPU na mesma máquina; o recorte vai para outputs/<jobId>/converted.png. Nenhuma API externa é chamada para a segmentação e nada da sua imagem é usado para treinar coisa alguma. Como todo envio de imagem, o arquivo também é examinado uma vez por uma etapa de análise automática que usa um modelo de visão hospedado no nosso servidor, e esse resumo é armazenado com a tarefa. O PNG não carrega EXIF do original porque a etapa de cópia de metadados não roda em operações de IA. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+      privacyNote: 'Sua foto é gravada em uploads/<jobId>/ no nosso servidor e lida pelo rembg rodando em uma GPU na mesma máquina; o recorte vai para outputs/<jobId>/, como converted.png, .webp ou .jpg. Nenhuma API externa é chamada para a segmentação e nada da sua imagem é usado para treinar coisa alguma. Como todo envio de imagem, o arquivo também é examinado uma vez por uma etapa de análise automática que usa um modelo de visão hospedado no nosso servidor, e esse resumo é armazenado com a tarefa. O recorte não carrega EXIF do original porque a etapa de cópia de metadados não roda em operações de IA. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       faq: [
         {
           question: 'A remoção de fundo é gratuita?',
@@ -5398,12 +5402,12 @@ const ptBrToolPages = {
           answer: 'Mantenha o BiRefNet General para objetos, produtos e a maioria das fotos. Escolha o BiRefNet Portrait ou o U2Net Human Segmentation para pessoas, e o BiRefNet General Lite ou o U2Net Lite quando quiser uma passagem mais rápida em uma imagem grande.',
         },
         {
-          question: 'Por que a saída é sempre PNG?',
-          answer: 'A API força a extensão .png nesta operação porque o recorte precisa de um canal alfa; o JPG não tem nenhum e mostraria o fundo em preto ou branco. Converta para outro formato depois, se você já tiver achatado o recorte sobre uma cor.',
+          question: 'Qual formato devo baixar?',
+          answer: 'O PNG, padrão, mantém a transparência sem perdas e abre em qualquer lugar. O WebP também mantém a transparência e costuma ser bem menor, o que combina com uma página web. O JPG não tem transparência nenhuma, então o fundo removido vira branco ou preto, conforme o que você escolher ao lado do formato; use-o quando a imagem for ficar sobre essa cor de qualquer jeito.',
         },
         {
           question: 'Posso ter um fundo branco em vez de transparência?',
-          answer: 'Não diretamente nesta ferramenta. Coloque o PNG sobre uma camada branca em qualquer editor ou no Darkroom; os pixels transparentes assumem a cor que estiver embaixo.',
+          answer: 'Sim. Escolha JPG como formato e deixe Branco (ou escolha Preto) na opção de fundo que aparece embaixo; o fundo removido é preenchido com essa cor. Para qualquer outra cor, baixe um PNG e coloque-o sobre uma camada dessa cor em um editor ou no Darkroom.',
         },
         {
           question: 'Funciona com cabelo, pelos e vidro?',
@@ -5415,12 +5419,12 @@ const ptBrToolPages = {
         },
         {
           question: 'O recorte mantém meus dados EXIF?',
-          answer: 'Não. As operações de IA pulam a cópia com exiftool que o conversor normal faz, então o PNG não tem tags de câmera, data ou GPS.',
+          answer: 'Não. As operações de IA pulam a cópia com exiftool que o conversor normal faz, então o recorte não tem tags de câmera, data ou GPS, seja qual for o formato escolhido.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'A saída é sempre um PNG transparente. A remoção de fundo roda no nosso servidor GPU local, não em uma API de terceiros.',
+          'PNG e WebP mantêm o fundo transparente; o JPG não tem transparência, então o fundo vira branco ou preto, como você escolher. A remoção de fundo roda no nosso servidor GPU local, não em uma API de terceiros.',
         ],
       },
       related: [
@@ -5452,7 +5456,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Remover o fundo de uma imagem',
-        description: 'Envie uma foto. Esta ferramenta vem predefinida com o removedor de fundo por IA e gera um PNG transparente. Basta enviar e converter: o sujeito é mantido e o fundo é apagado.',
+        description: 'Envie uma foto. Esta ferramenta vem predefinida com o removedor de fundo por IA. Mantenha PNG ou escolha WebP para um recorte transparente, ou JPG para colocar o sujeito sobre branco ou preto.',
       },
     },
     'image-to-pdf': {
@@ -5757,17 +5761,18 @@ const ptBrToolPages = {
     'compress-video': {
       name: 'Comprimir vídeo',
       h1: 'Comprimir vídeo online sem arruinar a qualidade',
-      tagline: 'Reduza o tamanho de arquivos MP4, WebM, MOV, MKV e AVI para web, e-mail, redes sociais e envios para a nuvem.',
+      tagline: 'Reduza arquivos MP4, WebM, MOV, MKV e AVI por qualidade, ou até um tamanho em MB que você define para Discord, WhatsApp, e-mail e a web.',
       metaTitle: 'Comprimir vídeo online (grátis) | Media Manipulator',
       metaDescription: 'Compressor de vídeo online gratuito. Reduza o tamanho de arquivos MP4, WebM, MOV, MKV e AVI mantendo boa qualidade. Sem cadastro. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Comprimir vídeo online sem arruinar a qualidade',
       ogDescription: 'Reduza arquivos de vídeo MP4, WebM, MOV e AVI para a web sem perder qualidade de visualização.',
-      intro: 'Um arquivo de vídeo é grande por causa da taxa de bits: quantos bits o codificador gastou por segundo de filmagem. Celulares e gravadores de tela gastam com generosidade, e é por isso que um clipe curto em 1080p pode chegar a dezenas ou centenas de megabytes. Esta página abre um compressor de três controles em vez do conversor completo: um nível de compactação, um contêiner de saída e, opcionalmente, resolução e codec. No nosso servidor, o trabalho é um único comando do FFmpeg que recodifica a imagem em uma configuração de qualidade constante (CRF) escolhida pelo nível, recodifica o áudio para AAC ou Opus e grava o resultado com o índice no início do arquivo, para que ele comece a tocar antes de ser baixado por completo.',
+      intro: 'Um arquivo de vídeo é grande por causa da taxa de bits: quantos bits o codificador gastou por segundo de filmagem. Celulares e gravadores de tela gastam com generosidade, e é por isso que um clipe curto em 1080p pode chegar a dezenas ou centenas de megabytes. Esta página abre um compressor compacto em vez do conversor completo, com duas formas de pedir. Por qualidade, você escolhe um nível de compressão e o FFmpeg recodifica a imagem com uma configuração de qualidade constante (CRF), então o tamanho acompanha o conteúdo. Por tamanho-alvo, você digita o máximo que o arquivo pode pesar, ou escolhe o botão Discord, WhatsApp ou E-mail, e o FFmpeg codifica em duas passagens com uma taxa de bits calculada pela duração do vídeo, para que o resultado fique nesse número ou abaixo dele. Nos dois casos o áudio é recodificado em AAC ou Opus e o MP4 é gravado com o índice no início, para começar a tocar antes de baixar por completo.',
       whatItDoes: [
         'Recodifica o vídeo em um nível de qualidade fixo, e não em uma taxa de bits fixa: Menor arquivo é CRF 31, Equilibrado é CRF 26 e Alta qualidade é CRF 22.',
         'Gera MP4 (H.264 por padrão, ou H.265/HEVC quando você escolhe) ou WebM (VP9 com áudio Opus).',
         'Opcionalmente reduz a imagem para 1080p, 720p ou 480p na mesma passagem, mantendo a proporção.',
         'Opcionalmente descarta a faixa de áudio por completo para obter o menor arquivo possível.',
+        'Também comprime até um tamanho-alvo: digite um tamanho em MB ou escolha uma predefinição, e uma codificação em duas passagens fica nesse tamanho ou abaixo, baixando a resolução para 1080p, 720p ou 480p quando o tamanho é pequeno demais para o original. O resultado nunca passa do alvo.',
         'Aceita envios em MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG e MPG; a página do conversor completo cuida de ProRes e outros formatos de edição.',
       ],
       flowSteps: [
@@ -5776,8 +5781,8 @@ const ptBrToolPages = {
           description: 'O navegador coloca o arquivo direto no nosso bucket de armazenamento e depois pede à API para iniciar o trabalho.',
         },
         {
-          title: 'Escolha um nível',
-          description: 'Equilibrado vem pré-selecionado. Menor arquivo troca detalhe visível por tamanho; Alta qualidade preserva mais detalhe.',
+          title: 'Escolha a qualidade ou um tamanho-alvo',
+          description: 'Equilibrado vem pré-selecionado. Para um limite rígido, mude para Tamanho-alvo e digite os MB ou escolha Discord, WhatsApp ou E-mail.',
         },
         {
           title: 'Se quiser, altere formato, resolução ou codec',
@@ -5785,7 +5790,7 @@ const ptBrToolPages = {
         },
         {
           title: 'O FFmpeg recodifica',
-          description: 'libx264, libx265 ou libvpx-vp9 com o CRF do seu nível, mais áudio AAC ou Opus e faststart para MP4.',
+          description: 'libx264, libx265 ou libvpx-vp9 com o CRF do seu nível, ou em duas passagens com uma taxa de bits calculada para um alvo, mais áudio AAC ou Opus.',
         },
         {
           title: 'Baixe o arquivo menor',
@@ -5799,6 +5804,9 @@ const ptBrToolPages = {
         'Uma escolha de resolução vira scale=-1:1080, scale=-1:720 ou scale=-1:480: altura fixa, largura calculada a partir da proporção da origem. A altura é aplicada como foi dada, então escolher 1080p para uma origem em 720p amplia a imagem e deixa o arquivo maior, não menor; escolha uma altura igual ou inferior à da origem.',
         'Remover a faixa de áudio adiciona -an. Caso contrário, o áudio é recodificado pelo codificador AAC nativo do FFmpeg na taxa de bits padrão (nenhum -b:a é passado; para estéreo, normalmente cerca de 128 kbps), que é uma fração pequena do arquivo em qualquer nível.',
         'A compressão é guiada por CRF, então o tamanho da saída segue o conteúdo: slides estáticos comprimem muito mais do que confete ou água. O servidor valida o CRF entre 0 e 51 e o nível de compactação como um dos três nomes antes de qualquer codificação começar.',
+        'Um tamanho-alvo é uma codificação em duas passagens. A passagem 1 analisa o vídeo sem o áudio e grava um arquivo de estatísticas; a passagem 2 codifica com a taxa de bits média calculada (-b:v com -pass 2 para libx264 e libvpx-vp9, x265-params pass=2 para libx265). O orçamento é o alvo menos 4% para a variação do controle de taxa e a sobrecarga do contêiner, menos o áudio, que desce de 128 para 32 kbps conforme o alvo diminui. Um tamanho-alvo não pode ser combinado com um CRF ou uma taxa de bits.',
+        'O planejador calcula quantos bits cada pixel de cada quadro receberia e reduz o lado menor para 1080, 720 ou 480 quando são poucos demais (0,05 bit por pixel para H.264, 0,035 para H.265 e VP9); ele nunca amplia. Se o arquivo codificado ainda passar do alvo, a codificação roda mais uma vez com a taxa de bits reduzida na proporção do excesso; se ainda passar, o arquivo é apagado e o trabalho falha, e o trabalho com falha devolve sua operação diária.',
+        'Antes de qualquer codificação, o servidor analisa o envio. Quando o alvo está abaixo do que a duração do vídeo permite (pelo menos 100 kbps de imagem mais o menor áudio e a sobrecarga do contêiner), o pedido é recusado na hora com o menor tamanho que funcionaria, para você aumentar o alvo ou cortar o vídeo.',
         'O envio também entra na fila da análise de conteúdo automatizada que toda conversão padrão recebe: quadros são amostrados e descritos por um modelo de visão local, e o áudio é transcrito no nosso próprio hardware. O resultado da análise é armazenado com o trabalho, não compartilhado.',
       ],
       whyItMatters: [
@@ -5809,7 +5817,7 @@ const ptBrToolPages = {
       useCases: [
         {
           title: 'E-mail e chat',
-          description: 'Coloque uma gravação de celular de 1 minuto abaixo de um limite de 25 MB ou 100 MB sem precisar de um link de compartilhamento separado.',
+          description: 'Coloque uma gravação de celular de 1 minuto abaixo de um limite de 20, 25 ou 64 MB com o botão correspondente, sem precisar de um link de compartilhamento separado.',
         },
         {
           title: 'Loops de destaque e de fundo em sites',
@@ -5835,8 +5843,26 @@ const ptBrToolPages = {
         },
       ],
       whenNotToUse: 'Não comprima um arquivo que você ainda pretende editar ou corrigir a cor; toda recodificação perde detalhe, e um editor quer o original ou um intermediário ProRes do conversor completo. Não use para fazer um clipe tocar em um dispositivo específico se o problema é o contêiner, não o tamanho; o conversor de vídeo muda formatos sem reduzir a qualidade. Se o seu único objetivo é recortar um trecho, o cortador copia os fluxos sem recodificar e é mais rápido e sem perdas. E se o arquivo é grande porque é longo, a compressão ajuda menos do que você espera; uma gravação de 20 minutos em CRF 26 continua sendo uma gravação de 20 minutos.',
+      sizePresets: [
+        {
+          id: 'discord',
+          heading: 'Comprimir um vídeo para o Discord (20 MB)',
+          body: 'A referência para desenvolvedores do Discord define o limite de envio padrão em 20 MiB para todos os usuários, então o botão Discord mira 20 MB, um pouco abaixo. Um clipe de um minuto em 1080p nesse tamanho sai em 720p com cerca de 2,4 Mbps de imagem, o que fica nítido numa janela de chat. Se a sua conta ou o seu servidor permitem mais, digite esse número.',
+        },
+        {
+          id: 'whatsapp',
+          heading: 'Comprimir um vídeo para o WhatsApp (64 MB)',
+          body: 'A central de ajuda do WhatsApp informa 64 MB como limite padrão de vídeo numa conexão lenta e 100 MB numa rápida, então o botão WhatsApp usa 64 MB, o limite que qualquer remetente cumpre. Um clipe de três minutos em 1080p cabe em 720p, e um arquivo que já cabe dá ao WhatsApp menos motivo para reduzi-lo de novo no caminho.',
+        },
+        {
+          id: 'email',
+          heading: 'Comprimir um vídeo para enviar por e-mail (25 MB)',
+          body: 'O Gmail permite 25 MB de anexos numa conta pessoal e transforma qualquer coisa maior num link do Google Drive. Outros serviços de e-mail definem seus próprios limites; digite o deles se for menor. O botão E-mail mira 25 MB, onde cabem cerca de dois minutos de vídeo de celular em 1080p a 720p. Se a mensagem tiver outros anexos, digite um tamanho menor para deixar espaço para eles.',
+        },
+      ],
       whyMediaManipulator: [
         'O CRF por trás de cada nível está escrito nesta página, então você pode prever o que Menor arquivo vai fazer com uma filmagem detalhada antes de esperar por ela.',
+        'Um tamanho-alvo é uma promessa, não uma estimativa: o resultado nunca passa do número que você define, e um tamanho que o vídeo não consegue alcançar é recusado antes de você esperar, junto com o menor que funciona.',
         'O H.265 em MP4 recebe a tag hvc1 que os players da Apple exigem, algo que muitos compressores online esquecem.',
         'A codificação roda nos nossos próprios servidores com o FFmpeg; nada é entregue a um serviço de processamento externo, e nenhuma marca d\'água é adicionada.',
         'Uma compressão conta como uma operação da sua cota diária: 5 por dia sem conta por padrão, 30 com uma conta gratuita. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
@@ -5853,23 +5879,27 @@ const ptBrToolPages = {
         },
         {
           question: 'Quanto menor o arquivo vai ficar?',
-          answer: 'Depende da taxa de bits da origem e do conteúdo. Um clipe de celular a 12 Mbps tem muita folga e encolhe drasticamente em CRF 26; um arquivo que já foi codificado em uma taxa de bits modesta encolhe pouco, porque o CRF gasta o que a imagem precisa. Baixar para 720p e remover o áudio sempre ajudam.',
+          answer: 'Depende da taxa de bits da origem e do conteúdo. Um clipe de celular a 12 Mbps tem muita folga e encolhe drasticamente em CRF 26; um arquivo que já foi codificado em uma taxa de bits modesta encolhe pouco, porque o CRF gasta o que a imagem precisa. Baixar para 720p e remover o áudio sempre ajudam. Se você precisa de um número específico, use Tamanho-alvo e o resultado ficará nesse número ou abaixo.',
         },
         {
-          question: 'O compressor adiciona marca d\'água ou altera a taxa de quadros?',
-          answer: 'Não. A taxa de quadros, a duração e a proporção são preservadas, e nada é desenhado sobre a imagem. Só mudam o codec, o CRF, a altura opcional e a remoção opcional do áudio.',
+          question: 'Como comprimo um vídeo para o Discord?',
+          answer: 'Mude o compressor para Tamanho-alvo e escolha o botão Discord, que mira 20 MB, logo abaixo do limite de envio padrão do Discord para todos. O servidor codifica em duas passagens para o arquivo ficar nesse tamanho ou abaixo, mantém a taxa de quadros e só reduz a resolução quando o clipe é longo demais para esse tamanho na resolução original.',
+        },
+        {
+          question: 'Qual é o maior vídeo que posso enviar no WhatsApp?',
+          answer: 'A central de ajuda do WhatsApp informa 64 MB a 480p numa conexão lenta e 100 MB a 720p numa rápida. O botão WhatsApp usa 64 MB, então o vídeo passa nos dois casos. Enviar um arquivo que já cabe dá ao WhatsApp menos motivo para reduzi-lo de novo no caminho.',
+        },
+        {
+          question: 'Como deixo um vídeo pequeno o bastante para enviar por e-mail?',
+          answer: 'Escolha o botão E-mail (25 MB, o limite de anexos do Gmail para contas pessoais) ou digite em MB o limite do seu provedor. Um arquivo acima do limite iria como link na nuvem em vez de anexo; um vídeo de celular de dois minutos em 1080p cabe em 25 MB depois de reduzido para 720p.',
+        },
+        {
+          question: 'Por que aparece que o menor tamanho possível é cerca de N MB?',
+          answer: 'Cada segundo de vídeo precisa de um mínimo de bits para mostrar algo assistível, então um vídeo longo não cabe num alvo minúsculo. O servidor verifica isso antes de codificar e informa o menor tamanho que funcionaria. Aumente o alvo até ele, ou corte o vídeo antes: metade da duração precisa de mais ou menos metade do tamanho.',
         },
         {
           question: 'Comprimir um vídeo é gratuito, e quais são os limites?',
           answer: 'Por padrão, um visitante tem 5 operações por dia com arquivos de até 200 MB e 5 minutos de vídeo, com saída de até 1080p; uma conta gratuita aumenta isso para 30 por dia, 1 GB e 20 minutos. Uma compressão que falha é reembolsada. Os números atuais estão na página de preços.',
-        },
-        {
-          question: 'Por que a saída não ficou menor que o original?',
-          answer: 'A origem provavelmente já estava comprimida de forma eficiente, ou está em uma taxa de bits baixa para a resolução. O CRF não consegue ir abaixo do que a imagem exige sem um nível mais baixo. Tente Menor arquivo, ou reduza a resolução, ou mude para H.265.',
-        },
-        {
-          question: 'Posso comprimir um vídeo sem áudio ou manter o áudio original intocado?',
-          answer: 'Uma origem muda continua muda. O áudio de uma faixa mantida é sempre recodificado para AAC (MP4) ou Opus (WebM) por esta página; o conversor de vídeo completo é onde você define uma taxa de bits de áudio explícita.',
         },
       ],
       related: [
@@ -5906,7 +5936,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Comprimir um vídeo',
-        description: 'Envie um vídeo e escolha uma predefinição de qualidade menor ou uma taxa de bits mais baixa. Mantenha o mesmo codec para o resultado mais rápido, ou mude para WebM/H.265 para arquivos menores em dispositivos modernos. Manter a mesma resolução dá o resultado de aparência mais natural.',
+        description: 'Envie um vídeo e comprima-o por qualidade (um nível) ou até um tamanho-alvo em MB, digitado ou definido pelo botão Discord, WhatsApp ou E-mail. Mantenha H.264 para a reprodução mais ampla, ou mude para WebM/H.265 para arquivos menores em aparelhos modernos.',
       },
     },
     'video-trimmer': {
@@ -8066,13 +8096,14 @@ const ptBrToolPages = {
       metaDescription: 'Remova os vocais de uma música com IA e baixe o instrumental no mesmo formato do seu arquivo, ou em FLAC ou WAV. Faixas de karaokê e de prática, na nossa própria GPU. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Remova os vocais de uma música para karaokê',
       ogDescription: 'Retire o canto de uma música com IA e baixe o instrumental em MP3, FLAC ou WAV.',
-      intro: 'Noites de karaokê, prática de canto e gravações de covers precisam da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU no modo de dois stems, que divide a mixagem em "vocais" e "todo o resto", e retorna o stem com todo o resto. O instrumental volta no mesmo formato do seu arquivo por padrão, então um MP3 de 320 kbps continua um MP3 de 320 kbps em vez de inchar até virar um WAV; FLAC e WAV estão disponíveis quando você quer um arquivo sem perdas para editar.',
+      intro: 'Noites de karaokê, prática de canto e gravações de covers precisam da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU no modo de dois stems, que divide a mixagem em "vocais" e "todo o resto", e retorna o stem com todo o resto. O instrumental volta no mesmo formato do seu arquivo por padrão, então um MP3 de 320 kbps continua um MP3 de 320 kbps em vez de inchar até virar um WAV; FLAC e WAV estão disponíveis quando você quer um arquivo sem perdas para editar. Escolha Separar em stems para receber todas as partes da música em uma única execução, em um ZIP: dois stems (vocais e instrumental), quatro (vocais, bateria, baixo e outros) ou seis com guitarra e piano quando o formulário oferece.',
       whatItDoes: [
         'Roda o Demucs htdemucs com --two-stems=vocals, então o modelo estima só duas partes: o vocal principal e o acompanhamento.',
         'Mantém o stem no_vocals e descarta o stem vocal; o resultado é um único arquivo estéreo com o canto removido.',
         'Resolve "Igual à entrada" para um formato concreto no envio: MP3 continua MP3, AAC/M4A continua AAC/M4A, OGG e Opus continuam como estão, e entradas em WAV, FLAC, AIFF ou ALAC voltam como FLAC.',
         'Grava os stems em MP3 e AAC a 320 kbps, em vez dos 192 kbps que as outras ferramentas de áudio usam, para que a codificação não acrescente perdas audíveis por cima da separação.',
         'Mostra um tamanho estimado de saída para cada opção de formato antes de você começar, com base na duração do seu arquivo.',
+        'Em Separar em stems, faz uma única execução do Demucs para o número escolhido e devolve todos os stems em um ZIP com o nome da sua música, cada um com a mesma regra de formato; o resultado lista os stems com um player para cada um.',
       ],
       flowSteps: [
         {
@@ -8080,16 +8111,16 @@ const ptBrToolPages = {
           description: 'Uma faixa que você possui ou tem licença para usar, em MP3, WAV, FLAC, M4A, AAC, OGG ou Opus.',
         },
         {
-          title: 'Remover vocais vem predefinido',
-          description: 'A operação é fixa; "Formato de saída" vem por padrão como Igual à entrada, com MP3, FLAC e WAV como alternativas.',
+          title: 'Escolha o que manter',
+          description: 'Remover vocais vem selecionado; troque para Isolar vocais ou Separar em stems e escolha o número de stems. O Formato de saída vem como Igual à entrada, com MP3, FLAC e WAV como alternativas.',
         },
         {
           title: 'O Demucs separa a mixagem',
-          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e grava vocals.wav e no_vocals.wav.',
+          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e grava vocals.wav e no_vocals.wav, ou um arquivo por stem em uma separação.',
         },
         {
           title: 'Codifique e baixe',
-          description: 'O stem no_vocals é codificado no formato resolvido e oferecido para download.',
+          description: 'O stem pedido é codificado no formato definido e oferecido para download; uma separação codifica todos os stems e os junta em um ZIP.',
         },
       ],
       advancedDetails: [
@@ -8099,6 +8130,8 @@ const ptBrToolPages = {
         'A regra existe por causa de uma tarefa real: um MP3 de 87 minutos e 68 MB uma vez voltou como um WAV de 880 MB. O PCM não acrescenta nenhuma fidelidade que uma fonte com perdas nunca teve, então o padrão agora nunca aumenta um áudio com perdas para WAV; escolher WAV explicitamente continua sendo respeitado.',
         'A separação nunca é perfeita. Caudas de reverberação do vocal, harmonias de apoio e qualquer coisa que o modelo ouça como "parecido com voz" (alguns leads de sintetizador, assobios) podem vazar para o instrumental, e mixagens densas separam pior do que produções modernas e bem espaçadas.',
         'O formulário avisa quando uma escolha de WAV passaria de 500 MB, já que WAV estéreo de 16 bits a 44,1 kHz tem 176.400 bytes por segundo, cerca de 10,6 MB por minuto.',
+        'Separar em stems com 2 é a mesma execução de dois stems mantendo as duas metades; 4 roda o htdemucs sem --two-stems e mantém vocais, bateria, baixo e outros; 6 roda o modelo de seis fontes htdemucs_6s, que acrescenta guitarra e piano. Seja qual for o número, é uma execução e uma tarefa de IA.',
+        'Bateria, baixo e os demais stems são a estimativa que o modelo faz de cada parte a partir da mixagem pronta, não o multipista em que a música foi gravada, então espere algum vazamento: um chimbal em outros, um sintetizador grave no baixo. Outros contém o que sobra, como teclados, cordas e efeitos. Com seis stems a guitarra é aproveitável e o piano é o stem mais fraco, com mais vazamento e artefatos; os próprios criadores do modelo chamam o modelo de seis fontes de experimental.',
       ],
       whyItMatters: [
         'Versões instrumentais oficiais não existem para a maioria das músicas, e as bases licenciadas costumam ser regravações, e não o arranjo original.',
@@ -8122,6 +8155,10 @@ const ptBrToolPages = {
           title: 'Música de fundo para vídeo',
           description: 'Retire uma base sem vocais de uma música que você tem licença para usar em um projeto do Darkroom.',
         },
+        {
+          title: 'Tocar junto com uma parte silenciada',
+          description: 'Separe a música em quatro stems e tire a bateria ou o baixo no seu editor de áudio para tocar essa parte você mesmo.',
+        },
       ],
       workedExamples: [
         {
@@ -8133,13 +8170,13 @@ const ptBrToolPages = {
           body: 'Um WAV estéreo de 16 bits a 44,1 kHz tem 176.400 bytes por segundo, então 290 segundos dão cerca de 51 MB, ainda dentro do limite de 5 minutos para visitantes. Como a entrada é sem perdas, Igual à entrada resolve para FLAC: o formulário estima o FLAC em aproximadamente 55 por cento do tamanho do PCM, cerca de 28 MB, e o número real depende da música. Escolher WAV retorna o stem como PCM de 16 bits com cerca de 51 MB, o mesmo tamanho da entrada; escolher MP3 dá cerca de 11,6 MB a 320 kbps. Os três vêm do mesmo stem no_vocals, só o codificador muda.',
         },
       ],
-      whenNotToUse: 'Não rode isto em músicas que você não possui ou para as quais não tem licença; você é responsável pelo uso do resultado. Também é a ferramenta errada quando você quer o cantor em vez da banda (essa é a operação isolar vocais no mesmo formulário), quando precisa de uma divisão em quatro partes com bateria, baixo e outros instrumentos (esta página só produz vocais e acompanhamento) ou quando a gravação é fala, e não canto, caso em que as páginas Limpar voz e de ruído de fundo funcionam melhor. Gravações mono muito antigas e bootlegs ao vivo com o vocal vazando em todos os microfones separam mal, então espere fantasmas audíveis nelas.',
+      whenNotToUse: 'Não rode isto em músicas que você não possui ou para as quais não tem licença; você é responsável pelo uso do resultado. É a ferramenta errada quando a gravação é fala, e não canto, caso em que as páginas Limpar voz e de ruído de fundo funcionam melhor, e quando você precisa do multipista original: os stems separados são estimativas tiradas da mixagem pronta, nunca as faixas em que a música foi gravada. Gravações mono muito antigas e bootlegs ao vivo com o vocal vazando em todos os microfones separam mal, então espere fantasmas audíveis nelas.',
       whyMediaManipulator: [
         'A separação roda em uma GPU que nós operamos com o modelo Demucs htdemucs; sua música não é enviada a um serviço externo de stems.',
         'A saída segue o seu arquivo por padrão, com o stem codificado em MP3 ou AAC a 320 kbps, e FLAC ou WAV a um clique de distância.',
         'A estimativa de tamanho de cada formato aparece antes de você começar, então um WAV enorme é uma escolha, não uma surpresa.',
       ],
-      privacyNote: 'Sua música fica armazenada na pasta da tarefa e é passada ao Demucs na nossa própria GPU, que grava os stems de vocal e de acompanhamento em um diretório temporário; só o acompanhamento é codificado no seu download, e o diretório temporário (incluindo o stem vocal descartado) é excluído quando a tarefa termina. O instrumental codificado fica com a tarefa. Os envios de áudio também passam por uma etapa de análise automatizada no nosso servidor, que transcreve o arquivo com Whisper para uma revisão interna guardada com a tarefa. Nenhum provedor de IA terceirizado está envolvido. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+      privacyNote: 'Sua música fica armazenada na pasta da tarefa e é passada ao Demucs na nossa própria GPU, que grava os stems em um diretório temporário; Remover vocais codifica só o acompanhamento no seu download, Separar em stems codifica todos os stems em um ZIP, e o diretório temporário (incluindo qualquer stem que você não pediu) é excluído quando a tarefa termina. O resultado codificado fica com a tarefa. Os envios de áudio também passam por uma etapa de análise automatizada no nosso servidor, que transcreve o arquivo com Whisper para uma revisão interna guardada com a tarefa. Nenhum provedor de IA terceirizado está envolvido. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       faq: [
         {
           question: 'Todo traço do cantor vai sumir?',
@@ -8155,7 +8192,11 @@ const ptBrToolPages = {
         },
         {
           question: 'Posso obter só os vocais em vez da base?',
-          answer: 'Sim, escolha Isolar vocais no menu de operações do conversor de áudio; ele mantém o stem vocals.wav da mesma execução de dois stems do Demucs e descarta o acompanhamento.',
+          answer: 'Sim: escolha Isolar vocais no topo do formulário. Ele mantém o stem vocals.wav da mesma execução de dois stems do Demucs e descarta o acompanhamento. Para manter as duas metades de uma única execução, escolha Separar em stems com 2.',
+        },
+        {
+          question: 'Posso receber bateria, baixo e os outros instrumentos em arquivos separados?',
+          answer: 'Sim: escolha Separar em stems e depois 4. Você recebe vocais, bateria, baixo e outros em um ZIP, e cada stem pode ser ouvido no resultado antes do download. São estimativas separadas da mixagem, não as faixas originais do estúdio, então algum vazamento entre eles é normal. Quando o formulário oferece 6, guitarra e piano também saem de outros; a guitarra é aproveitável, o piano é o stem mais fraco.',
         },
         {
           question: 'Posso enviar um videoclipe em vez de um arquivo de áudio?',
@@ -8163,7 +8204,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Quantas músicas por dia posso separar de graça?',
-          answer: 'Cada música é uma tarefa de IA: por padrão, 3 por dia sem conta, 10 com uma conta gratuita, 100 no Premium e 200 no Pro. A cota de IA é contabilizada separadamente, então separar músicas deixa sua cota comum intacta. As músicas são limitadas a 5 minutos para visitantes e 20 minutos para contas gratuitas, com 2 horas nos planos pagos; /pricing tem a tabela atual.',
+          answer: 'Cada música é uma tarefa de IA, e uma separação também é uma só tarefa, devolva ela dois stems ou seis. A cota de IA é contabilizada separadamente, então separar músicas deixa sua cota comum intacta. Quantas tarefas por dia você tem e a duração máxima da música que pode enviar dependem do seu plano: o formulário mostra os dois ao vivo, e /pricing tem a tabela atual.',
         },
         {
           question: 'É legal fazer uma faixa de karaokê desse jeito?',
@@ -8172,7 +8213,7 @@ const ptBrToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'A remoção de vocais usa a cota de IA; ela e os limites de duração dependem do seu plano e aparecem ao vivo no formulário.',
+          'A remoção de vocais, o isolamento de vocais e a separação em stems usam a cota de IA, e uma separação conta como uma tarefa seja qual for o número de stems; a cota e os limites de duração dependem do seu plano e aparecem ao vivo no formulário.',
         ],
       },
       related: [
@@ -8204,7 +8245,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Remover vocais de uma música',
-        description: 'Envie uma música. Remover vocais já está selecionado, e o instrumental volta no mesmo formato do seu arquivo (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para sem perdas. Pressione converter.',
+        description: 'Envie uma música e escolha o que manter: Remover vocais (o instrumental), Isolar vocais (o canto) ou Separar em stems (cada parte em um ZIP). Os resultados voltam no mesmo formato do seu arquivo (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para sem perdas. Pressione converter.',
       },
     },
 
@@ -16527,7 +16568,7 @@ const ptBrToolPages = {
         "Responde a perguntas sobre o site com base nas próprias páginas de ajuda, então uma pergunta como qual ferramenta reduz um vídeo para mandar por e-mail recebe o nome de uma ferramenta e uma configuração, não uma resposta genérica. Ele só fala sobre o Media Manipulator e recusa com educação qualquer outro assunto.",
         "Permite soltar um arquivo no guia com o clipe de papel. O Medi lê os detalhes técnicos do arquivo, como tipo, tamanho, duração, resolução e codecs, e os usa para recomendar uma ferramenta e as configurações dela.",
         "Prepara trabalhos de uma única ferramenta. Diga o que você quer, ou solte um arquivo e diga só pode fazer, e o Medi mostra um cartão de confirmação com as configurações no seu idioma, o tamanho da fila e qual cota diária o trabalho usaria. Ele nunca inicia nada sozinho; o botão do cartão é a única coisa que faz isso.",
-        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como deixe mais sombrio, encurte as pausas ou faça o título entrar deslizando pela esquerda. A edição entra como uma única etapa de desfazer, com um motivo curto para cada mudança.",
+        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como deixe mais sombrio, encurte as pausas ou faça o título entrar deslizando pela esquerda. A edição entra como uma única etapa de desfazer, com um motivo curto para cada mudança. No Darkroom ele também monta um corte curto com os arquivos da sua biblioteca de mídia: Planejar minha edição escreve as etapas, Montar executa uma por uma e Desfazer a montagem inteira tira todas de uma vez.",
         "Confere o próprio trabalho com números. Depois de uma edição, ele pode medir a pré-visualização, por exemplo o brilho e quanto da imagem ficou estourado no preto ou no branco, ou a sonoridade do áudio, e ajustar em até três rodadas, citando a cada vez o número que mudou.",
       ],
       flowSteps: [
@@ -16606,7 +16647,7 @@ const ptBrToolPages = {
         },
         {
           question: "Quanto me custa uma edição do copiloto?",
-          answer: "Cada mensagem que faz uma edição usa uma das suas edições diárias do copiloto; planejar uma edição inteira passo a passo usa algumas. O guia, as perguntas e o desfazer são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
+          answer: "Cada mensagem que faz uma edição usa uma das suas edições diárias do copiloto; planejar uma edição inteira passo a passo usa algumas, e cada etapa de uma montagem no Darkroom usa mais. O painel mostra o que um plano ou uma montagem vai usar antes de você apertar. O guia, as perguntas e o desfazer são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
         },
         {
           question: "Quais ferramentas o Medi pode configurar para mim?",

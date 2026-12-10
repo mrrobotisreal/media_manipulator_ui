@@ -7,6 +7,20 @@ import type { EmbeddedVideoFormat } from '@/components/embedded-tool-panel';
 import { useLocalization } from '@/i18n/useLocalization';
 import { Switch } from '@/components/ui/switch';
 
+type ImageOutputFormat = 'jpg' | 'png' | 'webp' | 'gif' | 'avif' | 'pdf' | 'svg' | 'ico';
+
+/** Every image output the converter knows, with its label (format names are not translated). */
+const IMAGE_FORMAT_OPTIONS: ReadonlyArray<{ value: ImageOutputFormat; label: string }> = [
+  { value: 'jpg', label: 'JPG' },
+  { value: 'png', label: 'PNG' },
+  { value: 'webp', label: 'WebP' },
+  { value: 'gif', label: 'GIF' },
+  { value: 'avif', label: 'AVIF' },
+  { value: 'pdf', label: 'PDF' },
+  { value: 'svg', label: 'SVG' },
+  { value: 'ico', label: 'ICO' },
+];
+
 const ConversionOptions: React.FC<{
   fileType: 'image' | 'video' | 'audio';
   control: any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -15,7 +29,11 @@ const ConversionOptions: React.FC<{
   cropStatus?: string;
   trimStatus?: string;
   /** When set (image), the output-format select is locked to this value. */
-  lockedFormat?: 'jpg' | 'png' | 'webp' | 'gif' | 'avif' | 'pdf' | 'svg' | 'ico';
+  lockedFormat?: ImageOutputFormat;
+  /** When set (image), the output-format select offers only these, in this order (MM218). */
+  allowedFormats?: readonly ImageOutputFormat[];
+  /** Rendered directly under the image output-format select (MM218: the JPG cutout note and fill). */
+  formatAddon?: React.ReactNode;
   /** When set (video), the output-format select is locked to this value. */
   lockedVideoFormat?: EmbeddedVideoFormat;
   /** When true (image), visually highlight the width/height controls. */
@@ -24,7 +42,9 @@ const ConversionOptions: React.FC<{
   lockedAudioFormat?: string;
   /** Highlight one block (the page's subject): image crop/filter, video speed, audio speed/volume/trim. */
   emphasis?: 'crop' | 'filter' | 'speed' | 'volume' | 'trim';
-}> = ({ fileType, control, onCropClick, onTrimClick, cropStatus, trimStatus, lockedFormat, lockedVideoFormat, emphasizeResize, lockedAudioFormat, emphasis }) => {
+  /** MM185 (image): a target size is set, so the quality number is not sent and the field is off. */
+  qualityDisabled?: boolean;
+}> = ({ fileType, control, onCropClick, onTrimClick, cropStatus, trimStatus, lockedFormat, allowedFormats, formatAddon, lockedVideoFormat, emphasizeResize, lockedAudioFormat, emphasis, qualityDisabled }) => {
   const { t } = useLocalization('interface');
   const ring = (key: NonNullable<typeof emphasis>) => (emphasis === key ? ' ring-2 ring-primary' : '');
 
@@ -78,14 +98,12 @@ const ConversionOptions: React.FC<{
                   aria-disabled={Boolean(lockedFormat)}
                   className="w-full p-2 border border-input rounded-lg bg-input text-card-foreground focus:ring-2 focus:ring-ring disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <option value="jpg">JPG</option>
-                  <option value="png">PNG</option>
-                  <option value="webp">WebP</option>
-                  <option value="gif">GIF</option>
-                  <option value="avif">AVIF</option>
-                  <option value="pdf">PDF</option>
-                  <option value="svg">SVG</option>
-                  <option value="ico">ICO</option>
+                  {(allowedFormats
+                    ? allowedFormats.map((value) => IMAGE_FORMAT_OPTIONS.find((o) => o.value === value)!)
+                    : IMAGE_FORMAT_OPTIONS
+                  ).map((o) => (
+                    <option key={o.value} value={o.value}>{o.label}</option>
+                  ))}
                 </select>
               )}
             />
@@ -94,6 +112,7 @@ const ConversionOptions: React.FC<{
                 {t('conversionOptions.image.format.locked', { format: lockedFormat.toUpperCase() })}
               </span>
             )}
+            {formatAddon}
           </div>
           <div>
             <label className="text-sm font-medium mb-1 text-card-foreground flex items-center gap-2">
@@ -113,14 +132,21 @@ const ConversionOptions: React.FC<{
                   min="1"
                   max="100"
                   value={value || ''}
+                  disabled={qualityDisabled}
+                  aria-disabled={qualityDisabled}
                   onChange={(e) => {
                     const val = e.target.value;
                     onChange(val === '' ? undefined : Number(val));
                   }}
-                  className="w-full p-2 border border-input rounded-lg bg-input text-card-foreground focus:ring-2 focus:ring-ring"
+                  className="w-full p-2 border border-input rounded-lg bg-input text-card-foreground focus:ring-2 focus:ring-ring disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               )}
             />
+            {qualityDisabled && (
+              <p className="mt-1 text-xs text-muted-foreground" data-testid="quality-by-target">
+                {t('compressTarget.image.qualityByTarget')}
+              </p>
+            )}
           </div>
         </div>
 

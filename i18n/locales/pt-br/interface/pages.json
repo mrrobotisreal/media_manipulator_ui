@@ -262,7 +262,7 @@
         "title": "Ferramentas de IA para imagem",
         "items": [
           "<strong>Desfoque / pixelização / tarja preta em rostos</strong>: detecção automática de rostos com três estilos de privacidade.",
-          "<strong>Remover fundo</strong>: gera um PNG transparente usando os modelos BiRefNet, ISNet ou U2Net.",
+          "<strong>Remover fundo</strong>: recorta o sujeito usando os modelos BiRefNet, ISNet ou U2Net, como PNG ou WebP transparente, ou como JPG sobre branco ou preto.",
           "<strong>Upscale com IA</strong>: Real-ESRGAN em 2x ou 4x com modelos ajustados para fotos ou anime.",
           "<strong>Censurar texto / dados pessoais</strong>: censura baseada em OCR com estilos de tarja preta, desfoque ou pixelização.",
           "<strong>Remover objeto</strong>: desenhe retângulos sobre objetos indesejados e o inpainting LaMa (simple-lama-inpainting) reconstrói o fundo."
@@ -288,30 +288,97 @@
       ],
       "outro": "Um resumo e uma revisão de segurança de conteúdo rodam automaticamente assim que a transcrição fica pronta, para você passar os olhos em gravações longas rapidamente."
     },
-    "privacy": {
-      "title": "Privacidade e desempenho",
-      "security": {
-        "title": "Segurança e privacidade",
-        "items": [
-          "Todos os envios usam criptografia HTTPS",
-          "Você escolhe por quanto tempo os arquivos ficam guardados (24 horas para visitantes)",
-          "As ferramentas de IA do conversor rodam nos nossos próprios servidores, então nenhum provedor de IA terceirizado vê os seus arquivos (o Medi, o assistente, é a única exceção)",
-          "Verificação automática de segurança de conteúdo contra material abusivo ou ilegal"
-        ],
-        "linkPrefix": "Veja nossa",
-        "linkText": "Política de Privacidade",
-        "linkSuffix": "para todos os detalhes"
+    "yourFiles": {
+      "title": "O que acontece com o seu arquivo",
+      "intro": "Todo envio chega até nós por uma conexão HTTPS criptografada, e os envios podem ser verificados pela nossa análise automática de segurança de conteúdo. O que acontece depois depende da ferramenta: alguns editores fazem quase todo o trabalho no seu navegador, e só o Medi, o assistente, usa um serviço de IA externo.",
+      "caption": "Para cada tipo de ferramenta: o que é enviado, onde o trabalho é feito, quem mais recebe algo e quando é excluído.",
+      "columns": {
+        "tool": "Ferramenta",
+        "uploaded": "O que é enviado",
+        "where": "Onde o trabalho é feito",
+        "others": "Quem mais recebe algo",
+        "deleted": "Quando é excluído"
       },
-      "quality": {
-        "title": "Qualidade e desempenho",
-        "items": [
-          "FFmpeg e ImageMagick movem os pipelines padrão",
-          "A exportação de GIF animado encadeia FFmpeg e gifsicle para arquivos pequenos com paleta otimizada",
-          "Os trabalhos de IA rodam em uma GPU NVIDIA dedicada",
-          "Progresso em tempo real transmitido ao seu navegador",
-          "Histórico de conversões da sessão para você rever os resultados recentes"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Ferramentas de conversão",
+          "examples": "Imagem, vídeo, áudio, PDF e metadados",
+          "uploaded": "O arquivo que você escolhe.",
+          "where": "Nossos próprios servidores, com ferramentas como FFmpeg e ImageMagick.",
+          "others": "Nenhuma empresa de IA. Os vídeos ficam armazenados no Amazon S3, operado pela Amazon Web Services.",
+          "deleted": "Visitantes: após 24 horas. Com login: após o prazo que você escolher. O visualizador de metadados exclui a cópia dele assim que o relatório fica pronto."
+        },
+        {
+          "tool": "Ferramentas de IA",
+          "examples": "Remoção de fundo, ampliação, desfoque de rostos, remoção de objetos, vocais, ruído e restauração",
+          "uploaded": "O arquivo que você escolhe.",
+          "where": "Nosso próprio servidor com GPU, com modelos abertos que nós hospedamos, como Real-ESRGAN, rembg, LaMa e Demucs.",
+          "others": "Nenhuma empresa de IA. Os vídeos ficam armazenados no Amazon S3.",
+          "deleted": "Visitantes: após 24 horas. Com login: após o prazo que você escolher."
+        },
+        {
+          "tool": "Transcrição e resumos",
+          "examples": "Incluindo a tradução de legendas",
+          "uploaded": "O arquivo de vídeo ou áudio.",
+          "where": "Nosso próprio servidor com GPU. O Whisper escreve a transcrição; o resumo, a verificação de segurança e a tradução de legendas usam modelos de linguagem que rodamos com o Ollama.",
+          "others": "Nenhuma empresa de IA recebe o arquivo, a transcrição ou o resumo. Os vídeos ficam armazenados no Amazon S3.",
+          "deleted": "Transcrições e resumos são resultados como os outros. Visitantes: após 24 horas. Com login: após o prazo que você escolher."
+        },
+        {
+          "tool": "Ferramentas de voz",
+          "examples": "Clonagem de voz, designer de voz e modificador de voz",
+          "uploaded": "A sua gravação e o texto que você quer que seja falado.",
+          "where": "Nosso próprio servidor com GPU, com Chatterbox e Qwen3-TTS.",
+          "others": "Nenhuma empresa de IA, e a sua voz nunca é usada para treinar um modelo. As vozes salvas ficam armazenadas no Amazon S3.",
+          "deleted": "Gravações e fala gerada: como qualquer outro arquivo. Uma voz salva segue o prazo que você escolher, e excluí-la remove a gravação na hora."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Editor de vídeo",
+          "uploaded": "As mídias que você adiciona a um projeto.",
+          "where": "A edição e a pré-visualização acontecem no seu navegador; cópias de pré-visualização, exportações e etapas de IA são feitas nos nossos servidores.",
+          "others": "Nenhuma empresa de IA, a menos que você pergunte ao Medi (última linha). Mídias e projetos ficam armazenados no Amazon S3.",
+          "deleted": "Visitantes: após 24 horas. Com login: os projetos e as mídias deles seguem o prazo que você escolher."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Editor de fotos",
+          "uploaded": "A foto, só quando você exporta, seleciona um objeto ou corrige áreas com IA, aplica as suas edições a mais fotos ou salva um projeto na sua conta.",
+          "where": "Os ajustes e a pré-visualização acontecem no seu navegador; as exportações, nos nossos servidores, e a seleção de objeto e a correção, no nosso próprio servidor com GPU.",
+          "others": "Nenhuma outra empresa recebe as suas fotos, a menos que você pergunte ao Medi (última linha).",
+          "deleted": "Sem conta, a foto fica no seu navegador, e o envio para uma exportação ou etapa de IA é guardado por 24 horas. Com login: exportações e projetos salvos seguem o prazo que você escolher."
+        },
+        {
+          "tool": "Motion",
+          "examples": "Editor de animação SVG",
+          "uploaded": "Nada, a menos que você salve um projeto na sua conta.",
+          "where": "No seu navegador, incluindo as exportações. Nosso servidor só conta cada exportação (formato, altura de saída, taxa de quadros e duração) para aplicar o limite diário.",
+          "others": "Ninguém, a menos que você pergunte ao Medi (última linha). Um projeto salvo fica armazenado nos nossos servidores e no Amazon S3.",
+          "deleted": "Sem conta, os projetos ficam no seu navegador. Projetos salvos seguem o prazo que você escolher."
+        },
+        {
+          "tool": "Medi",
+          "examples": "O assistente",
+          "uploaded": "O que você digita e a página em que você está; em um editor, um resumo curto do seu projeto e, quando uma edição precisa, uma pequena imagem de pré-visualização.",
+          "where": "Os modelos Claude da Anthropic, acessados pelo OpenRouter. Só a Anthropic, sem recorrer a outros provedores.",
+          "others": "OpenRouter e Anthropic. O Medi não envia a eles os seus arquivos originais.",
+          "deleted": "Com login: as conversas seguem o prazo que você escolher. Sem login: não são guardadas. Nunca guardamos imagens de pré-visualização. O que a Anthropic guarda está descrito na Política de Privacidade."
+        }
+      ],
+      "providers": "Nossos provedores de hospedagem e de rede levam cada envio até os nossos servidores.",
+      "gpu": {
+        "title": "Nosso próprio servidor com GPU",
+        "body": "As ferramentas de mídia rodam em servidores que nós mesmos operamos, incluindo um servidor com GPU para o trabalho de IA, com modelos abertos que nós hospedamos: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS e modelos de linguagem servidos pelo Ollama. Nas ferramentas de mídia, nenhum provedor de IA terceirizado recebe o seu arquivo, e nunca usamos os seus arquivos para treinar um modelo. O Medi é a única exceção do site, e a linha dele acima diz exatamente o que ele envia."
+      },
+      "deletion": {
+        "title": "Quando os arquivos são excluídos",
+        "body": "Sem conta, os arquivos são excluídos 24 horas depois de criados. Com login, você escolhe qualquer prazo de 24 horas a 2 anos, igual em todos os planos, e pode excluir um arquivo, todos os seus arquivos ou a sua conta antes disso. Uma limpeza automática remove os arquivos vencidos pouco depois do fim do prazo. Não guardamos backups de mídia, então um arquivo excluído não pode ser recuperado. A única exceção é o material que a lei nos obriga a guardar ou denunciar, como conteúdo suspeito de ser ilegal."
+      },
+      "medi": {
+        "title": "O que o Medi envia",
+        "body": "O Medi é a única função que usa um serviço de IA externo. A sua mensagem, a página em que você está e, em um editor, um resumo curto do seu projeto e uma pequena imagem de pré-visualização quando uma edição precisa passam pelo OpenRouter até os modelos Claude da Anthropic. Configuramos cada solicitação para ir só para a Anthropic, sem recorrer a outros provedores e excluindo provedores que coletam dados de usuários. O Medi não envia os seus arquivos originais."
+      },
+      "policy": "Todos os detalhes estão na <link>Política de Privacidade</link>."
     },
     "next": {
       "title": "Para onde agora?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "O que roda no seu navegador e o que roda nos nossos servidores",
-      "intro": "Nem tudo é um trabalho no servidor. Essa divisão importa para a privacidade e para a velocidade.",
-      "items": [
-        "Ferramentas de conversão (imagem, vídeo, áudio, PDF, metadados): o arquivo é enviado e processado nos nossos servidores, seguindo as sete etapas acima.",
-        "Aperture: a pré-visualização ao vivo e os ajustes rodam no seu navegador. Uma foto é enviada quando você exporta, seleciona um assunto com IA, retoca manchas ou aplica as suas edições a um lote, ou quando salva um projeto na sua conta.",
-        "Motion: os projetos e as exportações são feitos no seu navegador. O servidor apenas contabiliza uma exportação contabilizada antes de o seu navegador executá-la, para aplicar a cota diária, e só armazena um projeto se você o salvar na sua conta.",
-        "Darkroom: a edição e a pré-visualização acontecem no seu navegador; as exportações são descontadas da cota diária de exportações do seu plano, e os projetos que você salva na sua conta seguem o seu período de retenção.",
-        "Ferramentas de voz: as gravações e o texto são processados no nosso próprio servidor com GPU, e as vozes salvas ficam na sua conta até você excluí-las."
-      ]
-    },
     "failures": {
       "title": "Quando algo dá errado",
       "intro": "A maioria dos problemas se encaixa em um de quatro grupos, e cada um tem um desfecho previsível.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "Onde o {{brand}} entra",
-      "body": "O {{brand}}, o assistente, é o único recurso que usa um serviço de IA externo: a sua mensagem, a página em que você está e, em um editor, um breve resumo do seu projeto passam pela OpenRouter até os modelos Claude da Anthropic, e os arquivos de mídia originais não. O {{brand}} só deixa as coisas prontas. Quando ele prepara um trabalho de conversão, o trabalho entra no caminho acima na etapa 1, como um cartão de confirmação, e nada começa até você apertar o botão. A Política de Privacidade, seção 1.13, descreve exatamente o que o {{brand}} envia e armazena."
+      "body": "O {{brand}}, o assistente, é o único recurso que usa um serviço de IA externo: a sua mensagem, a página em que você está e, em um editor, um breve resumo do seu projeto passam pela OpenRouter até os modelos Claude da Anthropic, e os arquivos de mídia originais não. O {{brand}} só deixa as coisas prontas. Quando ele prepara um trabalho de conversão, o trabalho entra no caminho acima na etapa 1, como um cartão de confirmação, e nada começa até você apertar o botão. A Política de Privacidade, seção 1.13, descreve exatamente o que o {{brand}} envia e armazena.",
+      "yourFilesLink": "O que cada ferramenta envia, linha por linha"
     },
     "faq": {
       "title": "Perguntas sobre como funciona",
@@ -752,7 +809,7 @@
             "body": "Dentro do Aperture, do Darkroom ou do Motion, aperte Ctrl+J e descreva o que você quer. Cada editor tem sugestões iniciais para experimentar.",
             "steps": [
               "No Aperture, experimente corrigir a iluminação, deixar com clima sombrio, manter só o vermelho ou visual de filme vintage.",
-              "No Darkroom, experimente correção de cor cinematográfica, adicionar uma tarja inferior, encurtar as pausas ou deixar a voz mais clara.",
+              "No Darkroom, experimente correção de cor cinematográfica, adicionar uma tarja inferior, encurtar as pausas, deixar a voz mais clara ou montar um corte curto com os arquivos da sua biblioteca de mídia.",
               "No Motion, experimente uma tarja inferior que entra deslizando, revelar meu logo ou animar a entrada deste texto.",
               "Leia a lista de mudanças que aparece e depois mantenha a edição, ajuste-a com uma nova mensagem ou desfaça-a."
             ],
@@ -783,7 +840,7 @@
           },
           "plan": {
             "title": "Planejar minha edição",
-            "body": "Para uma mudança maior, Planejar minha edição faz o {{brand}} escrever a edição inteira em etapas primeiro. Você pode fazer uma única etapa ou todas. Um plano usa várias das suas edições diárias, e o painel diz quantas antes de você apertar o botão."
+            "body": "Para uma mudança maior, Planejar minha edição faz o {{brand}} escrever a edição inteira em etapas primeiro. Você pode fazer uma única etapa ou todas. No Darkroom, o plano tem um botão Montar no lugar disso: ele executa as etapas uma depois da outra, lê o seu projeto de novo entre elas e para na primeira etapa que não pode ser feita. Cada etapa é a sua própria etapa de desfazer, e Desfazer a montagem inteira deixa o projeto como era antes da primeira. Um plano usa várias das suas edições diárias e cada etapa de uma montagem usa mais; o painel mostra as duas coisas antes de você apertar qualquer botão. O {{brand}} só monta com os arquivos da sua biblioteca de mídia, então nunca inventa imagens nem música."
           },
           "undo": {
             "title": "Desfazer",
@@ -2290,6 +2347,7 @@
         "ai_voice_cleanup": "Limpeza de voz",
         "ai_isolate_vocals": "Isolamento de vocais",
         "ai_remove_vocals": "Remoção de vocais",
+        "ai_split_stems": "Separação em stems",
         "video_summary": "Resumo de vídeo"
       },
       "deletesOn": "Exclusão em {{date}}",
@@ -2618,6 +2676,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Apps conectados",
+      "intro": "Apps de IA que você permitiu trabalhar com seus projetos do Darkroom. Desconectar um encerra o acesso dele na hora.",
+      "loading": "Carregando seus apps conectados…",
+      "loadFailed": "Não foi possível carregar seus apps conectados. Recarregue a página para tentar de novo.",
+      "empty": "Nenhum app conectado.",
+      "connected": "Conectado em {{date}}",
+      "lastUsed": "Último uso em {{date}}",
+      "neverUsed": "Ainda não usado",
+      "returnsTo": "Volta para {{host}}",
+      "permissionsLabel": "Pode",
+      "permissions": {
+        "darkroom:read": "Ver seus projetos do Darkroom",
+        "darkroom:edit": "Editar o projeto aberto",
+        "tools:run": "Executar ferramentas"
+      },
+      "disconnect": "Desconectar",
+      "disconnectTitle": "Desconectar {{app}}?",
+      "disconnectBody": "{{app}} perde o acesso à sua conta na hora. Para usá-lo de novo, conecte-o outra vez pelo app.",
+      "disconnectConfirm": "Desconectar",
+      "cancel": "Cancelar",
+      "disconnected": "{{app}} foi desconectado.",
+      "disconnectFailed": "Não foi possível desconectar {{app}}. Tente de novo."
     }
   },
   "homeContent": {
@@ -2712,7 +2794,8 @@
     "moreTools": "{{category}}: mais {{count}}",
     "alsoLine": "Também: {{names}}.",
     "photoEditor": "Editor de fotos",
-    "apertureTutorial": "Tutorial do {{brand}}"
+    "apertureTutorial": "Tutorial do {{brand}}",
+    "mediTutorial": "Tutorial do {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Trilha de navegação",
@@ -2742,7 +2825,9 @@
     "aliasHeading": "Guia completo, exemplos e perguntas frequentes",
     "aliasLink": "Leia o guia completo de {{name}}",
     "workedExamplesHeading": "Exemplos práticos",
-    "whenNotToUseHeading": "Quando não usar esta ferramenta"
+    "whenNotToUseHeading": "Quando não usar esta ferramenta",
+    "sizePresetsHeading": "Comprimir para um tamanho",
+    "sizePresetUse": "Usar este tamanho"
   },
   "contentStudioGuide": {
     "summaryTitle": "Como o Darkroom funciona: guia rápido",
@@ -3484,5 +3569,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Conectar um app de IA",
+    "eyebrow": "Conectar um app de IA",
+    "title": "Permitir que {{app}} use sua conta?",
+    "intro": "{{app}} está pedindo para trabalhar com seus projetos do Darkroom. Ele só age quando você pede, com as permissões abaixo.",
+    "loading": "Verificando o pedido…",
+    "signedOutTitle": "Entre para continuar",
+    "signedOutBody": "Um app de IA está pedindo para se conectar à sua conta do Media Manipulator. Entre para ver o que ele pede e decidir.",
+    "signIn": "Entrar",
+    "permissionsTitle": "{{app}} poderá",
+    "permissions": {
+      "darkroom:read": "Ver seus projetos do Darkroom: nomes, clipes, faixas, títulos e legendas.",
+      "darkroom:edit": "Editar o projeto que você tem aberto no Darkroom. Cada alteração é um passo que você pode desfazer.",
+      "tools:run": "Executar ferramentas que contam para o limite diário do seu plano."
+    },
+    "cannotTitle": "Ele nunca poderá",
+    "cannot": "Excluir um projeto, iniciar uma exportação ou alterar sua conta ou cobrança.",
+    "appLabel": "Aplicativo",
+    "returnLabel": "Leva você de volta para",
+    "unknownApp": "Este app não é o Claude nem o ChatGPT. Só permita se você souber quem o criou.",
+    "loopbackWarning": "Este app roda no seu próprio computador ({{host}}). Só permita se foi você quem iniciou a conexão agora mesmo.",
+    "dataNote": "Quando você pede para {{app}} trabalhar em um projeto, ele recebe os detalhes desse projeto e os resultados das ferramentas que executa. A partir daí, valem os termos e a política de privacidade dele.",
+    "privacyLink": "Como tratamos isso",
+    "disconnectNote": "Você pode desconectá-lo a qualquer momento em Conta, na aba Privacidade e dados.",
+    "allow": "Permitir",
+    "deny": "Recusar",
+    "allowing": "Conectando…",
+    "denying": "Cancelando…",
+    "redirecting": "Levando você de volta para {{app}}…",
+    "goneTitle": "Este pedido terminou",
+    "goneBody": "Ele já foi respondido ou expirou depois de 30 minutos. Inicie a conexão de novo pelo app de IA.",
+    "offTitle": "Ainda não é possível conectar apps de IA",
+    "offBody": "Esta conta ainda não pode conectar apps de IA.",
+    "missingTitle": "Nenhum pedido para mostrar",
+    "missingBody": "Esta página abre quando um app de IA pede para se conectar à sua conta. Inicie a conexão pelo app de IA.",
+    "failed": "Algo deu errado. Tente de novo.",
+    "retry": "Tentar de novo"
   }
 }

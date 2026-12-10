@@ -16,7 +16,7 @@ import type { EmbedPreset } from '@/content/toolPages';
 import type { EmbeddedMediaKind, EmbeddedTask } from '@/components/embedded-tool-panel';
 import type { UsageMetric } from '@/lib/auth/accountApi';
 import { quotaMetricForTask } from '@/lib/auth/quotaMetric';
-import { lengthKindForAccept, type UploadLengthKind } from '@/lib/auth/uploadLimitsCopy';
+import { lengthKindForAccept, splitAtRetention, type UploadLengthKind } from '@/lib/auth/uploadLimitsCopy';
 
 /**
  * MM88: the static chrome of the embedded tool panel, shared by the live panel
@@ -203,7 +203,9 @@ export function ToolPanelSection({
       data-section="tool-panel"
       // Panel owns responsive padding; `compact` now only tightens the large
       // breakpoint rather than setting the old fixed p-10 / p-12.
-      className={cn('my-8', compact && 'lg:p-6', className)}
+      // MM179: below `md` a flex column, so the panel's description and footer
+      // (`order-1`, ToolPanelIntro / ToolPanelFooter) follow the upload box on a phone.
+      className={cn('my-8 flex flex-col md:block', compact && 'lg:p-6', className)}
       {...props}
     >
       {children}
@@ -224,16 +226,21 @@ export function ToolPanelIntro({
   heading: string;
   subheading: string;
 }) {
+  // MM179 decision 2: below `md` both wrappers are `display: contents`, so the heading and
+  // the description are items of the panel's flex column (ToolPanelSection): the heading
+  // stays first and the description (`order-1`) moves below the upload box, before the
+  // footer. One copy of the text either way. The media icon sits beside the two-line block
+  // from `md` up; on a phone the heading keeps its Sparkles mark and the icon is not drawn.
   return (
-    <div className="flex items-start gap-3 mb-4">
-      <span className="mt-1 text-primary">
+    <div className="contents md:flex md:items-start md:gap-3 md:mb-4">
+      <span className="mt-1 text-primary max-md:hidden">
         {transcribe ? <FileText className="w-5 h-5" /> : ICON_MAP[mediaKind]}
       </span>
-      <div>
-        <h2 className="text-xl font-semibold text-card-foreground flex items-center gap-2">
+      <div className="contents md:block">
+        <h2 className="mb-4 md:mb-0 text-xl font-semibold text-card-foreground flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-primary" /> {tryItNow}
         </h2>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="order-1 text-sm text-muted-foreground mt-4 md:mt-1">
           <span className="font-medium">{heading}.</span> {subheading}
         </p>
       </div>
@@ -365,7 +372,7 @@ export function ToolPanelFooter({
   suffix: string;
 }) {
   return (
-    <p className="text-xs text-muted-foreground mt-4">
+    <p className="order-1 text-xs text-muted-foreground mt-4">
       {prefix}{' '}
       <Link
         href={href}
@@ -433,5 +440,29 @@ export function UploadLimitsStack({
       ))}
       <p>{children}</p>
     </div>
+  );
+}
+
+/**
+ * MM193 decision 6: the line's text with its retention fact ("Files deleted after …", "Files kept
+ * for the time you chose", or the whole pending sentence) as a link to How it works, "What
+ * happens to your file". Shared by the live line and the server shell so the two stay element
+ * for element. The link adds no words, so the reserved height is the same.
+ */
+export function UploadLimitsText({ text, retention, href }: { text: string; retention: string | null; href: string }) {
+  const parts = splitAtRetention({ text, retention });
+  if (!parts) return <>{text}</>;
+  return (
+    <>
+      {parts.before}
+      <Link
+        href={href}
+        data-track="tool.upload-limits:your-files"
+        className="underline decoration-muted-foreground/40 underline-offset-2 hover:text-foreground"
+      >
+        {parts.fact}
+      </Link>
+      {parts.after}
+    </>
   );
 }

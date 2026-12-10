@@ -34,6 +34,8 @@ export interface AssistantChatBody {
   plan?: boolean;
   /** MM116a: id of a file dropped into the guide (POST /assistant/files). */
   fileRef?: string;
+  /** MM210: this message (or its editResult) is step `index` of `total` of "Build it" (Darkroom). */
+  buildStep?: { index: number; total: number };
 }
 
 /** The pre-stream refusal codes callers branch on (beside the API's in-stream error codes). */

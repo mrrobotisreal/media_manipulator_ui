@@ -1454,6 +1454,8 @@
       "recent": "你的專案",
       "signInFormat": "登入後才能編輯此格式。",
       "decodeFailed": "無法開啟此照片。",
+      "psdNote": "Photoshop 檔案（PSD、PSB）會以一張平面化影像開啟。圖層、文字和效果會依 Photoshop 最後一次儲存時的樣子合併。",
+      "psdNoComposite": "這個 Photoshop 檔案儲存時沒有平面化預覽。請在 Photoshop 中開啟它，開啟「最大相容性」，儲存後再試一次。",
       "fromFailed": "無法載入結果。",
       "replace": {
         "title": "取代儲存在此瀏覽器中的照片？",
@@ -2134,6 +2136,36 @@
         "premium": "超過 {{mp}} MP 的匯出包含在 Premium 中。",
         "pro": "超過 {{mp}} MP 的匯出包含在 Pro 中。"
       }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "壓縮依據",
+    "modes": {
+      "quality": "畫質",
+      "target": "目標大小"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "電子郵件"
+    },
+    "video": {
+      "label": "檔案不超過",
+      "chipsLabel": "常見影片傳送管道的大小上限",
+      "empty": "輸入大小，或選擇影片要傳到哪裡。",
+      "hint": "結果將不超過 {{target}}。位元率由我們決定，大小需要時也會降低解析度。",
+      "alreadyUnder": "這個檔案為 {{size}}，已經小於 {{target}}。不需要壓縮：直接傳送，或選擇更小的大小。",
+      "tooSmall": "這部影片無法壓到這麼小。最小約為 {{size}}，也可以先剪短影片。",
+      "useSmallest": "使用 {{size}}",
+      "note": "對影片處理兩次：第一次測量影片，第二次分配你設定的大小。耗時約為依畫質壓縮的兩倍。"
+    },
+    "image": {
+      "label": "圖片不超過",
+      "chipsLabel": "常見的圖片大小上限",
+      "empty": "輸入以 KB 為單位的大小，或選擇一個。留空則使用品質數值。",
+      "hint": "結果將不超過 {{target}}。我們會先嘗試不同品質，不夠時再縮小尺寸。",
+      "alreadyUnder": "這張圖片為 {{size}}，已經小於 {{target}}。不需要壓縮：請選擇更小的大小。",
+      "formatOnly": "目標大小適用於 JPG 或 WebP。PNG 是無損格式，要壓到指定大小，請選擇 JPG 或 WebP 作為輸出格式。",
+      "qualityByTarget": "由目標大小決定。"
     }
   }
 }

@@ -25,5 +25,6 @@ export function nameFromFile(fileName: string, fallback: string): string {
 
 /** Formats the browser can usually decode itself; others wait for the server proxy. */
 export const BROWSER_DECODABLE = /^image\/(jpeg|png|webp|gif|avif|bmp)$/;
+/** HEIC, TIFF and (MM220) Photoshop PSD/PSB: only the server reads them. */
 export const isLikelyServerOnlyFormat = (file: { type: string; name: string }): boolean =>
-  /^image\/(heic|heif|tiff)$/.test(file.type) || /\.(heic|heif|tif|tiff)$/i.test(file.name);
+  /^image\/(heic|heif|tiff|vnd\.adobe\.photoshop)$/.test(file.type) || /\.(heic|heif|tif|tiff|psd|psb)$/i.test(file.name);

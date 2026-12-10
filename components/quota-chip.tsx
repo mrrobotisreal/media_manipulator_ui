@@ -68,12 +68,14 @@ export const QuotaChip: React.FC<QuotaChipProps> = ({ task, taskContext, metric:
   if (!auth.loading && isTopTier(auth.tier)) return null;
   if (!auth.loading && auth.tier === 'premium' && !limitRaisedByPro(`quota_${metric}`)) return null;
 
+  // MM179: the skeleton is the chip's own height (text-xs leading-5 + py-1 + the 1px border =
+  // 30px), so the swap moves nothing below it; on a phone the upload box sits right there.
   const box = cn('flex min-h-7 items-center', className);
 
   if (auth.loading) {
     return (
       <div className={box} aria-hidden="true" data-testid="quota-chip-skeleton">
-        <span className="block h-7 w-44 animate-pulse rounded-full bg-surface-2 motion-reduce:animate-none" />
+        <span className="block h-[30px] w-44 animate-pulse rounded-full bg-surface-2" />
       </div>
     );
   }

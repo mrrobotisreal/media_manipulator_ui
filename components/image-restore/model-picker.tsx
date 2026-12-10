@@ -95,7 +95,7 @@ const ImageModelPicker: React.FC<ModelPickerProps> = ({
       <label
         key={model.id}
         title={!model.available && model.reason ? model.reason : undefined}
-        className={`flex items-start gap-3 rounded-lg border p-3 transition-colors motion-reduce:transition-none ${
+        className={`flex items-start gap-3 rounded-lg border p-3 transition-colors ${
           cardDisabled
             ? 'border-border bg-muted/40 opacity-60 cursor-not-allowed'
             : checked
@@ -212,7 +212,7 @@ const ImageModelPicker: React.FC<ModelPickerProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-md border border-input px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50"
               >
                 {detect.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                 ) : (
                   <ScanFace className="w-4 h-4" aria-hidden="true" />
                 )}

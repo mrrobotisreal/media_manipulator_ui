@@ -30,6 +30,8 @@ export interface StudioDigestAsset {
   name: string;
   kind: 'video' | 'audio' | 'image' | 'lut';
   durationSeconds?: number;
+  /** MM210: false while the file is uploading or processing (add_clip waits); absent = ready. */
+  ready?: boolean;
 }
 
 export interface StudioDigestInput {
@@ -118,21 +120,57 @@ export function studioDigest({ project: p, assets, playhead, selectedClipIds = [
   const markers = [...(p.markers ?? [])].sort((x, y) => x.t - y.t);
   if (markers.length) head.push(`markers: ${markers.slice(0, 20).map((m) => `${r2(m.t)}s ${q(m.name, 30)}`).join(', ')}${markers.length > 20 ? ` (+${markers.length - 20})` : ''}`);
   head.push(`selected: ${selectedClipIds.length ? selectedClipIds.slice(0, 10).join(', ') : 'none'}`);
+  // MM210: the media bin, so Medi can assemble from it (add_clip takes these ids).
+  const bin = binLines(p, assets);
 
   // Video top-down (as the timeline shows it), then audio A1, A2…
   const ordered = [...p.tracks].sort((x, y) => (x.kind !== y.kind ? (x.kind === 'video' ? -1 : 1) : x.kind === 'video' ? y.index - x.index : x.index - y.index));
   const blocks = ordered.map((t) => ({ head: trackHead(t), lines: [...t.clips].sort((x, y) => x.timelineStart - y.timelineStart).map((c) => `  ${clipLine(c, assets)}`) }));
-  const size = () => head.join('\n').length + blocks.reduce((n, b) => n + b.head.length + 1 + b.lines.reduce((m, l) => m + l.length + 1, 0), 0);
+  const size = () =>
+    head.join('\n').length + bin.head.length + 1 + bin.lines.reduce((m, l) => m + l.length + 1, 0) + 60 + blocks.reduce((n, b) => n + b.head.length + 1 + b.lines.reduce((m, l) => m + l.length + 1, 0), 0);
   let dropped = 0;
-  // Longest track first: trim its last clips until the digest fits.
+  // Longest track first: trim its last clips until the digest fits; then the bin's last (used) files.
   while (size() > STUDIO_DIGEST_MAX_CHARS - 40) {
     const longest = blocks.reduce((x, y) => (y.lines.length > x.lines.length ? y : x));
-    if (longest.lines.length === 0) break;
-    longest.lines.pop();
-    dropped += 1;
+    if (longest.lines.length > 0) {
+      longest.lines.pop();
+      dropped += 1;
+    } else if (bin.lines.length > 0) {
+      bin.lines.pop();
+      bin.hidden += 1;
+    } else break;
   }
   const body = blocks.flatMap((b) => [b.head, ...(b.lines.length ? b.lines : ['  (empty)'])]);
-  return [...head, ...body, ...(dropped ? [`… ${dropped} more clips not shown`] : [])].join('\n');
+  const binBlock = [bin.head, ...bin.lines, ...(bin.hidden ? [`  … ${bin.hidden} more files not shown`] : [])];
+  return [...head, ...binBlock, ...body, ...(dropped ? [`… ${dropped} more clips not shown`] : [])].join('\n');
+}
+
+/** MM210: how many bin files the digest lists at most (unused first), and the longest name it quotes. */
+export const BIN_FILES_SHOWN = 40;
+const BIN_NAME_CHARS = 40;
+
+/**
+ * MM210: one line per bin file the timeline can take (LUTs are graded, not placed, so they are left
+ * out): `id · kind "name" · length · used|unused`, unused first (the material a build draws from),
+ * then by name; files still uploading say so. Deterministic; names are quoted user text.
+ */
+function binLines(p: StudioProject, assets: StudioDigestInput['assets']): { head: string; lines: string[]; hidden: number } {
+  const used = new Set(p.tracks.flatMap((t) => t.clips.map((c) => c.assetId)));
+  const files = Object.entries(assets)
+    .filter((e): e is [string, StudioDigestAsset] => !!e[1] && e[1].kind !== 'lut')
+    .map(([id, a]) => ({ id, a, used: used.has(id) }))
+    .sort((x, y) => (x.used !== y.used ? (x.used ? 1 : -1) : x.a.name.localeCompare(y.a.name, 'en') || x.id.localeCompare(y.id, 'en')));
+  if (!files.length) return { head: 'media bin: empty (add_clip can only place files from the bin)', lines: [], hidden: 0 };
+  const unused = files.filter((f) => !f.used).length;
+  const lines = files.slice(0, BIN_FILES_SHOWN).map(({ id, a, used: u }) => {
+    const len = a.kind === 'image' ? 'still' : a.durationSeconds && a.durationSeconds > 0 ? `${r2(a.durationSeconds)}s` : 'length unknown';
+    return `  ${id} · ${a.kind} ${q(a.name, BIN_NAME_CHARS)} · ${len} · ${u ? 'used' : 'unused'}${a.ready === false ? ' · still processing' : ''}`;
+  });
+  return {
+    head: `media bin (${files.length} file${files.length === 1 ? '' : 's'}, ${unused} unused; add_clip assetId):`,
+    lines,
+    hidden: files.length - lines.length,
+  };
 }
 
 /** MM198: how many pauses the digest lists. */

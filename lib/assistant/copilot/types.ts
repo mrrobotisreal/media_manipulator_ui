@@ -83,4 +83,16 @@ export interface CopilotAdapter {
   canReveal?: (op: unknown) => boolean;
   /** MM114 (optional): open the editor's panel for this op and flash the control it changed. */
   reveal?: (op: unknown) => boolean;
+  /**
+   * MM210 (optional): this editor runs "Build it" (a plan's steps one by one, `buildStep` on the
+   * wire; the API accepts it on Darkroom only). Absent = the plan box offers "Do all steps".
+   */
+  builds?: boolean;
+  /**
+   * MM210 (optional): whether these edits (in the order they were applied) are still the newest
+   * steps of the history, back to back, so undoing them all returns the document to exactly the
+   * state before the first. `undoChain` does that (false, and nothing changes, when it cannot).
+   */
+  canUndoChain?: (tokens: CopilotEditToken[]) => boolean;
+  undoChain?: (tokens: CopilotEditToken[]) => boolean;
 }
