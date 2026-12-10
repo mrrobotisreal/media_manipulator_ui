@@ -96,7 +96,7 @@
       "title": "AI इमेज टूल्स",
       "tooltipIntro": "प्रति जॉब एक AI ऑपरेशन चलता है, हमारे लोकल GPU सर्वर पर। उस जॉब के लिए मानक ImageMagick पाइपलाइन छोड़ दी जाती है।",
       "tooltipFacePrivacy": "<strong>फ़ेस प्राइवेसी</strong> — चेहरों का पता लगाएँ और उन्हें छिपाएँ (ब्लर, पिक्सेलेट या ब्लैक बॉक्स)।",
-      "tooltipRemoveBackground": "<strong>बैकग्राउंड हटाएँ</strong> — rembg + BiRefNet/ISNet/U2Net के ज़रिए पारदर्शी PNG आउटपुट।",
+      "tooltipRemoveBackground": "<strong>बैकग्राउंड हटाएँ</strong> — rembg + BiRefNet/ISNet/U2Net से सब्जेक्ट काटता है और पारदर्शी PNG या WebP, या सफ़ेद या काले बैकग्राउंड पर JPG देता है।",
       "tooltipAiUpscale": "<strong>AI अपस्केल</strong> — Real-ESRGAN ncnn Vulkan 2x या 4x।",
       "tooltipRedactText": "<strong>टेक्स्ट / PII रिडैक्ट करें</strong> — OCR-आधारित रिडैक्शन।",
       "tooltipRemoveObject": "<strong>ऑब्जेक्ट हटाएँ</strong> — अनचाहे ऑब्जेक्ट पर आयत बनाएँ; LaMa इनपेंटिंग उनके पीछे का क्षेत्र फिर से बना देती है।",
@@ -149,7 +149,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "आउटपुट हमेशा PNG होता है ताकि पारदर्शिता बनी रहे।"
+        "formatNote": "PNG और WebP पारदर्शी बैकग्राउंड बनाए रखते हैं। JPG में पारदर्शिता नहीं होती, इसलिए फ़ॉर्मैट के नीचे सफ़ेद या काला चुनें।",
+        "jpgWarning": "JPG में पारदर्शिता नहीं होती: मिटाया गया बैकग्राउंड वह रंग बन जाता है जो आप यहाँ चुनते हैं।",
+        "fillLabel": "JPG के लिए बैकग्राउंड रंग",
+        "fill": {
+          "white": "सफ़ेद",
+          "black": "काला"
+        }
       },
       "upscale": {
         "scaleLabel": "स्केल",
