@@ -12,7 +12,7 @@ import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
 import { SendFeedbackLink } from '@/components/feedback/send-feedback-link';
 
-const NAV_LINK_KEYS: { key: string; href: string; label?: string }[] = [
+const NAV_LINK_KEYS: { key: string; href: string; label?: string; labelKey?: string }[] = [
   { key: 'home', href: '/' },
   { key: 'tools', href: '/tools' },
   { key: 'contentStudio', href: '/tools/content-studio', label: 'Darkroom' },
@@ -27,6 +27,8 @@ const NAV_LINK_KEYS: { key: string; href: string; label?: string }[] = [
   // MM85: who runs the site and how to reach them.
   { key: 'contact', href: '/contact' },
   { key: 'pricing', href: '/pricing' },
+  // MM176: the pricing page's questions (the only FAQ there is; `/faq` redirects there too).
+  { key: 'faq', href: '/pricing#faq', labelKey: 'interface:footer.faq' },
 ];
 
 // MM34: footer-only links (not in the header nav, per the ticket).
@@ -126,7 +128,7 @@ const Footer: React.FC<FooterProps> = ({ languageLinks }) => {
                       href={localized(link.href)}
                       className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
-                      {link.label ?? t(`interface:topNav.${link.key}`)}
+                      {link.label ?? t(link.labelKey ?? `interface:topNav.${link.key}`)}
                     </Link>
                   </li>
                   {/* MM166: the general "Send feedback" box, next to Contact. Renders only
