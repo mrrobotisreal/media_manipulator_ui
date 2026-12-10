@@ -45,7 +45,7 @@
       "appleSuccess": "已成功通过Apple登录。"
     },
     "contextual": {
-      "signupTitle": "你今天的{{limit}}次免费转换已用完",
+      "signupTitle": "你今天的{{limit}}个免费任务已用完",
       "signupBody": "免费账号可以提高你的每日额度、保留转换历史记录，并保存Darkroom项目。",
       "premiumTitle": "你已达到今天{{limit}}次的上限",
       "premiumBody": "Premium可以提高你的每日额度，解锁4K导出和优先处理，并移除广告。",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/月",
       "premiumUpgrade": "升级到Premium",
       "comparePlans": "比较所有套餐",
-      "opsPerDay": "每天{{count}}次操作",
-      "opsPerDayUnlimited": "每天不限次数操作",
+      "opsPerDay": "每天{{count}}个常规任务",
+      "opsPerDayUnlimited": "每天不限次数常规任务",
       "maxFileSize": "文件最大{{size}}",
       "maxVideoLength": "视频最长{{duration}}",
       "maxOutput": "输出最高{{height}}p",
@@ -158,6 +158,7 @@
     "learnMore": "阅读完整的隐私政策"
   },
   "quotaMeter": {
+    "opsLabel": "任务",
     "aiLabel": "AI",
     "remaining": "今天还剩{{remaining}}/{{limit}}次",
     "atLimit": "已达每日上限",
@@ -618,8 +619,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium接受最大{{value}}的文件。",
-      "ops": "Premium每天允许{{value}}次转换。",
-      "opsUnlimited": "Premium没有每日转换次数限制。",
+      "ops": "Premium每天允许{{value}}个常规任务。",
+      "opsUnlimited": "Premium没有每日常规任务限制。",
       "aiOps": "Premium每天允许{{value}}个AI任务。",
       "aiOpsUnlimited": "Premium没有每日AI任务限制。",
       "exports": "Premium每天允许{{value}}次导出。",
@@ -635,8 +636,8 @@
     "noHigherPlan": "没有套餐能进一步提高此限额。请调低设置以继续。",
     "proNote": "升级会在今天收取按比例计算的差价；你的续订日期保持不变。",
     "proChange": {
-      "ops": "Pro每天允许{{value}}次转换。",
-      "opsUnlimited": "Pro没有每日转换次数限制。",
+      "ops": "Pro每天允许{{value}}个常规任务。",
+      "opsUnlimited": "Pro没有每日常规任务限制。",
       "aiOps": "Pro每天允许{{value}}个AI任务。",
       "aiOpsUnlimited": "Pro没有每日AI任务限制。",
       "exports": "Pro每天允许{{value}}次导出。",
@@ -675,8 +676,8 @@
   "quotaChip": {
     "title": "查看Premium套餐",
     "ops": {
-      "remaining": "今天还剩{{remaining}}/{{limit}}次转换",
-      "empty": "今天的{{limit}}次转换已全部用完"
+      "remaining": "今天还剩{{remaining}}/{{limit}}个常规任务",
+      "empty": "今天的{{limit}}个常规任务已全部用完"
     },
     "ai_ops": {
       "remaining": "今天还剩{{remaining}}/{{limit}}个AI任务",
@@ -781,8 +782,8 @@
     "title": "套餐速览",
     "current": "你的套餐",
     "free": "免费",
-    "ops": "每天{{value}}次操作",
-    "opsUnlimited": "每天不限次数操作",
+    "ops": "每天{{value}}个常规任务",
+    "opsUnlimited": "每天不限次数常规任务",
     "aiOps": "每天{{value}}个AI任务",
     "aiOpsUnlimited": "每天不限数量的AI任务",
     "fileSize": "文件最大{{value}}",

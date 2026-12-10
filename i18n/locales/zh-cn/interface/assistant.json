@@ -244,8 +244,8 @@
       "viewResult": "查看并下载",
       "failed": "任务未能启动或未能完成。你可以打开该工具并在其中重试。",
       "quota": {
-        "spendOps": "将使用 1 次每日常规操作额度。",
-        "spendAi": "将使用 1 次每日 AI 操作额度。",
+        "spendOps": "将使用 1 个每日常规任务额度。",
+        "spendAi": "将使用 1 个每日 AI 任务额度。",
         "unlimited": "此项没有每日次数限制。",
         "left": "今天还剩 {{remaining}}/{{limit}} 次。",
         "limit": "你的套餐每天 {{limit}} 次。"
