@@ -543,7 +543,7 @@
       "refresh": "Meinen Tarif aktualisieren",
       "confirmedPro": {
         "title": "Willkommen bei Pro",
-        "body": "Deine Zahlung war erfolgreich und dein Tarif ist jetzt Pro: die höchsten Tageslimits und das größte Motion-Kontingent, sobald der Motion-Editor ausgerollt wird."
+        "body": "Deine Zahlung war erfolgreich und dein Tarif ist jetzt Pro: die höchsten Tageslimits und das größte tägliche Motion-Kontingent. Motion, der SVG-Animationseditor, ist in der Beta und für alle offen; wie viele Exporte jeder Tarif pro Tag enthält, steht in der Tabelle auf der Preisseite."
       }
     },
     "offer": {
