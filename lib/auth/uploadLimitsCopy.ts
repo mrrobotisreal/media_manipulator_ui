@@ -8,7 +8,8 @@
 // /api/tiers). None is written here: the sizer placeholders below are layout stand-ins of a
 // fixed width ("8"s), never a plan value, and they are never visible.
 
-import { isUnlimited, type Tier, type TierLimits, type UsageMetric } from './accountApi';
+// Types only: this module is also imported by the server-rendered tool shell.
+import type { Tier, TierLimits, UsageMetric } from './accountApi';
 
 /** Which length cap the line states. The API caps video AND audio with `maxVideoSeconds`. */
 export type UploadLengthKind = 'video' | 'audio' | 'media' | null;
@@ -186,8 +187,9 @@ export function uploadLimitsCopy(input: UploadLimitsCopyInput): UploadLimitsCopy
   const facts: Facts = {
     size: formatUploadSize(limits.maxFileBytes, locale),
     length: formatUploadLength(limits.maxVideoSeconds, locale),
-    // Unlimited (operator) and zero allowances print nothing: neither is a number to promise.
-    daily: metric && !isUnlimited(dailyValue) && dailyValue > 0 ? countFormat(locale, dailyValue) : null,
+    // Unlimited (operator, the server's negative sentinel) and zero allowances print nothing:
+    // neither is a number to promise.
+    daily: metric && dailyValue > 0 ? countFormat(locale, dailyValue) : null,
     // The guest window is the anonymous tier's resultRetentionHours (internal/tiers; by default
     // the same window as internal/retention.GuestHours).
     guestRetention: guest ? formatRetentionPeriod(limits.resultRetentionHours, locale) : null,

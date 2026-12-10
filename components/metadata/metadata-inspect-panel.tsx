@@ -7,7 +7,7 @@ import { useMetadataAnalytics } from '@/lib/metadata/useMetadataAnalytics';
 import { getFileType } from '@/lib/utils';
 import { normalizeMediaKind, trackFileChoice, useToolAnalytics } from '@/lib/analytics';
 import { useAuth } from '@/lib/auth/AuthProvider';
-import { UploadLimitHint } from '@/components/account/upgrade-surfaces';
+import { UploadLimitsLine } from '@/components/account/upload-limits-line';
 import { LazyMetadataInspector } from './metadata-inspector-lazy';
 import { useMetadataInspect } from './use-metadata-data';
 import { AUTO_INSPECT_MAX_BYTES, shouldAutoInspect } from './home-metadata';
@@ -102,7 +102,9 @@ export default function MetadataInspectPanel({ accept = 'image/*,video/*,audio/*
           className="hidden"
           aria-label={t('embeddedToolPanel.selectFile')}
         />
-        <UploadLimitHint className="mt-3" />
+        {/* MM178: inspecting spends no allowance and probes no length, so the line states the
+            size cap and how long files are kept. */}
+        <UploadLimitsLine className="mt-3" length={null} metric={null} />
       </div>
     );
   }

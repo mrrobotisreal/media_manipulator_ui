@@ -14,6 +14,9 @@ import { Panel } from '@/components/darkroom/panel';
 import { cn } from '@/lib/utils';
 import type { EmbedPreset } from '@/content/toolPages';
 import type { EmbeddedMediaKind, EmbeddedTask } from '@/components/embedded-tool-panel';
+import type { UsageMetric } from '@/lib/auth/accountApi';
+import { quotaMetricForTask } from '@/lib/auth/quotaMetric';
+import { lengthKindForAccept, type UploadLengthKind } from '@/lib/auth/uploadLimitsCopy';
 
 /**
  * MM88: the static chrome of the embedded tool panel, shared by the live panel
@@ -387,6 +390,29 @@ export function ToolPanelFooter({
  * text is pseudo-element content from a data attribute: invisible, out of the accessibility
  * tree, and not page text for search engines.
  */
+/**
+ * What the upload-limits line of a page's first upload box states: the length cap its accept
+ * list implies and the allowance it spends. The focused SpecializedToolShell panels spend an
+ * everyday job (none passes a quota task); the generic converter spends what its chip shows.
+ */
+export function describeUploadLimits(
+  p: PanelChromeInput & { defaultAIImageOperation?: string },
+): { length: UploadLengthKind; metric: UsageMetric } {
+  const chrome = describePanelChrome(p);
+  const focused = chrome.specializedPanel ? SPECIALIZED_DROPZONES[chrome.specializedPanel] : undefined;
+  if (focused) {
+    const accept = typeof focused.accept === 'function' ? focused.accept(p.acceptOverride) : focused.accept;
+    return { length: lengthKindForAccept(accept), metric: quotaMetricForTask(undefined) };
+  }
+  return {
+    length: lengthKindForAccept(chrome.accept),
+    metric: quotaMetricForTask(p.defaultTask, {
+      aiOperation: p.defaultAIImageOperation ?? (p.preset && 'aiOperation' in p.preset ? p.preset.aiOperation : undefined),
+      transcribe: p.transcribeMode,
+    }),
+  };
+}
+
 export const UPLOAD_LIMITS_LINE =
   'grid text-xs leading-4 tabular-nums text-muted-foreground [&>*]:col-start-1 [&>*]:row-start-1';
 

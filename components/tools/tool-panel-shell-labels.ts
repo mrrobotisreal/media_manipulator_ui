@@ -1,7 +1,13 @@
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import type { EmbeddedMediaKind } from '@/components/embedded-tool-panel';
-import { SPECIALIZED_DROPZONES, describePanelChrome, type PanelChromeInput } from '@/components/tools/panel-chrome';
+import {
+  SPECIALIZED_DROPZONES,
+  describePanelChrome,
+  describeUploadLimits,
+  type PanelChromeInput,
+} from '@/components/tools/panel-chrome';
+import { UPLOAD_LIMITS_KEYS, uploadLimitsSizers, type UploadLimitsTranslate } from '@/lib/auth/uploadLimitsCopy';
 import type { ToolPanelShellLabels } from '@/components/tools/tool-panel-shell';
 
 /**
@@ -10,16 +16,22 @@ import type { ToolPanelShellLabels } from '@/components/tools/tool-panel-shell';
  * passed to `EmbeddedToolPanelClient` as `shellLabels`.
  */
 export function getToolPanelShellLabels(
-  panel: EmbeddedMediaKind | PanelChromeInput,
+  panel: EmbeddedMediaKind | (PanelChromeInput & { defaultAIImageOperation?: string }),
   locale?: string,
 ): ToolPanelShellLabels {
   const loc = locale ?? 'en-US';
   const t = getServerT('interface', loc);
-  const input: PanelChromeInput = typeof panel === 'string' ? { defaultMediaKind: panel } : panel;
+  const input: PanelChromeInput & { defaultAIImageOperation?: string } =
+    typeof panel === 'string' ? { defaultMediaKind: panel } : panel;
   const mediaKind = input.defaultMediaKind;
   const focusedTask = describePanelChrome(input).specializedPanel;
   const focused = focusedTask ? SPECIALIZED_DROPZONES[focusedTask] : undefined;
+  // MM178: the same words and stand-ins UploadLimitsLine builds on the client.
+  const tr: UploadLimitsTranslate = (key, values) => (values ? t(key, { values }) : t(key));
+  const sizers = uploadLimitsSizers({ ...describeUploadLimits(input), locale: loc, t: tr });
+  const pending = tr(UPLOAD_LIMITS_KEYS.pending);
   return {
+    uploadLimits: { pending, sizers: [pending, sizers.guest, sizers.account] },
     specialized: focused
       ? {
           dropHere: t('specializedToolShell.dropHere', { values: { hint: t(focused.hintKey) } }),
