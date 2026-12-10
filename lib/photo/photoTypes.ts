@@ -379,7 +379,7 @@ export const TEXT_MAX_LINES = 20;
 export const SHAPED_MAX_BYTES = 1024 * 1024;
 export const SHAPED_MAX_GLYPHS = 2000;
 export const SHAPED_MAX_ITEMS = 4000;
-export const SHAPED_MAX_RUNS = 64;
+export const SHAPED_MAX_RUNS = 256;
 export const SHAPED_MAX_FONTS = 8;
 export const SHAPED_MAX_BG = 20;
 export const SHAPED_GLYPH_KEY = /^\d{1,2}:\d{1,6}$/;
@@ -483,9 +483,19 @@ export const shapedTextSchema = obj({
   anchor: obj({ x: z.number().int().min(-1).max(1), y: z.number().int().min(-1).max(1) }),
   /** Outlines in font units (y up), key `<fontIdx>:<glyphId>`. */
   glyphs: z.record(z.string().regex(SHAPED_GLYPH_KEY), z.string().refine(validGlyphPath, { message: 'bad glyph path' })),
-  /** Placed glyphs: [glyphKey, x, y] of the pen origin in H units from the anchor (y down). */
+  /** Placed glyph runs (one per line segment of one font and direction), in visual order. */
   runs: z
-    .array(obj({ font: z.number().int().min(0).max(SHAPED_MAX_FONTS - 1), size: shapedNum.min(0).max(1), items: z.array(z.tuple([z.string().regex(SHAPED_GLYPH_KEY), shapedNum, shapedNum])) }))
+    .array(
+      obj({
+        font: z.number().int().min(0).max(SHAPED_MAX_FONTS - 1),
+        size: shapedNum.min(0).max(1),
+        /** Run origin in H units from the anchor (y down, the baseline). */
+        x0: shapedNum,
+        y0: shapedNum,
+        /** [glyphKey, dx, dy]: pen origin of each glyph in H units from the run origin. */
+        items: z.array(z.tuple([z.string().regex(SHAPED_GLYPH_KEY), shapedNum, shapedNum])),
+      }),
+    )
     .max(SHAPED_MAX_RUNS),
   /** Background boxes [x, y, w, h, r] in H units from the anchor (rounded rects, r = corner radius). */
   bg: z.array(z.tuple([shapedNum, shapedNum, shapedNum, shapedNum, shapedNum])).max(SHAPED_MAX_BG).default([]),
