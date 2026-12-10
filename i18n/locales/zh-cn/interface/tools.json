@@ -4,6 +4,7 @@
     "badge": "新",
     "tagline": "在多轨时间线上编辑、叠加和混合视频与音频，然后导出，全部直接在浏览器中完成。",
     "backToTools": "返回工具列表",
+    "recordingWaiting": "你的录制（{{name}}）已准备好。新建一个项目或打开最近的项目，它就会被添加到该项目的媒体中。",
     "slots": {
       "mediaBin": {
         "title": "媒体"
@@ -113,7 +114,11 @@
       "rebuildAll": "重建",
       "rebuildAllTitle": "重建旧预览？",
       "rebuildAllBody": "Darkroom会从原始文件重新编码{{count}}个片段的预览，每次处理几个。你可以继续编辑；每个片段的新预览就绪后会自动切换。你的剪辑和导出不受影响。",
-      "rebuildAllConfirm": "重建预览"
+      "rebuildAllConfirm": "重建预览",
+      "record": "录制",
+      "recordScreen": "录制屏幕",
+      "recordCamera": "录制摄像头",
+      "recordMicrophone": "录制旁白（麦克风）"
     },
     "preview": {
       "empty": "添加一个片段以预览你的剪辑",

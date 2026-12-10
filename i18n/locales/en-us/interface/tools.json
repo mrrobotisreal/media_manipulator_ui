@@ -4,6 +4,7 @@
     "badge": "New",
     "tagline": "Edit, layer and mix video and audio on a multi-track timeline, then export, right in your browser.",
     "backToTools": "Back to tools",
+    "recordingWaiting": "Your recording ({{name}}) is ready. Create a project or open a recent one, and it will be added to that project’s media.",
     "slots": {
       "mediaBin": {
         "title": "Media"
@@ -113,7 +114,11 @@
       "rebuildAll": "Rebuild",
       "rebuildAllTitle": "Rebuild old previews?",
       "rebuildAllBody": "Darkroom re-encodes the preview of {{count}} clip(s) from the original files, a few at a time. You can keep editing; each clip switches to its new preview when it is ready. Your edit and export are not affected.",
-      "rebuildAllConfirm": "Rebuild previews"
+      "rebuildAllConfirm": "Rebuild previews",
+      "record": "Record",
+      "recordScreen": "Record screen",
+      "recordCamera": "Record camera",
+      "recordMicrophone": "Record voiceover (microphone)"
     },
     "preview": {
       "empty": "Add a clip to preview your edit",

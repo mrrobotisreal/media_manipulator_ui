@@ -295,6 +295,13 @@ export const EVENTS = {
   GENERAL_FEEDBACK_OPENED: 'general_feedback_opened',
   GENERAL_FEEDBACK_SENT: 'general_feedback_sent',
 
+  // --- Recorder (MM203) -------------------------------------------------------
+  // /tools/recorder (screen, camera, microphone) and Darkroom's media bin Record. The
+  // file is made in the browser and nothing is uploaded until the visitor sends it on,
+  // so these two are its only record. Tool funnel: they carry `tool_slug`.
+  RECORDER_STARTED: 'recorder_started',
+  RECORDER_COMPLETED: 'recorder_completed',
+
   // --- AI app connector (MM208, design DARKROOM_AGENT_MCP.md) -----------------
   // The consent page's Allow, Account "Connected apps" Disconnect, and each tool call the linked
   // Darkroom tab answers. `app` is the closed vocabulary the API derives from the app's address,
@@ -525,6 +532,10 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   general_feedback_opened: PRIORITY_NORMAL,
   general_feedback_sent: PRIORITY_NORMAL,
 
+  // Recorder (MM203)
+  recorder_started: PRIORITY_HIGH,
+  recorder_completed: PRIORITY_HIGH,
+
   // AI app connector (MM208)
   connector_connected: PRIORITY_HIGH,
   connector_revoked: PRIORITY_HIGH,
@@ -614,7 +625,8 @@ export interface FileSelectedProps {
   size_bytes: number;
   file_size_mb?: number;
   media_kind?: MediaKind;
-  source?: 'picker' | 'drop' | 'paste';
+  /** `recorder` (MM203): a recording handed on from the recorder to this tool. */
+  source?: 'picker' | 'drop' | 'paste' | 'recorder';
 }
 
 export interface FileRejectedProps {
@@ -1908,6 +1920,37 @@ export interface GeneralFeedbackSentProps {
   chars_bucket: FeedbackCharsBucketProp;
 }
 
+/* ---------------------------------------------------------------------------
+ * Recorder (MM203). Closed vocabularies and buckets only: never a file name, a
+ * window or tab title, a device label or the media.
+ * ------------------------------------------------------------------------- */
+
+export type RecorderModeProp = 'screen' | 'camera' | 'audio';
+export type RecorderSurfaceProp = 'tool_page' | 'darkroom';
+/** The sound actually captured: none, the microphone, the shared tab's or system's sound, or both mixed. */
+export type RecorderAudioProp = 'none' | 'mic' | 'system' | 'mic_system';
+/** recorderLengthBucket (lib/analytics/buckets.ts): lower bound inclusive. */
+export type RecorderLengthBucket = '0-10' | '10-30' | '30-60' | '60-300' | '300-1800' | '1800+';
+export type RecorderStoppedByProp = 'user' | 'limit' | 'source_ended' | 'error' | 'recovered';
+export type RecorderFinalizeProp = 'remuxed' | 'native' | 'failed';
+
+export interface RecorderStartedProps {
+  mode: RecorderModeProp;
+  surface: RecorderSurfaceProp;
+  audio: RecorderAudioProp;
+}
+
+export interface RecorderCompletedProps {
+  mode: RecorderModeProp;
+  surface: RecorderSurfaceProp;
+  length_bucket: RecorderLengthBucket;
+  /** fileSizeBucket: <10mb | 10-100mb | 100mb-1gb | 1gb+. */
+  size_bucket: string;
+  container: 'webm' | 'mp4';
+  stopped_by: RecorderStoppedByProp;
+  finalize: RecorderFinalizeProp;
+}
+
 /** MM208: the app a connector grant belongs to (from its address, never its registered name). */
 export type ConnectorAppProp = 'claude' | 'chatgpt' | 'other';
 
@@ -2139,6 +2182,9 @@ export interface EventPropsMap {
   result_feedback_detailed: ResultFeedbackDetailedProps;
   general_feedback_opened: GeneralFeedbackOpenedProps;
   general_feedback_sent: GeneralFeedbackSentProps;
+
+  recorder_started: RecorderStartedProps;
+  recorder_completed: RecorderCompletedProps;
 
   connector_connected: ConnectorConnectedProps;
   connector_revoked: ConnectorRevokedProps;

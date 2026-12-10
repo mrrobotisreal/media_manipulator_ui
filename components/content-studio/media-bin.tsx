@@ -87,7 +87,7 @@ import {
 import { FOLDER_DROP_PREFIX, UNFILED_DROP_ID, setBinFolderDropHandler } from '@/lib/studio/binDrop';
 import { studioUploadQueue, type UploadItem } from '@/lib/studio/uploadQueue';
 import { isProxyRebuildCandidate, proxyRebuildCandidates } from '@/lib/studio/proxyRebuild';
-import VoiceoverRecorder from './voiceover-recorder';
+import RecordMenu from './record-menu';
 import { useVoiceoverAvailable } from '@/lib/studio/voiceoverGenerate';
 import { voiceoverBridge } from '@/lib/studio/editorBridges';
 import { withToolShards } from '@/lib/i18n/ensureShard';
@@ -320,7 +320,7 @@ const MediaBin: React.FC<{ projectId: string }> = ({ projectId }) => {
         <Film className="w-4 h-4 text-primary" />
         <h2 className="text-sm font-semibold text-card-foreground">{t('contentStudio.slots.mediaBin.title')}</h2>
         <div className="ml-auto flex items-center gap-0.5">
-          <VoiceoverRecorder projectId={projectId} />
+          <RecordMenu projectId={projectId} />
           {voiceoverAvailable && (
             <Button
               size="sm"

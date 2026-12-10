@@ -4,6 +4,7 @@
     "badge": "Neu",
     "tagline": "Bearbeiten, überlagern und mischen Sie Video und Audio auf einer Multitrack-Timeline und exportieren Sie dann, direkt in Ihrem Browser.",
     "backToTools": "Zurück zu den Tools",
+    "recordingWaiting": "Ihre Aufnahme ({{name}}) ist bereit. Erstellen Sie ein Projekt oder öffnen Sie ein aktuelles, dann wird sie zu den Medien dieses Projekts hinzugefügt.",
     "slots": {
       "mediaBin": {
         "title": "Medien"
@@ -113,7 +114,11 @@
       "rebuildAll": "Neu erstellen",
       "rebuildAllTitle": "Alte Vorschauen neu erstellen?",
       "rebuildAllBody": "Darkroom erstellt die Vorschau von {{count}} Clip(s) aus den Originaldateien neu, jeweils einige gleichzeitig. Du kannst weiter schneiden; jeder Clip wechselt zu seiner neuen Vorschau, sobald sie fertig ist. Schnitt und Export bleiben unverändert.",
-      "rebuildAllConfirm": "Vorschauen neu erstellen"
+      "rebuildAllConfirm": "Vorschauen neu erstellen",
+      "record": "Aufnehmen",
+      "recordScreen": "Bildschirm aufnehmen",
+      "recordCamera": "Kamera aufnehmen",
+      "recordMicrophone": "Voiceover aufnehmen (Mikrofon)"
     },
     "preview": {
       "empty": "Fügen Sie einen Clip hinzu, um Ihren Schnitt in der Vorschau anzuzeigen",

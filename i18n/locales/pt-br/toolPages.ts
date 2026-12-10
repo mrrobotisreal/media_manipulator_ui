@@ -16703,6 +16703,156 @@ const ptBrToolPages = {
         },
       ],
     },
+    // MM203: the recorder page (model-written by Opus 5.5; native review pending).
+    recorder: {
+      "name": "Gravador de tela, câmera e áudio",
+      "h1": "Grave sua tela, sua câmera ou seu microfone no navegador",
+      "tagline": "Grave uma tela, uma janela ou uma aba, sua webcam ou só sua voz, reproduza e navegue pelo resultado e depois baixe ou envie direto para o Darkroom, o cortador, o compressor ou um transcritor.",
+      "metaTitle": "Gravador de tela, webcam e voz online | Media Manipulator",
+      "metaDescription": "Grave sua tela, webcam ou microfone no navegador sem enviar nada. Navegue pelo resultado, baixe ou abra em um editor de vídeo, um cortador ou um transcritor.",
+      "intro": "Este gravador captura sua tela, sua câmera ou seu microfone com o próprio mecanismo de gravação do navegador, então o arquivo é criado no seu computador e nada é enviado enquanto você grava. O modo de tela pode adicionar seu microfone e, no Chrome e no Edge, o som da aba que você compartilha. Quando você para, o arquivo é organizado para que os players saibam a duração e possam pular para qualquer ponto, e você pode assistir antes de decidir o que fazer. Baixe ou passe para o Darkroom para editar, para o cortador para tirar as pontas, para o compressor para diminuir o tamanho ou para um transcritor para obter o texto. Só esse último passo envia algo, e ele passa pela ferramenta escolhida exatamente como se você mesmo tivesse escolhido o arquivo nela.",
+      "whatItDoes": [
+        "Grava uma tela inteira, uma janela ou uma aba do navegador, escolhida na própria janela de compartilhamento do navegador, com seu microfone se você quiser.",
+        "Grava o som da aba compartilhada no Chrome e no Edge, e o som do computador inteiro ao compartilhar uma tela no Windows e no ChromeOS, mixado com o microfone em uma única faixa.",
+        "Grava sua webcam com ou sem microfone, ou só o microfone para uma nota de voz, uma entrevista ou uma narração.",
+        "Mostra um relógio correndo ao lado do limite de tempo, o nível do microfone ao vivo e uma contagem regressiva no último minuto antes de a gravação parar sozinha.",
+        "Reescreve o contêiner do arquivo pronto (sem mexer na imagem nem no som) para que ele informe a duração e tenha pontos de busca, e depois o reproduz com uma barra de progresso.",
+        "Salva cada segundo da gravação no armazenamento do navegador enquanto você grava; se a página travar ou a aba fechar, a próxima visita oferece o que foi capturado."
+      ],
+      "flowSteps": [
+        {
+          "title": "Escolha o que gravar",
+          "description": "Tela, Câmera ou Microfone. Tela e Câmera podem adicionar o microfone; Tela também pode adicionar o som da aba onde o navegador permite."
+        },
+        {
+          "title": "Clique em Gravar",
+          "description": "Só agora o navegador pede permissão. Para a tela, ele abre a janela de compartilhamento, onde você escolhe uma tela, uma janela ou uma aba."
+        },
+        {
+          "title": "Grave e pare",
+          "description": "Pare pela página ou pela barra “Parar compartilhamento” do navegador. Perto do limite aparece uma contagem regressiva, e no limite a gravação termina sozinha."
+        },
+        {
+          "title": "Confira",
+          "description": "O arquivo recebe duração e pontos de busca e depois toca na página para você pular para qualquer momento."
+        },
+        {
+          "title": "Guarde ou envie",
+          "description": "Baixe ou abra no Darkroom, no cortador, no compressor ou em um transcritor com o arquivo já escolhido."
+        }
+      ],
+      "advancedDetails": [
+        "O MediaRecorder do navegador grava o arquivo em pedaços de um segundo. Chrome, Edge, Firefox e Safari 18.4 ou mais recente gravam WebM (vídeo VP8 ou VP9, som Opus); versões anteriores do Safari gravam MP4 (vídeo H.264, som AAC). O vídeo fica limitado a 2,5 Mbit/s e o som a 128 kbit/s, o que deixa uma gravação de tela em 1080p entre poucos megabytes e uns vinte megabytes por minuto, dependendo de quanto se move.",
+        "O arquivo ao vivo de um gravador não informa a duração no cabeçalho nem tem um índice de onde começa cada segundo, então os players não mostram a duração e não conseguem pular. Quando você para, a biblioteca de código aberto Mediabunny copia cada pacote para um novo contêiner WebM ou MP4 que informa a duração e traz o índice (Cues e SeekHead no WebM, ou uma tabela de amostras MP4). Nada é decodificado nem recodificado, então imagem e som são idênticos bit a bit; em um notebook recente, um arquivo de 79 MB levou menos de um quarto de segundo no nosso teste.",
+        "Gravações de tela e de câmera param aos 30 minutos, e as de microfone aos 60. Medimos a memória do navegador gravando com essas configurações e escolhemos os limites para que um notebook com 8 GB de memória fique com folga, inclusive nos navegadores que mantêm a gravação inteira na memória até você parar.",
+        "Cada pedaço de um segundo também é gravado no armazenamento IndexedDB do navegador assim que chega (cada gravação levou cerca de 1 ms, no máximo 18 ms, no nosso teste). A cópia é apagada assim que a gravação pronta está na página. Depois de uma falha, ela é oferecida na sua próxima visita ao gravador, como a sequência contínua de pedaços desde o início, e é esquecida depois de sete dias.",
+        "Enviar para outra ferramenta guarda o arquivo em um armazenamento separado do navegador para aquela ferramenta específica e abre a página dela, que o pega uma única vez. Uma entrega que não for pega em dez minutos é descartada. Depois a ferramenta envia o arquivo pelo envio normal dela, com os próprios limites de tamanho e duração."
+      ],
+      "whyItMatters": [
+        "A maioria das edições começa com uma gravação, e um gravador que exige instalação ou conta é mais um passo entre você e a edição. Aqui a gravação está a um clique da ferramenta que a finaliza.",
+        "Uma gravação de navegador sem duração nem pontos de busca parece quebrada em muitos players e editores. Arrumar o contêiner antes do download faz o arquivo se comportar como qualquer outro vídeo.",
+        "Nada da gravação sai do seu computador até você decidir enviar, o que importa quando a tela mostra e-mails, documentos ou o trabalho de um cliente."
+      ],
+      "useCases": [
+        {
+          "title": "Tutoriais de software",
+          "description": "Grave uma janela enquanto explica, corte o começo errado e comprima para um chamado ou um chat."
+        },
+        {
+          "title": "Vídeos falando para a câmera",
+          "description": "Grave-se com a webcam e finalize o clipe no Darkroom com legendas e música."
+        },
+        {
+          "title": "Entrevistas e notas de voz",
+          "description": "Grave o microfone por até uma hora e envie o arquivo para o transcritor de áudio para ter uma versão em texto."
+        },
+        {
+          "title": "Relatórios de bug",
+          "description": "Capture a aba em que algo dá errado, com o som dela, e baixe um arquivo que os desenvolvedores consigam navegar."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Uma apresentação de slides de 10 minutos com narração",
+          "body": "Modo de tela, uma aba do navegador compartilhada em 1920 x 1080 com o microfone ligado. Os slides mudam a cada poucos segundos, então o WebM fica com cerca de 3 a 5 MB por minuto, uns 30 a 50 MB no total. Parar leva cerca de um segundo enquanto o contêiner é reescrito; a reprodução mostra 10:00 e pula na hora. Cortar abre então o cortador com o arquivo escolhido, e o corte sem perda dele mantém a qualidade."
+        },
+        {
+          "title": "Uma entrevista de 45 minutos no microfone",
+          "body": "O modo de microfone grava Opus a 128 kbit/s, cerca de 1 MB por minuto, então 45 minutos ficam com uns 43 MB. A contagem regressiva nunca aparece (o limite é de 60 minutos). Transcrever abre o transcritor de áudio com o arquivo escolhido; o envio e a transcrição seguem depois as regras normais dessa ferramenta."
+        }
+      ],
+      "whenNotToUse": "Não use para gravações mais longas que o limite (30 minutos de tela ou câmera, 60 de som): divida a sessão em partes ou use um gravador de desktop como o OBS Studio, que grava direto no disco. No celular, a gravação de tela normalmente não está disponível para páginas da web; use o gravador de tela do próprio celular e envie o arquivo para a ferramenta de que você precisa. Ele também não desenha na tela, não coloca sua câmera em um canto da gravação de tela nem destaca o cursor.",
+      "whyMediaManipulator": [
+        "A gravação é criada e guardada no seu navegador; nada chega aos nossos servidores até você enviar.",
+        "Gravar não gasta nenhum limite diário; só a ferramenta para a qual você envia o arquivo conta o próprio trabalho.",
+        "O arquivo recebe pontos de busca antes do download, sem recodificação, então você mantém a qualidade que o navegador gravou.",
+        "Um clique leva a gravação, já escolhida, para o Darkroom, o cortador, o compressor ou um transcritor."
+      ],
+      "privacyNote": "Uma gravação é criada e guardada no seu navegador, e nada dela chega aos nossos servidores até você enviar para o Darkroom, o cortador, o compressor ou um transcritor; a partir daí ela é tratada como qualquer outro envio para essa ferramenta, e as estatísticas nunca incluem o arquivo, o nome dele, o título de uma janela ou o nome de um dispositivo. O trabalho roda nos nossos próprios servidores, não em um serviço de transcodificação de terceiros. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos. Seu arquivo original fica intocado e o resultado é um novo arquivo.",
+      "faq": [
+        {
+          "question": "Alguma coisa é enviada enquanto eu gravo?",
+          "answer": "Não. O navegador grava na memória e no próprio armazenamento dele no seu computador. Um arquivo só é enviado quando você clica em um dos botões de envio, e só para a ferramenta escolhida. Se você só baixar, nada é enviado."
+        },
+        {
+          "question": "Posso gravar o som do computador ou de uma aba?",
+          "answer": "No Chrome e no Edge, sim: marque a opção de compartilhar o áudio da aba na janela de compartilhamento do navegador. Ao compartilhar uma tela inteira no Windows ou no ChromeOS, eles também podem compartilhar o som do sistema. O Firefox e o Safari não oferecem isso às páginas da web, então neles você só pode adicionar o microfone."
+        },
+        {
+          "question": "Por que a opção Tela não aparece no meu celular?",
+          "answer": "Os navegadores do Android não permitem que páginas da web capturem a tela, e a página só oferece os modos que o navegador realmente suporta. Câmera e Microfone continuam funcionando. Para gravar a tela do celular, use o gravador integrado dele e envie o arquivo para a ferramenta de que você precisa."
+        },
+        {
+          "question": "Em que formato fica o arquivo?",
+          "answer": "WebM no Chrome, Edge, Firefox e Safari 18.4 ou mais recente, com vídeo VP8 ou VP9 e som Opus; MP4 com H.264 e AAC nas versões anteriores do Safari. O Darkroom, o cortador, o compressor e os transcritores aceitam os dois. Se você precisa de MP4 a partir de uma gravação WebM, envie para Comprimir ou abra no Darkroom e exporte em MP4."
+        },
+        {
+          "question": "Quanto tempo uma gravação pode durar?",
+          "answer": "Trinta minutos para tela e câmera, sessenta para o microfone. A página mostra o limite antes de começar, faz uma contagem regressiva no último minuto e para sozinha no limite, mantendo tudo o que foi gravado até ali."
+        },
+        {
+          "question": "E se a aba travar no meio da gravação?",
+          "answer": "Cada segundo é salvo no navegador enquanto é gravado. Abra o gravador de novo no mesmo navegador e ele vai oferecer a gravação interrompida, ajustada para tocar e permitir navegação. Escolha Manter para recuperar ou Descartar para esquecer. Ela fica disponível por sete dias."
+        },
+        {
+          "question": "Por que a permissão só é pedida quando clico em Gravar?",
+          "answer": "Para que abrir a página nunca ligue uma câmera ou um microfone. Se você recusar, ou se o sistema bloquear o navegador, a página explica como permitir no navegador que você usa, incluindo o ajuste do macOS Gravação de Tela e Áudio do Sistema."
+        }
+      ],
+      "related": [
+        {
+          "label": "Darkroom",
+          "to": "/tools/content-studio",
+          "description": "Edite a gravação em uma linha do tempo com legendas, títulos e música."
+        },
+        {
+          "label": "Cortar vídeo",
+          "to": "/tools/video-trimmer",
+          "description": "Tire o começo e o fim de uma gravação de tela ou de câmera sem recodificar."
+        },
+        {
+          "label": "Comprimir vídeo",
+          "to": "/tools/compress-video",
+          "description": "Deixe uma gravação longa pequena o bastante para enviar."
+        },
+        {
+          "label": "Transcrever vídeo",
+          "to": "/tools/transcribe-video",
+          "description": "Transforme o que é falado em uma gravação em legendas ou texto."
+        },
+        {
+          "label": "Extrair áudio de vídeo",
+          "to": "/tools/extract-audio-from-video",
+          "description": "Fique só com a narração de uma gravação de tela como arquivo de áudio."
+        }
+      ],
+      "embed": {
+        "title": "Gravar",
+        "description": "Escolha Tela, Câmera ou Microfone, clique em Gravar e permita o que o navegador pedir. Quando parar, reproduza, baixe ou envie para outra ferramenta."
+      },
+      "ogTitle": "Grave sua tela, câmera ou microfone",
+      "ogDescription": "Um gravador que funciona no navegador: tela com microfone e som da aba, webcam ou só voz. O arquivo fica no seu computador até você decidir o que fazer com ele."
+    },
   },
 } as const;
 

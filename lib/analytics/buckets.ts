@@ -1,4 +1,4 @@
-import type { DaysSinceLastBucket, HoursSinceSignupBucket, VoiceSecondsBucket } from './events';
+import type { DaysSinceLastBucket, HoursSinceSignupBucket, RecorderLengthBucket, VoiceSecondsBucket } from './events';
 
 /**
  * Shared bucket helpers for event properties.
@@ -312,4 +312,17 @@ export function voiceSecondsBucket(seconds: number): VoiceSecondsBucket {
   if (seconds < 60) return '30-60';
   if (seconds < 300) return '60-300';
   return '300+';
+}
+
+/**
+ * Length of a recording for `recorder_completed` (MM203). Lower bound inclusive:
+ * exactly 10 s is `10-30`, exactly 1800 s is `1800+`. Unknown / non-finite reads `0-10`.
+ */
+export function recorderLengthBucket(seconds: number): RecorderLengthBucket {
+  if (!(seconds >= 10)) return '0-10';
+  if (seconds < 30) return '10-30';
+  if (seconds < 60) return '30-60';
+  if (seconds < 300) return '60-300';
+  if (seconds < 1800) return '300-1800';
+  return '1800+';
 }
