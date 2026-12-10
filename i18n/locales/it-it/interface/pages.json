@@ -2290,6 +2290,7 @@
         "ai_voice_cleanup": "Pulizia voce",
         "ai_isolate_vocals": "Isolamento voce",
         "ai_remove_vocals": "Rimozione voce",
+        "ai_split_stems": "Divisione in stem",
         "video_summary": "Riassunto video"
       },
       "deletesOn": "Eliminato il {{date}}",

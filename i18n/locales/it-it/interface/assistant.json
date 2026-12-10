@@ -326,6 +326,8 @@
         "trimStart": "Taglia inizio",
         "trimEnd": "Taglia fine",
         "stemFormat": "Formato di output",
+        "vocalMode": "Modalità",
+        "stems": "Stem",
         "upscaleScale": "Fattore di ingrandimento",
         "faceMode": "Effetto sui volti",
         "backgroundFill": "Sfondo del JPG",
@@ -435,7 +437,10 @@
         "vintage": "Vintage",
         "vocal": "Voce",
         "white": "Bianco",
-        "black": "Nero"
+        "black": "Nero",
+        "remove": "Rimuovi la voce",
+        "isolate": "Isola la voce",
+        "split": "Dividi in stem"
       }
     }
   }
