@@ -17,6 +17,8 @@ import { autoCropRect, geometryOutputSize } from '@/lib/photo/colorMath';
 import { aspectValue, fitAspectRect, normalizeCrop, type AspectPreset } from '@/lib/photo/toolMath';
 import { defaultHslRanges, isMaskRef, LAYER_PARAMS, parsePhotoDoc, PHOTO_MAX_LAYERS, type AdjustmentLayer, type HslRange, type Mask, type PhotoDoc } from '@/lib/photo/photoTypes';
 import type { Histogram } from '@/lib/photo/gl/histogram';
+import { addTextLayer, alignFor, patchTextBox, patchTextParams, positionBox } from '@/lib/photo/contentOps';
+import { contentLayers, isContentLayer, PHOTO_MAX_CONTENT_LAYERS, PHOTO_TEXT_FAMILIES, type TextLayer, type TextParams } from '@/lib/photo/photoTypes';
 
 import { GREY_EXCEPT_HUES, photoOpsProblems, photoParamsSchema, type GreyExceptName, type PhotoMaskSpec, type PhotoOp } from './photo';
 
@@ -25,6 +27,30 @@ export interface PhotoApplyEnv {
   histogram?: Pick<Histogram, 'r' | 'g' | 'b'> | null;
   /** Display name of a built-in preset (the group header, as the presets panel writes it). */
   presetGroupName?: (presetId: string) => string;
+  /**
+   * MM221: the output aspect (W / H) text is laid out for, and the plan's content-layer cap
+   * (`photoContentLayers`; null = none known). Text ops never shape: the editor does, after.
+   */
+  outputAspect?: number;
+  contentLimit?: number | null;
+}
+
+/** MM221: the TextParams patch of an add_text / update_content op (style toggles use the panel's defaults). */
+function textPatch(op: Extract<PhotoOp, { op: 'add_text' | 'update_content' }>, cur: TextParams | null): Partial<TextParams> {
+  const p: Partial<TextParams> = {};
+  if (op.text !== undefined) p.text = op.text;
+  if (op.family !== undefined) p.family = op.family;
+  if (op.bold !== undefined) {
+    const fam = op.family ?? cur?.family;
+    p.weight = op.bold && PHOTO_TEXT_FAMILIES.find((f) => f.family === fam)?.bold ? 700 : 400;
+  }
+  if (op.size !== undefined) p.size = op.size;
+  if (op.fill !== undefined) p.fill = { color: op.fill.toLowerCase(), alpha: cur?.fill.alpha ?? 1 };
+  if (op.outline !== undefined) p.outline = op.outline ? cur?.outline ?? { color: '#000000', alpha: 1, width: 0.004 } : null;
+  if (op.shadow !== undefined) p.shadow = op.shadow ? cur?.shadow ?? { color: '#000000', alpha: 0.6, dx: 0.004, dy: 0.004, blur: 0.004 } : null;
+  if (op.background !== undefined) p.background = op.background ? cur?.background ?? { color: '#000000', alpha: 0.6, padding: 0.02, radius: 0.2, mode: 'block' } : null;
+  if (op.position !== undefined) p.align = alignFor(op.position);
+  return p;
 }
 
 export type PhotoApplyResult =
@@ -145,6 +171,7 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
     }
     case 'update_layer': {
       need(doc, op.layerId, at);
+      if (isContentLayer(doc.layers.find((l) => l.id === op.layerId))) throw new OpError('validation', `${at}.layerId: ${op.layerId} is a text layer; use update_content`);
       const cur = doc.layers.find((l) => l.id === op.layerId) as AdjustmentLayer;
       let d = doc;
       if (op.params) {
@@ -215,6 +242,40 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
     }
     case 'set_geometry':
       return setGeometry(doc, op, at);
+    case 'add_text': {
+      if (doc.layers.length >= PHOTO_MAX_LAYERS) throw new OpError('validation', `${at}: the photo already has ${PHOTO_MAX_LAYERS} layers`);
+      const used = contentLayers(doc.layers).length;
+      const cap = Math.min(PHOTO_MAX_CONTENT_LAYERS, env.contentLimit ?? PHOTO_MAX_CONTENT_LAYERS);
+      if (used >= cap) throw new OpError('validation', `${at}: the photo already has ${used} text layers, the most this plan allows`);
+      const aspect = env.outputAspect ?? 1;
+      const params = textPatch(op, null);
+      const added = addTextLayer(doc, { params, ...(op.name ? { name: op.name } : {}) }, aspect, null);
+      const layer = added.doc.layers.find((l) => l.id === added.id) as TextLayer;
+      // Height of the box: one line of the text at its size, plus a little air.
+      const h = Math.min(4, layer.params.size * layer.params.lineHeight * Math.max(1, layer.params.text.split('\n').length) * 1.1);
+      const pos = positionBox(op.position ?? 'center', layer.box.w, h);
+      touched.push(added.id);
+      return patchTextBox(added.doc, added.id, { ...pos, h }, aspect, null);
+    }
+    case 'update_content': {
+      need(doc, op.layerId, at);
+      const cur = doc.layers.find((l) => l.id === op.layerId);
+      if (!cur || !isContentLayer(cur)) throw new OpError('validation', `${at}.layerId: ${op.layerId} is an adjustment layer; use update_layer`);
+      const aspect = env.outputAspect ?? 1;
+      let d = patchTextParams(doc, op.layerId, textPatch(op, cur.params), aspect, null);
+      const box: Partial<TextLayer['box']> = {};
+      if (op.position !== undefined) Object.assign(box, positionBox(op.position, cur.box.w, cur.box.h));
+      if (op.rotate !== undefined) box.rotate = op.rotate;
+      if (Object.keys(box).length) d = patchTextBox(d, op.layerId, box, aspect, null);
+      const patch: Partial<Pick<TextLayer, 'opacity' | 'blend' | 'enabled' | 'name'>> = {};
+      if (op.opacity !== undefined) patch.opacity = op.opacity;
+      if (op.blend !== undefined) patch.blend = op.blend;
+      if (op.enabled !== undefined) patch.enabled = op.enabled;
+      if (op.name !== undefined) patch.name = op.name;
+      if (Object.keys(patch).length) d = { ...d, layers: d.layers.map((l) => (l.id === op.layerId ? ({ ...l, ...patch } as TextLayer) : l)) };
+      touched.push(op.layerId);
+      return d;
+    }
   }
 }
 

@@ -112,6 +112,9 @@ interface MediEditorRefs {
   openExport: () => void;
   t: (key: string, vars?: Record<string, unknown>) => string;
   localized: (href: string) => string;
+  /** MM221 */
+  textEnv?: () => { outputAspect: number; contentLimit: number | null };
+  onTextOps?: () => void;
 }
 
 /** The mounted editor's live state (one editor per page, like `usePhotoStore`); set by an effect. */
@@ -145,6 +148,8 @@ function createEditorPhotoAdapter(get: () => MediEditorRefs) {
       const slug = typeof p.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(p.slug) ? p.slug : null;
       if (slug) window.open(get().localized(`/tools/${slug}`), '_blank', 'noopener');
     },
+    textEnv: () => get().textEnv?.() ?? { outputAspect: 1, contentLimit: null },
+    onTextOps: () => get().onTextOps?.(),
   });
 }
 
@@ -1065,8 +1070,23 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   );
   // ---- Medi (MM108): the editor state the copilot adapter reads at call time ------------------
   React.useEffect(() => {
-    mediEditor.current = { session, histogram, caps: assistantCaps, canvas: canvasRef, setPanel, openExport: () => setExportOpen(true), t: (key, vars) => String(t(key, vars as Record<string, unknown>)), localized };
-  }, [session, histogram, assistantCaps, t, localized]);
+    mediEditor.current = {
+      session,
+      histogram,
+      caps: assistantCaps,
+      canvas: canvasRef,
+      setPanel,
+      openExport: () => setExportOpen(true),
+      t: (key, vars) => String(t(key, vars as Record<string, unknown>)),
+      localized,
+      textEnv: () => ({ outputAspect: outAspect, contentLimit: contentGate.limit }),
+      onTextOps: () => {
+        // Medi's text lands unshaped: show it in Compose and shape it (report the switch as a mode change).
+        setMode('compose');
+        refreshText();
+      },
+    };
+  }, [session, histogram, assistantCaps, t, localized, outAspect, contentGate.limit, setMode, refreshText]);
 
   // ---- Medi "Show me" (MM114): select the layer, open its panel, flash the control ------------
   React.useEffect(() => {

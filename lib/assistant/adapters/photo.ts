@@ -70,6 +70,12 @@ export function describePhotoOp(op: PhotoOp, before: PhotoDoc, t: Translate): st
       case 'auto_tone':
         out.push(t('assistant.copilot.change.autoTone'));
         break;
+      case 'add_text':
+        out.push(t('assistant.copilot.change.addText'));
+        break;
+      case 'update_content':
+        out.push(t('assistant.copilot.change.updateText', { layer: layerName(op.layerId) }));
+        break;
       case 'set_geometry':
         if (op.rotate) out.push(t('assistant.copilot.change.rotate', { degrees: op.rotate }));
         if (op.straighten !== undefined) out.push(t('assistant.copilot.change.straighten', { degrees: op.straighten }));
@@ -142,6 +148,14 @@ export function photoRevealTarget(op: PhotoOp, doc: PhotoDoc): { panel: string |
       return { panel: 'basic', keys: ['photo:basic'] };
     case 'set_geometry':
       return { panel: 'geometry', keys: ['photo:geometry'] };
+    case 'add_text': {
+      const mine = [...doc.layers].reverse().find(isContentLayer);
+      return { panel: 'text', layerId: mine?.id, keys: ['photo:text'] };
+    }
+    case 'update_content': {
+      const l = layerOf(op.layerId);
+      return l ? { panel: 'text', layerId: l.id, keys: ['photo:text'] } : null;
+    }
   }
 }
 
@@ -157,6 +171,10 @@ export interface PhotoAdapterDeps {
   onHeal: () => void;
   onExport: () => void;
   onOpenTool: (params: Record<string, unknown>) => void;
+  /** MM221: the output aspect text is laid out for, and the plan's text-layer cap (null = none known). */
+  textEnv?: () => { outputAspect: number; contentLimit: number | null };
+  /** MM221: a text op landed; the editor switches to Compose and shapes the new text. */
+  onTextOps?: () => void;
 }
 
 interface TokenState {
@@ -197,6 +215,7 @@ export function createPhotoAdapter(deps: PhotoAdapterDeps): CopilotAdapter {
       const res = applyPhotoOps(before, ops, {
         histogram: deps.histogram(),
         presetGroupName: (id) => deps.t('photo.presets.groupName', { name: deps.t(`photo.presets.name.${id}`) }),
+        ...deps.textEnv?.(),
       });
       if (!res.ok) return res;
       const list = ops as PhotoOp[];
@@ -205,6 +224,7 @@ export function createPhotoAdapter(deps: PhotoAdapterDeps): CopilotAdapter {
       }
       const select = res.touched.length ? res.touched[res.touched.length - 1] : undefined;
       deps.store.getState().mutate(mediLabel(summary), () => res.doc, select);
+      if (list.some((o) => o.op === 'add_text' || o.op === 'update_content')) deps.onTextOps?.();
       const after = deps.store.getState();
       tokenSeq += 1;
       const token: CopilotEditToken = { id: tokenSeq };
@@ -218,6 +238,7 @@ export function createPhotoAdapter(deps: PhotoAdapterDeps): CopilotAdapter {
       const env = {
         histogram: deps.histogram(),
         presetGroupName: (id: string) => deps.t('photo.presets.groupName', { name: deps.t(`photo.presets.name.${id}`) }),
+        ...deps.textEnv?.(),
       };
       const whole = applyPhotoOps(s.doc, ops, env);
       if (!whole.ok) return whole;
