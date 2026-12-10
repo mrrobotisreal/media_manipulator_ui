@@ -53,8 +53,8 @@ export const RECORDER_PAGE: Omit<ToolPageContent, 'lastReviewed' | 'aliasOf'> = 
   advancedDetails: [
     'The browser\'s MediaRecorder writes the file in one-second pieces. Chrome, Edge, Firefox and Safari 18.4 or later write WebM (VP8 or VP9 video, Opus sound); older Safari writes MP4 (H.264 video, AAC sound). Video is capped at 2.5 Mbit/s and sound at 128 kbit/s, which keeps a 1080p screen recording between a few and about twenty megabytes per minute depending on how much moves.',
     'A recorder\'s live file has no length in its header and no index of where each second starts, so players show no duration and cannot seek. When you stop, the open-source Mediabunny library copies every packet into a new WebM or MP4 container that states the length and carries the index (WebM Cues and SeekHead, or an MP4 sample table). Nothing is decoded or re-encoded, so the picture and the sound are bit-for-bit the same; on a recent laptop a 79 MB file took under a quarter of a second in our test.',
-    'Screen and camera recordings stop at 30 minutes and microphone recordings at 60 minutes. We measured the browser\'s memory while recording at these rates and chose the limits so that a laptop with 8 GB of memory stays comfortable, including Safari, which holds the recording in memory until you stop.',
-    'Each one-second piece is also written to the browser\'s IndexedDB storage as it arrives (the writes took about 1 ms each, at most 18 ms, in our test). The copy is deleted as soon as the finished recording is in the page. After a crash it is offered once on your next visit, as the unbroken run of pieces from the start, and forgotten after seven days.',
+    'Screen and camera recordings stop at 30 minutes and microphone recordings at 60 minutes. We measured the browser\'s memory while recording at these rates and chose the limits so that a laptop with 8 GB of memory stays comfortable, including in browsers that keep the whole recording in memory until you stop.',
+    'Each one-second piece is also written to the browser\'s IndexedDB storage as it arrives (the writes took about 1 ms each, at most 18 ms, in our test). The copy is deleted as soon as the finished recording is in the page. After a crash it is offered on your next visit to the recorder, as the unbroken run of pieces from the start, and forgotten after seven days.',
     'Sending to another tool stores the file in a separate browser store for that one tool and opens its page, which takes it exactly once. A hand-off that is not collected within ten minutes is dropped. The tool then uploads the file through its normal upload, with its own file-size and length limits.',
   ],
   whyItMatters: [
@@ -109,7 +109,7 @@ export const RECORDER_PAGE: Omit<ToolPageContent, 'lastReviewed' | 'aliasOf'> = 
     {
       question: 'What format is the file?',
       answer:
-        'WebM in Chrome, Edge, Firefox and Safari 18.4 or later, with VP8 or VP9 video and Opus sound; MP4 with H.264 and AAC in older Safari. Every tool on this site accepts both. If you need MP4 from a WebM recording, send it to Compress or open it in Darkroom and export MP4.',
+        'WebM in Chrome, Edge, Firefox and Safari 18.4 or later, with VP8 or VP9 video and Opus sound; MP4 with H.264 and AAC in older Safari. Darkroom, the trimmer, the compressor and the transcribers accept both. If you need MP4 from a WebM recording, send it to Compress or open it in Darkroom and export MP4.',
     },
     {
       question: 'How long can a recording be?',

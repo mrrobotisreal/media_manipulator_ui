@@ -2201,7 +2201,7 @@
       "camera": "Your browser will ask to use the camera and, if it is on below, the microphone.",
       "audio": "Your browser will ask to use the microphone."
     },
-    "noScreen": "Screen recording is not offered here because this browser does not let web pages capture the screen. Phone browsers do not; use a computer with Chrome, Edge, Firefox or Safari.",
+    "noScreen": "Screen recording is not offered here because this browser does not let web pages capture the screen. Most phone browsers do not; use a computer with Chrome, Edge, Firefox or Safari.",
     "options": {
       "microphone": "Record the microphone too",
       "systemSound": "Record the shared tab's sound",
