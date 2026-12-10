@@ -68,6 +68,8 @@ import { normalizeTrackEffects } from '@/lib/studio/audioPresets';
 import { DEFAULT_TITLE_FONT_FAMILY } from '@/lib/studio/titleFonts';
 import { titleFromTextOverlays } from '@/lib/studio/titleConvert';
 import { applyStudioOps } from '@/lib/assistant/ops/applyStudio';
+import { planRippleDelete, type TimeRange } from '@/lib/studio/rippleRange';
+import { transcriptFingerprint } from '@/lib/studio/transcriptFingerprint';
 import { isLookEffectId, lookById, withLook } from '@/lib/studio/looks';
 import {
   MIN_CLIP_SECONDS,
@@ -91,6 +93,11 @@ import {
  */
 
 export type AssetIngestStatus = 'uploading' | 'processing' | 'ready' | 'failed';
+
+/** What a ripple range delete did (MM198): counts feed the panel's toast and the analytics buckets. */
+export type RippleDeleteOutcome =
+  | { ok: true; removedSeconds: number; removedWords: number; ranges: TimeRange[] }
+  | { ok: false; reason: 'empty' | 'locked' | 'busy' };
 
 /** A media-bin entry: the asset row plus its client-side ingest lifecycle. */
 export interface StudioAssetEntry {
@@ -314,6 +321,14 @@ interface StudioState {
   rippleTrimToPlayhead: (direction: 'prev' | 'next') => number;
   /** Razor tool: cut the clip (and its group) at timeline time `t`. */
   razorAt: (clipId: string, t: number) => boolean;
+  /**
+   * MM198 edit by text: cut timeline ranges out of every track and close the gaps (captions,
+   * words and markers follow). Several ranges are one undo step. A locked track in the way
+   * refuses the whole cut and raises the lock notice.
+   */
+  rippleDeleteRanges: (ranges: TimeRange[]) => RippleDeleteOutcome;
+  /** MM198: record that the captions match the current timing (after a fresh transcript). */
+  markTranscriptFresh: () => void;
   addMarker: (t?: number) => string | null;
   updateMarker: (id: string, patch: Partial<Pick<StudioMarker, 't' | 'name' | 'color' | 'comment'>>) => void;
   removeMarker: (id: string) => void;
@@ -1339,6 +1354,42 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
     });
     return did;
   },
+
+  rippleDeleteRanges: (ranges) => {
+    const s = get();
+    if (!s.project) return { ok: false, reason: 'empty' };
+    if (s.gestureDepth > 0) return { ok: false, reason: 'busy' };
+    const before = s.project;
+    const res = planRippleDelete(before, ranges);
+    if (!res.ok) {
+      if (res.reason === 'locked') set((st) => ({ lockNotice: lockNoticeFor(st, res.trackId) }));
+      return { ok: false, reason: res.reason };
+    }
+    const kindOf = (id: string) => s.assets[id]?.asset.mediaKind;
+    // The cut moves the sound and the words together, so a transcript that matched before still
+    // matches: carry the fingerprint over to the new timing. A stale one stays stale.
+    const wasFresh = before.transcriptFingerprint !== undefined && before.transcriptFingerprint === transcriptFingerprint(before.tracks, kindOf);
+    const project = wasFresh ? { ...res.project, transcriptFingerprint: transcriptFingerprint(res.project.tracks, kindOf) } : res.project;
+    mutate((st) => ({
+      project,
+      selectedClipIds: pruneSelection(st.selectedClipIds, project),
+      selectedCaptionId: pruneCaptionId(st.selectedCaptionId, project),
+      selectedMarkerId: pruneMarkerId(st.selectedMarkerId, project),
+      playhead: Math.max(0, Math.min(st.playhead, res.ranges[0].start)),
+      dirty: true,
+    }));
+    if (get().project !== project) return { ok: false, reason: 'locked' };
+    return { ok: true, removedSeconds: res.removedSeconds, removedWords: res.removedWords, ranges: res.ranges };
+  },
+
+  markTranscriptFresh: () =>
+    set((s) => {
+      if (!s.project) return {};
+      const fp = transcriptFingerprint(s.project.tracks, (id) => s.assets[id]?.asset.mediaKind);
+      if (s.project.transcriptFingerprint === fp) return {};
+      // Not an undo step: it records a fact about the captions just adopted, like `revision`.
+      return { project: { ...s.project, transcriptFingerprint: fp }, dirty: true };
+    }),
 
   // deleteSelected ripple-deletes every selected clip: each kept clip shifts
   // left by the total duration of selected clips that started before it,
@@ -2526,6 +2577,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
       audio: p.audio,
       // v3: no marker UI yet — echo loaded markers so a save never drops them.
       markers: p.markers,
+      transcriptFingerprint: p.transcriptFingerprint,
       // Part 07: compare-and-set token. Omitted (legacy last-write-wins) when
       // the backend never gave us a revision.
       expectedRevision: get().revision ?? undefined,
