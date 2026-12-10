@@ -115,6 +115,7 @@
     "operatedBy": "運営：CreaTV Ltd. · 米国コロラド州",
     "changelog": "更新履歴",
     "status": "稼働状況",
+    "faq": "よくある質問",
     "licenses": "オープンソースライセンス",
     "deleteAccount": "アカウントを削除",
     "jobsCompleted": "{{value}} jobs completed"

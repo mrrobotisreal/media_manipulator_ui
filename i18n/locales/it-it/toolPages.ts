@@ -2958,7 +2958,7 @@ const itToolPages = {
       metaDescription: 'Trascrizione audio online gratuita. Converti registrazioni MP3, WAV, M4A, OGG o FLAC in testo semplice, sottotitoli VTT o SRT, oppure JSON con timestamp. Gira sulla nostra GPU, senza IA di terze parti.',
       ogTitle: 'Trascrivi l\'audio in testo online',
       ogDescription: 'Registrazioni, interviste e memo vocali in testo. Gratis, senza registrazione.',
-      intro: 'Interviste, lezioni, memo vocali e registrazioni di riunioni sono molto più utili come testo: ricercabili, citabili, traducibili. Media Manipulator trascrive l\'audio con un modello Whisper su un server GPU che gestiamo noi, così la tua registrazione non lascia mai la nostra infrastruttura, e restituisce testo semplice, sottotitoli VTT o SRT, oppure una trascrizione JSON con i timestamp delle parole.',
+      intro: 'Interviste, lezioni, memo vocali e registrazioni di riunioni sono molto più utili come testo: ricercabili, citabili, traducibili. Media Manipulator trascrive l\'audio con un modello Whisper su un server GPU che gestiamo noi, così la tua registrazione non lascia mai la nostra infrastruttura, e restituisce testo semplice, sottotitoli VTT o SRT, oppure una trascrizione JSON con il tempo di inizio e di fine di ogni segmento.',
       whatItDoes: [
         'Trascrive MP3, WAV, M4A, OGG, FLAC e altri formati audio con Whisper.',
         'Produce testo semplice, VTT, SRT o JSON con timestamp.',
@@ -3031,7 +3031,7 @@ const itToolPages = {
         },
         {
           question: 'Posso ottenere le etichette dei parlanti?',
-          answer: 'Non ancora. L\'output JSON ha timestamp a livello di parola con cui puoi segmentare.',
+          answer: 'Non ancora. Ogni segmento dell\'output JSON ha un tempo di inizio e uno di fine.',
         },
         {
           question: 'Viene scalato dalla mia quota?',

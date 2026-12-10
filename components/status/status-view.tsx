@@ -130,6 +130,14 @@ export default function StatusView() {
     <div className="px-4 sm:px-6">
       <Panel level="1" as="section" className="max-w-2xl mx-auto my-2">
         <h1 className="text-4xl font-bold mb-3 text-card-foreground">{t('interface:status.title')}</h1>
+        {/* MM206: the check runs from the visitor's browser (a server-side check would report
+            what the hosting provider's machine sees, not what the visitor sees), so without
+            JavaScript the page would sit on "Checking..." and never say why. */}
+        <noscript>
+          <p className="mb-3 text-card-foreground" data-testid="status-noscript">
+            {t('interface:status.noScript')}
+          </p>
+        </noscript>
         <p className="text-muted-foreground mb-6">{t('interface:status.intro')}</p>
         <StatusBody health={health} checkedAt={checkedAt} />
       </Panel>

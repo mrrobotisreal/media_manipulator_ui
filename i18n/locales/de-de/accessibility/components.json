@@ -38,7 +38,8 @@
     "gaugeUnlimited": "{{label}} ∞: kein Tageslimit für Standardaufträge",
     "aiGauge": "{{label}} {{used}} / {{limit}} KI-Aufträge heute genutzt",
     "openUpgrade": "So erhalten Sie ein größeres Tageskontingent",
-    "openAccount": "Ihr Konto öffnen"
+    "openAccount": "Ihr Konto öffnen",
+    "loading": "Ihr Tageskontingent wird geladen"
   },
   "accountMenu": {
     "open": "Kontomenü"

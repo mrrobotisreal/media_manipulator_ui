@@ -2957,7 +2957,7 @@ const frToolPages = {
       metaDescription: 'Transcription audio en ligne gratuite. Convertissez des enregistrements MP3, WAV, M4A, OGG ou FLAC en texte brut, en sous-titres VTT ou SRT, ou en JSON horodaté. Fonctionne sur notre propre GPU, sans IA tierce.',
       ogTitle: 'Transcrire un fichier audio en texte en ligne',
       ogDescription: 'Enregistrements, interviews et mémos vocaux en texte. Gratuit, sans inscription.',
-      intro: 'Interviews, cours, mémos vocaux et enregistrements de réunions sont bien plus utiles sous forme de texte : consultables, citables, traduisibles. Media Manipulator transcrit l’audio avec un modèle Whisper sur un serveur GPU que nous exploitons, votre enregistrement ne quitte donc jamais notre infrastructure, et renvoie du texte brut, des sous-titres VTT ou SRT, ou une transcription JSON avec l’horodatage de chaque mot.',
+      intro: 'Interviews, cours, mémos vocaux et enregistrements de réunions sont bien plus utiles sous forme de texte : consultables, citables, traduisibles. Media Manipulator transcrit l’audio avec un modèle Whisper sur un serveur GPU que nous exploitons, votre enregistrement ne quitte donc jamais notre infrastructure, et renvoie du texte brut, des sous-titres VTT ou SRT, ou une transcription JSON avec les temps de début et de fin de chaque segment.',
       whatItDoes: [
         'Transcrit les fichiers MP3, WAV, M4A, OGG, FLAC et d’autres formats audio avec Whisper.',
         'Produit du texte brut, du VTT, du SRT ou du JSON horodaté.',
@@ -3030,7 +3030,7 @@ const frToolPages = {
         },
         {
           question: 'Puis-je obtenir l’identification des locuteurs ?',
-          answer: 'Pas encore. La sortie JSON contient des horodatages par mot qui vous permettent de segmenter le texte.',
+          answer: 'Pas encore. Chaque segment de la sortie JSON a un temps de début et un temps de fin.',
         },
         {
           question: 'Est-ce décompté de mon quota ?',

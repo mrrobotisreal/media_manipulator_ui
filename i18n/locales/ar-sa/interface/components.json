@@ -746,6 +746,7 @@
   "status": {
     "title": "حالة الخدمة",
     "intro": "الحالة المباشرة لخدمة Media Manipulator. تُحدَّث كل 10 ثوانٍ.",
+    "noScript": "تتحقق هذه الصفحة من الخدمة من متصفحك، لذا تحتاج إلى JavaScript. فعّل JavaScript لرؤية الحالة المباشرة.",
     "operational": "تعمل",
     "degraded": "متدهورة",
     "down": "متوقفة",

@@ -38,7 +38,8 @@
     "gaugeUnlimited": "{{label}} ∞: nessun limite giornaliero di lavori standard",
     "aiGauge": "{{label}} {{used}} / {{limit}} lavori IA usati oggi",
     "openUpgrade": "Scopri come ottenere una quota giornaliera più ampia",
-    "openAccount": "Apri il tuo account"
+    "openAccount": "Apri il tuo account",
+    "loading": "Caricamento della tua quota giornaliera"
   },
   "accountMenu": {
     "open": "Menu account"

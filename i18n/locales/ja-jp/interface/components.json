@@ -731,6 +731,7 @@
   "status": {
     "title": "サービス稼働状況",
     "intro": "Media Manipulatorサービスのライブ稼働状況です。10秒ごとに更新されます。",
+    "noScript": "このページはお使いのブラウザーからサービスを確認するため、JavaScriptが必要です。ライブの稼働状況を見るにはJavaScriptを有効にしてください。",
     "operational": "正常稼働中",
     "degraded": "一部障害",
     "down": "停止中",
