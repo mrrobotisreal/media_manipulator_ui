@@ -25,7 +25,7 @@ import { getSeoOverride } from '@/lib/seoOverrides';
 import { defaultLocale, isIndexableLocale, localizeHref, reviewedLocales } from '@/i18n/locales';
 import { TRANSLATOR_ROBOTS, translatorRobots } from '@/lib/translator/mode';
 import { fullyCoveredLocaleCodes, getLocalizedToolBySlug, localeBodyCoverage, toolOverrideOg } from '@/i18n/toolPageContent';
-import { isLocaleIndexHeld } from '@/content/localeIndexHold';
+import { isLocaleIndexHeld, isLocalePathHeld } from '@/content/localeIndexHold';
 import { isReviewIndexedToolSlug } from '@/content/reviewAllowlist';
 import { TOOL_PAGES } from '@/content/toolPages';
 
@@ -57,15 +57,21 @@ export type RobotsRule = { index: boolean; follow: boolean };
  * English) page in `locale`. A public locale gets `index, follow` and the
  * alternates; any other locale gets `noindex, follow` and no alternates.
  * Translator deployments override robots (`translatorRobots`).
+ *
+ * MM174: a path in the locale hold (`content/localeIndexHold.ts`, English text
+ * under every locale) is indexable in English only, and advertises no
+ * alternates in any locale, so the English page never points at `noindex`
+ * copies of itself.
  */
 export function localeIndexing(
   path: string,
   locale: string,
 ): { robots: RobotsRule | typeof TRANSLATOR_ROBOTS; languages: Record<string, string> | undefined } {
-  const indexable = isIndexableLocale(locale);
+  const held = isLocalePathHeld(path);
+  const indexable = held ? locale === defaultLocale : isIndexableLocale(locale);
   return {
     robots: translatorRobots(indexable ? { index: true, follow: true } : { index: false, follow: true }),
-    languages: indexable ? languageAlternates(path) : undefined,
+    languages: indexable && !held ? languageAlternates(path) : undefined,
   };
 }
 

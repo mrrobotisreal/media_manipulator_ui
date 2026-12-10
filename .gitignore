@@ -80,3 +80,10 @@ lh-*.json
 
 # graphify knowledge graph (local, rebuilt by git hooks; see AGENTS.md)
 /graphify-out/
+
+# MM174: the IndexNow key file (public/<key>.txt) is written by the prebuild
+# step from INDEXNOW_KEY and must never be committed: its name is the key.
+# Every .txt directly in public/ is ignored except the two that belong there.
+/public/*.txt
+!/public/ads.txt
+!/public/humans.txt
