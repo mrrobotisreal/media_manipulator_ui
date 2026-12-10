@@ -56,6 +56,8 @@ describe('studio op schema (MM109)', () => {
     expect(studioOpsProblems([{ op: 'set_volume', gainDb: 0 }]).join()).toMatch(/exactly one of clipId or track/);
     expect(studioOpsProblems([{ op: 'trim', clipId: 'c' }]).join()).toMatch(/sourceIn or sourceOut/);
     expect(studioOpsProblems([{ op: 'set_caption_style' }]).join()).toMatch(/at least one field/);
+    expect(studioOpsProblems([{ op: 'ripple_delete_range', startSeconds: 5, endSeconds: 2 }]).join()).toMatch(/endSeconds after startSeconds/);
+    expect(studioOpsProblems([{ op: 'ripple_delete_range', startSeconds: -1, endSeconds: 2 }]).join()).toMatch(/< min 0/);
     expect(studioOpsProblems([]).join()).toMatch(/< min 1/);
   });
 
@@ -201,6 +203,27 @@ describe('studio ops: each op on the fixture (MM109 acceptance 2)', () => {
   it('set_canvas: vertical preset', () => {
     const p = ok([{ op: 'set_canvas', aspect: '9:16' }]);
     expect([p.width, p.height]).toEqual([1080, 1920]);
+  });
+  it('ripple_delete_range: cuts every track, moves captions and markers, closes the gap (MM198)', () => {
+    const doc: StudioProject = {
+      ...studioFixture(),
+      captions: [{ id: 'c1', startSeconds: 1, endSeconds: 8, text: 'hi there', words: [{ text: 'hi', startSeconds: 1, endSeconds: 2 }, { text: 'there', startSeconds: 7, endSeconds: 8 }] }],
+      markers: [{ id: 'm', t: 10, name: 'x', color: '#ff0000' }],
+    };
+    const p = ok([{ op: 'ripple_delete_range', startSeconds: 2.2, endSeconds: 6.8 }], doc);
+    for (const t of p.tracks) expect(Math.max(...t.clips.map((c) => c.timelineStart + (c.sourceOut - c.sourceIn)))).toBeCloseTo(24 - 4.6);
+    expect(p.captions[0].text).toBe('hi there');
+    expect(p.captions[0].words![1].startSeconds).toBeCloseTo(2.4);
+    expect(p.markers![0].t).toBeCloseTo(5.4);
+  });
+  it('ripple_delete_range: refuses a reversed range, a range past the end and a locked track', () => {
+    expect(run([{ op: 'ripple_delete_range', startSeconds: 6, endSeconds: 2 }])).toMatchObject({ ok: false, reason: 'validation' });
+    expect(run([{ op: 'ripple_delete_range', startSeconds: 40, endSeconds: 50 }])).toMatchObject({ ok: false, reason: 'validation' });
+    const doc = studioFixture();
+    doc.tracks[2] = { ...doc.tracks[2], locked: true };
+    const r = run([{ op: 'ripple_delete_range', startSeconds: 2, endSeconds: 4 }], doc);
+    expect(r).toMatchObject({ ok: false, reason: 'locked' });
+    expect(r.ok === false && r.errors[0]).toMatch(/track A2 is locked/);
   });
 });
 

@@ -69,7 +69,7 @@ import { DEFAULT_TITLE_FONT_FAMILY } from '@/lib/studio/titleFonts';
 import { titleFromTextOverlays } from '@/lib/studio/titleConvert';
 import { applyStudioOps } from '@/lib/assistant/ops/applyStudio';
 import { planRippleDelete, type TimeRange } from '@/lib/studio/rippleRange';
-import { transcriptFingerprint } from '@/lib/studio/transcriptFingerprint';
+import { carryTranscriptFingerprint, transcriptFingerprint } from '@/lib/studio/transcriptFingerprint';
 import { isLookEffectId, lookById, withLook } from '@/lib/studio/looks';
 import {
   MIN_CLIP_SECONDS,
@@ -1365,11 +1365,8 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
       if (res.reason === 'locked') set((st) => ({ lockNotice: lockNoticeFor(st, res.trackId) }));
       return { ok: false, reason: res.reason };
     }
-    const kindOf = (id: string) => s.assets[id]?.asset.mediaKind;
-    // The cut moves the sound and the words together, so a transcript that matched before still
-    // matches: carry the fingerprint over to the new timing. A stale one stays stale.
-    const wasFresh = before.transcriptFingerprint !== undefined && before.transcriptFingerprint === transcriptFingerprint(before.tracks, kindOf);
-    const project = wasFresh ? { ...res.project, transcriptFingerprint: transcriptFingerprint(res.project.tracks, kindOf) } : res.project;
+    // The cut moves the sound and the words together: a matching transcript still matches.
+    const project = carryTranscriptFingerprint(before, res.project, (id) => s.assets[id]?.asset.mediaKind);
     mutate((st) => ({
       project,
       selectedClipIds: pruneSelection(st.selectedClipIds, project),

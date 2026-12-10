@@ -142,6 +142,9 @@ export function describeStudioOp(o: StudioOp, before: StudioProject, t: Translat
       case 'set_canvas':
         k('canvas', { aspect: (CANVAS_ASPECTS as readonly string[]).includes(o.aspect) ? o.aspect : '' });
         break;
+      case 'ripple_delete_range':
+        k('rippleRange', { from: Math.round(o.startSeconds * 10) / 10, to: Math.round(o.endSeconds * 10) / 10, seconds: Math.round((o.endSeconds - o.startSeconds) * 10) / 10 });
+        break;
     }
   }
   return out;

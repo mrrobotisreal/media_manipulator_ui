@@ -16,6 +16,8 @@ import { LUMETRI_PARAMS } from '@/lib/studio/effectRegistry';
 
 import { trackLabel } from '@/lib/assistant/ops/applyStudio';
 import { captionLookModified } from '@/lib/studio/captions/captionLooks';
+import { longestPauses, pauseLength, silenceCut, SILENCE_KEEP_SECONDS, SILENCE_THRESHOLD_MIN, type Pause } from '@/lib/studio/pauses';
+import { transcriptIsFresh } from '@/lib/studio/transcriptFingerprint';
 
 /** ~4k tokens at the API's conservative chars/3.5 estimate (the photo digest's budget). */
 export const STUDIO_DIGEST_MAX_CHARS = 14_000;
@@ -99,6 +101,20 @@ export function studioDigest({ project: p, assets, playhead, selectedClipIds = [
   const timed = p.captions.filter((c) => (c.words?.length ?? 0) > 0);
   for (const c of timed.slice(0, CAPTION_CUES_SHOWN)) head.push(`  cue ${c.id} · ${r2(c.startSeconds)}–${r2(c.endSeconds)}s · ${cueWordsLine(c)}`);
   if (timed.length > CAPTION_CUES_SHOWN) head.push(`  … ${timed.length - CAPTION_CUES_SHOWN} more word-timed cues not shown`);
+  // MM198: the longest pauses between words, with the range ripple_delete_range would cut to keep
+  // a breath on each side. Not shown when the transcript no longer matches the timing.
+  if (timed.length) {
+    const fresh = transcriptIsFresh(p.transcriptFingerprint, p.tracks, (id) => assets[id]?.kind);
+    if (!fresh) head.push('pauses: the captions are out of date (the timing changed since they were made); generate captions again before cutting by them');
+    else {
+      const longest = longestPauses(p.captions, PAUSES_SHOWN);
+      head.push(
+        longest.length
+          ? `pauses (longest first; cut keeps ${SILENCE_KEEP_SECONDS}s each side): ${longest.map((x) => pauseText(x)).join(', ')}`
+          : `pauses: none of ${SILENCE_THRESHOLD_MIN}s or more`,
+      );
+    }
+  }
   const markers = [...(p.markers ?? [])].sort((x, y) => x.t - y.t);
   if (markers.length) head.push(`markers: ${markers.slice(0, 20).map((m) => `${r2(m.t)}s ${q(m.name, 30)}`).join(', ')}${markers.length > 20 ? ` (+${markers.length - 20})` : ''}`);
   head.push(`selected: ${selectedClipIds.length ? selectedClipIds.slice(0, 10).join(', ') : 'none'}`);
@@ -117,6 +133,13 @@ export function studioDigest({ project: p, assets, playhead, selectedClipIds = [
   }
   const body = blocks.flatMap((b) => [b.head, ...(b.lines.length ? b.lines : ['  (empty)'])]);
   return [...head, ...body, ...(dropped ? [`… ${dropped} more clips not shown`] : [])].join('\n');
+}
+
+/** MM198: how many pauses the digest lists. */
+const PAUSES_SHOWN = 8;
+function pauseText(x: Pause): string {
+  const cut = silenceCut(x);
+  return `${r2(x.start)}–${r2(x.end)}s (${r2(pauseLength(x))}s${cut ? `, cut ${r2(cut.start)}–${r2(cut.end)}` : ''})`;
 }
 
 /** MM122: the word-timed cues the digest lists (ids for set_caption_words), and one cue's words. */

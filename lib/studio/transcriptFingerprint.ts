@@ -1,4 +1,4 @@
-import type { StudioTrack } from '@/lib/studioTypes';
+import type { StudioProject, StudioTrack } from '@/lib/studioTypes';
 
 /**
  * MM198 decision 7: a fingerprint of where the project's sound sits on the timeline.
@@ -46,4 +46,15 @@ export function transcriptFingerprint(tracks: readonly StudioTrack[], kindOf: Fi
 export function transcriptIsFresh(stored: string | undefined, tracks: readonly StudioTrack[], kindOf?: FingerprintAssetKind): boolean {
   if (!stored) return true;
   return stored === transcriptFingerprint(tracks, kindOf);
+}
+
+/**
+ * After an edit that moves the sound and the words together (a ripple range delete), a transcript
+ * that matched before still matches: give `after` the fingerprint of its new timing. A stale or
+ * absent fingerprint stays as it was.
+ */
+export function carryTranscriptFingerprint(before: StudioProject, after: StudioProject, kindOf?: FingerprintAssetKind): StudioProject {
+  const fp = before.transcriptFingerprint;
+  if (!fp || fp !== transcriptFingerprint(before.tracks, kindOf)) return after;
+  return { ...after, transcriptFingerprint: transcriptFingerprint(after.tracks, kindOf) };
 }
