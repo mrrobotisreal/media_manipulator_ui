@@ -277,7 +277,9 @@
         "px": "px",
         "s": "s",
         "semitones": "Halbtöne",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Transkriptformat",
@@ -358,7 +360,10 @@
         "textSize": "Textgröße",
         "textColor": "Textfarbe",
         "textGravity": "Textposition",
-        "depth": "Tiefe"
+        "depth": "Tiefe",
+        "targetMB": "Zielgröße",
+        "targetKB": "Zielgröße",
+        "preset": "Größenvorgabe"
       },
       "values": {
         "Center": "Mitte",
@@ -431,7 +436,10 @@
         "vintage": "Vintage",
         "vocal": "Gesang",
         "white": "Weiß",
-        "black": "Schwarz"
+        "black": "Schwarz",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "E-Mail"
       }
     }
   }
