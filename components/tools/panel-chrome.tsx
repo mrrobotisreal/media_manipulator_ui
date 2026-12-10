@@ -374,3 +374,38 @@ export function ToolPanelFooter({
     </p>
   );
 }
+
+/**
+ * MM178: the box of the one-line upload-limits note under every upload box, shared by the
+ * live line (`components/account/upload-limits-line.tsx`) and the server shell
+ * (`tool-panel-shell.tsx`), so the two are the same element for element.
+ *
+ * Limits arrive after hydration, so the box holds its final height from the first paint: the
+ * visible text and invisible stand-ins (the pending sentence, and the longest guest and
+ * signed-in lines with the upsell link; `uploadLimitsSizers`) are stacked in one grid cell,
+ * and the cell is as tall as the tallest of them whatever the visible text is. The stand-ins'
+ * text is pseudo-element content from a data attribute: invisible, out of the accessibility
+ * tree, and not page text for search engines.
+ */
+export const UPLOAD_LIMITS_LINE =
+  'grid text-xs leading-4 tabular-nums text-muted-foreground [&>*]:col-start-1 [&>*]:row-start-1';
+
+export function UploadLimitsStack({
+  sizers,
+  className,
+  children,
+}: {
+  /** The pending sentence and the longest guest and signed-in lines, in that order. */
+  sizers: readonly string[];
+  className?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={cn(UPLOAD_LIMITS_LINE, className)} data-upload-limits="">
+      {sizers.map((text, i) => (
+        <span key={i} aria-hidden="true" data-sizer={text} className="invisible before:content-[attr(data-sizer)]" />
+      ))}
+      <p>{children}</p>
+    </div>
+  );
+}

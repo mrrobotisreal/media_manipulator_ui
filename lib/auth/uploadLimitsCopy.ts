@@ -13,8 +13,11 @@ import { isUnlimited, type Tier, type TierLimits, type UsageMetric } from './acc
 /** Which length cap the line states. The API caps video AND audio with `maxVideoSeconds`. */
 export type UploadLengthKind = 'video' | 'audio' | 'media' | null;
 
-/** The daily allowance the box spends, or null when the box spends none (metadata inspect). */
-export type UploadDailyMetric = Extract<UsageMetric, 'ops' | 'ai_ops'> | null;
+/**
+ * The daily allowance the box spends (`quotaMetricForTask`), or null when it spends none
+ * (metadata inspect). Only everyday and AI jobs are printed; an upload box never spends exports.
+ */
+export type UploadDailyMetric = UsageMetric | null;
 
 /** `t(key, values)`: an adapter over the client's i18next `t` or the server's `getServerT`. */
 export type UploadLimitsTranslate = (key: string, values?: Record<string, string | number>) => string;
@@ -134,7 +137,7 @@ const LENGTH_KEY: Record<Exclude<UploadLengthKind, null>, string> = {
   media: UPLOAD_LIMITS_KEYS.mediaLength,
 };
 
-const DAILY_KEY: Record<Exclude<UploadDailyMetric, null>, string> = {
+const DAILY_KEY: Partial<Record<UsageMetric, string>> = {
   ops: UPLOAD_LIMITS_KEYS.ops,
   ai_ops: UPLOAD_LIMITS_KEYS.aiOps,
 };
@@ -156,7 +159,8 @@ function buildText(
   const parts: string[] = [];
   if (facts.size) parts.push(t(UPLOAD_LIMITS_KEYS.size, { size: facts.size }));
   if (length && facts.length) parts.push(t(LENGTH_KEY[length], { duration: facts.length }));
-  if (metric && facts.daily) parts.push(t(DAILY_KEY[metric], { value: facts.daily }));
+  const dailyKey = metric ? DAILY_KEY[metric] : undefined;
+  if (dailyKey && facts.daily) parts.push(t(dailyKey, { value: facts.daily }));
   if (guest) {
     if (facts.guestRetention) parts.push(t(UPLOAD_LIMITS_KEYS.guestDeleted, { period: facts.guestRetention }));
     parts.push(t(UPLOAD_LIMITS_KEYS.noAccount));
