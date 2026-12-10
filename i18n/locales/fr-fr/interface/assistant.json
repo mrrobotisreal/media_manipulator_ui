@@ -252,8 +252,8 @@
       "viewResult": "Afficher et télécharger",
       "failed": "La tâche n’a pas pu démarrer ou ne s’est pas terminée. Vous pouvez ouvrir l’outil et réessayer depuis celui-ci.",
       "quota": {
-        "spendOps": "Utilise 1 de vos opérations courantes quotidiennes.",
-        "spendAi": "Utilise 1 de vos opérations IA quotidiennes.",
+        "spendOps": "Utilise 1 de vos tâches standard quotidiennes.",
+        "spendAi": "Utilise 1 de vos tâches IA quotidiennes.",
         "unlimited": "Aucune limite quotidienne ne s’applique ici.",
         "left": "Il en reste {{remaining}} sur {{limit}} aujourd’hui.",
         "limit": "{{limit}} par jour avec votre forfait."
