@@ -411,7 +411,19 @@
       "next": "Seguinte",
       "tooLarge": "Demasiado grande para pré-visualizar no navegador.",
       "unreadable": "Não foi possível ler este arquivo no navegador.",
-      "noSingleEntry": "Não é possível transferir ficheiros individuais do servidor, por isso transfira o arquivo completo."
+      "noSingleEntry": "Não é possível transferir ficheiros individuais do servidor, por isso transfira o arquivo completo.",
+      "stemsSummary_one": "{{count}} faixa",
+      "stemsSummary_other": "{{count}} faixas",
+      "stemNames": {
+        "vocals": "Voz",
+        "instrumental": "Instrumental",
+        "drums": "Bateria",
+        "bass": "Baixo",
+        "guitar": "Guitarra",
+        "piano": "Piano",
+        "other": "Outros"
+      },
+      "stemsNote": "Cada faixa pode ser ouvida aqui antes da transferência. Transferir guarda o ZIP completo; o botão de cada linha guarda só essa faixa."
     },
     "pdf": {
       "title": "Pré-visualização do PDF",
