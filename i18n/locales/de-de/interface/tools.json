@@ -829,6 +829,21 @@
       "punchy-social": "Knallig für Social",
       "moody": "Düster",
       "golden-hour": "Goldene Stunde"
+    },
+    "connector": {
+      "button": "KI-App",
+      "title": "Verbundene KI-App",
+      "body": "Eine verbundene KI-App kann dieses Projekt lesen und Änderungen vornehmen, um die Sie sie bitten. Jede Änderung ist ein Schritt, den Sie rückgängig machen können.",
+      "linked": "Verknüpft. Ihre verbundene KI-App arbeitet mit diesem Tab.",
+      "linking": "Dieser Tab wird verknüpft…",
+      "retrying": "Verbindung verloren. Neuer Versuch in {{seconds}} s.",
+      "replaced": "Ein anderer Tab hat dieses Projekt übernommen. KI-Apps arbeiten jetzt mit diesem Tab.",
+      "off": "Der Connector ist ausgeschaltet.",
+      "linkThisTab": "Stattdessen diesen Tab verknüpfen",
+      "manage": "Verbundene Apps verwalten",
+      "statusLinked": "verknüpft",
+      "statusNotLinked": "nicht verknüpft",
+      "historyLabel": "KI-App: {{step}}"
     }
   },
   "toolPage": {

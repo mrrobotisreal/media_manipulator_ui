@@ -776,7 +776,7 @@ const FileConverterAppInner: React.FC = () => {
 
         <RecentStrip className="mx-auto mb-6 w-full max-w-5xl" section="home-recent" />
 
-        <div className="mx-auto grid w-full max-w-[1600px] gap-6 lg:grid-cols-2" data-section="home-converter">
+        <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-6 lg:grid-cols-2" data-section="home-converter">
           {/* File Upload Section */}
           <Panel level="1" className="w-full shadow-lg" data-section="home-upload">
             <h2 className="text-xl font-semibold mb-4 flex items-center gap-2 text-card-foreground">

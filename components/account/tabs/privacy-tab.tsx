@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { ConfirmDialog } from '@/components/account/confirm-dialog';
+import { ConnectedApps } from '@/components/account/tabs/connected-apps';
 import { RetentionPicker } from '@/components/account/tabs/retention-picker';
 import type { AccountCopy } from '@/components/account/account-copy';
 import { Panel } from '@/components/darkroom/panel';
@@ -326,6 +327,9 @@ export const PrivacyTab: React.FC<PrivacyTabProps> = ({ copy, uid }) => {
       <Panel title={p.storage.title} titleAs="h2">
         <StorageMeter copy={copy} uid={uid} />
       </Panel>
+
+      {/* MM208: AI apps this account connected (absent while the connector is closed to it). */}
+      <ConnectedApps copy={copy} uid={uid} />
 
       <Panel title={d.title} titleAs="h2">
         <div className="grid gap-6">

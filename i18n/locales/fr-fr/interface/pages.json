@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Apps connectées",
+      "intro": "Les apps d'IA que vous avez autorisées à travailler avec vos projets Darkroom. Déconnecter une app met fin à son accès immédiatement.",
+      "loading": "Chargement de vos apps connectées…",
+      "loadFailed": "Impossible de charger vos apps connectées. Rechargez la page.",
+      "empty": "Aucune app n'est connectée.",
+      "connected": "Connectée le {{date}}",
+      "lastUsed": "Dernière utilisation le {{date}}",
+      "neverUsed": "Pas encore utilisée",
+      "returnsTo": "Renvoie vers {{host}}",
+      "permissionsLabel": "Peut",
+      "permissions": {
+        "darkroom:read": "Voir vos projets Darkroom",
+        "darkroom:edit": "Modifier le projet ouvert",
+        "tools:run": "Lancer des outils"
+      },
+      "disconnect": "Déconnecter",
+      "disconnectTitle": "Déconnecter {{app}} ?",
+      "disconnectBody": "{{app}} perd immédiatement l'accès à votre compte. Pour l'utiliser de nouveau, reconnectez-la depuis l'app.",
+      "disconnectConfirm": "Déconnecter",
+      "cancel": "Annuler",
+      "disconnected": "{{app}} a été déconnectée.",
+      "disconnectFailed": "Impossible de déconnecter {{app}}. Réessayez."
     }
   },
   "homeContent": {
@@ -3485,5 +3509,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Connecter une app d'IA",
+    "eyebrow": "Connecter une app d'IA",
+    "title": "Autoriser {{app}} à utiliser votre compte ?",
+    "intro": "{{app}} demande à travailler avec vos projets Darkroom. L'app n'agit que lorsque vous le lui demandez, avec les autorisations ci-dessous.",
+    "loading": "Vérification de la demande…",
+    "signedOutTitle": "Connectez-vous pour continuer",
+    "signedOutBody": "Une app d'IA demande à se connecter à votre compte Media Manipulator. Connectez-vous pour voir ce qu'elle demande et décider.",
+    "signIn": "Se connecter",
+    "permissionsTitle": "{{app}} pourra",
+    "permissions": {
+      "darkroom:read": "Voir vos projets Darkroom : noms, clips, pistes, titres et sous-titres.",
+      "darkroom:edit": "Modifier le projet ouvert dans Darkroom. Chaque modification est une étape que vous pouvez annuler.",
+      "tools:run": "Lancer des outils qui sont décomptés de la limite quotidienne de votre forfait."
+    },
+    "cannotTitle": "Elle ne pourra jamais",
+    "cannot": "Supprimer un projet, lancer un export, ni modifier votre compte ou votre facturation.",
+    "appLabel": "Application",
+    "returnLabel": "Vous renvoie vers",
+    "unknownApp": "Cette app n'est ni Claude ni ChatGPT. Ne l'autorisez que si vous savez qui l'a créée.",
+    "loopbackWarning": "Cette app tourne sur votre propre ordinateur ({{host}}). Ne l'autorisez que si vous venez vous-même de lancer la connexion.",
+    "dataNote": "Lorsque vous demandez à {{app}} de travailler sur un projet, elle reçoit les détails de ce projet et les résultats des outils qu'elle lance. Ses propres conditions et sa politique de confidentialité s'appliquent alors.",
+    "privacyLink": "Comment nous traitons ces données",
+    "disconnectNote": "Vous pouvez la déconnecter à tout moment dans Compte, sous Confidentialité et données.",
+    "allow": "Autoriser",
+    "deny": "Refuser",
+    "allowing": "Connexion…",
+    "denying": "Annulation…",
+    "redirecting": "Retour vers {{app}}…",
+    "goneTitle": "Cette demande a pris fin",
+    "goneBody": "Elle a déjà reçu une réponse ou a expiré au bout de 30 minutes. Relancez la connexion depuis l'app d'IA.",
+    "offTitle": "La connexion d'apps d'IA n'est pas encore disponible",
+    "offBody": "Ce compte ne peut pas encore connecter d'apps d'IA.",
+    "missingTitle": "Aucune demande à afficher",
+    "missingBody": "Cette page s'ouvre lorsqu'une app d'IA demande à se connecter à votre compte. Lancez la connexion depuis l'app d'IA.",
+    "failed": "Une erreur s'est produite. Réessayez.",
+    "retry": "Réessayer"
   }
 }
