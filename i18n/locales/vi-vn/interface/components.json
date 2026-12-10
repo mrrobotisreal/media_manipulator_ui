@@ -297,7 +297,8 @@
       "sizes": "Từ {{before}} thành {{after}}",
       "smaller": "Từ {{before}} xuống {{after}}, nhỏ hơn {{percent}}",
       "larger": "Từ {{before}} lên {{after}}, lớn hơn bản gốc",
-      "lowerQuality": "Hãy thử chất lượng thấp hơn để có tệp nhỏ hơn."
+      "lowerQuality": "Hãy thử chất lượng thấp hơn để có tệp nhỏ hơn.",
+      "target": "Mục tiêu {{target}}, kết quả {{after}}"
     },
     "keepsUntil": "Lưu đến",
     "loading": "Đang tải bản xem trước…",
