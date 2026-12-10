@@ -158,15 +158,11 @@
     "learnMore": "개인정보 처리방침 전문 읽기"
   },
   "quotaMeter": {
-    "label": "오늘",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "오늘 {{limit}}회 중 {{remaining}}회 남음",
     "atLimit": "일일 한도 도달",
     "unlimited": "이 계정에는 일일 한도가 없습니다",
-    "resets": "{{when}} 초기화",
-    "moreCta": "더 받기"
+    "resets": "{{when}} 초기화"
   },
   "accountMenu": {
     "signIn": "로그인",

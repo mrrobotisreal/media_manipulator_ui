@@ -160,15 +160,11 @@
     "learnMore": "Vollständige Datenschutzerklärung lesen"
   },
   "quotaMeter": {
-    "label": "Heute",
     "aiLabel": "KI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} von {{limit}} heute übrig",
     "atLimit": "Tageslimit erreicht",
     "unlimited": "Kein Tageslimit für dieses Konto",
-    "resets": "Wird {{when}} zurückgesetzt",
-    "moreCta": "Mehr erhalten"
+    "resets": "Wird {{when}} zurückgesetzt"
   },
   "accountMenu": {
     "signIn": "Anmelden",

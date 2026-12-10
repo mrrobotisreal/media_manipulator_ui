@@ -160,15 +160,11 @@
     "learnMore": "Ler a Política de Privacidade completa"
   },
   "quotaMeter": {
-    "label": "Hoje",
     "aiLabel": "IA",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "Restam {{remaining}} de {{limit}} hoje",
     "atLimit": "Limite diário atingido",
     "unlimited": "Sem limite diário nesta conta",
-    "resets": "Reposição {{when}}",
-    "moreCta": "Obter mais"
+    "resets": "Reposição {{when}}"
   },
   "accountMenu": {
     "signIn": "Iniciar sessão",

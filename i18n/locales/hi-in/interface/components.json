@@ -160,15 +160,11 @@
     "learnMore": "पूरी प्राइवेसी पॉलिसी पढ़ें"
   },
   "quotaMeter": {
-    "label": "आज",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "आज {{limit}} में से {{remaining}} बाकी",
     "atLimit": "दैनिक सीमा पूरी हुई",
     "unlimited": "इस अकाउंट पर कोई दैनिक सीमा नहीं",
-    "resets": "{{when}} रीसेट होगा",
-    "moreCta": "और पाएँ"
+    "resets": "{{when}} रीसेट होगा"
   },
   "accountMenu": {
     "signIn": "साइन इन",

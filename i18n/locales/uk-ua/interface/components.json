@@ -164,15 +164,11 @@
     "learnMore": "Ознайомтеся з повною Політикою конфіденційності"
   },
   "quotaMeter": {
-    "label": "Сьогодні",
     "aiLabel": "ШІ",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "Залишилося {{remaining}} із {{limit}} на сьогодні",
     "atLimit": "Досягнуто денний ліміт",
     "unlimited": "Для цього акаунта немає денного ліміту",
-    "resets": "Оновиться {{when}}",
-    "moreCta": "Отримати більше"
+    "resets": "Оновиться {{when}}"
   },
   "accountMenu": {
     "signIn": "Увійти",

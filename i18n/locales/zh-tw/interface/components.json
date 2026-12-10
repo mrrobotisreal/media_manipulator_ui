@@ -158,15 +158,11 @@
     "learnMore": "閱讀完整的隱私權政策"
   },
   "quotaMeter": {
-    "label": "今天",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "今天還剩 {{remaining}} / {{limit}} 次",
     "atLimit": "已達每日上限",
     "unlimited": "此帳號沒有每日上限",
-    "resets": "{{when}}重設",
-    "moreCta": "取得更多"
+    "resets": "{{when}}重設"
   },
   "accountMenu": {
     "signIn": "登入",

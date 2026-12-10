@@ -164,15 +164,11 @@
     "learnMore": "Ознакомьтесь с полной Политикой конфиденциальности"
   },
   "quotaMeter": {
-    "label": "Сегодня",
     "aiLabel": "ИИ",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "Осталось {{remaining}} из {{limit}} на сегодня",
     "atLimit": "Достигнут дневной лимит",
     "unlimited": "У этого аккаунта нет дневного лимита",
-    "resets": "Обновится {{when}}",
-    "moreCta": "Получить больше"
+    "resets": "Обновится {{when}}"
   },
   "accountMenu": {
     "signIn": "Войти",

@@ -164,15 +164,11 @@
     "learnMore": "קראו את מדיניות הפרטיות המלאה"
   },
   "quotaMeter": {
-    "label": "היום",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} מתוך {{limit}} נותרו היום",
     "atLimit": "הגעתם למגבלה היומית",
     "unlimited": "לחשבון זה אין מגבלה יומית",
-    "resets": "מתאפס ב-{{when}}",
-    "moreCta": "קבלו עוד"
+    "resets": "מתאפס ב-{{when}}"
   },
   "accountMenu": {
     "signIn": "התחברות",

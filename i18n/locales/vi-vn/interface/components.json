@@ -158,15 +158,11 @@
     "learnMore": "Đọc toàn bộ Chính sách quyền riêng tư"
   },
   "quotaMeter": {
-    "label": "Hôm nay",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "Còn {{remaining}} trên {{limit}} hôm nay",
     "atLimit": "Đã đạt giới hạn trong ngày",
     "unlimited": "Tài khoản này không có giới hạn trong ngày",
-    "resets": "Đặt lại {{when}}",
-    "moreCta": "Nhận thêm"
+    "resets": "Đặt lại {{when}}"
   },
   "accountMenu": {
     "signIn": "Đăng nhập",

@@ -168,15 +168,11 @@
     "learnMore": "اقرأ سياسة الخصوصية الكاملة"
   },
   "quotaMeter": {
-    "label": "اليوم",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "متبقٍ {{remaining}} من {{limit}} اليوم",
     "atLimit": "تم بلوغ الحد اليومي",
     "unlimited": "لا يوجد حد يومي لهذا الحساب",
-    "resets": "يتجدد {{when}}",
-    "moreCta": "احصل على المزيد"
+    "resets": "يتجدد {{when}}"
   },
   "accountMenu": {
     "signIn": "تسجيل الدخول",

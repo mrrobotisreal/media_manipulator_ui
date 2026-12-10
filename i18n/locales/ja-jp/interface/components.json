@@ -158,15 +158,11 @@
     "learnMore": "プライバシーポリシーの全文を読む"
   },
   "quotaMeter": {
-    "label": "今日",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "本日残り{{remaining}} / {{limit}}",
     "atLimit": "1日の上限に達しました",
     "unlimited": "このアカウントに1日の上限はありません",
-    "resets": "{{when}}にリセット",
-    "moreCta": "もっと増やす"
+    "resets": "{{when}}にリセット"
   },
   "accountMenu": {
     "signIn": "サインイン",

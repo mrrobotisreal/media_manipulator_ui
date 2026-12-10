@@ -160,15 +160,12 @@
     "learnMore": "Read the full Privacy Policy"
   },
   "quotaMeter": {
-    "label": "Today",
+    "opsLabel": "Jobs",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} of {{limit}} left today",
     "atLimit": "Daily limit reached",
     "unlimited": "No daily limit on this account",
-    "resets": "Resets {{when}}",
-    "moreCta": "Get more"
+    "resets": "Resets {{when}}"
   },
   "accountMenu": {
     "signIn": "Sign in",
