@@ -252,8 +252,8 @@
       "viewResult": "Visualizza e scarica",
       "failed": "Non è stato possibile avviare l'operazione oppure non è stata completata. Puoi aprire lo strumento e riprovare da lì.",
       "quota": {
-        "spendOps": "Usa 1 delle tue operazioni standard giornaliere.",
-        "spendAi": "Usa 1 delle tue operazioni IA giornaliere.",
+        "spendOps": "Usa 1 dei tuoi lavori standard giornalieri.",
+        "spendAi": "Usa 1 dei tuoi lavori IA giornalieri.",
         "unlimited": "Per questa funzione non hai limiti giornalieri.",
         "left": "Ne restano {{remaining}} su {{limit}} per oggi.",
         "limit": "{{limit}} al giorno con il tuo piano."
