@@ -169,7 +169,7 @@ describe('history panel: Medi edits (MM108)', () => {
 });
 
 describe('export dialog: size estimates and batch', () => {
-  const caps = (over: Partial<PhotoCapabilities> = {}): PhotoCapabilities => ({ enabled: true, render: true, formats: ['jpg', 'png', 'webp', 'avif', 'tiff'], maxMegapixels: 12, photoProjects: 5, photoBatch: 3, aiMasks: false, heal: false, tier: 'free', ...over });
+  const caps = (over: Partial<PhotoCapabilities> = {}): PhotoCapabilities => ({ enabled: true, render: true, formats: ['jpg', 'png', 'webp', 'avif', 'tiff'], maxMegapixels: 12, photoProjects: 5, photoBatch: 3, aiMasks: false, heal: false, psd: false, tier: 'free', ...over });
   const dlg = (c: PhotoCapabilities, extra: Partial<React.ComponentProps<typeof ExportDialog>> = {}) => (
     <Wrap>
       <ExportDialog open onOpenChange={() => undefined} doc={newPhotoDoc(4000, 3000)} projectName="P" projectId="p1" file={null} signedIn capabilities={c} originalFile={null} {...extra} />

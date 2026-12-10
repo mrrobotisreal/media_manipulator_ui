@@ -23,7 +23,7 @@ vi.mock('@/components/quota-chip', () => ({ default: () => <div data-testid="quo
 const session = (over: Partial<PhotoSession> = {}): PhotoSession => ({
   projectId: 'p1',
   signedIn: true,
-  capabilities: { enabled: true, render: true, formats: [], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: true, heal: true, tier: 'free' },
+  capabilities: { enabled: true, render: true, formats: [], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: true, heal: true, psd: false, tier: 'free' },
   source: { width: 400, height: 300 },
   currentFile: () => ({ blob: new Blob(['x']), name: 'a.jpg' }),
   thumb: null,
@@ -101,7 +101,7 @@ describe('Masks panel', () => {
 
   it('subject is disabled when capabilities say aiMasks is off', () => {
     usePhotoStore.getState().mutate('seed', (d) => ({ ...d, layers: [{ id: 'e', type: 'exposure', enabled: true, opacity: 1, blend: 'normal', mask: null, params: { ev: 1, offset: 0, gamma: 1 } } as never] }), 'e');
-    render(wrap(<MasksPanel />, session({ capabilities: { enabled: true, render: true, formats: [], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: false, heal: true, tier: 'free' } })));
+    render(wrap(<MasksPanel />, session({ capabilities: { enabled: true, render: true, formats: [], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: false, heal: true, psd: false, tier: 'free' } })));
     fireEvent.click(screen.getByTestId('add-mask'));
     expect((screen.getByRole('menuitem', { name: 'Select subject' }) as HTMLButtonElement).disabled).toBe(true);
   });
@@ -297,7 +297,7 @@ describe('Heal panel', () => {
   });
 
   it('is hidden when capabilities.heal is false', () => {
-    render(wrap(<HealPanel strokes={0} />, session({ capabilities: { enabled: true, render: true, formats: [], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: true, heal: false, tier: 'free' } })));
+    render(wrap(<HealPanel strokes={0} />, session({ capabilities: { enabled: true, render: true, formats: [], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: true, heal: false, psd: false, tier: 'free' } })));
     expect(screen.getByTestId('panel-heal-off')).toBeTruthy();
   });
 });

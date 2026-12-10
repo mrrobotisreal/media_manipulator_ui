@@ -80,6 +80,22 @@ export function LocalBanner({ count, cta, onShown }: { count: number; cta?: Reac
   );
 }
 
+/**
+ * MM220: after a Photoshop file opens, say what was kept (one flattened picture) so a
+ * missing layer is not a surprise. A status line under the top bar, dismissed by hand.
+ */
+export function PsdNotice({ onDismiss }: { onDismiss: () => void }) {
+  const { t } = useLocalization('interface');
+  return (
+    <div className="flex items-start gap-3 border-b border-edge bg-surface-2 px-3 py-2 text-sm animate-in fade-in slide-in-from-top-1 duration-300" role="status" data-testid="psd-notice">
+      <p className="min-w-0 flex-1 text-muted-foreground">{t('photo.open.psdNote')}</p>
+      <Button size="sm" variant="ghost" onClick={onDismiss} data-testid="psd-notice-dismiss">
+        {t('common.close')}
+      </Button>
+    </div>
+  );
+}
+
 /** After sign-in: offer to keep the browser-local project on the account. */
 export function UploadOffer({ canUpload, busy, error, onAccept, onDismiss, cta, onShown }: { canUpload: boolean; busy: boolean; error: boolean; onAccept: () => void; onDismiss: () => void; cta?: React.ReactNode; onShown?: () => void }) {
   const { t } = useLocalization('interface');
