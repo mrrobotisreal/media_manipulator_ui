@@ -12,17 +12,22 @@
  * `modern-gif` (MM47 wrote the GIF encoder in-house).
  */
 export interface LicenseEntry {
-  /** npm package name, or for a font (`kind: 'font'`) the family's slug. */
+  /**
+   * npm package name, for a font (`kind: 'font'`) the family's slug, or for a model
+   * (`kind: 'model'`) its Hugging Face id.
+   */
   name: string;
   /** Exact pinned version (package.json), or the font's upstream release tag. */
   version: string;
   /** SPDX identifier. */
-  license: 'MIT' | 'MPL-2.0' | 'Apache-2.0' | 'BSD-3-Clause' | 'ISC' | 'OFL-1.1';
+  license: 'MIT' | 'MPL-2.0' | 'Apache-2.0' | 'BSD-3-Clause' | 'ISC' | 'OFL-1.1' | 'CC-BY-4.0';
   /**
    * 'font': a typeface self-hosted from `app/fonts/` (MM159), not an npm
-   * dependency, so it has no package.json pin. Absent for npm packages.
+   * dependency, so it has no package.json pin. 'model': AI model weights that
+   * run on our own server (MM200), never in the browser, so no pin either and
+   * the page says where it runs. Absent for npm packages.
    */
-  kind?: 'font';
+  kind?: 'font' | 'model';
   /** Copyright line exactly as in the package's licence file or source headers. */
   copyright: string;
   homepage: string;
@@ -45,6 +50,7 @@ export interface LicenseEntry {
 }
 
 const MIT_URL = 'https://opensource.org/license/mit';
+const CC_BY_4_URL = 'https://creativecommons.org/licenses/by/4.0/';
 const OFL_URL = 'https://openfontlicense.org/open-font-license-official-text/';
 
 export const MPL_EXHIBIT_A =
@@ -157,5 +163,25 @@ export const LICENSES: readonly LicenseEntry[] = [
     usedFor: 'The monospaced typeface for numbers and code, served from this site and subset to the scripts our languages use.',
     embeddedInExports: false,
     modified: true,
+  },
+  // MM200: the speaker model behind "Label speakers" on the transcription pages. It runs
+  // server-side only (whisper-ctranslate2 + pyannote.audio in /opt/creatv/whisper-ct2-speakers),
+  // and only when the API's TRANSCRIBE_SPEAKERS_ENABLED is on and the visitor ticks the option;
+  // nothing of it reaches the browser. CC-BY-4.0 asks for attribution, hence this entry. Read on
+  // 2026-12-10 at huggingface.co/pyannote/speaker-diarization-community-1 (revision 3533c8c of
+  // 2025-09-29): licence cc-by-4.0, published by the pyannote organisation; the card gives no
+  // copyright line, so the publisher is credited as the card names it. Used unmodified.
+  {
+    name: 'pyannote/speaker-diarization-community-1',
+    kind: 'model',
+    version: 'community-1',
+    license: 'CC-BY-4.0',
+    copyright: 'pyannote, its publisher on Hugging Face (the model card names no separate copyright holder)',
+    homepage: 'https://huggingface.co/pyannote/speaker-diarization-community-1',
+    source: 'https://huggingface.co/pyannote/speaker-diarization-community-1',
+    licenseUrl: CC_BY_4_URL,
+    usedFor: 'Telling voices apart for Label speakers on the transcription pages. It runs on our own GPU server, never in your browser, and only for a transcription that asks for speaker labels.',
+    embeddedInExports: false,
+    modified: false,
   },
 ];

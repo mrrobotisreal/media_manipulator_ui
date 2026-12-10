@@ -303,7 +303,8 @@
       "sizes": "מ־{{before}} ל־{{after}}",
       "smaller": "מ־{{before}} ל־{{after}}, קטן ב־{{percent}}",
       "larger": "מ־{{before}} ל־{{after}}, גדול מהמקור",
-      "lowerQuality": "נסו איכות נמוכה יותר כדי לקבל קובץ קטן יותר."
+      "lowerQuality": "נסו איכות נמוכה יותר כדי לקבל קובץ קטן יותר.",
+      "target": "יעד {{target}}, תוצאה {{after}}"
     },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",

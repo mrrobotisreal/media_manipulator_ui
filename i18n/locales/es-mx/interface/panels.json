@@ -6,6 +6,7 @@
     "outputFormat": "Formato de salida:",
     "language": "Idioma: {{language}}",
     "duration": "Duración: {{duration}}",
+    "speakers": "Hablantes: {{total}}",
     "noAudioStream": "Sin pista de audio",
     "noSpeech": "No se reconoce ningún habla",
     "nothingToTranscribe": "Nada que transcribir",
@@ -2164,6 +2165,36 @@
         "premium": "Las exportaciones de más de {{mp}} MP están incluidas en Premium.",
         "pro": "Las exportaciones de más de {{mp}} MP están incluidas en Pro."
       }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Comprimir por",
+    "modes": {
+      "quality": "Calidad",
+      "target": "Tamaño objetivo"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "Correo"
+    },
+    "video": {
+      "label": "Que el archivo no pase de",
+      "chipsLabel": "Límites de tamaño de los lugares a los que más se envía video",
+      "empty": "Escribe un tamaño o elige a dónde va el video.",
+      "hint": "El resultado tendrá {{target}} o menos. Elegimos la tasa de bits y, si el tamaño lo exige, la resolución.",
+      "alreadyUnder": "Este archivo pesa {{size}}, ya por debajo de {{target}}. No hay nada que comprimir: envíalo así o elige un tamaño menor.",
+      "tooSmall": "Este video no puede quedar tan chico. Lo mínimo posible es unos {{size}}, o recorta el video primero.",
+      "useSmallest": "Usar {{size}}",
+      "note": "Dos pasadas sobre el video: la primera lo mide y la segunda reparte el tamaño que pusiste. Tarda más o menos el doble que comprimir por calidad."
+    },
+    "image": {
+      "label": "Que la imagen no pase de",
+      "chipsLabel": "Límites de tamaño comunes para imágenes",
+      "empty": "Escribe un tamaño en KB o elige uno. Déjalo vacío para usar el número de calidad.",
+      "hint": "El resultado tendrá {{target}} o menos. Primero probamos calidades y, si no alcanza, reducimos las dimensiones.",
+      "alreadyUnder": "Esta imagen pesa {{size}}, ya por debajo de {{target}}. No hay nada que comprimir: elige un tamaño menor.",
+      "formatOnly": "Un tamaño objetivo funciona con JPG o WebP. PNG no tiene pérdidas, así que elige JPG o WebP como salida para apuntar a un tamaño.",
+      "qualityByTarget": "Lo fija el tamaño objetivo."
     }
   }
 }

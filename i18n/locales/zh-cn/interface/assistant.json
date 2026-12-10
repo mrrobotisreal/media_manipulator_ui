@@ -299,7 +299,9 @@
         "px": "px",
         "s": "秒",
         "semitones": "半音",
-        "x": "倍"
+        "x": "倍",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "转录格式",
@@ -382,7 +384,13 @@
         "textSize": "文字大小",
         "textColor": "文字颜色",
         "textGravity": "文字位置",
-        "depth": "深度"
+        "depth": "深度",
+        "speakers": "标注说话人",
+        "speakerCount": "说话人数",
+        "wordTimings": "逐词时间（JSON）",
+        "targetMB": "目标大小",
+        "targetKB": "目标大小",
+        "preset": "预设大小"
       },
       "values": {
         "Center": "居中",
@@ -458,7 +466,10 @@
         "black": "黑色",
         "remove": "消除人声",
         "isolate": "分离人声",
-        "split": "拆分为音轨"
+        "split": "拆分为音轨",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "电子邮件"
       }
     }
   }
