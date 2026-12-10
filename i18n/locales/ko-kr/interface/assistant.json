@@ -183,7 +183,8 @@
           "marker": "{{at}}초에 마커를 추가했어요",
           "captionStyle": "자막 스타일을 바꿨어요",
           "captionWords_other": "자막 단어 {{count}}개를 강조했어요",
-          "canvas": "화면 비율을 {{aspect}}(으)로 바꿨어요"
+          "canvas": "화면 비율을 {{aspect}}(으)로 바꿨어요",
+          "rippleRange": "{{from}}초부터 {{to}}초까지 {{seconds}}초를 잘라 내고 빈틈을 메웠어요"
         },
         "field": {
           "opacity": "불투명도",

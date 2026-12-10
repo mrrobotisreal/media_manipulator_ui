@@ -123,6 +123,15 @@
     "deleteAccount": "Excluir conta",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "Editores",
+    "descriptor": {
+      "studio": "Editor de vídeo",
+      "photo": "Editor de fotos",
+      "vector": "Animador SVG",
+      "assistant": "Copiloto de IA"
+    }
+  },
   "languageSelector": {
     "label": "Idioma",
     "current": "Idioma atual: {{language}}",

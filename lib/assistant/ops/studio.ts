@@ -224,6 +224,12 @@ const setCaptionWords = op(
   { cueId, emphasis: z.array(z.number().int().min(0).max(63)).max(64) },
   'Emphasise words of one word-timed caption cue (Premium and Pro only): emphasis lists the 0-based word positions to colour in highlightColor for the whole cue (it replaces the cue\'s emphasis; [] clears it). Never retimes words.',
 );
+/** MM198: cut a stretch of timeline time out of every track and close the gap (edit by text). */
+const rippleDeleteRange = op(
+  'ripple_delete_range',
+  { startSeconds: time, endSeconds: time },
+  'Cut the timeline from startSeconds to endSeconds out of EVERY track and close the gap (endSeconds must be after startSeconds): later clips, captions and markers move left, caption words inside the range go. Use it to remove a pause or a stretch of speech (take the times from the digest\'s pauses or caption words); for several pauses, send one op per pause, LATEST FIRST (each cut moves everything after it left, so an earlier range keeps its digest times). A locked track in the way refuses the whole cut.',
+);
 const setCanvas = op('set_canvas', { aspect: z.enum(CANVAS_ASPECTS) }, 'Change the frame shape (16:9 landscape, 9:16 vertical, 1:1 square, 4:5 portrait).');
 
 export const studioOpSchema = z.discriminatedUnion('op', [
@@ -246,6 +252,7 @@ export const studioOpSchema = z.discriminatedUnion('op', [
   setCaptionStyle,
   setCaptionWords,
   setCanvas,
+  rippleDeleteRange,
 ] as unknown as [z.ZodObject, z.ZodObject, ...z.ZodObject[]]);
 
 /** The `ops` array of one `apply_edits` call. */
@@ -271,6 +278,7 @@ export const STUDIO_OP_NAMES = [
   'set_caption_style',
   'set_caption_words',
   'set_canvas',
+  'ripple_delete_range',
 ] as const;
 export type StudioOpName = (typeof STUDIO_OP_NAMES)[number];
 
@@ -328,7 +336,8 @@ export type StudioOp =
       animationStrength?: number;
     }
   | { op: 'set_caption_words'; reason?: string; cueId: string; emphasis: number[] }
-  | { op: 'set_canvas'; reason?: string; aspect: CanvasAspect };
+  | { op: 'set_canvas'; reason?: string; aspect: CanvasAspect }
+  | { op: 'ripple_delete_range'; reason?: string; startSeconds: number; endSeconds: number };
 
 /**
  * Rules JSON Schema cannot state on its own field list (`z.toJSONSchema` drops refinements):
@@ -373,6 +382,7 @@ function refinementProblems(ops: StudioOp[]): string[] {
     if (o.op === 'set_volume' && (o.clipId === undefined) === (o.track === undefined)) out.push(`ops[${i}]: set_volume needs exactly one of clipId or track`);
     if (o.op === 'trim' && o.sourceIn === undefined && o.sourceOut === undefined) out.push(`ops[${i}]: trim needs sourceIn or sourceOut`);
     if (o.op === 'set_caption_style' && Object.keys(o).filter((k) => k !== 'op' && k !== 'reason').length < 1) out.push(`ops[${i}]: set_caption_style needs at least one field`);
+    if (o.op === 'ripple_delete_range' && !(o.endSeconds > o.startSeconds)) out.push(`ops[${i}]: ripple_delete_range needs endSeconds after startSeconds`);
   });
   return out;
 }

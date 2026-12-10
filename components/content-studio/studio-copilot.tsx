@@ -17,6 +17,7 @@ import { useAuth } from '@/lib/auth/AuthProvider';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { cn } from '@/lib/utils';
 import { analytics, EVENTS } from '@/lib/analytics';
+import { cutSecondsBucket, transcriptWordsBucket } from '@/lib/analytics/buckets';
 import { MEDI_BRAND, MEDI_MARK_SRC } from '@/lib/assistant/brand';
 import { getAssistantCapabilities } from '@/lib/assistant/api';
 import { createStudioAdapter } from '@/lib/assistant/adapters/studio';
@@ -74,6 +75,14 @@ function useStudioAdapter(refs: React.RefObject<Refs | null>) {
         captionWordEdit: () => refs.current?.captionWordEdit ?? false,
         onCaptionWordsEdited: () => {
           analytics.track(EVENTS.STUDIO_CAPTION_WORD_EDITED, { kind: 'emphasis', source: 'medi', host: studioHost() }, { feature: 'studio' });
+        },
+        onRangeCut: ({ removedSeconds, removedWords }) => {
+          // PRIVACY: buckets only, never the words that were cut.
+          analytics.track(
+            EVENTS.STUDIO_TRANSCRIPT_CUT,
+            { source: 'medi', kind: 'range', wordsBucket: transcriptWordsBucket(removedWords), secondsBucket: cutSecondsBucket(removedSeconds), host: studioHost() },
+            { feature: 'studio' },
+          );
         },
         onGenerateCaptions: (language) => {
           captionGenerateBridge.request(language);

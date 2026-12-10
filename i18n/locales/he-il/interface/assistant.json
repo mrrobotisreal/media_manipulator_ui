@@ -189,7 +189,8 @@
           "captionWords_other": "הודגשו {{count}} מילות כתובית",
           "captionWords_two": "הודגשו {{count}} מילות כתובית",
           "canvas": "יחס התמונה שונה ל-{{aspect}}",
-          "keyframes_two": "{{clip}} הונפש עם {{count}} פריימי מפתח"
+          "keyframes_two": "{{clip}} הונפש עם {{count}} פריימי מפתח",
+          "rippleRange": "נחתכו {{seconds}} שנ׳ מ־{{from}} עד {{to}} שנ׳ והפער נסגר"
         },
         "field": {
           "opacity": "אטימות",

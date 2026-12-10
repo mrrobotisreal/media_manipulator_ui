@@ -207,7 +207,7 @@ const esToolPages = {
         'Compone las pistas en orden de apilamiento con reencuadre, encaje, transformación, un etalonaje al estilo Lumetri (exposición, contraste, saturación, temperatura, tinte, intensidad), LUT 3D, croma con cuentagotas, opacidad y ocho modos de fusión.',
         'Anima posición, escala, rotación, opacidad, volumen, panorámica y parámetros de efectos con fotogramas clave y cinco curvas de suavizado; añade quince transiciones y clips de título creados con capas de texto y de forma.',
         'Mezcla el audio con fader, panorámica, ecualizador de tres bandas y compresor por pista con medidores en directo, además de atenuación automática (ducking) y preajustes de sonoridad para streaming, pódcast y emisión en el bus maestro.',
-        'Genera subtítulos con Whisper en nuestra GPU, te permite editarlos en un carril de subtítulos y los exporta incrustados en la imagen o como archivo SRT o VTT independiente.',
+        'Genera subtítulos con Whisper en nuestra GPU, te permite editarlos en un carril de subtítulos y los exporta incrustados en la imagen o como archivo SRT o VTT independiente; el panel de transcripción corta el vídeo al borrar palabras o pausas, y Quitar silencios acorta todos los huecos en un solo paso.',
         'Exporta MP4 en H.264 o HEVC con audio AAC, o MP3 o WAV, al tamaño del lienzo o escalado a 720, 1080, 1440 o 2160 líneas, y mantiene un panel de exportaciones con el progreso y la opción de volver a renderizar.',
       ],
       flowSteps: [

@@ -189,7 +189,8 @@
           "captionWords_other": "{{count}} mots de sous-titres accentués",
           "captionWords_many": "{{count}} mots de sous-titres accentués",
           "canvas": "Format de l’image changé en {{aspect}}",
-          "keyframes_many": "{{clip}} animé avec {{count}} images clés"
+          "keyframes_many": "{{clip}} animé avec {{count}} images clés",
+          "rippleRange": "{{seconds}} s coupées de {{from}} s à {{to}} s, et l’espace refermé"
         },
         "field": {
           "opacity": "Opacité",

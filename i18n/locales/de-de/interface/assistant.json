@@ -186,7 +186,8 @@
           "captionStyle": "Untertitel neu gestaltet",
           "captionWords_one": "{{count}} Untertitelwort betont",
           "captionWords_other": "{{count}} Untertitelwörter betont",
-          "canvas": "Bildformat auf {{aspect}} geändert"
+          "canvas": "Bildformat auf {{aspect}} geändert",
+          "rippleRange": "{{seconds}} s von {{from}} s bis {{to}} s geschnitten und die Lücke geschlossen"
         },
         "field": {
           "opacity": "Deckkraft",

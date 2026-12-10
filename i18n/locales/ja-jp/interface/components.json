@@ -189,6 +189,13 @@
     "nudgeBodyPremium": "Premiumなら4Kエクスポート、優先処理、広告なしが加わります。",
     "nudgeAction": "特典を見る"
   },
+  "uploadLimits": {
+    "audioLength": "音声は最長{{duration}}まで",
+    "mediaLength": "動画・音声は最長{{duration}}まで",
+    "guestDeleted": "ファイルは{{period}}後に削除",
+    "noAccount": "アカウント不要",
+    "accountKept": "ファイルは「アカウント」で選んだ期間保存"
+  },
   "consentBanner": {
     "label": "Cookieと分析の選択",
     "body": "どのツールが使われ、どこで問題が起きているかを把握するため、プライバシーに配慮したファーストパーティの分析を使用しています。ファイルが対象になることはなく、この設定はいつでも変更できます。",

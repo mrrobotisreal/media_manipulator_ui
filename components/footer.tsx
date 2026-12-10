@@ -7,18 +7,15 @@ import { useLocalizedHref } from '@/i18n/useLocalizedHref';
 import { Wordmark } from '@/components/darkroom/wordmark';
 import { requestConsentReview } from '@/lib/consent';
 import { showGoogleConsentMessage } from '@/lib/consent/googleConsentMessage';
-import { MOTION_BRAND } from '@/lib/vector/brand';
-import { PHOTO_BRAND } from '@/lib/photo/brand';
+import { EDITORS, editorDescriptorKey } from '@/lib/editors';
+import { EditorLabel } from '@/components/editor-label';
 import { JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
 import { SendFeedbackLink } from '@/components/feedback/send-feedback-link';
 
-const NAV_LINK_KEYS: { key: string; href: string; label?: string; labelKey?: string }[] = [
+// MM181: the four editors (lib/editors.ts) follow Tools, each as "Darkroom · Video editor".
+const NAV_LINK_KEYS: { key: string; href: string; labelKey?: string }[] = [
   { key: 'home', href: '/' },
   { key: 'tools', href: '/tools' },
-  { key: 'contentStudio', href: '/tools/content-studio', label: 'Darkroom' },
-  { key: 'motion', href: '/tools/motion', label: MOTION_BRAND },
-  // MM100: the photo editor's landing page.
-  { key: 'aperture', href: '/tools/aperture', label: PHOTO_BRAND },
   { key: 'voices', href: '/voices' },
   { key: 'blog', href: '/blog' },
   { key: 'tutorials', href: '/tutorials' },
@@ -77,7 +74,7 @@ const Footer: React.FC<FooterProps> = ({ languageLinks }) => {
   };
 
   return (
-    <footer data-site-footer data-section="site-footer" className="w-full border-t border-edge bg-surface-0 text-muted-foreground">
+    <footer data-site-footer data-section="site-footer" className="mm-motion-always w-full border-t border-edge bg-surface-0 text-muted-foreground">
       <div className="container mx-auto px-4 py-8 sm:py-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -128,9 +125,22 @@ const Footer: React.FC<FooterProps> = ({ languageLinks }) => {
                       href={localized(link.href)}
                       className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
-                      {link.label ?? t(link.labelKey ?? `interface:topNav.${link.key}`)}
+                      {t(link.labelKey ?? `interface:topNav.${link.key}`)}
                     </Link>
                   </li>
+                  {link.key === 'tools'
+                    ? EDITORS.map((editor) => (
+                        <li key={editor.id}>
+                          <Link
+                            href={localized(editor.href)}
+                            data-track={`footer.editors:${editor.id}`}
+                            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                          >
+                            <EditorLabel brand={editor.brand} descriptor={t(editorDescriptorKey(editor.id))} />
+                          </Link>
+                        </li>
+                      ))
+                    : null}
                   {/* MM166: the general "Send feedback" box, next to Contact. Renders only
                       once the API reports feedback on (FEEDBACK_ENABLED). */}
                   {link.key === 'contact' ? (

@@ -80,7 +80,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Drop your {{hint}} here",
-    "selectHint": "or click to select from your computer. Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years.",
+    "selectHint": "or click to select from your computer",
     "selectFile": "Select file",
     "removeFile": "Remove file",
     "uploadingPercent": "Uploading {{percent}}%",
@@ -110,7 +110,7 @@
       "audio": "audio",
       "pdf": "PDF"
     },
-    "selectHint": "or click to select from your computer. Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years.",
+    "selectHint": "or click to select from your computer",
     "selectFile": "Select file",
     "removeFile": "Remove file",
     "uploadingPercent": "Uploading {{percent}}%",

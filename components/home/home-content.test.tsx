@@ -14,6 +14,9 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+// MM181: the Darkroom card's test renders a client component (useLocalization reads the router).
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => '/' }));
+
 import HomeContent from './home-content';
 
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ');
@@ -76,5 +79,33 @@ describe('MM153: the reviews marquee slot', () => {
     expect(popular).toBeGreaterThan(-1);
     const without = renderToStaticMarkup(<HomeContent locale="en-US" />);
     expect(without).not.toContain('lg:order-1 lg:col-span-2');
+  });
+});
+
+describe('MM181: the home cards say what the editors are', () => {
+  it('Medi’s card in the Popular grid reads "Medi · AI copilot", and no other card gains a descriptor', () => {
+    const html = renderToStaticMarkup(<HomeContent locale="en-US" />);
+    const medi = html.match(/<a[^>]*href="\/tools\/medi"[^>]*>([\s\S]*?)<\/a>/);
+    expect(medi).not.toBeNull();
+    expect(text(medi![1]).replace(/\s+/g, ' ').trim()).toMatch(/^Medi · , AI copilot /);
+    expect(medi![1]).toContain('<span class="sr-only">,</span>');
+    expect((html.match(/class="sr-only">,<\/span>/g) ?? []).length).toBe(1);
+  });
+
+  it('the Darkroom card’s title reads "Darkroom · Video editor"', async () => {
+    const { render, screen, cleanup } = await import('@testing-library/react');
+    const { I18nextProvider } = await import('react-i18next');
+    const { createI18nInstance } = await import('@/i18n');
+    const { DarkroomCtaCard } = await import('./darkroom-cta-card');
+    render(
+      <I18nextProvider i18n={createI18nInstance('en-US')}>
+        <DarkroomCtaCard />
+      </I18nextProvider>,
+    );
+    const card = screen.getByTestId('home-darkroom-card');
+    expect(card.textContent).toContain('Darkroom ·, Video editor');
+    expect(screen.getByRole('link').getAttribute('href')).toBe('/tools/content-studio');
+    expect(screen.getByRole('link').getAttribute('data-track')).toBe('home.darkroom:open');
+    cleanup();
   });
 });

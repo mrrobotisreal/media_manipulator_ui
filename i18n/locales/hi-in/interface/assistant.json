@@ -186,7 +186,8 @@
           "captionStyle": "कैप्शन की स्टाइल बदली",
           "captionWords_one": "{{count}} कैप्शन शब्द पर ज़ोर दिया",
           "captionWords_other": "{{count}} कैप्शन शब्दों पर ज़ोर दिया",
-          "canvas": "फ़्रेम का अनुपात {{aspect}} किया"
+          "canvas": "फ़्रेम का अनुपात {{aspect}} किया",
+          "rippleRange": "{{from}} से. से {{to}} से. तक {{seconds}} से. काटा गया और खाली जगह बंद की गई"
         },
         "field": {
           "opacity": "अपारदर्शिता",

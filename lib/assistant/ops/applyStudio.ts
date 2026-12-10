@@ -43,6 +43,8 @@ import {
 
 import type { CopilotRejectReason } from '@/lib/assistant/copilot/types';
 import { studioOpsProblems, type StudioOp, type StudioTitleStyle, type TitleTemplate } from './studio';
+import { planRippleDelete } from '@/lib/studio/rippleRange';
+import { carryTranscriptFingerprint } from '@/lib/studio/transcriptFingerprint';
 
 /** Locked-track rule shared with the store (a locked track's clips may not change). */
 export type LockedCheck = (before: StudioProject, after: StudioProject) => string | null;
@@ -77,6 +79,7 @@ class OpError extends Error {
 const MAX_VOLUME = 2;
 const dbToGain = (db: number) => (db <= -60 ? 0 : clampRange(Math.pow(10, db / 20), 0, MAX_VOLUME));
 const round = (v: number) => Math.round(v * 1e4) / 1e4;
+const timelineEnd = (p: StudioProject) => Math.max(0, ...p.tracks.flatMap((t) => t.clips.map(clipEnd)), ...p.captions.map((c) => c.endSeconds));
 
 /** Digest label of a track: V1, V2… / A1, A2… (index + 1), the timeline header's default name. */
 export const trackLabel = (t: Pick<StudioTrack, 'kind' | 'index'>): string => `${t.kind === 'video' ? 'V' : 'A'}${t.index + 1}`;
@@ -404,6 +407,17 @@ function runOp(p: StudioProject, o: StudioOp, ctx: StudioOpsContext, newId: () =
         else captionStyle.wordsPerGroup = wordsPerGroup;
       }
       return { project: { ...p, captionStyle, captionsEnabled: true }, touched: [] };
+    }
+    case 'ripple_delete_range': {
+      // MM198: the same planner as the transcript panel (all tracks, captions and markers follow).
+      if (!(o.endSeconds > o.startSeconds)) throw new OpError('validation', 'endSeconds must be after startSeconds');
+      const res = planRippleDelete(p, [{ start: o.startSeconds, end: o.endSeconds }], { newId });
+      if (!res.ok && res.reason === 'locked') {
+        const t = p.tracks.find((x) => x.id === res.trackId);
+        throw new OpError('locked', `track ${t ? trackLabel(t) : res.trackId} is locked and has content in or after the range; unlock it first`);
+      }
+      if (!res.ok) throw new OpError('validation', `nothing to cut between ${round(o.startSeconds)} and ${round(o.endSeconds)} s (the timeline ends at ${round(timelineEnd(p))} s)`);
+      return { project: carryTranscriptFingerprint(p, res.project, ctx.assetKind), touched: [] };
     }
     case 'set_caption_words': {
       // MM122 decision 5: emphasis only (no retiming by Medi in v1), Premium and Pro only.

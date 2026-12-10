@@ -135,6 +135,15 @@
     "deleteAccount": "حذف الحساب",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "المحررات",
+    "descriptor": {
+      "studio": "محرر فيديو",
+      "photo": "محرر صور",
+      "vector": "أداة تحريك SVG",
+      "assistant": "مساعد ذكاء اصطناعي"
+    }
+  },
   "languageSelector": {
     "label": "اللغة",
     "current": "اللغة الحالية: {{language}}",

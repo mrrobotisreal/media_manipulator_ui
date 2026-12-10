@@ -31,7 +31,8 @@ import {
 import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
 import { useAuth } from '@/lib/auth/AuthProvider';
-import { UploadLimitHint, useUpgradeNudge } from '@/components/account/upgrade-surfaces';
+import { useUpgradeNudge } from '@/components/account/upgrade-surfaces';
+import { UploadLimitsLine } from '@/components/account/upload-limits-line';
 import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
 import { QuotaChip } from '@/components/quota-chip';
 import {
@@ -43,6 +44,7 @@ import {
   ToolPanelIntro,
   ToolPanelSection,
   describePanelChrome,
+  describeUploadLimits,
   dropzoneClass,
 } from '@/components/tools/panel-chrome';
 import { DeepLinkContext, useDeepLinkOptions } from '@/lib/assistant/toolOptions/useDeepLink';
@@ -835,6 +837,15 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     lockedExtractAudioFormat,
     transcribeMode,
   });
+  // MM178: what the upload box's limits line states (the same call the server shell makes).
+  const uploadLimits = describeUploadLimits({
+    defaultMediaKind,
+    defaultTask,
+    preset,
+    acceptOverride,
+    transcribeMode,
+    defaultAIImageOperation,
+  });
   const { t, formatFileSize } = useLocalization('interface');
   const localized = useLocalizedHref();
   // MM116a: Medi's `?o=` deep link, validated against this tool's option schema (undefined = none/invalid).
@@ -1095,9 +1106,9 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
             className="hidden"
             aria-label={t('embeddedToolPanel.selectFile')}
           />
-          {/* §4.9: the caller's real upload cap, stated before they pick a file
-              rather than after the upload fails. */}
-          <UploadLimitHint className="mt-3" />
+          {/* §4.9 / MM178: the caller's real limits and how long files are kept, stated
+              before they pick a file rather than after the upload fails. */}
+          <UploadLimitsLine className="mt-3" {...uploadLimits} />
         </div>
       ) : (
         <div className="space-y-4" data-section="tool-options">
