@@ -4710,7 +4710,7 @@ const itToolPages = {
         'Compone le tracce in ordine di sovrapposizione con ritaglio, adattamento, trasformazione, una correzione colore in stile Lumetri (esposizione, contrasto, saturazione, temperatura, tinta, vividezza), LUT 3D, chroma key con contagocce, opacità e otto metodi di fusione.',
         'Anima posizione, scala, rotazione, opacità, volume, pan e parametri degli effetti con fotogrammi chiave e cinque curve di easing; aggiunge quindici transizioni e clip di titolo costruite con livelli di testo e di forma.',
         'Mixa l\'audio con fader per traccia, pan, equalizzatore a tre bande e compressore con misuratori dal vivo, più ducking e preset di loudness per streaming, podcast e broadcast sul bus master.',
-        'Genera i sottotitoli con Whisper sulla nostra GPU, ti permette di modificarli in una corsia dedicata e li esporta impressi nell\'immagine oppure come file SRT o VTT separato.',
+        'Genera i sottotitoli con Whisper sulla nostra GPU, ti permette di modificarli in una corsia dedicata e li esporta impressi nell\'immagine oppure come file SRT o VTT separato; il pannello della trascrizione taglia il video quando elimini parole o pause, e Rimuovi silenzi accorcia tutti i vuoti in un solo passaggio.',
         'Esporta MP4 H.264 o HEVC con audio AAC, oppure MP3 o WAV, alla dimensione della tela o scalati a 720, 1080, 1440 o 2160 righe, e mantiene un pannello delle esportazioni con avanzamento e nuovo rendering.',
       ],
       flowSteps: [
