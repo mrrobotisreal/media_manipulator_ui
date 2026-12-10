@@ -20,9 +20,14 @@ import { alternativeJsonLd, alternativeMetadata } from '@/lib/alternatives/seo';
 
 type PageParams = { params: Promise<{ lang: string; slug: string }> };
 
-/** Only the English tree is prerendered: the proxy never routes a localized address here. */
-export function generateStaticParams({ params }: { params: { lang: string } }) {
-  if (params.lang !== 'en') return [];
+/**
+ * Every slug under every language segment, like /[lang]/tools/[slug] and /[lang]/sign-up. The page is
+ * English-only (the proxy 308s /<locale>/alternatives/<slug> to the unprefixed address), so the
+ * non-English renders are 404s. Returning [] for those parents instead would hand Next params with
+ * no slug, and then it prerenders nothing at all, English included, which with dynamicParams =
+ * false means a 404 on the live English page.
+ */
+export function generateStaticParams() {
   return ALTERNATIVE_PAGES.map((page) => ({ slug: page.slug }));
 }
 

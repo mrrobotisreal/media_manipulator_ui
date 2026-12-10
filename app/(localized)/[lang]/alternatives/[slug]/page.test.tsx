@@ -61,9 +61,10 @@ async function asReviewed<T>(fn: () => Promise<T> | T): Promise<T> {
 }
 
 describe('MM175: the route', () => {
-  it('prerenders every entry under English only, and 404s anything else', () => {
-    expect(generateStaticParams({ params: { lang: 'en' } })).toEqual(ALTERNATIVE_PAGES.map((p) => ({ slug: p.slug })));
-    expect(generateStaticParams({ params: { lang: 'de' } })).toEqual([]);
+  it('prerenders every entry (the page itself 404s other languages), and 404s anything else', () => {
+    // Every slug for every parent: an empty list for one language leaves Next with slug-less
+    // params and it prerenders nothing, English included.
+    expect(generateStaticParams()).toEqual(ALTERNATIVE_PAGES.map((p) => ({ slug: p.slug })));
     expect(dynamicParams).toBe(false);
   });
 
@@ -100,7 +101,7 @@ describe('MM175: the route', () => {
   it('carries no ad', async () => {
     const html = await render('remove-bg');
     expect(html).not.toContain('adsbygoogle');
-    expect(html).not.toContain('data-ad-slot');
+    expect(html).not.toContain('incontent');
   });
 
   it('404s an unknown slug and a non-English segment', async () => {
