@@ -438,7 +438,7 @@
         "page": {
           "eyebrow": "動画チュートリアル",
           "title": "Darkroomの使い方",
-          "intro": "Darkroomは、ブラウザ内で完全に動作するPremiere Pro風のマルチトラック動画エディターです。動画、画像、音声をアップロードし、タイムラインに並べ、トラックを重ねてミックスし、エフェクトを加え、完成したMP4・MOV・MKVをエクスポートできます。インストールするソフトウェアはありません。このガイドではワークフロー全体を順に解説します。",
+          "intro": "Darkroomは、ブラウザ内で完全に動作するマルチトラック動画エディターです。動画、画像、音声をアップロードし、タイムラインに並べ、トラックを重ねてミックスし、エフェクトを加え、完成したMP4・MOV・MKVをエクスポートできます。インストールするソフトウェアはありません。このガイドではワークフロー全体を順に解説します。",
           "overviewAlt": "メディアビン、プレビュー、クリップエフェクトパネル、マルチトラックタイムラインを表示したDarkroomエディター。",
           "overviewCaption": "Darkroomのワークスペース：メディアビン（左）、ライブプレビュー（中央）、クリップエフェクト（右）、マルチトラックタイムライン（下）。",
           "create": {
@@ -2767,6 +2767,7 @@
     "eyebrow": "ボイス",
     "title": "ElevenLabsの私のボイス",
     "intro": "Media Manipulatorの開発者、Mitchell Wintrowです。ElevenLabsで2つのプロフェッショナルなボイスクローンを作成しました。どちらもElevenLabsのボイスライブラリで公開されているので、ナレーション、キャラクター、動画、ゲームに誰でも使えます。",
+    "metaDesc": "Media Manipulatorの開発者Mitchell Wintrowによる2つのプロフェッショナルなボイスクローン。ElevenLabsのボイスライブラリで公開され、ナレーション、動画、ゲームに使えます。",
     "made": "両方のボイスは14以上の言語でテストと検証を済ませています。以下の2つのシーンはそのうち8言語で再生できます。Eleven v4でオーディオタグを使ってレンダリングし、効果音はElevenLabs、オリジナルの楽曲はSunoで制作しました。",
     "languageLabel": "デモの言語",
     "languageHint": "両方のシーンが一緒に切り替わります。",
@@ -3004,7 +3005,7 @@
     "new": "新機能",
     "improved": "改善",
     "fixed": "修正",
-    "metaTitle": "更新履歴 | Media Manipulator",
+    "metaTitle": "更新履歴：新しいツール、機能、修正 | Media Manipulator",
     "metaDesc": "Media Manipulatorのリリースノート：新しいツール、アカウント機能、Darkroomの更新、修正。"
   },
   "licenses": {
@@ -3212,7 +3213,7 @@
   },
   "contact": {
     "metaTitle": "Media Manipulatorへのお問い合わせ｜サポート、プライバシー、取材",
-    "metaDesc": "Media Manipulatorの運営者への連絡先です。サポートと請求は support@media-manipulator.com、プライバシーに関するご要望は privacy@media-manipulator.com、またはお問い合わせフォームをご利用ください。通常、2営業日以内に返信します。",
+    "metaDesc": "Media Manipulatorの運営者への連絡先です。サポートと請求、プライバシーに関するご要望、報道関係のお問い合わせ、またはお問い合わせフォームをご利用ください。",
     "title": "Media Manipulatorへのお問い合わせ",
     "intro": "ご質問、不具合の報告、請求のトラブル、プライバシーに関するご要望、提携のご提案などは、フォームから送信いただくか、直接メールでお送りください。すべてのメッセージを人が読んでいます。",
     "whoTitle": "連絡先の運営者について",

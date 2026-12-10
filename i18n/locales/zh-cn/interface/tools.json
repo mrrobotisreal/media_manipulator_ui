@@ -2,7 +2,7 @@
   "contentStudio": {
     "title": "Darkroom",
     "badge": "新",
-    "tagline": "在多轨时间线上编辑、叠加和混合视频与音频——然后导出MP4、MOV、WebM 或 MKV。一款Premiere Pro风格的编辑器，直接在浏览器中运行。",
+    "tagline": "在多轨时间线上编辑、叠加和混合视频与音频，然后导出，全部直接在浏览器中完成。",
     "backToTools": "返回工具列表",
     "slots": {
       "mediaBin": {

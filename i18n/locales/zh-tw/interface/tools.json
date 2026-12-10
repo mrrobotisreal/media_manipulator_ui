@@ -2,7 +2,7 @@
   "contentStudio": {
     "title": "Darkroom",
     "badge": "新功能",
-    "tagline": "在多軌時間軸上編輯、疊加並混合影片與音訊，再匯出為 MP4、MOV、WebM 或 MKV。一款 Premiere Pro 風格的剪輯器，直接在你的瀏覽器中執行。",
+    "tagline": "在多軌時間軸上編輯、疊加並混合影片與音訊，再匯出，全部直接在你的瀏覽器中完成。",
     "backToTools": "返回工具列表",
     "slots": {
       "mediaBin": {
