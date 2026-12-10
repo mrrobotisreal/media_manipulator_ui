@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ChevronDown, ChevronRight, Copy, Eye, EyeOff, GripVertical, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronRight, Copy, Eye, EyeOff, GripVertical, SlidersHorizontal, Trash2, Type } from 'lucide-react';
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -77,20 +77,23 @@ function GroupHeader({ name, ids, open, onToggle }: { name: string; ids: string[
   );
 }
 
-function Row({ layer, selected, onSelect, onOpenPanel }: { layer: PhotoLayer; selected: boolean; onSelect: () => void; onOpenPanel: (p: PanelId) => void }) {
+function Row({ layer, selected, onSelect, onOpenPanel, mode }: { layer: PhotoLayer; selected: boolean; onSelect: () => void; onOpenPanel: (p: PanelId) => void; mode: 'develop' | 'compose' }) {
   const { t } = useLocalization('interface');
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: layer.id });
   const [editing, setEditing] = React.useState(false);
   const content = isContentLayer(layer);
   const name = layerDisplayName(layer, t);
+  // MM221: the other mode's layers stay listed (the stack order is always visible) but greyed.
+  const foreign = content ? mode === 'develop' : mode === 'compose';
   const mutate = usePhotoStore.getState().mutate;
 
   return (
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={cn('space-y-2 rounded-md border px-2 py-2', selected ? 'border-primary bg-primary/10' : 'border-edge bg-surface-2', isDragging && 'opacity-60')}
+      className={cn('space-y-2 rounded-md border px-2 py-2', selected ? 'border-primary bg-primary/10' : 'border-edge bg-surface-2', isDragging && 'opacity-60', foreign && !selected && 'opacity-55')}
       data-testid={`layer-row-${layer.id}`}
+      data-kind={content ? layer.kind : 'adjustment'}
       data-reveal={`photo:layer.${layer.id}`}
     >
       <div className="flex items-center gap-1.5">
@@ -106,6 +109,10 @@ function Row({ layer, selected, onSelect, onOpenPanel }: { layer: PhotoLayer; se
         >
           {layer.enabled ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
         </button>
+        <span className="text-muted-foreground" title={content ? t('photo.compose.kindText') : t('photo.compose.kindAdjustment')}>
+          {content ? <Type className="size-3.5" aria-hidden="true" /> : <SlidersHorizontal className="size-3.5" aria-hidden="true" />}
+          <span className="sr-only">{content ? t('photo.compose.kindText') : t('photo.compose.kindAdjustment')}</span>
+        </span>
         {editing ? (
           <input
             autoFocus
@@ -130,7 +137,7 @@ function Row({ layer, selected, onSelect, onOpenPanel }: { layer: PhotoLayer; se
             aria-label={t('photo.layers.selectLayer', { name })}
             onClick={() => {
               onSelect();
-              const panel = content ? 'text' : panelForLayer(layer.type);
+              const panel = content ? (mode === 'compose' ? 'text' : null) : mode === 'develop' ? panelForLayer(layer.type) : null;
               if (panel) onOpenPanel(panel);
             }}
             onDoubleClick={() => setEditing(true)}
@@ -187,7 +194,7 @@ function Row({ layer, selected, onSelect, onOpenPanel }: { layer: PhotoLayer; se
   );
 }
 
-export function LayersPanel({ onOpenPanel }: { onOpenPanel: (p: PanelId) => void }) {
+export function LayersPanel({ onOpenPanel, mode = 'develop' }: { onOpenPanel: (p: PanelId) => void; mode?: 'develop' | 'compose' }) {
   const { t } = useLocalization('interface');
   const layers = usePhotoStore((s) => s.doc?.layers ?? []);
   const selection = usePhotoStore((s) => s.selection);
@@ -246,7 +253,7 @@ export function LayersPanel({ onOpenPanel }: { onOpenPanel: (p: PanelId) => void
                   }
                 />
               ) : (
-                <Row key={it.layer.id} layer={it.layer} selected={selection === it.layer.id} onSelect={() => usePhotoStore.getState().setSelection(it.layer.id)} onOpenPanel={onOpenPanel} />
+                <Row key={it.layer.id} layer={it.layer} selected={selection === it.layer.id} onSelect={() => usePhotoStore.getState().setSelection(it.layer.id)} onOpenPanel={onOpenPanel} mode={mode} />
               ),
             )}
           </ul>

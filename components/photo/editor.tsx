@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Redo2, Undo2 } from 'lucide-react';
+import { Move, Redo2, Type, Undo2 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { toast } from 'sonner';
 
@@ -36,7 +36,14 @@ import {
   type PhotoProjectSummary,
 } from '@/lib/photo/projectsApi';
 import { keepMine, loadTheirs, saveDoc } from '@/lib/photo/saveFlow';
-import { newPhotoDoc } from '@/lib/photo/photoTypes';
+import { contentLayers, isContentLayer, newPhotoDoc, type TextParams } from '@/lib/photo/photoTypes';
+import { addTextLayer, reshapeStale, staleTextLayers } from '@/lib/photo/contentOps';
+import { geometryOutputSize } from '@/lib/photo/colorMath';
+import { textEditedProps } from '@/lib/photo/analytics';
+import { ensureFaces, loadTextEngines, shapeLayerParams } from '@/lib/photo/text/browserText';
+import { ComposeProvider, type ComposeContextValue } from './compose/compose-context';
+import { ComposeOverlay } from './compose/compose-overlay';
+import { TextPanel } from './compose/text-panel';
 import { usePhotoStore } from '@/lib/photo/photoStore';
 import { getBaseURL } from '@/lib/utils';
 import { cn } from '@/lib/utils';
@@ -46,7 +53,7 @@ import { currentBaseRef } from '@/lib/photo/healOps';
 import { onCompareUsed, onPresetApplied, onShortcutsOpened } from '@/lib/photo/seams';
 import { takeHandoff } from '@/lib/photo/handoff';
 import { resolvePhotoToolSlug, setPhotoTier, setPhotoToolSlug, photoTierProp } from '@/lib/photo/analytics';
-import { resolveProjectsGate } from '@/lib/photo/gating';
+import { resolveContentGate, resolveProjectsGate } from '@/lib/photo/gating';
 import { EVENTS } from '@/lib/analytics/events';
 import type { TiersResponse } from '@/lib/auth/accountApi';
 import { usePhotoAnalytics } from './use-photo-analytics';
@@ -183,6 +190,10 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const [serverId, setServerId] = React.useState<string | null>(null);
   const [isLocal, setIsLocal] = React.useState(false);
   const [panel, setPanel] = React.useState<PanelId | 'layers'>('basic');
+  /** MM221: Develop (adjustments) or Compose (text layers); UI state only, `?mode=compose` deep link. */
+  const [mode, setModeState] = React.useState<'develop' | 'compose'>('develop');
+  const [fontsLoading, setFontsLoading] = React.useState(false);
+  const [contentGated, setContentGated] = React.useState(false);
   const [openError, setOpenError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(route.kind !== 'new' && route.kind !== 'invalid');
   const [localProject, setLocalProject] = React.useState<LocalProject | null>(null);
@@ -290,6 +301,124 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       pa.track(EVENTS.PHOTO_EXPORT_GATED, { reason: 'projects', tier: tierName, upgrade_path: projectsCta });
     },
     [pa, tierName, projectsCta],
+  );
+
+  // ---- MM221: Compose mode ------------------------------------------------
+  const outSize = React.useMemo(() => (source && doc ? geometryOutputSize(doc.geometry, source.width, source.height) : { width: 1, height: 1 }), [source, doc]);
+  const outAspect = outSize.width / Math.max(1, outSize.height);
+  const contentCount = doc ? contentLayers(doc.layers).length : 0;
+  const contentGate = React.useMemo(() => resolveContentGate(tierName, contentCount, tiers), [tierName, contentCount, tiers]);
+  const setMode = React.useCallback(
+    (m: 'develop' | 'compose', report = true) => {
+      setModeState((cur) => {
+        if (cur === m) return cur;
+        if (report) pa.track(EVENTS.PHOTO_MODE_CHANGED, { mode: m });
+        return m;
+      });
+      useToolStore.getState().setTool('none');
+      if (m === 'compose') {
+        setPanel('text');
+        setFontsLoading(true);
+        void loadTextEngines()
+          .catch(() => undefined)
+          .finally(() => setFontsLoading(false));
+      } else setPanel((p) => (p === 'text' ? 'basic' : p));
+    },
+    [pa],
+  );
+  // ?mode=compose deep link (the ?panel= pattern): applied once on mount.
+  React.useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('mode') === 'compose') setMode('compose', false);
+  }, [setMode]);
+  // Keep the URL's ?mode in step with the switch (replaceState: no history entry, no reload).
+  React.useEffect(() => {
+    const url = new URL(window.location.href);
+    const want = mode === 'compose' ? 'compose' : null;
+    if (url.searchParams.get('mode') === want) return;
+    if (want) url.searchParams.set('mode', want);
+    else url.searchParams.delete('mode');
+    window.history.replaceState(window.history.state, '', url.toString());
+  }, [mode]);
+
+  /** Re-shape stale text layers with what is loaded; fetch missing faces, then try again (no undo step). */
+  const refreshText = React.useCallback(() => {
+    const st = usePhotoStore.getState();
+    if (!st.doc || !source) return;
+    const out = geometryOutputSize(st.doc.geometry, source.width, source.height);
+    const aspect = out.width / Math.max(1, out.height);
+    if (staleTextLayers(st.doc, aspect).length === 0) return;
+    void loadTextEngines()
+      .then(async () => {
+        for (let round = 0; round < 3; round += 1) {
+          const cur = usePhotoStore.getState().doc;
+          if (!cur) return;
+          const r = reshapeStale(cur, aspect, shapeLayerParams);
+          if (r.doc !== cur) usePhotoStore.getState().amend(() => r.doc);
+          if (r.stale === 0 || r.missing.length === 0) return;
+          setFontsLoading(true);
+          const ok = await ensureFaces(r.missing);
+          setFontsLoading(false);
+          if (!ok) return;
+        }
+      })
+      .catch(() => setFontsLoading(false));
+  }, [source]);
+  // A doc arriving with text (a project, a draft, Medi's add_text, a crop changing the aspect) is re-shaped once loaded.
+  React.useEffect(() => {
+    if (doc && contentCount > 0) refreshText();
+  }, [doc, contentCount, outAspect, refreshText]);
+
+  const textEditedAt = React.useRef(new Map<string, number>());
+  const onTextEdited = React.useCallback(
+    (layerId: string, params: TextParams) => {
+      const now = Date.now();
+      const last = textEditedAt.current.get(layerId) ?? 0;
+      if (now - last < 10_000) return;
+      textEditedAt.current.set(layerId, now);
+      pa.track(EVENTS.PHOTO_TEXT_EDITED, textEditedProps(params));
+    },
+    [pa],
+  );
+
+  const contentCta = contentGate.allowed ? 'none' : contentGate.cta;
+  const addText = React.useCallback(
+    (at: { x: number; y: number } | null): boolean => {
+      const st = usePhotoStore.getState();
+      if (!st.doc) return false;
+      const used = contentLayers(st.doc.layers).length;
+      const gate = resolveContentGate(tierName, used, tiers);
+      if (!gate.allowed) {
+        setContentGated(true);
+        pa.track(EVENTS.PHOTO_CONTENT_GATED, { kind: 'text', limit: gate.limit ?? used, tier: tierName });
+        return false;
+      }
+      setContentGated(false);
+      const box = at ? { x: at.x, y: at.y } : {};
+      const r = addTextLayer(st.doc, { params: { text: t('photo.compose.defaultText') }, box }, outAspect, shapeLayerParams);
+      st.mutate('Add text', () => r.doc, r.id);
+      pa.track(EVENTS.PHOTO_CONTENT_LAYER_ADDED, { kind: 'text' });
+      useToolStore.getState().setComposeTool('move');
+      setPanel('text');
+      refreshText();
+      return true;
+    },
+    [tierName, tiers, pa, t, outAspect, refreshText],
+  );
+
+  const composeValue = React.useMemo<ComposeContextValue>(
+    () => ({
+      outW: outSize.width,
+      outH: outSize.height,
+      shape: shapeLayerParams,
+      fontsLoading,
+      refresh: refreshText,
+      addText,
+      contentLimit: contentGate.limit,
+      gated: contentGated,
+      upgrade: contentGated ? <PhotoUpgradeCta cta={contentCta} placement="aperture_text" ctaId={`aperture_text_${contentCta}`} tier={tierName} track={pa} /> : null,
+      onTextEdited,
+    }),
+    [outSize.width, outSize.height, fontsLoading, refreshText, addText, contentGate.limit, contentGated, contentCta, tierName, pa, onTextEdited],
   );
 
   // ---- opening ------------------------------------------------------------
@@ -639,8 +768,30 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   }, [isLocal, doc, name]);
 
   const save = React.useCallback(async () => {
-    const s = usePhotoStore.getState();
+    let s = usePhotoStore.getState();
     if (!s.doc || !serverId || s.serverRevision === null) return false;
+    // MM221: never save outlines that do not match their text (design §6.4): re-shape first.
+    if (source && s.doc.layers.some(isContentLayer)) {
+      const out = geometryOutputSize(s.doc.geometry, source.width, source.height);
+      const aspect = out.width / Math.max(1, out.height);
+      if (staleTextLayers(s.doc, aspect).length > 0) {
+        try {
+          await loadTextEngines();
+          let r = reshapeStale(s.doc, aspect, shapeLayerParams);
+          if (r.missing.length && (await ensureFaces(r.missing))) r = reshapeStale(r.doc, aspect, shapeLayerParams);
+          if (r.doc !== s.doc) usePhotoStore.getState().amend(() => r.doc);
+          if (r.stale > 0) {
+            setSaveState('error');
+            return false;
+          }
+        } catch {
+          setSaveState('error');
+          return false;
+        }
+        s = usePhotoStore.getState();
+        if (!s.doc || s.serverRevision === null) return false;
+      }
+    }
     setSaveState('saving');
     const out = await saveDoc(serverId, s.serverRevision, s.name, s.doc);
     if (out.ok) {
@@ -654,9 +805,17 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
     if (out.kind === 'conflict') {
       setConflict(out.serverRevision);
       setSaveState('error');
-    } else setSaveState('error');
+    } else {
+      setSaveState('error');
+      // MM221: the server's plan cap (403 photo_content_limit): show the limit line in Compose.
+      if (out.error?.code === 'photo_content_limit') {
+        setContentGated(true);
+        const limit = typeof out.error.body?.limit === 'number' ? out.error.body.limit : contentLayers(s.doc.layers).length;
+        pa.track(EVENTS.PHOTO_CONTENT_GATED, { kind: 'text', limit, tier: tierName });
+      }
+    }
     return false;
-  }, [serverId, pa]);
+  }, [serverId, pa, source, tierName]);
 
   React.useEffect(() => {
     if (!serverId || !dirty) return;
@@ -800,8 +959,12 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const [seenSel, setSeenSel] = React.useState<string | null>(null);
   if (selection !== seenSel) {
     setSeenSel(selection);
-    const p = selKind === 'text' ? 'text' : selType ? panelForLayer(selType) : null;
-    if (p) setPanel(p);
+    if (selKind === 'text') {
+      if (mode === 'compose') setPanel('text');
+    } else {
+      const p = selType ? panelForLayer(selType) : null;
+      if (p && mode === 'develop') setPanel(p);
+    }
   }
 
   const onPick = (rgb: { r: number; g: number; b: number }, shift = false) => {
@@ -1002,12 +1165,16 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       case 'history':
         return <HistoryPanel />;
       case 'layers':
-        return <LayersPanel onOpenPanel={openPanel} />;
+        return <LayersPanel onOpenPanel={openPanel} mode={mode} />;
+      case 'text':
+        return <TextPanel />;
     }
   })();
+  const tabs: (PanelId | 'layers')[] = mode === 'compose' ? ['text', 'layers'] : [...PANELS, 'layers'];
 
   return (
     <PhotoSessionProvider value={session}>
+    <ComposeProvider value={composeValue}>
     <div className="flex h-dvh flex-col bg-background text-foreground" data-testid="photo-editor" data-section="editor">
       <header className="flex flex-wrap items-center gap-2 border-b border-edge px-3 py-2" data-section="editor-toolbar">
         <Link href={localized('/')} aria-label={t('photo.backHome', { brand: PHOTO_BRAND })} className="shrink-0">
@@ -1024,6 +1191,27 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
           onChange={(e) => usePhotoStore.getState().rename(e.target.value)}
           className="min-w-0 flex-1 rounded border border-transparent bg-transparent px-2 py-1 text-sm hover:border-edge focus:border-primary"
         />
+        <div role="radiogroup" aria-label={t('photo.compose.modeLabel')} className="flex shrink-0 rounded-md border border-edge p-0.5" data-testid="photo-mode-switch">
+          {(['develop', 'compose'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={mode === m}
+              data-testid={`photo-mode-${m}`}
+              onClick={() => setMode(m)}
+              className={cn('rounded px-2.5 py-1 text-xs transition-colors', mode === m ? 'bg-primary/15 text-foreground' : 'text-muted-foreground hover:text-foreground')}
+            >
+              {t(`photo.compose.mode.${m}`)}
+            </button>
+          ))}
+        </div>
+        {mode === 'compose' ? (
+          <div role="toolbar" aria-label={t('photo.compose.toolsLabel')} className="flex shrink-0 gap-0.5" data-testid="compose-tools">
+            <ComposeToolButton tool="move" label={t('photo.compose.tool.move')} icon={<Move className="size-4" aria-hidden="true" />} />
+            <ComposeToolButton tool="text" label={t('photo.compose.tool.text')} icon={<Type className="size-4" aria-hidden="true" />} />
+          </div>
+        ) : null}
         {reduced ? (
           <span className="rounded border border-edge px-2 py-0.5 text-xs text-muted-foreground" data-testid="reduced-chip" title={t('photo.bar.bigPhotoNote')}>
             {t('photo.bar.reducedPreview')}
@@ -1108,9 +1296,11 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
             maskView={maskView}
             viewLayerId={maskLayerId ?? selection}
             fetchMaskBlob={fetchMaskBlob}
-            toolActive={tool !== 'none' && tool !== 'eyedropper'}
-            ignoreCrop={tool === 'crop'}
-            overlay={({ view, iw, ih, wrap }) => <ToolOverlay view={view} iw={iw} ih={ih} wrap={wrap} source={{ width: source.width, height: source.height }} />}
+            toolActive={mode === 'develop' && tool !== 'none' && tool !== 'eyedropper'}
+            ignoreCrop={mode === 'develop' && tool === 'crop'}
+            overlay={({ view, iw, ih, wrap }) =>
+              mode === 'compose' ? <ComposeOverlay view={view} iw={iw} ih={ih} wrap={wrap} /> : <ToolOverlay view={view} iw={iw} ih={ih} wrap={wrap} source={{ width: source.width, height: source.height }} />
+            }
           />
           <div className="pointer-events-none absolute bottom-2 start-2 w-48 opacity-90" dir="ltr">
             <HistogramPlot histogram={histogram} className="h-14 w-full" />
@@ -1126,7 +1316,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
             <button type="button" className="shrink-0 px-2 text-xs md:hidden" aria-expanded={sheetOpen} onClick={() => setSheetOpen((o) => !o)}>
               {sheetOpen ? '▾' : '▴'}
             </button>
-            {[...PANELS, 'layers' as const].map((p) => (
+            {tabs.map((p) => (
               <button
                 key={p}
                 type="button"
@@ -1193,6 +1383,17 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       />
       <ReplaceLocalDialog open={!!pendingFile} onCancel={() => setPendingFile(null)} onConfirm={() => { const f = pendingFile; setPendingFile(null); if (f) void openFile(f, true); }} />
     </div>
+    </ComposeProvider>
     </PhotoSessionProvider>
+  );
+}
+
+/** One of Compose mode's two canvas tools (Move, Text). */
+function ComposeToolButton({ tool, label, icon }: { tool: 'move' | 'text'; label: string; icon: React.ReactNode }) {
+  const active = useToolStore((s) => s.composeTool) === tool;
+  return (
+    <Button size="icon" variant={active ? 'secondary' : 'ghost'} aria-pressed={active} aria-label={label} title={label} data-testid={`compose-tool-${tool}`} onClick={() => useToolStore.getState().setComposeTool(tool)}>
+      {icon}
+    </Button>
   );
 }

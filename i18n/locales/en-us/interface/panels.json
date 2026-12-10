@@ -1547,7 +1547,8 @@
       "redEye": "Red-eye",
       "detail": "Detail",
       "presets": "Presets",
-      "history": "History"
+      "history": "History",
+      "text": "Text"
     },
     "slider": {
       "reset": "Reset",
@@ -1721,7 +1722,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminosity",
-        "color": "Color"
+        "color": "Color",
+        "multiply": "Multiply",
+        "screen": "Screen",
+        "overlay": "Overlay"
       },
       "duplicate": "Duplicate",
       "delete": "Delete",
@@ -2086,7 +2090,27 @@
         "maskGesture": "Mask setting",
         "geometryGesture": "Geometry setting",
         "layerGesture": "Layer setting",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Add text",
+        "editText": "Edit text",
+        "moveText": "Move text",
+        "resizeText": "Resize text",
+        "rotateText": "Rotate text",
+        "lockText": "Lock text",
+        "unlockText": "Unlock text",
+        "alignText": "Align text",
+        "textColor": "Text color",
+        "background": "Background box",
+        "bold": "Bold",
+        "font": "Font",
+        "fontSize": "Font size",
+        "letterSpacing": "Letter spacing",
+        "lineHeight": "Line spacing",
+        "outline": "Outline",
+        "shadow": "Shadow",
+        "uppercase": "All caps",
+        "wrap": "Wrap",
+        "textGesture": "Text setting"
       }
     },
     "shortcuts": {
@@ -2156,6 +2180,102 @@
       "sizes": {
         "premium": "Exports above {{mp}} MP are included with Premium.",
         "pro": "Exports above {{mp}} MP are included with Pro."
+      }
+    },
+    "compose": {
+      "modeLabel": "Editing mode",
+      "mode": {
+        "develop": "Develop",
+        "compose": "Compose"
+      },
+      "toolsLabel": "Compose tools",
+      "tool": {
+        "move": "Move and transform",
+        "text": "Text: click the photo to place text"
+      },
+      "addText": "Add text",
+      "defaultText": "Your text",
+      "placeholder": "Type your text",
+      "noSelection": "Select a text layer on the photo or in Layers, or add one.",
+      "loadingFonts": "Loading fonts…",
+      "limit": "Text layers: {{used}} of {{limit}}",
+      "limitReached_one": "Your plan allows {{count}} text layer per photo.",
+      "limitReached_other": "Your plan allows {{count}} text layers per photo.",
+      "text": "Text",
+      "font": "Font",
+      "bold": "Bold",
+      "uppercase": "All caps",
+      "size": "Size",
+      "lineHeight": "Line spacing",
+      "letterSpacing": "Letter spacing",
+      "align": "Align",
+      "alignOption": {
+        "left": "Left",
+        "center": "Center",
+        "right": "Right"
+      },
+      "vAlign": "Vertical",
+      "vAlignOption": {
+        "top": "Top",
+        "middle": "Middle",
+        "bottom": "Bottom"
+      },
+      "wrap": "Wrap",
+      "wrapOption": {
+        "box": "In the box",
+        "none": "No wrap"
+      },
+      "style": "Style",
+      "fill": "Color",
+      "opacity": "Opacity",
+      "outline": "Outline",
+      "outlineColor": "Outline color",
+      "outlineWidth": "Outline width",
+      "shadow": "Shadow",
+      "shadowColor": "Shadow color",
+      "shadowX": "Shadow across",
+      "shadowY": "Shadow down",
+      "shadowBlur": "Shadow softness",
+      "background": "Background box",
+      "backgroundColor": "Box color",
+      "padding": "Padding",
+      "radius": "Corner rounding",
+      "backgroundMode": "Box shape",
+      "backgroundModeOption": {
+        "block": "One box",
+        "line": "Per line"
+      },
+      "box": "Position",
+      "rotate": "Rotation",
+      "boxWidth": "Box width",
+      "lock": "Lock on the photo",
+      "unlock": "Unlock",
+      "scaleHandle": "Resize",
+      "rotateHandle": "Rotate",
+      "kindText": "Text layer",
+      "kindAdjustment": "Adjustment layer",
+      "layerText": "Text",
+      "layerNamed": "Text: {{text}}",
+      "batchNote": "Text layers are applied as they are: every photo gets the same fonts and line breaks.",
+      "param": {
+        "text": "Text",
+        "family": "Font",
+        "weight": "Weight",
+        "size": "Size",
+        "lineHeight": "Line spacing",
+        "letterSpacing": "Letter spacing",
+        "align": "Align",
+        "vAlign": "Vertical align",
+        "wrap": "Wrap",
+        "fill": "Color",
+        "outline": "Outline",
+        "shadow": "Shadow",
+        "background": "Background box",
+        "uppercase": "All caps",
+        "box": "Position",
+        "opacity": "Opacity",
+        "blend": "Blend",
+        "enabled": "Visible"
       }
     }
   },
