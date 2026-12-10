@@ -255,3 +255,14 @@ describe('MM153: the reviews marquee slot', () => {
     expect(renderToStaticMarkup(<PricingView data={tiersFixture()} />)).not.toContain('reviews-slot');
   });
 });
+
+describe('MM176: the FAQ anchor', () => {
+  it('the questions section is #faq, with a scroll margin that clears the sticky header', () => {
+    const html = renderToStaticMarkup(<PricingView data={tiersFixture()} />);
+    const section = /<section[^>]*data-section="pricing-faq"[^>]*>/.exec(html)?.[0] ?? '';
+    expect(section).toContain('id="faq"');
+    // The header is h-14 (56px) / md:h-16 (64px); scroll-mt-24 is 96px.
+    expect(section).toMatch(/\bscroll-mt-24\b/);
+    expect(html.match(/id="faq"/g)).toHaveLength(1);
+  });
+});

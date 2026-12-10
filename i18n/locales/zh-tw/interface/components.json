@@ -731,6 +731,7 @@
   "status": {
     "title": "服務狀態",
     "intro": "Media Manipulator 服務的即時狀態。每 10 秒更新一次。",
+    "noScript": "此頁面會從你的瀏覽器檢查服務狀態，因此需要 JavaScript。請啟用 JavaScript 以查看即時狀態。",
     "operational": "正常運作",
     "degraded": "效能下降",
     "down": "停止服務",

@@ -124,6 +124,7 @@
     "operatedBy": "Оператор: CreaTV Ltd. · Колорадо, США",
     "changelog": "Список изменений",
     "status": "Статус",
+    "faq": "Частые вопросы",
     "licenses": "Лицензии открытого ПО",
     "deleteAccount": "Удалить аккаунт",
     "jobsCompleted": "{{value}} jobs completed"

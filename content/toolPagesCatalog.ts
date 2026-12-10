@@ -1732,7 +1732,7 @@ export const CATALOG_TOOL_PAGES: ToolPageContent[] = [
         'Upload an audio file and pick an output: plain text for a document, VTT or SRT for captions, JSON for timestamps. Whisper runs on our GPU server; nothing goes to a third-party AI.',
     },
     intro:
-      'Interviews, lectures, voice memos and meeting recordings are far more useful as text: searchable, quotable, translatable. Media Manipulator transcribes audio with a Whisper model on a GPU server we operate, so your recording never leaves our infrastructure, and returns plain text, VTT or SRT captions, or a JSON transcript with word timestamps.',
+      'Interviews, lectures, voice memos and meeting recordings are far more useful as text: searchable, quotable, translatable. Media Manipulator transcribes audio with a Whisper model on a GPU server we operate, so your recording never leaves our infrastructure, and returns plain text, VTT or SRT captions, or a JSON transcript with a start and an end time for each segment.',
     whatItDoes: [
       'Transcribes MP3, WAV, M4A, OGG, FLAC and other audio with Whisper.',
       'Outputs plain text, VTT, SRT or JSON with timestamps.',
@@ -1771,7 +1771,7 @@ export const CATALOG_TOOL_PAGES: ToolPageContent[] = [
       { question: 'Which languages are supported?', answer: 'Whisper handles dozens of languages and detects the language automatically.' },
       { question: 'How accurate is it?', answer: 'Very good on clear speech. Background noise, crosstalk and heavy accents lower accuracy; denoise first if you can.' },
       { question: 'Is my recording sent to OpenAI?', answer: 'No. The model runs on our own GPU server.' },
-      { question: 'Can I get speaker labels?', answer: 'Not yet. The JSON output has word-level timestamps you can segment by.' },
+      { question: 'Can I get speaker labels?', answer: 'Not yet. Each segment in the JSON output has a start and an end time.' },
       { question: 'Does this count against my allowance?', answer: 'Yes, as one AI job on the AI allowance, which is separate from the everyday one. Failed jobs are not counted.' },
     ],
     related: [

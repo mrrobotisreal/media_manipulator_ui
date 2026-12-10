@@ -55,6 +55,7 @@ import {
 } from './quotaBus';
 import type { InterstitialDetail } from '@/components/account/upgrade-interstitial';
 import { claimInterstitial, limitKeyOf } from './interstitialGate';
+import { AUTH_LINK_SOURCE, readAuthParam, withoutAuthParam, type AuthLinkIntent } from './authParam';
 import { formatResetsIn } from './formatLimits';
 import { observedFor, withObservation, type ObservedQuota } from './observedQuota';
 import { useLocalization } from '@/i18n/useLocalization';
@@ -185,11 +186,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [prompt, setPrompt] = useState<AuthPromptState>(CLOSED_PROMPT);
   const [interstitial, setInterstitial] = useState<InterstitialDetail | null>(null);
   const syncedUidRef = useRef<string | null>(null);
+  // MM176: the `?auth=` intent; undefined until read, null once handled (or absent).
+  const authLinkRef = useRef<AuthLinkIntent | null | undefined>(undefined);
 
   useEffect(() => {
+    // MM176: `?auth=signin|signup` (the /login redirect's target), read once on mount and acted
+    // on at the first identity answer: a signed-out visitor gets the window, a signed-in one
+    // nothing. The parameter leaves the address bar in both cases. A ref, so a remount (Strict
+    // Mode) neither reads it twice nor acts on it twice.
+    if (authLinkRef.current === undefined) authLinkRef.current = readAuthParam(window.location.search);
     const unsubscribe = onAuthStateChange((next) => {
       setUser(next);
       setIdentityResolved(true);
+      const intent = authLinkRef.current;
+      if (intent) {
+        authLinkRef.current = null;
+        // null state, as account-dashboard does: Next syncs a foreign replaceState into the router.
+        window.history.replaceState(null, '', withoutAuthParam(window.location));
+        if (!next) setPrompt({ open: true, intent, source: AUTH_LINK_SOURCE });
+      }
       // The allowance belongs to a different subject now; drop what we cached
       // for the previous one so the meter never shows a stale number.
       if (next?.uid !== syncedUidRef.current) {

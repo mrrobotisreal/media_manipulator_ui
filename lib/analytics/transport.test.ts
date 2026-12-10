@@ -28,6 +28,15 @@ function event(name: string, context?: WireContext): QueuedEvent {
   };
 }
 
+/** navigator.webdriver as an automated browser reports it (jsdom does not define it). */
+function setWebdriver(value: boolean): void {
+  Object.defineProperty(window.navigator, 'webdriver', { configurable: true, get: () => value });
+}
+
+function clearWebdriver(): void {
+  delete (window.navigator as { webdriver?: boolean }).webdriver;
+}
+
 /** The context the server resolves for event i: batch default, then the event's own. */
 function resolved(envelope: ReturnType<typeof buildEnvelope>, i: number): WireContext {
   return { ...(envelope.context ?? {}), ...((envelope.events[i].context as WireContext) ?? {}) };
@@ -47,6 +56,37 @@ describe('buildEnvelope', () => {
     expect(buildEnvelope(CONFIG, [event('page_view')]).self_excluded).toBe(true);
     window.localStorage.removeItem('mm.a.optout');
     expect(buildEnvelope(CONFIG, [event('page_view')]).self_excluded).toBeUndefined();
+  });
+
+  // MM205: an automated browser (navigator.webdriver) marks the batch so the server
+  // stores it is_bot; a person's browser never sends the field. jsdom has no
+  // navigator.webdriver, which is also what an old browser looks like.
+  it('sends automated only while navigator.webdriver is true', () => {
+    expect(buildEnvelope(CONFIG, [event('page_view')])).not.toHaveProperty('automated');
+    try {
+      setWebdriver(false);
+      expect(buildEnvelope(CONFIG, [event('page_view')])).not.toHaveProperty('automated');
+      setWebdriver(true);
+      expect(buildEnvelope(CONFIG, [event('page_view')]).automated).toBe(true);
+    } finally {
+      clearWebdriver();
+    }
+    expect(buildEnvelope(CONFIG, [event('page_view')])).not.toHaveProperty('automated');
+  });
+
+  it('never sends automated as an event property', () => {
+    try {
+      setWebdriver(true);
+      const envelope = buildEnvelope(CONFIG, [event('page_view', buildEventContext({}))]);
+      expect(envelope.automated).toBe(true);
+      for (const e of envelope.events) {
+        expect(e).not.toHaveProperty('automated');
+        expect(e.properties ?? {}).not.toHaveProperty('automated');
+      }
+      expect(envelope.context).not.toHaveProperty('automated');
+    } finally {
+      clearWebdriver();
+    }
   });
 
   it('always sends a batch context with device and referrer fields', () => {

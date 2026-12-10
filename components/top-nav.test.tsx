@@ -103,3 +103,19 @@ describe('MM88 nav controls: 44 px hit areas', () => {
     expect(bar.className).toMatch(/(?:^|\s)items-center(?:\s|$)/);
   });
 });
+
+describe('MM176: FAQ in the mobile menu', () => {
+  it('is in the sheet (pricing page’s questions), never in the desktop row', async () => {
+    const { fireEvent, within } = await import('@testing-library/react');
+    renderNav();
+    // The desktop row is unchanged: no FAQ link until the sheet opens.
+    expect(screen.queryByRole('link', { name: 'FAQ' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const sheet = await screen.findByRole('dialog');
+    const faq = within(sheet).getByRole('link', { name: 'FAQ' });
+    expect(faq.getAttribute('href')).toBe('/pricing#faq');
+    // Right after Contact, before the legal pages.
+    const contact = within(sheet).getByRole('link', { name: 'Contact' });
+    expect(contact.nextElementSibling).toBe(faq);
+  });
+});

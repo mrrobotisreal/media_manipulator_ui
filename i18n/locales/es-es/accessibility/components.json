@@ -38,7 +38,8 @@
     "gaugeUnlimited": "{{label}} ∞: sin límite diario de trabajos estándar",
     "aiGauge": "{{label}} {{used}} / {{limit}} trabajos de IA usados hoy",
     "openUpgrade": "Descubre cómo conseguir un límite diario más alto",
-    "openAccount": "Abrir tu cuenta"
+    "openAccount": "Abrir tu cuenta",
+    "loading": "Cargando tu límite diario"
   },
   "accountMenu": {
     "open": "Menú de la cuenta"

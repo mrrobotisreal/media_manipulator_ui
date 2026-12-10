@@ -734,6 +734,7 @@
   "status": {
     "title": "Dienststatus",
     "intro": "Aktueller Status des Dienstes Media Manipulator. Aktualisiert sich alle 10 Sekunden.",
+    "noScript": "Diese Seite prüft den Dienst von Ihrem Browser aus und braucht dafür JavaScript. Aktivieren Sie JavaScript, um den aktuellen Status zu sehen.",
     "operational": "In Betrieb",
     "degraded": "Eingeschränkt",
     "down": "Nicht erreichbar",

@@ -6454,7 +6454,7 @@ const deToolPages = {
       metaDescription: 'Kostenlose Online-Audiotranskription. Wandeln Sie MP3-, WAV-, M4A-, OGG- oder FLAC-Aufnahmen in Klartext, VTT- oder SRT-Untertitel oder JSON mit Zeitstempeln um. Läuft auf unserer eigenen GPU, ohne Drittanbieter-KI.',
       ogTitle: 'Audio online in Text transkribieren',
       ogDescription: 'Aufnahmen, Interviews und Sprachmemos zu Text. Kostenlos, ohne Anmeldung.',
-      intro: 'Interviews, Vorlesungen, Sprachmemos und Meeting-Aufzeichnungen sind als Text weit nützlicher: durchsuchbar, zitierbar, übersetzbar. Media Manipulator transkribiert Audio mit einem Whisper-Modell auf einem GPU-Server, den wir betreiben, sodass Ihre Aufnahme unsere Infrastruktur nie verlässt, und liefert Klartext, VTT- oder SRT-Untertitel oder ein JSON-Transkript mit Zeitstempeln pro Wort.',
+      intro: 'Interviews, Vorlesungen, Sprachmemos und Meeting-Aufzeichnungen sind als Text weit nützlicher: durchsuchbar, zitierbar, übersetzbar. Media Manipulator transkribiert Audio mit einem Whisper-Modell auf einem GPU-Server, den wir betreiben, sodass Ihre Aufnahme unsere Infrastruktur nie verlässt, und liefert Klartext, VTT- oder SRT-Untertitel oder ein JSON-Transkript mit Start- und Endzeit für jedes Segment.',
       whatItDoes: [
         'Transkribiert MP3, WAV, M4A, OGG, FLAC und anderes Audio mit Whisper.',
         'Gibt Klartext, VTT, SRT oder JSON mit Zeitstempeln aus.',
@@ -6527,7 +6527,7 @@ const deToolPages = {
         },
         {
           question: 'Kann ich Sprecherkennzeichnungen erhalten?',
-          answer: 'Noch nicht. Die JSON-Ausgabe hat Zeitstempel pro Wort, nach denen Sie segmentieren können.',
+          answer: 'Noch nicht. Jedes Segment in der JSON-Ausgabe hat eine Start- und eine Endzeit.',
         },
         {
           question: 'Zählt das gegen mein Kontingent?',

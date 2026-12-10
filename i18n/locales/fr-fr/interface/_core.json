@@ -118,6 +118,7 @@
     "operatedBy": "Exploité par CreaTV Ltd. · Colorado, États-Unis",
     "changelog": "Journal des modifications",
     "status": "État du service",
+    "faq": "Questions fréquentes",
     "licenses": "Licences open source",
     "deleteAccount": "Supprimer le compte",
     "jobsCompleted": "{{value}} jobs completed"

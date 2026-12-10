@@ -731,6 +731,7 @@
   "status": {
     "title": "Trạng thái dịch vụ",
     "intro": "Trạng thái trực tiếp của dịch vụ Media Manipulator. Cập nhật mỗi 10 giây.",
+    "noScript": "Trang này kiểm tra dịch vụ từ trình duyệt của bạn nên cần JavaScript. Hãy bật JavaScript để xem trạng thái trực tiếp.",
     "operational": "Hoạt động bình thường",
     "degraded": "Suy giảm",
     "down": "Ngừng hoạt động",
