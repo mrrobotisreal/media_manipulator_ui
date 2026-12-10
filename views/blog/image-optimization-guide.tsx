@@ -9,6 +9,7 @@ import RelatedLinks from '@/components/related-links';
 import TrackedCtaButton from '@/components/analytics/tracked-cta-button';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 
 interface ScenarioItem {
   title: string;
@@ -34,6 +35,7 @@ const RichListItem: React.FC<{ text: string }> = ({ text }) => (
 const ImageOptimizationGuide: React.FC<{ locale?: string }> = ({ locale }) => {
   const t = getServerT('interface', locale);
   const loc = locale ?? 'en-US';
+  const topicTools = ['compress-image', 'image-resizer'].flatMap((slug) => getLocalizedToolBySlug(slug, loc) ?? []);
 
   const jpgBullets = t('blogImageOptimization.sections.differences.jpg.bullets', { returnObjects: true }) as string[];
   const pngBullets = t('blogImageOptimization.sections.differences.png.bullets', { returnObjects: true }) as string[];
@@ -322,6 +324,8 @@ const ImageOptimizationGuide: React.FC<{ locale?: string }> = ({ locale }) => {
               to: '/tools/remove-exif-metadata',
               description: relatedLinkItems[2].description,
             },
+            // MM186 (spec §8.4): the guide links the indexed tools for its topic, named as their pages are.
+            ...topicTools.map((tool) => ({ label: tool.name, to: `/tools/${tool.slug}`, description: tool.tagline })),
             {
               label: relatedLinkItems[3].label,
               to: '/tutorials/image/getting-started',

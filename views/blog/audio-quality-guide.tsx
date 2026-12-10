@@ -9,6 +9,7 @@ import RelatedLinks from '@/components/related-links';
 import TrackedCtaButton from '@/components/analytics/tracked-cta-button';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 
 const AudioQualityGuide: React.FC<{ locale?: string }> = ({ locale }) => {
   const t = getServerT('interface', locale);
@@ -31,6 +32,7 @@ const AudioQualityGuide: React.FC<{ locale?: string }> = ({ locale }) => {
   const takeawaysBullets = t('blogAudioQuality.conclusion.takeaways.bullets', { returnObjects: true }) as string[];
   const actionPlanSteps = t('blogAudioQuality.conclusion.actionPlan.steps', { returnObjects: true }) as string[];
   const relatedLinksItems = t('blogAudioQuality.relatedLinks.links', { returnObjects: true }) as Array<{ label: string; description: string }>;
+  const topicTools = ['extract-audio-from-video'].flatMap((slug) => getLocalizedToolBySlug(slug, locale ?? 'en-US') ?? []);
 
   return (
     <>
@@ -350,6 +352,8 @@ const AudioQualityGuide: React.FC<{ locale?: string }> = ({ locale }) => {
               to: '/tools/isolate-vocals-from-song',
               description: relatedLinksItems[2].description,
             },
+            // MM186 (spec §8.4): the guide links the indexed tool for its topic, named as its page is.
+            ...topicTools.map((tool) => ({ label: tool.name, to: `/tools/${tool.slug}`, description: tool.tagline })),
             {
               label: relatedLinksItems[3].label,
               to: '/tutorials/audio/getting-started',

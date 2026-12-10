@@ -1,7 +1,10 @@
 /**
- * MM186 decision 4 (growth spec §3.1 rule 1, §3.1 rule 9): every indexable page in
- * English and the reviewed locales has a title of 30 to 60 characters, a meta
- * description of 70 to 155, and exactly one H1 with text.
+ * MM186, one render pass over every indexable page in English and the reviewed locales:
+ * - decision 4 (growth spec §3.1 rules 1 and 9): a title of 30 to 60 characters, a meta
+ *   description of 70 to 155, and exactly one H1 with text;
+ * - decision 5 (spec §4.5): every HowTo step address points at an element on the page, and
+ *   every FAQ question in the page's FAQPage data is in the page's visible text;
+ * - decision 6 (spec §4.3): no followed link from the page to a page outside the listed set.
  *
  * "Indexable" is read from the sitemap, which `app/sitemap.registry.test.ts` proves
  * is exactly the set of indexable pages, so a page that becomes indexable is held to
@@ -19,7 +22,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 
 import sitemap from './sitemap';
-import { locales } from '@/i18n/locales';
+import { locales, stripLocalePrefix } from '@/i18n/locales';
+import { ALTERNATIVES_PREFIX } from '@/content/alternatives';
+import { getToolSlugFromHref, isReviewListedToolSlug } from '@/content/reviewAllowlist';
 import { tiersFixture } from '@/lib/billing/test-utils';
 
 vi.mock('@/lib/auth/loadTiers', () => ({ loadPublicTiers: async () => tiersFixture({ withPhoto: true }) }));
@@ -75,6 +80,32 @@ function resolve(url: string): { label: string; file: string; params: Record<str
   throw new Error(`no page module for ${url}`);
 }
 
+type Rendered = { label: string; title: string; description: string; html: string };
+
+/** Each address is rendered once; every check below reads the same result. */
+const cache = new Map<string, Promise<Rendered>>();
+function render(url: string): Promise<Rendered> {
+  let hit = cache.get(url);
+  if (!hit) {
+    hit = (async () => {
+      const { label, file, params } = resolve(url);
+      const mod = (await import(/* @vite-ignore */ file)) as PageModule;
+      const props = { params: Promise.resolve(params) };
+      const meta = (mod.generateMetadata ? await mod.generateMetadata(props) : mod.metadata) ?? {};
+      // Client islands that read through TanStack Query need a client; nothing is fetched on this pass.
+      // prerender waits for Suspense boundaries (lazy islands), as the build does.
+      const { prelude } = await prerender(<QueryClientProvider client={new QueryClient()}>{await mod.default(props)}</QueryClientProvider>);
+      const html = await new Response(prelude).text();
+      return { label, title: titleOf(meta), description: typeof meta.description === 'string' ? meta.description : '', html };
+    })();
+    cache.set(url, hit);
+  }
+  return hit;
+}
+
+const decode = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
+const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
+
 const titleOf = (m: Metadata): string => {
   const t = m.title;
   if (typeof t === 'string') return t;
@@ -113,21 +144,76 @@ describe('MM186 decision 4: titles, descriptions and H1s of every indexable page
     const urls = byLocale(prefix);
     expect(urls.length, prefix).toBeGreaterThanOrEqual(40);
     for (const url of urls) {
-      const { label, file, params } = resolve(url);
-      const mod = (await import(/* @vite-ignore */ file)) as PageModule;
-      const props = { params: Promise.resolve(params) };
-      const meta = (mod.generateMetadata ? await mod.generateMetadata(props) : mod.metadata) ?? {};
-      const title = titleOf(meta);
-      const description = typeof meta.description === 'string' ? meta.description : '';
+      const { label, title, description, html } = await render(url);
       if (chars(title) < TITLE_MIN || chars(title) > TITLE_MAX) problems.push(`${label}: title ${chars(title)} "${title}"`);
       if (chars(description) < DESC_MIN || chars(description) > DESC_MAX) problems.push(`${label}: description ${chars(description)} "${description}"`);
-      // Client islands that read through TanStack Query need a client; nothing is fetched on this pass.
-      // prerender waits for Suspense boundaries (lazy islands), as the build does.
-      const { prelude } = await prerender(<QueryClientProvider client={new QueryClient()}>{await mod.default(props)}</QueryClientProvider>);
-      const html = await new Response(prelude).text();
       const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
       if (h1s.length !== 1 || !h1s[0]) problems.push(`${label}: ${h1s.length} H1 (${JSON.stringify(h1s)})`);
     }
+    expect(problems, `\n${problems.join('\n')}`).toEqual([]);
+  });
+
+  const ldBlocks = (html: string): Array<Record<string, unknown>> =>
+    [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]) as Record<string, unknown>);
+
+  // Decision 5 (spec §4.5): HowTo step addresses resolve, and FAQ questions are visible.
+  it('every HowTo step address points at an element on its page', { timeout: 600_000 }, async () => {
+    const problems: string[] = [];
+    let steps = 0;
+    for (const url of addresses) {
+      const { label, html } = await render(url);
+      for (const block of ldBlocks(html).filter((b) => b['@type'] === 'HowTo')) {
+        for (const step of block.step as Array<{ url: string }>) {
+          steps += 1;
+          const [base, id] = step.url.split('#');
+          if (new URL(base).pathname !== new URL(url).pathname) problems.push(`${label}: step address ${step.url} is another page`);
+          if (!id || !html.includes(` id="${id}"`)) problems.push(`${label}: no element with id "${id}"`);
+        }
+      }
+    }
+    expect(steps).toBeGreaterThan(100);
+    expect(problems, `\n${problems.join('\n')}`).toEqual([]);
+  });
+
+  it('every question in FAQPage data is in the visible text of its page', { timeout: 600_000 }, async () => {
+    const problems: string[] = [];
+    let questions = 0;
+    for (const url of addresses) {
+      const { label, html } = await render(url);
+      const visible = norm(decode(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ')));
+      for (const block of ldBlocks(html).filter((b) => b['@type'] === 'FAQPage')) {
+        for (const q of block.mainEntity as Array<{ name: string }>) {
+          questions += 1;
+          if (!visible.includes(norm(q.name))) problems.push(`${label}: "${q.name}"`);
+        }
+      }
+    }
+    expect(questions).toBeGreaterThan(500);
+    expect(problems, `\n${problems.join('\n')}`).toEqual([]);
+  });
+
+  // Decision 6 (spec §4.3, audit check 11b): a followed link from an indexable page never points at
+  // a tool page outside the listed set, nor at a comparison page that is not yet indexable.
+  it('no followed link from an indexable page to a page outside the listed set', { timeout: 600_000 }, async () => {
+    const indexable = new Set(sitemap().map((e) => new URL(e.url).pathname));
+    const problems: string[] = [];
+    let toolLinks = 0;
+    for (const url of addresses) {
+      const { label, html } = await render(url);
+      for (const [, attrs] of html.matchAll(/<a\b([^>]*)>/g)) {
+        const href = decode(/\bhref="([^"]*)"/.exec(attrs)?.[1] ?? '');
+        if (!href.startsWith('/') || /\brel="[^"]*\bnofollow\b/.test(attrs)) continue;
+        const path = stripLocalePrefix(href.split(/[?#]/)[0] || '/');
+        const slug = getToolSlugFromHref(path);
+        if (slug !== null) {
+          toolLinks += 1;
+          if (!isReviewListedToolSlug(slug)) problems.push(`${label} → ${href}`);
+        } else if (path.startsWith(ALTERNATIVES_PREFIX) && !indexable.has(path)) {
+          problems.push(`${label} → ${href}`);
+        }
+      }
+    }
+    expect(toolLinks).toBeGreaterThan(200);
     expect(problems, `\n${problems.join('\n')}`).toEqual([]);
   });
 });

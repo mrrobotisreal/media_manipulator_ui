@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { EVENTS, useAnalytics } from '@/lib/analytics';
+import { toolLinkRel } from '@/content/reviewAllowlist';
 
 interface TrackedCtaButtonProps {
   /**
@@ -61,7 +62,10 @@ export function TrackedCtaButton({
         })
       }
     >
-      <Link href={href}>{children}</Link>
+      {/* MM186 (spec §4.3): nofollow on a tool page outside the listed set. */}
+      <Link href={href} rel={toolLinkRel(href)}>
+        {children}
+      </Link>
     </Button>
   );
 }
