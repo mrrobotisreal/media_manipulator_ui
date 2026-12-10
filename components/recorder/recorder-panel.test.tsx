@@ -133,7 +133,7 @@ describe('RecorderPanel (MM203)', () => {
     await press('recorder.stop');
     await waitFor(() => expect(screen.getByTestId('recorder-result')).toBeTruthy());
     expect(track).toHaveBeenCalledWith('recorder_completed', expect.objectContaining({ mode: 'camera', surface: 'tool_page', container: 'webm', stopped_by: 'user' }), { tool_slug: 'recorder' });
-    expect(document.querySelector('video[src="blob:rec"]')).toBeTruthy();
+    await waitFor(() => expect(document.querySelector('video[src="blob:rec"][controls]')).toBeTruthy());
     await press('recorder.result.send.trim');
     await waitFor(() => expect(nav.push).toHaveBeenCalledWith('/tools/video-trimmer?handoff=recorder'));
     // Another tool cannot take it; the trimmer takes it exactly once.

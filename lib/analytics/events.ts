@@ -1943,6 +1943,7 @@ export interface RecorderCompletedProps {
   container: 'webm' | 'mp4';
   stopped_by: RecorderStoppedByProp;
   finalize: RecorderFinalizeProp;
+}
 
 /** MM208: the app a connector grant belongs to (from its address, never its registered name). */
 export type ConnectorAppProp = 'claude' | 'chatgpt' | 'other';

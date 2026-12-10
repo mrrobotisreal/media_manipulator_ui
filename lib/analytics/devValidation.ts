@@ -906,6 +906,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       stopped_by: z.enum(['user', 'limit', 'source_ended', 'error', 'recovered']),
       finalize: z.enum(['remuxed', 'native', 'failed']),
     })
+    .strict(),
 
   connector_connected: z.object({ app: connectorApp, permissions_count: z.number().int().min(1).max(3) }).strict(),
   connector_revoked: z.object({ app: connectorApp, entry: z.literal('account') }).strict(),
