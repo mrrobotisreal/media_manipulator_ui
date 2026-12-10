@@ -51,7 +51,7 @@ const meter = (metric: 'ops' | 'ai_ops') => document.querySelector(`[data-quota-
 
 /** The box classes that must not change between states (no layout shift). */
 function box(el: HTMLElement): string[] {
-  return el.className.split(/\s+/).filter((c) => /^(h-9|w-\[\d+px\]|shrink-0|px-2|py-1)$/.test(c)).sort();
+  return el.className.split(/\s+/).filter((c) => /^(h-9|w-\[\d+px\]|shrink-0|px-[\d.]+|py-[\d.]+)$/.test(c)).sort();
 }
 
 beforeEach(() => {
@@ -68,11 +68,11 @@ afterEach(() => {
 
 describe('nav meters (MM90)', () => {
   it.each([
-    ['anonymous', '0 / 5', 'AI 0 / 3'],
-    ['free', '0 / 30', 'AI 0 / 10'],
-    ['premium', '0 / 300', 'AI 0 / 100'],
-    ['pro', '0 / 700', 'AI 0 / 200'],
-  ])('%s: the nav shows the everyday meter and the AI meter', (tier, everyday, ai) => {
+    ['anonymous', 'Jobs 0 / 5', 'AI 0 / 3'],
+    ['free', 'Jobs 0 / 30', 'AI 0 / 10'],
+    ['premium', 'Jobs 0 / 300', 'AI 0 / 100'],
+    ['pro', 'Jobs 0 / 700', 'AI 0 / 200'],
+  ])('%s: the nav shows the everyday meter and the AI meter, each labelled (MM177)', (tier, everyday, ai) => {
     h.auth = auth(tier);
     renderEn(<AccountMenu />);
     expect(meter('ops')!.textContent).toBe(everyday);
@@ -82,7 +82,7 @@ describe('nav meters (MM90)', () => {
   it('an AI job moves only the AI meter; the everyday meter keeps its own count', () => {
     h.auth = auth('premium', { usage: { ops: 12, ai_ops: 100 } });
     renderEn(<AccountMenu />);
-    expect(meter('ops')!.textContent).toBe('12 / 300');
+    expect(meter('ops')!.textContent).toBe('Jobs 12 / 300');
     expect(meter('ai_ops')!.textContent).toBe('AI 100 / 100');
     // The AI wall is coral; the everyday meter is nowhere near its own.
     expect(meter('ai_ops')!.className).toContain('border-primary/40');
@@ -92,7 +92,8 @@ describe('nav meters (MM90)', () => {
   it('the AI meter is hidden when the AI allowance is unlimited (operator)', () => {
     h.auth = auth('operator');
     renderEn(<AccountMenu />);
-    expect(meter('ops')!.textContent).toBe('∞');
+    expect(meter('ops')!.textContent).toBe('Jobs ∞');
+    expect(meter('ops')!.getAttribute('aria-label')).toContain('Jobs ∞');
     expect(meter('ai_ops')).toBeNull();
   });
 
@@ -120,14 +121,32 @@ describe('nav meters (MM90)', () => {
     });
     for (const b of boxes) expect(b).toEqual(boxes[0]);
     expect(boxes[0]).toContain('h-9');
-    expect(boxes[0]).toContain(metric === 'ai_ops' ? 'w-[100px]' : 'w-[68px]');
+    // MM177: both meters share one box; the label sits over the count, never beside it.
+    expect(boxes[0]).toContain('w-[74px]');
   });
 
-  it('the AI box fits its widest readout ("AI 200 / 200" in 11px JetBrains Mono, 0.6em advance)', () => {
-    const chars = 'AI 200 / 200'.length;
+  it('the box fits its widest count ("700 / 700" in 11px JetBrains Mono, 0.6em advance)', () => {
+    const chars = '700 / 700'.length;
     const text = Math.ceil(chars * 0.6 * 11);
-    // px-2 both sides (16) + the 1px border both sides (2).
-    expect(text + 16 + 2).toBeLessThanOrEqual(100);
+    // px-1.5 both sides (12) + the 1px border both sides (2).
+    expect(text + 12 + 2).toBeLessThanOrEqual(74);
+  });
+
+  it('MM177: each meter names its allowance in a one-line legend over the count, in every state', () => {
+    for (const state of [auth('anonymous', { loading: true, user: null }), auth('anonymous'), auth('pro', { usage: { ops: 700, ai_ops: 200 } })]) {
+      h.auth = state;
+      renderEn(<AccountMenu />);
+      const labels = [...document.querySelectorAll('[data-testid="quota-meter-label"]')].map((el) => el.textContent);
+      expect(labels).toEqual(['Jobs', 'AI']);
+      for (const el of document.querySelectorAll('[data-testid="quota-meter-label"]')) {
+        // Truncates rather than wraps, so a long translation never grows the box.
+        expect(el.className).toMatch(/(?:^|\s)truncate(?:\s|$)/);
+      }
+      for (const el of document.querySelectorAll('[data-testid="quota-meter-readout"]')) {
+        expect(el.className).toMatch(/(?:^|\s)whitespace-nowrap(?:\s|$)/);
+      }
+      cleanup();
+    }
   });
 
   it('the accessible name contains the visible readout (WCAG 2.5.3), signed out and signed in', () => {
@@ -139,8 +158,10 @@ describe('nav meters (MM90)', () => {
         const visible = el.textContent!;
         expect(el.getAttribute('aria-label')).toContain(visible);
       }
-      const ai = screen.getByRole(state.user ? 'link' : 'button', { name: /^AI 2 \/ \d+ daily AI jobs used\./ });
+      const ai = screen.getByRole(state.user ? 'link' : 'button', { name: /^AI 2 \/ \d+ AI jobs used today\./ });
       expect(ai).toBeTruthy();
+      const everyday = screen.getByRole(state.user ? 'link' : 'button', { name: /^Jobs 1 \/ \d+ everyday jobs used today\./ });
+      expect(everyday).toBeTruthy();
       cleanup();
     }
   });

@@ -13,6 +13,7 @@ import {
 import { getClientResources } from '@/i18n/localeResources';
 import { isTranslatorEnv, TRANSLATOR_ROBOTS } from '@/lib/translator/mode';
 import { SkipLink } from '@/components/skip-link';
+import { LanguageLinks } from '@/components/language-links';
 import { getServerT } from '@/lib/i18n/server';
 
 export const metadata: Metadata = {
@@ -86,7 +87,13 @@ export default async function RootLayout({
           lib/adsenseConfig.ts), which is disabled by default via env. The
           `google-adsense-account` meta above is kept for account verification.
         */}
-        <Providers locale={locale} resources={getClientResources(locale)}>
+        {/* MM174: plain links to each indexable locale, rendered here on the
+            server and shown in the footer (components/language-links.tsx). */}
+        <Providers
+          locale={locale}
+          resources={getClientResources(locale)}
+          languageLinks={<LanguageLinks locale={locale} />}
+        >
           {children}
         </Providers>
       </body>

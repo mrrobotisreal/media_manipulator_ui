@@ -2146,7 +2146,7 @@
       "anonymous": "打开工具就能用。无需注册，当天之后不保存任何内容。",
       "free": "六倍的每日处理量、保存的历史记录，以及刷新后依然存在的Darkroom项目。",
       "premium": "4K输出、长文件、GPU队列优先，并且无广告。",
-      "pro": "Premium的全部内容，操作、AI任务和导出的每日限额大幅提高，以及最大的Motion额度。"
+      "pro": "Premium的全部内容，常规任务、AI任务和导出的每日限额大幅提高，以及最大的Motion额度。"
     },
     "rows": {
       "opsPerDay": "每日常规任务次数",
@@ -2225,8 +2225,8 @@
     "resets": "{{when}}重置",
     "usedOf": "{{used}}/{{limit}}",
     "metric": {
-      "ops": "转换",
-      "ai_ops": "AI操作",
+      "ops": "常规任务",
+      "ai_ops": "AI任务",
       "export": "导出"
     },
     "emptyHistory": "这里还没有内容。运行工具后，你的转换会显示在此列表中。",

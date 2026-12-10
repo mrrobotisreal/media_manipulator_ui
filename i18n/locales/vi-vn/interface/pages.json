@@ -2146,7 +2146,7 @@
       "anonymous": "Mở công cụ và dùng ngay. Không cần đăng ký, không lưu gì quá một ngày.",
       "free": "Gấp sáu lần khối lượng hằng ngày, lịch sử được lưu, và dự án Darkroom không mất khi tải lại trang.",
       "premium": "Đầu ra 4K, tệp dài, ưu tiên trong hàng đợi GPU, và không quảng cáo.",
-      "pro": "Mọi thứ trong Premium, giới hạn hằng ngày cao hơn nhiều cho thao tác, tác vụ AI và xuất, cùng hạn mức Motion lớn nhất."
+      "pro": "Mọi thứ trong Premium, giới hạn hằng ngày cao hơn nhiều cho tác vụ thường, tác vụ AI và xuất, cùng hạn mức Motion lớn nhất."
     },
     "rows": {
       "opsPerDay": "Tác vụ thường mỗi ngày",
@@ -2225,8 +2225,8 @@
     "resets": "Đặt lại {{when}}",
     "usedOf": "{{used}} trên {{limit}}",
     "metric": {
-      "ops": "Chuyển đổi",
-      "ai_ops": "Thao tác AI",
+      "ops": "Tác vụ thường",
+      "ai_ops": "Tác vụ AI",
       "export": "Xuất"
     },
     "emptyHistory": "Chưa có gì ở đây. Các lượt chuyển đổi của bạn sẽ xuất hiện trong danh sách này khi bạn chạy một công cụ.",

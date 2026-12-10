@@ -45,7 +45,7 @@
       "appleSuccess": "已成功使用 Apple 登入。"
     },
     "contextual": {
-      "signupTitle": "你今天的 {{limit}} 次免費轉換已用完",
+      "signupTitle": "你今天的 {{limit}} 個免費工作已用完",
       "signupBody": "免費帳號可提高你的每日額度、保留轉換記錄，並儲存 Darkroom 專案。",
       "premiumTitle": "你已達到今天 {{limit}} 次的上限",
       "premiumBody": "Premium 可提高你的每日額度、解鎖 4K 匯出與優先處理，並移除廣告。",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/月",
       "premiumUpgrade": "升級至 Premium",
       "comparePlans": "比較所有方案",
-      "opsPerDay": "每天 {{count}} 次操作",
-      "opsPerDayUnlimited": "每天無限次操作",
+      "opsPerDay": "每天 {{count}} 個一般工作",
+      "opsPerDayUnlimited": "每天無限次一般工作",
       "maxFileSize": "檔案最大 {{size}}",
       "maxVideoLength": "影片最長 {{duration}}",
       "maxOutput": "輸出最高 {{height}}p",
@@ -158,15 +158,12 @@
     "learnMore": "閱讀完整的隱私權政策"
   },
   "quotaMeter": {
-    "label": "今天",
+    "opsLabel": "工作",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "今天還剩 {{remaining}} / {{limit}} 次",
     "atLimit": "已達每日上限",
     "unlimited": "此帳號沒有每日上限",
-    "resets": "{{when}}重設",
-    "moreCta": "取得更多"
+    "resets": "{{when}}重設"
   },
   "accountMenu": {
     "signIn": "登入",
@@ -289,6 +286,12 @@
     "result": "結果",
     "runAnother": "再執行一次",
     "size": "大小",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}，縮小 {{percent}}",
+      "larger": "{{before}} → {{after}}，比原始檔案更大",
+      "lowerQuality": "想要更小的檔案，可以試試較低的品質。"
+    },
     "keepsUntil": "保留至",
     "loading": "正在載入預覽…",
     "loadFailed": "無法載入結果。",
@@ -622,8 +625,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium 接受最大 {{value}} 的檔案。",
-      "ops": "Premium 每天允許 {{value}} 次轉換。",
-      "opsUnlimited": "Premium 沒有每日轉換上限。",
+      "ops": "Premium 每天允許 {{value}} 個一般工作。",
+      "opsUnlimited": "Premium 沒有每日一般工作上限。",
       "aiOps": "Premium 每天允許 {{value}} 個 AI 工作。",
       "aiOpsUnlimited": "Premium 沒有每日 AI 工作上限。",
       "exports": "Premium 每天允許 {{value}} 次匯出。",
@@ -639,8 +642,8 @@
     "noHigherPlan": "沒有任何方案能進一步提高這個限額。請調低設定以繼續。",
     "proNote": "升級時今天會收取按比例計算的差額；你的續訂日期維持不變。",
     "proChange": {
-      "ops": "Pro 每天允許 {{value}} 次轉換。",
-      "opsUnlimited": "Pro 沒有每日轉換上限。",
+      "ops": "Pro 每天允許 {{value}} 個一般工作。",
+      "opsUnlimited": "Pro 沒有每日一般工作上限。",
       "aiOps": "Pro 每天允許 {{value}} 個 AI 工作。",
       "aiOpsUnlimited": "Pro 沒有每日 AI 工作上限。",
       "exports": "Pro 每天允許 {{value}} 次匯出。",
@@ -679,8 +682,8 @@
   "quotaChip": {
     "title": "查看 Premium 方案",
     "ops": {
-      "remaining": "今天還剩 {{remaining}} / {{limit}} 次轉換",
-      "empty": "今天的 {{limit}} 次轉換已全部用完"
+      "remaining": "今天還剩 {{remaining}} / {{limit}} 個一般工作",
+      "empty": "今天的 {{limit}} 個一般工作已全部用完"
     },
     "ai_ops": {
       "remaining": "今天還剩 {{remaining}} / {{limit}} 個 AI 工作",
@@ -785,8 +788,8 @@
     "title": "方案一覽",
     "current": "你的方案",
     "free": "免費",
-    "ops": "每天 {{value}} 次操作",
-    "opsUnlimited": "每天無限次操作",
+    "ops": "每天 {{value}} 個一般工作",
+    "opsUnlimited": "每天無限次一般工作",
     "aiOps": "每天 {{value}} 個 AI 工作",
     "aiOpsUnlimited": "每天無限個 AI 工作",
     "fileSize": "檔案最大 {{value}}",

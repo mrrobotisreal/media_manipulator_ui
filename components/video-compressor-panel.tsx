@@ -70,6 +70,7 @@ const VideoCompressorPanel: React.FC<{ presets?: VideoCompressorPresets; file?: 
       uploadProgress={uploadProgress}
       outputExtensionHint={submitFormat}
       previewConfig={{ finalMediaKind: 'video' }}
+      resultTask="compress_video"
       renderForm={({ file, isProcessing }) => (
         <form
           onSubmit={(e) => {

@@ -34,9 +34,9 @@
     "nextPage": "Página seguinte"
   },
   "quotaMeter": {
-    "gauge": "{{used}} / {{limit}} operações diárias utilizadas",
-    "gaugeUnlimited": "Sem limite diário de operações",
-    "aiGauge": "{{label}} {{used}} / {{limit}} tarefas de IA diárias utilizadas",
+    "gauge": "{{label}} {{used}} / {{limit}} tarefas normais utilizadas hoje",
+    "gaugeUnlimited": "{{label}} ∞: sem limite diário de tarefas normais",
+    "aiGauge": "{{label}} {{used}} / {{limit}} tarefas de IA utilizadas hoje",
     "openUpgrade": "Ver como obter uma quota diária maior",
     "openAccount": "Abrir a sua conta"
   },

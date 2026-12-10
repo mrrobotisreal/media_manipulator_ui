@@ -16,7 +16,9 @@ import { cn } from '@/lib/utils';
  * The allowance readout in a tool's header (MM33 decision 2): "3 of 5 AI jobs left today".
  *
  * It reads the same auth-context numbers as the nav meter (no new endpoint) but names the
- * metric THIS tool spends: conversions, AI jobs or exports. It is information first and a
+ * metric THIS tool spends: everyday jobs, AI jobs or exports (MM177: the words /pricing uses).
+ * One per tool panel: a focused panel that renders its own turns the panel's off
+ * (`panelHasOwnChip`, components/tools/panel-chrome.tsx). It is information first and a
  * link to /pricing second, so it never opens a modal and never counts down.
  *
  * Hidden for Pro/Operator and for any unlimited allowance. Premium sees it (MM40): every
@@ -75,7 +77,7 @@ export interface QuotaTaskContext {
   transcribe?: boolean;
 }
 
-/** Which allowance a tool task spends. Everything else is an everyday conversion (`ops`). */
+/** Which allowance a tool task spends. Everything else is an everyday job (`ops`). */
 export function quotaMetricForTask(task?: string, context: QuotaTaskContext = {}): UsageMetric {
   if (context.transcribe) return 'ai_ops';
   if (context.aiOperation && AI_UPLOAD_OPERATIONS.has(context.aiOperation)) return 'ai_ops';

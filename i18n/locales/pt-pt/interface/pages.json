@@ -2146,7 +2146,7 @@
       "anonymous": "Abra uma ferramenta e avance. Nada para registar, nada guardado para além do dia.",
       "free": "Seis vezes o volume diário, histórico guardado e projetos do Darkroom que sobrevivem a uma atualização da página.",
       "premium": "Saída em 4K, ficheiros longos, prioridade na fila da GPU e sem anúncios.",
-      "pro": "Tudo o que está no Premium, limites diários muito mais altos para operações, tarefas de IA e exportações, e a maior quota do Motion."
+      "pro": "Tudo o que está no Premium, limites diários muito mais altos para tarefas normais, tarefas de IA e exportações, e a maior quota do Motion."
     },
     "rows": {
       "opsPerDay": "Tarefas normais por dia",
@@ -2225,8 +2225,8 @@
     "resets": "Reposição {{when}}",
     "usedOf": "{{used}} de {{limit}}",
     "metric": {
-      "ops": "Conversões",
-      "ai_ops": "Operações de IA",
+      "ops": "Tarefas normais",
+      "ai_ops": "Tarefas de IA",
       "export": "Exportações"
     },
     "emptyHistory": "Ainda não há nada aqui. As suas conversões aparecem nesta lista assim que executar uma ferramenta.",

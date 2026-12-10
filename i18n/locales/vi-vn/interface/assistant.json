@@ -244,8 +244,8 @@
       "viewResult": "Xem và tải xuống",
       "failed": "Không thể bắt đầu tác vụ hoặc tác vụ chưa hoàn tất. Bạn có thể mở công cụ và thử lại ở đó.",
       "quota": {
-        "spendOps": "Dùng 1 lượt thao tác thông thường hằng ngày của bạn.",
-        "spendAi": "Dùng 1 lượt thao tác AI hằng ngày của bạn.",
+        "spendOps": "Dùng 1 tác vụ thường hằng ngày của bạn.",
+        "spendAi": "Dùng 1 tác vụ AI hằng ngày của bạn.",
         "unlimited": "Bạn không bị giới hạn hằng ngày cho mục này.",
         "left": "Còn {{remaining}}/{{limit}} lượt hôm nay.",
         "limit": "{{limit}} lượt mỗi ngày theo gói của bạn."

@@ -2146,7 +2146,7 @@
       "anonymous": "Ein Werkzeug öffnen und loslegen. Nichts anzumelden, nichts über den Tag hinaus gespeichert.",
       "free": "Sechsfaches Tagesvolumen, gespeicherter Verlauf und Darkroom-Projekte, die einen Neustart überstehen.",
       "premium": "4K-Ausgabe, lange Dateien, Priorität in der GPU-Warteschlange und keine Werbung.",
-      "pro": "Alles aus Premium, deutlich höhere Tageslimits für Operationen, KI-Aufträge und Exporte sowie das größte Motion-Kontingent."
+      "pro": "Alles aus Premium, deutlich höhere Tageslimits für Standardaufträge, KI-Aufträge und Exporte sowie das größte Motion-Kontingent."
     },
     "rows": {
       "opsPerDay": "Standardaufträge pro Tag",
@@ -2225,8 +2225,8 @@
     "resets": "Wird zurückgesetzt {{when}}",
     "usedOf": "{{used}} von {{limit}}",
     "metric": {
-      "ops": "Konvertierungen",
-      "ai_ops": "KI-Operationen",
+      "ops": "Standardaufträge",
+      "ai_ops": "KI-Aufträge",
       "export": "Exporte"
     },
     "emptyHistory": "Hier ist noch nichts. Ihre Konvertierungen erscheinen in dieser Liste, sobald Sie ein Werkzeug nutzen.",

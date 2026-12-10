@@ -45,7 +45,7 @@
       "appleSuccess": "ההתחברות עם Apple בוצעה בהצלחה."
     },
     "contextual": {
-      "signupTitle": "ניצלתם היום את {{limit}} ההמרות החינמיות שלכם",
+      "signupTitle": "ניצלתם היום את {{limit}} המשימות החינמיות שלכם",
       "signupBody": "חשבון חינמי מגדיל את המכסה היומית שלכם, שומר את היסטוריית ההמרות ומאפשר לשמור פרויקטים ב־Darkroom.",
       "premiumTitle": "הגעתם למגבלה היומית של {{limit}}",
       "premiumBody": "Premium מגדיל את המכסה היומית שלכם, פותח ייצוא ב־4K ועיבוד בעדיפות גבוהה, ומסיר פרסומות.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/חודש",
       "premiumUpgrade": "שדרגו לפרימיום",
       "comparePlans": "השוואת כל התוכניות",
-      "opsPerDay": "{{count}} פעולות ביום",
-      "opsPerDayUnlimited": "פעולות ללא הגבלה ביום",
+      "opsPerDay": "{{count}} משימות רגילות ביום",
+      "opsPerDayUnlimited": "משימות רגילות ללא הגבלה ביום",
       "maxFileSize": "קבצים עד {{size}}",
       "maxVideoLength": "סרטונים עד {{duration}}",
       "maxOutput": "פלט עד {{height}}p",
@@ -164,15 +164,12 @@
     "learnMore": "קראו את מדיניות הפרטיות המלאה"
   },
   "quotaMeter": {
-    "label": "היום",
+    "opsLabel": "משימות",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} מתוך {{limit}} נותרו היום",
     "atLimit": "הגעתם למגבלה היומית",
     "unlimited": "לחשבון זה אין מגבלה יומית",
-    "resets": "מתאפס ב-{{when}}",
-    "moreCta": "קבלו עוד"
+    "resets": "מתאפס ב-{{when}}"
   },
   "accountMenu": {
     "signIn": "התחברות",
@@ -291,10 +288,16 @@
       "noRecharge": "הורדה חוזרת אף פעם לא מריצה את העבודה מחדש ולא גובה עליה."
     },
     "compare": "Compare",
-    "original": "Original",
-    "result": "Result",
+    "original": "מקור",
+    "result": "תוצאה",
     "runAnother": "Run another",
-    "size": "Size",
+    "size": "גודל",
+    "sizeSummary": {
+      "sizes": "מ־{{before}} ל־{{after}}",
+      "smaller": "מ־{{before}} ל־{{after}}, קטן ב־{{percent}}",
+      "larger": "מ־{{before}} ל־{{after}}, גדול מהמקור",
+      "lowerQuality": "נסו איכות נמוכה יותר כדי לקבל קובץ קטן יותר."
+    },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
     "loadFailed": "Could not load the result.",
@@ -629,8 +632,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium מקבל קבצים עד {{value}}.",
-      "ops": "Premium מאפשר {{value}} המרות ביום.",
-      "opsUnlimited": "ב-Premium אין הגבלה יומית על המרות.",
+      "ops": "Premium מאפשר {{value}} משימות רגילות ביום.",
+      "opsUnlimited": "ב-Premium אין הגבלה יומית על משימות רגילות.",
       "aiOps": "Premium מאפשר {{value}} משימות AI ביום.",
       "aiOpsUnlimited": "ב-Premium אין הגבלה יומית על משימות AI.",
       "exports": "Premium מאפשר {{value}} ייצואים ביום.",
@@ -646,8 +649,8 @@
     "noHigherPlan": "אין מסלול שמגדיל את המגבלה הזו עוד. הקטינו את ההגדרה כדי להמשיך.",
     "proNote": "שדרוג מחייב היום את ההפרש היחסי; תאריך החידוש נשאר זהה.",
     "proChange": {
-      "ops": "Pro מאפשר {{value}} המרות ביום.",
-      "opsUnlimited": "ב-Pro אין הגבלה יומית על המרות.",
+      "ops": "Pro מאפשר {{value}} משימות רגילות ביום.",
+      "opsUnlimited": "ב-Pro אין הגבלה יומית על משימות רגילות.",
       "aiOps": "Pro מאפשר {{value}} משימות AI ביום.",
       "aiOpsUnlimited": "ב-Pro אין הגבלה יומית על משימות AI.",
       "exports": "Pro מאפשר {{value}} ייצואים ביום.",
@@ -686,8 +689,8 @@
   "quotaChip": {
     "title": "לצפייה בתוכניות Premium",
     "ops": {
-      "remaining": "נותרו {{remaining}} מתוך {{limit}} המרות להיום",
-      "empty": "כל {{limit}} ההמרות להיום נוצלו"
+      "remaining": "נותרו {{remaining}} מתוך {{limit}} משימות רגילות להיום",
+      "empty": "כל {{limit}} המשימות הרגילות להיום נוצלו"
     },
     "ai_ops": {
       "remaining": "נותרו {{remaining}} מתוך {{limit}} משימות AI להיום",
@@ -792,8 +795,8 @@
     "title": "התוכניות במבט מהיר",
     "current": "התוכנית שלכם",
     "free": "חינמי",
-    "ops": "{{value}} פעולות ביום",
-    "opsUnlimited": "פעולות ללא הגבלה ביום",
+    "ops": "{{value}} משימות רגילות ביום",
+    "opsUnlimited": "משימות רגילות ללא הגבלה ביום",
     "aiOps": "{{value}} משימות AI ביום",
     "aiOpsUnlimited": "משימות AI ללא הגבלה ביום",
     "fileSize": "קבצים עד {{value}}",

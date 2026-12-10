@@ -143,6 +143,7 @@ export function ImageCompare({ mode, original, result }: CompareViewProps) {
           label={`${t('resultPanel.result')} · ${t('resultPanel.size')}`}
           value={delta ? `${bytesText(result.sizeBytes)} (${delta})` : bytesText(result.sizeBytes)}
           accent={delta?.startsWith('−') ? 'data' : 'default'}
+          wrap
         />
       </div>
     </div>

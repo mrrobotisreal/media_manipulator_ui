@@ -29,7 +29,7 @@ export class QuotaExceededError extends Error {
   constructor(detail: QuotaExceeded) {
     super(
       detail.upgradePath === 'signup'
-        ? `You've used your ${detail.limit} free conversions for today.`
+        ? `You've used all ${detail.limit} of today's free jobs.`
         : `You've hit your daily limit of ${detail.limit}.`,
     );
     this.name = 'QuotaExceededError';

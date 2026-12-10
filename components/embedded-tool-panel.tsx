@@ -993,8 +993,9 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
         heading={heading}
         subheading={subheading}
       />
-      {/* MM78: the voice panels render their own chip (ai_ops, or ops / ai_ops by mode).
-          MM75: so does the summarize panel (its shell's chip, shown only once it can run). */}
+      {/* One chip per page (MM177): a focused panel that renders its own chip beside its
+          upload box (every SpecializedToolShell panel, the voice panels) turns this one off
+          (describePanelChrome / panelHasOwnChip). */}
       {showQuotaChip ? (
         <QuotaChip
           task={defaultTask}

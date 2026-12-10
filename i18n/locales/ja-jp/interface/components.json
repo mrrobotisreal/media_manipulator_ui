@@ -45,7 +45,7 @@
       "appleSuccess": "Appleでサインインしました。"
     },
     "contextual": {
-      "signupTitle": "本日の無料変換枠{{limit}}回を使い切りました",
+      "signupTitle": "本日の無料ジョブ枠{{limit}}回を使い切りました",
       "signupBody": "無料アカウントなら1日の利用枠が増え、変換履歴が保持され、Darkroomプロジェクトを保存できます。",
       "premiumTitle": "本日の上限{{limit}}回に達しました",
       "premiumBody": "Premiumなら1日の利用枠が増え、4Kエクスポートと優先処理が使え、広告が表示されなくなります。",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/月",
       "premiumUpgrade": "Premiumにアップグレード",
       "comparePlans": "すべてのプランを比較",
-      "opsPerDay": "1日{{count}}回の操作",
-      "opsPerDayUnlimited": "1日の操作回数無制限",
+      "opsPerDay": "1日{{count}}回の通常ジョブ",
+      "opsPerDayUnlimited": "1日の通常ジョブ回数無制限",
       "maxFileSize": "ファイルは最大{{size}}まで",
       "maxVideoLength": "動画は最長{{duration}}まで",
       "maxOutput": "出力は最大{{height}}pまで",
@@ -158,15 +158,12 @@
     "learnMore": "プライバシーポリシーの全文を読む"
   },
   "quotaMeter": {
-    "label": "今日",
+    "opsLabel": "ジョブ",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "本日残り{{remaining}} / {{limit}}",
     "atLimit": "1日の上限に達しました",
     "unlimited": "このアカウントに1日の上限はありません",
-    "resets": "{{when}}にリセット",
-    "moreCta": "もっと増やす"
+    "resets": "{{when}}にリセット"
   },
   "accountMenu": {
     "signIn": "サインイン",
@@ -289,6 +286,12 @@
     "result": "結果",
     "runAnother": "もう1件実行",
     "size": "サイズ",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}（{{percent}}縮小）",
+      "larger": "{{before}} → {{after}}（元のファイルより大きくなりました）",
+      "lowerQuality": "ファイルを小さくするには、品質を下げてお試しください。"
+    },
     "keepsUntil": "保存期限",
     "loading": "プレビューを読み込み中…",
     "loadFailed": "結果を読み込めませんでした。",
@@ -622,8 +625,8 @@
     },
     "premiumChange": {
       "fileSize": "Premiumなら最大{{value}}のファイルを受け付けます。",
-      "ops": "Premiumなら1日{{value}}回の変換ができます。",
-      "opsUnlimited": "Premiumには1日の変換回数の上限がありません。",
+      "ops": "Premiumなら1日{{value}}回の通常ジョブができます。",
+      "opsUnlimited": "Premiumには通常ジョブの1日の上限がありません。",
       "aiOps": "Premiumなら1日{{value}}回のAIジョブができます。",
       "aiOpsUnlimited": "PremiumにはAIジョブの1日の上限がありません。",
       "exports": "Premiumなら1日{{value}}回のエクスポートができます。",
@@ -639,8 +642,8 @@
     "noHigherPlan": "この上限をさらに引き上げるプランはありません。続行するには設定値を下げてください。",
     "proNote": "アップグレードすると日割りの差額が本日請求されます。更新日は変わりません。",
     "proChange": {
-      "ops": "Proなら1日{{value}}回の変換ができます。",
-      "opsUnlimited": "Proには1日の変換回数の上限がありません。",
+      "ops": "Proなら1日{{value}}回の通常ジョブができます。",
+      "opsUnlimited": "Proには通常ジョブの1日の上限がありません。",
       "aiOps": "Proなら1日{{value}}回のAIジョブができます。",
       "aiOpsUnlimited": "ProにはAIジョブの1日の上限がありません。",
       "exports": "Proなら1日{{value}}回のエクスポートができます。",
@@ -679,8 +682,8 @@
   "quotaChip": {
     "title": "Premiumプランを見る",
     "ops": {
-      "remaining": "本日の変換は残り{{remaining}} / {{limit}}回",
-      "empty": "本日の変換{{limit}}回をすべて使用しました"
+      "remaining": "本日の通常ジョブは残り{{remaining}} / {{limit}}回",
+      "empty": "本日の通常ジョブ{{limit}}回をすべて使用しました"
     },
     "ai_ops": {
       "remaining": "本日のAIジョブは残り{{remaining}} / {{limit}}回",
@@ -785,8 +788,8 @@
     "title": "プラン概要",
     "current": "現在のプラン",
     "free": "無料",
-    "ops": "1日{{value}}回の操作",
-    "opsUnlimited": "1日の操作回数無制限",
+    "ops": "1日{{value}}回の通常ジョブ",
+    "opsUnlimited": "1日の通常ジョブ回数無制限",
     "aiOps": "1日{{value}}回のAIジョブ",
     "aiOpsUnlimited": "1日のAIジョブ数無制限",
     "fileSize": "ファイルは最大{{value}}まで",

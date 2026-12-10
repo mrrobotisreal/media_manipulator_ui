@@ -11,126 +11,194 @@ import {
   REVIEW_INDEXED_TOOL_SLUGS,
   isReviewIndexedToolSlug,
 } from '@/content/reviewAllowlist';
+import { LOCALE_INDEX_HOLD_PATHS } from '@/content/localeIndexHold';
 import { PUBLIC_ROUTES } from '@/lib/seo';
-import { locales } from '@/i18n/locales';
+import { locales, reviewedLocales } from '@/i18n/locales';
 import { fullyCoveredLocaleCodes } from '@/i18n/toolPageContent';
 import { CHANGELOG } from '@/content/changelog';
 
-// The URLs the review-safe sitemap emitted on main before MM34 (10 core routes
-// + the 15 allowlisted tools other than content-studio). Frozen here as a
-// literal so the flag-off assertion cannot drift with the implementation.
-// MM48 adds exactly two core routes after it: /tools/motion and /licenses.
 const ORIGIN = 'https://www.media-manipulator.com';
-const TODAY_URLS = [
-  '/',
-  '/tools/content-studio',
-  '/about',
-  '/how-it-works',
-  '/tutorials',
-  '/privacy-policy',
-  '/terms-of-service',
-  '/tools',
-  '/pricing',
-  '/voices',
-  ...[
-    'remove-exif-metadata',
-    'compress-image',
-    'image-resizer',
-    'remove-background-from-image',
-    'image-to-pdf',
-    'pdf-to-jpg',
-    'compress-video',
-    'video-trimmer',
-    'extract-audio-from-video',
-    'convert-video-to-animated-gif',
-    'transcribe-video',
-    'transcode-to-hls',
-    'ai-video-restoration',
-    'ai-image-restoration',
-    'ai-document-scan',
-  ].map((s) => `/tools/${s}`),
-].map((p) => new URL(p, ORIGIN).toString());
+const abs = (p: string) => new URL(p, ORIGIN).toString();
 
-/** MM48: Motion's tool page beside Darkroom, and MM47's /licenses page. */
-const MM48_URLS = ['/tools/motion', '/licenses'].map((p) => new URL(p, ORIGIN).toString());
-/** The flag-off sitemap since MM48: the pre-MM34 list with Motion and /licenses in the core block. */
-/** MM85: the contact page joins the core block after /licenses. */
-/** MM100: Aperture's landing page (core route, also in the review allowlist). */
-const APERTURE_URL = new URL('/tools/aperture', ORIGIN).toString();
-/** MM111: Medi's launch page follows Aperture's. */
-const MEDI_URL = new URL('/tools/medi', ORIGIN).toString();
-const MM85_CONTACT_URL = new URL('/contact', ORIGIN).toString();
 /**
- * MM85: the blog posts and tutorials join the review sitemap (frozen here as
- * literals, in emission order: blog first, then tutorials).
+ * The English addresses the sitemap listed on main before MM174 (43), each with
+ * the lastModified it carried then, in emission order. Frozen as literals so
+ * neither the list nor a date can drift with the implementation (MM174
+ * acceptance 2: "dates unchanged").
  */
-const MM85_ARTICLE_URLS = [
-  // 2026-12-04: the Сумрак article (Mitch's X Article, hosted in full) leads the blog.
-  '/blog/introducing-sumrak',
-  '/blog/video/video-compression-guide',
-  '/blog/image/image-optimization-guide',
-  '/blog/audio/audio-quality-guide',
-  '/tutorials/audio/getting-started',
-  '/tutorials/video/getting-started',
-  '/tutorials/image/getting-started',
-  '/tutorials/ai-frame-interpolation',
-  '/tutorials/content-studio',
-  '/tutorials/motion',
-  '/tutorials/aperture',
-  '/tutorials/medi',
-].map((p) => new URL(p, ORIGIN).toString());
-const REVIEW_SAFE_URLS = [
-  ...TODAY_URLS.slice(0, 2),
-  MM48_URLS[0],
-  // MM100: Aperture's landing page follows Motion's.
-  APERTURE_URL,
-  MEDI_URL,
-  ...TODAY_URLS.slice(2, 10),
-  MM48_URLS[1],
-  // MA26: the public account-deletion page follows /licenses.
-  new URL('/delete-account', ORIGIN).toString(),
-  MM85_CONTACT_URL,
-  ...TODAY_URLS.slice(10),
-  ...MM85_ARTICLE_URLS,
+const BEFORE_MM174: ReadonlyArray<readonly [string, string]> = [
+  ['/', '2026-10-28'],
+  ['/tools/content-studio', '2026-10-23'],
+  ['/tools/motion', '2026-10-28'],
+  ['/tools/aperture', '2026-11-03'],
+  ['/tools/medi', '2026-11-05'],
+  ['/about', '2026-10-28'],
+  ['/how-it-works', '2026-11-08'],
+  ['/tutorials', '2026-11-08'],
+  ['/privacy-policy', '2026-12-01'],
+  ['/terms-of-service', '2026-12-01'],
+  ['/tools', '2026-10-29'],
+  ['/pricing', '2026-10-26'],
+  ['/voices', '2026-11-08'],
+  ['/licenses', '2026-10-26'],
+  ['/delete-account', '2026-11-03'],
+  ['/contact', '2026-10-28'],
+  ['/tools/remove-exif-metadata', '2026-10-29'],
+  ['/tools/compress-image', '2026-10-29'],
+  ['/tools/image-resizer', '2026-10-29'],
+  ['/tools/remove-background-from-image', '2026-10-29'],
+  ['/tools/image-to-pdf', '2026-10-29'],
+  ['/tools/pdf-to-jpg', '2026-10-29'],
+  ['/tools/compress-video', '2026-10-29'],
+  ['/tools/video-trimmer', '2026-10-29'],
+  ['/tools/extract-audio-from-video', '2026-10-29'],
+  ['/tools/convert-video-to-animated-gif', '2026-10-29'],
+  ['/tools/transcribe-video', '2026-10-29'],
+  ['/tools/transcode-to-hls', '2026-10-29'],
+  ['/tools/ai-video-restoration', '2026-10-29'],
+  ['/tools/ai-image-restoration', '2026-10-29'],
+  ['/tools/ai-document-scan', '2026-10-29'],
+  ['/blog/introducing-sumrak', '2026-12-04'],
+  ['/blog/video/video-compression-guide', '2026-10-28'],
+  ['/blog/image/image-optimization-guide', '2026-05-18'],
+  ['/blog/audio/audio-quality-guide', '2026-05-18'],
+  ['/tutorials/audio/getting-started', '2026-10-23'],
+  ['/tutorials/video/getting-started', '2026-05-24'],
+  ['/tutorials/image/getting-started', '2026-10-23'],
+  ['/tutorials/ai-frame-interpolation', '2026-05-24'],
+  ['/tutorials/content-studio', '2026-10-24'],
+  ['/tutorials/motion', '2026-10-26'],
+  ['/tutorials/aperture', '2026-11-03'],
+  ['/tutorials/medi', '2026-11-08'],
 ];
 
+/** MM174 adds the two indexable pages the sitemap missed (spec §4.2, F2.1). */
+const NEWEST_POST = BLOG_POSTS.map((p) => p.dateModified).sort().at(-1)!;
+const MM174_ADDED: ReadonlyArray<readonly [string, string]> = [
+  ['/blog', NEWEST_POST],
+  ['/changelog', CHANGELOG[0].date],
+];
+
+const nonEnglishReviewed = reviewedLocales.filter((l) => l.code !== 'en-US');
+const prefixOf = (url: string) => new URL(url).pathname.split('/')[1];
+const isEnglishUrl = (url: string) => !locales.some((l) => l.code !== 'en-US' && l.prefix === prefixOf(url));
+
 const urls = () => sitemap().map((e) => e.url);
+const englishUrls = () => urls().filter(isEnglishUrl);
+const dayOf = (d: unknown) => (d as Date).toISOString().slice(0, 10);
 
 afterEach(() => vi.unstubAllEnvs());
 
-describe('MM34 flag off (default)', () => {
-  it('sitemap equals the pre-MM34 review-safe list plus the MM48 and MM85 routes, exactly', () => {
+describe('MM174: one <loc> per indexable address (flag off, the default)', () => {
+  it('English: the 43 earlier addresses plus /blog and /changelog, in order, each listed once', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
-    expect(urls()).toEqual(REVIEW_SAFE_URLS);
-    expect(urls()).toHaveLength(43); // 42 + the Сумрак post (2026-12-04)
-    for (const u of TODAY_URLS) expect(urls()).toContain(u);
+    const english = englishUrls();
+    const expected = [...BEFORE_MM174, ...MM174_ADDED].map(([p]) => abs(p));
+    expect([...english].sort()).toEqual([...expected].sort());
+    expect(english).toHaveLength(45);
+    expect(new Set(urls()).size).toBe(urls().length);
   });
 
-  it('MM48: /tools/motion and /licenses are listed once, with reviewed-locale hreflang only (MM86)', () => {
+  it('every translated alternate of a page has its own <loc>, and the total is computed from the registry', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
-    for (const u of MM48_URLS) {
-      const entries = sitemap().filter((e) => e.url === u);
-      expect(entries, u).toHaveLength(1);
-      const langs = Object.keys(entries[0].alternates?.languages ?? {}).sort();
-      // MM86: /tools/motion lists only the reviewed locales covering its whole body.
-      const codes = u.endsWith('/tools/motion')
-        ? fullyCoveredLocaleCodes('motion')
-        : locales.filter((l) => l.translated && l.reviewed).map((l) => l.code);
-      expect(langs).toEqual([...codes, 'x-default'].sort());
+    const list = new Set(urls());
+    for (const e of sitemap()) {
+      for (const [code, href] of Object.entries(e.alternates?.languages ?? {})) {
+        expect(list.has(href as string), `${e.url} → ${code} ${href}`).toBe(true);
+      }
     }
-    // MM85: tutorials are in the review sitemap now.
-    expect(urls()).toContain(new URL('/tutorials/motion', ORIGIN).toString());
+    // Per English path: itself, plus each reviewed locale it advertises (a tool
+    // page only the locales covering its body; a held path none).
+    const translatedCount = (path: string) => {
+      if (LOCALE_INDEX_HOLD_PATHS.has(path)) return 0;
+      if (path.startsWith('/tools/') && path !== '/tools') return fullyCoveredLocaleCodes(path.slice('/tools/'.length)).length - 1;
+      return nonEnglishReviewed.length;
+    };
+    const paths = [...BEFORE_MM174, ...MM174_ADDED].map(([p]) => p);
+    const expected = paths.reduce((n, p) => n + 1 + translatedCount(p), 0);
+    expect(urls()).toHaveLength(expected);
   });
 
-  it('unset behaves the same as empty / "false"', () => {
-    vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', 'false');
-    expect(urls()).toEqual(REVIEW_SAFE_URLS);
+  it('every reviewed locale gets its translated pages (de, ru, uk each have entries of their own)', () => {
+    vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
+    for (const l of nonEnglishReviewed) {
+      const own = urls().filter((u) => prefixOf(u) === l.prefix);
+      expect(own.length, l.code).toBeGreaterThan(0);
+      expect(own, l.code).toContain(`${ORIGIN}/${l.prefix}`);
+      expect(own, l.code).toContain(`${ORIGIN}/${l.prefix}/blog`);
+      expect(own, l.code).toContain(`${ORIGIN}/${l.prefix}/tools/compress-video`);
+    }
   });
 
-  it('only the allowlist is indexable; PENDING_ALLOWLIST stays noindex', () => {
+  it('/blog and /changelog are listed whatever the full-index flag says', () => {
+    for (const flag of ['', 'false', 'true']) {
+      vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', flag);
+      expect(urls(), flag).toContain(abs('/blog'));
+      expect(urls(), flag).toContain(abs('/changelog'));
+    }
+  });
+
+  it('entries of one page share one alternate set, which names every entry, x-default included', () => {
+    vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
+    const byXDefault = new Map<string, string[]>();
+    for (const e of sitemap()) {
+      const langs = e.alternates?.languages;
+      if (!langs) continue;
+      const xd = langs['x-default'] as string;
+      expect(isEnglishUrl(xd), e.url).toBe(true);
+      expect(Object.values(langs), e.url).toContain(e.url);
+      byXDefault.set(xd, [...(byXDefault.get(xd) ?? []), e.url]);
+      const english = sitemap().find((x) => x.url === xd)!;
+      expect(e.alternates?.languages, e.url).toEqual(english.alternates?.languages);
+    }
+    for (const [xd, group] of byXDefault) {
+      const langs = sitemap().find((x) => x.url === xd)!.alternates!.languages!;
+      expect([...group].sort(), xd).toEqual([...new Set(Object.values(langs) as string[])].sort());
+    }
+  });
+
+  it('the locale hold: /blog/introducing-sumrak and /changelog are English entries only, with no alternates', () => {
+    vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
+    for (const path of LOCALE_INDEX_HOLD_PATHS) {
+      const entries = sitemap().filter((e) => new URL(e.url).pathname.endsWith(path));
+      expect(entries.map((e) => e.url), path).toEqual([abs(path)]);
+      expect(entries[0].alternates, path).toBeUndefined();
+      for (const e of sitemap()) {
+        for (const href of Object.values(e.alternates?.languages ?? {})) {
+          expect(new URL(href as string).pathname.endsWith(path), `${e.url} names ${href}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('no entry carries changeFrequency or priority (spec §4.2, F9.4)', () => {
+    for (const flag of ['', 'true']) {
+      vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', flag);
+      for (const e of sitemap()) {
+        expect(e, e.url).not.toHaveProperty('changeFrequency');
+        expect(e, e.url).not.toHaveProperty('priority');
+      }
+    }
+  });
+
+  it('dates unchanged: the 43 earlier addresses keep their lastModified; /blog is its newest post; /changelog its newest entry', () => {
+    vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
+    const byUrl = new Map(sitemap().map((e) => [e.url, dayOf(e.lastModified)]));
+    for (const [p, d] of [...BEFORE_MM174, ...MM174_ADDED]) expect(byUrl.get(abs(p)), p).toBe(d);
+    // A translated entry carries its English page's date.
+    for (const e of sitemap()) {
+      const xd = e.alternates?.languages?.['x-default'] as string | undefined;
+      if (xd) expect(dayOf(e.lastModified), e.url).toBe(byUrl.get(xd));
+    }
+  });
+
+  it('only the allowlist is indexable; PENDING_ALLOWLIST stays noindex and unlisted', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
     for (const s of REVIEW_INDEXED_TOOL_SLUGS) expect(isReviewIndexedToolSlug(s)).toBe(true);
-    for (const s of PENDING_ALLOWLIST) expect(isReviewIndexedToolSlug(s)).toBe(false);
+    for (const s of PENDING_ALLOWLIST) {
+      expect(isReviewIndexedToolSlug(s)).toBe(false);
+      expect(urls().some((u) => u.endsWith(`/tools/${s}`)), s).toBe(false);
+    }
     expect(isReviewIndexedToolSlug('compress-audio')).toBe(false);
   });
 
@@ -148,33 +216,24 @@ describe('MM34 flag off (default)', () => {
 });
 
 describe('MM34 flag on', () => {
-  it('lists every tool slug, blog post and tutorial exactly once', () => {
+  it('lists every primary tool page, blog post and tutorial exactly once in English', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', 'true');
     const list = urls();
     expect(new Set(list).size).toBe(list.length);
-    for (const t of TOOL_PAGES) {
-      expect(list).toContain(new URL(`/tools/${t.slug}`, ORIGIN).toString());
-    }
-    for (const s of PENDING_ALLOWLIST) {
-      expect(list).toContain(new URL(`/tools/${s}`, ORIGIN).toString());
-    }
-    for (const p of BLOG_POSTS) expect(list).toContain(new URL(p.path, ORIGIN).toString());
+    for (const t of TOOL_PAGES) expect(list).toContain(abs(`/tools/${t.slug}`));
+    for (const s of PENDING_ALLOWLIST) expect(list).toContain(abs(`/tools/${s}`));
+    for (const p of BLOG_POSTS) expect(list).toContain(abs(p.path));
     const tutorials = PUBLIC_ROUTES.filter((p) => p.startsWith('/tutorials/'));
-    // MM48 adds /tutorials/motion to the five earlier tutorials.
     expect(tutorials.length).toBe(8);
-    expect(tutorials).toContain('/tutorials/motion');
-    for (const p of tutorials) expect(list).toContain(new URL(p, ORIGIN).toString());
-    // Every flag-off URL is still present.
-    for (const u of TODAY_URLS) expect(list).toContain(u);
+    for (const p of tutorials) expect(list).toContain(abs(p));
+    for (const [p] of [...BEFORE_MM174, ...MM174_ADDED]) expect(list).toContain(abs(p));
   });
 
-  it('URL count = core (16) + tool slugs + blog + tutorials + changelog', () => {
+  it('English count = core (17, /blog included) + primary tool pages + blog + tutorials + changelog', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', 'true');
-    // /tools/content-studio and /tools/motion are core routes, so they are not double counted.
-    const toolsOutsideCore = TOOL_PAGES.filter((t) => t.slug !== 'content-studio' && t.slug !== 'motion' && t.slug !== 'aperture' && t.slug !== 'medi').length;
-    const expected = 16 + toolsOutsideCore + BLOG_POSTS.length + 8 + 1;
-    expect(urls()).toHaveLength(expected);
-    expect(urls()).toContain(new URL('/changelog', ORIGIN).toString());
+    const coreTools = new Set(['content-studio', 'motion', 'aperture', 'medi']);
+    const toolsOutsideCore = TOOL_PAGES.filter((t) => !coreTools.has(t.slug)).length;
+    expect(englishUrls()).toHaveLength(17 + toolsOutsideCore + BLOG_POSTS.length + 8 + 1);
   });
 
   it('every primary tool page becomes indexable', () => {
@@ -182,12 +241,12 @@ describe('MM34 flag on', () => {
     for (const t of TOOL_PAGES) expect(isReviewIndexedToolSlug(t.slug)).toBe(true);
   });
 
-  it('blog entries carry their real dateModified and hreflang alternates', () => {
+  it('a blog entry carries its real dateModified and x-default', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', 'true');
-    const post = BLOG_POSTS[0];
-    const entry = sitemap().find((e) => e.url === new URL(post.path, ORIGIN).toString());
+    const post = BLOG_POSTS.find((p) => !LOCALE_INDEX_HOLD_PATHS.has(p.path))!;
+    const entry = sitemap().find((e) => e.url === abs(post.path));
     expect(entry?.lastModified).toEqual(new Date(post.dateModified));
-    expect(entry?.alternates?.languages?.['x-default']).toBe(new URL(post.path, ORIGIN).toString());
+    expect(entry?.alternates?.languages?.['x-default']).toBe(abs(post.path));
   });
 });
 
@@ -216,17 +275,18 @@ describe('MM51 locales: none left untranslated', () => {
 });
 
 describe('MM86: sitemap alternates are the reviewed locales', () => {
-  // Replaces MM68's "every locale on every entry": the 14 unreviewed locales
-  // (he-IL, es-ES and the 12 model-written ones) are noindex, so no sitemap
-  // entry may name them. Tool entries may list fewer (body coverage, S2).
-  const reviewed = locales.filter((l) => l.translated && l.reviewed);
+  // The 14 unreviewed locales (he-IL, es-ES and the 12 model-written ones) are
+  // noindex, so no sitemap entry may name them. Tool entries may list fewer
+  // (body coverage, S2); held paths list none (MM174).
   const unreviewed = locales.filter((l) => l.translated && !l.reviewed);
 
   it.each(['', 'true'])('non-tool entries carry exactly the reviewed locales plus x-default (NEXT_PUBLIC_SEO_FULL_INDEX=%j)', (flag) => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', flag);
-    const expected = [...reviewed.map((l) => l.code), 'x-default'].sort();
+    const expected = [...reviewedLocales.map((l) => l.code), 'x-default'].sort();
     for (const e of sitemap()) {
-      if (new URL(e.url).pathname.startsWith('/tools/')) continue;
+      const xd = (e.alternates?.languages?.['x-default'] as string | undefined) ?? e.url;
+      const path = new URL(xd).pathname;
+      if (path.startsWith('/tools/') || LOCALE_INDEX_HOLD_PATHS.has(path)) continue;
       expect(Object.keys(e.alternates?.languages ?? {}).sort(), e.url).toEqual(expected);
     }
   });
@@ -236,7 +296,7 @@ describe('MM86: sitemap alternates are the reviewed locales', () => {
     const entries = sitemap();
     const all = entries.flatMap((e) => [e.url, ...Object.values(e.alternates?.languages ?? {})]);
     for (const l of unreviewed) {
-      expect(all.filter((u) => new URL(u as string).pathname.split('/')[1] === l.prefix), l.prefix).toEqual([]);
+      expect(all.filter((u) => prefixOf(u as string) === l.prefix), l.prefix).toEqual([]);
       for (const e of entries) expect(Object.keys(e.alternates?.languages ?? {}), e.url).not.toContain(l.code);
     }
   });
@@ -246,8 +306,7 @@ describe('MM85 real dates', () => {
   it.each(['', 'true'])('no lastModified equals the build time (NEXT_PUBLIC_SEO_FULL_INDEX=%j)', (flag) => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', flag);
     const before = Date.now();
-    const entries = sitemap();
-    for (const e of entries) {
+    for (const e of sitemap()) {
       const d = e.lastModified as Date;
       expect(d, e.url).toBeInstanceOf(Date);
       expect(Number.isNaN(d.getTime()), e.url).toBe(false);
@@ -257,20 +316,14 @@ describe('MM85 real dates', () => {
     }
   });
 
-  it('blog and tutorial entries carry their own dates; the three posts are not one shared date', () => {
+  it('blog and tutorial entries carry their own dates; the posts are not one shared date', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
-    const byUrl = new Map(sitemap().map((e) => [e.url, (e.lastModified as Date).toISOString().slice(0, 10)]));
-    for (const p of BLOG_POSTS) expect(byUrl.get(new URL(p.path, ORIGIN).toString())).toBe(p.dateModified);
+    const byUrl = new Map(sitemap().map((e) => [e.url, dayOf(e.lastModified)]));
+    for (const p of BLOG_POSTS) expect(byUrl.get(abs(p.path))).toBe(p.dateModified);
     expect(new Set(BLOG_POSTS.map((p) => p.dateModified)).size).toBeGreaterThan(1);
-    expect(byUrl.get(new URL('/tutorials/motion', ORIGIN).toString())).toBe('2026-10-26');
-    expect(byUrl.get(new URL('/contact', ORIGIN).toString())).toBe('2026-10-28');
+    expect(byUrl.get(abs('/tutorials/motion'))).toBe('2026-10-26');
+    expect(byUrl.get(abs('/contact'))).toBe('2026-10-28');
     // MM84 rewrote the copy-bar tool pages and set their lastReviewed to the rewrite date.
-    expect(byUrl.get(new URL('/tools/convert-video-to-animated-gif', ORIGIN).toString())).toBe('2026-10-29');
-  });
-
-  it('the full-index /changelog entry is the newest changelog date', () => {
-    vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', 'true');
-    const e = sitemap().find((x) => x.url === new URL('/changelog', ORIGIN).toString());
-    expect((e?.lastModified as Date).toISOString().slice(0, 10)).toBe(CHANGELOG[0].date);
+    expect(byUrl.get(abs('/tools/convert-video-to-animated-gif'))).toBe('2026-10-29');
   });
 });

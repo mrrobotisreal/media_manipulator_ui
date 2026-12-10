@@ -165,7 +165,15 @@ function JobCardBody({ callId, params, locale, file: fileProp, track, onOpen, jo
   const noteKey = !tool ? null : block === 'no_file' ? 'needFile' : block === 'wrong_kind' ? 'wrongKind' : block === 'unsupported' ? 'unsupported' : block === 'quota_exhausted' ? 'exhausted' : null;
 
   const descriptor = done && live && plan && file
-    ? describeResult({ job: live!, originalFile: file, mode: plan.submit === 'transcribe' ? 'transcribe' : 'convert', kindHint: 'video', fallbackFileName: resultFileName(plan, file) })
+    ? describeResult({
+        job: live!,
+        originalFile: file,
+        // MM182: a compression leads its size line with the saving.
+        task: tool?.spec.kind === 'options' && tool.spec.family === 'video:compress' ? 'compress_video' : undefined,
+        mode: plan.submit === 'transcribe' ? 'transcribe' : 'convert',
+        kindHint: 'video',
+        fallbackFileName: resultFileName(plan, file),
+      })
     : null;
 
   return (

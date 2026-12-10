@@ -45,7 +45,7 @@
       "appleSuccess": "تم تسجيل الدخول بنجاح باستخدام Apple."
     },
     "contextual": {
-      "signupTitle": "لقد استخدمت تحويلاتك المجانية اليوم وعددها {{limit}}",
+      "signupTitle": "لقد استخدمت مهامك المجانية اليوم وعددها {{limit}}",
       "signupBody": "الحساب المجاني يرفع حصتك اليومية، ويحتفظ بسجل تحويلاتك، ويحفظ مشاريع Darkroom.",
       "premiumTitle": "لقد بلغت حد اليوم وهو {{limit}}",
       "premiumBody": "تزيد باقة Premium حصتك اليومية، وتتيح التصدير بدقة 4K والمعالجة ذات الأولوية، وتزيل الإعلانات.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/شهريًا",
       "premiumUpgrade": "الترقية إلى Premium",
       "comparePlans": "مقارنة كل الباقات",
-      "opsPerDay": "{{count}} عملية في اليوم",
-      "opsPerDayUnlimited": "عمليات غير محدودة في اليوم",
+      "opsPerDay": "{{count}} من المهام العادية في اليوم",
+      "opsPerDayUnlimited": "مهام عادية غير محدودة في اليوم",
       "maxFileSize": "ملفات حتى {{size}}",
       "maxVideoLength": "مقاطع فيديو حتى {{duration}}",
       "maxOutput": "مخرجات بدقة حتى {{height}}p",
@@ -168,15 +168,12 @@
     "learnMore": "اقرأ سياسة الخصوصية الكاملة"
   },
   "quotaMeter": {
-    "label": "اليوم",
+    "opsLabel": "المهام",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "متبقٍ {{remaining}} من {{limit}} اليوم",
     "atLimit": "تم بلوغ الحد اليومي",
     "unlimited": "لا يوجد حد يومي لهذا الحساب",
-    "resets": "يتجدد {{when}}",
-    "moreCta": "احصل على المزيد"
+    "resets": "يتجدد {{when}}"
   },
   "accountMenu": {
     "signIn": "تسجيل الدخول",
@@ -299,6 +296,12 @@
     "result": "النتيجة",
     "runAnother": "تشغيل عملية أخرى",
     "size": "الحجم",
+    "sizeSummary": {
+      "sizes": "من {{before}} إلى {{after}}",
+      "smaller": "من {{before}} إلى {{after}}، أصغر بنسبة {{percent}}",
+      "larger": "من {{before}} إلى {{after}}، أكبر من الأصلي",
+      "lowerQuality": "جرّب جودة أقل للحصول على ملف أصغر."
+    },
     "keepsUntil": "يُحفظ حتى",
     "loading": "جارٍ تحميل المعاينة…",
     "loadFailed": "تعذّر تحميل النتيجة.",
@@ -637,8 +640,8 @@
     },
     "premiumChange": {
       "fileSize": "تقبل باقة Premium ملفات حتى {{value}}.",
-      "ops": "تتيح باقة Premium {{value}} من التحويلات في اليوم.",
-      "opsUnlimited": "لا يوجد حد يومي للتحويلات في باقة Premium.",
+      "ops": "تتيح باقة Premium {{value}} من المهام العادية في اليوم.",
+      "opsUnlimited": "لا يوجد حد يومي للمهام العادية في باقة Premium.",
       "aiOps": "تتيح باقة Premium {{value}} من مهام الذكاء الاصطناعي في اليوم.",
       "aiOpsUnlimited": "لا يوجد حد يومي لمهام الذكاء الاصطناعي في باقة Premium.",
       "exports": "تتيح باقة Premium {{value}} من عمليات التصدير في اليوم.",
@@ -654,8 +657,8 @@
     "noHigherPlan": "لا توجد باقة ترفع هذا الحد أكثر. خفّض الإعداد للمتابعة.",
     "proNote": "تخصم الترقية الفرق المحسوب بالتناسب اليوم؛ ويبقى تاريخ تجديدك كما هو.",
     "proChange": {
-      "ops": "تتيح باقة Pro {{value}} من التحويلات في اليوم.",
-      "opsUnlimited": "لا يوجد حد يومي للتحويلات في باقة Pro.",
+      "ops": "تتيح باقة Pro {{value}} من المهام العادية في اليوم.",
+      "opsUnlimited": "لا يوجد حد يومي للمهام العادية في باقة Pro.",
       "aiOps": "تتيح باقة Pro {{value}} من مهام الذكاء الاصطناعي في اليوم.",
       "aiOpsUnlimited": "لا يوجد حد يومي لمهام الذكاء الاصطناعي في باقة Pro.",
       "exports": "تتيح باقة Pro {{value}} من عمليات التصدير في اليوم.",
@@ -694,8 +697,8 @@
   "quotaChip": {
     "title": "عرض باقات Premium",
     "ops": {
-      "remaining": "متبقٍ {{remaining}} من {{limit}} تحويلًا اليوم",
-      "empty": "استُخدمت كل التحويلات اليوم وعددها {{limit}}"
+      "remaining": "متبقٍ {{remaining}} من {{limit}} من المهام العادية اليوم",
+      "empty": "استُخدمت كل المهام العادية اليوم وعددها {{limit}}"
     },
     "ai_ops": {
       "remaining": "متبقٍ {{remaining}} من {{limit}} من مهام الذكاء الاصطناعي اليوم",
@@ -800,8 +803,8 @@
     "title": "الباقات في لمحة",
     "current": "باقتك",
     "free": "مجاني",
-    "ops": "{{value}} عملية في اليوم",
-    "opsUnlimited": "عمليات غير محدودة في اليوم",
+    "ops": "{{value}} من المهام العادية في اليوم",
+    "opsUnlimited": "مهام عادية غير محدودة في اليوم",
     "aiOps": "{{value}} من مهام الذكاء الاصطناعي في اليوم",
     "aiOpsUnlimited": "مهام ذكاء اصطناعي غير محدودة في اليوم",
     "fileSize": "ملفات حتى {{value}}",

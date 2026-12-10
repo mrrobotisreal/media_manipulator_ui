@@ -2146,7 +2146,7 @@
       "anonymous": "Apri uno strumento e vai. Niente a cui registrarsi, niente conservato oltre la giornata.",
       "free": "Sei volte il volume giornaliero, cronologia salvata e progetti Darkroom che sopravvivono a un ricaricamento.",
       "premium": "Output in 4K, file lunghi, priorità nella coda GPU e niente pubblicità.",
-      "pro": "Tutto ciò che c'è in Premium, limiti giornalieri molto più alti per operazioni, lavori IA ed esportazioni, e la quota Motion più ampia."
+      "pro": "Tutto ciò che c'è in Premium, limiti giornalieri molto più alti per lavori standard, lavori IA ed esportazioni, e la quota Motion più ampia."
     },
     "rows": {
       "opsPerDay": "Lavori standard al giorno",
@@ -2225,8 +2225,8 @@
     "resets": "Si rinnova {{when}}",
     "usedOf": "{{used}} di {{limit}}",
     "metric": {
-      "ops": "Conversioni",
-      "ai_ops": "Operazioni IA",
+      "ops": "Lavori standard",
+      "ai_ops": "Lavori IA",
       "export": "Esportazioni"
     },
     "emptyHistory": "Ancora niente qui. Le tue conversioni compaiono in questo elenco appena usi uno strumento.",

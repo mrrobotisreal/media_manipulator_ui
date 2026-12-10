@@ -252,8 +252,8 @@
       "viewResult": "Ver e transferir",
       "failed": "Não foi possível iniciar a tarefa ou esta não terminou. Pode abrir a ferramenta e tentar lá.",
       "quota": {
-        "spendOps": "Utiliza 1 das suas operações comuns diárias.",
-        "spendAi": "Utiliza 1 das suas operações de IA diárias.",
+        "spendOps": "Utiliza 1 das suas tarefas normais diárias.",
+        "spendAi": "Utiliza 1 das suas tarefas de IA diárias.",
         "unlimited": "Não tem limite diário para isto.",
         "left": "Restam {{remaining}} de {{limit}} hoje.",
         "limit": "{{limit}} por dia no seu plano."

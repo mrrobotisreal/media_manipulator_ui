@@ -252,8 +252,8 @@
       "viewResult": "Ver y descargar",
       "failed": "No se pudo iniciar el trabajo o no terminó. Puedes abrir la herramienta e intentarlo ahí.",
       "quota": {
-        "spendOps": "Usa 1 de tus operaciones diarias comunes.",
-        "spendAi": "Usa 1 de tus operaciones diarias de IA.",
+        "spendOps": "Usa 1 de tus trabajos estándar diarios.",
+        "spendAi": "Usa 1 de tus trabajos de IA diarios.",
         "unlimited": "No tienes límite diario para esto.",
         "left": "Te quedan {{remaining}} de {{limit}} hoy.",
         "limit": "{{limit}} al día con tu plan."
