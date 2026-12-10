@@ -31,7 +31,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { useLocalization } from '@/i18n/useLocalization';
-import { useStudioStore, clipDuration, clipEnd, MEDI_HISTORY_PREFIX } from '@/lib/studioStore';
+import { useStudioStore, clipDuration, clipEnd, MEDI_HISTORY_PREFIX, AGENT_HISTORY_PREFIX } from '@/lib/studioStore';
 import { MEDI_BRAND } from '@/lib/assistant/brand';
 import {
   useProjectQuery,
@@ -78,6 +78,7 @@ import DraftRecoveryDialog from './draft-recovery-dialog';
 import VersionsPanel from './versions-panel';
 import CanvasDialog from './canvas-dialog';
 import { useStudioCopilot } from './studio-copilot';
+import { AgentSpikePopover } from './agent-spike';
 import ExportsPanel from './exports-panel';
 import PreferencesDialog from './preferences-dialog';
 import MediaBin from './media-bin';
@@ -733,6 +734,7 @@ const Editor: React.FC<{
             {t('contentStudio.mixer.button')}
           </Button>
           {copilot.toggle}
+          <AgentSpikePopover projectId={projectId} embedded={embedded} />
           <PreferencesDialog />
           <SpeedDialog />
           <ShortcutCheatSheet />
@@ -903,6 +905,8 @@ const EMPTY_DRAFT_SUMMARY: DraftChangeSummary = {
 
 /** "Medi|Cinematic grade" → "Medi: Cinematic grade" (the brand comes from one place). */
 function historyLabelText(label: string): string {
+  // MM184: the agent spike is operator-only and English-only (its panel too), so "AI app" is not a key.
+  if (label.startsWith(AGENT_HISTORY_PREFIX)) return `AI app: ${label.slice(AGENT_HISTORY_PREFIX.length)}`;
   return label.startsWith(MEDI_HISTORY_PREFIX) ? `${MEDI_BRAND}: ${label.slice(MEDI_HISTORY_PREFIX.length)}` : label;
 }
 
