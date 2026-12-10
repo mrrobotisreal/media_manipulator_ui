@@ -72,6 +72,9 @@ import { loadToolSidecar } from '@/lib/assistant/toolOptions/sidecars';
 import { optionsFileText } from '@/lib/assistant/toolOptions/export';
 import { RECIPE_SECTIONS, parseRecipe, type Recipe, type RecipeCriterion } from '@/lib/assistant/recipes';
 
+/** Pricing rows that appear only while a public switch is on (`views/pricing.tsx` `feature`). */
+const PRICING_ROWS_BEHIND_A_SWITCH = new Set(['connectorCallsPerDay']);
+
 /** Output directory relative to the UI repo root (the script's default). */
 export const MEDI_KNOWLEDGE_DIR = '../media_manipulator_api/internal/assistant/knowledge';
 
@@ -381,7 +384,13 @@ function pageSpecs(): PageSpec[] {
       details: [
         str(p, 'pricing.subtitle'),
         ...(['anonymous', 'free', 'premium', 'pro'] as const).map((t) => `- ${str(p, `pricing.tier.${t}`)}: ${str(p, `pricing.tierBlurb.${t}`)}`),
-        'Rows compared on the page: ' + Object.values((at(p, 'pricing.rows') ?? {}) as Record<string, string>).map((v) => fill(v)).join('; ') + '.',
+        // MM209: the connector's row shows only while MCP_PUBLIC is on, so Medi never lists it.
+        'Rows compared on the page: ' +
+          Object.entries((at(p, 'pricing.rows') ?? {}) as Record<string, string>)
+            .filter(([k]) => !PRICING_ROWS_BEHIND_A_SWITCH.has(k))
+            .map(([, v]) => fill(v))
+            .join('; ') +
+          '.',
         '### FAQ',
         ...Object.entries((at(p, 'pricing.faq') ?? {}) as Record<string, string>).map(([k, v]) => (k.startsWith('q') ? `Q: ${fill(v)}` : `A: ${fill(v)}`)),
         'Premium and Pro are monthly or yearly subscriptions paid with Stripe and can be cancelled any time from Account → Billing.',
