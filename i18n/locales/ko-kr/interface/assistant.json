@@ -354,7 +354,10 @@
         "textSize": "텍스트 크기",
         "textColor": "텍스트 색상",
         "textGravity": "텍스트 위치",
-        "depth": "깊이"
+        "depth": "깊이",
+        "speakers": "화자 라벨 붙이기",
+        "speakerCount": "화자 수",
+        "wordTimings": "단어별 타이밍 (JSON)"
       },
       "values": {
         "Center": "가운데",
