@@ -2227,6 +2227,7 @@
       "photoPresets": "Saved {{brand}} presets",
       "assistantGuide": "{{medi}} site guide",
       "assistantTurns": "{{medi}} copilot edits per day",
+      "connectorCallsPerDay": "AI app connector calls per day (beta)",
       "studioFormats": "Darkroom export formats",
       "studioAnimatedCaptions": "Darkroom animated captions",
       "studioCaptionWordEdit": "Per-word caption timing",

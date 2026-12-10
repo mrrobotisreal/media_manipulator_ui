@@ -8,6 +8,7 @@ import { create } from 'zustand';
 
 import type { StudioProject } from '@/lib/studioTypes';
 import type { ConnectorApp } from './api';
+import type { ConnectorLinkState } from './link';
 
 /** The tool groups the API sends (the connector_call analytics `group`). */
 export const CONNECTOR_TOOL_GROUPS = ['read', 'cut', 'look', 'frame', 'text', 'time', 'sound', 'marker', 'plan', 'build'] as const;
@@ -48,6 +49,8 @@ interface ConnectorActivityState {
   plan: ConnectorPlan | null;
   /** Clip ids an edit just changed, for a brief highlight; cleared after HIGHLIGHT_MS. */
   highlighted: string[];
+  /** Bumped by each highlight, so a clip changed twice in a row flashes twice. */
+  highlightSeq: number;
   /**
    * Stop on the banner: 'stopping' from the press until the API has ended the link (the tab
    * already refuses every command), then 'stopped' (the link is closed and never reconnects).
@@ -56,6 +59,8 @@ interface ConnectorActivityState {
   stopState: ConnectorStopState;
   /** Answered calls this session (the connector_stopped calls_bucket). */
   calls: number;
+  /** The tab's link as `useConnectorLink` last reported it (null while off). */
+  link: ConnectorLinkState | null;
   /** The open link's id (Stop names it), or null while not linked. */
   linkId: string | null;
   /** Bumped to restart the link ("Link this tab instead", "Let AI apps work here again"). */
@@ -64,7 +69,7 @@ interface ConnectorActivityState {
   setPlan: (plan: Omit<ConnectorPlan, 'at'>, app: ConnectorApp | null) => void;
   highlight: (clipIds: string[]) => void;
   setStopState: (stopState: ConnectorStopState) => void;
-  setLinkId: (linkId: string | null) => void;
+  setLink: (link: ConnectorLinkState | null) => void;
   /** Lift Stop and link again. */
   resume: () => void;
   /** Link again without touching anything else ("Link this tab instead"). */
@@ -79,8 +84,8 @@ interface ConnectorActivityState {
 let seq = 0;
 let highlightTimer: ReturnType<typeof setTimeout> | null = null;
 
-const session = { app: null, entries: [], plan: null, highlighted: [], calls: 0 };
-const empty = { ...session, stopState: 'none' as ConnectorStopState, linkId: null, epoch: 0 };
+const session = { app: null, entries: [], plan: null, highlighted: [], highlightSeq: 0, calls: 0 };
+const empty = { ...session, stopState: 'none' as ConnectorStopState, link: null, linkId: null, epoch: 0 };
 
 const clearHighlightTimer = () => {
   if (highlightTimer) clearTimeout(highlightTimer);
@@ -98,14 +103,15 @@ export const useConnectorActivity = create<ConnectorActivityState>((set) => ({
   setPlan: (plan, app) => set((s) => ({ app: app ?? s.app, plan: { ...plan, at: Date.now() } })),
   highlight: (clipIds) => {
     if (highlightTimer) clearTimeout(highlightTimer);
-    set({ highlighted: clipIds });
+    set((s) => ({ highlighted: clipIds, highlightSeq: s.highlightSeq + 1 }));
     highlightTimer = setTimeout(() => {
       highlightTimer = null;
       set({ highlighted: [] });
     }, HIGHLIGHT_MS);
   },
   setStopState: (stopState) => set({ stopState }),
-  setLinkId: (linkId) => set({ linkId }),
+  // The id survives a drop (Stop still names the last link while it reconnects) until another link replaces it.
+  setLink: (link) => set((s) => ({ link, linkId: link?.kind === 'linked' ? link.linkId : link === null ? null : s.linkId })),
   resume: () => set((s) => ({ stopState: 'none', epoch: s.epoch + 1 })),
   relink: () => set((s) => ({ epoch: s.epoch + 1 })),
   dismissPlan: () => set({ plan: null }),

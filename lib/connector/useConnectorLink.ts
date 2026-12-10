@@ -14,9 +14,16 @@ import { useStudioStore } from '@/lib/studioStore';
 import { useConnectorActivity } from './activity';
 import { runConnectorLink, type ConnectorLinkState } from './link';
 
-/** `epoch` restarts the link ("Link this tab", or letting apps work here again after Stop). */
+/**
+ * `epoch` restarts the link ("Link this tab", or letting apps work here again after Stop). The
+ * state also goes to the activity store, where the banner and Stop read it.
+ */
 export function useConnectorLink(projectId: string, on: boolean, captionWordEdit: boolean, epoch = 0): ConnectorLinkState | null {
-  const [state, setState] = React.useState<ConnectorLinkState | null>(null);
+  const [state, setLocal] = React.useState<ConnectorLinkState | null>(null);
+  const setState = React.useCallback((s: ConnectorLinkState | null) => {
+    setLocal(s);
+    useConnectorActivity.getState().setLink(s);
+  }, []);
   const wordEdit = React.useRef(captionWordEdit);
   React.useEffect(() => {
     wordEdit.current = captionWordEdit;
@@ -31,6 +38,7 @@ export function useConnectorLink(projectId: string, on: boolean, captionWordEdit
       store: useStudioStore,
       signal: ac.signal,
       captionWordEdit: () => wordEdit.current,
+      stopped: () => useConnectorActivity.getState().stopState !== 'none',
       projectName: () => useStudioStore.getState().project?.name ?? '',
       onState: setState,
       onPlan: ({ title, steps, app }) => activity.setPlan({ title, steps }, app),
@@ -44,7 +52,7 @@ export function useConnectorLink(projectId: string, on: boolean, captionWordEdit
       ac.abort();
       setState(null);
     };
-  }, [projectId, on, epoch]);
+  }, [projectId, on, epoch, setState]);
 
   return on ? state : null;
 }
