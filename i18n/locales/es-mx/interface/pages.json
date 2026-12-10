@@ -2825,7 +2825,9 @@
     "aliasHeading": "Guía completa, ejemplos y preguntas frecuentes",
     "aliasLink": "Lee la guía completa de {{name}}",
     "workedExamplesHeading": "Ejemplos prácticos",
-    "whenNotToUseHeading": "Cuándo no usar esta herramienta"
+    "whenNotToUseHeading": "Cuándo no usar esta herramienta",
+    "sizePresetsHeading": "Comprimir a un tamaño",
+    "sizePresetUse": "Usar este tamaño"
   },
   "contentStudioGuide": {
     "summaryTitle": "Cómo funciona Darkroom: guía rápida",
@@ -3101,7 +3103,7 @@
     "metaTitle": "Licencias de código abierto | Media Manipulator",
     "metaDesc": "El código abierto que Media Manipulator ejecuta en tu navegador o escribe en tus exportaciones, con cada licencia y dónde encontrar su código fuente.",
     "title": "Licencias de código abierto",
-    "intro": "Media Manipulator usa estas bibliotecas de código abierto en tu navegador. Parte de su código también se escribe en los archivos que exportas. Cada una se usa bajo su propia licencia, que se muestra abajo con su aviso de copyright y un enlace a su código fuente.",
+    "intro": "Media Manipulator usa estas bibliotecas de código abierto en tu navegador y, donde una entrada lo indica, un modelo de IA con licencia abierta en su propio servidor. Parte del código de las bibliotecas también se escribe en los archivos que exportas. Cada una se usa bajo su propia licencia, que se muestra abajo con su aviso de copyright y un enlace a su código fuente.",
     "note": "Las descripciones de las bibliotecas están escritas en inglés.",
     "version": "Versión",
     "license": "Licencia",
@@ -3110,7 +3112,8 @@
     "licenseText": "Texto de la licencia",
     "usedFor": "Se usa para",
     "embedded": "Su aviso de licencia se escribe en el archivo exportado.",
-    "unmodified": "Se usa sin modificar. Su código fuente está disponible en el enlace de arriba."
+    "unmodified": "Se usa sin modificar. Su código fuente está disponible en el enlace de arriba.",
+    "serverSide": "Este modelo se ejecuta en nuestro propio servidor, nunca en tu navegador, y se usa sin modificar."
   },
   "motionPage": {
     "beta": "Beta",

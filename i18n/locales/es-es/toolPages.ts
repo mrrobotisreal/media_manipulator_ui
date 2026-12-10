@@ -504,14 +504,15 @@ const esToolPages = {
     'compress-image': {
       name: 'Comprimir imagen',
       h1: 'Comprimir imágenes en línea gratis',
-      tagline: 'Reduce el tamaño de tus archivos JPG, PNG y WebP para webs más rápidas, subidas más ligeras y un compartir más fácil.',
+      tagline: 'Reduce archivos JPG, PNG y WebP por calidad, o a un tamaño en KB que tú eliges, para webs más rápidas y formularios con límite.',
       metaTitle: 'Comprimir imágenes en línea gratis | Media Manipulator',
       metaDescription: 'Compresor de imágenes gratuito en línea. Reduce el tamaño de archivos JPG, PNG y WebP manteniendo una buena calidad. Sin registro. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       ogTitle: 'Comprimir imágenes en línea gratis',
       ogDescription: 'Reduce el tamaño de archivos JPG, PNG y WebP manteniendo una buena calidad. Gratis, rápido y sin registro.',
-      intro: 'Comprimir una imagen significa recodificarla para que la misma imagen ocupe menos bytes. Esta página abre el conversor de imágenes con el campo de calidad ya fijado en 80 y el formato de salida igualado al de tu archivo, de modo que un JPG sigue siendo JPG y un WebP sigue siendo WebP. En nuestro servidor el trabajo es un único comando de ImageMagick: el archivo se orienta automáticamente según su marca de rotación EXIF y después se escribe con -quality 80, o con el número entre 1 y 100 que escribas. Para JPG y WebP, ese número es lo que decide el tamaño del archivo. Para PNG se ignora, porque PNG es un formato sin pérdida, así que la verdadera palanca para una foto PNG es cambiar la salida a JPG o WebP.',
+      intro: 'Comprimir una imagen significa recodificarla para que la misma imagen ocupe menos bytes. Esta página abre el conversor de imágenes con el campo de calidad ya fijado en 80 y el formato de salida igualado al de tu archivo, de modo que un JPG sigue siendo JPG y un WebP sigue siendo WebP. En nuestro servidor el trabajo es un único comando de ImageMagick: el archivo se orienta automáticamente según su marca de rotación EXIF y después se escribe con -quality 80, o con el número entre 1 y 100 que escribas. Para JPG y WebP, ese número es lo que decide el tamaño del archivo. Para PNG se ignora, porque PNG es un formato sin pérdida, así que la verdadera palanca para una foto PNG es cambiar la salida a JPG o WebP. Cuando un formulario o un portal te da un límite estricto, escríbelo en el campo de tamaño objetivo: para un JPG o WebP el servidor prueba calidades hasta que el archivo cabe, y reduce las dimensiones en píxeles solo si ni la calidad más baja basta.',
       whatItDoes: [
         'Recodifica la salida JPG y WebP con la calidad que elijas; el formulario empieza en 80.',
+        'También comprime un JPG o WebP a un tamaño objetivo en KB: el servidor busca la calidad de 92 a 20 y, si hace falta, reduce las dimensiones, en siete codificaciones como máximo, y nunca devuelve un archivo por encima del objetivo.',
         'Mantiene el formato de entrada a menos que lo cambies; pasar una foto PNG a WebP o JPG es de donde salen los grandes ahorros para PNG.',
         'Puede reducir las dimensiones en píxeles en la misma pasada: una anchura o altura escrita en los campos de redimensionado se aplica antes del ajuste de calidad, así que los dos ahorros se suman.',
         'Copia de vuelta las etiquetas EXIF, IPTC y XMP originales en el archivo comprimido a menos que pongas el modo de metadatos en «eliminar» (strip).',
@@ -523,8 +524,8 @@ const esToolPages = {
           description: 'Cualquier archivo hasta el límite por archivo de tu plan, que es de 200 MB para visitantes por defecto.',
         },
         {
-          title: 'Elige un número de calidad',
-          description: '80 viene preajustado. De 60 a 75 reduce más; 90 o más conserva casi todo.',
+          title: 'Elige una calidad o un tamaño',
+          description: '80 viene preajustado. De 60 a 75 reduce más; o escribe un tamaño en KB, o elige 50 KB, 100 KB, 200 KB o 1 MB.',
         },
         {
           title: 'ImageMagick recodifica',
@@ -541,6 +542,8 @@ const esToolPages = {
         'La salida PNG nunca recibe un argumento -quality, así que bajar el número en un trabajo de PNG a PNG no cambia nada. El conversor no ejecuta pngquant ni ninguna reducción de paleta; para hacer un PNG más pequeño, cambia su formato.',
         'En el modo de metadatos por defecto, el servidor ejecuta exiftool -TagsFromFile <original> -all:all -unsafe sobre el resultado, así que las etiquetas de cámara, objetivo, fecha y GPS sobreviven a la compresión. Elegir «eliminar» (strip) ejecuta en su lugar exiftool -all= sobre la salida.',
         'Un redimensionado, si estableces uno, ocurre antes de aplicar la calidad. Una anchura sola conserva la relación de aspecto; anchura más altura fuerza esa caja exacta aunque la proporción difiera.',
+        'Un tamaño objetivo ejecuta el mismo comando varias veces con distintos ajustes: primero calidad 92, luego calidad 20; si 20 cabe, una búsqueda binaria entre ambas encuentra la calidad más alta que cabe, y si no, las dimensiones se reducen con -resize a calidad 20 hasta que un tamaño cabe. Se hacen como máximo siete codificaciones y se conserva la mejor por debajo del objetivo (las dimensiones más grandes y luego la calidad más alta).',
+        'Los tamaños objetivo son decimales: 100 KB son 100.000 bytes, que también queda por debajo del límite de un formulario que quiere decir 102.400. Solo JPG y WebP admiten un objetivo; la salida PNG se rechaza con una nota para elegir JPG o WebP, porque un PNG sin pérdida no tiene calidad que ceder.',
         'En el mismo formulario hay disponibles filtros, un tinte y un texto superpuesto: el filtro se aplica justo después del redimensionado, y el tinte y el texto se añaden al final, después del ajuste de calidad.',
       ],
       whyItMatters: [
@@ -559,7 +562,7 @@ const esToolPages = {
         },
         {
           title: 'Portales de solicitudes',
-          description: 'Cumple un límite de 2 MB para la foto de carné o de un documento sin pérdida visible.',
+          description: 'Cumple un límite de 50 KB, 100 KB o 2 MB para la foto de carné o de un documento escribiéndolo como tamaño objetivo.',
         },
         {
           title: 'Copias de trabajo',
@@ -579,6 +582,7 @@ const esToolPages = {
       whenNotToUse: 'No uses compresión con pérdida en una imagen que todavía piensas editar a fondo, en un PNG cuya transparencia necesitas conservar como PNG (pasar a JPG aplana el canal alfa) ni en capturas de pantalla con texto pequeño, donde una calidad muy por debajo de 85 emborrona las letras. Si el archivo es grande solo por sus dimensiones en píxeles, el redimensionador de imágenes es el mejor primer paso; si tu objetivo es la privacidad y no el tamaño, el eliminador de EXIF quita las etiquetas sin tocar los píxeles. Y un JPG que ya se guardó a calidad 70 no se hace mucho más pequeño a 80; cada nuevo guardado añade pérdida sin una ganancia equivalente.',
       whyMediaManipulator: [
         'El comando que se ejecuta está escrito en esta página, incluido el hecho de que PNG ignora el número de calidad, así que no te quedas adivinando por qué un archivo no se ha reducido.',
+        'Un tamaño objetivo en KB es un techo, no una suposición: el servidor solo conserva un resultado en ese tamaño o por debajo, y detiene antes de subirlo un archivo que ya es lo bastante pequeño.',
         'Los controles de calidad, redimensionado, formato y metadatos están en un solo formulario y una sola subida, y no se añade ninguna marca de agua.',
         'Nada que instalar y sin necesidad de cuenta para la herramienta estándar. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       ],
@@ -605,8 +609,8 @@ const esToolPages = {
           answer: 'No, a menos que escribas una anchura o una altura. Con ambos campos vacíos, las dimensiones en píxeles no cambian y solo cambia la codificación.',
         },
         {
-          question: '¿Puedo comprimir varias imágenes de una vez?',
-          answer: 'Cada subida es un trabajo con un archivo de salida. Ejecuta la herramienta una vez por imagen; cada trabajo cuenta como una operación del cupo diario.',
+          question: '¿Cómo comprimo una imagen a 100 KB o 50 KB?',
+          answer: 'Escribe el tamaño en el campo de tamaño objetivo, o elige el botón 50 KB, 100 KB, 200 KB o 1 MB, y deja la salida en JPG o WebP. El servidor prueba primero calidades y luego dimensiones más pequeñas, siete intentos como máximo, y devuelve la mejor imagen en ese tamaño o por debajo. Un archivo que ya está por debajo se detiene antes de subirlo. Cada imagen es un trabajo.',
         },
         {
           question: '¿WebP es siempre más pequeño que JPG a la misma calidad?',
@@ -647,7 +651,7 @@ const esToolPages = {
       ],
       embed: {
         title: 'Comprimir una imagen',
-        description: 'Sube una imagen y baja el control de calidad para reducir el archivo. El formato de salida se mantiene igual por defecto, o cambia a WebP para el tamaño más pequeño. Una calidad de alrededor de 75–85 es un buen equilibrio.',
+        description: 'Sube una imagen y baja el número de calidad para reducir el archivo, o escribe un tamaño objetivo en KB (o elige 50 KB, 100 KB, 200 KB o 1 MB) para un JPG o WebP. Cambia a WebP para el tamaño más pequeño; una calidad de 75–85 es un buen equilibrio.',
       },
     },
     'image-resizer': {
@@ -1249,17 +1253,18 @@ const esToolPages = {
     'compress-video': {
       name: 'Comprimir vídeo',
       h1: 'Comprimir vídeo en línea sin estropear la calidad',
-      tagline: 'Reduce archivos MP4, WebM, MOV, MKV y AVI para la web, el correo, las redes sociales y la nube.',
+      tagline: 'Reduce archivos MP4, WebM, MOV, MKV y AVI por calidad, o a un tamaño en MB que tú eliges para Discord, WhatsApp, el correo y la web.',
       metaTitle: 'Comprimir vídeo en línea (gratis) | Media Manipulator',
       metaDescription: 'Compresor de vídeo gratuito en línea. Reduce el tamaño de archivos MP4, WebM, MOV, MKV y AVI manteniendo una buena calidad. Sin registro. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       ogTitle: 'Comprimir vídeo en línea sin estropear la calidad',
       ogDescription: 'Reduce el tamaño de archivos de vídeo MP4, WebM, MOV y AVI para la web sin perder una calidad aceptable.',
-      intro: 'Un archivo de vídeo es grande por su tasa de bits: cuántos bits gastó el codificador por cada segundo de metraje. Los móviles y los grabadores de pantalla gastan con generosidad, y por eso un clip corto en 1080p puede ocupar decenas o cientos de megabytes. Esta página abre un compresor de tres controles en lugar del conversor completo: un nivel de compresión, un contenedor de salida y, opcionalmente, una resolución y un códec. En nuestro servidor, el trabajo es un único comando de FFmpeg que recodifica la imagen con un ajuste de calidad constante (CRF) elegido según el nivel, recodifica el audio a AAC u Opus y escribe el resultado con el índice al principio del archivo, para que empiece a reproducirse antes de haberse descargado por completo.',
+      intro: 'Un archivo de vídeo es grande por su tasa de bits: cuántos bits gastó el codificador por cada segundo de metraje. Los móviles y los grabadores de pantalla gastan con generosidad, y por eso un clip corto en 1080p puede ocupar decenas o cientos de megabytes. Esta página abre un compresor compacto en lugar del conversor completo, con dos formas de pedirlo. Por calidad, eliges un nivel de compresión y FFmpeg recodifica la imagen con un ajuste de calidad constante (CRF), así que el tamaño depende del contenido. Por tamaño objetivo, escribes lo máximo que puede pesar el archivo, o eliges el botón Discord, WhatsApp o Correo, y FFmpeg codifica en dos pasadas con una tasa de bits calculada a partir de la duración del vídeo para que el resultado quede en ese número o por debajo. En ambos casos el audio se recodifica a AAC u Opus y el MP4 se escribe con su índice al principio, para que empiece a reproducirse antes de descargarse por completo.',
       whatItDoes: [
         'Recodifica el vídeo con un nivel de calidad fijo en lugar de una tasa de bits fija: Archivo más pequeño es CRF 31, Equilibrado es CRF 26 y Alta calidad es CRF 22.',
         'Genera MP4 (H.264 por defecto, o H.265/HEVC si lo eliges) o WebM (VP9 con audio Opus).',
         'Opcionalmente, reduce la imagen a 1080p, 720p o 480p en la misma pasada, conservando la relación de aspecto.',
         'Opcionalmente, elimina por completo la pista de audio para obtener el archivo más pequeño posible.',
+        'También comprime a un tamaño objetivo: escribe un tamaño en MB o elige uno predefinido, y una codificación en dos pasadas queda en ese tamaño o por debajo, bajando la resolución a 1080p, 720p o 480p cuando el tamaño es demasiado pequeño para el original. El resultado nunca supera el objetivo.',
         'Acepta subidas MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG y MPG; la página del conversor completo se encarga de ProRes y otros formatos de edición.',
       ],
       flowSteps: [
@@ -1268,8 +1273,8 @@ const esToolPages = {
           description: 'El navegador coloca el archivo directamente en nuestro depósito de almacenamiento y luego pide a la API que inicie el trabajo.',
         },
         {
-          title: 'Elige un nivel',
-          description: 'Equilibrado viene preseleccionado. Archivo más pequeño sacrifica detalle visible a cambio de tamaño; Alta calidad conserva más.',
+          title: 'Elige calidad o un tamaño objetivo',
+          description: 'Equilibrado viene preseleccionado. Para un límite estricto, cambia a Tamaño objetivo y escribe los MB o elige Discord, WhatsApp o Correo.',
         },
         {
           title: 'Si quieres, cambia el formato, la resolución o el códec',
@@ -1277,7 +1282,7 @@ const esToolPages = {
         },
         {
           title: 'FFmpeg recodifica',
-          description: 'libx264, libx265 o libvpx-vp9 con el CRF de tu nivel, más audio AAC u Opus y faststart para MP4.',
+          description: 'libx264, libx265 o libvpx-vp9 con el CRF de tu nivel, o en dos pasadas con una tasa de bits calculada para un objetivo, más audio AAC u Opus.',
         },
         {
           title: 'Descarga el archivo más pequeño',
@@ -1291,6 +1296,9 @@ const esToolPages = {
         'Una resolución elegida se convierte en scale=-1:1080, scale=-1:720 o scale=-1:480: altura fija y ancho calculado a partir de la relación de aspecto del origen. La altura se aplica tal cual, así que elegir 1080p para un origen de 720p lo amplía y hace el archivo más grande, no más pequeño; elige una altura igual o inferior a la del origen.',
         '«Eliminar la pista de audio» añade -an. Si no, el audio lo recodifica el codificador AAC nativo de FFmpeg con su tasa de bits por defecto (no se pasa -b:a; para estéreo suele rondar los 128 kbps), que es una fracción pequeña del archivo en cualquier nivel.',
         'La compresión se basa en el CRF, así que el tamaño de salida depende del contenido: unas diapositivas estáticas se comprimen mucho más que el confeti o el agua. El servidor valida que el CRF esté entre 0 y 51 y que el nivel de compresión sea uno de los tres nombres antes de empezar a codificar.',
+        'Un tamaño objetivo es una codificación en dos pasadas. La pasada 1 analiza el vídeo sin audio y escribe un archivo de estadísticas; la pasada 2 codifica con la tasa de bits media calculada (-b:v con -pass 2 para libx264 y libvpx-vp9, x265-params pass=2 para libx265). El presupuesto es el objetivo menos un 4% por la deriva del control de tasa y la sobrecarga del contenedor, menos el audio, que baja de 128 a 32 kbps a medida que el objetivo se reduce. Un tamaño objetivo no se puede combinar con un CRF ni con una tasa de bits.',
+        'El planificador calcula cuántos bits recibiría cada píxel de cada fotograma y baja el lado corto a 1080, 720 o 480 cuando son muy pocos (0,05 bits por píxel para H.264, 0,035 para H.265 y VP9); nunca amplía. Si el archivo codificado aún supera el objetivo, se repite una vez con una tasa de bits reducida en proporción al exceso; si también lo supera, el archivo se borra y el trabajo falla, y el trabajo fallido devuelve su operación diaria.',
+        'Antes de codificar, el servidor analiza el archivo subido. Cuando el objetivo está por debajo de lo que permite la duración del vídeo (al menos 100 kbps de imagen más el audio mínimo y la sobrecarga del contenedor), la solicitud se rechaza al instante con el tamaño más pequeño que funcionaría, para que subas el objetivo o recortes el vídeo.',
         'La subida también se pone en cola para el análisis automático de contenido que recibe toda conversión estándar: se muestrean fotogramas que describe un modelo de visión local, y el audio se transcribe en nuestro propio hardware. El resultado del análisis se guarda con el trabajo y no se comparte.',
       ],
       whyItMatters: [
@@ -1301,7 +1309,7 @@ const esToolPages = {
       useCases: [
         {
           title: 'Correo y chat',
-          description: 'Deja una grabación de móvil de 1 minuto por debajo de un límite de 25 MB o 100 MB sin necesidad de un enlace para compartir aparte.',
+          description: 'Deja una grabación de móvil de 1 minuto por debajo de un límite de 20, 25 o 64 MB con el botón correspondiente, sin un enlace para compartir aparte.',
         },
         {
           title: 'Vídeos principales y bucles de fondo para webs',
@@ -1327,8 +1335,26 @@ const esToolPages = {
         },
       ],
       whenNotToUse: 'No comprimas un archivo que todavía pienses editar o etalonar; cada recodificación pierde detalle, y un editor necesita el original o un intermedio ProRes del conversor completo. No lo uses para que un clip se reproduzca en un dispositivo concreto si el problema es el contenedor y no el tamaño; el conversor de vídeo cambia el formato sin bajar la calidad. Si lo único que quieres es cortar un fragmento, el recortador copia los flujos sin recodificar y es más rápido y sin pérdida. Y si el archivo es grande porque es largo, la compresión ayuda menos de lo que esperas; una grabación de 20 minutos con CRF 26 sigue siendo una grabación de 20 minutos.',
+      sizePresets: [
+        {
+          id: 'discord',
+          heading: 'Comprimir un vídeo para Discord (20 MB)',
+          body: 'La referencia para desarrolladores de Discord fija el límite de subida predeterminado en 20 MiB para todos los usuarios, así que el botón Discord apunta a 20 MB, un poco por debajo. Un clip de un minuto en 1080p a ese tamaño sale en 720p con unos 2,4 Mbps de imagen, que se ve limpio en una ventana de chat. Si tu cuenta o tu servidor permiten más, escribe ese número.',
+        },
+        {
+          id: 'whatsapp',
+          heading: 'Comprimir un vídeo para WhatsApp (64 MB)',
+          body: 'El servicio de ayuda de WhatsApp indica 64 MB como límite predeterminado de vídeo con una conexión lenta y 100 MB con una rápida, así que el botón WhatsApp usa 64 MB, el límite que cumple cualquier remitente. Un clip de tres minutos en 1080p cabe en 720p, y un archivo que ya cabe le da a WhatsApp menos motivos para volver a reducirlo por el camino.',
+        },
+        {
+          id: 'email',
+          heading: 'Comprimir un vídeo para enviarlo por correo (25 MB)',
+          body: 'Gmail permite 25 MB de adjuntos en una cuenta personal y convierte cualquier cosa mayor en un enlace de Google Drive. Otros servicios de correo fijan sus propios límites; escribe el suyo si es menor. El botón Correo apunta a 25 MB, donde caben unos dos minutos de vídeo de móvil en 1080p a 720p. Si el mensaje lleva otros adjuntos, escribe un tamaño menor para dejarles sitio.',
+        },
+      ],
       whyMediaManipulator: [
         'El CRF que hay detrás de cada nivel está escrito en esta página, así que puedes prever lo que Archivo más pequeño hará con un metraje detallado antes de esperar al resultado.',
+        'Un tamaño objetivo es una promesa, no una estimación: el resultado nunca supera el número que eliges, y un tamaño que el vídeo no puede alcanzar se rechaza antes de esperar, junto con el más pequeño que funciona.',
         'H.265 en MP4 recibe la etiqueta hvc1 que exigen los reproductores de Apple, algo que muchos compresores en línea olvidan.',
         'La codificación se ejecuta en nuestros propios servidores con FFmpeg; no se entrega nada a un servicio de procesamiento externo y no se añade ninguna marca de agua.',
         'Una compresión cuenta como una operación de tu cupo diario: 5 al día sin cuenta por defecto, 30 con una cuenta gratuita. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
@@ -1345,23 +1371,27 @@ const esToolPages = {
         },
         {
           question: '¿Cuánto más pequeño será el archivo?',
-          answer: 'Depende de la tasa de bits del origen y del contenido. Un clip de móvil a 12 Mbps tiene mucho margen y se reduce drásticamente con CRF 26; un archivo que ya estaba codificado con una tasa de bits moderada se reduce poco, porque el CRF gasta lo que la imagen necesita. Bajar a 720p y eliminar el audio siempre ayudan.',
+          answer: 'Depende de la tasa de bits del origen y del contenido. Un clip de móvil a 12 Mbps tiene mucho margen y se reduce drásticamente con CRF 26; un archivo que ya estaba codificado con una tasa de bits moderada se reduce poco, porque el CRF gasta lo que la imagen necesita. Bajar a 720p y eliminar el audio siempre ayudan. Si necesitas un número concreto, usa Tamaño objetivo y el resultado quedará en ese tamaño o por debajo.',
         },
         {
-          question: '¿El compresor añade una marca de agua o cambia la tasa de fotogramas?',
-          answer: 'No. Se conservan la tasa de fotogramas, la duración y la relación de aspecto, y no se dibuja nada sobre la imagen. Solo cambian el códec, el CRF, la altura opcional y la eliminación opcional del audio.',
+          question: '¿Cómo comprimo un vídeo para Discord?',
+          answer: 'Cambia el compresor a Tamaño objetivo y elige el botón Discord, que apunta a 20 MB, justo por debajo del límite de subida predeterminado de Discord para todos. El servidor codifica en dos pasadas para que el archivo quede en ese tamaño o por debajo, mantiene la frecuencia de fotogramas y baja la resolución solo cuando el clip es demasiado largo para ese tamaño en su resolución original.',
+        },
+        {
+          question: '¿Cuál es el vídeo más grande que puedo enviar por WhatsApp?',
+          answer: 'El servicio de ayuda de WhatsApp indica 64 MB a 480p con una conexión lenta y 100 MB a 720p con una rápida. El botón WhatsApp usa 64 MB, así que el vídeo pasa en ambos casos. Enviar un archivo que ya cabe le da a WhatsApp menos motivos para volver a reducirlo por el camino.',
+        },
+        {
+          question: '¿Cómo hago un vídeo lo bastante pequeño para enviarlo por correo?',
+          answer: 'Elige el botón Correo (25 MB, el límite de adjuntos de Gmail para cuentas personales) o escribe en MB el límite de tu proveedor. Un archivo por encima del límite se enviaría como enlace a la nube en lugar de como adjunto; un vídeo de móvil de dos minutos en 1080p cabe en 25 MB una vez bajado a 720p.',
+        },
+        {
+          question: '¿Por qué dice que lo más pequeño posible es unos N MB?',
+          answer: 'Cada segundo de vídeo necesita un mínimo de bits para mostrar algo que se pueda ver, así que un vídeo largo no cabe en un objetivo diminuto. El servidor lo comprueba antes de codificar y te indica el tamaño más pequeño que funcionaría. Sube el objetivo hasta él o recorta antes el vídeo: la mitad de duración necesita más o menos la mitad de tamaño.',
         },
         {
           question: '¿Comprimir un vídeo es gratis? ¿Qué límites tiene?',
           answer: 'Por defecto, un visitante tiene 5 operaciones al día con archivos de hasta 200 MB y 5 minutos de vídeo, y una salida de hasta 1080p; una cuenta gratuita lo amplía a 30 al día, 1 GB y 20 minutos. Una compresión que falla se reembolsa. Las cifras actuales están en la página de precios.',
-        },
-        {
-          question: '¿Por qué la salida no es más pequeña que el original?',
-          answer: 'Probablemente el origen ya estaba comprimido de forma eficiente o tiene una tasa de bits baja para su resolución. El CRF no puede bajar de lo que la imagen requiere sin un nivel más bajo. Prueba Archivo más pequeño, baja la resolución o cambia a H.265.',
-        },
-        {
-          question: '¿Puedo comprimir un vídeo sin audio o conservar el audio original intacto?',
-          answer: 'Un origen sin sonido sigue sin sonido. El audio de una pista conservada siempre se recodifica en esta página a AAC (MP4) u Opus (WebM); el conversor de vídeo completo es donde puedes fijar una tasa de bits de audio concreta.',
         },
       ],
       related: [
@@ -1398,7 +1428,7 @@ const esToolPages = {
       ],
       embed: {
         title: 'Comprimir un vídeo',
-        description: 'Sube un vídeo y elige un preajuste de calidad más bajo o una tasa de bits menor. Mantén el mismo códec para obtener el resultado más rápido, o cambia a WebM/H.265 para conseguir archivos más pequeños en dispositivos modernos. Mantener la misma resolución da el resultado de aspecto más natural.',
+        description: 'Sube un vídeo y comprímelo por calidad (un nivel) o a un tamaño objetivo en MB, escrito o fijado con el botón Discord, WhatsApp o Correo. Mantén H.264 para la máxima compatibilidad o cambia a WebM/H.265 para archivos más pequeños en dispositivos modernos.',
       },
     },
     'video-trimmer': {
@@ -1880,7 +1910,7 @@ const esToolPages = {
         'El comando exacto de extracción es ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, así que una pista estéreo a 48 kHz se mezcla a mono y se remuestrea antes de que la vea Whisper. Ese archivo intermedio ocupa 32 KB por segundo (unos 1,9 MB por minuto) de disco mientras dura el trabajo y se elimina después.',
         'whisper-ctranslate2 se lanza con --model medium --device cuda --compute_type float16 --vad_filter True y --output_format json; la API analiza ese JSON y genera ella misma el formato que elegiste. El modelo es un ajuste del servidor (WHISPER_CT2_MODEL), así que medium es el valor por defecto, no una promesa.',
         'La salida VTT empieza con la cabecera WEBVTT y numera cada subtítulo; las marcas de tiempo son HH:MM:SS.mmm. SRT es la misma lista de subtítulos con coma como separador de milisegundos. A un segmento cuyo fin es igual a su inicio se le da medio segundo para que los reproductores lo sigan mostrando.',
-        'La salida JSON contiene language, hasAudio, hasSpeech, transcript, durationSeconds y una matriz segments de {id, start, end, text}, con los tiempos redondeados al milisegundo. En esta salida no hay tiempos por palabra ni puntuaciones de confianza.',
+        'La salida JSON contiene language, hasAudio, hasSpeech, transcript, durationSeconds y una matriz segments de {id, start, end, text}, con los tiempos redondeados al milisegundo. Marca Tiempos por palabra (JSON) y cada segmento recibe además una matriz words de {word, start, end, probability}; con etiquetas de hablante, cada segmento y cada palabra indican también su hablante. Un segmento no tiene puntuación de confianza propia.',
         'Por defecto solo se ejecuta un proceso de Whisper a la vez (WHISPER_GPU_CONCURRENCY=1), y el planificador de la GPU comprueba la VRAM libre antes de empezar; el modelo medium en float16 necesita unos 3,5 GB más un margen de 512 MB. Si la tarjeta está ocupada, tu trabajo espera en la cola en lugar de fallar.',
         'Con el filtro VAD activado, un archivo que sea todo música o un habla muy débil puede devolver "Audio was detected but no recognizable speech was found." (se detectó audio, pero no se encontró habla reconocible). Ese mensaje se escribe en el archivo de transcripción para que la descarga nunca esté vacía.',
       ],
@@ -1917,7 +1947,7 @@ const esToolPages = {
           body: 'Un MP3 a 192 kbps ocupa 24 KB por segundo, así que 1.080 segundos suman unos 26 MB. Los archivos solo de audio están sujetos al mismo límite de duración que el vídeo, así que 18 minutos necesitan una cuenta gratuita (límite de 20 minutos) y no una sesión de visitante (5 minutos). No hay vídeo que saltarse, pero el archivo se convierte igualmente primero a PCM mono de 16 kHz (unos 35 MB en disco, eliminados después). El idioma se detecta a partir del audio y se escribe en el JSON como código de dos letras, y cada segmento lleva su propio tiempo de inicio y de fin. El JSON ocupa más que el TXT de la misma grabación porque cada segmento va envuelto en su propio objeto, pero sigue estando muy por debajo de un megabyte.',
         },
       ],
-      whenNotToUse: 'No lo uses cuando necesites tiempos por palabra, etiquetas de hablante o puntuaciones de confianza: la salida no tiene nada de eso, solo marcas de tiempo por segmento. Tampoco es la herramienta adecuada para un archivo cuyo audio sea música sin habla, ya que el filtro de actividad de voz lo saltará y recibirás un mensaje breve en lugar de la letra. Si solo necesitas escuchar el archivo, o quieres los subtítulos traducidos a otro idioma, lo que buscas es otro paso. Y si la grabación dura más de lo que permite tu plan (5 minutos como visitante, 20 minutos con una cuenta gratuita por defecto), recórtala primero o inicia sesión.',
+      whenNotToUse: 'No lo uses cuando necesites los nombres reales de las personas en las líneas: las etiquetas de hablante, donde el formulario las ofrece, dicen Speaker 1, Speaker 2 y así sucesivamente, y ponerles nombre te corresponde a ti. Tampoco es la herramienta adecuada para un archivo cuyo audio sea música sin habla, ya que el filtro de actividad de voz lo saltará y recibirás un mensaje breve en lugar de la letra. Si solo necesitas escuchar el archivo, o quieres los subtítulos traducidos a otro idioma, lo que buscas es otro paso. Y si la grabación dura más de lo que permite tu plan (5 minutos como visitante, 20 minutos con una cuenta gratuita por defecto), recórtala primero o inicia sesión.',
       whyMediaManipulator: [
         'Eliges VTT, SRT, TXT o JSON antes de subir el archivo, así que no hace falta una segunda conversión una vez que existe la transcripción.',
         'Whisper se ejecuta en nuestra propia GPU con la caché de modelos en modo sin conexión; ningún servicio de voz externo recibe el audio.',
@@ -1931,7 +1961,11 @@ const esToolPages = {
         },
         {
           question: '¿La transcripción JSON incluye puntuaciones de confianza o tiempos por palabra?',
-          answer: 'No. Cada segmento tiene un id, un tiempo de inicio y de fin en segundos (redondeados al milisegundo) y su texto. El archivo también registra el idioma detectado, la duración y si se encontró habla, pero no hay tiempos por palabra ni probabilidades.',
+          answer: 'Tiempos por palabra, sí: elige JSON y marca Tiempos por palabra (JSON), y cada segmento enumera sus palabras, cada una con un tiempo de inicio y de fin en segundos y la probabilidad que el modelo dio a esa palabra. Sin esa opción, cada segmento tiene un id, un tiempo de inicio y de fin (redondeados al milisegundo) y su texto. El archivo también registra el idioma detectado, la duración y si se encontró habla; un segmento no tiene puntuación de confianza propia.',
+        },
+        {
+          question: '¿Puedo obtener etiquetas de hablante?',
+          answer: 'Cuando el formulario muestra Etiquetar hablantes, márcalo y cada línea se nombra Speaker 1, Speaker 2 y así sucesivamente, en el orden en que las voces hablan por primera vez: una etiqueta de voz en cada cue VTT, el nombre en cada cambio de hablante en SRT y TXT, y un campo speaker en cada segmento JSON. Puedes fijar el número de hablantes de 2 a 8 o dejarlo en automático. Los nombres quedan en inglés en el archivo, y poner los nombres reales en su lugar te corresponde a ti. Si no ves la opción, todavía no está activada.',
         },
         {
           question: '¿Qué duración máxima puede tener el archivo que transcribo?',
@@ -6514,7 +6548,7 @@ const esToolPages = {
         },
         {
           question: '¿Puedo obtener etiquetas de hablante?',
-          answer: 'Todavía no. Cada segmento de la salida JSON tiene un tiempo de inicio y uno de fin.',
+          answer: 'Sí, cuando el formulario muestra Etiquetar hablantes: márcalo y cada línea se nombra Speaker 1, Speaker 2 y así sucesivamente, en todos los formatos, en el orden en que las voces hablan por primera vez. Si la opción no está en el formulario, todavía no está activada. Tiempos por palabra (JSON) añade cada palabra con su propio tiempo de inicio y de fin.',
         },
         {
           question: '¿Esto cuenta para mi cupo?',

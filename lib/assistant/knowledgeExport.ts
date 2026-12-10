@@ -132,8 +132,11 @@ function fill(s: string, brand: string = PHOTO_BRAND): string {
 /** Every string leaf of a copy object, in key order, as paragraphs (keys skipped by `skip`). */
 function flatten(obj: unknown, skip: RegExp = /^$/): string[] {
   const out: string[] = [];
+  // The root (and an array directly under it) walks with key '', which the default
+  // skip /^$/ matched, so every flatten() without its own skip returned nothing
+  // (pages/status.md, home.md's homeContent, voices.md's howTo and makeYourOwn).
   const walk = (v: unknown, key: string) => {
-    if (skip.test(key)) return;
+    if (key !== '' && skip.test(key)) return;
     if (typeof v === 'string') {
       if (/\{\{(?!brand)/.test(v)) return; // UI templates with runtime values
       const t = fill(v);
@@ -294,6 +297,7 @@ function toolDoc(tool: ToolPageContent): string {
     details.push(...bullets(f.processingNotes), '');
   }
   if (tool.advancedDetails?.length) details.push('### Technical details', '', ...bullets(tool.advancedDetails), '');
+  if (tool.sizePresets?.length) details.push('### Size presets', '', ...tool.sizePresets.map((p) => `- ${p.heading} (\`#${p.id}\`): ${p.body}`), '');
   if (tool.whenNotToUse) details.push('### When not to use it', '', tool.whenNotToUse, '');
   details.push('### Use cases', '', ...tool.useCases.map((u) => `- ${u.title}: ${u.description}`), '');
   if (tool.faq.length) details.push('### FAQ', '', ...tool.faq.flatMap((q) => [`Q: ${q.question}`, `A: ${q.answer}`, '']));

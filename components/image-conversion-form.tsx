@@ -18,6 +18,21 @@ import { useEffect, useRef, useState } from "react";
 import { useLocalization } from "@/i18n/useLocalization";
 import { Segmented } from "@/components/darkroom/segmented";
 import { CUTOUT_FILLS, CUTOUT_FORMATS } from "@/lib/assistant/toolOptions/fields";
+import { CompressTargetField } from "@/components/compress-target-field";
+import {
+  IMAGE_SIZE_PRESETS,
+  IMAGE_TARGET_BOUNDS,
+  IMAGE_TARGET_FORMATS,
+  KB,
+  alreadyUnderTarget,
+  compressTags,
+  formatDecimalSize,
+  imagePresetForBytes,
+  targetBytesFrom,
+  type ImagePresetId,
+} from "@/lib/compressPresets";
+import { EVENTS, normalizeMediaKind, safeFileExtension, useToolAnalytics } from "@/lib/analytics";
+import type { CompressTargetProps } from "@/lib/analytics/events";
 
 type FaceSelectionMode = 'all' | 'only_selected' | 'all_except_selected';
 
@@ -70,14 +85,16 @@ const pruneEmptyValues = (value: unknown): unknown => {
 
 // Form components for each file type
 const ImageConversionForm: React.FC<{
-  onSubmit: (data: ConversionFormData) => void;
+  /** `compress` tags a compress-image job for analytics (MM185). */
+  onSubmit: (data: ConversionFormData, compress?: CompressTargetProps) => void;
   isLoading: boolean;
   imageUrl?: string;
   file?: File;
   /** Tool-page preset/lock configuration (embedded SEO landing pages). */
   presets?: ImageFormPresets;
 }> = ({ onSubmit, isLoading, imageUrl, file, presets }) => {
-  const { t } = useLocalization(['interface', 'error', 'accessibility']);
+  const { t, formatNumber } = useLocalization(['interface', 'error', 'accessibility']);
+  const { track } = useToolAnalytics();
   const lockedFormat = presets?.lockedOutputFormat;
   const lockedAIOperation = Boolean(presets?.lockedAIImageOperation);
   const initialFormat = lockedFormat ?? presets?.defaultOutputFormat ?? 'jpg';
@@ -186,6 +203,20 @@ const ImageConversionForm: React.FC<{
   // editing, so hide those sections when one is selected to keep the form focused.
   const showImageEditing =
     selectedFormat !== 'pdf' && selectedFormat !== 'svg' && selectedFormat !== 'ico';
+  // MM185: the compress-image page aims at a size in KB (JPG and WebP), instead of the quality number.
+  const targetSizeBytes = useWatch({ control, name: 'targetSizeBytes' }) as number | undefined;
+  const targetKB: number | '' = typeof targetSizeBytes === 'number' ? targetSizeBytes / KB : '';
+  const targetFormatOk = (IMAGE_TARGET_FORMATS as readonly string[]).includes(selectedFormat);
+  const imageTargetActive = Boolean(presets?.targetSize) && targetFormatOk && typeof targetSizeBytes === 'number';
+  const activeImagePreset = imagePresetForBytes(targetSizeBytes)?.id ?? null;
+  const setTargetKB = (value: number | '') => {
+    const bytes = targetBytesFrom(value, KB, IMAGE_TARGET_BOUNDS);
+    setValue('targetSizeBytes', bytes ?? undefined, { shouldValidate: true });
+  };
+  const imageChips = presets?.targetSize
+    ? IMAGE_SIZE_PRESETS.map((p) => ({ id: p.id, value: p.bytes / KB, label: formatDecimalSize(p.bytes, formatNumber, t) }))
+    : [];
+  const underImageTarget = imageTargetActive && file ? alreadyUnderTarget(file.size, targetSizeBytes!) : false;
 
   useEffect(() => {
     // Keep ai.enabled in sync with the operation selection so the API can rely
@@ -325,8 +356,27 @@ const ImageConversionForm: React.FC<{
       delete ai.removeObjectMask;
     }
 
+    // MM185: a target replaces the quality number; it only goes with JPG and WebP, and a file
+    // already at or under it is stopped here with a note.
+    let compress: CompressTargetProps | undefined;
+    if (presets?.targetSize) {
+      const target = typeof formData.targetSizeBytes === 'number' && targetFormatOk ? formData.targetSizeBytes : undefined;
+      if (target === undefined) delete formData.targetSizeBytes;
+      if (target !== undefined && file && alreadyUnderTarget(file.size, target)) {
+        track(
+          EVENTS.FILE_REJECTED,
+          { reason: 'already_under_target', file_extension: safeFileExtension(file.name), size_bytes: file.size, limit_bytes: target },
+          { media_kind: normalizeMediaKind('image') },
+        );
+        return;
+      }
+      compress = compressTags(target, target !== undefined ? (imagePresetForBytes(target)?.id ?? null) : null);
+    } else {
+      delete formData.targetSizeBytes;
+    }
+
     console.log('Image form submitted with data:', formData);
-    onSubmit(formData as ConversionFormData);
+    onSubmit(formData as ConversionFormData, compress);
   };
 
   const onErrorHandler = (errors: Record<string, { message?: string }>) => {
@@ -453,7 +503,41 @@ const ImageConversionForm: React.FC<{
           ) : undefined}
           emphasizeResize={presets?.emphasizeResize}
           emphasis={presets?.effect === 'crop' || presets?.effect === 'filter' ? presets.effect : undefined}
+          qualityDisabled={imageTargetActive}
         />
+
+        {presets?.targetSize && (
+          <div className="rounded-lg border border-edge p-4" data-testid="image-target">
+            <CompressTargetField<ImagePresetId>
+              testId="image-target-field"
+              label={t('interface:compressTarget.image.label')}
+              unitLabel={t('interface:units.kilobytes')}
+              value={targetKB}
+              onValueChange={setTargetKB}
+              min={IMAGE_TARGET_BOUNDS.min / KB}
+              max={IMAGE_TARGET_BOUNDS.max / KB}
+              step={1}
+              chips={imageChips}
+              activeChip={activeImagePreset}
+              onChipSelect={(id) => setTargetKB(IMAGE_SIZE_PRESETS.find((p) => p.id === id)!.bytes / KB)}
+              chipsLabel={t('interface:compressTarget.image.chipsLabel')}
+              hintTone={!targetFormatOk && typeof targetSizeBytes === 'number' ? 'warning' : underImageTarget ? 'warning' : 'muted'}
+              hint={
+                !targetFormatOk ? (
+                  <span data-testid="image-target-format">{t('interface:compressTarget.image.formatOnly')}</span>
+                ) : underImageTarget && file ? (
+                  <span data-testid="target-already-under">
+                    {t('interface:compressTarget.image.alreadyUnder', { size: formatDecimalSize(file.size, formatNumber, t), target: formatDecimalSize(targetSizeBytes!, formatNumber, t) })}
+                  </span>
+                ) : typeof targetSizeBytes === 'number' ? (
+                  t('interface:compressTarget.image.hint', { target: formatDecimalSize(targetSizeBytes, formatNumber, t) })
+                ) : (
+                  t('interface:compressTarget.image.empty')
+                )
+              }
+            />
+          </div>
+        )}
 
         {selectedFormat === 'svg' && (
           <div className="border border-edge rounded-lg p-4 space-y-4">

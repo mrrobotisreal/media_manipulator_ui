@@ -6,6 +6,7 @@
     "outputFormat": "Ausgabeformat:",
     "language": "Sprache: {{language}}",
     "duration": "Dauer: {{duration}}",
+    "speakers": "Sprecher: {{total}}",
     "noAudioStream": "Kein Audiostream",
     "noSpeech": "Keine erkennbare Sprache",
     "nothingToTranscribe": "Nichts zu transkribieren",
@@ -2156,6 +2157,36 @@
         "premium": "Exporte über {{mp}} MP sind im Premium-Tarif enthalten.",
         "pro": "Exporte über {{mp}} MP sind im Pro-Tarif enthalten."
       }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Komprimieren nach",
+    "modes": {
+      "quality": "Qualität",
+      "target": "Zielgröße"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "E-Mail"
+    },
+    "video": {
+      "label": "Datei höchstens so groß machen",
+      "chipsLabel": "Größenlimits gängiger Orte, an die man Videos schickt",
+      "empty": "Geben Sie eine Größe ein oder wählen Sie, wohin das Video geht.",
+      "hint": "Das Ergebnis ist {{target}} oder kleiner. Wir wählen die Bitrate und, wenn die Größe es verlangt, die Auflösung.",
+      "alreadyUnder": "Diese Datei hat {{size}} und liegt schon unter {{target}}. Es gibt nichts zu komprimieren; senden Sie sie so, wie sie ist, oder wählen Sie eine kleinere Größe.",
+      "tooSmall": "So klein lässt sich dieses Video nicht machen. Das Kleinstmögliche sind etwa {{size}}, oder kürzen Sie das Video zuerst.",
+      "useSmallest": "{{size}} verwenden",
+      "note": "Zwei Durchgänge über das Video: Der erste misst es, der zweite verteilt die eingestellte Größe. Das dauert etwa doppelt so lange wie Komprimieren nach Qualität."
+    },
+    "image": {
+      "label": "Bild höchstens so groß machen",
+      "chipsLabel": "Gängige Größenlimits für Bilder",
+      "empty": "Geben Sie eine Größe in KB ein oder wählen Sie eine. Leer lassen, um den Qualitätswert zu verwenden.",
+      "hint": "Das Ergebnis ist {{target}} oder kleiner. Wir probieren zuerst Qualitätsstufen und verkleinern dann die Abmessungen, falls das nicht reicht.",
+      "alreadyUnder": "Dieses Bild hat {{size}} und liegt schon unter {{target}}. Es gibt nichts zu komprimieren; wählen Sie eine kleinere Größe.",
+      "formatOnly": "Eine Zielgröße funktioniert mit JPG oder WebP. PNG ist verlustfrei; wählen Sie also JPG oder WebP als Ausgabe, um eine Größe anzusteuern.",
+      "qualityByTarget": "Wird durch die Zielgröße bestimmt."
     }
   }
 }

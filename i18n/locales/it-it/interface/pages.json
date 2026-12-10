@@ -2825,7 +2825,9 @@
     "aliasHeading": "Guida completa, esempi e FAQ",
     "aliasLink": "Leggi la guida completa di {{name}}",
     "workedExamplesHeading": "Esempi pratici",
-    "whenNotToUseHeading": "Quando non usare questo strumento"
+    "whenNotToUseHeading": "Quando non usare questo strumento",
+    "sizePresetsHeading": "Comprimere a una dimensione",
+    "sizePresetUse": "Usa questa dimensione"
   },
   "contentStudioGuide": {
     "summaryTitle": "Come funziona Darkroom: guida rapida",
@@ -3101,7 +3103,7 @@
     "metaTitle": "Licenze open source | Media Manipulator",
     "metaDesc": "Il codice open source che Media Manipulator esegue nel tuo browser o scrive nelle tue esportazioni, con ogni licenza e dove trovarne il sorgente.",
     "title": "Licenze open source",
-    "intro": "Media Manipulator usa queste librerie open source nel tuo browser. Parte del loro codice viene anche scritto nei file che esporti. Ciascuna è usata secondo la propria licenza, indicata qui sotto con il suo avviso di copyright e un link al sorgente.",
+    "intro": "Media Manipulator usa queste librerie open source nel tuo browser e, dove una voce lo indica, un modello di IA con licenza aperta sul proprio server. Parte del codice delle librerie viene anche scritto nei file che esporti. Ciascuna è usata secondo la propria licenza, indicata qui sotto con il suo avviso di copyright e un link al sorgente.",
     "note": "Le descrizioni delle librerie sono scritte in inglese.",
     "version": "Versione",
     "license": "Licenza",
@@ -3110,7 +3112,8 @@
     "licenseText": "Testo della licenza",
     "usedFor": "Usata per",
     "embedded": "Il suo avviso di licenza viene scritto nel file esportato.",
-    "unmodified": "Usata senza modifiche. Il suo codice sorgente è disponibile al link qui sopra."
+    "unmodified": "Usata senza modifiche. Il suo codice sorgente è disponibile al link qui sopra.",
+    "serverSide": "Questo modello gira sul nostro server, mai nel tuo browser, ed è usato senza modifiche."
   },
   "motionPage": {
     "beta": "Beta",

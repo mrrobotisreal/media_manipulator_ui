@@ -306,7 +306,9 @@
         "px": "px",
         "s": "से.",
         "semitones": "सेमीटोन",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "ट्रांसक्रिप्ट फ़ॉर्मैट",
@@ -389,7 +391,13 @@
         "textSize": "टेक्स्ट का आकार",
         "textColor": "टेक्स्ट का रंग",
         "textGravity": "टेक्स्ट की जगह",
-        "depth": "गहराई"
+        "depth": "गहराई",
+        "speakers": "बोलने वालों को लेबल करें",
+        "speakerCount": "बोलने वालों की संख्या",
+        "wordTimings": "शब्दों की टाइमिंग (JSON)",
+        "targetMB": "टारगेट साइज़",
+        "targetKB": "टारगेट साइज़",
+        "preset": "तय साइज़"
       },
       "values": {
         "Center": "बीच में",
@@ -465,7 +473,10 @@
         "black": "काला",
         "remove": "वोकल हटाएँ",
         "isolate": "वोकल अलग करें",
-        "split": "स्टेम में बाँटें"
+        "split": "स्टेम में बाँटें",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "ईमेल"
       }
     }
   }

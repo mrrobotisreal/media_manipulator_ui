@@ -2825,7 +2825,9 @@
     "aliasHeading": "Guide complet, exemples et FAQ",
     "aliasLink": "Lire le guide complet de {{name}}",
     "workedExamplesHeading": "Exemples chiffrés",
-    "whenNotToUseHeading": "Quand ne pas utiliser cet outil"
+    "whenNotToUseHeading": "Quand ne pas utiliser cet outil",
+    "sizePresetsHeading": "Compresser à une taille",
+    "sizePresetUse": "Utiliser cette taille"
   },
   "contentStudioGuide": {
     "summaryTitle": "Comment fonctionne Darkroom : guide rapide",
@@ -3101,7 +3103,7 @@
     "metaTitle": "Licences open source | Media Manipulator",
     "metaDesc": "Le code open source que Media Manipulator exécute dans votre navigateur ou écrit dans vos exports, avec chaque licence et l'emplacement de son code source.",
     "title": "Licences open source",
-    "intro": "Media Manipulator utilise ces bibliothèques open source dans votre navigateur. Une partie de leur code est également écrite dans les fichiers que vous exportez. Chacune est utilisée sous sa propre licence, indiquée ci-dessous avec sa mention de copyright et un lien vers son code source.",
+    "intro": "Media Manipulator utilise ces bibliothèques open source dans votre navigateur et, lorsqu’une entrée le précise, un modèle d’IA sous licence ouverte sur son propre serveur. Une partie du code des bibliothèques est également écrite dans les fichiers que vous exportez. Chacune est utilisée sous sa propre licence, indiquée ci-dessous avec sa mention de copyright et un lien vers son code source.",
     "note": "Les descriptions des bibliothèques sont rédigées en anglais.",
     "version": "Version",
     "license": "Licence",
@@ -3110,7 +3112,8 @@
     "licenseText": "Texte de la licence",
     "usedFor": "Utilisée pour",
     "embedded": "Sa mention de licence est écrite dans le fichier exporté.",
-    "unmodified": "Utilisée sans modification. Son code source est disponible au lien ci-dessus."
+    "unmodified": "Utilisée sans modification. Son code source est disponible au lien ci-dessus.",
+    "serverSide": "Ce modèle s’exécute sur notre propre serveur, jamais dans votre navigateur, et est utilisé sans modification."
   },
   "motionPage": {
     "beta": "Bêta",

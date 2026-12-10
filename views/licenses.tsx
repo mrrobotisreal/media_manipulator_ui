@@ -47,6 +47,7 @@ const LicensesPage: React.FC<{ locale?: string }> = ({ locale }) => {
                   {l.usedFor}
                 </dd>
               </dl>
+              {l.kind === 'model' && <p className="mt-2 text-sm text-muted-foreground">{t('licenses.serverSide')}</p>}
               {l.embeddedInExports && <p className="mt-2 text-sm text-muted-foreground">{t('licenses.embedded')}</p>}
               {l.license === 'MPL-2.0' && <p className="mt-2 text-sm text-muted-foreground">{t('licenses.unmodified')}</p>}
               {l.notice && (

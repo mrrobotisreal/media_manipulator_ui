@@ -214,6 +214,18 @@ describe('How it works (MM193)', () => {
   });
 });
 
+// flatten()'s default skip once matched the root's empty key, so every page doc
+// built from a whole subtree without its own skip exported an empty Details.
+describe('page docs built from a whole subtree are not empty', () => {
+  it.each([
+    ['pages/status.md', 'All systems are working normally.'],
+    ['pages/home.md', 'Three steps, no account'],
+    ['pages/voices.md', 'Clone your voice'],
+  ])('%s carries its page copy', (path, phrase) => {
+    expect(files[path]).toContain(phrase);
+  });
+});
+
 describe('size budget (decision 4)', () => {
   it('whole corpus ≤ 2 MB, every doc ≤ 24 KB', () => {
     const total = Object.values(files).reduce((n, b) => n + Buffer.byteLength(b), 0);

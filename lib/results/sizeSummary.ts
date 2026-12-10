@@ -34,6 +34,17 @@ export type SizeSummary =
 
 const usable = (n: number | undefined): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0;
 
+/**
+ * MM185: the target line beside the size line, "Target 10 MB, result 9.6 MB". Only when the job
+ * was asked to fit a size and the result size is known. `met` is false only if a result somehow
+ * came back over the target (the API fails those jobs, so it should never be seen).
+ */
+export function summarizeTarget(input: { target?: number; after?: number }): { target: number; after: number; met: boolean } | null {
+  const { target, after } = input;
+  if (!usable(target) || !usable(after)) return null;
+  return { target, after, met: after <= target };
+}
+
 export function summarizeSize(input: {
   before?: number;
   after?: number;
