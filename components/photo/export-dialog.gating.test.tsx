@@ -46,7 +46,7 @@ function recorder() {
   const track: PhotoTracker = { track: (name, props) => void events.push([name, props as unknown as Record<string, unknown>]) };
   return { events, track, of: (name: string) => events.filter(([n]) => n === name).map(([, p]) => p) };
 }
-const caps = (over: Partial<PhotoCapabilities> = {}): PhotoCapabilities => ({ enabled: true, render: true, formats: ['jpg', 'png', 'webp'], maxMegapixels: 12, photoProjects: 5, photoBatch: 3, aiMasks: false, heal: false, tier: 'free', ...over });
+const caps = (over: Partial<PhotoCapabilities> = {}): PhotoCapabilities => ({ enabled: true, render: true, formats: ['jpg', 'png', 'webp'], maxMegapixels: 12, photoProjects: 5, photoBatch: 3, aiMasks: false, heal: false, psd: false, tier: 'free', ...over });
 const dlg = (c: PhotoCapabilities, extra: Partial<React.ComponentProps<typeof ExportDialog>> = {}) => (
   <Wrap>
     <ExportDialog open onOpenChange={() => undefined} doc={newPhotoDoc(8000, 6000)} projectName="P" projectId="p1" file={null} signedIn capabilities={c} originalFile={null} tiers={TIERS} {...extra} />

@@ -1466,6 +1466,8 @@
       "recent": "Your projects",
       "signInFormat": "Sign in to edit this format.",
       "decodeFailed": "This photo could not be opened.",
+      "psdNote": "Photoshop files (PSD, PSB) open as one flattened picture. Layers, text and effects are merged as Photoshop last saved them.",
+      "psdNoComposite": "This Photoshop file was saved without a flattened preview. Open it in Photoshop, turn on Maximize Compatibility, save, and try again.",
       "fromFailed": "The result could not be loaded.",
       "replace": {
         "title": "Replace the photo saved in this browser?",
