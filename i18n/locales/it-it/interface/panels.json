@@ -1547,7 +1547,8 @@
       "redEye": "Occhi rossi",
       "detail": "Dettaglio",
       "presets": "Preset",
-      "history": "Cronologia"
+      "history": "Cronologia",
+      "text": "Testo"
     },
     "slider": {
       "reset": "Reimposta",
@@ -1721,7 +1722,10 @@
       "blendMode": {
         "normal": "Normale",
         "luminosity": "Luminosità",
-        "color": "Colore"
+        "color": "Colore",
+        "multiply": "Moltiplica",
+        "screen": "Scolora",
+        "overlay": "Sovrapponi"
       },
       "duplicate": "Duplica",
       "delete": "Elimina",
@@ -2088,7 +2092,27 @@
         "maskGesture": "Impostazione maschera",
         "geometryGesture": "Impostazione geometria",
         "layerGesture": "Impostazione strato",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Aggiungi testo",
+        "editText": "Modifica testo",
+        "moveText": "Sposta testo",
+        "resizeText": "Ridimensiona testo",
+        "rotateText": "Ruota testo",
+        "lockText": "Blocca testo",
+        "unlockText": "Sblocca testo",
+        "alignText": "Allinea testo",
+        "textColor": "Colore del testo",
+        "background": "Sfondo del testo",
+        "bold": "Grassetto",
+        "font": "Carattere",
+        "fontSize": "Dimensione carattere",
+        "letterSpacing": "Spaziatura lettere",
+        "lineHeight": "Interlinea",
+        "outline": "Contorno",
+        "shadow": "Ombra",
+        "uppercase": "Tutto maiuscolo",
+        "wrap": "A capo",
+        "textGesture": "Impostazione del testo"
       }
     },
     "shortcuts": {
@@ -2164,6 +2188,103 @@
       "sizes": {
         "premium": "Le esportazioni oltre {{mp}} MP sono incluse in Premium.",
         "pro": "Le esportazioni oltre {{mp}} MP sono incluse in Pro."
+      }
+    },
+    "compose": {
+      "modeLabel": "Modalità di modifica",
+      "mode": {
+        "develop": "Sviluppo",
+        "compose": "Composizione"
+      },
+      "toolsLabel": "Strumenti di composizione",
+      "tool": {
+        "move": "Sposta e trasforma",
+        "text": "Testo: fai clic sulla foto per inserire il testo"
+      },
+      "addText": "Aggiungi testo",
+      "defaultText": "Il tuo testo",
+      "placeholder": "Scrivi il testo",
+      "noSelection": "Seleziona uno strato di testo sulla foto o in Strati, oppure aggiungine uno.",
+      "loadingFonts": "Caricamento dei caratteri…",
+      "limit": "Strati di testo: {{used}} su {{limit}}",
+      "limitReached_one": "Il tuo piano consente {{count}} strato di testo per foto.",
+      "limitReached_many": "Il tuo piano consente {{count}} strati di testo per foto.",
+      "limitReached_other": "Il tuo piano consente {{count}} strati di testo per foto.",
+      "text": "Testo",
+      "font": "Carattere",
+      "bold": "Grassetto",
+      "uppercase": "Tutto maiuscolo",
+      "size": "Dimensione",
+      "lineHeight": "Interlinea",
+      "letterSpacing": "Spaziatura lettere",
+      "align": "Allineamento",
+      "alignOption": {
+        "left": "A sinistra",
+        "center": "Al centro",
+        "right": "A destra"
+      },
+      "vAlign": "Verticale",
+      "vAlignOption": {
+        "top": "In alto",
+        "middle": "Al centro",
+        "bottom": "In basso"
+      },
+      "wrap": "A capo",
+      "wrapOption": {
+        "box": "Nel riquadro",
+        "none": "Nessun a capo"
+      },
+      "style": "Stile",
+      "fill": "Colore",
+      "opacity": "Opacità",
+      "outline": "Contorno",
+      "outlineColor": "Colore del contorno",
+      "outlineWidth": "Spessore del contorno",
+      "shadow": "Ombra",
+      "shadowColor": "Colore dell'ombra",
+      "shadowX": "Spostamento orizzontale dell'ombra",
+      "shadowY": "Spostamento verticale dell'ombra",
+      "shadowBlur": "Morbidezza dell'ombra",
+      "background": "Sfondo del testo",
+      "backgroundColor": "Colore dello sfondo",
+      "padding": "Margine interno",
+      "radius": "Arrotondamento angoli",
+      "backgroundMode": "Forma dello sfondo",
+      "backgroundModeOption": {
+        "block": "Un unico riquadro",
+        "line": "Per riga"
+      },
+      "box": "Posizione",
+      "rotate": "Rotazione",
+      "boxWidth": "Larghezza del riquadro",
+      "lock": "Blocca sulla foto",
+      "unlock": "Sblocca",
+      "scaleHandle": "Ridimensiona",
+      "rotateHandle": "Ruota",
+      "kindText": "Strato di testo",
+      "kindAdjustment": "Strato di regolazione",
+      "layerText": "Testo",
+      "layerNamed": "Testo: {{text}}",
+      "batchNote": "Gli strati di testo vengono applicati così come sono: ogni foto riceve gli stessi caratteri e gli stessi a capo.",
+      "param": {
+        "text": "Testo",
+        "family": "Carattere",
+        "weight": "Spessore",
+        "size": "Dimensione",
+        "lineHeight": "Interlinea",
+        "letterSpacing": "Spaziatura lettere",
+        "align": "Allineamento",
+        "vAlign": "Allineamento verticale",
+        "wrap": "A capo",
+        "fill": "Colore",
+        "outline": "Contorno",
+        "shadow": "Ombra",
+        "background": "Sfondo del testo",
+        "uppercase": "Tutto maiuscolo",
+        "box": "Posizione",
+        "opacity": "Opacità",
+        "blend": "Metodo di fusione",
+        "enabled": "Visibile"
       }
     }
   },

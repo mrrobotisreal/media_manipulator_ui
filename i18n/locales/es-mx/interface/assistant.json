@@ -173,7 +173,9 @@
         "flip": "Volteé la foto",
         "crop": "Recorté la foto",
         "cropAspect": "Recorté a {{aspect}}",
-        "cropReset": "Quité el recorte"
+        "cropReset": "Quité el recorte",
+        "addText": "Agregué una capa de texto",
+        "updateText": "Modifiqué {{layer}}"
       },
       "colors": {
         "red": "el rojo",

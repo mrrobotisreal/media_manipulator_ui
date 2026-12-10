@@ -169,7 +169,9 @@
         "flip": "Foto gespiegelt",
         "crop": "Foto zugeschnitten",
         "cropAspect": "Auf {{aspect}} zugeschnitten",
-        "cropReset": "Zuschnitt entfernt"
+        "cropReset": "Zuschnitt entfernt",
+        "addText": "Textebene hinzugefügt",
+        "updateText": "„{{layer}}“ geändert"
       },
       "colors": {
         "red": "Rot",

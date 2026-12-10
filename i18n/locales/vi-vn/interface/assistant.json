@@ -165,7 +165,9 @@
         "flip": "Đã lật ảnh",
         "crop": "Đã cắt ảnh",
         "cropAspect": "Đã cắt theo tỷ lệ {{aspect}}",
-        "cropReset": "Đã bỏ vùng cắt"
+        "cropReset": "Đã bỏ vùng cắt",
+        "addText": "Đã thêm lớp chữ",
+        "updateText": "Đã thay đổi {{layer}}"
       },
       "colors": {
         "red": "màu đỏ",
