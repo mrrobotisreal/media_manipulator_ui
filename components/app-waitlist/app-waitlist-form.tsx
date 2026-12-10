@@ -227,7 +227,8 @@ function WaitlistFormBody({ placement }: { placement: WaitlistPlacement }) {
             onFocus={keepFieldInView}
             aria-invalid={invalid === 'email'}
             aria-describedby={invalid === 'email' ? fid('email-error') : undefined}
-            className={cn(INPUT_CLASS, 'h-11')}
+            // Room for the fixed top nav and the consent bar when keepFieldInView scrolls it.
+            className={cn(INPUT_CLASS, 'h-11 scroll-mt-20 scroll-mb-36')}
           />
           {invalid === 'email' ? (
             <p id={fid('email-error')} className="mt-1.5 text-sm text-destructive">
