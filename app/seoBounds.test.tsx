@@ -27,7 +27,8 @@ import { ALTERNATIVES_PREFIX } from '@/content/alternatives';
 import { getToolSlugFromHref, isReviewListedToolSlug } from '@/content/reviewAllowlist';
 import { tiersFixture } from '@/lib/billing/test-utils';
 
-vi.mock('@/lib/auth/loadTiers', () => ({ loadPublicTiers: async () => tiersFixture({ withPhoto: true }) }));
+// MM209: /pricing also reads the public switches; off here (the connector row stays hidden).
+vi.mock('@/lib/auth/loadTiers', () => ({ loadPublicTiers: async () => tiersFixture({ withPhoto: true }), loadPublicFeatures: async () => null }));
 vi.mock('next/link', () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
