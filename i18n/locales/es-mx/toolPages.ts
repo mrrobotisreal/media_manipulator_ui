@@ -1884,7 +1884,7 @@ const esMxToolPages = {
         'El comando de extracción exacto es ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, así que una pista estéreo de 48 kHz se combina en mono y se remuestrea antes de que Whisper la reciba. Ese archivo intermedio ocupa 32 KB por segundo (unos 1.9 MB por minuto) de disco mientras se ejecuta el trabajo y después se elimina.',
         'whisper-ctranslate2 se lanza con --model medium --device cuda --compute_type float16 --vad_filter True y --output_format json; la API interpreta ese JSON y genera ella misma el formato que elegiste. El modelo es una configuración del servidor (WHISPER_CT2_MODEL), así que medium es el valor predeterminado, no una garantía.',
         'La salida VTT empieza con el encabezado WEBVTT y numera cada subtítulo; las marcas de tiempo tienen el formato HH:MM:SS.mmm. SRT es la misma lista de subtítulos con comas como separador de milisegundos. A un segmento cuyo final es igual a su inicio se le asigna medio segundo para que los reproductores lo sigan mostrando.',
-        'La salida JSON contiene language, hasAudio, hasSpeech, transcript, durationSeconds y un arreglo segments de {id, start, end, text} con los tiempos redondeados al milisegundo. En esta salida no hay tiempos por palabra ni puntuaciones de confianza.',
+        'La salida JSON contiene language, hasAudio, hasSpeech, transcript, durationSeconds y un arreglo segments de {id, start, end, text} con los tiempos redondeados al milisegundo. Marca Tiempos por palabra (JSON) y cada segmento recibe además un arreglo words de {word, start, end, probability}; con etiquetas de hablantes, cada segmento y cada palabra indican también su hablante. Un segmento no tiene puntuación de confianza propia.',
         'De forma predeterminada solo se ejecuta un proceso de Whisper a la vez (WHISPER_GPU_CONCURRENCY=1), y el planificador de la GPU verifica la VRAM libre antes de empezar; el modelo medium en float16 necesita unos 3.5 GB más un margen de 512 MB. Si la tarjeta está ocupada, tu trabajo espera en la cola en lugar de fallar.',
         'Con el filtro VAD activado, un archivo que es todo música o habla muy tenue puede devolver «Audio was detected but no recognizable speech was found.» (se detectó audio, pero no se encontró habla reconocible). Ese mensaje se escribe en el archivo de transcripción para que la descarga nunca esté vacía.',
       ],
@@ -1921,7 +1921,7 @@ const esMxToolPages = {
           body: 'Un MP3 de 192 kbps ocupa 24 KB por segundo, así que 1,080 segundos dan unos 26 MB. A los archivos solo de audio se les aplica el mismo límite de duración que al video, así que 18 minutos necesitan una cuenta gratuita (límite de 20 minutos) y no una sesión de visitante (5 minutos). No hay video que omitir, pero el archivo se convierte igualmente primero a PCM mono de 16 kHz (unos 35 MB en disco, que después se eliminan). El idioma se detecta a partir del audio y se escribe en el JSON como un código de dos letras, y cada segmento lleva su propia hora de inicio y de fin. El JSON es más grande que el TXT de la misma grabación porque cada segmento va envuelto en su propio objeto, pero aun así queda muy por debajo de un megabyte.',
         },
       ],
-      whenNotToUse: 'No uses esta herramienta cuando necesites tiempos por palabra, etiquetas de hablante o puntuaciones de confianza: la salida no tiene nada de eso, solo marcas de tiempo por segmento. Tampoco es la herramienta adecuada para un archivo cuyo audio es música sin habla, ya que el filtro de actividad de voz lo omitirá y recibirás un mensaje breve en lugar de la letra. Si solo necesitas escuchar el archivo, o quieres subtítulos traducidos a otro idioma, lo que buscas es otro paso. Y si la grabación dura más de lo que permite tu plan (de forma predeterminada, 5 minutos como visitante y 20 minutos con una cuenta gratuita), recórtala primero o inicia sesión.',
+      whenNotToUse: 'No uses esta herramienta cuando necesites los nombres reales de las personas en las líneas: las etiquetas de hablantes, donde el formulario las ofrece, dicen Speaker 1, Speaker 2, etcétera, y ponerles nombre depende de ti. Tampoco es la herramienta adecuada para un archivo cuyo audio es música sin habla, ya que el filtro de actividad de voz lo omitirá y recibirás un mensaje breve en lugar de la letra. Si solo necesitas escuchar el archivo, o quieres subtítulos traducidos a otro idioma, lo que buscas es otro paso. Y si la grabación dura más de lo que permite tu plan (de forma predeterminada, 5 minutos como visitante y 20 minutos con una cuenta gratuita), recórtala primero o inicia sesión.',
       whyMediaManipulator: [
         'Eliges VTT, SRT, TXT o JSON antes de subir el archivo, así que no hay un segundo paso de conversión una vez que existe la transcripción.',
         'Whisper se ejecuta en nuestra propia GPU con la caché del modelo en modo sin conexión; ningún servicio de voz externo recibe el audio.',
@@ -1935,7 +1935,11 @@ const esMxToolPages = {
         },
         {
           question: '¿La transcripción JSON incluye puntuaciones de confianza o tiempos por palabra?',
-          answer: 'No. Cada segmento tiene un id, una hora de inicio y de fin en segundos (redondeadas al milisegundo) y su texto. El archivo también registra el idioma detectado, la duración y si se encontró habla, pero no hay tiempos por palabra ni probabilidades.',
+          answer: 'Tiempos por palabra, sí: elige JSON y marca Tiempos por palabra (JSON), y cada segmento enumera sus palabras, cada una con una hora de inicio y de fin en segundos y la probabilidad que el modelo le dio a esa palabra. Sin esa opción, cada segmento tiene un id, una hora de inicio y de fin (redondeadas al milisegundo) y su texto. El archivo también registra el idioma detectado, la duración y si se encontró habla; un segmento no tiene puntuación de confianza propia.',
+        },
+        {
+          question: '¿Puedo obtener etiquetas de hablantes?',
+          answer: 'Cuando el formulario muestra Etiquetar hablantes, márcalo y cada línea se nombra Speaker 1, Speaker 2, etcétera, en el orden en que las voces hablan por primera vez: una etiqueta de voz en cada cue VTT, el nombre en cada cambio de hablante en SRT y TXT, y un campo speaker en cada segmento JSON. Puedes fijar el número de hablantes de 2 a 8 o dejarlo en automático. Los nombres se quedan en inglés en el archivo, y cambiarlos por los nombres reales depende de ti. Si no ves la opción, todavía no está activada.',
         },
         {
           question: '¿Qué tan largo puede ser el archivo que transcribo?',
@@ -6507,7 +6511,7 @@ const esMxToolPages = {
         },
         {
           question: '¿Puedo obtener etiquetas de hablantes?',
-          answer: 'Todavía no. Cada segmento de la salida JSON tiene un tiempo de inicio y uno de fin.',
+          answer: 'Sí, cuando el formulario muestra Etiquetar hablantes: márcalo y cada línea se nombra Speaker 1, Speaker 2, etcétera, en todos los formatos, en el orden en que las voces hablan por primera vez. Si la opción no aparece en el formulario, todavía no está activada. Tiempos por palabra (JSON) agrega cada palabra con su propio tiempo de inicio y de fin.',
         },
         {
           question: '¿Cuenta para mi límite?',
