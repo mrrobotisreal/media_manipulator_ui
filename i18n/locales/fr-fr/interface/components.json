@@ -543,7 +543,7 @@
       "refresh": "Actualiser mon offre",
       "confirmedPro": {
         "title": "Bienvenue dans Pro",
-        "body": "Votre paiement a abouti et votre offre est désormais Pro : les limites quotidiennes les plus élevées et le plus grand quota Motion à mesure que l'éditeur Motion se déploie."
+        "body": "Votre paiement a abouti et votre offre est désormais Pro : les limites quotidiennes les plus élevées et le plus grand quota quotidien Motion. Motion, l'éditeur d'animation SVG, est en bêta et ouvert à tous ; le nombre d'exports par jour de chaque offre figure dans le tableau de la page des tarifs."
       }
     },
     "offer": {
