@@ -23,6 +23,18 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // MM185: compress to a target size (video in MB with Discord, WhatsApp and email presets; JPG and WebP in KB).
+  {
+    id: '2026-12-10-compress-to-target-size',
+    date: '2026-12-10',
+    title: 'Compress a video or an image to a size you set',
+    body: 'The video compressor has a Target size mode. Type the most the file may weigh in MB, or pick Discord (20 MB), WhatsApp (64 MB) or Email (25 MB), and the server encodes in two passes so the result lands at or under that number, stepping the resolution down to 1080p, 720p or 480p only when the video is too long for the size. If the size cannot be reached at all, you are told the smallest one that would work before any encoding starts, and a file already under the target is stopped before it uploads. The image compressor takes a target in KB for JPG and WebP: pick 50 KB, 100 KB, 200 KB or 1 MB, or type your own, and the server tries qualities and then smaller dimensions until the photo fits. The result line shows the target next to the size you got.',
+    tags: ['new'],
+    links: [
+      { label: 'Compress video', href: '/tools/compress-video' },
+      { label: 'Compress image', href: '/tools/compress-image' },
+    ],
+  },
   // MM198: Darkroom edit by text (transcript panel, pause chips, Remove silences, Medi ripple_delete_range).
   {
     id: '2026-12-10-darkroom-edit-by-text',

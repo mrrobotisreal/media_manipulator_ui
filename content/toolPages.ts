@@ -866,7 +866,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   // ----------------------------------------------------------------------- VIDEO
   {
     slug: 'compress-video',
-    lastReviewed: '2026-12-10',
+    lastReviewed: '2026-10-29',
     name: 'Compress Video',
     h1: 'Compress Video Online Without Ruining Quality',
     tagline:
@@ -2573,7 +2573,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   },
   {
     slug: 'compress-image',
-    lastReviewed: '2026-12-10',
+    lastReviewed: '2026-10-29',
     name: 'Compress Image',
     h1: 'Compress Image Online Free',
     tagline:
