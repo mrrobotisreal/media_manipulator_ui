@@ -258,49 +258,49 @@ const UK_SEO_OVERRIDES: LocaleOverrides = {
 
 const DE_SEO_OVERRIDES: LocaleOverrides = {
   '/tools/medi': {
-    title: "Medi: KI-Guide und Bearbeitungs-Copilot | Media Manipulator",
+    title: "KI-Assistent für Medienbearbeitung: Medi | Media Manipulator",
     description:
-      "Medi findet das passende Tool, bereitet den Auftrag zur Bestätigung vor und bearbeitet Fotos, Videos und Animationen nach einer einfachen Bitte. Jede Bearbeitung ist begründet und lässt sich rückgängig machen.",
+      "Medi findet das passende Tool, bereitet den Auftrag zur Bestätigung vor und bearbeitet Fotos, Videos und Animationen auf Zuruf. Alles ist umkehrbar.",
   },
   '/tutorials/medi': {
-    title: "So verwenden Sie Medi, den Assistenten | Media Manipulator Tutorial",
+    title: "So verwenden Sie Medi, den Assistenten | Media Manipulator",
     description:
-      "Drei Abläufe mit Medi: das passende Tool finden, einen Auftrag zur Bestätigung vorbereiten und Fotos, Videos oder Animationen durch Beschreiben bearbeiten, mit einer Begründung für jede Änderung.",
+      "Drei Abläufe mit Medi: das passende Tool finden, einen Auftrag zur Bestätigung vorbereiten und Fotos, Videos oder Animationen per Beschreibung bearbeiten.",
   },
   '/tools/aperture': {
-    title: 'Aperture: Online-Fotoeditor mit Ebenen und Masken | Media Manipulator',
+    title: "Online-Fotoeditor: Ebenen, Kurven, Masken | Aperture",
     description:
-      'Bearbeiten Sie Fotos im Browser mit nicht destruktiven Einstellungsebenen, Gradationskurven, Farbbereichen, Masken und Fleckenreparatur und exportieren Sie dann JPG, PNG, WebP, AVIF oder TIFF in voller Auflösung.',
+      "Fotos im Browser: nicht destruktive Ebenen, Kurven, Farbbereiche, Masken, Reparatur und Export in voller Auflösung als JPG, PNG, WebP, AVIF oder TIFF.",
   },
   '/tutorials/aperture': {
-    title: 'So bearbeiten Sie ein Foto mit Aperture | Media-Manipulator-Tutorial',
+    title: "So bearbeiten Sie ein Foto mit Aperture | Media Manipulator",
     description:
-      'Schritt-für-Schritt-Tutorial zu Aperture: Foto öffnen, Licht und Farbe korrigieren, eine Farbe hervorheben, mit Masken bearbeiten, Makel reparieren, in voller Auflösung exportieren, Looks wiederverwenden und stapelweise anwenden.',
+      "Aperture-Tutorial: Foto öffnen, Licht und Farbe korrigieren, mit Masken arbeiten, Makel reparieren, in voller Auflösung exportieren, einen Look übertragen.",
   },
   '/tools/motion': {
-    title: 'Motion: Kostenloser SVG-Animationseditor | Media Manipulator',
+    title: "SVG animieren online: Export als Lottie und GIF | Motion",
     description:
-      'Animieren Sie SVG im Browser: Keyframes, Easing, Holds, Konturzeichnung, Bewegungspfade und Morphing. Export als animiertes SVG, Lottie JSON, React, JS, Flutter oder GIF.',
+      "Animieren Sie SVG im Browser: Keyframes, Easing, Holds, Konturen, Pfade und Morphing. Export als animiertes SVG, Lottie, React, JS, Flutter oder GIF.",
   },
   '/tutorials/motion': {
-    title: 'SVG mit Motion animieren | Media Manipulator Tutorial',
+    title: "SVG mit Motion animieren | Media Manipulator",
     description:
-      'Motion-Tutorial: SVG importieren, mit Keyframes animieren, Timing mit Easing und Holds gestalten, dann als animiertes SVG, Lottie, Code oder GIF exportieren.',
+      "Motion-Tutorial: SVG importieren, mit Keyframes animieren, Timing mit Easing und Holds gestalten, dann als SVG, Lottie, Code oder GIF exportieren.",
   },
   '/': {
-    title: 'Kostenloser Online-Konverter, -Editor und -Transkriptionsdienst für Medien | Media Manipulator',
+    title: "Kostenloser Medienkonverter und -Editor | Media Manipulator",
     description:
-      'Konvertieren, bearbeiten, komprimieren, transkribieren und analysieren Sie Bilder, Videos und Audio online. Media Manipulator bietet Medienkonvertierung, Metadaten-Tools, KI-Zusammenfassungen und datenschutzfreundliche Dateiverarbeitung.',
+      "Bilder, Videos und Audio online konvertieren, bearbeiten, komprimieren, transkribieren und prüfen. Kostenlose Tools und Editoren für Video, Foto und SVG.",
   },
   '/about': {
-    title: 'Über Media Manipulator | Kostenlose Online-Medientools von CreaTV Ltd.',
+    title: "Über Media Manipulator, ein Medien-Toolkit von CreaTV Ltd.",
     description:
-      'Media Manipulator ist ein kostenloser Dienst von CreaTV Ltd. zum Konvertieren, Bearbeiten, Komprimieren, Transkribieren und Analysieren von Bildern, Videos und Audio.',
+      "Media Manipulator ist ein kostenloser Dienst von CreaTV Ltd. zum Konvertieren, Bearbeiten, Komprimieren, Transkribieren und Prüfen von Medien.",
   },
   '/how-it-works': {
-    title: 'So funktioniert Media Manipulator | Dateikonvertierung, KI-Verarbeitung und temporäre Speicherung',
+    title: "So funktioniert Media Manipulator: Verarbeitung, KI, Daten",
     description:
-      'Erfahren Sie, wie Media Manipulator Ihre Dateien verarbeitet: Formatkonvertierung, KI-Transkription und -Zusammenfassungen, Sicherheitsprüfung der Uploads und temporäre Speicherung der Ergebnisse für bis zu 24 Stunden.',
+      "Wie Media Manipulator Dateien verarbeitet: Formatkonvertierung, KI-Transkription und Zusammenfassungen, Prüfung der Uploads und wie lange Dateien bleiben.",
   },
   '/tools': {
     title: 'Kostenlose Online-Medientools | Media Manipulator',
@@ -308,69 +308,69 @@ const DE_SEO_OVERRIDES: LocaleOverrides = {
       'Kostenlose Online-Tools für Bilder, Videos, Audio, KI und Metadaten – konvertieren, komprimieren, transkribieren, EXIF entfernen, Gesang trennen und mehr.',
   },
   '/tutorials': {
-    title: 'Media-Manipulator-Anleitungen | Tools für Bilder, Videos und Audio',
+    title: "Media-Manipulator-Tutorials: Bild, Video und Audio",
     description:
-      'Schritt-für-Schritt-Anleitungen zum Bild-, Video- und Audio-Konverter, zu Metadaten-Tools, Transkription und KI-Funktionen von Media Manipulator.',
+      "Schritt-für-Schritt-Anleitungen zum Bild-, Video- und Audio-Konverter, zu Metadaten-Tools, Transkription und KI-Funktionen von Media Manipulator.",
   },
   '/privacy-policy': {
-    title: 'Datenschutzerklärung | Media Manipulator',
+    title: "Datenschutzerklärung | Media Manipulator",
     description:
-      'Erfahren Sie, wie Media Manipulator mit hochgeladenen Dateien umgeht: temporäre Speicherung, lokale KI-Verarbeitung, Analytik, Werbung, Inhaltsprüfung und Löschung.',
+      "Wie Media Manipulator mit hochgeladenen Dateien umgeht: temporäre Speicherung, lokale KI-Verarbeitung, Analytik, Werbung, Inhaltsprüfung und Löschung.",
   },
   '/terms-of-service': {
-    title: 'Nutzungsbedingungen und Regeln zur zulässigen Nutzung | Media Manipulator',
+    title: "Nutzungsbedingungen und erlaubte Nutzung | Media Manipulator",
     description:
-      'Lesen Sie die Bedingungen von Media Manipulator: hochgeladene Inhalte, zulässige Nutzung, Dateiverarbeitung, KI-Funktionen, Werbung und Verantwortung der Nutzer.',
+      "Die Bedingungen von Media Manipulator: hochgeladene Inhalte, zulässige Nutzung, Dateiverarbeitung, KI-Funktionen, Werbung und Verantwortung der Nutzer.",
   },
   '/pricing': {
-    title: 'Preise – Media Manipulator',
+    title: "Preise und Tarife: kostenlos und bezahlt | Media Manipulator",
     description:
-      'Vergleichen Sie den kostenlosen Tarif, den Konto-Tarif und Premium: tägliche Operationslimits, Grenzen für Dateigröße und Videolänge, Ausgabeauflösung, Speicherung und Werbung.',
+      "Vergleichen Sie den kostenlosen Tarif, das Gratis-Konto und die bezahlten Tarife: Standardaufträge pro Tag, Dateigröße, Videolänge, Auflösung und Werbung.",
   },
   '/blog': {
-    title: 'Guides zu Medienkonvertierung, Komprimierung und Bearbeitung | Media Manipulator Blog',
+    title: "Guides: Konvertierung und Komprimierung | Media Manipulator",
     description:
-      'Praxisnahe Artikel über Medienformate, Komprimierung, Metadaten, Transkription und FFmpeg-basierte Dateiverarbeitung von Media Manipulator.',
+      "Praxisnahe Artikel über Medienformate, Komprimierung, Metadaten, Transkription und FFmpeg-basierte Dateiverarbeitung von Media Manipulator.",
   },
   '/blog/video/video-compression-guide': {
-    title: 'Videokomprimierung erklärt: Dateigröße reduzieren ohne Qualitätsverlust | Media Manipulator',
+    title: "Video komprimieren: Codecs, Bitrate und Dateigröße",
     description:
-      'Erfahren Sie, wie Videokomprimierung funktioniert, wie Codecs und Bitrate die Qualität beeinflussen und wie Sie Videos fürs Web verkleinern – mit praktischen Beispielen aus Media Manipulator und FFmpeg.',
+      "Wie Videokomprimierung funktioniert, wie Codecs und Bitrate die Qualität beeinflussen und wie Sie die Dateigröße eines Videos fürs Web verringern.",
   },
   '/blog/image/image-optimization-guide': {
-    title: 'Bildoptimierung erklärt: Komprimieren, Skalieren und Konvertieren fürs Web | Media Manipulator',
+    title: "JPG, PNG oder WebP: Bilder fürs Web optimieren",
     description:
-      'Erfahren Sie, wie Sie JPG, PNG, WebP, AVIF und GIF optimieren: schnellere Websites, kleinere Downloads, bessere Qualität und sicheres Teilen ohne überflüssige Metadaten.',
+      "Wie Sie JPG, PNG, WebP, AVIF und GIF optimieren: schnellere Websites, kleinere Downloads, gute Qualität und Teilen ohne überflüssige Metadaten.",
   },
   '/blog/audio/audio-quality-guide': {
-    title: 'Audioqualität erklärt: Bitrate, Formate, Komprimierung und Bereinigung | Media Manipulator',
+    title: "Audioqualität: Bitrate, Formate und Komprimierung",
     description:
-      'Erfahren Sie, wie Bitrate, Abtastrate, Kanäle, Codecs, Komprimierung, Bereinigung und Transkription Größe und Qualität von Audiodateien beeinflussen.',
+      "Erfahren Sie, wie Bitrate, Abtastrate, Kanäle, Codecs, Komprimierung, Bereinigung und Transkription Größe und Qualität von Audiodateien beeinflussen.",
   },
   '/tutorials/ai-frame-interpolation': {
-    title: 'Was ist KI-Frame-Interpolation? So funktioniert FPS-Glättung | Media Manipulator',
+    title: "Was ist Frame-Interpolation? KI-FPS-Glättung erklärt",
     description:
-      'Erfahren Sie, wie KI-Frame-Interpolation funktioniert, worin sie sich von einfacher FPS-Umwandlung unterscheidet, wann 48/60/120 fps sinnvoll sind, welche Artefakte auftreten können und wie Sie das Tool von Media Manipulator nutzen.',
+      "Wie KI-Frame-Interpolation funktioniert, was sie von einfacher FPS-Umwandlung trennt, wann mehr Bilder pro Sekunde helfen und welche Artefakte auftreten.",
   },
   '/tutorials/video/getting-started': {
-    title: 'Erste Schritte mit der Videokonvertierung | Media-Manipulator-Anleitung',
+    title: "Erste Schritte: Videos konvertieren | Media Manipulator",
     description:
-      'Konvertieren, komprimieren, schneiden und transkribieren Sie Videodateien mit den Video-Tools von Media Manipulator.',
+      "Konvertieren, komprimieren, schneiden und transkribieren Sie Videodateien mit den Video-Tools von Media Manipulator.",
   },
   '/tutorials/audio/getting-started': {
-    title: 'Erste Schritte mit der Audiokonvertierung | Media-Manipulator-Anleitung',
+    title: "Erste Schritte: Audio konvertieren | Media Manipulator",
     description:
-      'Konvertieren, komprimieren, bereinigen und transkribieren Sie Audiodateien mit den Audio-Tools von Media Manipulator.',
+      "Konvertieren, komprimieren, bereinigen und transkribieren Sie Audiodateien mit den Audio-Tools von Media Manipulator.",
   },
   '/tutorials/image/getting-started': {
-    title: 'Erste Schritte mit der Bildkonvertierung | Media-Manipulator-Anleitung',
+    title: "Erste Schritte: Bilder konvertieren | Media Manipulator",
     description:
-      'Konvertieren Sie Bilder, ändern Sie ihre Größe, schneiden Sie sie zu und entfernen Sie Metadaten mit den Tools von Media Manipulator.',
+      "Konvertieren Sie Bilder, ändern Sie ihre Größe, schneiden Sie sie zu und entfernen Sie Metadaten mit den Tools von Media Manipulator.",
   },
   '/tutorials/content-studio': {
-    title: 'Darkroom nutzen: Mehrspur-Videoschnitt im Browser | Media Manipulator',
+    title: "Video im Browser bearbeiten mit Darkroom",
     description:
-      'Schritt-für-Schritt-Anleitung für Darkroom: Medienimport, Mehrspur-Timeline, Zuschneiden, Schneiden und Ripple-Löschen, Überblendungen, Farbkorrektur, Textebenen und MP4-Export – alles im Browser.',
+      "Darkroom-Tutorial: Medien importieren, eine Multitrack-Timeline bauen, Clips trimmen und teilen, Übergänge, Farbe und Text hinzufügen und dann exportieren.",
   },
 };
 
