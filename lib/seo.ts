@@ -224,8 +224,14 @@ const webApplicationToolLd = (tool: ToolPageContent, url: string = buildCanonica
 
 // Returns a FAQPage block, or null when the tool has no real FAQ entries — we
 // never emit an empty FAQPage.
-const faqPageLd = (tool: ToolPageContent): JsonLd | null => {
-  const entries = cleanFaqEntries(tool.faq);
+const faqPageLd = (tool: ToolPageContent): JsonLd | null => faqPageFromEntries(tool.faq);
+
+/**
+ * A FAQPage block from question/answer pairs, or null when none is real. Callers pass the
+ * strings the page shows, so every marked-up question is visible (MM186, spec §4.5).
+ */
+export function faqPageFromEntries(faq: { question: string; answer: string }[]): JsonLd | null {
+  const entries = cleanFaqEntries(faq);
   if (entries.length === 0) return null;
   return {
     '@context': 'https://schema.org',
@@ -239,7 +245,7 @@ const faqPageLd = (tool: ToolPageContent): JsonLd | null => {
       },
     })),
   };
-};
+}
 
 // howToLd surfaces the tool's flow-step copy as a Google-eligible HowTo
 // snippet. Only tools whose `flowSteps` are actually a step-by-step recipe
@@ -931,84 +937,7 @@ const ROUTES: RouteSeo[] = [
           path: '/tutorials/ai-frame-interpolation',
         },
       ]),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Does AI frame interpolation improve video quality?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'It improves motion smoothness, not resolution or sharpness. The eye sees more frames per second, which makes motion feel less stuttery.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is AI frame interpolation the same as just increasing FPS?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No. Basic FPS conversion duplicates, drops, or blends frames; AI interpolation synthesizes new in-between frames using a neural network.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I convert 30fps to 60fps?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes — 30fps to 60fps is one of the most common targets and a good first test.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I convert 60fps to 120fps?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. 120fps roughly doubles the GPU work versus 60fps and produces a larger file.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Why can frame interpolation create artifacts?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The model has to guess what happens between two real frames, so fast motion, occlusions, scene cuts, hair, hands, and wheels can warp or smear in the synthesized frame.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What output format does the tool create?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'MP4 with H.264 video and AAC audio. v1 only emits MP4.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is 60fps always better than 30fps?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Not always — cinematic content is often intended at 24 or 30fps. Pick the FPS that matches how you want the result to feel.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is AI frame interpolation better than FFmpeg FPS conversion?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'For most clips, AI interpolation produces cleaner motion than FFmpeg minterpolate, though minterpolate is faster.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Why do scene cuts sometimes look strange after interpolation?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The model assumes adjacent frames belong to the same motion sequence; a hard scene cut breaks that assumption and can show a brief warp.',
-            },
-          },
-        ],
-      },
+      // The FAQPage is built by the page from the FAQ it renders, in its locale (MM186).
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',

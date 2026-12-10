@@ -254,7 +254,8 @@ export default function ToolLandingPage({
               <SectionHeading>{t('toolLandingPage.howToUseHeading')}</SectionHeading>
               <ol className="space-y-5">
                 {tool.flowSteps.map((step, idx) => (
-                  <li key={step.title || idx} className="flex gap-4">
+                  // MM186: the HowTo structured data points each step at #step-N (lib/seo.ts howToLd).
+                  <li key={step.title || idx} id={`step-${idx + 1}`} className="flex gap-4">
                     <span
                       aria-hidden="true"
                       className="relative flex shrink-0 flex-col items-center"
