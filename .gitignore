@@ -77,6 +77,7 @@ ADS.md
 lh-*.json
 /e2e/results/
 /e2e/report/
+/e2e/mobile/results/
 
 # graphify knowledge graph (local, rebuilt by git hooks; see AGENTS.md)
 /graphify-out/
