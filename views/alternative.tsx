@@ -47,9 +47,10 @@ function sourceNumbering(page: AlternativePage, paras: Para[]): Numbering {
 
 function Cites({ ids, numbering }: { ids: readonly string[]; numbering: Numbering }) {
   if (!ids.length) return null;
+  const sorted = [...ids].sort((a, b) => (numbering.get(a) ?? 0) - (numbering.get(b) ?? 0));
   return (
     <sup className="ms-0.5 whitespace-nowrap text-[0.7em] font-medium">
-      {ids.map((id, i) => (
+      {sorted.map((id, i) => (
         <span key={id}>
           {i > 0 ? <span aria-hidden="true">,</span> : null}
           <a href={`#source-${id}`} className="num text-data no-underline hover:underline" aria-label={`Source ${numbering.get(id)}`}>
