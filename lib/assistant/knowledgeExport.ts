@@ -122,7 +122,9 @@ function fill(s: string, brand: string = PHOTO_BRAND): string {
     .replace(/\{\{brand\}\}/g, brand)
     // `{{medi}}` always means the assistant (the pricing rows use it beside `{{brand}}`).
     .replace(/\{\{medi\}\}/g, MEDI_BRAND)
-    .replace(/<\/?(strong|em|code|b|i|br|span|link)[^>]*>/g, '')
+    .replace(/<\/?(strong|em|code|b|i|br|span)[^>]*>/g, '')
+    // MM193: the bare <link> of How it works' policy line (not <linkTutorials> and the like).
+    .replace(/<\/?link>/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -411,7 +413,7 @@ function pageSpecs(): PageSpec[] {
       title: seoTitle('/how-it-works', 'How it works'),
       category: 'about',
       summary: seoDesc('/how-it-works'),
-      details: flatten(at(p, 'howItWorks')),
+      details: howItWorksDetails(p),
       keywords: ['how it works', 'process', 'servers', 'GPU', 'privacy', ...seoKeywords('/how-it-works')],
     },
     {
@@ -549,6 +551,41 @@ function pageSpecs(): PageSpec[] {
     });
   }
   return specs;
+}
+
+/** Matches no key. `flatten`'s default `/^$/` also matches the root's empty key, so it skips everything. */
+const KEEP_ALL = /(?!)/;
+
+/**
+ * How it works, section by section. MM193: the "What happens to your file" table goes in as one line
+ * per tool, so each row's four answers stay together, and `{{brand}}` in the Medi section is Medi.
+ */
+function howItWorksDetails(p: Record<string, unknown>): string[] {
+  const hiw = (at(p, 'howItWorks') ?? {}) as Record<string, unknown>;
+  return Object.entries(hiw).flatMap(([k, v]) => {
+    if (k === 'yourFiles') return yourFilesLines(v as YourFilesCopy);
+    if (k === 'medi') return flatten(JSON.parse(JSON.stringify(v).replace(/\{\{brand\}\}/g, MEDI_BRAND)), KEEP_ALL);
+    return flatten(v, KEEP_ALL);
+  });
+}
+
+interface YourFilesCopy {
+  title: string;
+  intro: string;
+  columns: Record<'uploaded' | 'where' | 'others' | 'deleted', string>;
+  rows: Array<Record<'tool' | 'examples' | 'uploaded' | 'where' | 'others' | 'deleted', string>>;
+  [note: string]: unknown;
+}
+
+function yourFilesLines(y: YourFilesCopy): string[] {
+  const c = y.columns;
+  const rows = y.rows.map(
+    (r) =>
+      `- ${fill(r.tool)} (${fill(r.examples)}). ${fill(c.uploaded)}: ${fill(r.uploaded)} ${fill(c.where)}: ${fill(r.where)} ` +
+      `${fill(c.others)}: ${fill(r.others)} ${fill(c.deleted)}: ${fill(r.deleted)}`,
+  );
+  const notes = Object.fromEntries(Object.entries(y).filter(([k]) => !['title', 'intro', 'caption', 'columns', 'rows'].includes(k)));
+  return [fill(y.title), fill(y.intro), ...rows, ...flatten(notes, KEEP_ALL)];
 }
 
 const MAX_DETAIL_CHARS = 18_000;
