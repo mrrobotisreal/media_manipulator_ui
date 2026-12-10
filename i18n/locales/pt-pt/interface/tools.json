@@ -829,6 +829,21 @@
       "punchy-social": "Vibrante para redes",
       "moody": "Sombrio",
       "golden-hour": "Hora dourada"
+    },
+    "connector": {
+      "button": "App de IA",
+      "title": "App de IA ligada",
+      "body": "Uma app de IA que ligou pode ler este projeto e fazer as edições que lhe pedir. Cada edição é um passo que pode anular.",
+      "linked": "Associado. A sua app de IA ligada trabalha neste separador.",
+      "linking": "A associar este separador…",
+      "retrying": "Ligação perdida. Nova tentativa dentro de {{seconds}} s.",
+      "replaced": "Outro separador assumiu este projeto. As apps de IA trabalham agora nesse separador.",
+      "off": "O conector está desligado.",
+      "linkThisTab": "Associar este separador",
+      "manage": "Gerir apps ligadas",
+      "statusLinked": "associado",
+      "statusNotLinked": "não associado",
+      "historyLabel": "App de IA: {{step}}"
     }
   },
   "toolPage": {
