@@ -26,6 +26,7 @@ import type { PhotoPanelId } from '@/lib/photo/panelIds';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { PHOTO_TOOL_PAGES } from '@/content/photo/index';
 import { MEDI_PAGE, MEDI_PAGES_REVIEWED } from '@/content/medi/page';
+import { RECORDER_PAGE } from '@/content/recorder/page';
 
 import { RETENTION_PROMISE } from '@/content/retentionPromise';
 import { privacyNoteFor } from '@/content/toolPrivacy';
@@ -8925,6 +8926,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   ...PHOTO_TOOL_PAGES,
   // MM111: Medi's launch page, content/medi/page.ts.
   { ...MEDI_PAGE, lastReviewed: MEDI_PAGES_REVIEWED },
+  // MM203: the recorder (screen, camera, microphone), content/recorder/page.ts. Not allowlisted: noindex until Mitch has read it.
+  RECORDER_PAGE,
 ];
 
 /**

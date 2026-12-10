@@ -131,6 +131,8 @@ export type EmbeddedTask =
   | 'photo_editor'
   // Medi (MM111): the launch page renders its own panel (components/assistant/landing); the literal only types the entry.
   | 'medi_guide'
+  // The recorder (MM203) renders its own panel (components/recorder) from the static /tools/recorder route; the literal only types the entry.
+  | 'screen_recorder'
   | 'png_to_jpg'
   | 'jpg_to_png'
   | 'webp_to_png'
