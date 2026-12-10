@@ -958,5 +958,30 @@
       "rateLimited": "Bạn đã gửi khá nhiều góp ý trong một giờ. Hãy thử lại sau một lúc.",
       "honeypot": "Để trống trường này"
     }
+  },
+  "appWaitlist": {
+    "noteTitle": "Ứng dụng Media Manipulator cho Android sắp ra mắt",
+    "noteBody": "Vẫn những công cụ ấy, vẫn tài khoản ấy, ngay trên điện thoại của bạn. Để lại địa chỉ email và chúng tôi sẽ gửi cho bạn một email khi ứng dụng ra mắt. Ứng dụng cho iPhone sẽ có sau.",
+    "footerLine": "Ứng dụng Media Manipulator cho Android sắp ra mắt.",
+    "notifyMe": "Báo cho tôi",
+    "emailLabel": "Địa chỉ email",
+    "platformsLegend": "Báo cho tôi khi có bản cho",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Khi nhấn Gửi, bạn đồng ý để chúng tôi gửi cho bạn một email khi ứng dụng ra mắt cho từng điện thoại bạn đã chọn, sau đó xóa địa chỉ của bạn.",
+    "privacyLink": "Xem Chính sách quyền riêng tư",
+    "send": "Gửi",
+    "sending": "Đang gửi…",
+    "honeypot": "Để trống trường này",
+    "invalidEmail": "Nhập địa chỉ email, ví dụ name@example.com.",
+    "invalidPlatforms": "Chọn ít nhất một điện thoại.",
+    "sentTitle": "Kiểm tra hộp thư để xác nhận",
+    "sentBody": "Chúng tôi đã gửi một liên kết đến {{email}}. Địa chỉ của bạn chỉ vào danh sách khi bạn nhấn vào liên kết đó; nếu không, chúng tôi sẽ xóa nó sau 7 ngày.",
+    "error": "Không gửi được. Hãy kiểm tra địa chỉ email rồi thử lại.",
+    "tryLater": "Hiện chúng tôi chưa thể thêm bạn. Vui lòng thử lại sau.",
+    "linkConfirmed": "Bạn đã có tên trong danh sách. Chúng tôi sẽ gửi cho bạn một email khi ứng dụng ra mắt cho điện thoại của bạn.",
+    "linkExpired": "Liên kết xác nhận này đã hết hạn. Hãy gửi lại biểu mẫu để nhận liên kết mới.",
+    "linkRemoved": "Địa chỉ của bạn đã được xóa khỏi danh sách. Chúng tôi sẽ không gửi email cho bạn về ứng dụng.",
+    "linkUnknown": "Liên kết này không khớp với địa chỉ nào trong danh sách. Có thể địa chỉ đó đã bị xóa."
   }
 }

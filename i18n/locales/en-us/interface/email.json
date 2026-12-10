@@ -51,7 +51,7 @@
       "platformIos": "iPhone",
       "platformBoth": "Android and iPhone",
       "cta": "Confirm my email",
-      "promise": "We will send you one email when the app is available for the phone you picked, then delete your address. No newsletter, nothing else.",
+      "promise": "We will send you one email when the app is available for each phone you picked, then delete your address. No newsletter, nothing else.",
       "ignore": "Did not ask for this? Ignore this email: an address nobody confirms is deleted within 7 days.",
       "unsubscribe": "Remove my address from the list"
     }

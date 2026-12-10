@@ -43,6 +43,17 @@
       "subject": "Votre compte a été supprimé",
       "body": "Votre compte Media Manipulator et les fichiers qui y étaient enregistrés ont été supprimés, comme vous l'avez demandé. Tout abonnement actif a été annulé.",
       "contact": "Si vous n'êtes pas à l'origine de cette demande, répondez à cet e-mail pour nous le signaler."
+    },
+    "appWaitlistConfirm": {
+      "subject": "Confirmez votre adresse e-mail pour l’application Media Manipulator",
+      "intro": "Vous nous avez demandé de vous prévenir quand l’application Media Manipulator sortira pour {{platforms}}. Merci de confirmer qu’il s’agit bien de votre adresse e-mail :",
+      "platformAndroid": "Android",
+      "platformIos": "iPhone",
+      "platformBoth": "Android et iPhone",
+      "cta": "Confirmer mon adresse",
+      "promise": "Nous vous enverrons un seul e-mail quand l’application sera disponible pour chaque téléphone choisi, puis nous supprimerons votre adresse. Pas de newsletter, rien d’autre.",
+      "ignore": "Vous n’avez rien demandé ? Ignorez cet e-mail : une adresse que personne ne confirme est supprimée sous 7 jours.",
+      "unsubscribe": "Retirer mon adresse de la liste"
     }
   }
 }

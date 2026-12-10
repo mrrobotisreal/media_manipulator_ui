@@ -961,5 +961,30 @@
       "rateLimited": "Cela fait beaucoup de retours en une heure. Réessayez un peu plus tard.",
       "honeypot": "Laissez ce champ vide"
     }
+  },
+  "appWaitlist": {
+    "noteTitle": "L’application Media Manipulator pour Android arrive",
+    "noteBody": "Les mêmes outils et le même compte, sur votre téléphone. Laissez votre adresse e-mail et nous vous enverrons un seul e-mail à sa sortie. Une application iPhone suivra plus tard.",
+    "footerLine": "L’application Media Manipulator pour Android arrive.",
+    "notifyMe": "Me prévenir",
+    "emailLabel": "Adresse e-mail",
+    "platformsLegend": "Prévenez-moi à sa sortie pour",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "En appuyant sur Envoyer, vous acceptez que nous vous envoyions un seul e-mail quand l’application sortira pour chaque téléphone coché, puis que nous supprimions votre adresse.",
+    "privacyLink": "Voir la Politique de confidentialité",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "honeypot": "Laissez ce champ vide",
+    "invalidEmail": "Saisissez une adresse e-mail, par exemple nom@exemple.com.",
+    "invalidPlatforms": "Cochez au moins un téléphone.",
+    "sentTitle": "Consultez votre boîte de réception pour confirmer",
+    "sentBody": "Nous avons envoyé un lien à {{email}}. Votre adresse n’est ajoutée à la liste que lorsque vous cliquez dessus ; sinon, nous la supprimons au bout de 7 jours.",
+    "error": "L’envoi a échoué. Vérifiez votre adresse e-mail et réessayez.",
+    "tryLater": "Nous ne pouvons pas vous inscrire pour le moment. Réessayez plus tard.",
+    "linkConfirmed": "Vous êtes sur la liste. Nous vous enverrons un seul e-mail quand l’application sortira pour votre téléphone.",
+    "linkExpired": "Ce lien de confirmation a expiré. Renvoyez le formulaire pour en recevoir un nouveau.",
+    "linkRemoved": "Votre adresse a été retirée de la liste. Nous ne vous écrirons pas au sujet de l’application.",
+    "linkUnknown": "Ce lien ne correspond à aucune adresse de la liste. Elle a peut-être déjà été retirée."
   }
 }

@@ -961,5 +961,30 @@
       "rateLimited": "Das ist viel Feedback für eine Stunde. Versuchen Sie es etwas später erneut.",
       "honeypot": "Lassen Sie dieses Feld leer"
     }
+  },
+  "appWaitlist": {
+    "noteTitle": "Die Media Manipulator App für Android kommt",
+    "noteBody": "Dieselben Tools und dasselbe Konto, auf Ihrem Smartphone. Hinterlassen Sie Ihre E-Mail-Adresse, und wir schicken Ihnen eine E-Mail, sobald sie erscheint. Eine iPhone-App folgt später.",
+    "footerLine": "Die Media Manipulator App für Android kommt.",
+    "notifyMe": "Benachrichtigen",
+    "emailLabel": "E-Mail-Adresse",
+    "platformsLegend": "Sagen Sie mir Bescheid, wenn sie erscheint für",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Mit „Senden“ stimmen Sie zu, dass wir Ihnen eine E-Mail schicken, sobald die App für jedes angekreuzte Smartphone erscheint, und Ihre Adresse danach löschen.",
+    "privacyLink": "Siehe Datenschutzerklärung",
+    "send": "Senden",
+    "sending": "Wird gesendet …",
+    "honeypot": "Lassen Sie dieses Feld leer",
+    "invalidEmail": "Geben Sie eine E-Mail-Adresse ein, z. B. name@example.com.",
+    "invalidPlatforms": "Kreuzen Sie mindestens ein Smartphone an.",
+    "sentTitle": "Bestätigen Sie die Adresse in Ihrem Posteingang",
+    "sentBody": "Wir haben einen Link an {{email}} geschickt. Ihre Adresse kommt erst auf die Liste, wenn Sie ihn anklicken; sonst löschen wir sie nach 7 Tagen.",
+    "error": "Das hat nicht geklappt. Prüfen Sie Ihre E-Mail-Adresse und versuchen Sie es erneut.",
+    "tryLater": "Wir können Sie gerade nicht eintragen. Bitte versuchen Sie es später noch einmal.",
+    "linkConfirmed": "Sie stehen auf der Liste. Wir schicken Ihnen eine E-Mail, sobald die App für Ihr Smartphone erscheint.",
+    "linkExpired": "Dieser Bestätigungslink ist abgelaufen. Senden Sie das Formular erneut, um einen neuen zu erhalten.",
+    "linkRemoved": "Ihre Adresse steht nicht mehr auf der Liste. Wir schreiben Ihnen nicht wegen der App.",
+    "linkUnknown": "Dieser Link passt zu keiner Adresse auf der Liste. Vielleicht wurde sie schon entfernt."
   }
 }

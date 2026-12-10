@@ -961,5 +961,30 @@
       "rateLimited": "Son muchos comentarios en una hora. Vuelve a intentarlo un poco más tarde.",
       "honeypot": "Deja este campo vacío"
     }
+  },
+  "appWaitlist": {
+    "noteTitle": "La app de Media Manipulator para Android ya viene",
+    "noteBody": "Las mismas herramientas y la misma cuenta, en tu celular. Déjanos tu correo electrónico y te mandaremos un solo correo cuando salga. La app para iPhone llegará después.",
+    "footerLine": "La app de Media Manipulator para Android ya viene.",
+    "notifyMe": "Avísenme",
+    "emailLabel": "Correo electrónico",
+    "platformsLegend": "Avísenme cuando salga para",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Al presionar Enviar aceptas que te mandemos un solo correo cuando la app salga para cada celular que marcaste y que después borremos tu dirección.",
+    "privacyLink": "Consulta la Política de privacidad",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "honeypot": "Deja este campo vacío",
+    "invalidEmail": "Escribe una dirección de correo electrónico, como nombre@ejemplo.com.",
+    "invalidPlatforms": "Marca al menos un celular.",
+    "sentTitle": "Revisa tu bandeja de entrada para confirmar",
+    "sentBody": "Mandamos un enlace a {{email}}. Tu dirección entra en la lista solo cuando lo presiones; si no, la borraremos después de 7 días.",
+    "error": "No se pudo enviar. Revisa tu dirección de correo e inténtalo de nuevo.",
+    "tryLater": "En este momento no podemos agregarte. Inténtalo más tarde.",
+    "linkConfirmed": "Ya estás en la lista. Te mandaremos un solo correo cuando la app salga para tu celular.",
+    "linkExpired": "Este enlace de confirmación ya venció. Vuelve a enviar el formulario para recibir uno nuevo.",
+    "linkRemoved": "Tu dirección ya no está en la lista. No te escribiremos sobre la app.",
+    "linkUnknown": "Este enlace no corresponde a ninguna dirección de la lista. Es posible que ya se haya eliminado."
   }
 }

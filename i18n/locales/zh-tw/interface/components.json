@@ -958,5 +958,30 @@
       "rateLimited": "一小時內的意見回饋有點多了。請稍後再試。",
       "honeypot": "此欄位請留白"
     }
+  },
+  "appWaitlist": {
+    "noteTitle": "Media Manipulator Android 應用程式即將推出",
+    "noteBody": "同樣的工具、同一個帳號，裝進你的手機。留下你的電子郵件地址，應用程式推出時我們會寄一封信通知你。iPhone 應用程式稍後推出。",
+    "footerLine": "Media Manipulator Android 應用程式即將推出。",
+    "notifyMe": "通知我",
+    "emailLabel": "電子郵件地址",
+    "platformsLegend": "推出時通知我的裝置",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "按下「送出」即表示你同意：應用程式在你勾選的每種手機上推出時，我們寄一封信給你，之後刪除你的地址。",
+    "privacyLink": "查看隱私權政策",
+    "send": "送出",
+    "sending": "傳送中…",
+    "honeypot": "此欄位請留白",
+    "invalidEmail": "請輸入電子郵件地址，例如 name@example.com。",
+    "invalidPlatforms": "請至少勾選一種手機。",
+    "sentTitle": "請到收件匣確認",
+    "sentBody": "我們已寄送連結到 {{email}}。你按下連結後，地址才會加入名單；否則我們會在 7 天後刪除它。",
+    "error": "傳送失敗。請檢查你的電子郵件地址後再試一次。",
+    "tryLater": "目前無法為你登記，請稍後再試。",
+    "linkConfirmed": "你已加入名單。應用程式在你的手機上推出時，我們會寄一封信給你。",
+    "linkExpired": "此確認連結已過期。請重新送出表單以取得新連結。",
+    "linkRemoved": "你的地址已從名單中移除。我們不會再就此應用程式寄信給你。",
+    "linkUnknown": "此連結與名單中的任何地址都不相符，該地址可能已被移除。"
   }
 }

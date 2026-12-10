@@ -41,6 +41,17 @@
       "subject": "Tài khoản của bạn đã bị xóa",
       "body": "Tài khoản Media Manipulator của bạn và các tệp lưu trong đó đã bị xóa theo yêu cầu của bạn. Mọi gói đăng ký đang hoạt động đã được hủy.",
       "contact": "Nếu bạn không yêu cầu việc này, hãy trả lời email này và cho chúng tôi biết."
+    },
+    "appWaitlistConfirm": {
+      "subject": "Xác nhận email của bạn cho ứng dụng Media Manipulator",
+      "intro": "Bạn đã nhờ chúng tôi báo khi ứng dụng Media Manipulator ra mắt cho {{platforms}}. Vui lòng xác nhận đây là địa chỉ email của bạn:",
+      "platformAndroid": "Android",
+      "platformIos": "iPhone",
+      "platformBoth": "Android và iPhone",
+      "cta": "Xác nhận email của tôi",
+      "promise": "Chúng tôi sẽ gửi cho bạn một email khi ứng dụng có cho từng điện thoại bạn đã chọn, sau đó xóa địa chỉ của bạn. Không có bản tin, không có gì khác.",
+      "ignore": "Bạn không yêu cầu việc này? Hãy bỏ qua email này: địa chỉ không ai xác nhận sẽ bị xóa trong vòng 7 ngày.",
+      "unsubscribe": "Xóa địa chỉ của tôi khỏi danh sách"
     }
   }
 }
