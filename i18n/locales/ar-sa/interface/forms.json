@@ -96,7 +96,7 @@
       "title": "أدوات الصور بالذكاء الاصطناعي",
       "tooltipIntro": "تُنفَّذ عملية ذكاء اصطناعي واحدة لكل مهمة على خادم GPU المحلي لدينا. يُتخطى مسار ImageMagick القياسي لتلك المهمة.",
       "tooltipFacePrivacy": "<strong>خصوصية الوجوه</strong>: اكتشاف الوجوه وإخفاؤها (تمويه أو تبكسل أو مربع أسود).",
-      "tooltipRemoveBackground": "<strong>إزالة الخلفية</strong>: تُخرج صورة PNG شفافة عبر rembg مع BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>إزالة الخلفية</strong>: تقصّ العنصر الرئيسي عبر rembg مع BiRefNet/ISNet/U2Net وتُخرجه PNG أو WebP شفافًا، أو JPG على خلفية بيضاء أو سوداء.",
       "tooltipAiUpscale": "<strong>رفع الدقة بالذكاء الاصطناعي</strong>: Real-ESRGAN ncnn Vulkan بمعامل 2x أو 4x.",
       "tooltipRedactText": "<strong>حجب النصوص / المعلومات الشخصية</strong>: حجب قائم على التعرّف الضوئي على الحروف.",
       "tooltipRemoveObject": "<strong>إزالة عنصر</strong>: ارسم مستطيلات فوق العناصر غير المرغوبة؛ ويعيد ترميم LaMa بناء المنطقة خلفها.",
@@ -153,7 +153,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "الناتج دائمًا بصيغة PNG للحفاظ على الشفافية."
+        "formatNote": "تحتفظ PNG وWebP بالخلفية الشفافة. لا شفافية في JPG، فاختر الأبيض أو الأسود تحت الصيغة.",
+        "jpgWarning": "لا شفافية في JPG: تصبح الخلفية الممسوحة باللون الذي تختاره هنا.",
+        "fillLabel": "لون خلفية JPG",
+        "fill": {
+          "white": "أبيض",
+          "black": "أسود"
+        }
       },
       "upscale": {
         "scaleLabel": "المعامل",
