@@ -281,7 +281,9 @@
         "px": "px",
         "s": "שנ׳",
         "semitones": "חצאי טונים",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "פורמט תמליל",
@@ -362,7 +364,10 @@
         "textSize": "גודל טקסט",
         "textColor": "צבע טקסט",
         "textGravity": "מיקום הטקסט",
-        "depth": "עומק"
+        "depth": "עומק",
+        "targetMB": "גודל יעד",
+        "targetKB": "גודל יעד",
+        "preset": "גודל מוגדר מראש"
       },
       "values": {
         "Center": "מרכז",
@@ -435,7 +440,10 @@
         "vintage": "וינטג׳",
         "vocal": "ווקאלי",
         "white": "לבן",
-        "black": "שחור"
+        "black": "שחור",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "אימייל"
       }
     }
   }
