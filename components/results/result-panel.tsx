@@ -512,7 +512,7 @@ function ResultPanelBody({
   } else if (shown === 'result' && sideEntry.needsBlob && blobState.status !== 'ready') {
     stage = (
       <p role="status" className="flex items-center gap-2 text-muted-foreground">
-        <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+        <Loader2 aria-hidden="true" className="size-4 animate-spin" />
         {t('resultPanel.loading')}
       </p>
     );
@@ -601,7 +601,7 @@ function ResultPanelBody({
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-success px-5 py-2 font-medium text-success-foreground transition-colors hover:bg-success/90 disabled:cursor-wait disabled:opacity-80"
         >
           {isDownloading ? (
-            <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+            <Loader2 aria-hidden="true" className="size-4 animate-spin" />
           ) : (
             <Download aria-hidden="true" className="size-4" />
           )}
@@ -653,10 +653,10 @@ function ResultPanelBody({
             data-track="tool.share"
             data-track-via="share_link_copied"
             disabled={shareAction.busy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2 disabled:opacity-60"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2 disabled:opacity-60"
           >
             {shareAction.busy ? (
-              <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
             ) : (
               <Link2 aria-hidden="true" className="size-4" />
             )}
@@ -668,7 +668,7 @@ function ResultPanelBody({
             type="button"
             onClick={onRunAnother}
             data-track="tool.result:run-another"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2"
           >
             <RotateCcw aria-hidden="true" className="size-4" />
             {t('resultPanel.runAnother')}
