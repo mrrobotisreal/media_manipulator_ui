@@ -3032,7 +3032,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Posso obter identificação dos oradores?',
-          answer: 'Ainda não. Cada segmento da saída JSON tem um início e um fim.',
+          answer: 'Sim, quando o formulário mostra Identificar oradores: marque a opção e cada linha recebe o nome Speaker 1, Speaker 2 e assim por diante, em todos os formatos, pela ordem em que as vozes falam pela primeira vez. Se a opção não está no formulário, ainda não está ativada. Tempos por palavra (JSON) acrescenta cada palavra com o respetivo tempo de início e de fim.',
         },
         {
           question: 'Conta para o meu limite?',
@@ -6384,7 +6384,7 @@ const ptPtToolPages = {
         'O comando de extração exato é ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, pelo que uma faixa estéreo de 48 kHz é convertida em mono e reamostrada antes de chegar ao Whisper. Esse ficheiro intermédio ocupa 32 KB por segundo (cerca de 1,9 MB por minuto) de disco enquanto a tarefa decorre e é removido no fim.',
         'O whisper-ctranslate2 é lançado com --model medium --device cuda --compute_type float16 --vad_filter True e --output_format json; a API interpreta esse JSON e gera ela própria o formato escolhido. O modelo é uma definição do servidor (WHISPER_CT2_MODEL), pelo que medium é a predefinição, não uma promessa.',
         'A saída VTT começa com o cabeçalho WEBVTT e numera cada legenda; as marcas temporais têm o formato HH:MM:SS.mmm. O SRT é a mesma lista de legendas com vírgula como separador dos milissegundos. Um segmento cujo fim é igual ao início recebe meio segundo para que os leitores o mostrem na mesma.',
-        'A saída JSON contém language, hasAudio, hasSpeech, transcript, durationSeconds e uma matriz segments de {id, start, end, text}, com os tempos arredondados ao milissegundo. Esta saída não tem tempos por palavra nem pontuações de confiança.',
+        'A saída JSON contém language, hasAudio, hasSpeech, transcript, durationSeconds e uma matriz segments de {id, start, end, text}, com os tempos arredondados ao milissegundo. Marque Tempos por palavra (JSON) e cada segmento recebe também uma matriz words de {word, start, end, probability}; com a identificação de oradores, cada segmento e cada palavra indicam também o respetivo orador. Um segmento não tem pontuação de confiança própria.',
         'Por predefinição, só é executado um processo Whisper de cada vez (WHISPER_GPU_CONCURRENCY=1), e o agendador da GPU verifica a VRAM livre antes de começar; o modelo medium em float16 precisa de cerca de 3,5 GB mais uma margem de 512 MB. Se a placa estiver ocupada, a sua tarefa aguarda na fila em vez de falhar.',
         'Com o filtro VAD ativado, um ficheiro que seja só música ou fala muito fraca pode devolver «Audio was detected but no recognizable speech was found.» (foi detetado áudio, mas não foi encontrada fala reconhecível). Essa mensagem é escrita no ficheiro de transcrição, para que a transferência nunca fique vazia.',
       ],
@@ -6421,7 +6421,7 @@ const ptPtToolPages = {
           body: 'Um MP3 a 192 kbps ocupa 24 KB por segundo, pelo que 1 080 segundos dão cerca de 26 MB. Os ficheiros só de áudio estão sujeitos ao mesmo limite de duração que o vídeo, pelo que 18 minutos exigem uma conta gratuita (limite de 20 minutos) e não uma sessão de visitante (5 minutos). Não há vídeo para ignorar, mas o ficheiro é na mesma convertido primeiro em PCM mono de 16 kHz (cerca de 35 MB em disco, removidos no fim). O idioma é detetado a partir do áudio e escrito no JSON como um código de duas letras, e cada segmento tem o seu próprio início e fim. O JSON é maior do que o TXT da mesma gravação porque cada segmento está envolvido no seu próprio objeto, mas fica mesmo assim bem abaixo de um megabyte.',
         },
       ],
-      whenNotToUse: 'Não use esta ferramenta quando precisar de tempos por palavra, identificação de oradores ou pontuações de confiança: a saída não tem nada disso, apenas marcas temporais por segmento. Também é a ferramenta errada para um ficheiro cujo áudio é música sem fala, uma vez que o filtro de atividade de voz o ignora e recebe uma mensagem curta em vez da letra. Se só precisa de ouvir o ficheiro, ou se quer legendas traduzidas para outro idioma, o passo de que precisa é outro. E, se a gravação for mais longa do que o seu plano permite (5 minutos como visitante, 20 minutos com uma conta gratuita por predefinição), corte-a primeiro ou inicie sessão.',
+      whenNotToUse: 'Não use esta ferramenta quando precisar dos nomes reais das pessoas nas linhas: a identificação de oradores, onde o formulário a oferece, indica Speaker 1, Speaker 2 e assim por diante, e dar-lhes nome fica a seu cargo. Também é a ferramenta errada para um ficheiro cujo áudio é música sem fala, uma vez que o filtro de atividade de voz o ignora e recebe uma mensagem curta em vez da letra. Se só precisa de ouvir o ficheiro, ou se quer legendas traduzidas para outro idioma, o passo de que precisa é outro. E, se a gravação for mais longa do que o seu plano permite (5 minutos como visitante, 20 minutos com uma conta gratuita por predefinição), corte-a primeiro ou inicie sessão.',
       whyMediaManipulator: [
         'Escolhe VTT, SRT, TXT ou JSON antes de carregar, pelo que não há um segundo passo de conversão depois de a transcrição existir.',
         'O Whisper é executado na nossa própria GPU com a cache do modelo em modo offline; nenhum serviço de fala externo recebe o áudio.',
@@ -6435,7 +6435,11 @@ const ptPtToolPages = {
         },
         {
           question: 'A transcrição JSON inclui pontuações de confiança ou tempos por palavra?',
-          answer: 'Não. Cada segmento tem um id, um tempo de início e de fim em segundos (arredondado ao milissegundo) e o respetivo texto. O ficheiro regista também o idioma detetado, a duração e se foi encontrada fala, mas não há tempos por palavra nem probabilidades.',
+          answer: 'Tempos por palavra, sim: escolha JSON e marque Tempos por palavra (JSON), e cada segmento lista as suas palavras, cada uma com um tempo de início e de fim em segundos e a probabilidade que o modelo atribuiu a essa palavra. Sem essa opção, cada segmento tem um id, um tempo de início e de fim (arredondado ao milissegundo) e o respetivo texto. O ficheiro regista também o idioma detetado, a duração e se foi encontrada fala; um segmento não tem pontuação de confiança própria.',
+        },
+        {
+          question: 'Posso obter identificação dos oradores?',
+          answer: 'Quando o formulário mostra Identificar oradores, marque a opção e cada linha recebe o nome Speaker 1, Speaker 2 e assim por diante, pela ordem em que as vozes falam pela primeira vez: uma etiqueta de voz em cada cue VTT, o nome a cada mudança de orador em SRT e TXT e um campo speaker em cada segmento JSON. Pode definir o número de oradores entre 2 e 8 ou deixá-lo em automático. Os nomes ficam em inglês no ficheiro, e substituí-los pelos nomes reais fica a seu cargo. Se não vê a opção, ela ainda não está ativada.',
         },
         {
           question: 'Que duração pode ter o ficheiro a transcrever?',

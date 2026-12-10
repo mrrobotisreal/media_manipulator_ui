@@ -3019,7 +3019,7 @@
     "metaTitle": "Licenças de código aberto | Media Manipulator",
     "metaDesc": "O código de código aberto que o Media Manipulator executa no seu navegador ou escreve nas suas exportações, com cada licença e onde encontrar o respetivo código-fonte.",
     "title": "Licenças de código aberto",
-    "intro": "O Media Manipulator utiliza estas bibliotecas de código aberto no seu navegador. Parte do seu código é também escrita nos ficheiros que exporta. Cada uma é utilizada ao abrigo da sua própria licença, apresentada abaixo com o respetivo aviso de direitos de autor e uma ligação para o código-fonte.",
+    "intro": "O Media Manipulator utiliza estas bibliotecas de código aberto no seu navegador e, quando uma entrada o indica, um modelo de IA de licença aberta no seu próprio servidor. Parte do código das bibliotecas é também escrita nos ficheiros que exporta. Cada uma é utilizada ao abrigo da sua própria licença, apresentada abaixo com o respetivo aviso de direitos de autor e uma ligação para o código-fonte.",
     "note": "As descrições das bibliotecas são escritas em inglês.",
     "version": "Versão",
     "license": "Licença",
@@ -3028,7 +3028,8 @@
     "licenseText": "Texto da licença",
     "usedFor": "Utilizada para",
     "embedded": "O seu aviso de licença é escrito no ficheiro exportado.",
-    "unmodified": "Utilizada sem modificações. O seu código-fonte está disponível na ligação acima."
+    "unmodified": "Utilizada sem modificações. O seu código-fonte está disponível na ligação acima.",
+    "serverSide": "Este modelo é executado no nosso próprio servidor, nunca no seu navegador, e é utilizado sem modificações."
   },
   "motionPage": {
     "beta": "Beta",
