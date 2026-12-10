@@ -354,7 +354,10 @@
         "textSize": "文字大小",
         "textColor": "文字顏色",
         "textGravity": "文字位置",
-        "depth": "深度"
+        "depth": "深度",
+        "speakers": "標示說話者",
+        "speakerCount": "說話者人數",
+        "wordTimings": "逐字時間（JSON）"
       },
       "values": {
         "Center": "置中",
