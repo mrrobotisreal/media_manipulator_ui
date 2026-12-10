@@ -106,6 +106,6 @@ export function pdfFormDefaults(o: OptionValues): Dict {
 }
 
 /** Compressor: level wins; `crf` is sent as the exact override. */
-export function compressorState(o: OptionValues): { level?: string; crf?: number; format?: string; codec?: string; resolution?: string; stripAudio?: boolean } {
-  return drop({ level: o.level, crf: o.crf, format: o.format, codec: o.codec, resolution: o.resolution, stripAudio: o.stripAudio }) as never;
+export function compressorState(o: OptionValues): { level?: string; crf?: number; format?: string; codec?: string; resolution?: string; stripAudio?: boolean; targetMB?: number; preset?: string } {
+  return drop({ level: o.level, crf: o.crf, format: o.format, codec: o.codec, resolution: o.resolution, stripAudio: o.stripAudio, targetMB: o.targetMB, preset: o.preset }) as never;
 }

@@ -20,6 +20,7 @@ import {
   trimValid,
 } from '@/lib/assistant/toolOptions/requests';
 import type { ConversionFormData } from '@/schemas/types';
+import { MB, VIDEO_TARGET_BOUNDS, targetBytesFrom, videoPresetById, videoPresetBytes } from '@/lib/compressPresets';
 import type { SpecializedToolOptions } from '@/lib/useSpecializedMediaTool';
 import type { TranscribeFormData, TranscribeOutputFormat } from '@/lib/useTranscribeFile';
 
@@ -60,6 +61,14 @@ export const RUNNABLE_FAMILIES = [
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v ? v : undefined);
 const numOf = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
 
+/** MM185: the target a compress link or card names, in bytes (preset wins over targetMB). */
+function videoTargetBytesOf(o: OptionValues): number | null {
+  const preset = videoPresetById(str(o.preset));
+  if (preset) return videoPresetBytes(preset);
+  const mb = numOf(o.targetMB);
+  return mb !== undefined ? targetBytesFrom(mb, MB, VIDEO_TARGET_BOUNDS) : null;
+}
+
 const COMPRESSION_LEVELS = ['smallest', 'balanced', 'high_quality'] as const;
 const RESOLUTIONS = ['keep', '1080', '720', '480'] as const;
 
@@ -83,6 +92,8 @@ export function planJob(family: string, o: OptionValues, embed: JobEmbed): JobPl
           resolution,
           stripAudio: o.stripAudio === true,
           crfOverride: numOf(o.crf) ?? '',
+          // MM185: a preset chip or a typed size (the page's own rule: the preset wins).
+          targetSizeBytes: videoTargetBytesOf(o),
         }),
       };
     }
