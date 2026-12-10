@@ -288,30 +288,97 @@
       ],
       "outro": "Un resumen y una revisión de seguridad de contenido se ejecutan automáticamente en cuanto la transcripción está lista, para que puedas repasar grabaciones largas rápidamente."
     },
-    "privacy": {
-      "title": "Privacidad y rendimiento",
-      "security": {
-        "title": "Seguridad y privacidad",
-        "items": [
-          "Todas las subidas usan cifrado HTTPS",
-          "Tú decides cuánto tiempo se conservan los archivos (24 horas para invitados)",
-          "Las herramientas de IA del conversor se ejecutan en nuestros propios servidores, así que ningún proveedor de IA externo ve tus archivos (Medi, el asistente, es la única excepción)",
-          "Análisis automático de seguridad de contenido en busca de material abusivo o ilegal"
-        ],
-        "linkPrefix": "Consulta nuestra",
-        "linkText": "política de privacidad",
-        "linkSuffix": "para más detalles"
+    "yourFiles": {
+      "title": "Qué pasa con tu archivo",
+      "intro": "Cada subida nos llega por una conexión HTTPS cifrada, y nuestro análisis automático de seguridad del contenido puede revisar las subidas. Lo que pasa después depende de la herramienta: algunos editores hacen casi todo su trabajo en tu navegador, y solo Medi, el asistente, usa un servicio de IA externo.",
+      "caption": "Para cada tipo de herramienta: qué se sube, dónde se hace el trabajo, quién más recibe algo y cuándo se elimina.",
+      "columns": {
+        "tool": "Herramienta",
+        "uploaded": "Qué se sube",
+        "where": "Dónde se hace el trabajo",
+        "others": "Quién más recibe algo",
+        "deleted": "Cuándo se elimina"
       },
-      "quality": {
-        "title": "Calidad y rendimiento",
-        "items": [
-          "FFmpeg e ImageMagick impulsan las tuberías estándar",
-          "La exportación de GIF animado encadena FFmpeg con gifsicle para archivos pequeños y con la paleta optimizada",
-          "Los trabajos de IA se ejecutan en una GPU NVIDIA dedicada",
-          "Progreso en tiempo real transmitido a tu navegador",
-          "Historial de conversiones de la sesión para que puedas revisar resultados recientes"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Herramientas de conversión",
+          "examples": "Imagen, vídeo, audio, PDF y metadatos",
+          "uploaded": "El archivo que eliges.",
+          "where": "Nuestros propios servidores, con herramientas como FFmpeg e ImageMagick.",
+          "others": "Ninguna empresa de IA. Los vídeos se guardan en Amazon S3, gestionado por Amazon Web Services.",
+          "deleted": "Invitados: a las 24 horas. Con sesión iniciada: cuando termina el plazo que eliges. El visor de metadatos borra su copia en cuanto el informe está listo."
+        },
+        {
+          "tool": "Herramientas de IA",
+          "examples": "Quitar fondos, ampliar, difuminar caras, quitar objetos, voces, ruido y restauración",
+          "uploaded": "El archivo que eliges.",
+          "where": "Nuestro propio servidor GPU, con modelos abiertos que alojamos nosotros, como Real-ESRGAN, rembg, LaMa y Demucs.",
+          "others": "Ninguna empresa de IA. Los vídeos se guardan en Amazon S3.",
+          "deleted": "Invitados: a las 24 horas. Con sesión iniciada: cuando termina el plazo que eliges."
+        },
+        {
+          "tool": "Transcripción y resúmenes",
+          "examples": "Incluida la traducción de subtítulos",
+          "uploaded": "El archivo de vídeo o audio.",
+          "where": "Nuestro propio servidor GPU. Whisper escribe la transcripción; el resumen, la revisión de seguridad y la traducción de subtítulos usan modelos de lenguaje que ejecutamos con Ollama.",
+          "others": "Ninguna empresa de IA recibe el archivo, la transcripción ni el resumen. Los vídeos se guardan en Amazon S3.",
+          "deleted": "Las transcripciones y los resúmenes son resultados como los demás. Invitados: a las 24 horas. Con sesión iniciada: cuando termina el plazo que eliges."
+        },
+        {
+          "tool": "Herramientas de voz",
+          "examples": "Clonación de voz, diseñador y cambiador de voz",
+          "uploaded": "Tu grabación y el texto que quieres que se diga.",
+          "where": "Nuestro propio servidor GPU, con Chatterbox y Qwen3-TTS.",
+          "others": "Ninguna empresa de IA, y tu voz nunca se usa para entrenar un modelo. Las voces guardadas se almacenan en Amazon S3.",
+          "deleted": "Grabaciones y voz generada: como cualquier otro archivo. Una voz guardada sigue el plazo que eliges, y al borrarla su grabación se elimina al instante."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Editor de vídeo",
+          "uploaded": "Los archivos multimedia que añades a un proyecto.",
+          "where": "La edición y la vista previa se hacen en tu navegador; las copias de vista previa, las exportaciones y los pasos de IA se hacen en nuestros servidores.",
+          "others": "Ninguna empresa de IA, salvo que preguntes a Medi (última fila). Los archivos y proyectos se guardan en Amazon S3.",
+          "deleted": "Invitados: a las 24 horas. Con sesión iniciada: los proyectos y sus archivos siguen el plazo que eliges."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Editor de fotos",
+          "uploaded": "La foto, solo cuando exportas, seleccionas un sujeto o reparas zonas con IA, aplicas tus ediciones a más fotos o guardas un proyecto en tu cuenta.",
+          "where": "Los ajustes y la vista previa se hacen en tu navegador; las exportaciones, en nuestros servidores, y la selección de sujetos y la reparación, en nuestro propio servidor GPU.",
+          "others": "Ninguna otra empresa recibe tus fotos, salvo que preguntes a Medi (última fila).",
+          "deleted": "Sin cuenta, la foto se queda en tu navegador, y la subida para una exportación o un paso de IA se guarda 24 horas. Con sesión iniciada: las exportaciones y los proyectos guardados siguen el plazo que eliges."
+        },
+        {
+          "tool": "Motion",
+          "examples": "Editor de animación SVG",
+          "uploaded": "Nada, salvo que guardes un proyecto en tu cuenta.",
+          "where": "En tu navegador, exportaciones incluidas. Nuestro servidor solo cuenta cada exportación (formato, altura de salida, fotogramas por segundo y duración) para aplicar el límite diario.",
+          "others": "Nadie, salvo que preguntes a Medi (última fila). Un proyecto guardado se almacena en nuestros servidores y en Amazon S3.",
+          "deleted": "Sin cuenta, los proyectos se quedan en tu navegador. Los proyectos guardados siguen el plazo que eliges."
+        },
+        {
+          "tool": "Medi",
+          "examples": "El asistente",
+          "uploaded": "Lo que escribes y la página en la que estás; en un editor, un breve resumen de tu proyecto y, cuando una edición lo necesita, una pequeña imagen de vista previa.",
+          "where": "Los modelos Claude de Anthropic, a través de OpenRouter. Solo Anthropic, sin recurrir a otros proveedores.",
+          "others": "OpenRouter y Anthropic. Medi no les envía tus archivos originales.",
+          "deleted": "Con sesión iniciada: las conversaciones siguen el plazo que eliges. Sin sesión: no se guardan. Nunca guardamos las imágenes de vista previa. Lo que conserva Anthropic se explica en la Política de privacidad."
+        }
+      ],
+      "providers": "Nuestros proveedores de alojamiento y red transportan cada subida hasta nuestros servidores.",
+      "gpu": {
+        "title": "Nuestro propio servidor GPU",
+        "body": "Las herramientas multimedia se ejecutan en servidores que gestionamos nosotros, incluido un servidor GPU para el trabajo de IA, con modelos abiertos que alojamos nosotros: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS y modelos de lenguaje servidos con Ollama. En las herramientas multimedia, ningún proveedor de IA externo recibe tu archivo, y nunca usamos tus archivos para entrenar un modelo. Medi es la única excepción del sitio, y su fila de arriba dice exactamente qué envía."
+      },
+      "deletion": {
+        "title": "Cuándo se eliminan los archivos",
+        "body": "Sin cuenta, los archivos se eliminan 24 horas después de crearse. Con sesión iniciada, eliges cualquier plazo entre 24 horas y 2 años, igual en todos los planes, y puedes borrar un archivo, todos tus archivos o tu cuenta antes. Una limpieza automática elimina los archivos caducados poco después de que termine el plazo. No guardamos copias de seguridad de archivos multimedia, así que un archivo eliminado no se puede recuperar. La única excepción es el material que la ley nos obliga a conservar o denunciar, como contenido presuntamente ilegal."
+      },
+      "medi": {
+        "title": "Qué envía Medi",
+        "body": "Medi es la única función que usa un servicio de IA externo. Tu mensaje, la página en la que estás y, en un editor, un breve resumen de tu proyecto y una pequeña imagen de vista previa cuando una edición la necesita van a través de OpenRouter a los modelos Claude de Anthropic. Configuramos cada solicitud para que vaya solo a Anthropic, sin recurrir a otros proveedores y excluyendo a los proveedores que recopilan datos de los usuarios. Medi no envía tus archivos originales."
+      },
+      "policy": "La <link>Política de privacidad</link> tiene todos los detalles."
     },
     "next": {
       "title": "¿Y ahora qué?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "Qué se ejecuta en tu navegador y qué en nuestros servidores",
-      "intro": "No todo es un trabajo del servidor. La división importa para la privacidad y para la velocidad.",
-      "items": [
-        "Herramientas de conversión (imagen, vídeo, audio, PDF, metadatos): el archivo se sube y se procesa en nuestros servidores, siguiendo los siete pasos anteriores.",
-        "Aperture: la vista previa en directo y los ajustes se ejecutan en tu navegador. Una foto se sube cuando exportas, seleccionas un sujeto con IA, reparas imperfecciones o aplicas tus ediciones a un lote, o cuando guardas un proyecto en tu cuenta.",
-        "Motion: los proyectos y las exportaciones se crean en tu navegador. El servidor solo contabiliza una exportación que cuenta antes de que tu navegador la ejecute, para aplicar el límite diario, y solo almacena un proyecto si lo guardas en tu cuenta.",
-        "Darkroom: la edición y la vista previa ocurren en tu navegador; las exportaciones se descuentan del límite diario de exportaciones de tu plan, y los proyectos que guardas en tu cuenta siguen tu periodo de conservación.",
-        "Herramientas de voz: las grabaciones y el texto se procesan en nuestro propio servidor GPU, y las voces guardadas permanecen en tu cuenta hasta que las eliminas."
-      ]
-    },
     "failures": {
       "title": "Cuando algo sale mal",
       "intro": "La mayoría de los problemas encajan en uno de cuatro grupos, y cada uno tiene un desenlace previsible.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "Dónde encaja {{brand}}",
-      "body": "{{brand}}, el asistente, es la única función que usa un servicio de IA externo: tu mensaje, la página en la que estás y, en un editor, un breve resumen de tu proyecto pasan por OpenRouter hasta los modelos Claude de Anthropic, mientras que los archivos multimedia originales no. {{brand}} solo prepara las cosas. Cuando prepara un trabajo de conversión, el trabajo entra en el recorrido anterior en el paso 1, como una tarjeta de confirmación, y no empieza nada hasta que pulsas el botón. La Política de privacidad, en su sección 1.13, describe exactamente qué envía y qué almacena {{brand}}."
+      "body": "{{brand}}, el asistente, es la única función que usa un servicio de IA externo: tu mensaje, la página en la que estás y, en un editor, un breve resumen de tu proyecto pasan por OpenRouter hasta los modelos Claude de Anthropic, mientras que los archivos multimedia originales no. {{brand}} solo prepara las cosas. Cuando prepara un trabajo de conversión, el trabajo entra en el recorrido anterior en el paso 1, como una tarjeta de confirmación, y no empieza nada hasta que pulsas el botón. La Política de privacidad, en su sección 1.13, describe exactamente qué envía y qué almacena {{brand}}.",
+      "yourFilesLink": "Qué envía cada herramienta, fila por fila"
     },
     "faq": {
       "title": "Preguntas sobre cómo funciona",

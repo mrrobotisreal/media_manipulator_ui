@@ -45,6 +45,12 @@ export interface UploadLimitsCopyInput {
 export interface UploadLimitsCopy {
   state: UploadLimitsState;
   text: string;
+  /**
+   * MM193: the part of `text` that says how long files are kept (the guest window, "kept for
+   * the time you chose", or the whole pending sentence), which the line links to How it works'
+   * "What happens to your file". Null where no retention is stated (metadata inspector).
+   */
+  retention: string | null;
 }
 
 /**
@@ -194,7 +200,10 @@ export function uploadLimitsPending(t: UploadLimitsTranslate, keepsFiles = true)
  */
 export function uploadLimitsCopy(input: UploadLimitsCopyInput): UploadLimitsCopy {
   const { limits, tier, ready, length, metric, locale, t, keepsFiles = true } = input;
-  if (!ready || !limits) return { state: 'pending', text: uploadLimitsPending(t, keepsFiles) };
+  if (!ready || !limits) {
+    const text = uploadLimitsPending(t, keepsFiles);
+    return { state: 'pending', text, retention: text || null };
+  }
   const guest = tier === 'anonymous';
   const dailyValue = metric === 'ai_ops' ? limits.aiOpsPerDay : metric === 'ops' ? limits.opsPerDay : 0;
   const facts: Facts = {
@@ -207,7 +216,28 @@ export function uploadLimitsCopy(input: UploadLimitsCopyInput): UploadLimitsCopy
     // the same window as internal/retention.GuestHours).
     guestRetention: guest ? formatRetentionPeriod(limits.resultRetentionHours, locale) : null,
   };
-  return { state: guest ? 'guest' : 'account', text: buildText(facts, guest, length, metric, keepsFiles, t) };
+  const retention = !keepsFiles
+    ? null
+    : guest
+      ? facts.guestRetention
+        ? t(UPLOAD_LIMITS_KEYS.guestDeleted, { period: facts.guestRetention })
+        : null
+      : t(UPLOAD_LIMITS_KEYS.accountKept);
+  return { state: guest ? 'guest' : 'account', text: buildText(facts, guest, length, metric, keepsFiles, t), retention };
+}
+
+/** MM193: where the retention fact links to (How it works, "What happens to your file"). */
+export const YOUR_FILES_PATH = '/how-it-works#your-files';
+
+/**
+ * Splits the line at its retention fact so the fact alone can be a link. Null when the line
+ * states no retention or the fact is not in it.
+ */
+export function splitAtRetention(copy: Pick<UploadLimitsCopy, 'text' | 'retention'>): { before: string; fact: string; after: string } | null {
+  if (!copy.retention) return null;
+  const at = copy.text.indexOf(copy.retention);
+  if (at < 0) return null;
+  return { before: copy.text.slice(0, at), fact: copy.retention, after: copy.text.slice(at + copy.retention.length) };
 }
 
 /**
