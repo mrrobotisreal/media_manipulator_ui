@@ -265,7 +265,7 @@ export function studioStateDigest(s: Pick<StudioCopilotState, 'project' | 'asset
   if (!s.project) return '';
   const assets: Record<string, StudioDigestAsset> = {};
   for (const [id, e] of Object.entries(s.assets)) {
-    if (e) assets[id] = { name: e.asset.displayName || e.asset.originalFileName, kind: e.asset.mediaKind, durationSeconds: e.asset.durationSeconds };
+    if (e) assets[id] = { name: e.asset.displayName || e.asset.originalFileName, kind: e.asset.mediaKind, durationSeconds: e.asset.durationSeconds, ...(e.status && e.status !== 'ready' ? { ready: false } : {}) };
   }
   return studioDigest({ project: s.project, assets, playhead: s.playhead, selectedClipIds: s.selectedClipIds });
 }
