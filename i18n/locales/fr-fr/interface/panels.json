@@ -2196,5 +2196,111 @@
       "formatOnly": "Une taille cible fonctionne avec JPG ou WebP. Le PNG est sans perte : choisissez JPG ou WebP en sortie pour viser une taille.",
       "qualityByTarget": "Fixée par la taille cible."
     }
+  },
+  "recorder": {
+    "localNote": "L’enregistrement se fait dans ce navigateur. Rien n’est envoyé, sauf si vous transmettez le fichier terminé à un autre outil.",
+    "modeLabel": "Que voulez-vous enregistrer ?",
+    "modes": {
+      "screen": "Écran",
+      "camera": "Caméra",
+      "audio": "Micro"
+    },
+    "modeHint": {
+      "screen": "Votre navigateur vous demandera quel écran, quelle fenêtre ou quel onglet partager. Arrêtez l’enregistrement ici ou depuis la barre « Arrêter le partage » du navigateur.",
+      "camera": "Votre navigateur vous demandera l’accès à la caméra et, si l’option ci-dessous est activée, au micro.",
+      "audio": "Votre navigateur vous demandera l’accès au micro."
+    },
+    "noScreen": "L’enregistrement d’écran n’est pas proposé ici, car ce navigateur ne permet pas aux pages web de capturer l’écran. La plupart des navigateurs mobiles ne le permettent pas ; utilisez un ordinateur avec Chrome, Edge, Firefox ou Safari.",
+    "options": {
+      "microphone": "Enregistrer aussi le micro",
+      "systemSound": "Enregistrer le son de l’onglet partagé",
+      "systemSoundHint": "Cochez « Partager aussi l’audio de l’onglet » (ou l’audio du système sous Windows et ChromeOS) dans la fenêtre de partage du navigateur.",
+      "systemSoundUnavailable": "Ce navigateur ne peut pas enregistrer le son d’un onglet ou de l’ordinateur avec l’écran ; seul le micro peut être ajouté. Chrome et Edge en sont capables."
+    },
+    "record": "Enregistrer",
+    "limit": "Jusqu’à {{minutes}} minutes par enregistrement.",
+    "stop": "Arrêter",
+    "discard": "Supprimer",
+    "level": "Niveau du micro",
+    "finishing": "Préparation du fichier…",
+    "countdown": "Il reste {{time}} avant que l’enregistrement ne s’arrête à la durée maximale.",
+    "tryAgain": "Réessayer",
+    "refused": {
+      "screen": "Le partage d’écran n’a pas été autorisé",
+      "camera": "Impossible d’utiliser la caméra",
+      "microphone": "Impossible d’utiliser le micro"
+    },
+    "help": {
+      "denied": {
+        "screen": "Vous avez fermé ou annulé la fenêtre de partage. Cliquez de nouveau sur « Enregistrer », choisissez un écran, une fenêtre ou un onglet, puis cliquez sur « Partager ».",
+        "camera": {
+          "chromium": "L’accès à la caméra est bloqué pour ce site. Cliquez sur l’icône de caméra ou de réglages à gauche de la barre d’adresse, mettez Caméra sur « Autoriser », puis réessayez.",
+          "firefox": "L’accès à la caméra est bloqué pour ce site. Cliquez sur l’icône de caméra barrée dans la barre d’adresse, retirez le blocage, puis réessayez.",
+          "safari": "L’accès à la caméra est bloqué pour ce site. Dans Safari, ouvrez « Réglages pour ce site web » (menu Safari), mettez Caméra sur « Autoriser », puis réessayez.",
+          "other": "L’accès à la caméra est bloqué pour ce site. Autorisez la caméra pour ce site dans les réglages des sites de votre navigateur, puis réessayez."
+        },
+        "microphone": {
+          "chromium": "L’accès au micro est bloqué pour ce site. Cliquez sur l’icône de réglages à gauche de la barre d’adresse, mettez Micro sur « Autoriser », puis réessayez.",
+          "firefox": "L’accès au micro est bloqué pour ce site. Cliquez sur l’icône de micro barré dans la barre d’adresse, retirez le blocage, puis réessayez.",
+          "safari": "L’accès au micro est bloqué pour ce site. Dans Safari, ouvrez « Réglages pour ce site web » (menu Safari), mettez Micro sur « Autoriser », puis réessayez.",
+          "other": "L’accès au micro est bloqué pour ce site. Autorisez le micro pour ce site dans les réglages des sites de votre navigateur, puis réessayez."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS ne laisse pas votre navigateur enregistrer l’écran. Ouvrez Réglages Système > Confidentialité et sécurité > Enregistrement de l’écran et audio du système, activez votre navigateur, puis quittez-le et rouvrez-le.",
+          "camera": "macOS ne laisse pas votre navigateur utiliser la caméra. Ouvrez Réglages Système > Confidentialité et sécurité > Caméra, activez votre navigateur, puis rechargez cette page.",
+          "microphone": "macOS ne laisse pas votre navigateur utiliser le micro. Ouvrez Réglages Système > Confidentialité et sécurité > Microphone, activez votre navigateur, puis rechargez cette page."
+        },
+        "windows": {
+          "camera": "Windows ne laisse pas les applications utiliser la caméra. Ouvrez Paramètres > Confidentialité et sécurité > Caméra, autorisez l’accès aux applications de bureau, puis rechargez cette page.",
+          "microphone": "Windows ne laisse pas les applications utiliser le micro. Ouvrez Paramètres > Confidentialité et sécurité > Microphone, autorisez l’accès aux applications de bureau, puis rechargez cette page."
+        },
+        "other": "Votre système a bloqué la demande. Vérifiez dans les réglages de confidentialité du système que votre navigateur peut enregistrer l’écran, la caméra ou le micro, puis rechargez cette page."
+      },
+      "hostBlocked": "Cette page est affichée dans un autre site qui n’autorise pas l’enregistrement ici. Ouvrez Media Manipulator dans son propre onglet pour enregistrer.",
+      "notFound": {
+        "camera": "Aucune caméra trouvée. Branchez-en une ou vérifiez qu’elle est allumée, puis réessayez.",
+        "microphone": "Aucun micro trouvé. Branchez-en un ou vérifiez qu’il est allumé, puis réessayez."
+      },
+      "busy": "Le périphérique est utilisé par une autre application ou n’a pas pu démarrer. Fermez l’autre application (un appel vidéo, par exemple), puis réessayez.",
+      "unsupported": "Ce navigateur ne peut pas enregistrer. Utilisez une version récente de Chrome, Edge, Firefox ou Safari.",
+      "failed": "L’enregistrement n’a pas pu démarrer. Réessayez ; si le problème persiste, rechargez la page."
+    },
+    "recovered": {
+      "body": "Un enregistrement d’environ {{time}} a été interrompu à la fermeture de la page. Il est toujours dans ce navigateur.",
+      "keep": "Le garder",
+      "discard": "Le supprimer"
+    },
+    "result": {
+      "player": "Lecture de l’enregistrement",
+      "file": "Fichier",
+      "length": "Durée",
+      "size": "Taille",
+      "notSeekable": "Les repères de navigation n’ont pas pu être ajoutés à ce fichier, donc l’avance rapide peut ne pas fonctionner dans tous les lecteurs. Il se lit depuis le début et les outils ci-dessous l’acceptent.",
+      "download": "Télécharger",
+      "again": "Enregistrer à nouveau",
+      "sendTitle": "L’envoyer vers un autre outil",
+      "sendHint": "L’outil s’ouvre avec cet enregistrement déjà sélectionné. C’est seulement à ce moment qu’il est envoyé, avec les limites habituelles de cet outil.",
+      "send": {
+        "darkroom": "Modifier dans Darkroom",
+        "trim": "Couper",
+        "compress": "Compresser",
+        "transcribe": "Transcrire"
+      },
+      "sendFailed": "Ce navigateur n’a pas transmis le fichier. Téléchargez-le et ouvrez-le dans l’outil."
+    },
+    "fileName": {
+      "screen": "Enregistrement d’écran",
+      "camera": "Enregistrement caméra",
+      "audio": "Enregistrement audio"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Enregistrer l’écran",
+        "camera": "Enregistrer la caméra"
+      },
+      "description": "L’enregistrement est ajouté aux médias de ce projet quand vous l’arrêtez."
+    }
   }
 }

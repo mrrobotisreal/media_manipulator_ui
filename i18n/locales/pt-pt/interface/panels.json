@@ -2196,5 +2196,111 @@
       "formatOnly": "Um tamanho-alvo funciona com JPG ou WebP. O PNG não tem perdas, por isso escolha JPG ou WebP como saída para apontar a um tamanho.",
       "qualityByTarget": "Definida pelo tamanho-alvo."
     }
+  },
+  "recorder": {
+    "localNote": "A gravação é feita neste navegador. Nada é carregado, a não ser que envie o ficheiro terminado para outra ferramenta.",
+    "modeLabel": "O que gravar",
+    "modes": {
+      "screen": "Ecrã",
+      "camera": "Câmara",
+      "audio": "Microfone"
+    },
+    "modeHint": {
+      "screen": "O navegador vai perguntar que ecrã, janela ou separador partilhar. Pare a gravação aqui ou na barra «Parar partilha» do navegador.",
+      "camera": "O navegador vai pedir para usar a câmara e, se a opção abaixo estiver ativa, o microfone.",
+      "audio": "O navegador vai pedir para usar o microfone."
+    },
+    "noScreen": "A gravação do ecrã não está disponível aqui porque este navegador não permite que as páginas web capturem o ecrã. A maioria dos navegadores de telemóvel não o permite; use um computador com Chrome, Edge, Firefox ou Safari.",
+    "options": {
+      "microphone": "Gravar também o microfone",
+      "systemSound": "Gravar o som do separador partilhado",
+      "systemSoundHint": "Assinale «Partilhar também o áudio do separador» (ou o áudio do sistema no Windows e no ChromeOS) na janela de partilha do navegador.",
+      "systemSoundUnavailable": "Este navegador não consegue gravar o som de um separador ou do computador juntamente com o ecrã; só é possível adicionar o microfone. O Chrome e o Edge conseguem."
+    },
+    "record": "Gravar",
+    "limit": "Até {{minutes}} minutos por gravação.",
+    "stop": "Parar",
+    "discard": "Descartar",
+    "level": "Nível do microfone",
+    "finishing": "A preparar o ficheiro…",
+    "countdown": "Faltam {{time}} para a gravação parar no limite de tempo.",
+    "tryAgain": "Tentar novamente",
+    "refused": {
+      "screen": "A partilha do ecrã não foi permitida",
+      "camera": "Não foi possível usar a câmara",
+      "microphone": "Não foi possível usar o microfone"
+    },
+    "help": {
+      "denied": {
+        "screen": "Fechou ou cancelou a janela de partilha. Clique novamente em «Gravar», escolha um ecrã, uma janela ou um separador e clique em «Partilhar».",
+        "camera": {
+          "chromium": "O acesso à câmara está bloqueado para este site. Clique no ícone da câmara ou das definições à esquerda da barra de endereço, mude Câmara para «Permitir» e tente novamente.",
+          "firefox": "O acesso à câmara está bloqueado para este site. Clique no ícone da câmara riscada na barra de endereço, retire o bloqueio e tente novamente.",
+          "safari": "O acesso à câmara está bloqueado para este site. No Safari, abra «Definições para este site» (menu Safari), mude Câmara para «Permitir» e tente novamente.",
+          "other": "O acesso à câmara está bloqueado para este site. Permita a câmara para este site nas definições de sites do navegador e tente novamente."
+        },
+        "microphone": {
+          "chromium": "O acesso ao microfone está bloqueado para este site. Clique no ícone das definições à esquerda da barra de endereço, mude Microfone para «Permitir» e tente novamente.",
+          "firefox": "O acesso ao microfone está bloqueado para este site. Clique no ícone do microfone riscado na barra de endereço, retire o bloqueio e tente novamente.",
+          "safari": "O acesso ao microfone está bloqueado para este site. No Safari, abra «Definições para este site» (menu Safari), mude Microfone para «Permitir» e tente novamente.",
+          "other": "O acesso ao microfone está bloqueado para este site. Permita o microfone para este site nas definições de sites do navegador e tente novamente."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "O macOS não deixa o navegador gravar o ecrã. Abra Definições do Sistema > Privacidade e segurança > Gravação do ecrã e áudio do sistema, ative o navegador e depois feche-o e volte a abri-lo.",
+          "camera": "O macOS não deixa o navegador usar a câmara. Abra Definições do Sistema > Privacidade e segurança > Câmara, ative o navegador e recarregue esta página.",
+          "microphone": "O macOS não deixa o navegador usar o microfone. Abra Definições do Sistema > Privacidade e segurança > Microfone, ative o navegador e recarregue esta página."
+        },
+        "windows": {
+          "camera": "O Windows não deixa as aplicações usar a câmara. Abra Definições > Privacidade e segurança > Câmara, permita o acesso das aplicações de ambiente de trabalho e recarregue esta página.",
+          "microphone": "O Windows não deixa as aplicações usar o microfone. Abra Definições > Privacidade e segurança > Microfone, permita o acesso das aplicações de ambiente de trabalho e recarregue esta página."
+        },
+        "other": "O sistema bloqueou o pedido. Confirme nas definições de privacidade do sistema que o navegador pode gravar o ecrã, a câmara ou o microfone e recarregue esta página."
+      },
+      "hostBlocked": "Esta página está a ser apresentada dentro de outro site, que não permite gravar aqui. Abra o Media Manipulator num separador próprio para gravar.",
+      "notFound": {
+        "camera": "Não foi encontrada nenhuma câmara. Ligue uma ou verifique se está ligada e tente novamente.",
+        "microphone": "Não foi encontrado nenhum microfone. Ligue um ou verifique se está ligado e tente novamente."
+      },
+      "busy": "Outra aplicação está a usar o dispositivo ou não foi possível iniciá-lo. Feche a outra aplicação (uma videochamada, por exemplo) e tente novamente.",
+      "unsupported": "Este navegador não consegue gravar. Use uma versão recente do Chrome, Edge, Firefox ou Safari.",
+      "failed": "Não foi possível iniciar a gravação. Tente novamente; se continuar a falhar, recarregue a página."
+    },
+    "recovered": {
+      "body": "Uma gravação de cerca de {{time}} foi interrompida quando a página fechou. Continua neste navegador.",
+      "keep": "Manter",
+      "discard": "Descartar"
+    },
+    "result": {
+      "player": "Reprodução da gravação",
+      "file": "Ficheiro",
+      "length": "Duração",
+      "size": "Tamanho",
+      "notSeekable": "Não foi possível adicionar pontos de procura a este ficheiro, por isso avançar pode não funcionar em todos os leitores. É reproduzido desde o início e as ferramentas abaixo aceitam-no.",
+      "download": "Transferir",
+      "again": "Gravar novamente",
+      "sendTitle": "Enviar para outra ferramenta",
+      "sendHint": "A ferramenta abre com esta gravação já escolhida. Só então é carregada, com os limites habituais dessa ferramenta.",
+      "send": {
+        "darkroom": "Editar no Darkroom",
+        "trim": "Cortar",
+        "compress": "Comprimir",
+        "transcribe": "Transcrever"
+      },
+      "sendFailed": "Este navegador não entregou o ficheiro. Transfira-o e abra-o na ferramenta."
+    },
+    "fileName": {
+      "screen": "Gravação do ecrã",
+      "camera": "Gravação da câmara",
+      "audio": "Gravação de áudio"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Gravar o ecrã",
+        "camera": "Gravar a câmara"
+      },
+      "description": "A gravação é adicionada aos ficheiros multimédia deste projeto quando a parar."
+    }
   }
 }

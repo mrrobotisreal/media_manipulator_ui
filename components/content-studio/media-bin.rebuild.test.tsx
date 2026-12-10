@@ -22,7 +22,7 @@ vi.mock('@dnd-kit/core', () => ({
   useDraggable: () => ({ attributes: {}, listeners: {}, setNodeRef: () => {}, isDragging: false }),
   useDroppable: () => ({ setNodeRef: () => {}, isOver: false }),
 }));
-vi.mock('./voiceover-recorder', () => ({ default: () => null }));
+vi.mock('./record-menu', () => ({ default: () => null }));
 
 import { useStudioStore } from '@/lib/studioStore';
 import MediaBin from './media-bin';

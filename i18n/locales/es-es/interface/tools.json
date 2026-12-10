@@ -4,6 +4,7 @@
     "badge": "Nuevo",
     "tagline": "Edita, superpón y mezcla vídeo y audio en una línea de tiempo multipista y, después, exporta, directamente en tu navegador.",
     "backToTools": "Volver a herramientas",
+    "recordingWaiting": "Tu grabación ({{name}}) está lista. Crea un proyecto o abre uno reciente y se añadirá a los medios de ese proyecto.",
     "slots": {
       "mediaBin": {
         "title": "Multimedia"
@@ -113,7 +114,11 @@
       "rebuildAll": "Regenerar",
       "rebuildAllTitle": "¿Regenerar las vistas previas antiguas?",
       "rebuildAllBody": "Darkroom vuelve a codificar la vista previa de {{count}} clip(s) a partir de los archivos originales, unos pocos a la vez. Puedes seguir editando; cada clip pasa a su nueva vista previa cuando está lista. La edición y la exportación no cambian.",
-      "rebuildAllConfirm": "Regenerar vistas previas"
+      "rebuildAllConfirm": "Regenerar vistas previas",
+      "record": "Grabar",
+      "recordScreen": "Grabar pantalla",
+      "recordCamera": "Grabar cámara",
+      "recordMicrophone": "Grabar locución (micrófono)"
     },
     "preview": {
       "empty": "Añade un clip para previsualizar tu edición",

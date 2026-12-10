@@ -4,6 +4,7 @@
     "badge": "新登場",
     "tagline": "マルチトラックのタイムラインで動画と音声を編集・重ね合わせ・ミックスし、そのまま書き出せます。すべてブラウザの中で完結します。",
     "backToTools": "ツール一覧に戻る",
+    "recordingWaiting": "録画・録音（{{name}}）の準備ができました。プロジェクトを作成するか最近のプロジェクトを開くと、そのプロジェクトのメディアに追加されます。",
     "slots": {
       "mediaBin": {
         "title": "メディア"
@@ -113,7 +114,11 @@
       "rebuildAll": "再構築",
       "rebuildAllTitle": "古いプレビューを再構築しますか？",
       "rebuildAllBody": "Darkroomが{{count}}個のクリップのプレビューをオリジナルファイルから数個ずつ再エンコードします。編集はそのまま続けられ、各クリップは準備ができ次第新しいプレビューに切り替わります。編集内容とエクスポートには影響しません。",
-      "rebuildAllConfirm": "プレビューを再構築"
+      "rebuildAllConfirm": "プレビューを再構築",
+      "record": "録画・録音",
+      "recordScreen": "画面を録画",
+      "recordCamera": "カメラで録画",
+      "recordMicrophone": "ナレーションを録音（マイク）"
     },
     "preview": {
       "empty": "クリップを追加して編集をプレビュー",
