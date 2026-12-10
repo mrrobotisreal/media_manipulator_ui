@@ -14,8 +14,13 @@ import type { AspectPreset } from '@/lib/photo/toolMath';
 
 export type ToolId = 'none' | 'gradient' | 'radial' | 'brush' | 'eyedropper' | 'crop' | 'straighten' | 'perspective' | 'heal' | 'redEye';
 
+/** MM221: Compose mode's canvas tool (move/transform the selected text layer, or place new text). */
+export type ComposeTool = 'move' | 'text';
+
 export interface ToolState {
   tool: ToolId;
+  composeTool: ComposeTool;
+  setComposeTool: (t: ComposeTool) => void;
   maskView: MaskView;
   brush: BrushSettings;
   /** Layer whose mask the mask tools edit (usually the selection). */
@@ -45,6 +50,8 @@ export interface ToolState {
 export const createToolStore = () =>
   create<ToolState>((set) => ({
     tool: 'none',
+    composeTool: 'move',
+    setComposeTool: (composeTool) => set({ composeTool }),
     maskView: 'off',
     brush: DEFAULT_BRUSH,
     maskLayerId: null,

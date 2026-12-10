@@ -105,6 +105,8 @@ export interface TierLimits {
   photoMaxMegapixels?: number;
   /** Photos per batch run (0 / 3 / 10 / 25). */
   photoBatch?: number;
+  /** MM221: text (later shape and image) layers per photo. Absent on APIs before MM221. */
+  photoContentLayers?: number;
   /** Medi (MM104): daily copilot edits; 0 = sign-in required, -1 unlimited. Absent on APIs before MM104. */
   assistantTurns?: number;
   /** Longest counted export in ms; 0 means no cap. */
