@@ -96,7 +96,7 @@
       "title": "AI图片工具",
       "tooltipIntro": "每个任务在我们本地的GPU服务器上运行一项AI操作。该任务会跳过标准的ImageMagick处理流程。",
       "tooltipFacePrivacy": "<strong>人脸隐私</strong>——检测并遮盖人脸（模糊、像素化或黑色遮挡）。",
-      "tooltipRemoveBackground": "<strong>移除背景</strong>——通过rembg + BiRefNet/ISNet/U2Net输出透明PNG。",
+      "tooltipRemoveBackground": "<strong>移除背景</strong>——通过rembg + BiRefNet/ISNet/U2Net抠出主体，输出透明PNG或WebP，或白色、黑色背景的JPG。",
       "tooltipAiUpscale": "<strong>AI超分辨率</strong>——Real-ESRGAN ncnn Vulkan 2倍或4倍放大。",
       "tooltipRedactText": "<strong>涂抹文本/个人信息</strong>——基于OCR的涂抹。",
       "tooltipRemoveObject": "<strong>移除物体</strong>——在不需要的物体上绘制矩形；LaMa修复算法会重建其背后的区域。",
@@ -148,7 +148,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net人像分割"
         },
-        "pngNote": "输出始终为PNG，以保留透明度。"
+        "formatNote": "PNG和WebP会保留透明背景。JPG没有透明度，请在格式下方选择白色或黑色。",
+        "jpgWarning": "JPG没有透明度：被擦除的背景会变成你在此处选择的颜色。",
+        "fillLabel": "JPG背景颜色",
+        "fill": {
+          "white": "白色",
+          "black": "黑色"
+        }
       },
       "upscale": {
         "scaleLabel": "放大倍数",

@@ -319,6 +319,7 @@
         "stemFormat": "输出格式",
         "upscaleScale": "放大倍数",
         "faceMode": "人脸效果",
+        "backgroundFill": "JPG背景",
         "textDetect": "隐藏内容",
         "textRedaction": "遮盖样式",
         "startTime": "开始",
@@ -423,7 +424,9 @@
         "treble_boost": "高音增强",
         "video": "视频",
         "vintage": "怀旧",
-        "vocal": "人声"
+        "vocal": "人声",
+        "white": "白色",
+        "black": "黑色"
       }
     }
   }

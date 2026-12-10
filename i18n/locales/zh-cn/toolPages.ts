@@ -5310,15 +5310,15 @@ const zhCnToolPages = {
     'remove-background-from-image': {
       name: '移除图片背景',
       h1: '在线免费移除图片背景',
-      tagline: '自动擦除任意照片的背景，下载干净的透明PNG抠图。',
+      tagline: '自动擦除任意照片的背景，下载干净的抠图：透明PNG或WebP，或白色、黑色背景的JPG。',
       metaTitle: '在线免费移除图片背景 | Media Manipulator',
-      metaDescription: '免费在线背景移除工具。自动擦除任意照片的背景，下载透明PNG。运行在我们自己的GPU上，不使用第三方AI。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。',
+      metaDescription: '免费在线背景移除工具。自动擦除任意照片的背景，下载透明PNG或WebP，或白底JPG。运行在我们自己的GPU上，不使用第三方AI。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。',
       ogTitle: '在线免费移除图片背景',
-      ogDescription: '自动擦除任意照片的背景，下载透明PNG抠图。免费，无需注册。',
-      intro: '本页面会打开图片转换器，并将AI操作锁定为“移除背景”、输出锁定为PNG。转换时，服务器会把你的文件交给rembg（一款开源分割工具），它运行在我们自有的GPU上：默认情况下，它会加载BiRefNet General模型，预测哪些像素属于主体，然后写出一个PNG，主体以外的区域在其Alpha通道中全部透明。表单中还可以选择另外六个模型（一个更轻量的BiRefNet、一个人像版本、ISNet，以及三个U2Net版本），以应对通用模型误判头发、玻璃或杂乱背景前人物的情况。',
+      ogDescription: '自动擦除任意照片的背景，下载透明PNG或WebP抠图，或白色、黑色背景的JPG。免费，无需注册。',
+      intro: '本页面会打开图片转换器，并将AI操作锁定为“移除背景”，输出可选PNG、WebP或JPG。转换时，服务器会把你的文件交给rembg（一款开源分割工具），它运行在我们自有的GPU上：默认情况下，它会加载BiRefNet General模型，预测哪些像素属于主体，然后写出一个PNG，主体以外的区域在其Alpha通道中全部透明。PNG会原样交付；WebP由ImageMagick重新编码并保留透明度；JPG没有Alpha通道，ImageMagick会把主体放到你选择的白色或黑色背景上。表单中还可以选择另外六个模型（一个更轻量的BiRefNet、一个人像版本、ISNet，以及三个U2Net版本），以应对通用模型误判头发、玻璃或杂乱背景前人物的情况。',
       whatItDoes: [
         '用你选择的模型运行rembg（除非你更改，否则为BiRefNet General），返回置于透明背景上的主体。',
-        '始终输出PNG，因为透明度需要Alpha通道，而且API会为此操作强制使用.png扩展名。',
+        '可保存为PNG（默认）或WebP并保留透明背景，也可保存为JPG并用白色或黑色填充背景，因为JPG没有Alpha通道。',
         '保留上传图片的完整像素尺寸；抠图不会被缩放或裁剪。',
         '通过带CUDA的ONNX Runtime在我们自己的GPU上执行；不会将任何图片发送给外部AI服务。',
         '计为一次日常任务，与普通格式转换的计量单位相同，而不是AI任务。',
@@ -5337,15 +5337,15 @@ const zhCnToolPages = {
           description: '在已加载CUDA ONNX Runtime环境的情况下运行rembg i -m <model> input output.png。',
         },
         {
-          title: '下载透明PNG',
-          description: '结果是任务输出文件夹中的converted.png。',
+          title: '下载抠图',
+          description: '结果是任务输出文件夹中的converted.png、.webp或.jpg，取决于你选择的格式。',
         },
       ],
       advancedDetails: [
         '调用的是ai_tools.go中的RemoveBackground：一个bash shell会加载ONNX Runtime CUDA环境脚本，将U2NET_HOME设为服务器上的模型目录，然后运行rembg i -m <model> <input> <output>。模型权重缓存在服务器上，因此重启后的第一个任务可能会因加载权重而稍慢一些。',
         '可接受的模型名称为birefnet-general、birefnet-general-lite、isnet-general-use、u2net、u2netp、u2net_human_seg和birefnet-portrait；任何其他值都会在任务开始前被拒绝。空值会被视为birefnet-general。',
-        'AI路径完全取代了ImageMagick处理流程，因此表单中的质量数值、滤镜、色调、文字叠加和元数据选项对此操作不起作用；输出就是rembg写出的内容。',
-        '由于AI操作不会执行常规的exiftool复制步骤，PNG不会携带原图的任何EXIF。如果你需要在抠图上保留这些标签，可以用元数据编辑器在第二个任务中添加。',
+        'AI路径取代了ImageMagick处理流程，因此表单中的滤镜、色调、文字叠加和元数据选项对此操作不起作用。PNG就是rembg写出的内容。WebP和JPG会在rembg之后再经过一次ImageMagick处理，并使用质量数值：WebP以该质量保留Alpha通道，JPG先用-background white或black、-alpha remove和-alpha off拼合，再进行编码。',
+        '由于AI操作不会执行常规的exiftool复制步骤，抠图不会携带原图的任何EXIF。如果你需要在抠图上保留这些标签，可以用元数据编辑器在第二个任务中添加。',
         '输出大小取决于主体：完全透明的区域在PNG中几乎不占空间，所以大画布上的小商品会得到很小的文件，而占满整个画面的主体得到的文件则接近原图的无损PNG。',
       ],
       whyItMatters: [
@@ -5381,13 +5381,13 @@ const zhCnToolPages = {
           body: '输入：一张640 KB、1080 x 1080的WebP自拍，背景是书架。将模型切换为专为人物和头发调校的BiRefNet Portrait。输出是一张1080 x 1080的PNG，人物不透明，书架完全透明。在1.17百万像素下，模型推理很快；大部分实际耗时花在上传和写出PNG上。由于AI路径跳过了元数据复制，PNG不含EXIF，这通常正是头像所需要的。',
         },
       ],
-      whenNotToUse: '当主体不是单一而明确的对象时，请不要使用此工具：人群、风景、图案或没有明显前景的室内场景，都无法让模型分离出任何东西，蒙版将是随意的。如果你想要的是主体背后的柔和模糊而不是透明，或者需要JPG格式的结果（JPG无法保存Alpha通道，你之后还得把它拼合），又或者输入是截图或线稿（这类图片用ISNet或在编辑器中手动选区，比用照片训练的模型效果更好），它也不是合适的工具。',
+      whenNotToUse: '当主体不是单一而明确的对象时，请不要使用此工具：人群、风景、图案或没有明显前景的室内场景，都无法让模型分离出任何东西，蒙版将是随意的。如果你想要的是主体背后的柔和模糊而不是透明，或者新背景需要白色、黑色以外的颜色或一张图片（请下载PNG并在编辑器中合成），又或者输入是截图或线稿（这类图片用ISNet或在编辑器中手动选区，比用照片训练的模型效果更好），它也不是合适的工具。',
       whyMediaManipulator: [
         '七个真正的分割模型按名称开放选择，当边缘效果不对时，你可以从通用模型切换到人像或U2Net版本。',
-        '输出是全分辨率的普通透明PNG，无水印，也不会被强制缩小。',
+        '输出是全分辨率的抠图，无水印，也不会被强制缩小：透明PNG或WebP，或白色、黑色背景的JPG。',
         '模型运行在我们运营的硬件上，标准工具无需账号。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。',
       ],
-      privacyNote: '你的照片会写入我们服务器上的uploads/<jobId>/，并由同一台机器GPU上运行的rembg读取；抠图会保存到outputs/<jobId>/converted.png。分割过程不调用任何外部API，你的图片内容也不会被用于训练任何东西。和每一次图片上传一样，该文件还会由一个自动分析步骤检查一次，该步骤使用托管在我们服务器上的视觉模型，其摘要会与任务一起存储。由于AI操作不执行元数据复制步骤，PNG不会携带原图的EXIF。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。',
+      privacyNote: '你的照片会写入我们服务器上的uploads/<jobId>/，并由同一台机器GPU上运行的rembg读取；抠图会以converted.png、.webp或.jpg保存到outputs/<jobId>/。分割过程不调用任何外部API，你的图片内容也不会被用于训练任何东西。和每一次图片上传一样，该文件还会由一个自动分析步骤检查一次，该步骤使用托管在我们服务器上的视觉模型，其摘要会与任务一起存储。由于AI操作不执行元数据复制步骤，抠图不会携带原图的EXIF。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。',
       faq: [
         {
           question: '移除背景是免费的吗？',
@@ -5398,12 +5398,12 @@ const zhCnToolPages = {
           answer: '对于物体、商品和大多数照片，保留BiRefNet General即可。人物请选BiRefNet Portrait或U2Net人像分割；想在大图上更快地处理时，选BiRefNet General Lite或U2Net Lite。',
         },
         {
-          question: '为什么输出总是PNG？',
-          answer: '因为抠图需要Alpha通道，API会为此操作强制使用.png扩展名；JPG没有Alpha通道，背景会显示为黑色或白色。如果你已把它拼合到某种颜色上，之后可以再转换为其他格式。',
+          question: '我应该下载哪种格式？',
+          answer: '默认的PNG以无损方式保留透明度，几乎在任何地方都能打开。WebP同样保留透明度，而且通常小得多，适合网页使用。JPG完全没有透明度，因此被擦除的背景会变成你在格式旁选择的白色或黑色；当图片本来就要放在这种颜色上时再选择它。',
         },
         {
           question: '可以得到白色背景而不是透明背景吗？',
-          answer: '此工具无法直接做到。在任意编辑器或Darkroom中把PNG放在白色图层上即可；透明像素会显示出下方图层的颜色。',
+          answer: '可以。把格式选为JPG，并在下方出现的背景选项中保留白色（或选择黑色）；被擦除的背景会填充为该颜色。如需其他颜色，请下载PNG，并在任意编辑器或Darkroom中把它放到该颜色的图层上。',
         },
         {
           question: '它能处理头发、毛发和玻璃吗？',
@@ -5415,12 +5415,12 @@ const zhCnToolPages = {
         },
         {
           question: '抠图会保留我的EXIF数据吗？',
-          answer: '不会。AI操作会绕过常规转换器执行的exiftool复制步骤，因此PNG不含相机、日期或GPS标签。',
+          answer: '不会。AI操作会绕过常规转换器执行的exiftool复制步骤，因此无论你选择哪种格式，抠图都不含相机、日期或GPS标签。',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          '输出始终为透明PNG。移除背景在我们本地的GPU服务器上运行，而不是通过第三方API。',
+          'PNG和WebP会保留透明背景；JPG没有透明度，背景会变成你选择的白色或黑色。移除背景在我们本地的GPU服务器上运行，而不是通过第三方API。',
         ],
       },
       related: [
@@ -5452,7 +5452,7 @@ const zhCnToolPages = {
       ],
       embed: {
         title: '移除图片背景',
-        description: '上传一张照片。此工具已预设为AI背景移除器，并输出透明PNG。只需上传并转换——主体会被保留，背景会被擦除。',
+        description: '上传一张照片。此工具已预设为AI背景移除器。保留PNG或选择WebP可得到透明抠图；如果主体应放在白色或黑色背景上，请选择JPG。',
       },
     },
     'image-to-pdf': {

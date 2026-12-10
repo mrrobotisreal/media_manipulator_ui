@@ -1188,7 +1188,7 @@
       "title": "6. AI图片工具（推荐）",
       "intro": "<strong>AI图片工具</strong>面板每个转换任务运行一项本地GPU操作。当你选择一项操作时，该任务会跳过标准的ImageMagick流程（滤镜、色调、叠加等），以便AI工具拥有干净的输入/输出路径。",
       "faceBlur": "<strong>人脸模糊/像素化/黑色遮挡</strong>——检测照片中的每一张人脸，并用你选择的样式遮盖。非常适合在不泄露参与者身份的情况下分享活动照片。",
-      "removeBackground": "<strong>移除背景</strong>——运行rembg，搭配BiRefNet（通用或人像）、ISNet或U2Net。输出强制为PNG以保留透明度。对大多数照片来说，BiRefNet General是推荐的默认选择。",
+      "removeBackground": "<strong>移除背景</strong>——运行rembg，搭配BiRefNet（通用或人像）、ISNet或U2Net。PNG和WebP保留透明背景；JPG会把主体放到你选择的白色或黑色背景上。对大多数照片来说，BiRefNet General是推荐的默认选择。",
       "aiUpscale": "<strong>AI超分辨率</strong>——Real-ESRGAN ncnn Vulkan放大器。选择<em>4倍</em>（最安全）或<em>2倍</em>（更快），并选择模型：<code>realesrgan-x4plus</code>用于普通照片，<code>realesrgan-x4plus-anime</code>用于动画/插画，<code>realesr-animevideov3</code>用于动漫视频帧。默认输出PNG。",
       "redactText": "<strong>涂抹文本/个人信息</strong>——基于OCR的涂抹。选择<em>仅个人信息</em>（电子邮件、电话号码、社会安全号码、地址等）或<em>所有文本</em>，然后选择涂抹样式（黑色遮挡、模糊或像素化）。尽力而为——分享前请检查输出。",
       "removeObject": "<strong>移除物体（LaMa修复）</strong>——在图片预览上点击并拖动，在你想擦除的任何东西上绘制一个矩形：背景中的路人、标牌、水印、电线杆。拖动矩形主体可移动，拖动角落/边缘控制点可调整大小，在空白处再次点击拖动可添加任意数量的矩形。提交时，服务器会根据你的矩形栅格化一个遮罩，并在专用GPU上运行<code>simple-lama-inpainting</code>来重建其背后的区域。输出保留你选择的格式（JPG、PNG、WebP、GIF）。提示：",
@@ -1207,7 +1207,7 @@
       "bullets": [
         "对于社交媒体上传，使用80–85%质量的<strong>WebP</strong>，可获得效果出色的小文件。",
         "在网上分享照片时搭配<strong>清除元数据</strong>，以避免泄露GPS或设备信息。",
-        "<strong>移除背景</strong>的输出始终为PNG——在你喜欢的设计工具中搭配彩色背景，或叠放到幻灯片中。",
+        "<strong>移除背景</strong>可保存透明PNG或WebP，方便在你喜欢的设计工具中搭配彩色背景或叠放到幻灯片中；也可保存已放在白色或黑色背景上的JPG。",
         "对于AI超分辨率，照片优先使用<strong>4倍</strong>配合<code>realesrgan-x4plus</code>；2倍是高级用户选项，在小尺寸输入上偶尔会出现边框伪影。",
         "在发布电子邮件、工单或发票的截图之前，运行<strong>涂抹文本</strong>。",
         "使用<strong>移除物体</strong>进行一次性清理，比如度假照片中的游客或风景上多余的标牌——但要有心理准备，需要反复调整矩形大小才能找到最干净的结果。"
