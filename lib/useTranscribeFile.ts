@@ -10,6 +10,7 @@ import {
   analytics,
   EVENTS,
   getSessionId,
+  markJobSpeakers,
   markJobStarted,
   normalizeMediaKind,
   reportError,
@@ -23,7 +24,17 @@ export interface TranscribeFormData {
   mode: 'transcribe';
   format: TranscribeOutputFormat;
   language?: string;
+  /**
+   * MM200 "Label speakers": every line is named Speaker 1, Speaker 2... Sent only while
+   * GET /api/features says `speakers` (the API refuses it while TRANSCRIBE_SPEAKERS_ENABLED is off).
+   */
+  speakers?: boolean;
+  /** MM200 "Number of speakers", 2 to 8; left out for automatic. Only with `speakers`. */
+  speakerCount?: number;
+  /** MM200 "Word timings (JSON)": each JSON segment gains its words with times. JSON only. */
+  wordTimings?: boolean;
 }
+
 
 export interface TranscribeUploadResponse {
   jobId: string;
@@ -167,10 +178,13 @@ const useTranscribeFile = (onSuccess: (res: TranscribeUploadResponse) => void): 
         description: t('toasts.transcriptionStartedDescription', { jobId: data.jobId }),
       });
       const mediaKind = normalizeMediaKind(getFileType(variables.file));
+      // MM200: whether this transcription asked for speaker labels, repeated on its terminal event.
+      const speakers = variables.options.speakers === true ? 'on' : 'off';
       markJobStarted(data.jobId, 'transcribe-audio', mediaKind);
+      markJobSpeakers(data.jobId, speakers);
       analytics.track(
         EVENTS.JOB_STARTED,
-        { job_id: data.jobId, target_format: variables.options.format },
+        { job_id: data.jobId, target_format: variables.options.format, speakers },
         { job_id: data.jobId, media_kind: mediaKind },
       );
       onSuccess(data);

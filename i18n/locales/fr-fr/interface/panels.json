@@ -6,6 +6,7 @@
     "outputFormat": "Format de sortie :",
     "language": "Langue : {{language}}",
     "duration": "Durée : {{duration}}",
+    "speakers": "Locuteurs : {{total}}",
     "noAudioStream": "Aucun flux audio",
     "noSpeech": "Aucune parole reconnaissable",
     "nothingToTranscribe": "Rien à transcrire",

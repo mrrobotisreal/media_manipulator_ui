@@ -3030,7 +3030,7 @@ const frToolPages = {
         },
         {
           question: 'Puis-je obtenir l’identification des locuteurs ?',
-          answer: 'Pas encore. Chaque segment de la sortie JSON a un temps de début et un temps de fin.',
+          answer: 'Oui, dès que le formulaire affiche Identifier les locuteurs : cochez-le et chaque ligne est nommée Speaker 1, Speaker 2 et ainsi de suite, dans tous les formats, dans l’ordre où les voix prennent la parole pour la première fois. Si l’option n’est pas dans le formulaire, elle n’est pas encore activée. Minutage par mot (JSON) ajoute chaque mot avec son propre temps de début et de fin.',
         },
         {
           question: 'Est-ce décompté de mon quota ?',
@@ -6412,7 +6412,7 @@ const frToolPages = {
         'La commande d’extraction exacte est ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1 ; une piste stéréo 48 kHz est donc repliée en mono et rééchantillonnée avant que Whisper la voie. Cet intermédiaire coûte 32 Ko par seconde (environ 1,9 Mo par minute) de disque pendant la tâche et est supprimé ensuite.',
         'whisper-ctranslate2 est lancé avec --model medium --device cuda --compute_type float16 --vad_filter True et --output_format json ; l’API analyse ce JSON et produit elle-même le format choisi. Le modèle est un réglage du serveur (WHISPER_CT2_MODEL), donc medium est la valeur par défaut, pas une promesse.',
         'La sortie VTT commence par l’en-tête WEBVTT et numérote chaque repère ; les horodatages sont au format HH:MM:SS.mmm. Le SRT est la même liste de repères avec des virgules comme séparateurs de millisecondes. Un segment dont la fin égale le début reçoit une demi-seconde pour que les lecteurs l’affichent quand même.',
-        'La sortie JSON contient language, hasAudio, hasSpeech, transcript, durationSeconds et un tableau segments de {id, start, end, text} avec des temps arrondis à la milliseconde. Il n’y a ni minutage par mot ni score de confiance dans cette sortie.',
+        'La sortie JSON contient language, hasAudio, hasSpeech, transcript, durationSeconds et un tableau segments de {id, start, end, text} avec des temps arrondis à la milliseconde. Cochez Minutage par mot (JSON) et chaque segment reçoit en plus un tableau words de {word, start, end, probability} ; avec l’identification des locuteurs, chaque segment et chaque mot indiquent aussi leur locuteur. Un segment n’a pas de score de confiance propre.',
         'Un seul processus Whisper tourne à la fois par défaut (WHISPER_GPU_CONCURRENCY=1), et l’ordonnanceur GPU vérifie la VRAM libre avant de démarrer ; le modèle medium en float16 a besoin d’environ 3,5 Go plus une marge de 512 Mo. Si la carte est occupée, votre tâche attend dans la file au lieu d’échouer.',
         'Avec le filtre VAD activé, un fichier qui n’est que musique ou parole très faible peut revenir avec « Audio was detected but no recognizable speech was found. » Ce message est écrit dans le fichier de transcription pour que le téléchargement ne soit jamais vide.',
       ],
@@ -6449,7 +6449,7 @@ const frToolPages = {
           body: 'Un MP3 à 192 kbps pèse 24 Ko par seconde, donc 1 080 secondes font environ 26 Mo. Les fichiers uniquement audio sont soumis à la même limite de durée que la vidéo ; 18 minutes exigent donc un compte gratuit (plafond de 20 minutes) plutôt qu’une session visiteur (5 minutes). Il n’y a pas de vidéo à ignorer, mais le fichier est quand même converti d’abord en PCM mono 16 kHz (environ 35 Mo sur disque, supprimés ensuite). La langue est détectée à partir de l’audio et écrite dans le JSON sous forme de code à deux lettres, et chaque segment porte ses propres temps de début et de fin. Le JSON est plus gros que le TXT du même enregistrement parce que chaque segment est enveloppé dans son propre objet, mais il reste bien en dessous d’un mégaoctet.',
         },
       ],
-      whenNotToUse: 'N’utilisez pas cet outil si vous avez besoin de minutages par mot, d’identification des locuteurs ou de scores de confiance : la sortie n’en contient aucun, seulement des horodatages au niveau du segment. C’est aussi le mauvais outil pour un fichier dont l’audio est de la musique sans parole, puisque le filtre d’activité vocale l’ignorera et que vous obtiendrez un court message au lieu des paroles. Si vous voulez seulement écouter le fichier, ou si vous voulez des sous-titres traduits dans une autre langue, c’est une autre étape qu’il vous faut. Et si l’enregistrement est plus long que ce que votre offre autorise (5 minutes en visiteur, 20 minutes avec un compte gratuit par défaut), découpez-le d’abord ou connectez-vous.',
+      whenNotToUse: 'N’utilisez pas cet outil si vous avez besoin des vrais noms des personnes sur les lignes : l’identification des locuteurs, là où le formulaire la propose, indique Speaker 1, Speaker 2 et ainsi de suite, et c’est à vous de les nommer. C’est aussi le mauvais outil pour un fichier dont l’audio est de la musique sans parole, puisque le filtre d’activité vocale l’ignorera et que vous obtiendrez un court message au lieu des paroles. Si vous voulez seulement écouter le fichier, ou si vous voulez des sous-titres traduits dans une autre langue, c’est une autre étape qu’il vous faut. Et si l’enregistrement est plus long que ce que votre offre autorise (5 minutes en visiteur, 20 minutes avec un compte gratuit par défaut), découpez-le d’abord ou connectez-vous.',
       whyMediaManipulator: [
         'Vous choisissez VTT, SRT, TXT ou JSON avant de téléverser, donc il n’y a pas de seconde étape de conversion une fois la transcription produite.',
         'Whisper tourne sur notre propre GPU avec le cache de modèles en mode hors ligne ; aucun service de reconnaissance vocale externe ne reçoit l’audio.',
@@ -6463,7 +6463,11 @@ const frToolPages = {
         },
         {
           question: 'La transcription JSON inclut-elle des scores de confiance ou des minutages par mot ?',
-          answer: 'Non. Chaque segment a un id, un temps de début et de fin en secondes (arrondi à la milliseconde) et son texte. Le fichier enregistre aussi la langue détectée, la durée et si de la parole a été trouvée, mais il n’y a ni minutage par mot ni probabilités.',
+          answer: 'Le minutage par mot, oui : choisissez JSON et cochez Minutage par mot (JSON), et chaque segment liste ses mots, chacun avec un temps de début et de fin en secondes et la probabilité que le modèle a attribuée à ce mot. Sans cette option, chaque segment a un id, un temps de début et de fin (arrondi à la milliseconde) et son texte. Le fichier enregistre aussi la langue détectée, la durée et si de la parole a été trouvée ; un segment n’a pas de score de confiance propre.',
+        },
+        {
+          question: 'Puis-je obtenir l’identification des locuteurs ?',
+          answer: 'Lorsque le formulaire affiche Identifier les locuteurs, cochez-le et chaque ligne est nommée Speaker 1, Speaker 2 et ainsi de suite, dans l’ordre où les voix prennent la parole pour la première fois : une balise de voix sur chaque cue VTT, le nom à chaque changement de locuteur en SRT et en TXT, et un champ speaker sur chaque segment JSON. Vous pouvez fixer le nombre de locuteurs de 2 à 8 ou le laisser en automatique. Les noms restent en anglais dans le fichier, et c’est à vous de les remplacer par les vrais noms. Si vous ne voyez pas l’option, elle n’est pas encore activée.',
         },
         {
           question: 'Quelle longueur de fichier puis-je transcrire ?',

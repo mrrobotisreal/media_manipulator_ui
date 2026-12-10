@@ -23,6 +23,7 @@ import type { ConversionFormData } from '@/schemas/types';
 import { MB, VIDEO_TARGET_BOUNDS, compressTags, targetBytesFrom, videoPresetById, videoPresetBytes } from '@/lib/compressPresets';
 import type { SpecializedToolOptions } from '@/lib/useSpecializedMediaTool';
 import type { TranscribeFormData, TranscribeOutputFormat } from '@/lib/useTranscribeFile';
+import { MAX_SPEAKER_COUNT, MIN_SPEAKER_COUNT } from '@/lib/transcribeSpeakers';
 
 /** The slice of a tool page's `embed` config the requests read. */
 export interface JobEmbed {
@@ -76,7 +77,12 @@ const RESOLUTIONS = ['keep', '1080', '720', '480'] as const;
  * The request the tool page would send for these options, or null when the family cannot run here
  * (or the options leave out something the page would ask the visitor for, like a trim range).
  */
-export function planJob(family: string, o: OptionValues, embed: JobEmbed): JobPlan | null {
+export interface JobFeatures {
+  /** MM200: GET /api/features `speakers`; a speakers request is refused by the API while it is off. */
+  speakers?: boolean;
+}
+
+export function planJob(family: string, o: OptionValues, embed: JobEmbed, features: JobFeatures = {}): JobPlan | null {
   const videoFormat = embed.lockedVideoOutputFormat ?? str(o.format) ?? embed.defaultVideoOutputFormat ?? 'mp4';
   switch (family) {
     case 'video:compress': {
@@ -139,10 +145,22 @@ export function planJob(family: string, o: OptionValues, embed: JobEmbed): JobPl
     case 'transcribe': {
       const fmt = [str(o.format), embed.defaultOutputFormat].find((f): f is TranscribeOutputFormat => f === 'vtt' || f === 'srt' || f === 'txt' || f === 'json');
       const language = str(o.language)?.trim();
+      const format = fmt ?? 'vtt';
+      // MM200: speaker labels only while the server has them on; otherwise the card opens the page,
+      // which hides the option, rather than sending a job the API would refuse.
+      if (o.speakers === true && !features.speakers) return null;
+      const count = numOf(o.speakerCount);
+      const speakerCount = count !== undefined && Number.isInteger(count) && count >= MIN_SPEAKER_COUNT && count <= MAX_SPEAKER_COUNT ? count : undefined;
       return {
         submit: 'transcribe',
         needs: ['audio', 'video'],
-        request: { mode: 'transcribe', format: fmt ?? 'vtt', ...(language ? { language } : {}) },
+        request: {
+          mode: 'transcribe',
+          format,
+          ...(language ? { language } : {}),
+          ...(o.speakers === true ? { speakers: true, ...(speakerCount ? { speakerCount } : {}) } : {}),
+          ...(format === 'json' && o.wordTimings === true ? { wordTimings: true } : {}),
+        },
       };
     }
     default:

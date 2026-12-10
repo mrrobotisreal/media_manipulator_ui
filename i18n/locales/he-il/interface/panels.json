@@ -6,6 +6,7 @@
     "outputFormat": "פורמט פלט:",
     "language": "שפה: {{language}}",
     "duration": "משך: {{duration}}",
+    "speakers": "דוברים: {{total}}",
     "noAudioStream": "אין ערוץ שמע",
     "noSpeech": "לא זוהה דיבור",
     "nothingToTranscribe": "אין מה לתמלל",

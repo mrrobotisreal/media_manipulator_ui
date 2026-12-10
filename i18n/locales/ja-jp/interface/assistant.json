@@ -385,6 +385,9 @@
         "textColor": "文字色",
         "textGravity": "テキストの位置",
         "depth": "深度",
+        "speakers": "話者ラベルを付ける",
+        "speakerCount": "話者の数",
+        "wordTimings": "単語のタイミング（JSON）",
         "targetMB": "目標サイズ",
         "targetKB": "目標サイズ",
         "preset": "サイズのプリセット"

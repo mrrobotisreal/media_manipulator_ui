@@ -6,6 +6,7 @@
     "outputFormat": "आउटपुट फ़ॉर्मैट:",
     "language": "भाषा: {{language}}",
     "duration": "अवधि: {{duration}}",
+    "speakers": "बोलने वाले: {{total}}",
     "noAudioStream": "कोई ऑडियो स्ट्रीम नहीं",
     "noSpeech": "कोई पहचानने योग्य बोली नहीं",
     "nothingToTranscribe": "ट्रांसक्राइब करने के लिए कुछ नहीं",

@@ -6,6 +6,7 @@
     "outputFormat": "Định dạng đầu ra:",
     "language": "Ngôn ngữ: {{language}}",
     "duration": "Thời lượng: {{duration}}",
+    "speakers": "Người nói: {{total}}",
     "noAudioStream": "Không có luồng âm thanh",
     "noSpeech": "Không có lời nói nhận diện được",
     "nothingToTranscribe": "Không có gì để chép lời",

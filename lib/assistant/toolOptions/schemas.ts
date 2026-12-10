@@ -37,6 +37,7 @@ import {
 } from './fields';
 import { IMAGE_TARGET_BOUNDS, KB, MB, VIDEO_SIZE_PRESETS, VIDEO_TARGET_BOUNDS, type VideoPresetId } from '@/lib/compressPresets';
 import { DEFAULT_STEM_COUNT, VOCAL_MODES, modeForOperation } from '@/lib/audio/stems';
+import { MAX_SPEAKER_COUNT, MIN_SPEAKER_COUNT } from '@/lib/transcribeSpeakers';
 
 const VIDEO_PRESET_IDS = VIDEO_SIZE_PRESETS.map((p) => p.id) as [VideoPresetId, ...VideoPresetId[]];
 
@@ -319,6 +320,14 @@ export function optionsSpecFor(p: OptionsSpecInput): OptionsSpec {
     return spec('transcribe', {
       format: pick(['vtt', 'srt', 'txt', 'json'] as const, { label: 'Transcript format', default: 'vtt' }),
       language: text(12, { label: 'Spoken language', description: 'Leave out to auto-detect, or a code such as en, es, ru.' }),
+      // MM200: offered only while GET /api/features says `speakers`; the page ignores them otherwise.
+      speakers: bool({
+        label: 'Label speakers',
+        description: 'Names each line Speaker 1, Speaker 2... in every format. Only when the page shows the option; otherwise it is not available yet.',
+        default: false,
+      }),
+      speakerCount: int(MIN_SPEAKER_COUNT, MAX_SPEAKER_COUNT, { label: 'Number of speakers', description: 'With speakers on. Leave out for automatic.' }),
+      wordTimings: bool({ label: 'Word timings (JSON)', description: 'JSON only: each segment lists its words with start and end times.', default: false }),
     });
   }
   if (p.transcodeMode) {

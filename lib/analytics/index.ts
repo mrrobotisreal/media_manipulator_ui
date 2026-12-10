@@ -130,6 +130,7 @@ export { setContext, getTier, getToolSlug } from './context';
 export type { ContextPatch } from './context';
 
 export {
+  markJobSpeakers,
   markJobStarted,
   peekJobDuration,
   peekJobToolSlug,

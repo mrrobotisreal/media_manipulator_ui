@@ -105,13 +105,22 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
         queue_wait_ms: typeof job.queueWaitMs === 'number' ? job.queueWaitMs : undefined,
         ...timing?.compress,
         ...stems,
+        ...(timing?.speakers ? { speakers: timing.speakers } : {}),
       };
       analytics.track(EVENTS.JOB_COMPLETED, props, trackOptions);
       activationEvents.jobCompleted({ tool_slug: trackOptions.tool_slug, media_kind: trackOptions.media_kind });
     } else {
       analytics.track(
         EVENTS.JOB_FAILED,
-        { job_id: job.id, duration_ms: durationMs, reason: 'processing_failed', stage: stageOf(job.currentStage), ...timing?.compress, ...stems },
+        {
+          job_id: job.id,
+          duration_ms: durationMs,
+          reason: 'processing_failed',
+          stage: stageOf(job.currentStage),
+          ...timing?.compress,
+          ...stems,
+          ...(timing?.speakers ? { speakers: timing.speakers } : {}),
+        },
         trackOptions,
       );
     }

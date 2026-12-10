@@ -6,6 +6,7 @@
     "outputFormat": "輸出格式：",
     "language": "語言：{{language}}",
     "duration": "長度：{{duration}}",
+    "speakers": "說話者：{{total}}",
     "noAudioStream": "沒有音訊串流",
     "noSpeech": "沒有可辨識的語音",
     "nothingToTranscribe": "沒有可轉錄的內容",

@@ -3036,7 +3036,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Posso ter identificação de quem fala?',
-          answer: 'Ainda não. Cada segmento da saída em JSON tem um início e um fim.',
+          answer: 'Sim, quando o formulário mostra Identificar quem fala: marque a opção e cada linha recebe o nome Speaker 1, Speaker 2 e assim por diante, em todos os formatos, na ordem em que as vozes falam pela primeira vez. Se a opção não está no formulário, ela ainda não está ativada. Marcações por palavra (JSON) adiciona cada palavra com seu próprio início e fim.',
         },
         {
           question: 'Isso conta na minha cota?',
@@ -6418,7 +6418,7 @@ const ptBrToolPages = {
         'O comando exato de extração é ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, então uma faixa estéreo de 48 kHz é reduzida a mono e reamostrada antes que o Whisper a veja. Esse intermediário custa 32 KB por segundo (cerca de 1,9 MB por minuto) de disco enquanto o trabalho roda e é removido depois.',
         'O whisper-ctranslate2 é iniciado com --model medium --device cuda --compute_type float16 --vad_filter True e --output_format json; a API interpreta esse JSON e gera ela mesma o formato que você escolheu. O modelo é uma configuração do servidor (WHISPER_CT2_MODEL), então medium é o padrão, não uma promessa.',
         'A saída VTT começa com o cabeçalho WEBVTT e numera cada marcação; as marcações de tempo são HH:MM:SS.mmm. O SRT é a mesma lista de marcações com vírgula como separador de milissegundos. Um segmento cujo fim é igual ao início recebe meio segundo para que os players ainda o exibam.',
-        'A saída JSON contém language, hasAudio, hasSpeech, transcript, durationSeconds e um array segments de {id, start, end, text}, com tempos arredondados ao milissegundo. Não há marcações por palavra nem pontuações de confiança nessa saída.',
+        'A saída JSON contém language, hasAudio, hasSpeech, transcript, durationSeconds e um array segments de {id, start, end, text}, com tempos arredondados ao milissegundo. Marque Marcações por palavra (JSON) e cada segmento ganha também um array words de {word, start, end, probability}; com a identificação de quem fala, cada segmento e cada palavra também indicam quem fala. Um segmento não tem pontuação de confiança própria.',
         'Só um processo do Whisper roda por vez por padrão (WHISPER_GPU_CONCURRENCY=1), e o agendador da GPU verifica a VRAM livre antes de começar; o modelo medium em float16 precisa de cerca de 3,5 GB mais uma margem de 512 MB. Se a placa estiver ocupada, seu trabalho espera na fila em vez de falhar.',
         'Com o filtro VAD ativado, um arquivo que é só música ou fala muito fraca pode voltar com "Audio was detected but no recognizable speech was found." Essa mensagem é gravada no arquivo de transcrição, então o download nunca fica vazio.',
       ],
@@ -6455,7 +6455,7 @@ const ptBrToolPages = {
           body: 'Um MP3 a 192 kbps são 24 KB por segundo, então 1.080 segundos dão cerca de 26 MB. Arquivos só de áudio seguem o mesmo limite de duração que o vídeo, então 18 minutos precisam de uma conta gratuita (limite de 20 minutos) em vez de uma sessão de visitante (5 minutos). Não há vídeo para pular, mas o arquivo ainda é convertido primeiro em PCM mono de 16 kHz (cerca de 35 MB em disco, removidos depois). O idioma é detectado a partir do áudio e gravado no JSON como um código de duas letras, e cada segmento carrega seu próprio início e fim. O JSON é maior que o TXT da mesma gravação porque cada segmento vem envolto no próprio objeto, mas ainda fica bem abaixo de um megabyte.',
         },
       ],
-      whenNotToUse: 'Não use isto quando precisar de marcações por palavra, identificação de quem fala ou pontuações de confiança: a saída não tem nada disso, só marcações de tempo por segmento. Também é a ferramenta errada para um arquivo cujo áudio é música sem fala, já que o filtro de atividade de voz vai pulá-lo e você receberá uma mensagem curta em vez da letra. Se você só precisa ouvir o arquivo, ou quer legendas traduzidas para outro idioma, está atrás de uma etapa diferente. E se a gravação é mais longa do que o seu plano permite (5 minutos como visitante, 20 minutos em uma conta gratuita por padrão), corte-a primeiro ou entre na sua conta.',
+      whenNotToUse: 'Não use isto quando precisar dos nomes reais das pessoas nas linhas: a identificação de quem fala, onde o formulário a oferece, diz Speaker 1, Speaker 2 e assim por diante, e dar nome a elas fica por sua conta. Também é a ferramenta errada para um arquivo cujo áudio é música sem fala, já que o filtro de atividade de voz vai pulá-lo e você receberá uma mensagem curta em vez da letra. Se você só precisa ouvir o arquivo, ou quer legendas traduzidas para outro idioma, está atrás de uma etapa diferente. E se a gravação é mais longa do que o seu plano permite (5 minutos como visitante, 20 minutos em uma conta gratuita por padrão), corte-a primeiro ou entre na sua conta.',
       whyMediaManipulator: [
         'Você escolhe VTT, SRT, TXT ou JSON antes de enviar, então não há uma segunda etapa de conversão depois que a transcrição existe.',
         'O Whisper roda na nossa própria GPU com o cache de modelos em modo offline; nenhum serviço de fala externo recebe o áudio.',
@@ -6469,7 +6469,11 @@ const ptBrToolPages = {
         },
         {
           question: 'A transcrição em JSON inclui pontuações de confiança ou marcações por palavra?',
-          answer: 'Não. Cada segmento tem um id, um início e um fim em segundos (arredondados ao milissegundo) e seu texto. O arquivo também registra o idioma detectado, a duração e se foi encontrada fala, mas não há marcações por palavra nem probabilidades.',
+          answer: 'Marcações por palavra, sim: escolha JSON e marque Marcações por palavra (JSON), e cada segmento lista suas palavras, cada uma com início e fim em segundos e a probabilidade que o modelo deu a essa palavra. Sem essa opção, cada segmento tem um id, um início e um fim (arredondados ao milissegundo) e seu texto. O arquivo também registra o idioma detectado, a duração e se foi encontrada fala; um segmento não tem pontuação de confiança própria.',
+        },
+        {
+          question: 'Posso ter identificação de quem fala?',
+          answer: 'Quando o formulário mostra Identificar quem fala, marque a opção e cada linha recebe o nome Speaker 1, Speaker 2 e assim por diante, na ordem em que as vozes falam pela primeira vez: uma tag de voz em cada cue VTT, o nome a cada troca de quem fala em SRT e TXT e um campo speaker em cada segmento JSON. Você pode definir o número de pessoas falando de 2 a 8 ou deixar no automático. Os nomes ficam em inglês no arquivo, e trocá-los pelos nomes reais fica por sua conta. Se você não vê a opção, ela ainda não está ativada.',
         },
         {
           question: 'Qual é a duração máxima de arquivo que posso transcrever?',

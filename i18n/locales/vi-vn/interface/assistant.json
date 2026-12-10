@@ -385,6 +385,9 @@
         "textColor": "Màu chữ",
         "textGravity": "Vị trí chữ",
         "depth": "Độ sâu",
+        "speakers": "Gắn nhãn người nói",
+        "speakerCount": "Số người nói",
+        "wordTimings": "Thời gian từng từ (JSON)",
         "targetMB": "Dung lượng mục tiêu",
         "targetKB": "Dung lượng mục tiêu",
         "preset": "Dung lượng đặt sẵn"

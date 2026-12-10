@@ -6,6 +6,7 @@
     "outputFormat": "出力形式：",
     "language": "言語：{{language}}",
     "duration": "長さ：{{duration}}",
+    "speakers": "話者：{{total}}",
     "noAudioStream": "音声ストリームなし",
     "noSpeech": "認識できる発話なし",
     "nothingToTranscribe": "文字起こしする内容がありません",

@@ -420,6 +420,9 @@
         "textColor": "لون النص",
         "textGravity": "موضع النص",
         "depth": "العمق",
+        "speakers": "تسمية المتحدثين",
+        "speakerCount": "عدد المتحدثين",
+        "wordTimings": "توقيتات الكلمات (JSON)",
         "targetMB": "الحجم المستهدف",
         "targetKB": "الحجم المستهدف",
         "preset": "حجم جاهز"

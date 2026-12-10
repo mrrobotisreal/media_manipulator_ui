@@ -385,6 +385,9 @@
         "textColor": "文字颜色",
         "textGravity": "文字位置",
         "depth": "深度",
+        "speakers": "标注说话人",
+        "speakerCount": "说话人数",
+        "wordTimings": "逐词时间（JSON）",
         "targetMB": "目标大小",
         "targetKB": "目标大小",
         "preset": "预设大小"

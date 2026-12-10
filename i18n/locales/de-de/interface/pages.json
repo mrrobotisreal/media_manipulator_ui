@@ -3103,7 +3103,7 @@
     "metaTitle": "Open-Source-Lizenzen | Media Manipulator",
     "metaDesc": "Der Open-Source-Code, den Media Manipulator in Ihrem Browser ausführt oder in Ihre Exporte schreibt, mit jeder Lizenz und der Fundstelle des Quellcodes.",
     "title": "Open-Source-Lizenzen",
-    "intro": "Media Manipulator verwendet diese Open-Source-Bibliotheken in Ihrem Browser. Ein Teil ihres Codes wird auch in Dateien geschrieben, die Sie exportieren. Jede wird unter ihrer eigenen Lizenz verwendet, die unten mit ihrem Urheberrechtsvermerk und einem Link zum Quellcode angegeben ist.",
+    "intro": "Media Manipulator verwendet diese Open-Source-Bibliotheken in Ihrem Browser und, wo ein Eintrag es angibt, ein offen lizenziertes KI-Modell auf dem eigenen Server. Ein Teil des Codes der Bibliotheken wird auch in Dateien geschrieben, die Sie exportieren. Jede wird unter ihrer eigenen Lizenz verwendet, die unten mit ihrem Urheberrechtsvermerk und einem Link zum Quellcode angegeben ist.",
     "note": "Die Beschreibungen der Bibliotheken sind auf Englisch verfasst.",
     "version": "Version",
     "license": "Lizenz",
@@ -3112,7 +3112,8 @@
     "licenseText": "Lizenztext",
     "usedFor": "Verwendet für",
     "embedded": "Ihr Lizenzvermerk wird in die exportierte Datei geschrieben.",
-    "unmodified": "Unverändert verwendet. Ihr Quellcode ist unter dem obigen Link verfügbar."
+    "unmodified": "Unverändert verwendet. Ihr Quellcode ist unter dem obigen Link verfügbar.",
+    "serverSide": "Dieses Modell läuft auf unserem eigenen Server, nie in Ihrem Browser, und wird unverändert verwendet."
   },
   "motionPage": {
     "beta": "Beta",
