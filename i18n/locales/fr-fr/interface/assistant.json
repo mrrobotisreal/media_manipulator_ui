@@ -362,7 +362,10 @@
         "textSize": "Taille du texte",
         "textColor": "Couleur du texte",
         "textGravity": "Position du texte",
-        "depth": "Profondeur"
+        "depth": "Profondeur",
+        "speakers": "Identifier les locuteurs",
+        "speakerCount": "Nombre de locuteurs",
+        "wordTimings": "Minutage par mot (JSON)"
       },
       "values": {
         "Center": "Centre",
