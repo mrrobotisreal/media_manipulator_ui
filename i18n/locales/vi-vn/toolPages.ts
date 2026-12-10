@@ -3037,7 +3037,7 @@ const viToolPages = {
         },
         {
           question: 'Tôi có thể nhận nhãn người nói không?',
-          answer: 'Chưa. Mỗi đoạn trong đầu ra JSON đều có thời điểm bắt đầu và thời điểm kết thúc.',
+          answer: 'Có, khi biểu mẫu hiện mục Gắn nhãn người nói: đánh dấu và mỗi dòng sẽ được đặt tên Speaker 1, Speaker 2 và cứ thế, ở mọi định dạng, theo thứ tự các giọng lần đầu cất lời. Nếu biểu mẫu không có tùy chọn này, nghĩa là nó chưa được bật. Thời gian từng từ (JSON) thêm mỗi từ cùng thời điểm bắt đầu và kết thúc của riêng nó.',
         },
         {
           question: 'Việc này có bị tính vào hạn mức của tôi không?',
@@ -6389,7 +6389,7 @@ const viToolPages = {
         'Lệnh tách âm thanh chính xác là ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, nên một track stereo 48 kHz được gộp về mono và lấy mẫu lại trước khi đến Whisper. Tệp trung gian đó chiếm 32 KB mỗi giây (khoảng 1,9 MB mỗi phút) dung lượng đĩa trong lúc tác vụ chạy và bị xóa sau đó.',
         'whisper-ctranslate2 được khởi chạy với --model medium --device cuda --compute_type float16 --vad_filter True và --output_format json; API phân tích JSON đó và tự tạo định dạng bạn đã chọn. Mô hình là một thiết lập của máy chủ (WHISPER_CT2_MODEL), nên medium là mặc định, không phải một cam kết.',
         'Đầu ra VTT bắt đầu bằng tiêu đề WEBVTT và đánh số từng dòng phụ đề; dấu thời gian có dạng HH:MM:SS.mmm. SRT là cùng danh sách dòng phụ đề nhưng dùng dấu phẩy để ngăn cách mili giây. Đoạn nào có thời điểm kết thúc bằng thời điểm bắt đầu sẽ được cho thêm nửa giây để trình phát vẫn hiển thị.',
-        'Đầu ra JSON chứa language, hasAudio, hasSpeech, transcript, durationSeconds và một mảng segments gồm {id, start, end, text} với thời gian làm tròn đến mili giây. Đầu ra này không có thời gian theo từng từ và không có điểm tin cậy.',
+        'Đầu ra JSON chứa language, hasAudio, hasSpeech, transcript, durationSeconds và một mảng segments gồm {id, start, end, text} với thời gian làm tròn đến mili giây. Đánh dấu Thời gian từng từ (JSON) thì mỗi đoạn còn có thêm mảng words gồm {word, start, end, probability}; khi gắn nhãn người nói, mỗi đoạn và mỗi từ cũng ghi rõ người nói. Bản thân đoạn không có điểm tin cậy riêng.',
         'Mặc định mỗi lần chỉ chạy một tiến trình Whisper (WHISPER_GPU_CONCURRENCY=1), và bộ lập lịch GPU kiểm tra VRAM còn trống trước khi bắt đầu; mô hình medium ở float16 cần khoảng 3,5 GB cộng 512 MB dự phòng. Nếu card đang bận, tác vụ của bạn chờ trong hàng đợi thay vì thất bại.',
         'Khi bật bộ lọc VAD, một tệp toàn nhạc hoặc lời nói rất nhỏ có thể trả về thông báo "Audio was detected but no recognizable speech was found." (phát hiện có âm thanh nhưng không tìm thấy lời nói nhận diện được). Thông báo đó được ghi vào tệp bản chép lời để tệp tải xuống không bao giờ trống.',
       ],
@@ -6426,7 +6426,7 @@ const viToolPages = {
           body: 'Một tệp MP3 192 kbps tương đương 24 KB mỗi giây, nên 1.080 giây vào khoảng 26 MB. Tệp chỉ có âm thanh bị áp cùng giới hạn thời lượng như video, nên 18 phút cần tài khoản miễn phí (giới hạn 20 phút) thay vì phiên khách (5 phút). Không có video để bỏ qua, nhưng tệp vẫn được chuyển thành PCM mono 16 kHz trước (khoảng 35 MB trên đĩa, bị xóa sau đó). Ngôn ngữ được nhận diện từ âm thanh và ghi vào JSON dưới dạng mã hai chữ cái, và mỗi đoạn mang thời điểm bắt đầu và kết thúc riêng. Tệp JSON lớn hơn tệp TXT của cùng bản ghi vì mỗi đoạn được bọc trong một đối tượng riêng, nhưng vẫn nhỏ hơn một megabyte khá nhiều.',
         },
       ],
-      whenNotToUse: 'Đừng dùng công cụ này khi bạn cần thời gian theo từng từ, nhãn người nói hoặc điểm tin cậy: đầu ra không có những thứ đó, chỉ có dấu thời gian ở cấp đoạn. Đây cũng không phải công cụ phù hợp cho tệp mà âm thanh là nhạc không có lời nói, vì bộ lọc phát hiện giọng nói sẽ bỏ qua và bạn sẽ nhận một thông báo ngắn thay vì lời bài hát. Nếu bạn chỉ cần nghe tệp, hoặc muốn dịch phụ đề sang ngôn ngữ khác, bạn đang cần một bước khác. Và nếu bản ghi dài hơn mức gói của bạn cho phép (mặc định 5 phút với khách, 20 phút với tài khoản miễn phí), hãy cắt bớt trước hoặc đăng nhập.',
+      whenNotToUse: 'Đừng dùng công cụ này khi bạn cần tên thật của mọi người trên các dòng: nhãn người nói, ở nơi biểu mẫu có cung cấp, ghi Speaker 1, Speaker 2 và cứ thế, còn đặt tên cho họ là việc của bạn. Đây cũng không phải công cụ phù hợp cho tệp mà âm thanh là nhạc không có lời nói, vì bộ lọc phát hiện giọng nói sẽ bỏ qua và bạn sẽ nhận một thông báo ngắn thay vì lời bài hát. Nếu bạn chỉ cần nghe tệp, hoặc muốn dịch phụ đề sang ngôn ngữ khác, bạn đang cần một bước khác. Và nếu bản ghi dài hơn mức gói của bạn cho phép (mặc định 5 phút với khách, 20 phút với tài khoản miễn phí), hãy cắt bớt trước hoặc đăng nhập.',
       whyMediaManipulator: [
         'Bạn chọn VTT, SRT, TXT hoặc JSON trước khi tải lên, nên không cần bước chuyển đổi thứ hai sau khi đã có bản chép lời.',
         'Whisper chạy trên GPU của chính chúng tôi với bộ nhớ đệm mô hình đặt ở chế độ ngoại tuyến; không dịch vụ nhận dạng giọng nói bên ngoài nào nhận được âm thanh.',
@@ -6440,7 +6440,11 @@ const viToolPages = {
         },
         {
           question: 'Bản chép lời JSON có điểm tin cậy hoặc thời gian theo từng từ không?',
-          answer: 'Không. Mỗi đoạn có id, thời điểm bắt đầu và kết thúc tính bằng giây (làm tròn đến mili giây) và nội dung văn bản. Tệp cũng ghi lại ngôn ngữ nhận diện được, thời lượng và việc có tìm thấy lời nói hay không, nhưng không có thời gian theo từng từ và không có xác suất.',
+          answer: 'Thời gian từng từ thì có: chọn JSON và đánh dấu Thời gian từng từ (JSON), mỗi đoạn sẽ liệt kê các từ của nó, mỗi từ có thời điểm bắt đầu và kết thúc tính bằng giây cùng xác suất mà mô hình gán cho từ đó. Không có tùy chọn này, mỗi đoạn có id, thời điểm bắt đầu và kết thúc (làm tròn đến mili giây) và nội dung văn bản. Tệp cũng ghi lại ngôn ngữ nhận diện được, thời lượng và việc có tìm thấy lời nói hay không; bản thân đoạn không có điểm tin cậy riêng.',
+        },
+        {
+          question: 'Tôi có thể nhận nhãn người nói không?',
+          answer: 'Khi biểu mẫu hiện mục Gắn nhãn người nói, hãy đánh dấu và mỗi dòng sẽ được đặt tên Speaker 1, Speaker 2 và cứ thế, theo thứ tự các giọng lần đầu cất lời: một thẻ giọng trên mỗi cue VTT, tên ở mỗi lần đổi người nói trong SRT và TXT, và trường speaker trên mỗi đoạn JSON. Bạn có thể đặt số người nói từ 2 đến 8 hoặc để tự động. Trong tệp, tên vẫn giữ bằng tiếng Anh, còn thay bằng tên thật là việc của bạn. Nếu bạn không thấy tùy chọn này, nghĩa là nó chưa được bật.',
         },
         {
           question: 'Tôi có thể chép lời tệp dài bao nhiêu?',

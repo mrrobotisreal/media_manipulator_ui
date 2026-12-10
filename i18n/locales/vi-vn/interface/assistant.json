@@ -354,7 +354,10 @@
         "textSize": "Cỡ chữ",
         "textColor": "Màu chữ",
         "textGravity": "Vị trí chữ",
-        "depth": "Độ sâu"
+        "depth": "Độ sâu",
+        "speakers": "Gắn nhãn người nói",
+        "speakerCount": "Số người nói",
+        "wordTimings": "Thời gian từng từ (JSON)"
       },
       "values": {
         "Center": "Giữa",
