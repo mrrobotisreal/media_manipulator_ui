@@ -552,7 +552,9 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
 
       {reviews ? <div data-section="pricing-reviews">{reviews}</div> : null}
 
-      <section className="mt-14 max-w-2xl" data-section="pricing-faq">
+      {/* MM176: `/faq` and the footer's FAQ link land here (`/pricing#faq`). The scroll margin
+          keeps the heading clear of the sticky header (56px, 64px from md). */}
+      <section id="faq" className="mt-14 max-w-2xl scroll-mt-24" data-section="pricing-faq">
         <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
           {t('interface:pricing.faqTitle')}
         </h2>
