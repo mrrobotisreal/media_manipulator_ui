@@ -80,7 +80,7 @@ const ptPtToolPages = {
       workedExamples: [
         {
           title: 'Um traçado progressivo de logótipo de 2 segundos como SVG animado',
-          body: 'Um logótipo tipográfico com alguns traçados e o animador Traçado progressivo ao longo de 2 000 ms, exportado como SVG animado. O traçado progressivo é uma animação de stroke-dasharray e stroke-dashoffset, que o CSS consegue expressar em todos os principais navegadores, pelo que o exportador escreve um bloco <style> de @keyframes e nenhum script. O ficheiro é o seu SVG mais algumas centenas de bytes de CSS, reproduz assim que está na página e conta como uma exportação svg_animated: sem conta, é uma das 2 por dia e fica dentro do limite de 10 segundos de duração para visitantes; com uma conta gratuita, é uma das 5. A exportação é uma transformação de texto no seu navegador e termina de imediato.',
+          body: 'Um logótipo tipográfico com alguns traçados e o animador Traçado progressivo ao longo de 2 000 ms, exportado como SVG animado. O traçado progressivo é uma animação de stroke-dasharray e stroke-dashoffset, que o CSS consegue expressar em todos os principais navegadores, pelo que o exportador escreve um bloco <style> de @keyframes e nenhum script. O ficheiro é o seu SVG mais algumas centenas de bytes de CSS, reproduz assim que está na página e conta como uma exportação svg_animated na quota diária do seu plano (a tabela de planos nesta página mostra a quota de cada plano e a animação mais longa que pode exportar). A exportação é uma transformação de texto no seu navegador e termina de imediato.',
         },
         {
           title: 'Um ciclo de morph de 400 x 400 como GIF',
@@ -97,7 +97,7 @@ const ptPtToolPages = {
       faq: [
         {
           question: 'O Motion é gratuito?',
-          answer: 'Sim. Abrir o Motion, desenhar, animar, guardar neste navegador e exportar um SVG estático é gratuito, ilimitado e não exige conta. As exportações animadas contam para uma quota diária que depende do seu plano: por predefinição, 2 por dia sem conta (apenas SVG animado), 5 com uma conta gratuita, 30 com Premium e 150 com Pro. A tabela de planos nesta página mostra a quota atual e os formatos de cada plano.',
+          answer: 'Sim. Abrir o Motion, desenhar, animar, guardar neste navegador e exportar um SVG estático é gratuito, ilimitado e não exige conta. O Motion está em beta e aberto a todos. As exportações animadas contam para uma quota diária que depende do seu plano; a tabela de planos nesta página mostra as exportações diárias e os formatos de cada plano, obtidos diretamente dos nossos servidores.',
         },
         {
           question: 'Que formatos posso exportar?',
@@ -105,7 +105,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Quais são os limites?',
-          answer: 'As exportações animadas são contadas por dia e repostas à meia-noite UTC; uma exportação recusada não é contabilizada, mas uma exportação que cancele depois de a contagem ter sido feita é. Os visitantes sem conta só guardam projetos no seu navegador e podem exportar animações com até 10 segundos de duração; uma conta gratuita guarda 3 projetos na conta, o Premium 25 e o Pro sem limite. As importações SVG e Lottie estão limitadas a 4 MB cada, e a exportação de GIF a 50 fps e 2 GB de saída. Todos os números atuais estão na tabela de planos nesta página e na página de preços.',
+          answer: 'As exportações animadas são contadas por dia e repostas à meia-noite UTC; uma exportação recusada não é contabilizada, mas uma exportação que cancele depois de a contagem ter sido feita é. Os visitantes sem conta só guardam projetos no seu navegador. O seu plano define quantas exportações animadas tem por dia, quantos projetos pode guardar na conta e a duração máxima de uma animação exportada: a tabela de planos nesta página mostra tudo isto, obtido diretamente dos nossos servidores, tal como a página de preços. As importações SVG e Lottie estão limitadas a 4 MB cada, e a exportação de GIF a 50 fps e 2 GB de saída.',
         },
         {
           question: 'Posso animar um SVG que já tenho?',

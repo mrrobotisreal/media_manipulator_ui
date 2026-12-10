@@ -87,7 +87,7 @@ const deToolPages = {
       workedExamples: [
         {
           title: 'Eine 2-sekündige Logo-Konturzeichnung als animiertes SVG',
-          body: 'Eine Wortmarke aus wenigen Pfaden mit dem Animator „Konturzeichnung“ über 2.000 ms, exportiert als animiertes SVG. Konturzeichnung ist eine stroke-dasharray- und stroke-dashoffset-Animation, die CSS in jedem großen Browser ausdrücken kann, daher schreibt der Exporter einen <style>-Block mit @keyframes und gar kein Skript. Die Datei ist Ihr SVG plus ein paar hundert Bytes CSS, sie spielt, sobald sie in der Seite ist, und zählt als ein svg_animated-Export: ohne Konto einer von 2 pro Tag und innerhalb der Längengrenze von 10 Sekunden für Besucher; mit einem kostenlosen Konto einer von 5. Der Export ist eine Zeichenkettenumwandlung in Ihrem Browser und ist sofort fertig.',
+          body: 'Eine Wortmarke aus wenigen Pfaden mit dem Animator „Konturzeichnung“ über 2.000 ms, exportiert als animiertes SVG. Konturzeichnung ist eine stroke-dasharray- und stroke-dashoffset-Animation, die CSS in jedem großen Browser ausdrücken kann, daher schreibt der Exporter einen <style>-Block mit @keyframes und gar kein Skript. Die Datei ist Ihr SVG plus ein paar hundert Bytes CSS, sie spielt, sobald sie in der Seite ist, und zählt als ein svg_animated-Export auf das Tageskontingent Ihres Tarifs (die Tariftabelle auf dieser Seite zeigt das Kontingent jedes Tarifs und die längste Animation, die er exportieren kann). Der Export ist eine Zeichenkettenumwandlung in Ihrem Browser und ist sofort fertig.',
         },
         {
           title: 'Eine Morph-Schleife mit 400 x 400 als GIF',
@@ -104,7 +104,7 @@ const deToolPages = {
       faq: [
         {
           question: 'Ist Motion kostenlos?',
-          answer: 'Ja. Motion zu öffnen, zu zeichnen, zu animieren, in diesem Browser zu speichern und ein statisches SVG zu exportieren ist kostenlos, unbegrenzt und braucht kein Konto. Animierte Exporte zählen zu einem Tageskontingent, das von Ihrem Tarif abhängt: standardmäßig 2 pro Tag ohne Konto (nur animiertes SVG), 5 mit einem kostenlosen Konto, 30 mit Premium und 150 mit Pro. Die Tariftabelle auf dieser Seite zeigt das aktuelle Kontingent und die Formate jedes Tarifs.',
+          answer: 'Ja. Motion zu öffnen, zu zeichnen, zu animieren, in diesem Browser zu speichern und ein statisches SVG zu exportieren ist kostenlos, unbegrenzt und braucht kein Konto. Motion ist in der Beta und für alle offen. Animierte Exporte zählen zu einem Tageskontingent, das von Ihrem Tarif abhängt; die Tariftabelle auf dieser Seite zeigt die täglichen Exporte und die Formate jedes Tarifs, direkt von unseren Servern.',
         },
         {
           question: 'Welche Formate kann ich exportieren?',
@@ -112,7 +112,7 @@ const deToolPages = {
         },
         {
           question: 'Welche Limits gibt es?',
-          answer: 'Animierte Exporte werden pro Tag gezählt und um Mitternacht UTC zurückgesetzt; ein abgelehnter Export wird nicht gezählt, ein Export, den Sie nach der Zählung abbrechen, hingegen schon. Besucher ohne Konto speichern Projekte nur in ihrem Browser und können Animationen bis zu 10 Sekunden Länge exportieren; ein kostenloses Konto speichert 3 Projekte im Konto, Premium 25, Pro ohne Limit. SVG- und Lottie-Importe sind auf je 4 MB begrenzt, der GIF-Export auf 50 fps und 2 GB Ausgabe. Alle aktuellen Zahlen stehen in der Tariftabelle auf dieser Seite und auf der Preisseite.',
+          answer: 'Animierte Exporte werden pro Tag gezählt und um Mitternacht UTC zurückgesetzt; ein abgelehnter Export wird nicht gezählt, ein Export, den Sie nach der Zählung abbrechen, hingegen schon. Besucher ohne Konto speichern Projekte nur in ihrem Browser. Ihr Tarif legt fest, wie viele animierte Exporte Sie pro Tag erhalten, wie viele Projekte Sie im Konto speichern können und wie lang eine exportierte Animation höchstens sein darf: All das zeigt die Tariftabelle auf dieser Seite, direkt von unseren Servern, und ebenso die Preisseite. SVG- und Lottie-Importe sind auf je 4 MB begrenzt, der GIF-Export auf 50 fps und 2 GB Ausgabe.',
         },
         {
           question: 'Kann ich ein vorhandenes SVG animieren?',
