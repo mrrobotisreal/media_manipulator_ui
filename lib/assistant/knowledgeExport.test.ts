@@ -190,6 +190,42 @@ describe('brand placeholders', () => {
   });
 });
 
+describe('How it works (MM193)', () => {
+  const howDoc = files['pages/how-it-works.md'];
+  const details = howDoc.split('## Details')[1].split('## Search keywords')[0];
+
+  it('has its details (flatten skipped the whole page until MM193)', () => {
+    expect(details.trim().length).toBeGreaterThan(2000);
+    expect(details).not.toContain('(Shortened; open the page for the rest.)');
+  });
+
+  it('gives each tool of "What happens to your file" one line with all four answers', () => {
+    const rows = details.split('\n').filter((l) => /^- .+\. What is uploaded: .+ Where the work runs: .+ Who else receives anything: .+ When it is deleted: /.test(l));
+    expect(rows.map((r) => r.slice(2, r.indexOf(' (')))).toEqual([
+      'Converter tools', 'AI tools', 'Transcription and summaries', 'Voice tools', 'Darkroom', 'Aperture', 'Motion', MEDI_BRAND,
+    ]);
+    expect(details).toContain('The Privacy Policy has the full details.');
+    expect(details).not.toMatch(/<\/?link>/);
+  });
+
+  it('calls the assistant by its own name, not the photo editor', () => {
+    expect(details).toContain(`${MEDI_BRAND}, the assistant, is the one feature`);
+    expect(details).not.toContain(`${PHOTO_BRAND}, the assistant`);
+  });
+});
+
+// flatten()'s default skip once matched the root's empty key, so every page doc
+// built from a whole subtree without its own skip exported an empty Details.
+describe('page docs built from a whole subtree are not empty', () => {
+  it.each([
+    ['pages/status.md', 'All systems are working normally.'],
+    ['pages/home.md', 'Three steps, no account'],
+    ['pages/voices.md', 'Clone your voice'],
+  ])('%s carries its page copy', (path, phrase) => {
+    expect(files[path]).toContain(phrase);
+  });
+});
+
 describe('size budget (decision 4)', () => {
   it('whole corpus ≤ 2 MB, every doc ≤ 24 KB', () => {
     const total = Object.values(files).reduce((n, b) => n + Buffer.byteLength(b), 0);

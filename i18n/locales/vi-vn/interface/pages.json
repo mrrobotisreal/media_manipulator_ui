@@ -288,30 +288,97 @@
       ],
       "outro": "Bản tóm tắt và đánh giá an toàn nội dung tự động chạy ngay khi bản chép lời sẵn sàng, để bạn lướt nhanh các bản ghi dài."
     },
-    "privacy": {
-      "title": "Quyền riêng tư & hiệu năng",
-      "security": {
-        "title": "Bảo mật & quyền riêng tư",
-        "items": [
-          "Mọi lượt tải lên đều dùng mã hóa HTTPS",
-          "Bạn chọn thời gian lưu tệp (24 giờ với khách)",
-          "Các công cụ AI của trình chuyển đổi chạy trên máy chủ của chính chúng tôi, nên không nhà cung cấp AI bên thứ ba nào thấy tệp của bạn (Medi, trợ lý AI, là ngoại lệ duy nhất)",
-          "Tự động quét an toàn nội dung để phát hiện tài liệu lạm dụng hoặc bất hợp pháp"
-        ],
-        "linkPrefix": "Xem",
-        "linkText": "Chính sách quyền riêng tư",
-        "linkSuffix": "của chúng tôi để biết đầy đủ chi tiết"
+    "yourFiles": {
+      "title": "Điều gì xảy ra với tệp của bạn",
+      "intro": "Mọi tệp tải lên đều đến với chúng tôi qua kết nối HTTPS được mã hóa, và có thể được bộ quét an toàn nội dung tự động của chúng tôi kiểm tra. Điều gì xảy ra tiếp theo tùy vào công cụ: một số trình chỉnh sửa làm phần lớn công việc ngay trong trình duyệt của bạn, và chỉ có Medi, trợ lý, dùng dịch vụ AI bên ngoài.",
+      "caption": "Với từng loại công cụ: tải lên những gì, công việc chạy ở đâu, còn ai nhận được gì và khi nào bị xóa.",
+      "columns": {
+        "tool": "Công cụ",
+        "uploaded": "Tải lên những gì",
+        "where": "Công việc chạy ở đâu",
+        "others": "Còn ai nhận được gì",
+        "deleted": "Khi nào bị xóa"
       },
-      "quality": {
-        "title": "Chất lượng & hiệu năng",
-        "items": [
-          "FFmpeg và ImageMagick vận hành các quy trình tiêu chuẩn",
-          "Xuất GIF động nối FFmpeg với gifsicle để tạo tệp nhỏ, tối ưu bảng màu",
-          "Tác vụ AI chạy trên GPU NVIDIA chuyên dụng",
-          "Tiến trình thời gian thực được truyền về trình duyệt của bạn",
-          "Lịch sử chuyển đổi trong phiên để bạn xem lại các kết quả gần đây"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Công cụ chuyển đổi",
+          "examples": "Hình ảnh, video, âm thanh, PDF và siêu dữ liệu",
+          "uploaded": "Tệp bạn chọn.",
+          "where": "Máy chủ của chính chúng tôi, với các công cụ như FFmpeg và ImageMagick.",
+          "others": "Không công ty AI nào. Video được lưu trong Amazon S3 do Amazon Web Services vận hành.",
+          "deleted": "Khách: sau 24 giờ. Đã đăng nhập: sau khoảng thời gian bạn chọn. Trình xem siêu dữ liệu xóa bản sao của nó ngay khi báo cáo sẵn sàng."
+        },
+        {
+          "tool": "Công cụ AI",
+          "examples": "Xóa nền, nâng độ phân giải, làm mờ khuôn mặt, xóa vật thể, giọng hát, tạp âm và phục hồi",
+          "uploaded": "Tệp bạn chọn.",
+          "where": "Máy chủ GPU của chính chúng tôi, với các mô hình mở do chúng tôi tự lưu trữ, như Real-ESRGAN, rembg, LaMa và Demucs.",
+          "others": "Không công ty AI nào. Video được lưu trong Amazon S3.",
+          "deleted": "Khách: sau 24 giờ. Đã đăng nhập: sau khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Phiên âm và tóm tắt",
+          "examples": "Bao gồm dịch phụ đề",
+          "uploaded": "Tệp video hoặc âm thanh.",
+          "where": "Máy chủ GPU của chính chúng tôi. Whisper viết bản phiên âm; bản tóm tắt, bước kiểm tra an toàn và dịch phụ đề dùng các mô hình ngôn ngữ chúng tôi chạy bằng Ollama.",
+          "others": "Không công ty AI nào nhận tệp, bản phiên âm hay bản tóm tắt. Video được lưu trong Amazon S3.",
+          "deleted": "Bản phiên âm và bản tóm tắt là kết quả như mọi kết quả khác. Khách: sau 24 giờ. Đã đăng nhập: sau khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Công cụ giọng nói",
+          "examples": "Nhân bản giọng nói, thiết kế giọng nói và đổi giọng",
+          "uploaded": "Bản ghi âm của bạn và đoạn văn bản bạn muốn được đọc.",
+          "where": "Máy chủ GPU của chính chúng tôi, với Chatterbox và Qwen3-TTS.",
+          "others": "Không công ty AI nào, và giọng của bạn không bao giờ được dùng để huấn luyện mô hình. Giọng đã lưu được lưu trong Amazon S3.",
+          "deleted": "Bản ghi âm và giọng nói được tạo: như mọi tệp khác. Giọng đã lưu theo khoảng thời gian bạn chọn, và khi xóa, bản ghi âm của nó bị xóa ngay."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Trình chỉnh sửa video",
+          "uploaded": "Nội dung đa phương tiện bạn thêm vào dự án.",
+          "where": "Việc chỉnh sửa và xem trước chạy trong trình duyệt của bạn; bản sao xem trước, bản xuất và các bước AI được tạo trên máy chủ của chúng tôi.",
+          "others": "Không công ty AI nào, trừ khi bạn hỏi Medi (hàng cuối). Nội dung và dự án được lưu trong Amazon S3.",
+          "deleted": "Khách: sau 24 giờ. Đã đăng nhập: dự án và nội dung của chúng theo khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Trình chỉnh sửa ảnh",
+          "uploaded": "Ảnh, chỉ khi bạn xuất, chọn chủ thể hoặc sửa vết bằng AI, áp dụng chỉnh sửa cho thêm ảnh, hoặc lưu dự án vào tài khoản.",
+          "where": "Các điều chỉnh và bản xem trước chạy trong trình duyệt của bạn; việc xuất chạy trên máy chủ của chúng tôi, còn chọn chủ thể và sửa vết chạy trên máy chủ GPU của chính chúng tôi.",
+          "others": "Không công ty nào khác nhận ảnh của bạn, trừ khi bạn hỏi Medi (hàng cuối).",
+          "deleted": "Không có tài khoản, ảnh ở lại trong trình duyệt của bạn, và tệp tải lên cho một lần xuất hoặc bước AI được giữ 24 giờ. Đã đăng nhập: bản xuất và dự án đã lưu theo khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Motion",
+          "examples": "Trình chỉnh sửa hoạt ảnh SVG",
+          "uploaded": "Không gì cả, trừ khi bạn lưu dự án vào tài khoản.",
+          "where": "Trong trình duyệt của bạn, kể cả việc xuất. Máy chủ của chúng tôi chỉ đếm mỗi lần xuất (định dạng, chiều cao đầu ra, tốc độ khung hình và độ dài) để áp dụng hạn mức hằng ngày.",
+          "others": "Không ai cả, trừ khi bạn hỏi Medi (hàng cuối). Dự án đã lưu được lưu trên máy chủ của chúng tôi và trong Amazon S3.",
+          "deleted": "Không có tài khoản, dự án ở lại trong trình duyệt của bạn. Dự án đã lưu theo khoảng thời gian bạn chọn."
+        },
+        {
+          "tool": "Medi",
+          "examples": "Trợ lý",
+          "uploaded": "Những gì bạn nhập và trang bạn đang xem; trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án và, khi một chỉnh sửa cần đến, một ảnh xem trước nhỏ.",
+          "where": "Các mô hình Claude của Anthropic, thông qua OpenRouter. Chỉ Anthropic, không chuyển sang nhà cung cấp khác.",
+          "others": "OpenRouter và Anthropic. Medi không gửi tệp gốc của bạn cho họ.",
+          "deleted": "Đã đăng nhập: các cuộc trò chuyện theo khoảng thời gian bạn chọn. Chưa đăng nhập: không được lưu. Chúng tôi không bao giờ lưu ảnh xem trước. Những gì Anthropic giữ lại được mô tả trong Chính sách quyền riêng tư."
+        }
+      ],
+      "providers": "Các nhà cung cấp dịch vụ lưu trữ và mạng của chúng tôi chuyển mọi tệp tải lên đến máy chủ của chúng tôi.",
+      "gpu": {
+        "title": "Máy chủ GPU của chính chúng tôi",
+        "body": "Các công cụ đa phương tiện chạy trên máy chủ do chính chúng tôi vận hành, trong đó có một máy chủ GPU cho công việc AI, với các mô hình mở do chúng tôi tự lưu trữ: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS và các mô hình ngôn ngữ chạy qua Ollama. Với các công cụ đa phương tiện, không nhà cung cấp AI bên thứ ba nào nhận tệp của bạn, và chúng tôi không bao giờ dùng tệp của bạn để huấn luyện mô hình. Medi là ngoại lệ duy nhất trên trang, và hàng của Medi ở trên nói chính xác những gì nó gửi."
+      },
+      "deletion": {
+        "title": "Khi nào tệp bị xóa",
+        "body": "Không có tài khoản, tệp bị xóa 24 giờ sau khi được tạo. Khi đã đăng nhập, bạn chọn bất kỳ khoảng thời gian nào từ 24 giờ đến 2 năm, như nhau trên mọi gói, và có thể xóa một tệp, tất cả tệp hoặc tài khoản của mình sớm hơn. Một quy trình dọn dẹp tự động xóa các tệp hết hạn ngay sau khi khoảng thời gian kết thúc. Chúng tôi không giữ bản sao lưu nội dung đa phương tiện, nên tệp đã xóa không thể khôi phục. Ngoại lệ duy nhất là tài liệu mà pháp luật buộc chúng tôi phải lưu giữ hoặc báo cáo, chẳng hạn nội dung bị nghi là bất hợp pháp."
+      },
+      "medi": {
+        "title": "Medi gửi những gì",
+        "body": "Medi là tính năng duy nhất dùng dịch vụ AI bên ngoài. Tin nhắn của bạn, trang bạn đang xem và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án cùng một ảnh xem trước nhỏ khi một chỉnh sửa cần đến, được gửi qua OpenRouter đến các mô hình Claude của Anthropic. Chúng tôi cài đặt mỗi yêu cầu chỉ đi đến Anthropic, không chuyển sang nhà cung cấp khác và loại trừ các nhà cung cấp thu thập dữ liệu người dùng. Medi không gửi tệp gốc của bạn."
+      },
+      "policy": "Toàn bộ chi tiết có trong <link>Chính sách quyền riêng tư</link>."
     },
     "next": {
       "title": "Tiếp theo đi đâu?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "Những gì chạy trong trình duyệt và những gì chạy trên máy chủ của chúng tôi",
-      "intro": "Không phải mọi thứ đều là tác vụ trên máy chủ. Sự phân chia này quan trọng đối với quyền riêng tư và tốc độ.",
-      "items": [
-        "Công cụ chuyển đổi (hình ảnh, video, âm thanh, PDF, siêu dữ liệu): tệp được tải lên và xử lý trên máy chủ của chúng tôi, theo bảy bước ở trên.",
-        "Aperture: bản xem trước trực tiếp và các điều chỉnh chạy trong trình duyệt của bạn. Ảnh được tải lên khi bạn xuất, chọn chủ thể bằng AI, chữa lành vết hoặc áp dụng chỉnh sửa cho một loạt ảnh, hoặc khi bạn lưu dự án vào tài khoản.",
-        "Motion: dự án và bản xuất được tạo trong trình duyệt của bạn. Máy chủ chỉ tính một lượt xuất có tính hạn mức trước khi trình duyệt của bạn thực hiện nó, để áp dụng hạn mức hằng ngày, và chỉ lưu dự án nếu bạn lưu nó vào tài khoản.",
-        "Darkroom: việc chỉnh sửa và xem trước diễn ra trong trình duyệt của bạn; các lượt xuất được tính vào hạn mức xuất hằng ngày của gói bạn dùng, và các dự án bạn lưu vào tài khoản tuân theo thời gian lưu giữ của bạn.",
-        "Công cụ giọng nói: bản ghi âm và văn bản được xử lý trên máy chủ GPU của chính chúng tôi, và các giọng nói đã lưu nằm trong tài khoản của bạn cho đến khi bạn xóa chúng."
-      ]
-    },
     "failures": {
       "title": "Khi có sự cố",
       "intro": "Hầu hết sự cố thuộc một trong bốn nhóm, và mỗi nhóm có kết quả có thể đoán trước.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "{{brand}} nằm ở đâu trong quy trình này",
-      "body": "{{brand}}, trợ lý AI, là tính năng duy nhất sử dụng dịch vụ AI bên ngoài: tin nhắn của bạn, trang bạn đang xem và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án của bạn được gửi qua OpenRouter đến các mô hình Claude của Anthropic, còn các tệp phương tiện gốc thì không. {{brand}} chỉ chuẩn bị mọi thứ. Khi nó chuẩn bị một tác vụ chuyển đổi, tác vụ đó đi vào lộ trình ở trên tại bước 1, dưới dạng một thẻ xác nhận, và không có gì bắt đầu cho đến khi bạn nhấn nút. Chính sách quyền riêng tư, Mục 1.13, mô tả chính xác những gì {{brand}} gửi đi và lưu trữ."
+      "body": "{{brand}}, trợ lý AI, là tính năng duy nhất sử dụng dịch vụ AI bên ngoài: tin nhắn của bạn, trang bạn đang xem và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án của bạn được gửi qua OpenRouter đến các mô hình Claude của Anthropic, còn các tệp phương tiện gốc thì không. {{brand}} chỉ chuẩn bị mọi thứ. Khi nó chuẩn bị một tác vụ chuyển đổi, tác vụ đó đi vào lộ trình ở trên tại bước 1, dưới dạng một thẻ xác nhận, và không có gì bắt đầu cho đến khi bạn nhấn nút. Chính sách quyền riêng tư, Mục 1.13, mô tả chính xác những gì {{brand}} gửi đi và lưu trữ.",
+      "yourFilesLink": "Mỗi công cụ gửi những gì, theo từng hàng"
     },
     "faq": {
       "title": "Câu hỏi về cách hoạt động",
@@ -486,6 +543,18 @@
             "title": "5. Xem trước bản dựng",
             "body": "Dùng các nút điều khiển dưới bản xem trước để phát/tạm dừng, đi từng khung hình, hoặc nhảy về đầu/cuối. Kéo trên thước dòng thời gian để tua — kéo đến mép và dòng thời gian tự cuộn để bạn đến được bất kỳ điểm nào. Khi phát, khung nhìn tự động theo đầu phát."
           },
+          "captions": {
+            "title": "Phụ đề",
+            "body": "Nhấp “Tạo” trên track phụ đề để chép lời âm thanh thành phụ đề căn thời gian theo từng từ (một tác vụ AI). Chọn một đoạn để sửa nội dung và thời gian, rồi chọn một trong mười hai kiểu hoặc tự đặt phông chữ, màu, viền và hiệu ứng động: tô màu karaoke, tô sáng, bật nảy, nhún nhảy, từng từ một, tô sáng bằng khung, mờ dần, máy đánh chữ hoặc phát sáng. Với Premium hoặc Pro, bạn có thể kéo ranh giới giữa các từ để căn lại thời gian, nhấp vào một từ để nhấn mạnh, dùng “Căn lại theo âm thanh” để quay về thời gian đã chép và lưu kiểu riêng vào tài khoản (Premium giữ 10 kiểu, Pro không giới hạn). Kiểu dáng và hiệu ứng động được in vào video; tệp SRT và VTT chỉ chứa văn bản."
+          },
+          "editByText": {
+            "title": "Sửa bằng văn bản",
+            "body": "Khi đã có phụ đề với thời gian theo từng từ, hãy bấm Bản chép lời trên thanh công cụ của dòng thời gian. Lời nói hiện ra thành văn bản, mỗi phụ đề một dòng, và từ đang được nói sẽ sáng lên khi phát. Bấm vào một từ để nhảy tới đó; Shift+bấm vào một từ khác để chọn mọi thứ ở giữa. Nhấn Delete hoặc Backspace thì đoạn đó bị cắt khỏi mọi track và các clip, phụ đề, điểm đánh dấu phía sau dồn lên. Một lần Hoàn tác sẽ đưa tất cả trở lại. Các khoảng ngừng dài hơn nửa giây hiện thành chip như \"ngừng 1,4 giây\" và cắt được giống như từ. Xóa khoảng lặng liệt kê mọi khoảng ngừng dài hơn độ dài bạn đặt (0,3 đến 3 giây, mặc định 0,8), giữ 0,15 giây để lấy hơi ở mỗi bên, cho biết bạn tiết kiệm được bao nhiêu thời gian và cắt những chỗ bạn đánh dấu trong một bước; nhạc không có lời cũng trông như khoảng ngừng, nên hãy xem danh sách trước. Nếu bạn di chuyển hoặc cắt tỉa clip theo cách khác, bảng sẽ báo bản chép lời đã cũ và đề nghị tạo lại phụ đề trước khi cắt. Việc sửa chữ của một từ vẫn thực hiện trong làn phụ đề."
+          },
+          "aiApp": {
+            "title": "Để ứng dụng AI chỉnh sửa (thử nghiệm)",
+            "body": "Trình kết nối ứng dụng AI của Darkroom cho phép Claude hoặc ChatGPT chỉnh sửa dự án bạn đang mở. Tính năng đang thử nghiệm và chưa mở cho mọi tài khoản. Khi tài khoản của bạn dùng được, nhấn “Kết nối ứng dụng AI” trên thanh công cụ, sao chép địa chỉ, thêm vào ứng dụng (trong Claude: Customize, Connectors, Add custom connector; trong ChatGPT: Plugins, Add custom MCP server), đăng nhập bằng tài khoản Media Manipulator và chọn những gì ứng dụng được làm. Sau đó giữ dự án mở và nhờ ứng dụng chỉnh sửa, chẳng hạn “cắt khoảng lặng dài sau phần mở đầu” hoặc “thêm tiêu đề ở đầu video”. Ứng dụng có thể cho xem kế hoạch theo các bước đánh số trước. Mỗi chỉnh sửa là một bước trong lịch sử hoàn tác của Darkroom, mang tên ứng dụng, và các clip bị thay đổi sẽ sáng lên trong chốc lát trên dòng thời gian. Dải dưới thanh công cụ liệt kê những gì ứng dụng đã làm, có “Hoàn tác thay đổi gần nhất của nó” và “Dừng”, nút chấm dứt ngay quyền truy cập thẻ của ứng dụng AI. Xuất video, phụ đề và các tác vụ khác vẫn do bạn làm: ứng dụng sẽ cho bạn biết cần nhấn nút nào."
+          },
           "export": {
             "title": "6. Xuất",
             "body": "Nhấp “Xuất”, chọn tên tệp, định dạng và chất lượng, Darkroom sẽ kết xuất toàn bộ dòng thời gian của bạn trên máy chủ — ghép các track video, trộn âm thanh và áp dụng hiệu ứng — rồi đưa cho bạn liên kết tải xuống. MP4 H.264 phát được ở mọi nơi; danh sách định dạng còn có H.265, MOV, MKV và tệp chỉ có âm thanh, kèm gói mở khóa từng định dạng. Kết xuất diễn ra trên GPU nên dự án lớn cũng hoàn tất nhanh."
@@ -506,14 +575,6 @@
             "studioDesc": "Mở trình biên tập đa track.",
             "video": "Bắt đầu với video",
             "videoDesc": "Chuyển đổi, nén và cắt đoạn tệp video."
-          },
-          "captions": {
-            "title": "Phụ đề",
-            "body": "Nhấp “Tạo” trên track phụ đề để chép lời âm thanh thành phụ đề căn thời gian theo từng từ (một tác vụ AI). Chọn một đoạn để sửa nội dung và thời gian, rồi chọn một trong mười hai kiểu hoặc tự đặt phông chữ, màu, viền và hiệu ứng động: tô màu karaoke, tô sáng, bật nảy, nhún nhảy, từng từ một, tô sáng bằng khung, mờ dần, máy đánh chữ hoặc phát sáng. Với Premium hoặc Pro, bạn có thể kéo ranh giới giữa các từ để căn lại thời gian, nhấp vào một từ để nhấn mạnh, dùng “Căn lại theo âm thanh” để quay về thời gian đã chép và lưu kiểu riêng vào tài khoản (Premium giữ 10 kiểu, Pro không giới hạn). Kiểu dáng và hiệu ứng động được in vào video; tệp SRT và VTT chỉ chứa văn bản."
-          },
-          "editByText": {
-            "title": "Sửa bằng văn bản",
-            "body": "Khi đã có phụ đề với thời gian theo từng từ, hãy bấm Bản chép lời trên thanh công cụ của dòng thời gian. Lời nói hiện ra thành văn bản, mỗi phụ đề một dòng, và từ đang được nói sẽ sáng lên khi phát. Bấm vào một từ để nhảy tới đó; Shift+bấm vào một từ khác để chọn mọi thứ ở giữa. Nhấn Delete hoặc Backspace thì đoạn đó bị cắt khỏi mọi track và các clip, phụ đề, điểm đánh dấu phía sau dồn lên. Một lần Hoàn tác sẽ đưa tất cả trở lại. Các khoảng ngừng dài hơn nửa giây hiện thành chip như \"ngừng 1,4 giây\" và cắt được giống như từ. Xóa khoảng lặng liệt kê mọi khoảng ngừng dài hơn độ dài bạn đặt (0,3 đến 3 giây, mặc định 0,8), giữ 0,15 giây để lấy hơi ở mỗi bên, cho biết bạn tiết kiệm được bao nhiêu thời gian và cắt những chỗ bạn đánh dấu trong một bước; nhạc không có lời cũng trông như khoảng ngừng, nên hãy xem danh sách trước. Nếu bạn di chuyển hoặc cắt tỉa clip theo cách khác, bảng sẽ báo bản chép lời đã cũ và đề nghị tạo lại phụ đề trước khi cắt. Việc sửa chữ của một từ vẫn thực hiện trong làn phụ đề."
           }
         }
       },
@@ -752,7 +813,7 @@
             "body": "Bên trong Aperture, Darkroom hoặc Motion, nhấn Ctrl+J và mô tả điều bạn muốn. Mỗi trình chỉnh sửa có sẵn các gợi ý khởi đầu để thử.",
             "steps": [
               "Trong Aperture, hãy thử: sửa ánh sáng, tạo không khí trầm lắng, chỉ giữ lại màu đỏ hoặc phong cách phim cổ điển.",
-              "Trong Darkroom, hãy thử: chỉnh màu kiểu điện ảnh, thêm thanh tên phía dưới, rút ngắn các khoảng lặng hoặc làm giọng nói rõ hơn.",
+              "Trong Darkroom, hãy thử: chỉnh màu kiểu điện ảnh, thêm thanh tên phía dưới, rút ngắn các khoảng lặng, làm giọng nói rõ hơn hoặc dựng một đoạn cắt ngắn từ các tệp trong khay phương tiện của bạn.",
               "Trong Motion, hãy thử: dải chữ dưới trượt vào, làm logo của tôi xuất hiện hoặc tạo hiệu ứng xuất hiện cho chữ này.",
               "Đọc danh sách thay đổi hiện ra, rồi giữ lại, điều chỉnh bằng một tin nhắn tiếp theo hoặc hoàn tác."
             ],
@@ -783,7 +844,7 @@
           },
           "plan": {
             "title": "Lên kế hoạch chỉnh sửa",
-            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn, và bảng cho bạn biết bao nhiêu lượt trước khi bạn nhấn nút."
+            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Trong Darkroom, kế hoạch có nút Dựng thay vào đó: nút này chạy lần lượt từng bước, đọc lại dự án của bạn giữa các bước và dừng ở bước đầu tiên không thể thực hiện. Mỗi bước là một bước hoàn tác riêng, và Hoàn tác toàn bộ bản dựng đưa dự án về như trước bước đầu tiên. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn và mỗi bước dựng dùng thêm; bảng hiển thị cả hai trước khi bạn nhấn bất cứ nút nào. {{brand}} chỉ dựng từ các tệp trong khay phương tiện của bạn, nên không bao giờ tự bịa ra cảnh quay hay nhạc."
           },
           "undo": {
             "title": "Hoàn tác",
@@ -2170,6 +2231,7 @@
       "photoPresets": "Cài đặt sẵn {{brand}} được lưu",
       "assistantGuide": "Trợ lý hướng dẫn {{medi}} trên trang",
       "assistantTurns": "Lượt chỉnh sửa bằng copilot {{medi}} mỗi ngày",
+      "connectorCallsPerDay": "Số lần gọi trình kết nối ứng dụng AI mỗi ngày (thử nghiệm)",
       "studioFormats": "Định dạng xuất của Darkroom",
       "studioAnimatedCaptions": "Phụ đề động Darkroom",
       "studioCaptionWordEdit": "Căn thời gian phụ đề theo từng từ",
@@ -2290,6 +2352,7 @@
         "ai_voice_cleanup": "Làm sạch giọng nói",
         "ai_isolate_vocals": "Tách giọng hát",
         "ai_remove_vocals": "Loại bỏ giọng hát",
+        "ai_split_stems": "Tách stem",
         "video_summary": "Tóm tắt video"
       },
       "deletesOn": "Xóa vào {{date}}",
@@ -2767,7 +2830,9 @@
     "aliasHeading": "Hướng dẫn đầy đủ, ví dụ và câu hỏi thường gặp",
     "aliasLink": "Đọc hướng dẫn đầy đủ về {{name}}",
     "workedExamplesHeading": "Ví dụ thực tế",
-    "whenNotToUseHeading": "Khi nào không nên dùng công cụ này"
+    "whenNotToUseHeading": "Khi nào không nên dùng công cụ này",
+    "sizePresetsHeading": "Nén đến một dung lượng",
+    "sizePresetUse": "Dùng dung lượng này"
   },
   "contentStudioGuide": {
     "summaryTitle": "Cách Darkroom hoạt động — hướng dẫn nhanh",
@@ -2787,6 +2852,8 @@
     "timelineBody": "Dòng thời gian chính xác đến từng khung hình — đầu phát và mép clip bắt dính theo tốc độ khung hình của dự án. Các track được ghép theo thứ tự xếp chồng, nên clip trên track cao hơn hiển thị đè lên các track bên dưới. Đó là cách tiêu đề, logo và lớp phủ hình-trong-hình nằm trên video nền của bạn.",
     "editByTextTitle": "Sửa bằng văn bản",
     "editByTextBody": "Mở Bản chép lời trên thanh công cụ của dòng thời gian và phụ đề sẽ hiện ra dưới dạng văn bản. Bấm vào một từ để nhảy tới đó, Shift+bấm để chọn một đoạn và nhấn Delete: các từ đó bị cắt khỏi mọi track cùng lúc, phần còn lại dồn lên, và phụ đề cùng điểm đánh dấu di chuyển theo. Khoảng ngừng hiện thành các chip và cắt được theo cùng cách. Xóa khoảng lặng liệt kê mọi khoảng ngừng dài hơn độ dài bạn chọn (mặc định 0,8 giây), giữ một hơi ngắn ở mỗi bên và cắt những chỗ bạn đánh dấu trong một bước. Tính năng này dùng phụ đề có thời gian theo từng từ; nếu bạn di chuyển hoặc cắt tỉa clip ở nơi khác, bảng sẽ nhắc bạn tạo lại phụ đề trước khi cắt.",
+    "aiAppTitle": "Ứng dụng AI (thử nghiệm)",
+    "aiAppBody": "Darkroom có một trình kết nối cho phép ứng dụng AI như Claude hoặc ChatGPT làm việc trên dự án bạn đang mở. Tính năng đang thử nghiệm và chưa mở cho mọi tài khoản; khi tài khoản của bạn dùng được, thanh công cụ sẽ hiện “Kết nối ứng dụng AI” cùng địa chỉ để dán vào ứng dụng. Ứng dụng có thể đọc dự án và phụ đề, rồi cắt, cắt tỉa, chỉnh màu, thêm tiêu đề, tạo kiểu phụ đề, đổi tốc độ, chỉnh âm thanh, thêm điểm đánh dấu và đưa tệp từ thư viện của bạn lên dòng thời gian. Mỗi chỉnh sửa là một bước bạn có thể hoàn tác. Trong lúc ứng dụng làm việc, một dải dưới thanh công cụ ghi tên ứng dụng, liệt kê những gì nó đã làm, và có “Hoàn tác thay đổi gần nhất của nó” cùng “Dừng”, nút chấm dứt ngay quyền truy cập thẻ của nó. Ứng dụng không thể xóa dự án, bắt đầu xuất video hay tác vụ khác, hoặc thay đổi tài khoản hay thanh toán của bạn, và tệp gốc của bạn không được gửi đi.",
     "exportTitle": "Xuất",
     "exportBody": "Xuất sẽ kết xuất toàn bộ chuỗi — mọi track, đoạn cắt và lớp phủ — trên máy chủ. Ai cũng có thể xuất MP4 với video H.264 và âm thanh AAC, hoặc chỉ âm thanh dạng MP3 và WAV. Tài khoản miễn phí có thêm MP4 H.265 (HEVC), cùng chất lượng nhưng dung lượng chỉ khoảng một nửa. Premium và Pro có thêm MOV (cho Final Cut và iMovie), WebM với VP9 và Opus (dành cho website), MKV, âm thanh Opus và tệp .opus, track phụ đề nhúng mà người xem có thể bật hoặc tắt (văn bản thuần: kiểu chữ và hiệu ứng động chỉ giữ được khi in cứng vào video), cùng cài đặt nâng cao: tự kết hợp định dạng chứa và codec, bitrate âm thanh và mono. Bản xuất WebM có thể phải chờ một lát trong hàng đợi để có bộ mã hóa. Gói Pro có thêm AV1 (tệp nhẹ nhất ở chất lượng cao; thiết bị đời cũ có thể không phát được), ProRes 422 MOV để giao dự án cho Final Cut, Premiere hoặc Resolve (tạo từ timeline 8-bit; tệp rất lớn nên hộp thoại hiển thị dung lượng ước tính), cùng FLAC lossless và WAV 24-bit cho bản master âm nhạc.",
     "limitationsTitle": "Hạn chế",
@@ -3043,7 +3110,7 @@
     "metaTitle": "Giấy phép mã nguồn mở | Media Manipulator",
     "metaDesc": "Mã nguồn mở mà Media Manipulator chạy trong trình duyệt của bạn hoặc ghi vào bản xuất của bạn, kèm từng giấy phép và nơi tìm mã nguồn.",
     "title": "Giấy phép mã nguồn mở",
-    "intro": "Media Manipulator sử dụng các thư viện mã nguồn mở này trong trình duyệt của bạn. Một phần mã của chúng cũng được ghi vào các tệp bạn xuất. Mỗi thư viện được sử dụng theo giấy phép riêng, hiển thị bên dưới cùng thông báo bản quyền và liên kết đến mã nguồn.",
+    "intro": "Media Manipulator sử dụng các thư viện mã nguồn mở này trong trình duyệt của bạn và, ở mục nào có ghi rõ, một mô hình AI có giấy phép mở trên máy chủ riêng của mình. Một phần mã của các thư viện cũng được ghi vào các tệp bạn xuất. Mỗi mục được sử dụng theo giấy phép riêng, hiển thị bên dưới cùng thông báo bản quyền và liên kết đến mã nguồn.",
     "note": "Mô tả thư viện được viết bằng tiếng Anh.",
     "version": "Phiên bản",
     "license": "Giấy phép",
@@ -3052,7 +3119,8 @@
     "licenseText": "Nội dung giấy phép",
     "usedFor": "Dùng cho",
     "embedded": "Thông báo giấy phép của nó được ghi vào tệp xuất ra.",
-    "unmodified": "Được sử dụng nguyên bản. Mã nguồn có sẵn tại liên kết phía trên."
+    "unmodified": "Được sử dụng nguyên bản. Mã nguồn có sẵn tại liên kết phía trên.",
+    "serverSide": "Mô hình này chạy trên máy chủ riêng của chúng tôi, không bao giờ chạy trong trình duyệt của bạn, và được dùng nguyên bản, không sửa đổi."
   },
   "motionPage": {
     "beta": "Beta",

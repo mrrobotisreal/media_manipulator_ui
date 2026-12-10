@@ -7,7 +7,7 @@
  * "Medi: <summary>" and one Undo restores the previous document byte for byte. The undo token
  * only acts while that edit is still the latest step, so it can never undo the user's own work.
  */
-import { LAYER_TYPES, type LayerType, type PhotoDoc } from '@/lib/photo/photoTypes';
+import { LAYER_TYPES, isContentLayer, textParamsSchema, type LayerType, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
 import type { PhotoState } from '@/lib/photo/photoStore';
 import { metricsFromHistogram } from '@/lib/assistant/metrics';
 import type { Histogram } from '@/lib/photo/gl/histogram';
@@ -39,7 +39,7 @@ export function describePhotoOp(op: PhotoOp, before: PhotoDoc, t: Translate): st
   const typeName = (type: string) => ((LAYER_TYPES as readonly string[]).includes(type) ? t(`photo.layers.type.${type}`) : type);
   const layerName = (id: string) => {
     const l = before.layers.find((x) => x.id === id);
-    return l ? l.name || typeName(l.type) : id;
+    return l ? l.name || (isContentLayer(l) ? t('photo.compose.layerText') : typeName(l.type)) : id;
   };
   const out: string[] = [];
   {
@@ -70,6 +70,12 @@ export function describePhotoOp(op: PhotoOp, before: PhotoDoc, t: Translate): st
       case 'auto_tone':
         out.push(t('assistant.copilot.change.autoTone'));
         break;
+      case 'add_text':
+        out.push(t('assistant.copilot.change.addText'));
+        break;
+      case 'update_content':
+        out.push(t('assistant.copilot.change.updateText', { layer: layerName(op.layerId) }));
+        break;
       case 'set_geometry':
         if (op.rotate) out.push(t('assistant.copilot.change.rotate', { degrees: op.rotate }));
         if (op.straighten !== undefined) out.push(t('assistant.copilot.change.straighten', { degrees: op.straighten }));
@@ -89,17 +95,20 @@ export function photoChangeLines(ops: PhotoOp[], before: PhotoDoc, t: Translate)
   return perOpLines(ops, (op) => describePhotoOp(op, before, t));
 }
 
-const layerLabel = (l: { name?: string; type: string }, t: Translate) => l.name || ((LAYER_TYPES as readonly string[]).includes(l.type) ? t(`photo.layers.type.${l.type}`) : l.type);
+const layerLabel = (l: PhotoLayer, t: Translate) => l.name || (isContentLayer(l) ? t('photo.compose.layerText') : (LAYER_TYPES as readonly string[]).includes(l.type) ? t(`photo.layers.type.${l.type}`) : l.type);
 
 /** `before → after` values of one op, read off the documents either side of it (MM114 diff card). */
 export function photoValueChanges(prev: PhotoDoc, next: PhotoDoc, t: Translate) {
   const out: CopilotDiffLine['values'] = [];
   for (const layer of next.layers) {
     const old = prev.layers.find((l) => l.id === layer.id);
-    const base = old ?? ({ ...layer, params: defaultParams(layer.type as LayerType), opacity: 1, blend: 'normal', enabled: true } as typeof layer);
+    const content = isContentLayer(layer);
+    const base = old ?? ({ ...layer, params: content ? textParamsSchema.parse({}) : defaultParams(layer.type as LayerType), opacity: 1, blend: 'normal', enabled: true } as typeof layer);
     const name = layerLabel(layer, t);
-    const pick = (l: typeof layer) => ({ ...(l.params as Record<string, unknown>), opacity: l.opacity, blend: l.blend, enabled: l.enabled });
-    for (const c of leafChanges(pick(base), pick(layer), t, (path) => `${name}: ${labelOr((k) => t(k), `photo.params.${layer.type}.${path}`, path)}`)) out.push(c);
+    // MM221: a text layer's own fields and its box (never the outlines).
+    const pick = (l: typeof layer) => ({ ...(l.params as Record<string, unknown>), ...(isContentLayer(l) ? { box: l.box } : {}), opacity: l.opacity, blend: l.blend, enabled: l.enabled });
+    const labelKey = (path: string) => (content ? `photo.compose.param.${path.split('.')[0]}` : `photo.params.${layer.type}.${path}`);
+    for (const c of leafChanges(pick(base), pick(layer), t, (path) => `${name}: ${labelOr((k) => t(k), labelKey(path), path)}`)) out.push(c);
   }
   if (JSON.stringify(prev.geometry) !== JSON.stringify(next.geometry)) {
     for (const c of leafChanges(prev.geometry, next.geometry, t, (path) => `${t('assistant.copilot.staged.geometry')}: ${path}`)) out.push(c);
@@ -139,6 +148,14 @@ export function photoRevealTarget(op: PhotoOp, doc: PhotoDoc): { panel: string |
       return { panel: 'basic', keys: ['photo:basic'] };
     case 'set_geometry':
       return { panel: 'geometry', keys: ['photo:geometry'] };
+    case 'add_text': {
+      const mine = [...doc.layers].reverse().find(isContentLayer);
+      return { panel: 'text', layerId: mine?.id, keys: ['photo:text'] };
+    }
+    case 'update_content': {
+      const l = layerOf(op.layerId);
+      return l ? { panel: 'text', layerId: l.id, keys: ['photo:text'] } : null;
+    }
   }
 }
 
@@ -154,6 +171,10 @@ export interface PhotoAdapterDeps {
   onHeal: () => void;
   onExport: () => void;
   onOpenTool: (params: Record<string, unknown>) => void;
+  /** MM221: the output aspect text is laid out for, and the plan's text-layer cap (null = none known). */
+  textEnv?: () => { outputAspect: number; contentLimit: number | null };
+  /** MM221: a text op landed; the editor switches to Compose and shapes the new text. */
+  onTextOps?: () => void;
 }
 
 interface TokenState {
@@ -194,6 +215,7 @@ export function createPhotoAdapter(deps: PhotoAdapterDeps): CopilotAdapter {
       const res = applyPhotoOps(before, ops, {
         histogram: deps.histogram(),
         presetGroupName: (id) => deps.t('photo.presets.groupName', { name: deps.t(`photo.presets.name.${id}`) }),
+        ...deps.textEnv?.(),
       });
       if (!res.ok) return res;
       const list = ops as PhotoOp[];
@@ -202,6 +224,7 @@ export function createPhotoAdapter(deps: PhotoAdapterDeps): CopilotAdapter {
       }
       const select = res.touched.length ? res.touched[res.touched.length - 1] : undefined;
       deps.store.getState().mutate(mediLabel(summary), () => res.doc, select);
+      if (list.some((o) => o.op === 'add_text' || o.op === 'update_content')) deps.onTextOps?.();
       const after = deps.store.getState();
       tokenSeq += 1;
       const token: CopilotEditToken = { id: tokenSeq };
@@ -215,6 +238,7 @@ export function createPhotoAdapter(deps: PhotoAdapterDeps): CopilotAdapter {
       const env = {
         histogram: deps.histogram(),
         presetGroupName: (id: string) => deps.t('photo.presets.groupName', { name: deps.t(`photo.presets.name.${id}`) }),
+        ...deps.textEnv?.(),
       };
       const whole = applyPhotoOps(s.doc, ops, env);
       if (!whole.ok) return whole;

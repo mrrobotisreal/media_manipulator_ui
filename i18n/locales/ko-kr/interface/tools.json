@@ -4,6 +4,7 @@
     "badge": "신규",
     "tagline": "멀티트랙 타임라인에서 동영상과 오디오를 편집하고, 레이어를 쌓고, 믹싱한 뒤 내보내세요. 모두 브라우저에서 바로 할 수 있어요.",
     "backToTools": "도구로 돌아가기",
+    "recordingWaiting": "녹화({{name}})가 준비됐어요. 프로젝트를 만들거나 최근 프로젝트를 열면 그 프로젝트의 미디어에 추가돼요.",
     "slots": {
       "mediaBin": {
         "title": "미디어"
@@ -113,7 +114,11 @@
       "rebuildAll": "다시 생성",
       "rebuildAllTitle": "오래된 미리보기를 다시 생성할까요?",
       "rebuildAllBody": "Darkroom이 원본 파일에서 클립 {{count}}개의 미리보기를 몇 개씩 다시 인코딩합니다. 편집을 계속할 수 있으며, 각 클립은 준비되는 대로 새 미리보기로 바뀝니다. 편집과 내보내기에는 영향이 없습니다.",
-      "rebuildAllConfirm": "미리보기 다시 생성"
+      "rebuildAllConfirm": "미리보기 다시 생성",
+      "record": "녹화",
+      "recordScreen": "화면 녹화",
+      "recordCamera": "카메라 녹화",
+      "recordMicrophone": "보이스오버 녹음(마이크)"
     },
     "preview": {
       "empty": "클립을 추가해 편집 내용을 미리 보세요",
@@ -833,7 +838,75 @@
       "manage": "연결된 앱 관리",
       "statusLinked": "연동됨",
       "statusNotLinked": "연동 안 됨",
-      "historyLabel": "AI 앱: {{step}}"
+      "historyLabel": "{{app}}: {{step}}",
+      "stoppedShort": "중지됨. AI 앱은 이 탭에서 작업할 수 없습니다.",
+      "apps": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "other": "AI 앱"
+      },
+      "tools": {
+        "get_project": "프로젝트 읽기",
+        "get_transcript": "스크립트 읽기",
+        "propose_plan": "계획 보여 주기",
+        "split": "클립 분할",
+        "trim": "클립 트리밍",
+        "move_clip": "클립 이동",
+        "delete_clip": "클립 삭제",
+        "cut_range": "시간 구간 잘라내기",
+        "grade": "색 보정",
+        "apply_look": "룩 적용",
+        "set_transition": "전환 효과 설정",
+        "set_transform": "클립 위치와 크기 조정",
+        "set_keyframes": "클립 애니메이션",
+        "set_canvas": "화면 비율 변경",
+        "add_title": "제목 추가",
+        "set_caption_style": "자막 스타일 지정",
+        "set_caption_words": "자막 단어 강조",
+        "set_speed": "속도 변경",
+        "freeze_frame": "정지 화면 추가",
+        "audio_preset": "오디오 프리셋 적용",
+        "set_volume": "볼륨 조정",
+        "set_ducking": "목소리 아래로 음악 줄이기",
+        "add_marker": "마커 추가",
+        "add_clip": "미디어를 타임라인에 배치",
+        "other": "프로젝트 편집"
+      },
+      "banner": {
+        "region": "AI 앱 활동",
+        "active": "{{app}}이(가) 이 프로젝트를 편집하는 중",
+        "activeUnnamed": "AI 앱이 이 프로젝트를 편집하는 중",
+        "reconnecting": "이 탭과의 연결이 끊어졌습니다. 다시 연결하는 중…",
+        "showActivity": "한 작업 ({{n}})",
+        "activityLabel": "이번 세션에서 AI 앱이 한 작업",
+        "undo": "마지막 변경 실행 취소",
+        "undoNone": "AI 앱의 변경이 가장 최근 단계일 때만 사용할 수 있습니다",
+        "stop": "중지",
+        "stopHint": "이 탭에 대한 AI 앱의 접근을 지금 끝냅니다",
+        "stopping": "중지하는 중…",
+        "stopped": "중지를 눌렀습니다. 다시 허용할 때까지 AI 앱은 이 탭에서 작업할 수 없습니다.",
+        "resume": "AI 앱이 여기서 다시 작업하도록 허용",
+        "planDefault": "제안된 계획",
+        "planDismiss": "계획 숨기기",
+        "refused": "거부됨",
+        "failed": "전달되지 않음"
+      },
+      "connect": {
+        "button": "AI 앱 연결",
+        "beta": "베타",
+        "title": "AI 앱 연결",
+        "body": "Darkroom에서 열어 둔 프로젝트에서 Claude나 ChatGPT가 작업하게 할 수 있습니다. 앱은 프로젝트를 읽고 요청한 편집을 하며, 각 편집은 실행 취소할 수 있는 한 단계입니다. 원본 파일은 전송되지 않습니다.",
+        "addressLabel": "커넥터 주소",
+        "copy": "복사",
+        "copied": "복사됨",
+        "stepCopy": "커넥터 주소를 복사합니다.",
+        "stepAdd": "AI 앱에 추가합니다:",
+        "stepClaude": "Claude: Customize → Connectors → Add → Add custom connector에서 주소를 붙여 넣습니다.",
+        "stepChatgpt": "ChatGPT: Plugins → + → Add custom MCP server에서 주소를 붙여 넣습니다.",
+        "stepSignIn": "앱이 요청하면 Media Manipulator 계정으로 로그인하고 앱이 할 수 있는 일을 선택합니다.",
+        "stepOpen": "Darkroom에서 프로젝트를 연 채로 앱에 편집을 요청합니다.",
+        "limits": "호출은 요금제 페이지에 표시된 하루 한도에서 차감됩니다. 연결된 앱은 프로젝트를 삭제하거나 내보내기를 시작하거나 계정이나 결제를 변경할 수 없습니다."
+      }
     }
   },
   "toolPage": {

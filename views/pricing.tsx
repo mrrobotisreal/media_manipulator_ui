@@ -51,6 +51,13 @@ export interface Row {
   render: (limits: TierLimits, t: T, tier: TierKey) => React.ReactNode;
   /** Present only when every served tier carries the field (older APIs omit Motion). */
   served?: (limits: TierLimits) => boolean;
+  /** MM209: present only while this switch from GET /api/features is on. */
+  feature?: 'connector';
+}
+
+/** The switches from GET /api/features that add rows (all off when the API did not answer). */
+export interface PricingFeatures {
+  connector: boolean;
 }
 
 const count = (n: number, t: T) => (n < 0 ? t('interface:pricing.values.unlimited') : `${n}`);
@@ -199,6 +206,19 @@ export const ROWS: Row[] = [
     served: (l) => typeof l.assistantTurns === 'number',
   },
   {
+    // MM209 decision 7: the AI app connector's daily calls, only once MCP_PUBLIC opens it to
+    // every signed-in account (features.connector); anonymous visitors cannot connect an app.
+    key: 'connectorCallsPerDay',
+    render: (l, t) =>
+      (l.connectorCallsPerDay ?? 0) < 0
+        ? t('interface:pricing.values.unlimited')
+        : (l.connectorCallsPerDay ?? 0) === 0
+          ? t('interface:pricing.values.signInToUse')
+          : `${l.connectorCallsPerDay}`,
+    served: (l) => typeof l.connectorCallsPerDay === 'number',
+    feature: 'connector',
+  },
+  {
     key: 'priorityGpu',
     render: (l, t) =>
       l.priorityGpu
@@ -232,6 +252,7 @@ export const NUMERIC_ROWS = new Set([
   'photoMaxMegapixels',
   'photoBatch',
   'assistantTurns',
+  'connectorCallsPerDay',
   'maxFileBytes',
   'maxVideoSeconds',
   'maxOutputHeight',
@@ -387,7 +408,12 @@ export const PricingUnavailable: React.FC<{ locale?: string }> = ({ locale }) =>
 };
 
 /** `reviews` is the MM153 reviews marquee slot from the page (nothing below 8 featured reviews). */
-export const PricingView: React.FC<{ data: TiersResponse; locale?: string; reviews?: React.ReactNode }> = ({ data, locale, reviews }) => {
+export const PricingView: React.FC<{ data: TiersResponse; locale?: string; reviews?: React.ReactNode; features?: PricingFeatures }> = ({
+  data,
+  locale,
+  reviews,
+  features,
+}) => {
   const t = getServerT('interface', locale);
   const loc = locale ?? 'en-US';
   const byTier = new Map<string, TierDescriptor>(
@@ -400,7 +426,9 @@ export const PricingView: React.FC<{ data: TiersResponse; locale?: string; revie
     (entry): entry is TierDescriptor => Boolean(entry),
   );
   const anonymous = byTier.get('anonymous');
-  const rows = ROWS.filter((row) => !row.served || columns.every((c) => row.served!(c.limits)));
+  const rows = ROWS.filter(
+    (row) => (!row.feature || features?.[row.feature] === true) && (!row.served || columns.every((c) => row.served!(c.limits))),
+  );
   const hasMotion = rows.some((row) => row.key.startsWith('vector'));
   // The toggle shows when any paid column has a yearly price to switch to.
   const hasYearly = panels.some((c) => isPaid(c.tier as TierKey) && typeof planPrices(data, c.tier as PaidPlan).yearly === 'number');

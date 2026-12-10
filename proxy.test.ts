@@ -282,6 +282,7 @@ describe('MM176: legacy path redirects', () => {
       '/register': '/sign-up',
       '/faq': '/pricing#faq',
       '/docs': '/tutorials',
+      '/privacy': '/privacy-policy',
     });
   });
 
@@ -321,7 +322,7 @@ describe('MM176: legacy path redirects', () => {
   });
 
   it('leaves unknown and look-alike paths on the normal route (still a 404 page)', () => {
-    for (const path of ['/no-such-page', '/faqs', '/docs/api', '/login-help', '/tools/login', '/signups']) {
+    for (const path of ['/no-such-page', '/faqs', '/docs/api', '/login-help', '/tools/login', '/signups', '/privacy/x', '/privacys']) {
       const res = run(path);
       expect(res.status, path).not.toBe(308);
       expect(rewriteTarget(res), path).toBe(`/en${path}`);
@@ -337,6 +338,7 @@ describe('MM176: legacy path redirects', () => {
     expect(rewriteTarget(run('/account?auth=signin'))).toBe('/en/account');
     expect(rewriteTarget(run('/pricing'))).toBe('/en/pricing');
     expect(rewriteTarget(run('/tutorials'))).toBe('/en/tutorials');
+    expect(rewriteTarget(run('/privacy-policy'))).toBe('/en/privacy-policy');
   });
 
   describe('on a translator deployment (MM56)', () => {

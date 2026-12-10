@@ -3036,7 +3036,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Posso ter identificação de quem fala?',
-          answer: 'Ainda não. Cada segmento da saída em JSON tem um início e um fim.',
+          answer: 'Sim, quando o formulário mostra Identificar quem fala: marque a opção e cada linha recebe o nome Speaker 1, Speaker 2 e assim por diante, em todos os formatos, na ordem em que as vozes falam pela primeira vez. Se a opção não está no formulário, ela ainda não está ativada. Marcações por palavra (JSON) adiciona cada palavra com seu próprio início e fim.',
         },
         {
           question: 'Isso conta na minha cota?',
@@ -5012,14 +5012,15 @@ const ptBrToolPages = {
     'compress-image': {
       name: 'Comprimir imagem',
       h1: 'Comprimir imagem online grátis',
-      tagline: 'Reduza o tamanho de arquivos JPG, PNG e WebP para sites mais rápidos, envios menores e compartilhamento mais fácil.',
+      tagline: 'Reduza arquivos JPG, PNG e WebP por qualidade, ou até um tamanho em KB que você define, para sites mais rápidos e formulários de envio com limite.',
       metaTitle: 'Comprimir imagem online grátis | Media Manipulator',
       metaDescription: 'Compressor de imagens online gratuito. Reduza o tamanho de arquivos JPG, PNG e WebP mantendo boa qualidade. Sem cadastro. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Comprimir imagem online grátis',
       ogDescription: 'Reduza o tamanho de arquivos JPG, PNG e WebP mantendo boa qualidade. Grátis, rápido e sem cadastro.',
-      intro: 'Comprimir uma imagem significa recodificá-la para que a mesma imagem ocupe menos bytes. Esta página abre o conversor de imagens com o campo de qualidade já definido em 80 e o formato de saída igual ao do seu envio, então um JPG continua JPG e um WebP continua WebP. No nosso servidor, a tarefa é um único comando do ImageMagick: o arquivo é orientado automaticamente a partir do marcador de rotação EXIF e depois gravado com -quality 80, ou com o número entre 1 e 100 que você digitar. Para JPG e WebP, esse número é o que decide o tamanho do arquivo. Para PNG, ele é ignorado, porque o PNG é sem perdas, então a verdadeira alavanca para uma foto em PNG é mudar a saída para JPG ou WebP.',
+      intro: 'Comprimir uma imagem significa recodificá-la para que a mesma imagem ocupe menos bytes. Esta página abre o conversor de imagens com o campo de qualidade já definido em 80 e o formato de saída igual ao do seu envio, então um JPG continua JPG e um WebP continua WebP. No nosso servidor, a tarefa é um único comando do ImageMagick: o arquivo é orientado automaticamente a partir do marcador de rotação EXIF e depois gravado com -quality 80, ou com o número entre 1 e 100 que você digitar. Para JPG e WebP, esse número é o que decide o tamanho do arquivo. Para PNG, ele é ignorado, porque o PNG é sem perdas, então a verdadeira alavanca para uma foto em PNG é mudar a saída para JPG ou WebP. Quando um formulário ou portal impõe um limite rígido, digite-o no campo de tamanho-alvo: para um JPG ou WebP o servidor testa qualidades até o arquivo caber, e só reduz as dimensões em pixels se nem a qualidade mais baixa bastar.',
       whatItDoes: [
         'Recodifica a saída em JPG e WebP na qualidade que você escolher; o formulário começa em 80.',
+        'Também comprime um JPG ou WebP até um tamanho-alvo em KB: o servidor busca a qualidade de 92 a 20 e, se preciso, reduz as dimensões, em no máximo sete codificações, e nunca devolve um arquivo acima do alvo.',
         'Mantém o formato de entrada, a menos que você o mude; passar uma foto em PNG para WebP ou JPG é de onde vem a grande economia para PNG.',
         'Pode reduzir as dimensões em pixels na mesma passagem: uma largura ou altura digitada nos campos de redimensionamento é aplicada antes da configuração de qualidade, então as duas economias se somam.',
         'Copia as tags EXIF, IPTC e XMP originais de volta para o arquivo comprimido, a menos que você defina o modo de metadados como remover.',
@@ -5031,8 +5032,8 @@ const ptBrToolPages = {
           description: 'Qualquer arquivo até o limite por arquivo do seu plano, que é de 200 MB para visitantes por padrão.',
         },
         {
-          title: 'Escolha um número de qualidade',
-          description: '80 é o valor predefinido. De 60 a 75 reduz mais; 90 ou acima mantém quase tudo.',
+          title: 'Escolha uma qualidade ou um tamanho',
+          description: '80 é o valor predefinido. De 60 a 75 reduz mais; ou digite um tamanho em KB, ou escolha 50 KB, 100 KB, 200 KB ou 1 MB.',
         },
         {
           title: 'O ImageMagick recodifica',
@@ -5049,6 +5050,8 @@ const ptBrToolPages = {
         'A saída em PNG nunca recebe um argumento -quality, então diminuir o número em uma tarefa de PNG para PNG não muda nada. O conversor não executa pngquant nem nenhuma redução de paleta; para deixar um PNG menor, você muda o formato dele.',
         'No modo padrão de metadados, o servidor executa exiftool -TagsFromFile <original> -all:all -unsafe no resultado, então as tags de câmera, lente, data e GPS sobrevivem à compressão. Escolher remover executa exiftool -all= na saída.',
         'Um redimensionamento, se você definir um, acontece antes de a qualidade ser aplicada. A largura sozinha mantém a proporção; largura mais altura força exatamente essa caixa, mesmo quando a proporção é diferente.',
+        'Um tamanho-alvo executa o mesmo comando várias vezes com ajustes diferentes: primeiro qualidade 92, depois qualidade 20; se 20 couber, uma busca binária entre as duas encontra a maior qualidade que cabe, e se não couber, as dimensões são reduzidas com -resize na qualidade 20 até um tamanho caber. São feitas no máximo sete codificações, e a melhor abaixo do alvo (as maiores dimensões, depois a maior qualidade) é mantida.',
+        'Os tamanhos-alvo são decimais: 100 KB são 100.000 bytes, o que também fica abaixo do limite de um formulário que quer dizer 102.400. Só JPG e WebP aceitam um alvo; a saída PNG é recusada com um aviso para escolher JPG ou WebP, porque um PNG sem perdas não tem qualidade para ceder.',
         'Filtros, uma tonalidade e uma sobreposição de texto estão disponíveis no mesmo formulário: um filtro é aplicado logo após o redimensionamento, e a tonalidade e a sobreposição de texto são adicionadas por último, depois da configuração de qualidade.',
       ],
       whyItMatters: [
@@ -5067,7 +5070,7 @@ const ptBrToolPages = {
         },
         {
           title: 'Portais de inscrição',
-          description: 'Cumpra um limite de 2 MB para foto de rosto ou de documento sem perda visível.',
+          description: 'Cumpra um limite de 50 KB, 100 KB ou 2 MB para foto de rosto ou de documento digitando-o como tamanho-alvo.',
         },
         {
           title: 'Cópias de trabalho',
@@ -5087,6 +5090,7 @@ const ptBrToolPages = {
       whenNotToUse: 'Não use compressão com perdas em uma imagem que você ainda pretende editar bastante, em um PNG cuja transparência você precisa manter como PNG (mudar para JPG achata o canal alfa) ou em capturas de tela com texto pequeno, em que uma qualidade muito abaixo de 85 faz as letras borrarem. Se o arquivo é grande só por causa das dimensões em pixels, o redimensionador de imagens é o melhor primeiro passo; se o seu objetivo é privacidade em vez de tamanho, o removedor de EXIF elimina as tags sem tocar nos pixels. E um JPG que já foi salvo na qualidade 70 não fica muito menor em 80; cada novo salvamento adiciona perda sem um ganho correspondente.',
       whyMediaManipulator: [
         'O comando que roda está escrito nesta página, inclusive o fato de que o PNG ignora o número de qualidade, então você não fica adivinhando por que um arquivo não encolheu.',
+        'Um tamanho-alvo em KB é um teto, não um palpite: o servidor só mantém um resultado nesse tamanho ou abaixo, e barra antes do envio um arquivo que já é pequeno o bastante.',
         'Os controles de qualidade, redimensionamento, formato e metadados ficam em um só formulário e um só envio, e nenhuma marca d\'água é adicionada.',
         'Nada para instalar e sem conta para a ferramenta padrão. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ],
@@ -5113,8 +5117,8 @@ const ptBrToolPages = {
           answer: 'Não, a menos que você digite uma largura ou uma altura. Com os dois campos vazios, as dimensões em pixels não mudam e só a codificação muda.',
         },
         {
-          question: 'Posso comprimir várias imagens de uma vez?',
-          answer: 'Cada envio é uma tarefa com um arquivo de saída. Execute a ferramenta uma vez por imagem; cada tarefa conta como uma operação da cota diária.',
+          question: 'Como comprimo uma imagem para 100 KB ou 50 KB?',
+          answer: 'Digite o tamanho no campo de tamanho-alvo, ou escolha o botão 50 KB, 100 KB, 200 KB ou 1 MB, e mantenha a saída em JPG ou WebP. O servidor testa primeiro qualidades e depois dimensões menores, no máximo sete tentativas, e devolve a melhor imagem nesse tamanho ou abaixo. Um arquivo que já está abaixo é barrado antes do envio. Cada imagem é um trabalho.',
         },
         {
           question: 'O WebP é sempre menor que o JPG na mesma qualidade?',
@@ -5155,7 +5159,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Comprimir uma imagem',
-        description: 'Envie uma imagem e diminua o controle de qualidade para reduzir o arquivo. O formato de saída continua o mesmo por padrão, ou mude para WebP para o menor tamanho. Uma qualidade em torno de 75–85 é um bom equilíbrio.',
+        description: 'Envie uma imagem e diminua o número de qualidade para reduzir o arquivo, ou digite um tamanho-alvo em KB (ou escolha 50 KB, 100 KB, 200 KB ou 1 MB) para um JPG ou WebP. Mude para WebP para o menor tamanho; uma qualidade em torno de 75–85 é um bom equilíbrio.',
       },
     },
     'image-resizer': {
@@ -5757,17 +5761,18 @@ const ptBrToolPages = {
     'compress-video': {
       name: 'Comprimir vídeo',
       h1: 'Comprimir vídeo online sem arruinar a qualidade',
-      tagline: 'Reduza o tamanho de arquivos MP4, WebM, MOV, MKV e AVI para web, e-mail, redes sociais e envios para a nuvem.',
+      tagline: 'Reduza arquivos MP4, WebM, MOV, MKV e AVI por qualidade, ou até um tamanho em MB que você define para Discord, WhatsApp, e-mail e a web.',
       metaTitle: 'Comprimir vídeo online (grátis) | Media Manipulator',
       metaDescription: 'Compressor de vídeo online gratuito. Reduza o tamanho de arquivos MP4, WebM, MOV, MKV e AVI mantendo boa qualidade. Sem cadastro. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Comprimir vídeo online sem arruinar a qualidade',
       ogDescription: 'Reduza arquivos de vídeo MP4, WebM, MOV e AVI para a web sem perder qualidade de visualização.',
-      intro: 'Um arquivo de vídeo é grande por causa da taxa de bits: quantos bits o codificador gastou por segundo de filmagem. Celulares e gravadores de tela gastam com generosidade, e é por isso que um clipe curto em 1080p pode chegar a dezenas ou centenas de megabytes. Esta página abre um compressor de três controles em vez do conversor completo: um nível de compactação, um contêiner de saída e, opcionalmente, resolução e codec. No nosso servidor, o trabalho é um único comando do FFmpeg que recodifica a imagem em uma configuração de qualidade constante (CRF) escolhida pelo nível, recodifica o áudio para AAC ou Opus e grava o resultado com o índice no início do arquivo, para que ele comece a tocar antes de ser baixado por completo.',
+      intro: 'Um arquivo de vídeo é grande por causa da taxa de bits: quantos bits o codificador gastou por segundo de filmagem. Celulares e gravadores de tela gastam com generosidade, e é por isso que um clipe curto em 1080p pode chegar a dezenas ou centenas de megabytes. Esta página abre um compressor compacto em vez do conversor completo, com duas formas de pedir. Por qualidade, você escolhe um nível de compressão e o FFmpeg recodifica a imagem com uma configuração de qualidade constante (CRF), então o tamanho acompanha o conteúdo. Por tamanho-alvo, você digita o máximo que o arquivo pode pesar, ou escolhe o botão Discord, WhatsApp ou E-mail, e o FFmpeg codifica em duas passagens com uma taxa de bits calculada pela duração do vídeo, para que o resultado fique nesse número ou abaixo dele. Nos dois casos o áudio é recodificado em AAC ou Opus e o MP4 é gravado com o índice no início, para começar a tocar antes de baixar por completo.',
       whatItDoes: [
         'Recodifica o vídeo em um nível de qualidade fixo, e não em uma taxa de bits fixa: Menor arquivo é CRF 31, Equilibrado é CRF 26 e Alta qualidade é CRF 22.',
         'Gera MP4 (H.264 por padrão, ou H.265/HEVC quando você escolhe) ou WebM (VP9 com áudio Opus).',
         'Opcionalmente reduz a imagem para 1080p, 720p ou 480p na mesma passagem, mantendo a proporção.',
         'Opcionalmente descarta a faixa de áudio por completo para obter o menor arquivo possível.',
+        'Também comprime até um tamanho-alvo: digite um tamanho em MB ou escolha uma predefinição, e uma codificação em duas passagens fica nesse tamanho ou abaixo, baixando a resolução para 1080p, 720p ou 480p quando o tamanho é pequeno demais para o original. O resultado nunca passa do alvo.',
         'Aceita envios em MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG e MPG; a página do conversor completo cuida de ProRes e outros formatos de edição.',
       ],
       flowSteps: [
@@ -5776,8 +5781,8 @@ const ptBrToolPages = {
           description: 'O navegador coloca o arquivo direto no nosso bucket de armazenamento e depois pede à API para iniciar o trabalho.',
         },
         {
-          title: 'Escolha um nível',
-          description: 'Equilibrado vem pré-selecionado. Menor arquivo troca detalhe visível por tamanho; Alta qualidade preserva mais detalhe.',
+          title: 'Escolha a qualidade ou um tamanho-alvo',
+          description: 'Equilibrado vem pré-selecionado. Para um limite rígido, mude para Tamanho-alvo e digite os MB ou escolha Discord, WhatsApp ou E-mail.',
         },
         {
           title: 'Se quiser, altere formato, resolução ou codec',
@@ -5785,7 +5790,7 @@ const ptBrToolPages = {
         },
         {
           title: 'O FFmpeg recodifica',
-          description: 'libx264, libx265 ou libvpx-vp9 com o CRF do seu nível, mais áudio AAC ou Opus e faststart para MP4.',
+          description: 'libx264, libx265 ou libvpx-vp9 com o CRF do seu nível, ou em duas passagens com uma taxa de bits calculada para um alvo, mais áudio AAC ou Opus.',
         },
         {
           title: 'Baixe o arquivo menor',
@@ -5799,6 +5804,9 @@ const ptBrToolPages = {
         'Uma escolha de resolução vira scale=-1:1080, scale=-1:720 ou scale=-1:480: altura fixa, largura calculada a partir da proporção da origem. A altura é aplicada como foi dada, então escolher 1080p para uma origem em 720p amplia a imagem e deixa o arquivo maior, não menor; escolha uma altura igual ou inferior à da origem.',
         'Remover a faixa de áudio adiciona -an. Caso contrário, o áudio é recodificado pelo codificador AAC nativo do FFmpeg na taxa de bits padrão (nenhum -b:a é passado; para estéreo, normalmente cerca de 128 kbps), que é uma fração pequena do arquivo em qualquer nível.',
         'A compressão é guiada por CRF, então o tamanho da saída segue o conteúdo: slides estáticos comprimem muito mais do que confete ou água. O servidor valida o CRF entre 0 e 51 e o nível de compactação como um dos três nomes antes de qualquer codificação começar.',
+        'Um tamanho-alvo é uma codificação em duas passagens. A passagem 1 analisa o vídeo sem o áudio e grava um arquivo de estatísticas; a passagem 2 codifica com a taxa de bits média calculada (-b:v com -pass 2 para libx264 e libvpx-vp9, x265-params pass=2 para libx265). O orçamento é o alvo menos 4% para a variação do controle de taxa e a sobrecarga do contêiner, menos o áudio, que desce de 128 para 32 kbps conforme o alvo diminui. Um tamanho-alvo não pode ser combinado com um CRF ou uma taxa de bits.',
+        'O planejador calcula quantos bits cada pixel de cada quadro receberia e reduz o lado menor para 1080, 720 ou 480 quando são poucos demais (0,05 bit por pixel para H.264, 0,035 para H.265 e VP9); ele nunca amplia. Se o arquivo codificado ainda passar do alvo, a codificação roda mais uma vez com a taxa de bits reduzida na proporção do excesso; se ainda passar, o arquivo é apagado e o trabalho falha, e o trabalho com falha devolve sua operação diária.',
+        'Antes de qualquer codificação, o servidor analisa o envio. Quando o alvo está abaixo do que a duração do vídeo permite (pelo menos 100 kbps de imagem mais o menor áudio e a sobrecarga do contêiner), o pedido é recusado na hora com o menor tamanho que funcionaria, para você aumentar o alvo ou cortar o vídeo.',
         'O envio também entra na fila da análise de conteúdo automatizada que toda conversão padrão recebe: quadros são amostrados e descritos por um modelo de visão local, e o áudio é transcrito no nosso próprio hardware. O resultado da análise é armazenado com o trabalho, não compartilhado.',
       ],
       whyItMatters: [
@@ -5809,7 +5817,7 @@ const ptBrToolPages = {
       useCases: [
         {
           title: 'E-mail e chat',
-          description: 'Coloque uma gravação de celular de 1 minuto abaixo de um limite de 25 MB ou 100 MB sem precisar de um link de compartilhamento separado.',
+          description: 'Coloque uma gravação de celular de 1 minuto abaixo de um limite de 20, 25 ou 64 MB com o botão correspondente, sem precisar de um link de compartilhamento separado.',
         },
         {
           title: 'Loops de destaque e de fundo em sites',
@@ -5835,8 +5843,26 @@ const ptBrToolPages = {
         },
       ],
       whenNotToUse: 'Não comprima um arquivo que você ainda pretende editar ou corrigir a cor; toda recodificação perde detalhe, e um editor quer o original ou um intermediário ProRes do conversor completo. Não use para fazer um clipe tocar em um dispositivo específico se o problema é o contêiner, não o tamanho; o conversor de vídeo muda formatos sem reduzir a qualidade. Se o seu único objetivo é recortar um trecho, o cortador copia os fluxos sem recodificar e é mais rápido e sem perdas. E se o arquivo é grande porque é longo, a compressão ajuda menos do que você espera; uma gravação de 20 minutos em CRF 26 continua sendo uma gravação de 20 minutos.',
+      sizePresets: [
+        {
+          id: 'discord',
+          heading: 'Comprimir um vídeo para o Discord (20 MB)',
+          body: 'A referência para desenvolvedores do Discord define o limite de envio padrão em 20 MiB para todos os usuários, então o botão Discord mira 20 MB, um pouco abaixo. Um clipe de um minuto em 1080p nesse tamanho sai em 720p com cerca de 2,4 Mbps de imagem, o que fica nítido numa janela de chat. Se a sua conta ou o seu servidor permitem mais, digite esse número.',
+        },
+        {
+          id: 'whatsapp',
+          heading: 'Comprimir um vídeo para o WhatsApp (64 MB)',
+          body: 'A central de ajuda do WhatsApp informa 64 MB como limite padrão de vídeo numa conexão lenta e 100 MB numa rápida, então o botão WhatsApp usa 64 MB, o limite que qualquer remetente cumpre. Um clipe de três minutos em 1080p cabe em 720p, e um arquivo que já cabe dá ao WhatsApp menos motivo para reduzi-lo de novo no caminho.',
+        },
+        {
+          id: 'email',
+          heading: 'Comprimir um vídeo para enviar por e-mail (25 MB)',
+          body: 'O Gmail permite 25 MB de anexos numa conta pessoal e transforma qualquer coisa maior num link do Google Drive. Outros serviços de e-mail definem seus próprios limites; digite o deles se for menor. O botão E-mail mira 25 MB, onde cabem cerca de dois minutos de vídeo de celular em 1080p a 720p. Se a mensagem tiver outros anexos, digite um tamanho menor para deixar espaço para eles.',
+        },
+      ],
       whyMediaManipulator: [
         'O CRF por trás de cada nível está escrito nesta página, então você pode prever o que Menor arquivo vai fazer com uma filmagem detalhada antes de esperar por ela.',
+        'Um tamanho-alvo é uma promessa, não uma estimativa: o resultado nunca passa do número que você define, e um tamanho que o vídeo não consegue alcançar é recusado antes de você esperar, junto com o menor que funciona.',
         'O H.265 em MP4 recebe a tag hvc1 que os players da Apple exigem, algo que muitos compressores online esquecem.',
         'A codificação roda nos nossos próprios servidores com o FFmpeg; nada é entregue a um serviço de processamento externo, e nenhuma marca d\'água é adicionada.',
         'Uma compressão conta como uma operação da sua cota diária: 5 por dia sem conta por padrão, 30 com uma conta gratuita. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
@@ -5853,23 +5879,27 @@ const ptBrToolPages = {
         },
         {
           question: 'Quanto menor o arquivo vai ficar?',
-          answer: 'Depende da taxa de bits da origem e do conteúdo. Um clipe de celular a 12 Mbps tem muita folga e encolhe drasticamente em CRF 26; um arquivo que já foi codificado em uma taxa de bits modesta encolhe pouco, porque o CRF gasta o que a imagem precisa. Baixar para 720p e remover o áudio sempre ajudam.',
+          answer: 'Depende da taxa de bits da origem e do conteúdo. Um clipe de celular a 12 Mbps tem muita folga e encolhe drasticamente em CRF 26; um arquivo que já foi codificado em uma taxa de bits modesta encolhe pouco, porque o CRF gasta o que a imagem precisa. Baixar para 720p e remover o áudio sempre ajudam. Se você precisa de um número específico, use Tamanho-alvo e o resultado ficará nesse número ou abaixo.',
         },
         {
-          question: 'O compressor adiciona marca d\'água ou altera a taxa de quadros?',
-          answer: 'Não. A taxa de quadros, a duração e a proporção são preservadas, e nada é desenhado sobre a imagem. Só mudam o codec, o CRF, a altura opcional e a remoção opcional do áudio.',
+          question: 'Como comprimo um vídeo para o Discord?',
+          answer: 'Mude o compressor para Tamanho-alvo e escolha o botão Discord, que mira 20 MB, logo abaixo do limite de envio padrão do Discord para todos. O servidor codifica em duas passagens para o arquivo ficar nesse tamanho ou abaixo, mantém a taxa de quadros e só reduz a resolução quando o clipe é longo demais para esse tamanho na resolução original.',
+        },
+        {
+          question: 'Qual é o maior vídeo que posso enviar no WhatsApp?',
+          answer: 'A central de ajuda do WhatsApp informa 64 MB a 480p numa conexão lenta e 100 MB a 720p numa rápida. O botão WhatsApp usa 64 MB, então o vídeo passa nos dois casos. Enviar um arquivo que já cabe dá ao WhatsApp menos motivo para reduzi-lo de novo no caminho.',
+        },
+        {
+          question: 'Como deixo um vídeo pequeno o bastante para enviar por e-mail?',
+          answer: 'Escolha o botão E-mail (25 MB, o limite de anexos do Gmail para contas pessoais) ou digite em MB o limite do seu provedor. Um arquivo acima do limite iria como link na nuvem em vez de anexo; um vídeo de celular de dois minutos em 1080p cabe em 25 MB depois de reduzido para 720p.',
+        },
+        {
+          question: 'Por que aparece que o menor tamanho possível é cerca de N MB?',
+          answer: 'Cada segundo de vídeo precisa de um mínimo de bits para mostrar algo assistível, então um vídeo longo não cabe num alvo minúsculo. O servidor verifica isso antes de codificar e informa o menor tamanho que funcionaria. Aumente o alvo até ele, ou corte o vídeo antes: metade da duração precisa de mais ou menos metade do tamanho.',
         },
         {
           question: 'Comprimir um vídeo é gratuito, e quais são os limites?',
           answer: 'Por padrão, um visitante tem 5 operações por dia com arquivos de até 200 MB e 5 minutos de vídeo, com saída de até 1080p; uma conta gratuita aumenta isso para 30 por dia, 1 GB e 20 minutos. Uma compressão que falha é reembolsada. Os números atuais estão na página de preços.',
-        },
-        {
-          question: 'Por que a saída não ficou menor que o original?',
-          answer: 'A origem provavelmente já estava comprimida de forma eficiente, ou está em uma taxa de bits baixa para a resolução. O CRF não consegue ir abaixo do que a imagem exige sem um nível mais baixo. Tente Menor arquivo, ou reduza a resolução, ou mude para H.265.',
-        },
-        {
-          question: 'Posso comprimir um vídeo sem áudio ou manter o áudio original intocado?',
-          answer: 'Uma origem muda continua muda. O áudio de uma faixa mantida é sempre recodificado para AAC (MP4) ou Opus (WebM) por esta página; o conversor de vídeo completo é onde você define uma taxa de bits de áudio explícita.',
         },
       ],
       related: [
@@ -5906,7 +5936,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Comprimir um vídeo',
-        description: 'Envie um vídeo e escolha uma predefinição de qualidade menor ou uma taxa de bits mais baixa. Mantenha o mesmo codec para o resultado mais rápido, ou mude para WebM/H.265 para arquivos menores em dispositivos modernos. Manter a mesma resolução dá o resultado de aparência mais natural.',
+        description: 'Envie um vídeo e comprima-o por qualidade (um nível) ou até um tamanho-alvo em MB, digitado ou definido pelo botão Discord, WhatsApp ou E-mail. Mantenha H.264 para a reprodução mais ampla, ou mude para WebM/H.265 para arquivos menores em aparelhos modernos.',
       },
     },
     'video-trimmer': {
@@ -6388,7 +6418,7 @@ const ptBrToolPages = {
         'O comando exato de extração é ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, então uma faixa estéreo de 48 kHz é reduzida a mono e reamostrada antes que o Whisper a veja. Esse intermediário custa 32 KB por segundo (cerca de 1,9 MB por minuto) de disco enquanto o trabalho roda e é removido depois.',
         'O whisper-ctranslate2 é iniciado com --model medium --device cuda --compute_type float16 --vad_filter True e --output_format json; a API interpreta esse JSON e gera ela mesma o formato que você escolheu. O modelo é uma configuração do servidor (WHISPER_CT2_MODEL), então medium é o padrão, não uma promessa.',
         'A saída VTT começa com o cabeçalho WEBVTT e numera cada marcação; as marcações de tempo são HH:MM:SS.mmm. O SRT é a mesma lista de marcações com vírgula como separador de milissegundos. Um segmento cujo fim é igual ao início recebe meio segundo para que os players ainda o exibam.',
-        'A saída JSON contém language, hasAudio, hasSpeech, transcript, durationSeconds e um array segments de {id, start, end, text}, com tempos arredondados ao milissegundo. Não há marcações por palavra nem pontuações de confiança nessa saída.',
+        'A saída JSON contém language, hasAudio, hasSpeech, transcript, durationSeconds e um array segments de {id, start, end, text}, com tempos arredondados ao milissegundo. Marque Marcações por palavra (JSON) e cada segmento ganha também um array words de {word, start, end, probability}; com a identificação de quem fala, cada segmento e cada palavra também indicam quem fala. Um segmento não tem pontuação de confiança própria.',
         'Só um processo do Whisper roda por vez por padrão (WHISPER_GPU_CONCURRENCY=1), e o agendador da GPU verifica a VRAM livre antes de começar; o modelo medium em float16 precisa de cerca de 3,5 GB mais uma margem de 512 MB. Se a placa estiver ocupada, seu trabalho espera na fila em vez de falhar.',
         'Com o filtro VAD ativado, um arquivo que é só música ou fala muito fraca pode voltar com "Audio was detected but no recognizable speech was found." Essa mensagem é gravada no arquivo de transcrição, então o download nunca fica vazio.',
       ],
@@ -6425,7 +6455,7 @@ const ptBrToolPages = {
           body: 'Um MP3 a 192 kbps são 24 KB por segundo, então 1.080 segundos dão cerca de 26 MB. Arquivos só de áudio seguem o mesmo limite de duração que o vídeo, então 18 minutos precisam de uma conta gratuita (limite de 20 minutos) em vez de uma sessão de visitante (5 minutos). Não há vídeo para pular, mas o arquivo ainda é convertido primeiro em PCM mono de 16 kHz (cerca de 35 MB em disco, removidos depois). O idioma é detectado a partir do áudio e gravado no JSON como um código de duas letras, e cada segmento carrega seu próprio início e fim. O JSON é maior que o TXT da mesma gravação porque cada segmento vem envolto no próprio objeto, mas ainda fica bem abaixo de um megabyte.',
         },
       ],
-      whenNotToUse: 'Não use isto quando precisar de marcações por palavra, identificação de quem fala ou pontuações de confiança: a saída não tem nada disso, só marcações de tempo por segmento. Também é a ferramenta errada para um arquivo cujo áudio é música sem fala, já que o filtro de atividade de voz vai pulá-lo e você receberá uma mensagem curta em vez da letra. Se você só precisa ouvir o arquivo, ou quer legendas traduzidas para outro idioma, está atrás de uma etapa diferente. E se a gravação é mais longa do que o seu plano permite (5 minutos como visitante, 20 minutos em uma conta gratuita por padrão), corte-a primeiro ou entre na sua conta.',
+      whenNotToUse: 'Não use isto quando precisar dos nomes reais das pessoas nas linhas: a identificação de quem fala, onde o formulário a oferece, diz Speaker 1, Speaker 2 e assim por diante, e dar nome a elas fica por sua conta. Também é a ferramenta errada para um arquivo cujo áudio é música sem fala, já que o filtro de atividade de voz vai pulá-lo e você receberá uma mensagem curta em vez da letra. Se você só precisa ouvir o arquivo, ou quer legendas traduzidas para outro idioma, está atrás de uma etapa diferente. E se a gravação é mais longa do que o seu plano permite (5 minutos como visitante, 20 minutos em uma conta gratuita por padrão), corte-a primeiro ou entre na sua conta.',
       whyMediaManipulator: [
         'Você escolhe VTT, SRT, TXT ou JSON antes de enviar, então não há uma segunda etapa de conversão depois que a transcrição existe.',
         'O Whisper roda na nossa própria GPU com o cache de modelos em modo offline; nenhum serviço de fala externo recebe o áudio.',
@@ -6439,7 +6469,11 @@ const ptBrToolPages = {
         },
         {
           question: 'A transcrição em JSON inclui pontuações de confiança ou marcações por palavra?',
-          answer: 'Não. Cada segmento tem um id, um início e um fim em segundos (arredondados ao milissegundo) e seu texto. O arquivo também registra o idioma detectado, a duração e se foi encontrada fala, mas não há marcações por palavra nem probabilidades.',
+          answer: 'Marcações por palavra, sim: escolha JSON e marque Marcações por palavra (JSON), e cada segmento lista suas palavras, cada uma com início e fim em segundos e a probabilidade que o modelo deu a essa palavra. Sem essa opção, cada segmento tem um id, um início e um fim (arredondados ao milissegundo) e seu texto. O arquivo também registra o idioma detectado, a duração e se foi encontrada fala; um segmento não tem pontuação de confiança própria.',
+        },
+        {
+          question: 'Posso ter identificação de quem fala?',
+          answer: 'Quando o formulário mostra Identificar quem fala, marque a opção e cada linha recebe o nome Speaker 1, Speaker 2 e assim por diante, na ordem em que as vozes falam pela primeira vez: uma tag de voz em cada cue VTT, o nome a cada troca de quem fala em SRT e TXT e um campo speaker em cada segmento JSON. Você pode definir o número de pessoas falando de 2 a 8 ou deixar no automático. Os nomes ficam em inglês no arquivo, e trocá-los pelos nomes reais fica por sua conta. Se você não vê a opção, ela ainda não está ativada.',
         },
         {
           question: 'Qual é a duração máxima de arquivo que posso transcrever?',
@@ -8066,13 +8100,14 @@ const ptBrToolPages = {
       metaDescription: 'Remova os vocais de uma música com IA e baixe o instrumental no mesmo formato do seu arquivo, ou em FLAC ou WAV. Faixas de karaokê e de prática, na nossa própria GPU. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ogTitle: 'Remova os vocais de uma música para karaokê',
       ogDescription: 'Retire o canto de uma música com IA e baixe o instrumental em MP3, FLAC ou WAV.',
-      intro: 'Noites de karaokê, prática de canto e gravações de covers precisam da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU no modo de dois stems, que divide a mixagem em "vocais" e "todo o resto", e retorna o stem com todo o resto. O instrumental volta no mesmo formato do seu arquivo por padrão, então um MP3 de 320 kbps continua um MP3 de 320 kbps em vez de inchar até virar um WAV; FLAC e WAV estão disponíveis quando você quer um arquivo sem perdas para editar.',
+      intro: 'Noites de karaokê, prática de canto e gravações de covers precisam da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU no modo de dois stems, que divide a mixagem em "vocais" e "todo o resto", e retorna o stem com todo o resto. O instrumental volta no mesmo formato do seu arquivo por padrão, então um MP3 de 320 kbps continua um MP3 de 320 kbps em vez de inchar até virar um WAV; FLAC e WAV estão disponíveis quando você quer um arquivo sem perdas para editar. Escolha Separar em stems para receber todas as partes da música em uma única execução, em um ZIP: dois stems (vocais e instrumental), quatro (vocais, bateria, baixo e outros) ou seis com guitarra e piano quando o formulário oferece.',
       whatItDoes: [
         'Roda o Demucs htdemucs com --two-stems=vocals, então o modelo estima só duas partes: o vocal principal e o acompanhamento.',
         'Mantém o stem no_vocals e descarta o stem vocal; o resultado é um único arquivo estéreo com o canto removido.',
         'Resolve "Igual à entrada" para um formato concreto no envio: MP3 continua MP3, AAC/M4A continua AAC/M4A, OGG e Opus continuam como estão, e entradas em WAV, FLAC, AIFF ou ALAC voltam como FLAC.',
         'Grava os stems em MP3 e AAC a 320 kbps, em vez dos 192 kbps que as outras ferramentas de áudio usam, para que a codificação não acrescente perdas audíveis por cima da separação.',
         'Mostra um tamanho estimado de saída para cada opção de formato antes de você começar, com base na duração do seu arquivo.',
+        'Em Separar em stems, faz uma única execução do Demucs para o número escolhido e devolve todos os stems em um ZIP com o nome da sua música, cada um com a mesma regra de formato; o resultado lista os stems com um player para cada um.',
       ],
       flowSteps: [
         {
@@ -8080,16 +8115,16 @@ const ptBrToolPages = {
           description: 'Uma faixa que você possui ou tem licença para usar, em MP3, WAV, FLAC, M4A, AAC, OGG ou Opus.',
         },
         {
-          title: 'Remover vocais vem predefinido',
-          description: 'A operação é fixa; "Formato de saída" vem por padrão como Igual à entrada, com MP3, FLAC e WAV como alternativas.',
+          title: 'Escolha o que manter',
+          description: 'Remover vocais vem selecionado; troque para Isolar vocais ou Separar em stems e escolha o número de stems. O Formato de saída vem como Igual à entrada, com MP3, FLAC e WAV como alternativas.',
         },
         {
           title: 'O Demucs separa a mixagem',
-          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e grava vocals.wav e no_vocals.wav.',
+          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e grava vocals.wav e no_vocals.wav, ou um arquivo por stem em uma separação.',
         },
         {
           title: 'Codifique e baixe',
-          description: 'O stem no_vocals é codificado no formato resolvido e oferecido para download.',
+          description: 'O stem pedido é codificado no formato definido e oferecido para download; uma separação codifica todos os stems e os junta em um ZIP.',
         },
       ],
       advancedDetails: [
@@ -8099,6 +8134,8 @@ const ptBrToolPages = {
         'A regra existe por causa de uma tarefa real: um MP3 de 87 minutos e 68 MB uma vez voltou como um WAV de 880 MB. O PCM não acrescenta nenhuma fidelidade que uma fonte com perdas nunca teve, então o padrão agora nunca aumenta um áudio com perdas para WAV; escolher WAV explicitamente continua sendo respeitado.',
         'A separação nunca é perfeita. Caudas de reverberação do vocal, harmonias de apoio e qualquer coisa que o modelo ouça como "parecido com voz" (alguns leads de sintetizador, assobios) podem vazar para o instrumental, e mixagens densas separam pior do que produções modernas e bem espaçadas.',
         'O formulário avisa quando uma escolha de WAV passaria de 500 MB, já que WAV estéreo de 16 bits a 44,1 kHz tem 176.400 bytes por segundo, cerca de 10,6 MB por minuto.',
+        'Separar em stems com 2 é a mesma execução de dois stems mantendo as duas metades; 4 roda o htdemucs sem --two-stems e mantém vocais, bateria, baixo e outros; 6 roda o modelo de seis fontes htdemucs_6s, que acrescenta guitarra e piano. Seja qual for o número, é uma execução e uma tarefa de IA.',
+        'Bateria, baixo e os demais stems são a estimativa que o modelo faz de cada parte a partir da mixagem pronta, não o multipista em que a música foi gravada, então espere algum vazamento: um chimbal em outros, um sintetizador grave no baixo. Outros contém o que sobra, como teclados, cordas e efeitos. Com seis stems a guitarra é aproveitável e o piano é o stem mais fraco, com mais vazamento e artefatos; os próprios criadores do modelo chamam o modelo de seis fontes de experimental.',
       ],
       whyItMatters: [
         'Versões instrumentais oficiais não existem para a maioria das músicas, e as bases licenciadas costumam ser regravações, e não o arranjo original.',
@@ -8122,6 +8159,10 @@ const ptBrToolPages = {
           title: 'Música de fundo para vídeo',
           description: 'Retire uma base sem vocais de uma música que você tem licença para usar em um projeto do Darkroom.',
         },
+        {
+          title: 'Tocar junto com uma parte silenciada',
+          description: 'Separe a música em quatro stems e tire a bateria ou o baixo no seu editor de áudio para tocar essa parte você mesmo.',
+        },
       ],
       workedExamples: [
         {
@@ -8133,13 +8174,13 @@ const ptBrToolPages = {
           body: 'Um WAV estéreo de 16 bits a 44,1 kHz tem 176.400 bytes por segundo, então 290 segundos dão cerca de 51 MB, ainda dentro do limite de 5 minutos para visitantes. Como a entrada é sem perdas, Igual à entrada resolve para FLAC: o formulário estima o FLAC em aproximadamente 55 por cento do tamanho do PCM, cerca de 28 MB, e o número real depende da música. Escolher WAV retorna o stem como PCM de 16 bits com cerca de 51 MB, o mesmo tamanho da entrada; escolher MP3 dá cerca de 11,6 MB a 320 kbps. Os três vêm do mesmo stem no_vocals, só o codificador muda.',
         },
       ],
-      whenNotToUse: 'Não rode isto em músicas que você não possui ou para as quais não tem licença; você é responsável pelo uso do resultado. Também é a ferramenta errada quando você quer o cantor em vez da banda (essa é a operação isolar vocais no mesmo formulário), quando precisa de uma divisão em quatro partes com bateria, baixo e outros instrumentos (esta página só produz vocais e acompanhamento) ou quando a gravação é fala, e não canto, caso em que as páginas Limpar voz e de ruído de fundo funcionam melhor. Gravações mono muito antigas e bootlegs ao vivo com o vocal vazando em todos os microfones separam mal, então espere fantasmas audíveis nelas.',
+      whenNotToUse: 'Não rode isto em músicas que você não possui ou para as quais não tem licença; você é responsável pelo uso do resultado. É a ferramenta errada quando a gravação é fala, e não canto, caso em que as páginas Limpar voz e de ruído de fundo funcionam melhor, e quando você precisa do multipista original: os stems separados são estimativas tiradas da mixagem pronta, nunca as faixas em que a música foi gravada. Gravações mono muito antigas e bootlegs ao vivo com o vocal vazando em todos os microfones separam mal, então espere fantasmas audíveis nelas.',
       whyMediaManipulator: [
         'A separação roda em uma GPU que nós operamos com o modelo Demucs htdemucs; sua música não é enviada a um serviço externo de stems.',
         'A saída segue o seu arquivo por padrão, com o stem codificado em MP3 ou AAC a 320 kbps, e FLAC ou WAV a um clique de distância.',
         'A estimativa de tamanho de cada formato aparece antes de você começar, então um WAV enorme é uma escolha, não uma surpresa.',
       ],
-      privacyNote: 'Sua música fica armazenada na pasta da tarefa e é passada ao Demucs na nossa própria GPU, que grava os stems de vocal e de acompanhamento em um diretório temporário; só o acompanhamento é codificado no seu download, e o diretório temporário (incluindo o stem vocal descartado) é excluído quando a tarefa termina. O instrumental codificado fica com a tarefa. Os envios de áudio também passam por uma etapa de análise automatizada no nosso servidor, que transcreve o arquivo com Whisper para uma revisão interna guardada com a tarefa. Nenhum provedor de IA terceirizado está envolvido. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+      privacyNote: 'Sua música fica armazenada na pasta da tarefa e é passada ao Demucs na nossa própria GPU, que grava os stems em um diretório temporário; Remover vocais codifica só o acompanhamento no seu download, Separar em stems codifica todos os stems em um ZIP, e o diretório temporário (incluindo qualquer stem que você não pediu) é excluído quando a tarefa termina. O resultado codificado fica com a tarefa. Os envios de áudio também passam por uma etapa de análise automatizada no nosso servidor, que transcreve o arquivo com Whisper para uma revisão interna guardada com a tarefa. Nenhum provedor de IA terceirizado está envolvido. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       faq: [
         {
           question: 'Todo traço do cantor vai sumir?',
@@ -8155,7 +8196,11 @@ const ptBrToolPages = {
         },
         {
           question: 'Posso obter só os vocais em vez da base?',
-          answer: 'Sim, escolha Isolar vocais no menu de operações do conversor de áudio; ele mantém o stem vocals.wav da mesma execução de dois stems do Demucs e descarta o acompanhamento.',
+          answer: 'Sim: escolha Isolar vocais no topo do formulário. Ele mantém o stem vocals.wav da mesma execução de dois stems do Demucs e descarta o acompanhamento. Para manter as duas metades de uma única execução, escolha Separar em stems com 2.',
+        },
+        {
+          question: 'Posso receber bateria, baixo e os outros instrumentos em arquivos separados?',
+          answer: 'Sim: escolha Separar em stems e depois 4. Você recebe vocais, bateria, baixo e outros em um ZIP, e cada stem pode ser ouvido no resultado antes do download. São estimativas separadas da mixagem, não as faixas originais do estúdio, então algum vazamento entre eles é normal. Quando o formulário oferece 6, guitarra e piano também saem de outros; a guitarra é aproveitável, o piano é o stem mais fraco.',
         },
         {
           question: 'Posso enviar um videoclipe em vez de um arquivo de áudio?',
@@ -8163,7 +8208,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Quantas músicas por dia posso separar de graça?',
-          answer: 'Cada música é uma tarefa de IA: por padrão, 3 por dia sem conta, 10 com uma conta gratuita, 100 no Premium e 200 no Pro. A cota de IA é contabilizada separadamente, então separar músicas deixa sua cota comum intacta. As músicas são limitadas a 5 minutos para visitantes e 20 minutos para contas gratuitas, com 2 horas nos planos pagos; /pricing tem a tabela atual.',
+          answer: 'Cada música é uma tarefa de IA, e uma separação também é uma só tarefa, devolva ela dois stems ou seis. A cota de IA é contabilizada separadamente, então separar músicas deixa sua cota comum intacta. Quantas tarefas por dia você tem e a duração máxima da música que pode enviar dependem do seu plano: o formulário mostra os dois ao vivo, e /pricing tem a tabela atual.',
         },
         {
           question: 'É legal fazer uma faixa de karaokê desse jeito?',
@@ -8172,7 +8217,7 @@ const ptBrToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'A remoção de vocais usa a cota de IA; ela e os limites de duração dependem do seu plano e aparecem ao vivo no formulário.',
+          'A remoção de vocais, o isolamento de vocais e a separação em stems usam a cota de IA, e uma separação conta como uma tarefa seja qual for o número de stems; a cota e os limites de duração dependem do seu plano e aparecem ao vivo no formulário.',
         ],
       },
       related: [
@@ -8204,7 +8249,7 @@ const ptBrToolPages = {
       ],
       embed: {
         title: 'Remover vocais de uma música',
-        description: 'Envie uma música. Remover vocais já está selecionado, e o instrumental volta no mesmo formato do seu arquivo (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para sem perdas. Pressione converter.',
+        description: 'Envie uma música e escolha o que manter: Remover vocais (o instrumental), Isolar vocais (o canto) ou Separar em stems (cada parte em um ZIP). Os resultados voltam no mesmo formato do seu arquivo (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para sem perdas. Pressione converter.',
       },
     },
 
@@ -16527,7 +16572,7 @@ const ptBrToolPages = {
         "Responde a perguntas sobre o site com base nas próprias páginas de ajuda, então uma pergunta como qual ferramenta reduz um vídeo para mandar por e-mail recebe o nome de uma ferramenta e uma configuração, não uma resposta genérica. Ele só fala sobre o Media Manipulator e recusa com educação qualquer outro assunto.",
         "Permite soltar um arquivo no guia com o clipe de papel. O Medi lê os detalhes técnicos do arquivo, como tipo, tamanho, duração, resolução e codecs, e os usa para recomendar uma ferramenta e as configurações dela.",
         "Prepara trabalhos de uma única ferramenta. Diga o que você quer, ou solte um arquivo e diga só pode fazer, e o Medi mostra um cartão de confirmação com as configurações no seu idioma, o tamanho da fila e qual cota diária o trabalho usaria. Ele nunca inicia nada sozinho; o botão do cartão é a única coisa que faz isso.",
-        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como deixe mais sombrio, encurte as pausas ou faça o título entrar deslizando pela esquerda. A edição entra como uma única etapa de desfazer, com um motivo curto para cada mudança.",
+        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como deixe mais sombrio, encurte as pausas ou faça o título entrar deslizando pela esquerda. A edição entra como uma única etapa de desfazer, com um motivo curto para cada mudança. No Darkroom ele também monta um corte curto com os arquivos da sua biblioteca de mídia: Planejar minha edição escreve as etapas, Montar executa uma por uma e Desfazer a montagem inteira tira todas de uma vez.",
         "Confere o próprio trabalho com números. Depois de uma edição, ele pode medir a pré-visualização, por exemplo o brilho e quanto da imagem ficou estourado no preto ou no branco, ou a sonoridade do áudio, e ajustar em até três rodadas, citando a cada vez o número que mudou.",
       ],
       flowSteps: [
@@ -16606,7 +16651,7 @@ const ptBrToolPages = {
         },
         {
           question: "Quanto me custa uma edição do copiloto?",
-          answer: "Cada mensagem que faz uma edição usa uma das suas edições diárias do copiloto; planejar uma edição inteira passo a passo usa algumas. O guia, as perguntas e o desfazer são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
+          answer: "Cada mensagem que faz uma edição usa uma das suas edições diárias do copiloto; planejar uma edição inteira passo a passo usa algumas, e cada etapa de uma montagem no Darkroom usa mais. O painel mostra o que um plano ou uma montagem vai usar antes de você apertar. O guia, as perguntas e o desfazer são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
         },
         {
           question: "Quais ferramentas o Medi pode configurar para mim?",
@@ -16657,6 +16702,156 @@ const ptBrToolPages = {
           description: "Três fluxos curtos: encontrar uma ferramenta, executar um trabalho e editar com um motivo que você consegue ler.",
         },
       ],
+    },
+    // MM203: the recorder page (model-written by Opus 5.5; native review pending).
+    recorder: {
+      "name": "Gravador de tela, câmera e áudio",
+      "h1": "Grave sua tela, sua câmera ou seu microfone no navegador",
+      "tagline": "Grave uma tela, uma janela ou uma aba, sua webcam ou só sua voz, reproduza e navegue pelo resultado e depois baixe ou envie direto para o Darkroom, o cortador, o compressor ou um transcritor.",
+      "metaTitle": "Gravador de tela, webcam e voz online | Media Manipulator",
+      "metaDescription": "Grave sua tela, webcam ou microfone no navegador sem enviar nada. Navegue pelo resultado, baixe ou abra em um editor de vídeo, um cortador ou um transcritor.",
+      "intro": "Este gravador captura sua tela, sua câmera ou seu microfone com o próprio mecanismo de gravação do navegador, então o arquivo é criado no seu computador e nada é enviado enquanto você grava. O modo de tela pode adicionar seu microfone e, no Chrome e no Edge, o som da aba que você compartilha. Quando você para, o arquivo é organizado para que os players saibam a duração e possam pular para qualquer ponto, e você pode assistir antes de decidir o que fazer. Baixe ou passe para o Darkroom para editar, para o cortador para tirar as pontas, para o compressor para diminuir o tamanho ou para um transcritor para obter o texto. Só esse último passo envia algo, e ele passa pela ferramenta escolhida exatamente como se você mesmo tivesse escolhido o arquivo nela.",
+      "whatItDoes": [
+        "Grava uma tela inteira, uma janela ou uma aba do navegador, escolhida na própria janela de compartilhamento do navegador, com seu microfone se você quiser.",
+        "Grava o som da aba compartilhada no Chrome e no Edge, e o som do computador inteiro ao compartilhar uma tela no Windows e no ChromeOS, mixado com o microfone em uma única faixa.",
+        "Grava sua webcam com ou sem microfone, ou só o microfone para uma nota de voz, uma entrevista ou uma narração.",
+        "Mostra um relógio correndo ao lado do limite de tempo, o nível do microfone ao vivo e uma contagem regressiva no último minuto antes de a gravação parar sozinha.",
+        "Reescreve o contêiner do arquivo pronto (sem mexer na imagem nem no som) para que ele informe a duração e tenha pontos de busca, e depois o reproduz com uma barra de progresso.",
+        "Salva cada segundo da gravação no armazenamento do navegador enquanto você grava; se a página travar ou a aba fechar, a próxima visita oferece o que foi capturado."
+      ],
+      "flowSteps": [
+        {
+          "title": "Escolha o que gravar",
+          "description": "Tela, Câmera ou Microfone. Tela e Câmera podem adicionar o microfone; Tela também pode adicionar o som da aba onde o navegador permite."
+        },
+        {
+          "title": "Clique em Gravar",
+          "description": "Só agora o navegador pede permissão. Para a tela, ele abre a janela de compartilhamento, onde você escolhe uma tela, uma janela ou uma aba."
+        },
+        {
+          "title": "Grave e pare",
+          "description": "Pare pela página ou pela barra “Parar compartilhamento” do navegador. Perto do limite aparece uma contagem regressiva, e no limite a gravação termina sozinha."
+        },
+        {
+          "title": "Confira",
+          "description": "O arquivo recebe duração e pontos de busca e depois toca na página para você pular para qualquer momento."
+        },
+        {
+          "title": "Guarde ou envie",
+          "description": "Baixe ou abra no Darkroom, no cortador, no compressor ou em um transcritor com o arquivo já escolhido."
+        }
+      ],
+      "advancedDetails": [
+        "O MediaRecorder do navegador grava o arquivo em pedaços de um segundo. Chrome, Edge, Firefox e Safari 18.4 ou mais recente gravam WebM (vídeo VP8 ou VP9, som Opus); versões anteriores do Safari gravam MP4 (vídeo H.264, som AAC). O vídeo fica limitado a 2,5 Mbit/s e o som a 128 kbit/s, o que deixa uma gravação de tela em 1080p entre poucos megabytes e uns vinte megabytes por minuto, dependendo de quanto se move.",
+        "O arquivo ao vivo de um gravador não informa a duração no cabeçalho nem tem um índice de onde começa cada segundo, então os players não mostram a duração e não conseguem pular. Quando você para, a biblioteca de código aberto Mediabunny copia cada pacote para um novo contêiner WebM ou MP4 que informa a duração e traz o índice (Cues e SeekHead no WebM, ou uma tabela de amostras MP4). Nada é decodificado nem recodificado, então imagem e som são idênticos bit a bit; em um notebook recente, um arquivo de 79 MB levou menos de um quarto de segundo no nosso teste.",
+        "Gravações de tela e de câmera param aos 30 minutos, e as de microfone aos 60. Medimos a memória do navegador gravando com essas configurações e escolhemos os limites para que um notebook com 8 GB de memória fique com folga, inclusive nos navegadores que mantêm a gravação inteira na memória até você parar.",
+        "Cada pedaço de um segundo também é gravado no armazenamento IndexedDB do navegador assim que chega (cada gravação levou cerca de 1 ms, no máximo 18 ms, no nosso teste). A cópia é apagada assim que a gravação pronta está na página. Depois de uma falha, ela é oferecida na sua próxima visita ao gravador, como a sequência contínua de pedaços desde o início, e é esquecida depois de sete dias.",
+        "Enviar para outra ferramenta guarda o arquivo em um armazenamento separado do navegador para aquela ferramenta específica e abre a página dela, que o pega uma única vez. Uma entrega que não for pega em dez minutos é descartada. Depois a ferramenta envia o arquivo pelo envio normal dela, com os próprios limites de tamanho e duração."
+      ],
+      "whyItMatters": [
+        "A maioria das edições começa com uma gravação, e um gravador que exige instalação ou conta é mais um passo entre você e a edição. Aqui a gravação está a um clique da ferramenta que a finaliza.",
+        "Uma gravação de navegador sem duração nem pontos de busca parece quebrada em muitos players e editores. Arrumar o contêiner antes do download faz o arquivo se comportar como qualquer outro vídeo.",
+        "Nada da gravação sai do seu computador até você decidir enviar, o que importa quando a tela mostra e-mails, documentos ou o trabalho de um cliente."
+      ],
+      "useCases": [
+        {
+          "title": "Tutoriais de software",
+          "description": "Grave uma janela enquanto explica, corte o começo errado e comprima para um chamado ou um chat."
+        },
+        {
+          "title": "Vídeos falando para a câmera",
+          "description": "Grave-se com a webcam e finalize o clipe no Darkroom com legendas e música."
+        },
+        {
+          "title": "Entrevistas e notas de voz",
+          "description": "Grave o microfone por até uma hora e envie o arquivo para o transcritor de áudio para ter uma versão em texto."
+        },
+        {
+          "title": "Relatórios de bug",
+          "description": "Capture a aba em que algo dá errado, com o som dela, e baixe um arquivo que os desenvolvedores consigam navegar."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Uma apresentação de slides de 10 minutos com narração",
+          "body": "Modo de tela, uma aba do navegador compartilhada em 1920 x 1080 com o microfone ligado. Os slides mudam a cada poucos segundos, então o WebM fica com cerca de 3 a 5 MB por minuto, uns 30 a 50 MB no total. Parar leva cerca de um segundo enquanto o contêiner é reescrito; a reprodução mostra 10:00 e pula na hora. Cortar abre então o cortador com o arquivo escolhido, e o corte sem perda dele mantém a qualidade."
+        },
+        {
+          "title": "Uma entrevista de 45 minutos no microfone",
+          "body": "O modo de microfone grava Opus a 128 kbit/s, cerca de 1 MB por minuto, então 45 minutos ficam com uns 43 MB. A contagem regressiva nunca aparece (o limite é de 60 minutos). Transcrever abre o transcritor de áudio com o arquivo escolhido; o envio e a transcrição seguem depois as regras normais dessa ferramenta."
+        }
+      ],
+      "whenNotToUse": "Não use para gravações mais longas que o limite (30 minutos de tela ou câmera, 60 de som): divida a sessão em partes ou use um gravador de desktop como o OBS Studio, que grava direto no disco. No celular, a gravação de tela normalmente não está disponível para páginas da web; use o gravador de tela do próprio celular e envie o arquivo para a ferramenta de que você precisa. Ele também não desenha na tela, não coloca sua câmera em um canto da gravação de tela nem destaca o cursor.",
+      "whyMediaManipulator": [
+        "A gravação é criada e guardada no seu navegador; nada chega aos nossos servidores até você enviar.",
+        "Gravar não gasta nenhum limite diário; só a ferramenta para a qual você envia o arquivo conta o próprio trabalho.",
+        "O arquivo recebe pontos de busca antes do download, sem recodificação, então você mantém a qualidade que o navegador gravou.",
+        "Um clique leva a gravação, já escolhida, para o Darkroom, o cortador, o compressor ou um transcritor."
+      ],
+      "privacyNote": "Uma gravação é criada e guardada no seu navegador, e nada dela chega aos nossos servidores até você enviar para o Darkroom, o cortador, o compressor ou um transcritor; a partir daí ela é tratada como qualquer outro envio para essa ferramenta, e as estatísticas nunca incluem o arquivo, o nome dele, o título de uma janela ou o nome de um dispositivo. O trabalho roda nos nossos próprios servidores, não em um serviço de transcodificação de terceiros. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos. Seu arquivo original fica intocado e o resultado é um novo arquivo.",
+      "faq": [
+        {
+          "question": "Alguma coisa é enviada enquanto eu gravo?",
+          "answer": "Não. O navegador grava na memória e no próprio armazenamento dele no seu computador. Um arquivo só é enviado quando você clica em um dos botões de envio, e só para a ferramenta escolhida. Se você só baixar, nada é enviado."
+        },
+        {
+          "question": "Posso gravar o som do computador ou de uma aba?",
+          "answer": "No Chrome e no Edge, sim: marque a opção de compartilhar o áudio da aba na janela de compartilhamento do navegador. Ao compartilhar uma tela inteira no Windows ou no ChromeOS, eles também podem compartilhar o som do sistema. O Firefox e o Safari não oferecem isso às páginas da web, então neles você só pode adicionar o microfone."
+        },
+        {
+          "question": "Por que a opção Tela não aparece no meu celular?",
+          "answer": "Os navegadores do Android não permitem que páginas da web capturem a tela, e a página só oferece os modos que o navegador realmente suporta. Câmera e Microfone continuam funcionando. Para gravar a tela do celular, use o gravador integrado dele e envie o arquivo para a ferramenta de que você precisa."
+        },
+        {
+          "question": "Em que formato fica o arquivo?",
+          "answer": "WebM no Chrome, Edge, Firefox e Safari 18.4 ou mais recente, com vídeo VP8 ou VP9 e som Opus; MP4 com H.264 e AAC nas versões anteriores do Safari. O Darkroom, o cortador, o compressor e os transcritores aceitam os dois. Se você precisa de MP4 a partir de uma gravação WebM, envie para Comprimir ou abra no Darkroom e exporte em MP4."
+        },
+        {
+          "question": "Quanto tempo uma gravação pode durar?",
+          "answer": "Trinta minutos para tela e câmera, sessenta para o microfone. A página mostra o limite antes de começar, faz uma contagem regressiva no último minuto e para sozinha no limite, mantendo tudo o que foi gravado até ali."
+        },
+        {
+          "question": "E se a aba travar no meio da gravação?",
+          "answer": "Cada segundo é salvo no navegador enquanto é gravado. Abra o gravador de novo no mesmo navegador e ele vai oferecer a gravação interrompida, ajustada para tocar e permitir navegação. Escolha Manter para recuperar ou Descartar para esquecer. Ela fica disponível por sete dias."
+        },
+        {
+          "question": "Por que a permissão só é pedida quando clico em Gravar?",
+          "answer": "Para que abrir a página nunca ligue uma câmera ou um microfone. Se você recusar, ou se o sistema bloquear o navegador, a página explica como permitir no navegador que você usa, incluindo o ajuste do macOS Gravação de Tela e Áudio do Sistema."
+        }
+      ],
+      "related": [
+        {
+          "label": "Darkroom",
+          "to": "/tools/content-studio",
+          "description": "Edite a gravação em uma linha do tempo com legendas, títulos e música."
+        },
+        {
+          "label": "Cortar vídeo",
+          "to": "/tools/video-trimmer",
+          "description": "Tire o começo e o fim de uma gravação de tela ou de câmera sem recodificar."
+        },
+        {
+          "label": "Comprimir vídeo",
+          "to": "/tools/compress-video",
+          "description": "Deixe uma gravação longa pequena o bastante para enviar."
+        },
+        {
+          "label": "Transcrever vídeo",
+          "to": "/tools/transcribe-video",
+          "description": "Transforme o que é falado em uma gravação em legendas ou texto."
+        },
+        {
+          "label": "Extrair áudio de vídeo",
+          "to": "/tools/extract-audio-from-video",
+          "description": "Fique só com a narração de uma gravação de tela como arquivo de áudio."
+        }
+      ],
+      "embed": {
+        "title": "Gravar",
+        "description": "Escolha Tela, Câmera ou Microfone, clique em Gravar e permita o que o navegador pedir. Quando parar, reproduza, baixe ou envie para outra ferramenta."
+      },
+      "ogTitle": "Grave sua tela, câmera ou microfone",
+      "ogDescription": "Um gravador que funciona no navegador: tela com microfone e som da aba, webcam ou só voz. O arquivo fica no seu computador até você decidir o que fazer com ele."
     },
   },
 } as const;

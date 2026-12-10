@@ -4,6 +4,7 @@
     "badge": "New",
     "tagline": "Edit, layer and mix video and audio on a multi-track timeline, then export, right in your browser.",
     "backToTools": "Back to tools",
+    "recordingWaiting": "Your recording ({{name}}) is ready. Create a project or open a recent one, and it will be added to that project’s media.",
     "slots": {
       "mediaBin": {
         "title": "Media"
@@ -113,7 +114,11 @@
       "rebuildAll": "Rebuild",
       "rebuildAllTitle": "Rebuild old previews?",
       "rebuildAllBody": "Darkroom re-encodes the preview of {{count}} clip(s) from the original files, a few at a time. You can keep editing; each clip switches to its new preview when it is ready. Your edit and export are not affected.",
-      "rebuildAllConfirm": "Rebuild previews"
+      "rebuildAllConfirm": "Rebuild previews",
+      "record": "Record",
+      "recordScreen": "Record screen",
+      "recordCamera": "Record camera",
+      "recordMicrophone": "Record voiceover (microphone)"
     },
     "preview": {
       "empty": "Add a clip to preview your edit",
@@ -843,7 +848,75 @@
       "manage": "Manage connected apps",
       "statusLinked": "linked",
       "statusNotLinked": "not linked",
-      "historyLabel": "AI app: {{step}}"
+      "historyLabel": "{{app}}: {{step}}",
+      "stoppedShort": "Stopped. AI apps cannot work on this tab.",
+      "apps": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "other": "AI app"
+      },
+      "tools": {
+        "get_project": "Read the project",
+        "get_transcript": "Read the transcript",
+        "propose_plan": "Show a plan",
+        "split": "Split clips",
+        "trim": "Trim clips",
+        "move_clip": "Move clips",
+        "delete_clip": "Delete clips",
+        "cut_range": "Cut a time range",
+        "grade": "Color-grade clips",
+        "apply_look": "Apply a look",
+        "set_transition": "Set transitions",
+        "set_transform": "Position and scale clips",
+        "set_keyframes": "Animate clips",
+        "set_canvas": "Change the frame shape",
+        "add_title": "Add a title",
+        "set_caption_style": "Style the captions",
+        "set_caption_words": "Emphasize caption words",
+        "set_speed": "Change speed",
+        "freeze_frame": "Add a freeze frame",
+        "audio_preset": "Apply an audio preset",
+        "set_volume": "Set the volume",
+        "set_ducking": "Duck music under the voice",
+        "add_marker": "Add markers",
+        "add_clip": "Put media on the timeline",
+        "other": "Edit the project"
+      },
+      "banner": {
+        "region": "AI app activity",
+        "active": "{{app}} is editing this project",
+        "activeUnnamed": "An AI app is editing this project",
+        "reconnecting": "The link to this tab dropped. Reconnecting…",
+        "showActivity": "What it did ({{n}})",
+        "activityLabel": "What the AI app did in this session",
+        "undo": "Undo its last change",
+        "undoNone": "Works while the AI app’s change is the latest step",
+        "stop": "Stop",
+        "stopHint": "End AI app access to this tab now",
+        "stopping": "Stopping…",
+        "stopped": "You pressed Stop. AI apps cannot work on this tab until you let them.",
+        "resume": "Let AI apps work here again",
+        "planDefault": "Proposed plan",
+        "planDismiss": "Hide the plan",
+        "refused": "Refused",
+        "failed": "Not delivered"
+      },
+      "connect": {
+        "button": "Connect an AI app",
+        "beta": "Beta",
+        "title": "Connect an AI app",
+        "body": "Let Claude or ChatGPT work on the project open in Darkroom. It reads the project, makes the edits you ask for, and each edit is one step you can undo. Your original files are not sent.",
+        "addressLabel": "Connector address",
+        "copy": "Copy",
+        "copied": "Copied",
+        "stepCopy": "Copy the connector address.",
+        "stepAdd": "Add it in your AI app:",
+        "stepClaude": "Claude: Customize → Connectors → Add → Add custom connector, then paste the address.",
+        "stepChatgpt": "ChatGPT: Plugins → + → Add custom MCP server, then paste the address.",
+        "stepSignIn": "Sign in with your Media Manipulator account when the app asks, and choose what it may do.",
+        "stepOpen": "Keep the project open in Darkroom and ask the app for an edit.",
+        "limits": "Calls count against a daily allowance shown on the pricing page. A connected app cannot delete a project, start an export, or change your account or billing."
+      }
     }
   },
   "toolPage": {

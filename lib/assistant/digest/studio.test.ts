@@ -10,7 +10,7 @@ import { STUDIO_FIXTURE_ASSETS, studioFixture } from '@/lib/assistant/ops/studio
 import { applyStudioOps } from '@/lib/assistant/ops/applyStudio';
 import { lockedViolation } from '@/lib/studioStore';
 
-import { STUDIO_DIGEST_MAX_CHARS, studioDigest } from './studio';
+import { BIN_FILES_SHOWN, STUDIO_DIGEST_MAX_CHARS, studioDigest } from './studio';
 
 const assets = Object.fromEntries(Object.entries(STUDIO_FIXTURE_ASSETS).map(([id, a]) => [id, { name: a.name, kind: a.mediaKind, durationSeconds: a.durationSeconds }]));
 
@@ -96,5 +96,38 @@ describe('caption words digest (MM122)', () => {
     const stale = studioDigest({ project: { ...project, transcriptFingerprint: 'deadbeef' }, assets, playhead: 0 });
     expect(stale).toContain('pauses: the captions are out of date');
     expect(stale).not.toContain('cut keeps');
+  });
+});
+
+describe('media bin digest (MM210 decision 2)', () => {
+  it('lists each placeable file by id with kind, length and used or not, unused first; LUTs are left out', () => {
+    const d = studioDigest({
+      project: studioFixture(),
+      assets: { ...assets, broll: { name: 'b-roll.mov', kind: 'video', durationSeconds: 8.25 }, lut1: { name: 'film.cube', kind: 'lut' }, up: { name: 'new.mp4', kind: 'video', durationSeconds: 5, ready: false } },
+      playhead: 0,
+    });
+    expect(d).toContain('media bin (7 files, 3 unused; add_clip assetId):');
+    expect(d).toContain('  broll · video "b-roll.mov" · 8.25s · unused');
+    expect(d).toContain('  up · video "new.mp4" · 5s · unused · still processing');
+    expect(d).toContain('  beach · video "beach.mp4" · 20s · used');
+    expect(d).not.toContain('film.cube');
+    expect(d.indexOf('broll ·')).toBeLessThan(d.indexOf('beach ·'));
+  });
+
+  it('says when the bin is empty', () => {
+    expect(studioDigest({ project: studioFixture(), assets: {}, playhead: 0 })).toContain('media bin: empty');
+  });
+
+  it('stays under its size limit with a full bin and a long timeline, and says what it left out', () => {
+    const p = studioFixture();
+    p.tracks[0].clips = Array.from({ length: 600 }, (_, i) => ({ id: `c${i}`, assetId: 'beach', streamIndex: 0, timelineStart: i * 2, sourceIn: 0, sourceOut: 2 }));
+    const full: Record<string, { name: string; kind: 'video' | 'audio' | 'image'; durationSeconds: number }> = {};
+    for (let i = 0; i < 300; i++) full[`asset${i}`] = { name: `${'very long clip name '.repeat(5)}${i}.mp4`, kind: i % 3 === 0 ? 'audio' : 'video', durationSeconds: 30 + i };
+    const d = studioDigest({ project: p, assets: { ...assets, ...full }, playhead: 0 });
+    expect(d.length).toBeLessThanOrEqual(STUDIO_DIGEST_MAX_CHARS);
+    expect(d).toMatch(/media bin \(305 files, 302 unused; add_clip assetId\):/);
+    expect(d.match(/^ {2}asset\d+ · /gm)!.length).toBeLessThanOrEqual(BIN_FILES_SHOWN);
+    expect(d).toMatch(/… \d+ more files not shown/);
+    expect(d).toMatch(/… \d+ more clips not shown$/);
   });
 });

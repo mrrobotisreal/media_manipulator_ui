@@ -149,6 +149,7 @@ export const TOOL_BODY_FIELDS = [
   "useCases",
   "workedExamples",
   "whenNotToUse",
+  "sizePresets",
   "whyMediaManipulator",
   "privacyNote",
   "faq",

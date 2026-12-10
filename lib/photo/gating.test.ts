@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Tier, TierLimits, TiersResponse } from '@/lib/auth/accountApi';
-import { resolvePhotoGate, resolveProjectsGate, upgradePathProp, type PhotoCta } from './gating';
+import { resolveContentGate, resolvePhotoGate, resolveProjectsGate, upgradePathProp, type PhotoCta } from './gating';
 
 // MM101 decision 2. The fixture mirrors the API's /api/tiers after MM95
 // (internal/tiers: projects 0 / 5 / 50 / unlimited, export 12 / 12 / 120 / 120 MP,
@@ -111,5 +111,28 @@ describe('degradation and routing details', () => {
   it('upgradePathProp is the identity on the wire vocabulary', () => {
     const all: PhotoCta[] = ['signup', 'premium', 'pro', 'none'];
     expect(all.map(upgradePathProp)).toEqual(all);
+  });
+});
+
+describe('resolveContentGate (MM221: photoContentLayers from /api/tiers)', () => {
+  // The fixture's numbers are the API defaults (TIER_<T>_PHOTO_CONTENT_LAYERS); the module reads them only.
+  const withContent = (n: [number, number, number, number]): TiersResponse => ({
+    ...TIERS,
+    tiers: TIERS.tiers.map((t, i) => ({ tier: t.tier, limits: { ...t.limits, photoContentLayers: n[i] } })),
+  });
+  const T = withContent([8, 8, 32, 32]);
+  it('allows below the served cap and names the next rung that raises it at the cap', () => {
+    expect(resolveContentGate('free', 7, T)).toEqual({ allowed: true, limit: 8 });
+    expect(resolveContentGate('free', 8, T)).toMatchObject({ allowed: false, reason: 'content', requiredTier: 'premium', cta: 'premium', limit: 8 });
+    // Anonymous: free does not raise 8, so the offer is Premium (signing in alone does not help).
+    expect(resolveContentGate('anonymous', 8, T)).toMatchObject({ allowed: false, requiredTier: 'premium', cta: 'premium' });
+    expect(resolveContentGate('pro', 32, T)).toMatchObject({ allowed: false, requiredTier: null, cta: 'none', limit: 32 });
+  });
+  it('reads whatever the API serves (no literal), and allows when the field or the payload is absent', () => {
+    expect(resolveContentGate('free', 3, withContent([2, 3, 10, -1]))).toMatchObject({ allowed: false, requiredTier: 'premium', limit: 3 });
+    expect(resolveContentGate('pro', 500, withContent([2, 3, 10, -1]))).toEqual({ allowed: true, limit: null });
+    expect(resolveContentGate('free', 99, TIERS)).toEqual({ allowed: true, limit: null });
+    expect(resolveContentGate('free', 99, null)).toEqual({ allowed: true, limit: null });
+    expect(resolveContentGate('operator', 99, T)).toEqual({ allowed: true, limit: null });
   });
 });

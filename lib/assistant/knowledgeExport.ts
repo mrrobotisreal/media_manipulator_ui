@@ -63,7 +63,9 @@ import { EASING_PRESETS, TRACK_PROPERTY_PATTERN, layerSchema as vectorLayerSchem
 import { VECTOR_EXPORT_FORMATS } from '@/lib/vector/exportsApi';
 import { TOOL_IDS, TOOL_SHORTCUTS } from '@/lib/vector/tools/types';
 import { TEMPLATE_KINDS } from '@/lib/vector/templates';
-import { BLEND_MODES, LAYER_PARAMS, geometrySchema, maskComponentSchema, maskSchema, type LayerType } from '@/lib/photo/photoTypes';
+import { BLEND_MODES, CONTENT_BLEND_MODES, LAYER_PARAMS, PHOTO_TEXT_FAMILIES, TEXT_MAX_CHARS, TEXT_MAX_LINES, geometrySchema, maskComponentSchema, maskSchema, textParamsSchema, type LayerType } from '@/lib/photo/photoTypes';
+import { TEXT_POSITIONS } from '@/lib/photo/contentOps';
+import { PHOTO_SCRIPT_PRIORITY } from '@/lib/photo/text/fontManifest.generated';
 import { BUILTIN_PRESETS } from '@/lib/photo/presets';
 import { SHORTCUTS as PHOTO_SHORTCUTS } from '@/lib/photo/shortcuts';
 import { PHOTO_PANEL_IDS, type PhotoPanelId } from '@/lib/photo/panelIds';
@@ -71,6 +73,9 @@ import { optionsSpecForTool } from '@/lib/assistant/toolOptions/registry';
 import { loadToolSidecar } from '@/lib/assistant/toolOptions/sidecars';
 import { optionsFileText } from '@/lib/assistant/toolOptions/export';
 import { RECIPE_SECTIONS, parseRecipe, type Recipe, type RecipeCriterion } from '@/lib/assistant/recipes';
+
+/** Pricing rows that appear only while a public switch is on (`views/pricing.tsx` `feature`). */
+const PRICING_ROWS_BEHIND_A_SWITCH = new Set(['connectorCallsPerDay']);
 
 /** Output directory relative to the UI repo root (the script's default). */
 export const MEDI_KNOWLEDGE_DIR = '../media_manipulator_api/internal/assistant/knowledge';
@@ -123,6 +128,8 @@ function fill(s: string, brand: string = PHOTO_BRAND): string {
     // `{{medi}}` always means the assistant (the pricing rows use it beside `{{brand}}`).
     .replace(/\{\{medi\}\}/g, MEDI_BRAND)
     .replace(/<\/?(strong|em|code|b|i|br|span)[^>]*>/g, '')
+    // MM193: the bare <link> of How it works' policy line (not <linkTutorials> and the like).
+    .replace(/<\/?link>/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -130,8 +137,11 @@ function fill(s: string, brand: string = PHOTO_BRAND): string {
 /** Every string leaf of a copy object, in key order, as paragraphs (keys skipped by `skip`). */
 function flatten(obj: unknown, skip: RegExp = /^$/): string[] {
   const out: string[] = [];
+  // The root (and an array directly under it) walks with key '', which the default
+  // skip /^$/ matched, so every flatten() without its own skip returned nothing
+  // (pages/status.md, home.md's homeContent, voices.md's howTo and makeYourOwn).
   const walk = (v: unknown, key: string) => {
-    if (skip.test(key)) return;
+    if (key !== '' && skip.test(key)) return;
     if (typeof v === 'string') {
       if (/\{\{(?!brand)/.test(v)) return; // UI templates with runtime values
       const t = fill(v);
@@ -292,6 +302,7 @@ function toolDoc(tool: ToolPageContent): string {
     details.push(...bullets(f.processingNotes), '');
   }
   if (tool.advancedDetails?.length) details.push('### Technical details', '', ...bullets(tool.advancedDetails), '');
+  if (tool.sizePresets?.length) details.push('### Size presets', '', ...tool.sizePresets.map((p) => `- ${p.heading} (\`#${p.id}\`): ${p.body}`), '');
   if (tool.whenNotToUse) details.push('### When not to use it', '', tool.whenNotToUse, '');
   details.push('### Use cases', '', ...tool.useCases.map((u) => `- ${u.title}: ${u.description}`), '');
   if (tool.faq.length) details.push('### FAQ', '', ...tool.faq.flatMap((q) => [`Q: ${q.question}`, `A: ${q.answer}`, '']));
@@ -375,7 +386,13 @@ function pageSpecs(): PageSpec[] {
       details: [
         str(p, 'pricing.subtitle'),
         ...(['anonymous', 'free', 'premium', 'pro'] as const).map((t) => `- ${str(p, `pricing.tier.${t}`)}: ${str(p, `pricing.tierBlurb.${t}`)}`),
-        'Rows compared on the page: ' + Object.values((at(p, 'pricing.rows') ?? {}) as Record<string, string>).map((v) => fill(v)).join('; ') + '.',
+        // MM209: the connector's row shows only while MCP_PUBLIC is on, so Medi never lists it.
+        'Rows compared on the page: ' +
+          Object.entries((at(p, 'pricing.rows') ?? {}) as Record<string, string>)
+            .filter(([k]) => !PRICING_ROWS_BEHIND_A_SWITCH.has(k))
+            .map(([, v]) => fill(v))
+            .join('; ') +
+          '.',
         '### FAQ',
         ...Object.entries((at(p, 'pricing.faq') ?? {}) as Record<string, string>).map(([k, v]) => (k.startsWith('q') ? `Q: ${fill(v)}` : `A: ${fill(v)}`)),
         'Premium and Pro are monthly or yearly subscriptions paid with Stripe and can be cancelled any time from Account → Billing.',
@@ -411,7 +428,7 @@ function pageSpecs(): PageSpec[] {
       title: seoTitle('/how-it-works', 'How it works'),
       category: 'about',
       summary: seoDesc('/how-it-works'),
-      details: flatten(at(p, 'howItWorks')),
+      details: howItWorksDetails(p),
       keywords: ['how it works', 'process', 'servers', 'GPU', 'privacy', ...seoKeywords('/how-it-works')],
     },
     {
@@ -549,6 +566,41 @@ function pageSpecs(): PageSpec[] {
     });
   }
   return specs;
+}
+
+/** Matches no key. `flatten`'s default `/^$/` also matches the root's empty key, so it skips everything. */
+const KEEP_ALL = /(?!)/;
+
+/**
+ * How it works, section by section. MM193: the "What happens to your file" table goes in as one line
+ * per tool, so each row's four answers stay together, and `{{brand}}` in the Medi section is Medi.
+ */
+function howItWorksDetails(p: Record<string, unknown>): string[] {
+  const hiw = (at(p, 'howItWorks') ?? {}) as Record<string, unknown>;
+  return Object.entries(hiw).flatMap(([k, v]) => {
+    if (k === 'yourFiles') return yourFilesLines(v as YourFilesCopy);
+    if (k === 'medi') return flatten(JSON.parse(JSON.stringify(v).replace(/\{\{brand\}\}/g, MEDI_BRAND)), KEEP_ALL);
+    return flatten(v, KEEP_ALL);
+  });
+}
+
+interface YourFilesCopy {
+  title: string;
+  intro: string;
+  columns: Record<'uploaded' | 'where' | 'others' | 'deleted', string>;
+  rows: Array<Record<'tool' | 'examples' | 'uploaded' | 'where' | 'others' | 'deleted', string>>;
+  [note: string]: unknown;
+}
+
+function yourFilesLines(y: YourFilesCopy): string[] {
+  const c = y.columns;
+  const rows = y.rows.map(
+    (r) =>
+      `- ${fill(r.tool)} (${fill(r.examples)}). ${fill(c.uploaded)}: ${fill(r.uploaded)} ${fill(c.where)}: ${fill(r.where)} ` +
+      `${fill(c.others)}: ${fill(r.others)} ${fill(c.deleted)}: ${fill(r.deleted)}`,
+  );
+  const notes = Object.fromEntries(Object.entries(y).filter(([k]) => !['title', 'intro', 'caption', 'columns', 'rows'].includes(k)));
+  return [fill(y.title), fill(y.intro), ...rows, ...flatten(notes, KEEP_ALL)];
 }
 
 const MAX_DETAIL_CHARS = 18_000;
@@ -1008,6 +1060,35 @@ function photoDocs(): Array<[string, string]> {
     ], ['crop', 'straighten', 'tilted', 'crooked horizon', 'rotate', 'flip', 'mirror', 'perspective', 'keystone', 'aspect ratio', 'heal', 'remove blemish', 'spot removal', 'remove object', 'blemishes']),
   );
 
+  // MM221: Compose mode and text layers (design APERTURE_CONTENT_LAYERS.md §3.3, §6, §12.4).
+  const composeLabel = (k: string) => str(photo, `compose.${k}`);
+  const paramLabels: Record<string, string> = {};
+  for (const k of Object.keys((at(photo, 'compose.param') as Record<string, unknown>) ?? {})) paramLabels[k] = composeLabel(`param.${k}`);
+  docs.push(
+    editorDoc('photo', 'compose-text', `${PHOTO_BRAND} Compose mode: text layers on a photo`, `Compose mode adds text on top of the photo as text layers, in the same layer stack as the adjustments. Switch with the ${composeLabel('mode.develop')} / ${composeLabel('mode.compose')} control at the top of the editor (or open /photo/<id>?mode=compose).`, [
+      `Tools in Compose mode: ${composeLabel('tool.move')} (select, drag, resize with the eight handles, rotate with the round handle, which snaps to 15° with Shift; arrow keys nudge) and ${composeLabel('tool.text')}. The ${composeLabel('addText')} button in the Text panel adds a layer in the middle.`,
+      'Units: the layer\'s box (centre x/y, width w, height h) is in fractions of the photo (0..1); font size, outline, shadow and padding are fractions of the photo height (size 0.05 = 5 % of the height), so a watermark lands in the same place on a portrait and a landscape photo, and batch and presets keep it.',
+      `Text is up to ${TEXT_MAX_CHARS} characters and ${TEXT_MAX_LINES} lines; it wraps inside the box unless wrap is none. The editor lays the text out once in the browser (right-to-left, Arabic, Hebrew, Devanagari, Chinese and Korean included) and stores the letter shapes in the project, so the export matches the preview.`,
+      `### Text layer settings`,
+      ...describeSchema(unwrap(textParamsSchema as unknown as ZodLike).inner, paramLabels).map((l) => (l.startsWith('- `weight`') ? `${l}: 400 or 700 (bold)` : l)),
+      `Fonts (exact names; bold only where the font has a bold file): ${PHOTO_TEXT_FAMILIES.map((f) => `${f.family}${f.bold ? '' : ' (no bold)'}`).join(', ')}. Characters a font lacks are drawn from the fallback for their script (${PHOTO_SCRIPT_PRIORITY.map((x) => `${x.script} ${x.family}`).join(', ')}). No italic.`,
+      `A text layer also has opacity 0–1, blend ${CONTENT_BLEND_MODES.join(', ')}, enabled, an optional name, an optional mask (the same masks as adjustment layers, fading the text) and lock (locked text cannot be picked on the photo).`,
+      'Stack order matters: an adjustment layer above a text layer grades the text too; one below it does not touch the text. In the Layers panel, text layers show a T icon; the other mode\'s layers are dimmed but stay in the list.',
+      'Plans: the number of text layers per photo depends on the plan (the Text panel shows how many are used of how many are allowed); at the limit the editor offers the upgrade. Never quote a number: the plan page has it.',
+      `Batch: ${composeLabel('batchNote')}`,
+      '### Medi ops for text',
+      `- \`add_text\`: text (required), family, bold, size (0.005–0.5 of the height, default 0.06), fill (#RRGGBB), position (${TEXT_POSITIONS.join(', ')}; default center; corner and side positions sit 4 % in from the edges and align the text to that edge), outline, shadow, background (true adds the default style), name.`,
+      '- `update_content`: layerId of a text layer from the digest plus any of text, family, bold, size, fill, position, rotate (-180..180), outline, shadow, background, opacity, blend, enabled, name. Use update_layer only for adjustment layers.',
+      'The editor switches to Compose mode and lays out the text after the ops apply. Medi never sends letter shapes.',
+      '### When to send the user elsewhere',
+      `- Animated text, a title that moves, words that pop, a video or GIF result: Darkroom (titles and animated captions); ${PHOTO_BRAND} has no timeline.`,
+      `- A logo, an icon, a diagram, any result that must stay vector (SVG), or text on a path: ${MOTION_BRAND}; ${PHOTO_BRAND} exports pixels.`,
+      `- A layout of many pictures (a collage, a poster with many elements), or editing a Photoshop file's text and saving it back as a PSD: nothing on the site does this; say so plainly.`,
+      `- One to a few lines of text on a developed photo, a caption, a date, a watermark, a title for a thumbnail, as a still picture: ${PHOTO_BRAND} Compose mode.`,
+      `The phone app cannot edit projects with text layers yet; it asks the user to open them on the web.`,
+    ], ['text', 'add text', 'text on photo', 'caption', 'title', 'watermark', 'date stamp', 'quote', 'meme', 'thumbnail text', 'font', 'fonts', 'outline', 'stroke', 'drop shadow', 'text background', 'compose', 'compose mode', 'move text', 'rotate text', 'arabic', 'hebrew', 'chinese', 'korean', 'hindi', 'animated text', 'logo', 'svg', 'collage', 'psd text']),
+  );
+
   const presetName = (id: string) => str(photo, `presets.name.${id}`) || id;
   const layerSummary = (layers: Record<string, unknown>[]) =>
     layers.map((l) => `${l.type}${l.params ? ` ${JSON.stringify(l.params).replace(/"ranges":\[[^\]]*\]/, '"ranges":[…]').slice(0, 140)}` : ''}`).join('; ');
@@ -1023,6 +1104,7 @@ function photoDocs(): Array<[string, string]> {
   docs.push(
     editorDoc('photo', 'editor-basics', `${PHOTO_BRAND} editor basics: panels, layers, undo, export, shortcuts`, `How ${PHOTO_BRAND} is organised: panels, the layer stack, history and export.`, [
       `Panels: ${PHOTO_PANEL_IDS.map((p) => `${p} (${panelName(p)})`).join(', ')}, plus Layers and History.`,
+      `Two modes: ${str(photo, 'compose.mode.develop')} (the adjustment panels above) and ${str(photo, 'compose.mode.compose')} (text layers; panels ${panelName('text')} and Layers). Both edit the one layer stack.`,
       `Blend modes for a layer: ${BLEND_MODES.join(', ')}. Layers can be reordered, hidden, duplicated, renamed and faded with opacity.`,
       'Every change is one undo step (Mod+Z / Shift+Mod+Z). Hold \\ to see the original. Exports are rendered from the original at full resolution on the server (JPG, PNG, WebP, AVIF, TIFF) and count as one everyday job; the preview is drawn in the browser with WebGL2.',
       // MM220: the open screen's Photoshop line, word for word, plus who can use it.

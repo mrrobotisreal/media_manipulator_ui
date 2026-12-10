@@ -27,8 +27,10 @@ import type { PhotoPanelId } from '@/lib/photo/panelIds';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { PHOTO_TOOL_PAGES } from '@/content/photo/index';
 import { MEDI_PAGE, MEDI_PAGES_REVIEWED } from '@/content/medi/page';
+import { RECORDER_PAGE } from '@/content/recorder/page';
 
 import { RETENTION_PROMISE } from '@/content/retentionPromise';
+import { presetMegabytes, type VideoPresetId } from '@/lib/compressPresets';
 import { privacyNoteFor } from '@/content/toolPrivacy';
 import { CATALOG_TOOL_PAGES, VOICE_TOOL_PAGES } from '@/content/toolPagesCatalog';
 import { aliasTargetOf } from '@/content/toolAliases';
@@ -51,6 +53,17 @@ export interface ToolFlowStepData {
 }
 
 /** MM84: a worked example with real numbers taken from the API's behaviour. */
+/**
+ * MM185: one section of a compressor page per size preset (`#discord`, `#whatsapp`, `#email`).
+ * `id` is the anchor and the panel chip it selects; the heading and body name the size from
+ * lib/compressPresets.ts, so the number on the page and on the chip cannot drift apart.
+ */
+export interface ToolSizePresetSection {
+  id: VideoPresetId;
+  heading: string;
+  body: string;
+}
+
 export interface ToolWorkedExample {
   /** Short heading, e.g. "A 48 MB phone clip at Balanced". */
   title: string;
@@ -99,6 +112,11 @@ export type EmbedPreset =
        * the stem choice: 'auto' (same as the input, MM81), 'mp3', 'flac' or 'wav'.
        */
       format?: string;
+      /**
+       * MM201: the vocal remover's three modes (remove, isolate, split into stems) instead of a
+       * fixed operation. `aiOperation` is the mode it opens in; a `?o=` link may pick another.
+       */
+      vocalModes?: true;
     }
   | {
       kind: 'video';
@@ -240,6 +258,8 @@ export interface ToolPageContent {
   workedExamples?: ToolWorkedExample[];
   /** MM84 copy bar: one "When not to use this" paragraph. */
   whenNotToUse?: string;
+  /** MM185: the size-preset sections (compress-video), each with its own heading and anchor. */
+  sizePresets?: ToolSizePresetSection[];
   /**
    * MM84: this slug is a thin alias of another page with the same intent
    * (content/toolAliases.ts). The alias keeps its URL, H1, intro and panel,
@@ -856,12 +876,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     name: 'Compress Video',
     h1: 'Compress Video Online Without Ruining Quality',
     tagline:
-      'Shrink MP4, WebM, MOV, MKV, and AVI files for the web, email, social, and cloud uploads.',
+      'Shrink MP4, WebM, MOV, MKV, and AVI files by quality, or to a size you set in MB for Discord, WhatsApp, email and the web.',
     metaTitle: 'Compress Video Online: Reduce Video Size | Media Manipulator',
-    metaDescription: 'Free online video compressor. Reduce MP4, WebM, MOV, MKV and AVI file size while keeping good quality. Choose a compression level, then download.',
+    metaDescription: 'Free online video compressor. Reduce MP4, WebM, MOV, MKV and AVI file size by quality, or to a target size in MB for Discord, WhatsApp or email.',
     ogTitle: 'Compress Video Online: Reduce Video Size',
     ogDescription:
-      'Shrink MP4, WebM, MOV, and AVI video files for the web without losing watchable quality.',
+      'Shrink MP4, WebM, MOV, and AVI video files by quality, or to a size in MB that fits Discord, WhatsApp or an email.',
     category: 'video',
     embed: {
       defaultMediaKind: 'video',
@@ -869,22 +889,23 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       preset: { kind: 'video', panel: 'video_compressor' },
       title: 'Compress a video',
       description:
-        'Upload a video and pick a smaller quality preset or lower bitrate. Keep the same codec for the fastest result, or switch to WebM/H.265 for smaller files on modern devices. Keeping the same resolution gives the most natural-looking result.',
+        'Upload a video, then compress it by quality (a level) or to a target size in MB, typed or set by the Discord, WhatsApp or Email chip. Keep H.264 for the widest playback, or switch to WebM/H.265 for smaller files on modern devices.',
     },
     intro:
-      'A video file is large because of its bitrate: how many bits the encoder spent per second of footage. Phones and screen recorders spend generously, which is why a short 1080p clip can run to tens or hundreds of megabytes. This page opens a three-control compressor instead of the full converter: a compression level, an output container, and an optional resolution and codec. On our server the job is one FFmpeg command that re-encodes the picture at a constant-quality setting (CRF) chosen by the level, re-encodes the audio to AAC or Opus, and writes the result with the index at the front of the file so it starts playing before it has fully downloaded.',
+      'A video file is large because of its bitrate: how many bits the encoder spent per second of footage. Phones and screen recorders spend generously, which is why a short 1080p clip can run to tens or hundreds of megabytes. This page opens a compact compressor instead of the full converter, with two ways to ask. By quality, you pick a compression level and FFmpeg re-encodes the picture at a constant-quality setting (CRF), so the size follows the content. By target size, you type the most the file may weigh, or pick the Discord, WhatsApp or Email chip, and FFmpeg encodes in two passes at a bitrate planned from the length of the video so the result lands at or under that number. Either way the audio is re-encoded to AAC or Opus and an MP4 is written with its index at the front, so it starts playing before it has fully downloaded.',
     whatItDoes: [
       'Re-encodes the video at a fixed quality level rather than a fixed bitrate: Smallest file is CRF 31, Balanced is CRF 26 and High quality is CRF 22.',
       'Outputs MP4 (H.264 by default, or H.265/HEVC when you pick it) or WebM (VP9 with Opus audio).',
       'Optionally scales the picture down to 1080p, 720p or 480p in the same pass while keeping the aspect ratio.',
       'Optionally drops the audio track entirely for the smallest possible file.',
+      'Compresses to a target size instead: type a size in MB or pick a preset, and a two-pass encode lands at or under it, stepping the resolution down to 1080p, 720p or 480p when the size is too small for the original. The result is never larger than the target.',
       'Accepts MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG and MPG uploads; the full converter page handles ProRes and other editing formats.',
     ],
     flowSteps: [
       { title: 'Upload the video', description: 'The browser puts the file straight into our storage bucket, then asks the API to start the job.' },
-      { title: 'Choose a level', description: 'Balanced is preselected. Smallest file trades visible detail for size; High quality keeps more of it.' },
+      { title: 'Choose quality or a target size', description: 'Balanced is preselected. For a hard limit, switch to Target size and type the MB or pick Discord, WhatsApp or Email.' },
       { title: 'Optionally change format, resolution or codec', description: 'MP4 with H.264 plays everywhere; H.265 and WebM are smaller on devices that decode them.' },
-      { title: 'FFmpeg re-encodes', description: 'libx264, libx265 or libvpx-vp9 with the CRF for your level, plus AAC or Opus audio and faststart for MP4.' },
+      { title: 'FFmpeg re-encodes', description: 'libx264, libx265 or libvpx-vp9 at the CRF for your level, or in two passes at a planned bitrate for a target, plus AAC or Opus audio.' },
       { title: 'Download the smaller file', description: 'The result stays in the job folder until its retention window ends.' },
     ],
     advancedDetails: [
@@ -894,6 +915,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'A resolution choice becomes scale=-1:1080, scale=-1:720 or scale=-1:480: height fixed, width computed from the source aspect ratio. The height is applied as given, so picking 1080p for a 720p source upscales it and makes the file larger, not smaller; pick a height at or below the source.',
       'Remove the audio track adds -an. Otherwise the audio is re-encoded by the FFmpeg native AAC encoder at its default bitrate (no -b:a is passed; for stereo that is typically about 128 kbps), which is a small fraction of the file at any level.',
       'Compression is CRF-driven, so the output size follows the content: static slides compress far harder than confetti or water. The server validates CRF to 0 to 51 and the compression level to one of the three names before any encoding starts.',
+      'A target size is a two-pass encode. Pass 1 analyses the video with the audio off and writes a stats file; pass 2 encodes at the planned average bitrate (-b:v with -pass 2 for libx264 and libvpx-vp9, x265-params pass=2 for libx265). The budget is the target less 4% for rate-control drift and the container overhead, minus the audio, which steps down from 128 to 32 kbps as the target shrinks. A target size cannot be combined with a CRF or a bitrate.',
+      'The planner works out how many bits each pixel of each frame would get and steps the short side down to 1080, 720 or 480 when that is too few (0.05 bits per pixel for H.264, 0.035 for H.265 and VP9); it never scales up. If the encoded file is still over the target it runs once more at a bitrate scaled by the overshoot; if that is over too, the file is deleted and the job fails, and the failed job gives its daily operation back.',
+      'Before any encoding the server probes the upload. When the target is below what the video\'s length allows (at least 100 kbps of picture plus the smallest audio and the container overhead), the request is refused at once with the smallest size that would work, so you can raise the target or trim the video.',
       'The upload is also queued for the automated content analysis that every standard conversion receives: frames are sampled and described by a local vision model, and audio is transcribed on our own hardware. The analysis result is stored with the job, not shared.',
     ],
     whyItMatters: [
@@ -902,13 +926,14 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Storage and bandwidth bills scale with bytes, so keeping compressed copies of originals you rarely open adds up quickly.',
     ],
     useCases: [
-      { title: 'Email and chat', description: 'Get a 1 minute phone recording under a 25 MB or 100 MB limit without a separate sharing link.' },
+      { title: 'Email and chat', description: 'Get a 1 minute phone recording under a 20, 25 or 64 MB limit with the matching chip, without a separate sharing link.' },
       { title: 'Website hero and background loops', description: 'Encode a WebM or H.264 MP4 that a page can autoplay without a long buffer.' },
       { title: 'Course and meeting recordings', description: 'Shrink screen recordings whose static slides compress extremely well at any CRF.' },
       { title: 'Archive copies', description: 'Keep a 720p Balanced copy of long originals and move the master to cold storage.' },
     ],
     whyMediaManipulator: [
       'The CRF behind each level is written on this page, so you can predict what Smallest file will do to detailed footage before you wait for it.',
+      'A target size is a promise, not an estimate: the result is never larger than the number you set, and a size the video cannot reach is refused before you wait, with the smallest one that works.',
       'H.265 in MP4 gets the hvc1 tag Apple players require, which many online compressors forget.',
       'Encoding runs on our own servers with FFmpeg; nothing is handed to an outside processing service, and no watermark is added.',
       `A compression counts as one operation of your daily allowance: 5 a day without an account by default, 30 with a free account. ${RETENTION_PROMISE}.`,
@@ -929,27 +954,32 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'How much smaller will the file be?',
         answer:
-          'It depends on the source bitrate and the content. A phone clip at 12 Mbps has a lot of headroom and shrinks dramatically at CRF 26; a file that was already encoded at a modest bitrate shrinks little, because CRF spends what the picture needs. Dropping to 720p and removing audio always help.',
+          'It depends on the source bitrate and the content. A phone clip at 12 Mbps has a lot of headroom and shrinks dramatically at CRF 26; a file that was already encoded at a modest bitrate shrinks little, because CRF spends what the picture needs. Dropping to 720p and removing audio always help. If you need a particular number, use Target size instead and the result will be at or under it.',
       },
       {
-        question: 'Does the compressor add a watermark or change the frame rate?',
+        question: 'How do I compress a video for Discord?',
         answer:
-          'No. The frame rate, duration and aspect ratio are preserved, and nothing is drawn on the picture. Only the codec, the CRF, the optional height and the optional audio removal change.',
+          `Switch the compressor to Target size and pick the Discord chip, which aims at ${presetMegabytes('discord')} MB, just under Discord's default upload limit for everyone. The server encodes in two passes so the file lands at or under that size, keeps the frame rate, and steps the resolution down only when the clip is too long for the size at its original resolution.`,
+      },
+      {
+        question: 'What is the largest video I can send on WhatsApp?',
+        answer:
+          `WhatsApp's help centre says 64 MB at 480p on a slower connection and 100 MB at 720p on a faster one. The WhatsApp chip uses ${presetMegabytes('whatsapp')} MB, so the video goes through on either. Sending a file that already fits means WhatsApp has less reason to shrink it again on the way.`,
+      },
+      {
+        question: 'How do I make a video small enough to email?',
+        answer:
+          `Pick the Email chip (${presetMegabytes('email')} MB, Gmail's attachment limit for personal accounts) or type your provider's limit in MB. A file over the limit would be sent as a cloud link instead of an attachment; a two minute 1080p phone video fits at ${presetMegabytes('email')} MB once it is brought down to 720p.`,
+      },
+      {
+        question: 'Why does it say the smallest possible is about N MB?',
+        answer:
+          'Every second of video needs a minimum number of bits to show anything watchable, so a long video cannot fit a tiny target. The server checks this before encoding and tells you the smallest size that would work. Raise the target to it, or trim the video first: half the length needs about half the size.',
       },
       {
         question: 'Is compressing a video free, and what are the limits?',
         answer:
           'By default a guest gets 5 operations a day with files up to 200 MB and 5 minutes of video, output up to 1080p; a free account raises that to 30 a day, 1 GB and 20 minutes. A compression that fails is refunded. The current numbers are on the pricing page.',
-      },
-      {
-        question: 'Why is the output not smaller than the original?',
-        answer:
-          'The source was probably already compressed efficiently, or it is at a low bitrate for its resolution. CRF cannot go below what the picture requires without a lower level. Try Smallest file, or drop the resolution, or switch to H.265.',
-      },
-      {
-        question: 'Can I compress a video with no audio or keep the original audio untouched?',
-        answer:
-          'A silent source stays silent. Audio in a kept track is always re-encoded to AAC (MP4) or Opus (WebM) by this page; the full video converter is where you set an explicit audio bitrate.',
       },
     ],
     related: [
@@ -972,6 +1002,23 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
           'Input: a 60 second 3840 x 2160 MP4 of 160 MB, about 21 Mbps, within the 200 MB guest cap. Settings: Smallest file, MP4, codec H.265, resolution 720p, audio removed. FFmpeg applies scale=-1:720, which produces 1280 x 720: 0.92 megapixels per frame against 8.3 for the source, roughly a ninth of the pixels before the codec does anything. Then libx265 runs at CRF 31 with -tag:v hvc1 and -an drops the audio. The combination of nine times fewer pixels, a more efficient codec and a high CRF is where the largest reductions come from, so expect a result measured in a few megabytes rather than tens. Time is dominated by decoding 4K frames and by libx265, which is noticeably slower than libx264 at the same preset, so this job takes longer than the 1080p example even though the output is smaller.',
       },
     ],
+    sizePresets: [
+      {
+        id: 'discord',
+        heading: `Compress a video for Discord (${presetMegabytes('discord')} MB)`,
+        body: `Discord's own developer reference puts the default upload limit at 20 MiB for every user, so the Discord chip aims at ${presetMegabytes('discord')} MB, a little under it. A one minute 1080p clip at that size comes out at 720p with about 2.4 Mbps of picture, which reads cleanly in a chat window. If your account or server allows more, type that number instead.`,
+      },
+      {
+        id: 'whatsapp',
+        heading: `Compress a video for WhatsApp (${presetMegabytes('whatsapp')} MB)`,
+        body: `WhatsApp's help centre gives 64 MB as the default video limit on a slower connection and 100 MB on a faster one, so the WhatsApp chip uses ${presetMegabytes('whatsapp')} MB, the limit every sender meets. A three minute 1080p clip fits at 720p, and a file that already fits gives WhatsApp less reason to shrink it again on the way.`,
+      },
+      {
+        id: 'email',
+        heading: `Compress a video for email (${presetMegabytes('email')} MB)`,
+        body: `Gmail allows ${presetMegabytes('email')} MB of attachments on a personal account and turns anything larger into a Google Drive link. Other mail services set their own caps; type theirs if it is lower. The Email chip aims at ${presetMegabytes('email')} MB, which holds about two minutes of 1080p phone video at 720p. If the message has other attachments, type a smaller size to leave room for them.`,
+      },
+    ],
     whenNotToUse:
       'Do not compress a file you still intend to edit or colour grade; every re-encode loses detail, and an editor wants the original or a ProRes intermediate from the full converter instead. Do not use it to make a clip play on a particular device if the problem is the container rather than the size; the video converter changes formats without lowering quality. If your only goal is to cut a section out, the trimmer copies the streams without re-encoding and is both faster and lossless. And if the file is large because it is long, compression helps less than you hope; a 20 minute recording at CRF 26 is still a 20 minute recording.',
     primaryKeyword: 'compress video online',
@@ -981,6 +1028,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'video compressor',
       'compress video for email',
       'compress video without quality loss',
+      'compress video to 25mb',
+      'compress video for discord',
+      'compress video for whatsapp',
     ],
   },
   {
@@ -1406,7 +1456,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'The exact extraction command is ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, so a stereo 48 kHz track is folded to mono and resampled before Whisper sees it. That intermediate costs 32 KB per second (about 1.9 MB per minute) of disk while the job runs and is removed afterwards.',
       'whisper-ctranslate2 is launched with --model medium --device cuda --compute_type float16 --vad_filter True and --output_format json; the API parses that JSON and renders your chosen format itself. The model is a server setting (WHISPER_CT2_MODEL), so medium is the default, not a promise.',
       'VTT output starts with the WEBVTT header and numbers each cue; timestamps are HH:MM:SS.mmm. SRT is the same cue list with comma millisecond separators. A segment whose end equals its start is given half a second so players still display it.',
-      'JSON output contains language, hasAudio, hasSpeech, transcript, durationSeconds and a segments array of {id, start, end, text} with times rounded to the millisecond. There are no per-word timings and no confidence scores in this output.',
+      'JSON output contains language, hasAudio, hasSpeech, transcript, durationSeconds and a segments array of {id, start, end, text} with times rounded to the millisecond. Tick Word timings (JSON) and each segment also gets a words array of {word, start, end, probability}; with speaker labels, each segment and each word also names its speaker. A segment has no confidence score of its own.',
       'Only one Whisper process runs at a time by default (WHISPER_GPU_CONCURRENCY=1), and the GPU scheduler checks free VRAM before starting; the medium model in float16 needs about 3.5 GB plus a 512 MB margin. If the card is busy your job waits in the queue rather than failing.',
       'With the VAD filter on, a file that is all music or very faint speech can come back with "Audio was detected but no recognizable speech was found." That message is written into the transcript file so the download is never empty.',
     ],
@@ -1437,7 +1487,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Does the JSON transcript include confidence scores or word timings?',
         answer:
-          'No. Each segment has an id, a start and end time in seconds (rounded to the millisecond) and its text. The file also records the detected language, the duration and whether speech was found, but there are no per-word timings and no probabilities.',
+          'Word timings, yes: choose JSON and tick Word timings (JSON), and each segment lists its words, each with a start and end time in seconds and the probability the model gave that word. Without it, each segment has an id, a start and end time (rounded to the millisecond) and its text. The file also records the detected language, the duration and whether speech was found; a segment has no confidence score of its own.',
+      },
+      {
+        question: 'Can I get speaker labels?',
+        answer:
+          'When the form shows Label speakers, tick it and every line is named Speaker 1, Speaker 2 and so on, in the order the voices first speak: a voice tag on each VTT cue, the name at each change of speaker in SRT and TXT, and a speaker field on each JSON segment. You can set the number of speakers from 2 to 8 or leave it on automatic. The names stay in English in the file, and putting real names in their place is up to you. If you do not see the option, it is not switched on yet.',
       },
       {
         question: 'How long a file can I transcribe?',
@@ -1483,7 +1538,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       },
     ],
     whenNotToUse:
-      'Do not use this when you need per-word timings, speaker labels, or confidence scores: the output has none of those, only segment-level timestamps. It is also the wrong tool for a file whose audio is music with no speech, since the voice-activity filter will skip it and you will get a short message instead of lyrics. If you only need to listen to the file, or you want captions translated into another language, you are after a different step. And if the recording is longer than your plan allows (5 minutes as a guest, 20 minutes on a free account by default), trim it first or sign in.',
+      'Do not use this when you need people\'s real names on the lines: speaker labels, where the form offers them, say Speaker 1, Speaker 2 and so on, and naming them is up to you. It is also the wrong tool for a file whose audio is music with no speech, since the voice-activity filter will skip it and you will get a short message instead of lyrics. If you only need to listen to the file, or you want captions translated into another language, you are after a different step. And if the recording is longer than your plan allows (5 minutes as a guest, 20 minutes on a free account by default), trim it first or sign in.',
     primaryKeyword: 'transcribe video online',
     secondaryKeywords: [
       'video to text',
@@ -2533,12 +2588,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     name: 'Compress Image',
     h1: 'Compress Image Online Free',
     tagline:
-      'Shrink JPG, PNG, and WebP file sizes for faster websites, smaller uploads, and easier sharing.',
-    metaTitle: 'Compress Image Online Free | Media Manipulator',
-    metaDescription: 'Free online image compressor. Shrink JPG, PNG and WebP file sizes while keeping good quality. No signup.',
-    ogTitle: 'Compress Image Online Free',
+      'Shrink JPG, PNG, and WebP file sizes by quality, or to a size you set in KB, for faster websites and upload forms with a limit.',
+    metaTitle: 'Compress Image Online to Any Size in KB | Media Manipulator',
+    metaDescription: 'Free online image compressor. Shrink JPG, PNG and WebP files by quality, or to a target size such as 100 KB for a JPG or WebP. No signup.',
+    ogTitle: 'Compress Image Online to Any Size in KB',
     ogDescription:
-      'Shrink JPG, PNG, and WebP file sizes while keeping good quality. Free, fast, no signup.',
+      'Shrink JPG, PNG, and WebP file sizes while keeping good quality, or to a size such as 50, 100 or 200 KB. Free, fast, no signup.',
     category: 'image',
     embed: {
       defaultMediaKind: 'image',
@@ -2546,12 +2601,13 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       defaultQuality: 80,
       title: 'Compress an image',
       description:
-        'Upload an image and lower the quality slider to shrink the file. The output format stays the same by default, or switch to WebP for the smallest size. A quality around 75–85 is a good balance.',
+        'Upload an image and lower the quality number to shrink the file, or type a target size in KB (or pick 50 KB, 100 KB, 200 KB or 1 MB) for a JPG or WebP. Switch to WebP for the smallest size; a quality around 75–85 is a good balance.',
     },
     intro:
-      'Compressing an image means re-encoding it so the same picture takes fewer bytes. This page opens the image converter with the quality field already set to 80 and the output format matched to your upload, so a JPG stays a JPG and a WebP stays a WebP. On our server the job is one ImageMagick command: the file is auto-oriented from its EXIF rotation flag, then written out with -quality 80, or whatever number between 1 and 100 you type. For JPG and WebP that number is what decides the file size. For PNG it is ignored, because PNG is lossless, so the real lever for a PNG photo is switching the output to JPG or WebP.',
+      'Compressing an image means re-encoding it so the same picture takes fewer bytes. This page opens the image converter with the quality field already set to 80 and the output format matched to your upload, so a JPG stays a JPG and a WebP stays a WebP. On our server the job is one ImageMagick command: the file is auto-oriented from its EXIF rotation flag, then written out with -quality 80, or whatever number between 1 and 100 you type. For JPG and WebP that number is what decides the file size. For PNG it is ignored, because PNG is lossless, so the real lever for a PNG photo is switching the output to JPG or WebP. When a form or a portal gives you a hard limit, type it in the target size field instead: for a JPG or WebP the server tries qualities until the file fits, and shrinks the pixel dimensions only if the lowest quality is still too big.',
     whatItDoes: [
       'Re-encodes JPG and WebP output at the quality you choose; the form starts at 80.',
+      'Compresses a JPG or WebP to a target size in KB instead: the server searches the quality from 92 down to 20, then steps the dimensions down if needed, in at most seven encodes, and never returns a file over the target.',
       'Keeps the input format unless you change it; moving a PNG photo to WebP or JPG is where the large savings for PNG come from.',
       'Can shrink the pixel dimensions in the same pass: a width or height typed into the resize fields is applied before the quality setting, so the two savings compound.',
       'Copies the original EXIF, IPTC and XMP tags back onto the compressed file unless you set the metadata mode to strip.',
@@ -2559,7 +2615,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     ],
     flowSteps: [
       { title: 'Upload a JPG, PNG or WebP', description: 'Anything up to your plan per-file cap, which is 200 MB for guests by default.' },
-      { title: 'Pick a quality number', description: '80 is preset. 60 to 75 shrinks harder; 90 and above keeps nearly everything.' },
+      { title: 'Pick a quality number or a size', description: '80 is preset. 60 to 75 shrinks harder; or type a size in KB, or pick 50 KB, 100 KB, 200 KB or 1 MB.' },
       { title: 'ImageMagick re-encodes', description: 'convert input -auto-orient -quality N output, followed by an exiftool pass that copies the tags across.' },
       { title: 'Download the smaller file', description: 'The output is served from the job folder until its retention window ends.' },
     ],
@@ -2569,6 +2625,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'PNG output never receives a -quality argument, so lowering the number on a PNG-to-PNG job changes nothing. The converter does not run pngquant or any palette reduction; to make a PNG smaller you change its format.',
       'In the default metadata mode the server runs exiftool -TagsFromFile <original> -all:all -unsafe on the result, so camera, lens, date and GPS tags survive compression. Choosing strip runs exiftool -all= on the output instead.',
       'A resize, if you set one, happens before quality is applied. A width alone keeps the aspect ratio; width plus height forces that exact box even when the ratio differs.',
+      'A target size runs the same command several times at different settings: first quality 92, then quality 20; if 20 fits, a binary search between them finds the highest quality that fits, and if it does not, the dimensions are scaled down with -resize at quality 20 until a size fits. At most seven encodes are made, and the best one under the target (the largest dimensions, then the highest quality) is kept.',
+      'Target sizes are decimal: 100 KB is 100,000 bytes, which is also under the limit of a form that means 102,400. Only JPG and WebP take a target; PNG output is refused with a note to pick JPG or WebP, because a lossless PNG has no quality to trade.',
       'Filters, a tint and a text overlay are available in the same form: a filter is applied right after the resize, and the tint and text overlay are added last, after the quality setting.',
     ],
     whyItMatters: [
@@ -2579,11 +2637,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     useCases: [
       { title: 'Blog and product photos', description: 'Bring a 4 to 6 MB camera JPEG well under 1 MB before publishing.' },
       { title: 'Email attachments', description: 'Get a set of photos under a 20 or 25 MB mailbox limit.' },
-      { title: 'Application portals', description: 'Meet a 2 MB headshot or document-photo limit without visible loss.' },
+      { title: 'Application portals', description: 'Meet a 50 KB, 100 KB or 2 MB headshot or document-photo limit by typing it as the target size.' },
       { title: 'Working copies', description: 'Keep smaller copies for day-to-day use while the originals stay in your archive.' },
     ],
     whyMediaManipulator: [
       'The command that runs is written on this page, including the fact that PNG ignores the quality number, so you are not left guessing why a file did not shrink.',
+      'A target size in KB is a ceiling, not a guess: the server keeps only a result at or under it, and stops a file that is already small enough before it is uploaded.',
       'Quality, resize, format and metadata controls live in one form and one upload, and no watermark is added.',
       `Nothing to install and no account needed for the standard tool. ${RETENTION_PROMISE}.`,
     ],
@@ -2622,9 +2681,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
           'Not unless you type a width or a height. With both fields empty the pixel dimensions are unchanged and only the encoding changes.',
       },
       {
-        question: 'Can I compress several images in one go?',
+        question: 'How do I compress an image to 100 KB or 50 KB?',
         answer:
-          'Each upload is one job with one output file. Run the tool once per image; every job counts as one operation against the daily allowance.',
+          'Type the size in the target size field, or pick the 50 KB, 100 KB, 200 KB or 1 MB chip, and keep the output as JPG or WebP. The server tries qualities first and then smaller dimensions, at most seven tries, and returns the best image at or under the size. A file that is already under it is stopped before upload. Each image is one job.',
       },
       {
         question: 'Is WebP always smaller than JPG at the same quality?',
@@ -2660,6 +2719,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'shrink image',
       'compress JPG',
       'compress photo online free',
+      'compress image to 100kb',
+      'compress image to 50kb',
+      'compress jpeg to 200kb',
     ],
   },
   {
@@ -5333,25 +5395,26 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     embed: {
       defaultMediaKind: 'audio',
       defaultTask: 'audio_converter',
-      preset: { kind: 'audio', aiOperation: 'remove_vocals', hideOperationSelect: true, format: 'auto' },
+      preset: { kind: 'audio', aiOperation: 'remove_vocals', hideOperationSelect: true, format: 'auto', vocalModes: true },
       title: 'Remove vocals from a song',
       description:
-        'Upload a song. Remove Vocals is already selected, and the instrumental comes back in the same format as your file (MP3 stays MP3); pick FLAC or WAV under Output format for lossless. Press convert.',
+        'Upload a song and choose what to keep: Remove vocals (the instrumental), Isolate vocals (the singing) or Split into stems (every part in one ZIP). Results come back in the same format as your file (MP3 stays MP3); pick FLAC or WAV under Output format for lossless. Press convert.',
     },
     intro:
-      'Karaoke nights, singing practice and cover recordings all need the band without the singer. This page runs the song through Demucs (the htdemucs model) on our GPU in two-stem mode, which splits the mix into "vocals" and "everything else", and returns the everything-else stem. The instrumental comes back in the same format as your file by default, so a 320 kbps MP3 stays a 320 kbps MP3 instead of swelling into a WAV; FLAC and WAV are there when you want a lossless file for editing.',
+      'Karaoke nights, singing practice and cover recordings all need the band without the singer. This page runs the song through Demucs (the htdemucs model) on our GPU in two-stem mode, which splits the mix into "vocals" and "everything else", and returns the everything-else stem. The instrumental comes back in the same format as your file by default, so a 320 kbps MP3 stays a 320 kbps MP3 instead of swelling into a WAV; FLAC and WAV are there when you want a lossless file for editing. Choose Split into stems instead to get every part of the song from one run, in one ZIP: two stems (vocals and instrumental), four (vocals, drums, bass and other), or six with guitar and piano where the form offers it.',
     whatItDoes: [
       'Runs Demucs htdemucs with --two-stems=vocals, so the model estimates only two parts: the lead vocal and the accompaniment.',
       'Keeps the no_vocals stem and discards the vocal stem; the result is one stereo file with the singing removed.',
       'Resolves "Same as input" to a concrete format on upload: MP3 stays MP3, AAC/M4A stays AAC/M4A, OGG and Opus stay as they are, and WAV, FLAC, AIFF or ALAC inputs come back as FLAC.',
       'Writes MP3 and AAC stems at 320 kbps rather than the 192 kbps the other audio tools use, so the encode does not add audible loss on top of the separation.',
       'Shows an estimated output size for each format choice before you start, based on the length of your file.',
+      'In Split into stems, runs one Demucs pass for the count you pick and returns every stem in a ZIP named after your song, each stem in the same format rule; the result lists the stems with a player for each.',
     ],
     flowSteps: [
       { title: 'Upload a song', description: 'A track you own or are licensed to use, in MP3, WAV, FLAC, M4A, AAC, OGG or Opus.' },
-      { title: 'Remove Vocals is preset', description: 'The operation is fixed; "Output format" defaults to Same as input, with MP3, FLAC and WAV as alternatives.' },
-      { title: 'Demucs separates the mix', description: 'The model works through the song in 7-second segments on our GPU and writes vocals.wav and no_vocals.wav.' },
-      { title: 'Encode and download', description: 'The no_vocals stem is encoded in the resolved format and offered for download.' },
+      { title: 'Choose what to keep', description: 'Remove vocals is selected; switch to Isolate vocals or Split into stems and pick the number of stems. "Output format" defaults to Same as input, with MP3, FLAC and WAV as alternatives.' },
+      { title: 'Demucs separates the mix', description: 'The model works through the song in 7-second segments on our GPU and writes vocals.wav and no_vocals.wav, or one file per stem in a split.' },
+      { title: 'Encode and download', description: 'The stem you asked for is encoded in the resolved format and offered for download; a split encodes every stem and zips them.' },
     ],
     advancedDetails: [
       'The exact invocation is demucs -n htdemucs --two-stems=vocals --segment 7; the segment length bounds GPU memory and lets long tracks run on a single card. Demucs writes 44.1 kHz stereo stems whatever the input rate or channel count, so a mono or 48 kHz source comes back as 44.1 kHz stereo.',
@@ -5360,6 +5423,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'The rule exists because of a real job: an 87-minute, 68 MB MP3 once came back as an 880 MB WAV. PCM adds no fidelity a lossy source never had, so the default now never upsizes lossy audio to WAV; choosing WAV explicitly is still honoured.',
       'Separation is never perfect. Reverb tails on the vocal, backing harmonies and anything the model hears as "voice-like" (some synth leads, whistles) can leak into the instrumental, and dense mixes separate worse than modern, well-spaced productions.',
       'The form warns when a WAV choice would be over 500 MB, since WAV at 44.1 kHz stereo 16-bit is 176,400 bytes per second, about 10.6 MB per minute.',
+      'Split into stems with 2 is the same two-stem run with both halves kept; 4 runs htdemucs without --two-stems and keeps vocals, drums, bass and other; 6 runs the six-source htdemucs_6s model, which adds guitar and piano. Whatever the count, it is one run and one AI job.',
+      'Drums, bass and the other stems are the model\'s estimate of each part from the finished mix, not the multitrack the song was recorded on, so expect some bleed: a hi-hat in other, a low synth in bass. Other holds whatever is left, such as keys, strings and effects. In six stems guitar is usable and piano is the weakest stem, with the most bleed and artifacts; the model\'s makers call the six-source model experimental.',
     ],
     whyItMatters: [
       'Official instrumental versions do not exist for most songs, and licensed backing tracks are often re-recorded rather than the original arrangement.',
@@ -5371,6 +5436,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       { title: 'Vocal practice', description: 'Rehearse your part over the original band without the lead singer in your ear.' },
       { title: 'Covers and remixes', description: 'Use the instrumental as the bed for your own vocal take.' },
       { title: 'Background music for video', description: 'Pull a vocal-free bed from music you are licensed to use for a Darkroom project.' },
+      { title: 'Play along with one part muted', description: 'Split into four stems and leave out the drums or the bass in your audio editor to play that part yourself.' },
     ],
     whyMediaManipulator: [
       'Separation runs on a GPU we operate with the Demucs htdemucs model; your music is not sent to an outside stem service.',
@@ -5378,12 +5444,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'The size estimate for each format is shown before you start, so an oversized WAV is a choice, not a surprise.',
     ],
     privacyNote:
-      `Your song is stored in its job folder and passed to Demucs on our own GPU, which writes the vocal and accompaniment stems into a scratch directory; only the accompaniment is encoded into your download, and the scratch directory (including the discarded vocal stem) is deleted when the job ends. The encoded instrumental is kept with the job. Audio uploads also pass through an automated analysis step on our server that transcribes the file with Whisper for an internal review kept with the job. No third-party AI provider is involved. ${RETENTION_PROMISE}.`,
+      `Your song is stored in its job folder and passed to Demucs on our own GPU, which writes its stems into a scratch directory; Remove vocals encodes only the accompaniment into your download, Split into stems encodes every stem into one ZIP, and the scratch directory (including any stem you did not ask for) is deleted when the job ends. The encoded result is kept with the job. Audio uploads also pass through an automated analysis step on our server that transcribes the file with Whisper for an internal review kept with the job. No third-party AI provider is involved. ${RETENTION_PROMISE}.`,
     supportedFormats: {
       supportedInputFormats: ['mp3', 'wav', 'flac', 'm4a', 'aac', 'ogg', 'opus'],
       supportedOutputFormats: ['mp3', 'flac', 'wav', 'm4a', 'ogg', 'opus'],
       processingNotes: [
-        'Vocal removal uses the AI allowance; it and the length limits depend on your plan and are shown live in the form.',
+        'Vocal removal, vocal isolation and stem splits use the AI allowance, a split counting as one job whatever the number of stems; the allowance and the length limits depend on your plan and are shown live in the form.',
       ],
     },
     faq: [
@@ -5405,7 +5471,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Can I get the vocals alone instead of the backing?',
         answer:
-          'Yes, choose Isolate Vocals in the operation menu of the audio converter; it keeps the vocals.wav stem from the same two-stem Demucs run and discards the accompaniment.',
+          'Yes: choose Isolate vocals at the top of the form. It keeps the vocals.wav stem from the same two-stem Demucs run and discards the accompaniment. To keep both halves from one run, choose Split into stems with 2.',
+      },
+      {
+        question: 'Can I get the drums, bass and other instruments as separate files?',
+        answer:
+          'Yes: choose Split into stems and pick 4. You get vocals, drums, bass and other in one ZIP, and each stem plays in the result before you download. They are estimates separated from the mix, not the studio\'s original tracks, so a little bleed between them is normal. Where the form offers 6, guitar and piano come out of other as well; guitar is usable, piano is the weakest stem.',
       },
       {
         question: 'Can I upload a music video instead of an audio file?',
@@ -5415,7 +5486,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'How many songs a day can I separate for free?',
         answer:
-          'Each song is one AI job: by default 3 per day without an account, 10 with a free account, 100 on Premium and 200 on Pro. The AI allowance is counted separately, so separating songs leaves your everyday allowance intact. Songs are capped at 5 minutes for guests and 20 minutes for free accounts, with 2 hours on paid plans; /pricing has the current table.',
+          'Each song is one AI job, and a split is one job too, whether it returns two stems or six. The AI allowance is counted separately, so separating songs leaves your everyday allowance intact. How many jobs a day you get and the longest song you can upload depend on your plan: the form shows both live, and /pricing has the current table.',
       },
       {
         question: 'Is it legal to make a karaoke track this way?',
@@ -5430,7 +5501,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       { label: 'Darkroom', to: '/tools/content-studio', description: 'Use the instrumental as the music bed in a video edit.' },
       { label: 'Transcribe video', to: '/tools/transcribe-video', description: 'Get the lyrics as text from the original mix.' },
     ],
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-10',
     workedExamples: [
       {
         title: 'A 4-minute 320 kbps MP3 (about 9.6 MB) with Same as input',
@@ -5442,7 +5513,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       },
     ],
     whenNotToUse:
-      'Do not run this on music you do not own or hold a licence for; you are responsible for how the result is used. It is also the wrong tool when you want the singer rather than the band (that is the isolate-vocals operation in the same form), when you need a four-way split into drums, bass and other instruments (this page only produces vocals and accompaniment), or when the recording is speech rather than singing, which the Clean Voice and background-noise pages handle better. Very old mono recordings and live bootlegs with the vocal bleeding into every microphone separate poorly, so expect audible ghosts there.',
+      'Do not run this on music you do not own or hold a licence for; you are responsible for how the result is used. It is the wrong tool when the recording is speech rather than singing, which the Clean Voice and background-noise pages handle better, and when you need the original multitrack: split stems are estimates from the finished mix, never the tracks the song was recorded on. Very old mono recordings and live bootlegs with the vocal bleeding into every microphone separate poorly, so expect audible ghosts there.',
     primaryKeyword: 'remove vocals from song',
     secondaryKeywords: [
       'karaoke maker online',
@@ -5450,6 +5521,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'vocal remover',
       'ai vocal remover',
       'create backing track',
+      'stem splitter',
+      'split song into stems',
     ],
   },
 
@@ -8929,6 +9002,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   ...PHOTO_TOOL_PAGES,
   // MM111: Medi's launch page, content/medi/page.ts.
   { ...MEDI_PAGE, lastReviewed: MEDI_PAGES_REVIEWED },
+  // MM203: the recorder (screen, camera, microphone), content/recorder/page.ts. Not allowlisted: noindex until Mitch has read it.
+  RECORDER_PAGE,
 ];
 
 /**

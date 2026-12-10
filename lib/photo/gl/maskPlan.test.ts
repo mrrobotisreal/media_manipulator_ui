@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { planGeometry } from '@/lib/photo/colorMath';
@@ -31,6 +33,27 @@ describe('pass planning (geometry -> mask -> adjust)', () => {
   it('identity geometry plans no geometry pass; empty masks and disabled layers plan nothing', () => {
     const d = doc({ layers: [{ id: 'a', type: 'exposure', mask: { components: [] } }, { id: 'b', type: 'invert', enabled: false, mask: MASK }] });
     expect(planPasses(d).map((p) => p.kind)).toEqual(['adjust']);
+  });
+});
+
+describe('content layers in the pass plan (MM221)', () => {
+  it('a shaped text layer is a content pass in stack order with its own mask; an unshaped one draws nothing', () => {
+    const golden = JSON.parse(readFileSync(join(__dirname, '..', 'fixtures', 'golden-docs', 'text_adjust_over_text.json'), 'utf8'));
+    const text = golden.layers.find((l: { kind?: string }) => l.kind === 'text');
+    const d = doc({
+      masks: { m: MASK },
+      layers: [
+        { id: 'a', type: 'exposure' },
+        { ...text, id: 't', mask: { ref: 'm' } },
+        { id: 'u', kind: 'text', params: { text: 'not shaped yet' } },
+        { id: 'c', type: 'invert' },
+      ],
+    });
+    const plan = planPasses(d);
+    expect(plan.map((p) => p.kind)).toEqual(['mask', 'adjust', 'content', 'adjust']);
+    const c = plan[2];
+    expect(c.kind === 'content' && c.layer.id).toBe('t');
+    expect(c.kind === 'content' && c.maskKey).toBe(plan[0].kind === 'mask' ? plan[0].key : 'x');
   });
 });
 

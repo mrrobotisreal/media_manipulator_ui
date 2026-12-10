@@ -20,6 +20,12 @@ export interface CompressorState {
   stripAudio: boolean;
   /** '' = the level's own CRF. */
   crfOverride: number | '';
+  /**
+   * MM185: compress to a size instead of a quality. When set, the API plans a two-pass encode
+   * to land at or under this many bytes; it may not travel with a CRF, and the API picks the
+   * resolution itself (the resolution select is not sent).
+   */
+  targetSizeBytes?: number | null;
 }
 
 export function compressorRequest(s: CompressorState): ConversionFormData {
@@ -28,13 +34,17 @@ export function compressorRequest(s: CompressorState): ConversionFormData {
     quality: LEVEL_QUALITY[s.level],
     speed: 1,
     preserveAspectRatio: true,
-    crf: s.crfOverride === '' ? LEVEL_CRF[s.level] : s.crfOverride,
     stripAudio: s.stripAudio,
   };
+  if (typeof s.targetSizeBytes === 'number' && s.targetSizeBytes > 0) {
+    options.targetSizeBytes = Math.round(s.targetSizeBytes);
+  } else {
+    options.crf = s.crfOverride === '' ? LEVEL_CRF[s.level] : s.crfOverride;
+    if (s.resolution !== 'keep') options.height = Number(s.resolution);
+  }
   // VP9 (WebM) is selected by the backend automatically; only forward an explicit codec for the
   // H.26x containers where the choice is meaningful.
   if (s.format !== 'webm') options.videoCodec = s.codec;
-  if (s.resolution !== 'keep') options.height = Number(s.resolution);
   return options as unknown as ConversionFormData;
 }
 

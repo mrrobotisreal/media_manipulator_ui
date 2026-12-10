@@ -4,11 +4,24 @@ import { useQuery } from '@tanstack/react-query';
 import { getBaseURL } from '@/lib/utils';
 import { authedFetch } from '@/lib/auth/authedFetch';
 
+export interface TranscribeWord {
+  word: string;
+  start: number;
+  end: number;
+  probability?: number;
+  /** MM200: the word's line's speaker, when speaker labels ran. */
+  speaker?: string;
+}
+
 export interface TranscribeSegment {
   id: number;
   start: number;
   end: number;
   text: string;
+  /** MM200: "Speaker 1", "Speaker 2"... when the job ran with "Label speakers". */
+  speaker?: string;
+  /** MM200: set when the job asked for "Word timings (JSON)". */
+  words?: TranscribeWord[];
 }
 
 export interface TranscribeResult {
@@ -23,6 +36,8 @@ export interface TranscribeResult {
   message?: string;
   outputFile: string;
   segments?: TranscribeSegment[];
+  /** MM200: how many speakers were labelled; absent when the job did not ask for labels. */
+  speakerCount?: number;
   audioMetadata?: Record<string, unknown>;
   analysisEnqueued?: boolean;
   startedAt: string;

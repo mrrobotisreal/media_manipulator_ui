@@ -4,6 +4,7 @@
     "badge": "Nouveau",
     "tagline": "Montez, superposez et mixez vidéo et audio sur une timeline multipiste, puis exportez, directement dans votre navigateur.",
     "backToTools": "Retour aux outils",
+    "recordingWaiting": "Votre enregistrement ({{name}}) est prêt. Créez un projet ou ouvrez un projet récent, et il sera ajouté aux médias de ce projet.",
     "slots": {
       "mediaBin": {
         "title": "Médias"
@@ -113,7 +114,11 @@
       "rebuildAll": "Régénérer",
       "rebuildAllTitle": "Régénérer les anciens aperçus ?",
       "rebuildAllBody": "Darkroom réencode l'aperçu de {{count}} clip(s) à partir des fichiers d'origine, quelques-uns à la fois. Vous pouvez continuer à monter ; chaque clip bascule vers son nouvel aperçu dès qu'il est prêt. Votre montage et votre export ne sont pas affectés.",
-      "rebuildAllConfirm": "Régénérer les aperçus"
+      "rebuildAllConfirm": "Régénérer les aperçus",
+      "record": "Enregistrer",
+      "recordScreen": "Enregistrer l’écran",
+      "recordCamera": "Enregistrer la caméra",
+      "recordMicrophone": "Enregistrer une voix off (micro)"
     },
     "preview": {
       "empty": "Ajoutez un clip pour prévisualiser votre montage",
@@ -843,7 +848,75 @@
       "manage": "Gérer les apps connectées",
       "statusLinked": "lié",
       "statusNotLinked": "non lié",
-      "historyLabel": "App d'IA : {{step}}"
+      "historyLabel": "{{app}} : {{step}}",
+      "stoppedShort": "Arrêté. Les apps d'IA ne peuvent pas travailler dans cet onglet.",
+      "apps": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "other": "App d'IA"
+      },
+      "tools": {
+        "get_project": "Lire le projet",
+        "get_transcript": "Lire la transcription",
+        "propose_plan": "Montrer un plan",
+        "split": "Scinder des clips",
+        "trim": "Raccourcir des clips",
+        "move_clip": "Déplacer des clips",
+        "delete_clip": "Supprimer des clips",
+        "cut_range": "Couper un passage",
+        "grade": "Étalonner des clips",
+        "apply_look": "Appliquer un look",
+        "set_transition": "Régler les transitions",
+        "set_transform": "Placer et redimensionner des clips",
+        "set_keyframes": "Animer des clips",
+        "set_canvas": "Changer le format de l'image",
+        "add_title": "Ajouter un titre",
+        "set_caption_style": "Mettre en forme les sous-titres",
+        "set_caption_words": "Mettre en avant des mots des sous-titres",
+        "set_speed": "Changer la vitesse",
+        "freeze_frame": "Ajouter un arrêt sur image",
+        "audio_preset": "Appliquer un préréglage audio",
+        "set_volume": "Régler le volume",
+        "set_ducking": "Baisser la musique sous la voix",
+        "add_marker": "Ajouter des marqueurs",
+        "add_clip": "Placer des médias sur la timeline",
+        "other": "Modifier le projet"
+      },
+      "banner": {
+        "region": "Activité de l'app d'IA",
+        "active": "{{app}} modifie ce projet",
+        "activeUnnamed": "Une app d'IA modifie ce projet",
+        "reconnecting": "La liaison avec cet onglet a été coupée. Reconnexion…",
+        "showActivity": "Ce qu'elle a fait ({{n}})",
+        "activityLabel": "Ce que l'app d'IA a fait pendant cette session",
+        "undo": "Annuler sa dernière modification",
+        "undoNone": "Possible tant que la modification de l'app d'IA est la dernière étape",
+        "stop": "Arrêter",
+        "stopHint": "Mettre fin tout de suite à l'accès des apps d'IA à cet onglet",
+        "stopping": "Arrêt en cours…",
+        "stopped": "Vous avez appuyé sur Arrêter. Les apps d'IA ne peuvent pas travailler dans cet onglet tant que vous ne le permettez pas.",
+        "resume": "Laisser les apps d'IA travailler ici à nouveau",
+        "planDefault": "Plan proposé",
+        "planDismiss": "Masquer le plan",
+        "refused": "Refusé",
+        "failed": "Non transmis"
+      },
+      "connect": {
+        "button": "Connecter une app d'IA",
+        "beta": "Bêta",
+        "title": "Connecter une app d'IA",
+        "body": "Laissez Claude ou ChatGPT travailler sur le projet ouvert dans Darkroom. L'app lit le projet, fait les modifications que vous demandez, et chaque modification est une étape que vous pouvez annuler. Vos fichiers d'origine ne sont pas envoyés.",
+        "addressLabel": "Adresse du connecteur",
+        "copy": "Copier",
+        "copied": "Copié",
+        "stepCopy": "Copiez l'adresse du connecteur.",
+        "stepAdd": "Ajoutez-la dans votre app d'IA :",
+        "stepClaude": "Claude : Customize → Connectors → Add → Add custom connector, puis collez l'adresse.",
+        "stepChatgpt": "ChatGPT : Plugins → + → Add custom MCP server, puis collez l'adresse.",
+        "stepSignIn": "Connectez-vous avec votre compte Media Manipulator quand l'app le demande, et choisissez ce qu'elle peut faire.",
+        "stepOpen": "Gardez le projet ouvert dans Darkroom et demandez une modification à l'app.",
+        "limits": "Les appels sont décomptés d'une limite quotidienne indiquée sur la page des tarifs. Une app connectée ne peut ni supprimer un projet, ni lancer un export, ni modifier votre compte ou votre facturation."
+      }
     }
   },
   "toolPage": {

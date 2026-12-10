@@ -303,7 +303,8 @@
       "sizes": "מ־{{before}} ל־{{after}}",
       "smaller": "מ־{{before}} ל־{{after}}, קטן ב־{{percent}}",
       "larger": "מ־{{before}} ל־{{after}}, גדול מהמקור",
-      "lowerQuality": "נסו איכות נמוכה יותר כדי לקבל קובץ קטן יותר."
+      "lowerQuality": "נסו איכות נמוכה יותר כדי לקבל קובץ קטן יותר.",
+      "target": "יעד {{target}}, תוצאה {{after}}"
     },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
@@ -415,7 +416,19 @@
       "next": "Next",
       "tooLarge": "Too large to preview in the browser.",
       "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive.",
+      "stemsSummary_one": "סטם {{count}}",
+      "stemsSummary_other": "{{count}} סטמים",
+      "stemNames": {
+        "vocals": "שירה",
+        "instrumental": "פלייבק",
+        "drums": "תופים",
+        "bass": "בס",
+        "guitar": "גיטרה",
+        "piano": "פסנתר",
+        "other": "אחר"
+      },
+      "stemsNote": "אפשר להשמיע כל סטם כאן לפני ההורדה. ״הורדה״ שומרת את כל קובץ ה-ZIP; הכפתור בשורה שומר רק את הסטם הזה."
     },
     "pdf": {
       "title": "PDF preview",

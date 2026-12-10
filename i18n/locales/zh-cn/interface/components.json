@@ -297,7 +297,8 @@
       "sizes": "{{before}} → {{after}}",
       "smaller": "{{before}} → {{after}}，缩小 {{percent}}",
       "larger": "{{before}} → {{after}}，比原文件更大",
-      "lowerQuality": "想要更小的文件，可以试试更低的质量。"
+      "lowerQuality": "想要更小的文件，可以试试更低的质量。",
+      "target": "目标 {{target}}，结果 {{after}}"
     },
     "keepsUntil": "保留至",
     "loading": "正在加载预览…",
@@ -408,7 +409,18 @@
       "next": "下一个",
       "tooLarge": "文件过大，无法在浏览器中预览。",
       "unreadable": "无法在浏览器中读取此压缩包。",
-      "noSingleEntry": "无法从服务器单独下载单个文件，请下载整个压缩包。"
+      "noSingleEntry": "无法从服务器单独下载单个文件，请下载整个压缩包。",
+      "stemsSummary_other": "{{count}}条音轨",
+      "stemNames": {
+        "vocals": "人声",
+        "instrumental": "伴奏",
+        "drums": "鼓",
+        "bass": "贝斯",
+        "guitar": "吉他",
+        "piano": "钢琴",
+        "other": "其他"
+      },
+      "stemsNote": "每条音轨都可以在下载前在这里试听。“下载”保存整个ZIP；每一行的按钮只保存该音轨。"
     },
     "pdf": {
       "title": "PDF预览",

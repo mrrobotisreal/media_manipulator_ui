@@ -133,7 +133,7 @@ describe('each op applies through the editor pure ops', () => {
   });
 
   it('covers every op name', () => {
-    expect(PHOTO_OP_NAMES).toEqual(['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry']);
+    expect(PHOTO_OP_NAMES).toEqual(['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry', 'add_text', 'update_content']);
   });
 });
 
@@ -246,5 +246,50 @@ describe('MM114: reason on ops', () => {
       const withReason = (text.match(/"reason": \{/g) ?? []).length + (text.match(/"\$ref": "#\/\$defs\/reason"/g) ?? []).length;
       expect(withReason, name).toBeGreaterThanOrEqual(withOp);
     }
+  });
+});
+
+describe('MM221: add_text and update_content', () => {
+  const env = { outputAspect: 1.5, contentLimit: 8 };
+  it('add_text lands an unshaped text layer at a position preset (Medi never writes outlines)', () => {
+    const d = ok(blank(), [{ op: 'add_text', text: 'Summer 2026', family: 'Montserrat', bold: true, size: 0.05, fill: '#FFCC00', position: 'bottom_right', shadow: true }], env);
+    const l = d.layers[0];
+    expect(l.kind).toBe('text');
+    if (l.kind !== 'text') return;
+    expect(l.shaped).toBeNull();
+    expect(l.params).toMatchObject({ text: 'Summer 2026', family: 'Montserrat', weight: 700, size: 0.05, align: 'right', fill: { color: '#ffcc00', alpha: 1 } });
+    expect(l.params.shadow).not.toBeNull();
+    expect(l.box.x + l.box.w / 2).toBeCloseTo(0.96, 6);
+    expect(l.box.y + l.box.h / 2).toBeCloseTo(0.96, 6);
+  });
+
+  it('bold falls back to regular where the family has no bold file', () => {
+    const d = ok(blank(), [{ op: 'add_text', text: 'X', family: 'Bebas Neue', bold: true }], env);
+    expect(d.layers[0].kind === 'text' && d.layers[0].params.weight).toBe(400);
+  });
+
+  it('update_content patches text, style toggles, position and rotation; update_layer refuses a text layer', () => {
+    const one = ok(blank(), [{ op: 'add_text', text: 'Hi' }], env);
+    const id = one.layers[0].id;
+    const d = ok(one, [{ op: 'update_content', layerId: id, text: 'Hello', outline: true, position: 'top', rotate: 10, opacity: 0.5, blend: 'screen' }], env);
+    const l = d.layers[0];
+    expect(l.kind === 'text' && [l.params.text, !!l.params.outline, l.box.rotate, l.opacity, l.blend]).toEqual(['Hello', true, 10, 0.5, 'screen']);
+    const bad = applyPhotoOps(one, [{ op: 'update_layer', layerId: id, opacity: 0.2 }], env);
+    expect(bad.ok === false && bad.errors[0]).toContain('use update_content');
+    const bad2 = applyPhotoOps(twoLayers(), [{ op: 'update_content', layerId: 'exp1', text: 'x' }], env);
+    expect(bad2.ok === false && bad2.errors[0]).toContain('use update_layer');
+  });
+
+  it('the plan cap and the schema bound text ops', () => {
+    let d = blank();
+    for (let i = 0; i < 2; i += 1) d = ok(d, [{ op: 'add_text', text: `t${i}` }], { ...env, contentLimit: 2 });
+    const over = applyPhotoOps(d, [{ op: 'add_text', text: 'one more' }], { ...env, contentLimit: 2 });
+    expect(over.ok === false && over.errors[0]).toContain('the most this plan allows');
+    expect(photoOpsProblems([{ op: 'add_text', text: 'x', family: 'Comic Sans' }])[0]).toContain('is not one of');
+    expect(photoOpsProblems([{ op: 'add_text', text: '' }]).length).toBeGreaterThan(0);
+    expect(photoOpsProblems([{ op: 'add_text', text: 'x', shaped: {} }])).toEqual(['ops[0].shaped: unknown parameter']);
+    expect(photoOpsProblems([{ op: 'update_content', layerId: 't' }]).length).toBeGreaterThan(0);
+    expect(PHOTO_OP_NAMES).toContain('add_text');
+    expect(PHOTO_OP_NAMES).not.toContain('add_image');
   });
 });

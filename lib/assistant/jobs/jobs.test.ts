@@ -133,3 +133,21 @@ describe('the confirmation link is the tool page link', () => {
     expect(href).toBe(`/es/tools/compress-video?o=${encodeOptions({ level: 'smallest' })}`);
   });
 });
+
+describe('MM200: speaker labels on a Medi transcription card', () => {
+  it('passes speakers, the count and JSON word timings through while the switch is on', () => {
+    const p = planJob(familyOf('transcribe-video'), { format: 'json', speakers: true, speakerCount: 3, wordTimings: true }, embedOf('transcribe-video'), { speakers: true });
+    expect(p!.request).toEqual({ mode: 'transcribe', format: 'json', speakers: true, speakerCount: 3, wordTimings: true });
+    // Automatic: no count; word timings dropped for a format other than JSON.
+    expect(planJob(familyOf('transcribe-audio'), { format: 'srt', speakers: true, wordTimings: true }, embedOf('transcribe-audio'), { speakers: true })!.request).toEqual({
+      mode: 'transcribe',
+      format: 'srt',
+      speakers: true,
+    });
+  });
+
+  it('opens the page instead of running while the switch is off (the API would refuse it)', () => {
+    expect(plan('transcribe-audio', { speakers: true })).toBeNull();
+    expect(plan('transcribe-audio', { speakers: false, format: 'txt' })!.request).toEqual({ mode: 'transcribe', format: 'txt' });
+  });
+});

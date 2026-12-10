@@ -6,7 +6,7 @@
  * WebGL renderer.
  */
 import { fromBytes, renderDocCPU, toBytes, type FloatImage } from '@/lib/photo/colorMath';
-import type { AdjustmentLayer } from '@/lib/photo/photoTypes';
+import type { PhotoLayer } from '@/lib/photo/photoTypes';
 
 export const PRESET_THUMB_PX = 96;
 
@@ -25,7 +25,7 @@ export function downscaleBytes(rgba: ArrayLike<number>, w: number, h: number, ma
   return fromBytes(tw, th, out);
 }
 
-export function renderPresetThumb(thumb: FloatImage, layers: AdjustmentLayer[]): { width: number; height: number; data: Uint8ClampedArray } {
+export function renderPresetThumb(thumb: FloatImage, layers: PhotoLayer[]): { width: number; height: number; data: Uint8ClampedArray } {
   const out = renderDocCPU({ layers }, thumb);
   return { width: out.width, height: out.height, data: toBytes(out) };
 }
@@ -34,7 +34,7 @@ export class ThumbCache {
   private map = new Map<string, { width: number; height: number; data: Uint8ClampedArray }>();
   renders = 0;
   constructor(private readonly max = 64) {}
-  get(sourceKey: string, presetKey: string, thumb: FloatImage, layers: () => AdjustmentLayer[]) {
+  get(sourceKey: string, presetKey: string, thumb: FloatImage, layers: () => PhotoLayer[]) {
     const key = `${sourceKey}|${presetKey}`;
     const hit = this.map.get(key);
     if (hit) return hit;

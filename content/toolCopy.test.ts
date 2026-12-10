@@ -118,7 +118,9 @@ describe('MM84 tool copy: the copy bar (decision 1)', () => {
   });
 });
 
-describe('MM84 tool copy: locale lines (decision 7)', () => {
+// The test imports all 17 locale tool-page modules (about a megabyte of source each); that alone
+// takes about 5 s, so the default 5 s timeout failed it whenever the machine was busy.
+describe('MM84 tool copy: locale lines (decision 7)', { timeout: 30_000 }, () => {
   it('every locale has name, tagline, metaTitle and metaDescription for the 24 copy-bar pages', async () => {
     const { toolPageOverrideModules } = await import('@/i18n/generated/toolPages.generated');
     const mods = toolPageOverrideModules as Record<string, { pages?: Record<string, Record<string, unknown>> }>;

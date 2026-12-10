@@ -60,6 +60,13 @@ class FakeObjectStore {
   getAll() {
     return this.run(() => Array.from(this.data.values(), (v) => structuredClone(v)));
   }
+
+  clear() {
+    return this.run(() => {
+      this.data.clear();
+      return undefined;
+    });
+  }
 }
 
 class FakeTransaction {

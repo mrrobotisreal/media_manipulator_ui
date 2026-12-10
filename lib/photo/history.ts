@@ -23,7 +23,7 @@ export function labelSlug(label: string): string {
     .join('');
 }
 
-export const GESTURE_PREFIXES = ['brush', 'mask', 'geometry', 'layer'] as const;
+export const GESTURE_PREFIXES = ['brush', 'mask', 'geometry', 'layer', 'text'] as const;
 
 export type LabelResolution =
   | { key: string; vars?: Record<string, string> }

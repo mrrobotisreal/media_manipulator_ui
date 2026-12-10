@@ -32,7 +32,7 @@ type TrackFn = <E extends EventName>(name: E, props?: PropsFor<E>, options?: Tra
 
 export interface FileChoiceOptions {
   /** Which gesture chose the file. Drag-and-drop vs click is a real UX signal here. */
-  source?: 'picker' | 'drop';
+  source?: 'picker' | 'drop' | 'recorder';
   /**
    * True when the surface will refuse to offer a conversion for this file. Passed in
    * rather than computed, because "supported" means something different per surface — the

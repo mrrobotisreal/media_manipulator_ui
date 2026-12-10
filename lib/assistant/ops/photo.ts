@@ -17,10 +17,15 @@
  * A LUT's `cube` text is not part of the vocabulary (the model may change `intensity` only).
  * Brush masks, the AI subject mask and heal are not ops: the model offers them with
  * `suggest_action` (they need a human hand or spend allowance).
+ *
+ * MM221: `add_text` and `update_content` edit text layers (design APERTURE_CONTENT_LAYERS.md
+ * §12.4). The model never writes glyph outlines (`shaped`): the editor shapes the text in the
+ * browser before the doc is saved. There is no `add_image` (Medi cannot upload).
  */
 import { z } from 'zod/v4';
 
-import { BLEND_MODES, LAYER_PARAMS, LAYER_TYPES, maskComponentSchema, type LayerType } from '@/lib/photo/photoTypes';
+import { BLEND_MODES, CONTENT_BLEND_MODES, LAYER_PARAMS, LAYER_TYPES, PHOTO_TEXT_FAMILIES, TEXT_MAX_CHARS, TEXT_MAX_LINES, maskComponentSchema, type LayerType } from '@/lib/photo/photoTypes';
+import { TEXT_POSITIONS, type TextPosition } from '@/lib/photo/contentOps';
 import { BUILTIN_PRESETS } from '@/lib/photo/presets';
 
 import { bridge } from './zodBridge';
@@ -108,6 +113,50 @@ const updateLayer = z
   .describe("Change an existing layer from the digest; params merge into the layer's params.");
 
 const removeLayer = z.strictObject({ op: z.literal('remove_layer'), reason: reasonField, layerId }).describe('Delete a layer (ask first).');
+
+// MM221: text layers. Sizes are fractions of the photo's height (0.05 = 5 %).
+const textValue = named('text', z.string().min(1).max(TEXT_MAX_CHARS).refine((v) => v.split('\n').length <= TEXT_MAX_LINES, { message: `at most ${TEXT_MAX_LINES} lines` }));
+const textFamily = named('text_family', z.enum(PHOTO_TEXT_FAMILIES.map((f) => f.family) as [string, ...string[]]));
+const textSize = named('text_size', z.number().min(0.005).max(0.5));
+const hexColor = named('hex_color', z.string().regex(/^#[0-9A-Fa-f]{6}$/));
+const textPosition = named('text_position', z.enum(TEXT_POSITIONS));
+const contentBlend = named('content_blend', z.enum(CONTENT_BLEND_MODES));
+const addText = z
+  .strictObject({
+    op: z.literal('add_text'), reason: reasonField,
+    text: textValue,
+    family: textFamily.optional(),
+    bold: z.boolean().optional(),
+    size: textSize.optional(),
+    fill: hexColor.optional(),
+    position: textPosition.optional(),
+    outline: z.boolean().optional(),
+    shadow: z.boolean().optional(),
+    background: z.boolean().optional(),
+    name: layerName.optional(),
+  })
+  .describe('Add a text layer (Compose mode). size is a fraction of the photo height (default 0.06); position defaults to center; the editor lays the text out.');
+const updateContent = z
+  .strictObject({
+    op: z.literal('update_content'), reason: reasonField,
+    layerId,
+    text: textValue.optional(),
+    family: textFamily.optional(),
+    bold: z.boolean().optional(),
+    size: textSize.optional(),
+    fill: hexColor.optional(),
+    position: textPosition.optional(),
+    rotate: z.number().min(-180).max(180).optional(),
+    outline: z.boolean().optional(),
+    shadow: z.boolean().optional(),
+    background: z.boolean().optional(),
+    opacity: unit.optional(),
+    blend: contentBlend.optional(),
+    enabled: z.boolean().optional(),
+    name: layerName.optional(),
+  })
+  .refine((o) => Object.keys(o).some((k) => k !== 'op' && k !== 'reason' && k !== 'layerId'), { message: 'update_content needs at least one field' })
+  .describe('Change a text layer from the digest (text, font, size, colour, position preset, rotation, outline/shadow/background on or off).');
 const moveLayer = z.strictObject({ op: z.literal('move_layer'), reason: reasonField, layerId, toIndex: z.number().int().min(0).max(63) }).describe('Move a layer; 0 is the bottom.');
 
 const greyRange = z.union([z.enum(GREY_EXCEPT_NAMES as [GreyExceptName, ...GreyExceptName[]]), z.strictObject({ hue: z.number().min(0).max(360), width: z.number().min(10).max(120).optional() })]);
@@ -159,6 +208,8 @@ export const photoOpSchema = z.discriminatedUnion('op', [
   applyPreset,
   autoTone,
   setGeometry as unknown as z.ZodObject,
+  addText,
+  updateContent as unknown as z.ZodObject,
 ] as unknown as [z.ZodObject, z.ZodObject, ...z.ZodObject[]]);
 
 /** The `ops` array of one `apply_edits` call. */
@@ -174,9 +225,23 @@ export type PhotoOp =
   | ({ op: 'set_mask'; reason?: string; layerId: string } & PhotoMaskSpec)
   | { op: 'apply_preset'; reason?: string; presetId: string; intensity?: number }
   | { op: 'auto_tone'; reason?: string }
-  | { op: 'set_geometry'; reason?: string; rotate?: number; straighten?: number; flipH?: boolean; flipV?: boolean; crop?: { aspect: CropAspect } | { rect: { x: number; y: number; width: number; height: number } } | null };
+  | { op: 'set_geometry'; reason?: string; rotate?: number; straighten?: number; flipH?: boolean; flipV?: boolean; crop?: { aspect: CropAspect } | { rect: { x: number; y: number; width: number; height: number } } | null }
+  | ({ op: 'add_text'; reason?: string; text: string; name?: string } & PhotoTextFields)
+  | ({ op: 'update_content'; reason?: string; layerId: string; text?: string; rotate?: number; opacity?: number; blend?: (typeof CONTENT_BLEND_MODES)[number]; enabled?: boolean; name?: string } & PhotoTextFields);
 
-export const PHOTO_OP_NAMES = ['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry'] as const;
+/** MM221: the text fields `add_text` and `update_content` share. */
+export interface PhotoTextFields {
+  family?: string;
+  bold?: boolean;
+  size?: number;
+  fill?: string;
+  position?: TextPosition;
+  outline?: boolean;
+  shadow?: boolean;
+  background?: boolean;
+}
+
+export const PHOTO_OP_NAMES = ['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry', 'add_text', 'update_content'] as const;
 
 /** The strict params schema of one layer type (apply-time check of an update's patch). */
 export const photoParamsSchema = (type: LayerType): z.ZodType => PARAMS[type];
@@ -202,6 +267,7 @@ function requireGeometryField(schema: Record<string, unknown>): Record<string, u
     const o = v as Record<string, unknown>;
     const props = o.properties as Record<string, { const?: unknown }> | undefined;
     if (o.type === 'object' && props?.op?.const === 'set_geometry') o.anyOf = ['rotate', 'straighten', 'flipH', 'flipV', 'crop'].map((k) => ({ required: [k] }));
+    if (o.type === 'object' && props?.op?.const === 'update_content') o.anyOf = Object.keys(props).filter((k) => !['op', 'reason', 'layerId'].includes(k)).map((k) => ({ required: [k] }));
     Object.values(o).forEach(walk);
   };
   walk(schema);

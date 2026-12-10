@@ -16,6 +16,7 @@ vi.mock('@/i18n/useLocalization', () => ({
       return typeof found === 'string' ? found : key;
     },
     formatFileSize: (n: number) => `${n} B`,
+    formatNumber: (n: number) => String(n),
     language: { code: 'en-US' },
   }),
 }));

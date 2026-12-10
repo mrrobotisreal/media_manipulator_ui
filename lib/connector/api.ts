@@ -50,6 +50,10 @@ export interface ConnectorLinkInfo {
 
 export interface ConnectorStatus {
   enabled: true;
+  /** MM209: MCP_PUBLIC is on (any signed-in account may connect); false while operators only. */
+  public: boolean;
+  /** MM209: the connector's address, the one thing a user pastes into the AI app. */
+  address: string;
   /** How many apps this account has connected; the tab links only when there is one. */
   connectedApps: number;
   links: ConnectorLinkInfo[];
@@ -161,7 +165,24 @@ export async function fetchConnectorStatus(): Promise<ConnectorStatus | null> {
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Status request failed (${res.status})`);
   const b = (await res.json()) as Partial<ConnectorStatus>;
-  return b.enabled === true ? { enabled: true, connectedApps: typeof b.connectedApps === 'number' ? b.connectedApps : 0, links: b.links ?? [] } : null;
+  if (b.enabled !== true) return null;
+  return {
+    enabled: true,
+    public: b.public === true,
+    address: typeof b.address === 'string' && /^https:\/\//.test(b.address) ? b.address : '',
+    connectedApps: typeof b.connectedApps === 'number' ? b.connectedApps : 0,
+    links: b.links ?? [],
+  };
+}
+
+/** MM209: Stop on the AI app banner ends this tab's link at once. True when the API ended it. */
+export async function stopConnectorLink(linkId: string): Promise<boolean> {
+  const res = await authedFetch(connectorURL('/stop'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ linkId }),
+  });
+  return res.ok;
 }
 
 export async function postConnectorResult(result: ConnectorResult): Promise<boolean> {

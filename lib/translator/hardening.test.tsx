@@ -48,7 +48,7 @@ describe('next.config.ts headers()', () => {
     // MM88 added the security-header rules (catch-all + non-embed frame-ancestors); MM121 the
     // immutable cache rule for the versioned JASSUB caption renderer; MM172 split the non-embed
     // frame-ancestors rule on `?heatmap=1` (the admin heatmap preview).
-    expect(rules.map((r) => r.source)).toEqual(['/:path*', '/:path*', NON_EMBED_SOURCE, NON_EMBED_SOURCE, '/embed/:path*', '/jassub/:path*', '/sw.js']);
+    expect(rules.map((r) => r.source)).toEqual(['/:path*', '/:path*', NON_EMBED_SOURCE, NON_EMBED_SOURCE, '/embed/:path*', '/jassub/:path*', '/fonts/photo/:path*', '/harfbuzzjs/:path*', '/sw.js']);
     expect(config.env).toEqual({ NEXT_PUBLIC_DEPLOY_ROLE: 'translator', NEXT_PUBLIC_TRANSLATOR_LOCALE: 'de-DE' });
   });
 
@@ -59,7 +59,7 @@ describe('next.config.ts headers()', () => {
     vi.resetModules();
     const config = (await import('@/next.config')).default;
     const rules = await config.headers!();
-    expect(rules.map((r) => r.source)).toEqual(['/:path*', NON_EMBED_SOURCE, NON_EMBED_SOURCE, '/embed/:path*', '/jassub/:path*', '/sw.js']);
+    expect(rules.map((r) => r.source)).toEqual(['/:path*', NON_EMBED_SOURCE, NON_EMBED_SOURCE, '/embed/:path*', '/jassub/:path*', '/fonts/photo/:path*', '/harfbuzzjs/:path*', '/sw.js']);
     expect(JSON.stringify(rules)).not.toContain('X-Robots-Tag');
     expect(config.env).toEqual({ NEXT_PUBLIC_DEPLOY_ROLE: '', NEXT_PUBLIC_TRANSLATOR_LOCALE: '' });
   });
