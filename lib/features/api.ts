@@ -16,6 +16,12 @@ export interface PublicFeatures {
    * before MM201 omits it, which reads as off.
    */
   stems6: boolean;
+  /**
+   * MCP_PUBLIC with the connector mounted (MM209): any signed-in account can connect an AI app, so
+   * the pricing page shows its daily row and Darkroom its "Connect an AI app" panel. An API from
+   * before MM209 omits it, which reads as off.
+   */
+  connector: boolean;
 }
 
 export type FeaturesFetcher = (input: string, init?: RequestInit) => Promise<Response>;
@@ -39,6 +45,6 @@ export async function fetchPublicFeatures(fetcher: FeaturesFetcher = publicFetch
   if (!body || typeof body !== 'object' || typeof (body as Record<string, unknown>).feedback !== 'boolean') {
     throw new Error('features: malformed body');
   }
-  const { reviews, feedback, stems6 } = body as Record<string, unknown>;
-  return { reviews: reviews === true, feedback: feedback === true, stems6: stems6 === true };
+  const { reviews, feedback, stems6, connector } = body as Record<string, unknown>;
+  return { reviews: reviews === true, feedback: feedback === true, stems6: stems6 === true, connector: connector === true };
 }
