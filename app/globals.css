@@ -743,3 +743,35 @@ body.cs-focused [data-site-footer] {
   animation: mm-journey-lamp var(--journey-cycle) linear infinite;
   animation-delay: calc(max(0s, var(--i) * var(--journey-step) - var(--journey-lead)) - var(--journey-peak));
 }
+
+/* MM175: the status board on a comparison page (views/alternative.tsx). Each row has a lamp:
+   the closed service's lamp is dark (it flickers once on load, like a sign switching off) and
+   the open tool's lamp is teal with a slow breathing glow. Opacity and box-shadow only; runs
+   regardless of prefers-reduced-motion (the page root carries .mm-motion-always). */
+.mm-alt-lamp {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--surface-3);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.45);
+}
+.mm-alt-row[data-state="closed"] .mm-alt-lamp {
+  animation: mm-alt-switch-off 1.6s var(--ease-instrument) 0.25s both;
+}
+.mm-alt-row[data-state="open"] .mm-alt-lamp {
+  background: var(--accent-data);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-data) 60%, transparent), 0 0 8px 1px color-mix(in oklab, var(--accent-data) 55%, transparent);
+  animation: mm-alt-breathe 3.2s ease-in-out 1.2s infinite;
+}
+@keyframes mm-alt-switch-off {
+  0% { background: var(--accent-premium); box-shadow: 0 0 8px 1px color-mix(in oklab, var(--accent-premium) 60%, transparent); }
+  18% { background: var(--surface-3); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.45); }
+  30% { background: var(--accent-premium); box-shadow: 0 0 6px color-mix(in oklab, var(--accent-premium) 45%, transparent); }
+  44%, 100% { background: var(--surface-3); box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.45); }
+}
+@keyframes mm-alt-breathe {
+  0%, 100% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-data) 60%, transparent), 0 0 8px 1px color-mix(in oklab, var(--accent-data) 55%, transparent); }
+  50% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-data) 40%, transparent), 0 0 14px 3px color-mix(in oklab, var(--accent-data) 35%, transparent); }
+}

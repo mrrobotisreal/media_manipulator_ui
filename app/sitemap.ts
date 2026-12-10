@@ -11,6 +11,7 @@ import { CHANGELOG } from '@/content/changelog';
 import { isLocalePathHeld } from '@/content/localeIndexHold';
 import { isTranslatorEnv } from '@/lib/translator/mode';
 import { PAGE_DATES, TOOL_PAGES_DEFAULT_REVIEWED, TUTORIAL_DATES } from '@/content/pageDates';
+import { alternativeSitemapPages } from '@/content/alternatives';
 
 // MM174 (growth spec §4.2): the sitemap is exactly the set of indexable pages.
 // A `noindex` address is never listed, and every indexable address has its own
@@ -90,10 +91,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Original content, so it is indexable; listed unconditionally since MM174.
   const changelogPage = page('/changelog', CHANGELOG[0]?.date ?? PAGE_DATES['/']);
 
-  return [...corePages, ...toolPages, ...fullIndexToolPages, ...blogPages, ...tutorialPages, changelogPage].flatMap(entriesFor);
+  // MM175: a comparison page (/alternatives/<slug>) is indexable, and so listed, only once
+  // Mitch has reviewed it (`reviewed: true` in content/alternatives.ts). English only.
+  const alternativePages = alternativeSitemapPages().map(({ path, lastModified }) => ({ ...page(path, lastModified), englishOnly: true }));
+
+  return [...corePages, ...toolPages, ...fullIndexToolPages, ...blogPages, ...tutorialPages, changelogPage, ...alternativePages].flatMap(
+    entriesFor,
+  );
 }
 
-type Page = { path: string; lastModified: string };
+type Page = { path: string; lastModified: string; englishOnly?: boolean };
 
 const page = (path: string, lastModified: string): Page => ({ path, lastModified });
 
@@ -103,12 +110,13 @@ const page = (path: string, lastModified: string): Page => ({ path, lastModified
  * already advertises (`languageAlternates`; a tool page lists only the reviewed
  * locales whose override covers its whole body, MM86). Every entry of a path
  * carries the same full alternate set, itself and x-default included. A path in
- * the locale hold (`content/localeIndexHold.ts`) is indexable in English only:
- * one entry, no alternates.
+ * the locale hold (`content/localeIndexHold.ts`) or an English-only page (the
+ * MM175 comparison pages) is indexable in English only: one entry, no alternates.
  */
-function entriesFor({ path, lastModified }: Page): SitemapEntry[] {
+function entriesFor({ path, lastModified, englishOnly }: Page): SitemapEntry[] {
   const date = new Date(lastModified);
-  if (isLocalePathHeld(path)) return [{ url: new URL(path, SITE_ORIGIN).toString(), lastModified: date }];
+  // An English-only page (MM175) is listed like a held one: one entry, no alternates.
+  if (englishOnly || isLocalePathHeld(path)) return [{ url: new URL(path, SITE_ORIGIN).toString(), lastModified: date }];
   const languages = path.startsWith('/tools/')
     ? languageAlternates(path, fullyCoveredLocaleCodes(path.slice('/tools/'.length)))
     : languageAlternates(path);
