@@ -1466,6 +1466,8 @@
       "recent": "Tus proyectos",
       "signInFormat": "Inicia sesión para editar este formato.",
       "decodeFailed": "No se pudo abrir esta foto.",
+      "psdNote": "Los archivos de Photoshop (PSD, PSB) se abren como una sola imagen acoplada. Las capas, el texto y los efectos se combinan tal como Photoshop los guardó por última vez.",
+      "psdNoComposite": "Este archivo de Photoshop se guardó sin una vista previa acoplada. Ábrelo en Photoshop, activa «Maximizar compatibilidad», guárdalo y vuelve a intentarlo.",
       "fromFailed": "No se pudo cargar el resultado.",
       "replace": {
         "title": "¿Reemplazar la foto guardada en este navegador?",
