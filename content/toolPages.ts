@@ -2662,7 +2662,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   },
   {
     slug: 'remove-background-from-image',
-    lastReviewed: '2026-12-10',
+    lastReviewed: '2026-10-29',
     name: 'Remove Background from Image',
     h1: 'Remove Background from Image Online Free',
     tagline:
