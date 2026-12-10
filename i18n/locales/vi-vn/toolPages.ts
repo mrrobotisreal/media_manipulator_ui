@@ -16700,6 +16700,156 @@ const viToolPages = {
         },
       ],
     },
+    // MM203: the recorder page (model-written by Opus 5.5; native review pending).
+    recorder: {
+      "name": "Trình ghi màn hình, camera và âm thanh",
+      "h1": "Ghi màn hình, camera hoặc micro ngay trong trình duyệt",
+      "tagline": "Ghi một màn hình, cửa sổ hoặc thẻ, webcam hoặc chỉ giọng nói của bạn, phát lại và tua để xem, rồi tải xuống hoặc gửi thẳng sang Darkroom, công cụ cắt, công cụ nén hoặc công cụ chép lời.",
+      "metaTitle": "Ghi màn hình, webcam và giọng nói trực tuyến | Media Manipulator",
+      "metaDescription": "Ghi màn hình, webcam hoặc micro trong trình duyệt mà không tải gì lên. Tua xem kết quả, tải xuống hoặc mở trong trình chỉnh sửa video, công cụ cắt hoặc công cụ chép lời.",
+      "intro": "Trình ghi này thu màn hình, camera hoặc micro bằng chính công cụ ghi có sẵn của trình duyệt, nên tệp được tạo trên máy tính của bạn và không có gì được tải lên trong lúc ghi. Chế độ màn hình có thể thêm micro và, trên Chrome và Edge, cả âm thanh của thẻ bạn chia sẻ. Khi bạn dừng, tệp được sắp xếp lại để trình phát biết thời lượng và có thể tua tới bất kỳ điểm nào, và bạn có thể xem lại trước khi quyết định làm gì. Tải tệp xuống, hoặc chuyển sang Darkroom để chỉnh sửa, sang công cụ cắt để bỏ phần đầu và cuối, sang công cụ nén để giảm dung lượng hoặc sang công cụ chép lời để lấy văn bản. Chỉ bước cuối cùng đó mới tải lên, và nó đi qua công cụ bạn chọn y như khi bạn tự chọn tệp trong công cụ đó.",
+      "whatItDoes": [
+        "Ghi toàn bộ màn hình, một cửa sổ hoặc một thẻ trình duyệt, được chọn trong chính hộp thoại chia sẻ của trình duyệt, kèm micro nếu bạn muốn.",
+        "Ghi âm thanh của thẻ được chia sẻ trên Chrome và Edge, và âm thanh của cả máy tính khi chia sẻ màn hình trên Windows và ChromeOS, trộn với micro thành một rãnh.",
+        "Ghi webcam có hoặc không có micro, hoặc chỉ micro cho ghi chú thoại, phỏng vấn hoặc lồng tiếng.",
+        "Hiển thị đồng hồ chạy bên cạnh giới hạn thời gian, mức micro trực tiếp và đếm ngược trong phút cuối trước khi bản ghi tự dừng.",
+        "Viết lại vùng chứa của tệp đã xong (không đụng tới hình và tiếng) để tệp có thời lượng và điểm tua, rồi phát lại với thanh tiến trình.",
+        "Lưu từng giây của bản ghi vào bộ nhớ trình duyệt trong lúc ghi; nếu trang bị treo hoặc thẻ bị đóng, lần truy cập sau sẽ đề nghị khôi phục phần đã ghi."
+      ],
+      "flowSteps": [
+        {
+          "title": "Chọn nội dung cần ghi",
+          "description": "Màn hình, Camera hoặc Micro. Màn hình và Camera có thể thêm micro; Màn hình còn có thể thêm âm thanh của thẻ nếu trình duyệt cho phép."
+        },
+        {
+          "title": "Nhấn Ghi",
+          "description": "Lúc này trình duyệt mới xin quyền. Với màn hình, trình duyệt mở hộp thoại chia sẻ để bạn chọn màn hình, cửa sổ hoặc thẻ."
+        },
+        {
+          "title": "Ghi rồi dừng",
+          "description": "Dừng từ trang hoặc từ thanh “Dừng chia sẻ” của trình duyệt. Gần tới giới hạn sẽ có đếm ngược, và tới giới hạn thì bản ghi tự kết thúc."
+        },
+        {
+          "title": "Xem lại",
+          "description": "Tệp được thêm thời lượng và điểm tua, rồi phát ngay trên trang để bạn tua tới bất kỳ lúc nào."
+        },
+        {
+          "title": "Giữ lại hoặc gửi đi",
+          "description": "Tải xuống hoặc mở trong Darkroom, công cụ cắt, công cụ nén hoặc công cụ chép lời với tệp đã được chọn sẵn."
+        }
+      ],
+      "advancedDetails": [
+        "MediaRecorder của trình duyệt ghi tệp theo từng đoạn một giây. Chrome, Edge, Firefox và Safari 18.4 trở lên ghi WebM (video VP8 hoặc VP9, âm thanh Opus); Safari cũ hơn ghi MP4 (video H.264, âm thanh AAC). Video được giới hạn ở 2,5 Mbit/s và âm thanh ở 128 kbit/s, nên bản ghi màn hình 1080p tốn từ vài megabyte đến khoảng hai mươi megabyte mỗi phút tùy mức chuyển động.",
+        "Tệp đang ghi của trình ghi không ghi thời lượng trong phần đầu tệp và không có chỉ mục cho biết mỗi giây bắt đầu ở đâu, nên trình phát không hiện thời lượng và không tua được. Khi bạn dừng, thư viện mã nguồn mở Mediabunny sao chép từng gói dữ liệu sang một vùng chứa WebM hoặc MP4 mới có ghi thời lượng và kèm chỉ mục (Cues và SeekHead với WebM, hoặc bảng mẫu MP4). Không có gì bị giải mã hay mã hóa lại, nên hình và tiếng giống hệt từng bit; trong thử nghiệm của chúng tôi, một tệp 79 MB mất chưa tới một phần tư giây trên một máy tính xách tay đời mới.",
+        "Bản ghi màn hình và camera dừng ở 30 phút, bản ghi micro dừng ở 60 phút. Chúng tôi đã đo bộ nhớ của trình duyệt khi ghi với các thiết lập này và chọn giới hạn sao cho một máy tính xách tay 8 GB bộ nhớ vẫn còn dư nhiều, kể cả với những trình duyệt giữ toàn bộ bản ghi trong bộ nhớ cho tới khi dừng.",
+        "Mỗi đoạn một giây cũng được ghi vào bộ nhớ IndexedDB của trình duyệt ngay khi tới (trong thử nghiệm của chúng tôi, mỗi lần ghi mất khoảng 1 ms, tối đa 18 ms). Bản sao bị xóa ngay khi bản ghi hoàn tất hiện trên trang. Sau khi có sự cố, bản sao được đề nghị ở lần tiếp theo bạn mở trình ghi, dưới dạng chuỗi đoạn liên tục từ đầu, và bị xóa sau bảy ngày.",
+        "Gửi sang công cụ khác sẽ đặt tệp vào một kho riêng trong trình duyệt dành cho đúng công cụ đó và mở trang của công cụ, trang này nhận tệp đúng một lần. Lượt bàn giao không được nhận trong mười phút sẽ bị bỏ. Sau đó công cụ tải tệp lên bằng cách tải lên thông thường của mình, với giới hạn dung lượng và thời lượng riêng."
+      ],
+      "whyItMatters": [
+        "Phần lớn việc chỉnh sửa bắt đầu từ một bản ghi, và trình ghi đòi cài đặt hoặc tài khoản sẽ thêm một bước giữa bạn và việc chỉnh sửa. Ở đây bản ghi chỉ cách công cụ hoàn thiện nó một cú nhấp.",
+        "Bản ghi từ trình duyệt không có thời lượng hay điểm tua trông như bị hỏng trong nhiều trình phát và trình chỉnh sửa. Sửa vùng chứa trước khi tải xuống giúp tệp hoạt động như mọi video khác.",
+        "Không gì trong bản ghi rời khỏi máy tính của bạn cho tới khi bạn quyết định gửi, điều này quan trọng khi màn hình hiện email, tài liệu hoặc công việc của khách hàng."
+      ],
+      "useCases": [
+        {
+          "title": "Hướng dẫn phần mềm",
+          "description": "Ghi một cửa sổ trong lúc giải thích, cắt đoạn mở đầu bị hỏng rồi nén lại để gửi vào phiếu hỗ trợ hoặc cuộc trò chuyện."
+        },
+        {
+          "title": "Video nói trước camera",
+          "description": "Quay chính bạn bằng webcam và hoàn thiện clip trong Darkroom với phụ đề và nhạc."
+        },
+        {
+          "title": "Phỏng vấn và ghi chú thoại",
+          "description": "Ghi micro tới một giờ và gửi tệp sang công cụ chép lời âm thanh để có bản văn bản."
+        },
+        {
+          "title": "Báo lỗi",
+          "description": "Ghi lại thẻ đang gặp sự cố, kèm âm thanh của thẻ, và tải xuống một tệp mà lập trình viên có thể tua xem."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Bài trình chiếu 10 phút có thuyết minh",
+          "body": "Chế độ màn hình, chia sẻ một thẻ trình duyệt ở 1920 x 1080 và bật micro. Các trang chiếu đổi sau vài giây, nên tệp WebM khoảng 3 đến 5 MB mỗi phút, tổng cộng khoảng 30 đến 50 MB. Dừng ghi mất khoảng một giây để viết lại vùng chứa; khi phát lại hiện 10:00 và tua ngay lập tức. Nhấn Cắt sẽ mở công cụ cắt với tệp đã được chọn, và cách cắt không mất dữ liệu của nó giữ nguyên chất lượng."
+        },
+        {
+          "title": "Buổi phỏng vấn 45 phút bằng micro",
+          "body": "Chế độ micro ghi Opus ở 128 kbit/s, khoảng 1 MB mỗi phút, nên 45 phút khoảng 43 MB. Đếm ngược không xuất hiện (giới hạn là 60 phút). Nhấn Chép lời sẽ mở công cụ chép lời âm thanh với tệp đã được chọn; việc tải lên và chép lời sau đó theo quy tắc thông thường của công cụ đó."
+        }
+      ],
+      "whenNotToUse": "Đừng dùng cho bản ghi dài hơn giới hạn (30 phút với màn hình hoặc camera, 60 phút với âm thanh): hãy chia buổi ghi thành nhiều phần hoặc dùng trình ghi trên máy tính như OBS Studio, vốn ghi thẳng ra ổ đĩa. Trên điện thoại, trang web thường không dùng được tính năng ghi màn hình; hãy dùng trình ghi màn hình có sẵn của điện thoại rồi tải tệp lên công cụ bạn cần. Công cụ này cũng không vẽ lên màn hình, không đặt hình camera vào góc bản ghi màn hình và không làm nổi bật con trỏ.",
+      "whyMediaManipulator": [
+        "Bản ghi được tạo và lưu trong trình duyệt của bạn; không có gì tới máy chủ của chúng tôi cho tới khi bạn gửi đi.",
+        "Ghi không tiêu tốn bất kỳ giới hạn hằng ngày nào; chỉ công cụ nhận tệp mới tính phần việc của chính nó.",
+        "Tệp được thêm điểm tua trước khi tải xuống mà không mã hóa lại, nên giữ nguyên chất lượng trình duyệt đã ghi.",
+        "Một cú nhấp đưa bản ghi, đã chọn sẵn, sang Darkroom, công cụ cắt, công cụ nén hoặc công cụ chép lời."
+      ],
+      "privacyNote": "Bản ghi được tạo và lưu trong trình duyệt của bạn, và không có gì từ bản ghi tới máy chủ của chúng tôi cho tới khi bạn gửi sang Darkroom, công cụ cắt, công cụ nén hoặc công cụ chép lời; từ lúc đó, bản ghi được xử lý như mọi lần tải lên khác vào công cụ đó, và dữ liệu phân tích không bao giờ chứa tệp, tên tệp, tiêu đề cửa sổ hay tên thiết bị. Việc xử lý chạy trên máy chủ của chính chúng tôi, không qua dịch vụ chuyển mã của bên thứ ba. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí, bạn chọn từ 24 giờ đến 2 năm. Tệp gốc của bạn được giữ nguyên và kết quả là một tệp mới.",
+      "faq": [
+        {
+          "question": "Có gì được tải lên trong lúc tôi ghi không?",
+          "answer": "Không. Trình duyệt ghi vào bộ nhớ và vào kho lưu trữ riêng của nó trên máy tính của bạn. Tệp chỉ được tải lên khi bạn nhấn một trong các nút gửi, và chỉ tới công cụ bạn chọn. Nếu bạn chỉ tải xuống, sẽ không có gì được gửi đi."
+        },
+        {
+          "question": "Tôi có ghi được âm thanh của máy tính hoặc của một thẻ không?",
+          "answer": "Trên Chrome và Edge thì được: đánh dấu tùy chọn chia sẻ âm thanh của thẻ trong hộp thoại chia sẻ của trình duyệt. Khi chia sẻ toàn bộ màn hình trên Windows hoặc ChromeOS, hai trình duyệt này còn chia sẻ được âm thanh hệ thống. Firefox và Safari không cung cấp tính năng này cho trang web, nên ở đó bạn chỉ thêm được micro."
+        },
+        {
+          "question": "Sao trên điện thoại của tôi không có tùy chọn Màn hình?",
+          "answer": "Trình duyệt Android không cho trang web chụp màn hình, và trang này chỉ hiện các chế độ mà trình duyệt thực sự hỗ trợ. Camera và Micro vẫn dùng được. Để ghi màn hình điện thoại, hãy dùng trình ghi có sẵn của máy rồi tải tệp lên công cụ bạn cần."
+        },
+        {
+          "question": "Tệp có định dạng gì?",
+          "answer": "WebM trên Chrome, Edge, Firefox và Safari 18.4 trở lên, với video VP8 hoặc VP9 và âm thanh Opus; MP4 với H.264 và AAC trên Safari cũ hơn. Darkroom, công cụ cắt, công cụ nén và công cụ chép lời đều nhận cả hai. Nếu bạn cần MP4 từ một bản ghi WebM, hãy gửi sang Nén hoặc mở trong Darkroom và xuất ra MP4."
+        },
+        {
+          "question": "Một bản ghi dài được bao lâu?",
+          "answer": "Ba mươi phút với màn hình và camera, sáu mươi phút với micro. Trang hiện giới hạn trước khi bắt đầu, đếm ngược trong phút cuối và tự dừng ở giới hạn, giữ lại toàn bộ phần đã ghi tới lúc đó."
+        },
+        {
+          "question": "Nếu thẻ bị treo giữa chừng khi đang ghi thì sao?",
+          "answer": "Mỗi giây đều được lưu trong trình duyệt ngay khi ghi. Mở lại trình ghi trong cùng trình duyệt, nó sẽ đề nghị bản ghi bị ngắt, đã được sửa để phát và tua được. Chọn Giữ lại để khôi phục hoặc Bỏ đi để xóa. Đề nghị này còn trong bảy ngày."
+        },
+        {
+          "question": "Sao chỉ khi nhấn Ghi thì mới xin quyền?",
+          "answer": "Để việc mở trang không bao giờ bật camera hay micro. Nếu bạn từ chối, hoặc hệ thống chặn trình duyệt, trang sẽ giải thích cách cho phép trong trình duyệt bạn đang dùng, kể cả thiết lập Ghi màn hình & âm thanh hệ thống của macOS."
+        }
+      ],
+      "related": [
+        {
+          "label": "Darkroom",
+          "to": "/tools/content-studio",
+          "description": "Chỉnh sửa bản ghi trên dòng thời gian với phụ đề, tiêu đề và nhạc."
+        },
+        {
+          "label": "Cắt video",
+          "to": "/tools/video-trimmer",
+          "description": "Cắt phần đầu và cuối của bản ghi màn hình hoặc camera mà không mã hóa lại."
+        },
+        {
+          "label": "Nén video",
+          "to": "/tools/compress-video",
+          "description": "Làm một bản ghi dài đủ nhỏ để gửi đi."
+        },
+        {
+          "label": "Chuyển video thành văn bản",
+          "to": "/tools/transcribe-video",
+          "description": "Biến lời nói trong bản ghi thành phụ đề hoặc văn bản."
+        },
+        {
+          "label": "Tách âm thanh khỏi video",
+          "to": "/tools/extract-audio-from-video",
+          "description": "Chỉ giữ phần thuyết minh của bản ghi màn hình thành tệp âm thanh."
+        }
+      ],
+      "embed": {
+        "title": "Ghi",
+        "description": "Chọn Màn hình, Camera hoặc Micro, nhấn Ghi và cho phép những gì trình duyệt yêu cầu. Khi dừng, bạn có thể phát lại, tải xuống hoặc gửi sang công cụ khác."
+      },
+      "ogTitle": "Ghi màn hình, camera hoặc micro",
+      "ogDescription": "Trình ghi chạy ngay trong trình duyệt: màn hình kèm micro và âm thanh của thẻ, webcam hoặc chỉ giọng nói. Tệp ở lại trên máy tính của bạn cho tới khi bạn quyết định làm gì với nó."
+    },
   },
 } as const;
 

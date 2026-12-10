@@ -4,6 +4,7 @@
     "badge": "Mới",
     "tagline": "Chỉnh sửa, xếp lớp và phối video & âm thanh trên dòng thời gian đa track, rồi xuất file, ngay trong trình duyệt của bạn.",
     "backToTools": "Quay lại công cụ",
+    "recordingWaiting": "Bản ghi của bạn ({{name}}) đã sẵn sàng. Tạo một dự án hoặc mở một dự án gần đây, bản ghi sẽ được thêm vào phần media của dự án đó.",
     "slots": {
       "mediaBin": {
         "title": "Phương tiện"
@@ -113,7 +114,11 @@
       "rebuildAll": "Dựng lại",
       "rebuildAllTitle": "Dựng lại các bản xem trước cũ?",
       "rebuildAllBody": "Darkroom mã hóa lại bản xem trước của {{count}} clip từ tệp gốc, mỗi lần vài clip. Bạn có thể tiếp tục chỉnh sửa; mỗi clip chuyển sang bản xem trước mới khi sẵn sàng. Bản dựng và bản xuất của bạn không bị ảnh hưởng.",
-      "rebuildAllConfirm": "Dựng lại bản xem trước"
+      "rebuildAllConfirm": "Dựng lại bản xem trước",
+      "record": "Ghi",
+      "recordScreen": "Ghi màn hình",
+      "recordCamera": "Ghi camera",
+      "recordMicrophone": "Ghi âm lồng tiếng (micro)"
     },
     "preview": {
       "empty": "Thêm một clip để xem trước bản dựng của bạn",
