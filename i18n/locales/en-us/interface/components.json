@@ -543,7 +543,7 @@
       "refresh": "Refresh my plan",
       "confirmedPro": {
         "title": "Welcome to Pro",
-        "body": "Your payment went through and your plan is now Pro: the highest daily limits, and the largest Motion allowance as the Motion editor rolls out."
+        "body": "Your payment went through and your plan is now Pro: the highest daily limits and the largest daily Motion allowance. Motion, the SVG animation editor, is in beta and open to everyone; each plan's daily exports are in the table on the pricing page."
       }
     },
     "offer": {

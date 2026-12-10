@@ -2210,7 +2210,7 @@
     "pendingFrom": "Premium from {{date}}",
     "proBadge": "Best for Motion",
     "recommended": "Recommended",
-    "motionNote": "Motion, the SVG animation editor, is rolling out. Its allowances are listed so you can see what each plan includes."
+    "motionNote": "Motion, the SVG animation editor, is in beta and open to everyone. Each plan's daily Motion exports are in the table above."
   },
   "account": {
     "title": "Your account",
