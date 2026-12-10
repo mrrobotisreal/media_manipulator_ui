@@ -10,8 +10,9 @@ import { localeIndexing } from '@/lib/metadata';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_ORIGIN, type JsonLd } from '@/lib/seo';
 
 // Metadata is written here, like /pricing's: lib/seo.ts's map falls back to the
-// noindex 404 entry for any path it does not know. The <title> and description
-// reuse the page's own localized heading and intro.
+// noindex 404 entry for any path it does not know. The <title> reuses the page's
+// own localized heading; the description has its own key (MM186: the visible
+// intro is longer than a search result shows).
 type PageParams = { params: Promise<{ lang: string }> };
 
 const canonicalFor = (locale: string) => {
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   const locale = resolveLangParam(lang);
   const t = getServerMetadataT('interface', locale);
   const title = `${t('interface:voices.title')} — ${SITE_NAME}`;
-  const description = t('interface:voices.intro');
+  const description = t('interface:voices.metaDesc');
   const canonical = canonicalFor(locale);
   // MM86: public (translated + reviewed) locales only; others are noindex with no hreflang.
   const indexing = localeIndexing('/voices', locale);
