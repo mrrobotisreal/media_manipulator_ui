@@ -31,7 +31,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { useMediaQuery } from '@/lib/useMediaQuery';
 import { useLocalization } from '@/i18n/useLocalization';
-import { useStudioStore, clipDuration, clipEnd, MEDI_HISTORY_PREFIX, AGENT_HISTORY_PREFIX } from '@/lib/studioStore';
+import { useStudioStore, clipDuration, clipEnd, MEDI_HISTORY_PREFIX } from '@/lib/studioStore';
 import { MEDI_BRAND } from '@/lib/assistant/brand';
 import {
   useProjectQuery,
@@ -79,6 +79,8 @@ import VersionsPanel from './versions-panel';
 import CanvasDialog from './canvas-dialog';
 import { useStudioCopilot } from './studio-copilot';
 import { ConnectorLinkControl } from '@/components/content-studio/connector-link';
+import { ConnectorBanner } from './connector-banner';
+import { connectorHistoryText } from './connector-names';
 import ExportsPanel from './exports-panel';
 import PreferencesDialog from './preferences-dialog';
 import MediaBin from './media-bin';
@@ -743,6 +745,9 @@ const Editor: React.FC<{
         </div>
       </div>
 
+      {/* MM209: an AI app is working on this tab (names it, its plan and calls, Undo and Stop). */}
+      {embedded ? null : <ConnectorBanner projectId={projectId} />}
+
       {/* Timeline editing is pointer-heavy; nudge small screens toward desktop. */}
       <p className="lg:hidden text-xs text-premium/90 -mt-1">{t('contentStudio.editor.mobileHint')}</p>
 
@@ -856,7 +861,7 @@ const Editor: React.FC<{
           true browser fullscreen; re-mounts (and replays) each time focus is
           re-entered. */}
       {focused ? (
-        <div className="cs-focus-hint pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-surface-0/80 px-4 py-2 text-xs font-medium text-foreground shadow-lg">
+        <div className="mm-motion-always cs-focus-hint pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-surface-0/80 px-4 py-2 text-xs font-medium text-foreground shadow-lg">
           {t('contentStudio.focus.hint')}
         </div>
       ) : null}
@@ -905,10 +910,12 @@ const EMPTY_DRAFT_SUMMARY: DraftChangeSummary = {
 
 /**
  * "Medi|Cinematic grade" → "Medi: Cinematic grade" (the brand comes from one place);
- * "Agent|Add text" → "AI app: Add text" (MM208, localized).
+ * "Agent|claude|s:Add a title" → "Claude: Add a title" (MM208/MM209, localized).
  */
 function historyLabelText(label: string, t: (key: string, opts?: Record<string, unknown>) => string): string {
-  if (label.startsWith(AGENT_HISTORY_PREFIX)) return t('contentStudio.connector.historyLabel', { step: label.slice(AGENT_HISTORY_PREFIX.length) });
+  // MM209: "Agent|claude|s:Cut the pauses" → "Claude: Cut the pauses" (the app and the tool names localized).
+  const agent = connectorHistoryText(label, t);
+  if (agent !== null) return agent;
   return label.startsWith(MEDI_HISTORY_PREFIX) ? `${MEDI_BRAND}: ${label.slice(MEDI_HISTORY_PREFIX.length)}` : label;
 }
 

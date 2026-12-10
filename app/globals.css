@@ -460,15 +460,9 @@ body.cs-focused [data-site-footer] {
 .cs-focus-hint {
   animation: cs-focus-hint 2.5s ease forwards;
 }
-@media (prefers-reduced-motion: reduce) {
-  /* Keep the hint readable (don't fade) when motion is reduced. */
-  .cs-focus-hint {
-    animation: none;
-  }
-}
 
 /* Darkroom part 18: a locked track shakes once when an edit is rejected.
- * Honors reduced motion (the toast still explains the rejection). */
+ * Runs regardless of prefers-reduced-motion (the row carries .mm-motion-always, Mitch 2026-11-28). */
 @keyframes cs-lock-shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-4px); }
@@ -479,10 +473,19 @@ body.cs-focused [data-site-footer] {
 .cs-lock-shake {
   animation: cs-lock-shake 0.4s ease;
 }
-@media (prefers-reduced-motion: reduce) {
-  .cs-lock-shake {
-    animation: none;
-  }
+
+/* MM209: a clip a connected AI app's call just changed flashes teal once (the overlay is
+ * re-keyed per call, so a second change flashes again). Opacity and box-shadow on an overlay
+ * only; runs regardless of prefers-reduced-motion (the overlay carries .mm-motion-always). */
+@keyframes cs-agent-touch {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.cs-agent-touch {
+  box-shadow: inset 0 0 0 2px var(--accent-data), 0 0 12px 0 color-mix(in srgb, var(--accent-data) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-data) 14%, transparent);
+  animation: cs-agent-touch 1.6s var(--ease-instrument) forwards;
 }
 
 /* ============================================================

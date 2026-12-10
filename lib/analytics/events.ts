@@ -314,6 +314,8 @@ export const EVENTS = {
   CONNECTOR_CONNECTED: 'connector_connected',
   CONNECTOR_REVOKED: 'connector_revoked',
   CONNECTOR_CALL: 'connector_call',
+  // MM209: Stop on Darkroom's "an AI app is editing" banner.
+  CONNECTOR_STOPPED: 'connector_stopped',
 
   // --- Quality --------------------------------------------------------------
   CLIENT_ERROR: 'client_error',
@@ -549,6 +551,7 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   connector_connected: PRIORITY_HIGH,
   connector_revoked: PRIORITY_HIGH,
   connector_call: PRIORITY_NORMAL,
+  connector_stopped: PRIORITY_HIGH,
 
   // Quality
   client_error: PRIORITY_HIGH,
@@ -2003,10 +2006,23 @@ export interface ConnectorRevokedProps {
   entry: 'account';
 }
 
+/** MM209: the connector's tool groups (the API's toolspec.go). */
+export type ConnectorToolGroupProp = 'read' | 'cut' | 'look' | 'frame' | 'text' | 'time' | 'sound' | 'marker' | 'plan' | 'build';
+
 export interface ConnectorCallProps {
-  /** The tool's fixed name (`get_project`, `add_text` today). */
+  /** The tool's fixed name (`get_project`, `split`, `grade`, `propose_plan`, ...). */
   tool: string;
+  /** MM209: the tool's group. */
+  group: ConnectorToolGroupProp;
   outcome: 'ok' | 'refused' | 'error';
+}
+
+/** MM209: the user pressed Stop on Darkroom's AI app banner. */
+export interface ConnectorStoppedProps {
+  /** The app that last acted on the tab. */
+  app: ConnectorAppProp;
+  /** AI app calls the tab answered this session. */
+  calls_bucket: '0' | '1' | '2-5' | '6-20' | '21+';
 }
 
 export interface ClientErrorProps {
@@ -2231,6 +2247,7 @@ export interface EventPropsMap {
   connector_connected: ConnectorConnectedProps;
   connector_revoked: ConnectorRevokedProps;
   connector_call: ConnectorCallProps;
+  connector_stopped: ConnectorStoppedProps;
 
   client_error: ClientErrorProps;
   web_vital: WebVitalProps;

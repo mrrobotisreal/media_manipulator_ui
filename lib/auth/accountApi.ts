@@ -109,6 +109,8 @@ export interface TierLimits {
   photoContentLayers?: number;
   /** Medi (MM104): daily copilot edits; 0 = sign-in required, -1 unlimited. Absent on APIs before MM104. */
   assistantTurns?: number;
+  /** AI app connector (MM208): tool calls per day; 0 = none (anonymous), -1 unlimited. Absent on APIs before MM208. */
+  connectorCallsPerDay?: number;
   /** Longest counted export in ms; 0 means no cap. */
   vectorMaxDurationMs?: number;
   // Darkroom outputs (MM118). Optional: absent on APIs before MM118.

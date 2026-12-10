@@ -543,6 +543,18 @@
             "title": "5. Xem trước bản dựng",
             "body": "Dùng các nút điều khiển dưới bản xem trước để phát/tạm dừng, đi từng khung hình, hoặc nhảy về đầu/cuối. Kéo trên thước dòng thời gian để tua — kéo đến mép và dòng thời gian tự cuộn để bạn đến được bất kỳ điểm nào. Khi phát, khung nhìn tự động theo đầu phát."
           },
+          "captions": {
+            "title": "Phụ đề",
+            "body": "Nhấp “Tạo” trên track phụ đề để chép lời âm thanh thành phụ đề căn thời gian theo từng từ (một tác vụ AI). Chọn một đoạn để sửa nội dung và thời gian, rồi chọn một trong mười hai kiểu hoặc tự đặt phông chữ, màu, viền và hiệu ứng động: tô màu karaoke, tô sáng, bật nảy, nhún nhảy, từng từ một, tô sáng bằng khung, mờ dần, máy đánh chữ hoặc phát sáng. Với Premium hoặc Pro, bạn có thể kéo ranh giới giữa các từ để căn lại thời gian, nhấp vào một từ để nhấn mạnh, dùng “Căn lại theo âm thanh” để quay về thời gian đã chép và lưu kiểu riêng vào tài khoản (Premium giữ 10 kiểu, Pro không giới hạn). Kiểu dáng và hiệu ứng động được in vào video; tệp SRT và VTT chỉ chứa văn bản."
+          },
+          "editByText": {
+            "title": "Sửa bằng văn bản",
+            "body": "Khi đã có phụ đề với thời gian theo từng từ, hãy bấm Bản chép lời trên thanh công cụ của dòng thời gian. Lời nói hiện ra thành văn bản, mỗi phụ đề một dòng, và từ đang được nói sẽ sáng lên khi phát. Bấm vào một từ để nhảy tới đó; Shift+bấm vào một từ khác để chọn mọi thứ ở giữa. Nhấn Delete hoặc Backspace thì đoạn đó bị cắt khỏi mọi track và các clip, phụ đề, điểm đánh dấu phía sau dồn lên. Một lần Hoàn tác sẽ đưa tất cả trở lại. Các khoảng ngừng dài hơn nửa giây hiện thành chip như \"ngừng 1,4 giây\" và cắt được giống như từ. Xóa khoảng lặng liệt kê mọi khoảng ngừng dài hơn độ dài bạn đặt (0,3 đến 3 giây, mặc định 0,8), giữ 0,15 giây để lấy hơi ở mỗi bên, cho biết bạn tiết kiệm được bao nhiêu thời gian và cắt những chỗ bạn đánh dấu trong một bước; nhạc không có lời cũng trông như khoảng ngừng, nên hãy xem danh sách trước. Nếu bạn di chuyển hoặc cắt tỉa clip theo cách khác, bảng sẽ báo bản chép lời đã cũ và đề nghị tạo lại phụ đề trước khi cắt. Việc sửa chữ của một từ vẫn thực hiện trong làn phụ đề."
+          },
+          "aiApp": {
+            "title": "Để ứng dụng AI chỉnh sửa (thử nghiệm)",
+            "body": "Trình kết nối ứng dụng AI của Darkroom cho phép Claude hoặc ChatGPT chỉnh sửa dự án bạn đang mở. Tính năng đang thử nghiệm và chưa mở cho mọi tài khoản. Khi tài khoản của bạn dùng được, nhấn “Kết nối ứng dụng AI” trên thanh công cụ, sao chép địa chỉ, thêm vào ứng dụng (trong Claude: Customize, Connectors, Add custom connector; trong ChatGPT: Plugins, Add custom MCP server), đăng nhập bằng tài khoản Media Manipulator và chọn những gì ứng dụng được làm. Sau đó giữ dự án mở và nhờ ứng dụng chỉnh sửa, chẳng hạn “cắt khoảng lặng dài sau phần mở đầu” hoặc “thêm tiêu đề ở đầu video”. Ứng dụng có thể cho xem kế hoạch theo các bước đánh số trước. Mỗi chỉnh sửa là một bước trong lịch sử hoàn tác của Darkroom, mang tên ứng dụng, và các clip bị thay đổi sẽ sáng lên trong chốc lát trên dòng thời gian. Dải dưới thanh công cụ liệt kê những gì ứng dụng đã làm, có “Hoàn tác thay đổi gần nhất của nó” và “Dừng”, nút chấm dứt ngay quyền truy cập thẻ của ứng dụng AI. Xuất video, phụ đề và các tác vụ khác vẫn do bạn làm: ứng dụng sẽ cho bạn biết cần nhấn nút nào."
+          },
           "export": {
             "title": "6. Xuất",
             "body": "Nhấp “Xuất”, chọn tên tệp, định dạng và chất lượng, Darkroom sẽ kết xuất toàn bộ dòng thời gian của bạn trên máy chủ — ghép các track video, trộn âm thanh và áp dụng hiệu ứng — rồi đưa cho bạn liên kết tải xuống. MP4 H.264 phát được ở mọi nơi; danh sách định dạng còn có H.265, MOV, MKV và tệp chỉ có âm thanh, kèm gói mở khóa từng định dạng. Kết xuất diễn ra trên GPU nên dự án lớn cũng hoàn tất nhanh."
@@ -563,14 +575,6 @@
             "studioDesc": "Mở trình biên tập đa track.",
             "video": "Bắt đầu với video",
             "videoDesc": "Chuyển đổi, nén và cắt đoạn tệp video."
-          },
-          "captions": {
-            "title": "Phụ đề",
-            "body": "Nhấp “Tạo” trên track phụ đề để chép lời âm thanh thành phụ đề căn thời gian theo từng từ (một tác vụ AI). Chọn một đoạn để sửa nội dung và thời gian, rồi chọn một trong mười hai kiểu hoặc tự đặt phông chữ, màu, viền và hiệu ứng động: tô màu karaoke, tô sáng, bật nảy, nhún nhảy, từng từ một, tô sáng bằng khung, mờ dần, máy đánh chữ hoặc phát sáng. Với Premium hoặc Pro, bạn có thể kéo ranh giới giữa các từ để căn lại thời gian, nhấp vào một từ để nhấn mạnh, dùng “Căn lại theo âm thanh” để quay về thời gian đã chép và lưu kiểu riêng vào tài khoản (Premium giữ 10 kiểu, Pro không giới hạn). Kiểu dáng và hiệu ứng động được in vào video; tệp SRT và VTT chỉ chứa văn bản."
-          },
-          "editByText": {
-            "title": "Sửa bằng văn bản",
-            "body": "Khi đã có phụ đề với thời gian theo từng từ, hãy bấm Bản chép lời trên thanh công cụ của dòng thời gian. Lời nói hiện ra thành văn bản, mỗi phụ đề một dòng, và từ đang được nói sẽ sáng lên khi phát. Bấm vào một từ để nhảy tới đó; Shift+bấm vào một từ khác để chọn mọi thứ ở giữa. Nhấn Delete hoặc Backspace thì đoạn đó bị cắt khỏi mọi track và các clip, phụ đề, điểm đánh dấu phía sau dồn lên. Một lần Hoàn tác sẽ đưa tất cả trở lại. Các khoảng ngừng dài hơn nửa giây hiện thành chip như \"ngừng 1,4 giây\" và cắt được giống như từ. Xóa khoảng lặng liệt kê mọi khoảng ngừng dài hơn độ dài bạn đặt (0,3 đến 3 giây, mặc định 0,8), giữ 0,15 giây để lấy hơi ở mỗi bên, cho biết bạn tiết kiệm được bao nhiêu thời gian và cắt những chỗ bạn đánh dấu trong một bước; nhạc không có lời cũng trông như khoảng ngừng, nên hãy xem danh sách trước. Nếu bạn di chuyển hoặc cắt tỉa clip theo cách khác, bảng sẽ báo bản chép lời đã cũ và đề nghị tạo lại phụ đề trước khi cắt. Việc sửa chữ của một từ vẫn thực hiện trong làn phụ đề."
           }
         }
       },
@@ -2227,6 +2231,7 @@
       "photoPresets": "Cài đặt sẵn {{brand}} được lưu",
       "assistantGuide": "Trợ lý hướng dẫn {{medi}} trên trang",
       "assistantTurns": "Lượt chỉnh sửa bằng copilot {{medi}} mỗi ngày",
+      "connectorCallsPerDay": "Số lần gọi trình kết nối ứng dụng AI mỗi ngày (thử nghiệm)",
       "studioFormats": "Định dạng xuất của Darkroom",
       "studioAnimatedCaptions": "Phụ đề động Darkroom",
       "studioCaptionWordEdit": "Căn thời gian phụ đề theo từng từ",
@@ -2847,6 +2852,8 @@
     "timelineBody": "Dòng thời gian chính xác đến từng khung hình — đầu phát và mép clip bắt dính theo tốc độ khung hình của dự án. Các track được ghép theo thứ tự xếp chồng, nên clip trên track cao hơn hiển thị đè lên các track bên dưới. Đó là cách tiêu đề, logo và lớp phủ hình-trong-hình nằm trên video nền của bạn.",
     "editByTextTitle": "Sửa bằng văn bản",
     "editByTextBody": "Mở Bản chép lời trên thanh công cụ của dòng thời gian và phụ đề sẽ hiện ra dưới dạng văn bản. Bấm vào một từ để nhảy tới đó, Shift+bấm để chọn một đoạn và nhấn Delete: các từ đó bị cắt khỏi mọi track cùng lúc, phần còn lại dồn lên, và phụ đề cùng điểm đánh dấu di chuyển theo. Khoảng ngừng hiện thành các chip và cắt được theo cùng cách. Xóa khoảng lặng liệt kê mọi khoảng ngừng dài hơn độ dài bạn chọn (mặc định 0,8 giây), giữ một hơi ngắn ở mỗi bên và cắt những chỗ bạn đánh dấu trong một bước. Tính năng này dùng phụ đề có thời gian theo từng từ; nếu bạn di chuyển hoặc cắt tỉa clip ở nơi khác, bảng sẽ nhắc bạn tạo lại phụ đề trước khi cắt.",
+    "aiAppTitle": "Ứng dụng AI (thử nghiệm)",
+    "aiAppBody": "Darkroom có một trình kết nối cho phép ứng dụng AI như Claude hoặc ChatGPT làm việc trên dự án bạn đang mở. Tính năng đang thử nghiệm và chưa mở cho mọi tài khoản; khi tài khoản của bạn dùng được, thanh công cụ sẽ hiện “Kết nối ứng dụng AI” cùng địa chỉ để dán vào ứng dụng. Ứng dụng có thể đọc dự án và phụ đề, rồi cắt, cắt tỉa, chỉnh màu, thêm tiêu đề, tạo kiểu phụ đề, đổi tốc độ, chỉnh âm thanh, thêm điểm đánh dấu và đưa tệp từ thư viện của bạn lên dòng thời gian. Mỗi chỉnh sửa là một bước bạn có thể hoàn tác. Trong lúc ứng dụng làm việc, một dải dưới thanh công cụ ghi tên ứng dụng, liệt kê những gì nó đã làm, và có “Hoàn tác thay đổi gần nhất của nó” cùng “Dừng”, nút chấm dứt ngay quyền truy cập thẻ của nó. Ứng dụng không thể xóa dự án, bắt đầu xuất video hay tác vụ khác, hoặc thay đổi tài khoản hay thanh toán của bạn, và tệp gốc của bạn không được gửi đi.",
     "exportTitle": "Xuất",
     "exportBody": "Xuất sẽ kết xuất toàn bộ chuỗi — mọi track, đoạn cắt và lớp phủ — trên máy chủ. Ai cũng có thể xuất MP4 với video H.264 và âm thanh AAC, hoặc chỉ âm thanh dạng MP3 và WAV. Tài khoản miễn phí có thêm MP4 H.265 (HEVC), cùng chất lượng nhưng dung lượng chỉ khoảng một nửa. Premium và Pro có thêm MOV (cho Final Cut và iMovie), WebM với VP9 và Opus (dành cho website), MKV, âm thanh Opus và tệp .opus, track phụ đề nhúng mà người xem có thể bật hoặc tắt (văn bản thuần: kiểu chữ và hiệu ứng động chỉ giữ được khi in cứng vào video), cùng cài đặt nâng cao: tự kết hợp định dạng chứa và codec, bitrate âm thanh và mono. Bản xuất WebM có thể phải chờ một lát trong hàng đợi để có bộ mã hóa. Gói Pro có thêm AV1 (tệp nhẹ nhất ở chất lượng cao; thiết bị đời cũ có thể không phát được), ProRes 422 MOV để giao dự án cho Final Cut, Premiere hoặc Resolve (tạo từ timeline 8-bit; tệp rất lớn nên hộp thoại hiển thị dung lượng ước tính), cùng FLAC lossless và WAV 24-bit cho bản master âm nhạc.",
     "limitationsTitle": "Hạn chế",

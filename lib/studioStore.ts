@@ -242,7 +242,7 @@ interface StudioState {
   applyAssistantOps: (
     summary: string,
     ops: unknown,
-    opts?: { signedIn?: boolean; captionWordEdit?: boolean; historyPrefix?: typeof MEDI_HISTORY_PREFIX | typeof AGENT_HISTORY_PREFIX },
+    opts?: { signedIn?: boolean; captionWordEdit?: boolean; historyPrefix?: typeof MEDI_HISTORY_PREFIX | AgentHistoryPrefix },
   ) => StudioAssistantApplyResult;
   /** MM109: the label of the step Undo / Redo would take (undefined = unlabelled). */
   undoLabel: () => string | undefined;
@@ -773,8 +773,13 @@ export type StudioAssistantApplyResult =
 
 /** History label prefix of a Medi edit (shown as "Medi: <summary>" in the undo tooltip). */
 export const MEDI_HISTORY_PREFIX = 'Medi|';
-/** MM184: history label prefix of an outside AI app's edit (the agent spike; "AI app: <summary>" in the undo tooltip). */
+/**
+ * MM184: history label prefix of an outside AI app's edit. MM209 adds the app and what the step
+ * names: `Agent|<app>|s:<the app's summary>` or `Agent|<app>|t:<tool>` (the tool's translated
+ * name), shown as "Claude: Cut at the beats" in the undo tooltip (`connectorHistoryLabel`).
+ */
 export const AGENT_HISTORY_PREFIX = 'Agent|';
+export type AgentHistoryPrefix = `${typeof AGENT_HISTORY_PREFIX}${string}`;
 
 type StudioPatch = Partial<StudioState> | ((s: StudioState) => Partial<StudioState>);
 

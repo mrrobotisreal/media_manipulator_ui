@@ -927,8 +927,13 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   connector_connected: z.object({ app: connectorApp, permissions_count: z.number().int().min(1).max(3) }).strict(),
   connector_revoked: z.object({ app: connectorApp, entry: z.literal('account') }).strict(),
   connector_call: z
-    .object({ tool: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/), outcome: z.enum(['ok', 'refused', 'error']) })
+    .object({
+      tool: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/),
+      group: z.enum(['read', 'cut', 'look', 'frame', 'text', 'time', 'sound', 'marker', 'plan', 'build']),
+      outcome: z.enum(['ok', 'refused', 'error']),
+    })
     .strict(),
+  connector_stopped: z.object({ app: connectorApp, calls_bucket: z.enum(['0', '1', '2-5', '6-20', '21+']) }).strict(),
 
   client_error: z
     .object({
