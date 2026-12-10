@@ -6,8 +6,13 @@ import { Button } from '@/components/ui/button';
 import { useLocalization } from '@/i18n/useLocalization';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import type { PhotoProjectSummary } from '@/lib/photo/projectsApi';
+import { photoAccept } from '@/lib/photo/psd';
 
-/** `/photo/new`: the drop zone, the one local project, and (signed in) recent projects. */
+/**
+ * `/photo/new`: the drop zone, the one local project, and (signed in) recent projects.
+ * `psd` (MM220) is the server's `capabilities.psd`: when it reads Photoshop files the
+ * picker offers them and one line says how they open.
+ */
 export function OpenScreen({
   onFile,
   localName,
@@ -15,6 +20,7 @@ export function OpenScreen({
   recent,
   onOpenRecent,
   error,
+  psd = false,
 }: {
   onFile: (file: File) => void;
   localName: string | null;
@@ -22,6 +28,7 @@ export function OpenScreen({
   recent: PhotoProjectSummary[];
   onOpenRecent: (id: string) => void;
   error: string | null;
+  psd?: boolean;
 }) {
   const { t } = useLocalization('interface');
   const input = React.useRef<HTMLInputElement>(null);
@@ -45,8 +52,13 @@ export function OpenScreen({
       >
         <p className="text-sm text-muted-foreground">{t('photo.open.drop')}</p>
         <Button onClick={() => input.current?.click()}>{t('photo.open.choose')}</Button>
-        <input ref={input} type="file" accept="image/*,.heic,.heif,.tif,.tiff" className="sr-only" data-testid="photo-file-input" aria-label={t('photo.open.choose')} onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+        <input ref={input} type="file" accept={photoAccept(psd)} className="sr-only" data-testid="photo-file-input" aria-label={t('photo.open.choose')} onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
         <p className="text-xs text-muted-foreground">{t('photo.open.hint')}</p>
+        {psd ? (
+          <p className="max-w-prose text-xs text-muted-foreground" data-testid="photo-psd-line">
+            {t('photo.open.psdNote')}
+          </p>
+        ) : null}
       </div>
       {error ? (
         <p role="alert" className="text-sm text-destructive">

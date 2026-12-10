@@ -819,6 +819,21 @@
       "punchy-social": "SNS向けビビッド",
       "moody": "ムーディー",
       "golden-hour": "ゴールデンアワー"
+    },
+    "connector": {
+      "button": "AIアプリ",
+      "title": "接続済みのAIアプリ",
+      "body": "接続したAIアプリは、このプロジェクトを読み取り、依頼された編集を行えます。編集は1つずつ元に戻せるステップになります。",
+      "linked": "リンク済み。接続済みのAIアプリはこのタブで作業します。",
+      "linking": "このタブをリンクしています…",
+      "retrying": "接続が切れました。{{seconds}}秒後に再試行します。",
+      "replaced": "別のタブがこのプロジェクトを引き継ぎました。AIアプリは現在そのタブで作業しています。",
+      "off": "コネクタはオフになっています。",
+      "linkThisTab": "代わりにこのタブをリンク",
+      "manage": "接続済みアプリを管理",
+      "statusLinked": "リンク済み",
+      "statusNotLinked": "未リンク",
+      "historyLabel": "AIアプリ：{{step}}"
     }
   },
   "toolPage": {
