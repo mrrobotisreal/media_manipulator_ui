@@ -16693,6 +16693,156 @@ const frToolPages = {
         },
       ],
     },
+    // MM203: the recorder page (model-written by Opus 5.5; native review pending).
+    recorder: {
+      "name": "Enregistreur d’écran, de caméra et audio",
+      "h1": "Enregistrez votre écran, votre caméra ou votre micro dans le navigateur",
+      "tagline": "Enregistrez un écran, une fenêtre ou un onglet, votre webcam ou seulement votre voix, relisez et parcourez le résultat, puis téléchargez-le ou envoyez-le directement vers Darkroom, l’outil de coupe, le compresseur ou un outil de transcription.",
+      "metaTitle": "Enregistreur d’écran, webcam et voix en ligne | Media Manipulator",
+      "metaDescription": "Enregistrez votre écran, votre webcam ou votre micro dans le navigateur sans rien envoyer. Parcourez le résultat, téléchargez-le ou ouvrez-le dans un éditeur vidéo, un outil de coupe ou de transcription.",
+      "intro": "Cet enregistreur capture votre écran, votre caméra ou votre micro avec le moteur d’enregistrement du navigateur lui-même : le fichier est créé sur votre ordinateur et rien n’est envoyé pendant l’enregistrement. Le mode écran peut ajouter votre micro et, dans Chrome et Edge, le son de l’onglet partagé. À l’arrêt, le fichier est réorganisé pour que les lecteurs connaissent sa durée et puissent sauter à n’importe quel moment, et vous pouvez le regarder avant de décider quoi en faire. Téléchargez-le, ou transmettez-le à Darkroom pour le monter, à l’outil de coupe pour retirer le début et la fin, au compresseur pour l’alléger ou à un outil de transcription pour obtenir le texte. Seule cette dernière étape envoie quelque chose, et elle passe par l’outil choisi exactement comme si vous y aviez sélectionné le fichier vous-même.",
+      "whatItDoes": [
+        "Enregistre un écran entier, une fenêtre ou un onglet du navigateur, choisi dans la fenêtre de partage du navigateur, avec votre micro si vous le souhaitez.",
+        "Enregistre le son de l’onglet partagé dans Chrome et Edge, et le son de tout l’ordinateur lors du partage d’un écran sous Windows et ChromeOS, mixé avec le micro sur une seule piste.",
+        "Enregistre votre webcam avec ou sans micro, ou seulement le micro pour une note vocale, une interview ou une voix off.",
+        "Affiche un chronomètre à côté de la durée maximale, le niveau du micro en direct et un compte à rebours pendant la dernière minute avant l’arrêt automatique.",
+        "Réécrit le conteneur du fichier terminé (sans toucher à l’image ni au son) pour qu’il indique sa durée et comporte des repères de navigation, puis le lit avec une barre de progression.",
+        "Enregistre chaque seconde dans le stockage du navigateur pendant l’enregistrement : si la page plante ou si l’onglet se ferme, la visite suivante vous propose ce qui a été capturé."
+      ],
+      "flowSteps": [
+        {
+          "title": "Choisissez quoi enregistrer",
+          "description": "Écran, Caméra ou Micro. Écran et Caméra peuvent ajouter le micro ; Écran peut aussi ajouter le son de l’onglet là où le navigateur le permet."
+        },
+        {
+          "title": "Cliquez sur Enregistrer",
+          "description": "C’est seulement maintenant que le navigateur demande l’autorisation. Pour l’écran, il ouvre sa fenêtre de partage, où vous choisissez un écran, une fenêtre ou un onglet."
+        },
+        {
+          "title": "Enregistrez puis arrêtez",
+          "description": "Arrêtez depuis la page ou depuis la barre « Arrêter le partage » du navigateur. Un compte à rebours apparaît près de la limite, et l’enregistrement se termine tout seul à la limite."
+        },
+        {
+          "title": "Relisez-le",
+          "description": "Le fichier reçoit sa durée et ses repères de navigation, puis il est lu sur la page pour que vous puissiez aller à n’importe quel moment."
+        },
+        {
+          "title": "Gardez-le ou envoyez-le",
+          "description": "Téléchargez-le ou ouvrez-le dans Darkroom, l’outil de coupe, le compresseur ou un outil de transcription, avec le fichier déjà sélectionné."
+        }
+      ],
+      "advancedDetails": [
+        "Le MediaRecorder du navigateur écrit le fichier par tranches d’une seconde. Chrome, Edge, Firefox et Safari 18.4 ou plus récent écrivent du WebM (vidéo VP8 ou VP9, son Opus) ; les versions antérieures de Safari écrivent du MP4 (vidéo H.264, son AAC). La vidéo est plafonnée à 2,5 Mbit/s et le son à 128 kbit/s, ce qui donne pour un enregistrement d’écran en 1080p entre quelques mégaoctets et une vingtaine de mégaoctets par minute selon le mouvement.",
+        "Le fichier en direct d’un enregistreur n’indique pas sa durée dans son en-tête et n’a pas d’index indiquant où commence chaque seconde : les lecteurs n’affichent donc pas de durée et ne peuvent pas sauter. À l’arrêt, la bibliothèque open source Mediabunny copie chaque paquet dans un nouveau conteneur WebM ou MP4 qui indique la durée et contient l’index (Cues et SeekHead en WebM, ou une table d’échantillons MP4). Rien n’est décodé ni réencodé : l’image et le son sont identiques au bit près ; sur un ordinateur portable récent, un fichier de 79 Mo a pris moins d’un quart de seconde lors de notre test.",
+        "Les enregistrements d’écran et de caméra s’arrêtent à 30 minutes, ceux du micro à 60. Nous avons mesuré la mémoire du navigateur en enregistrant avec ces réglages et choisi ces limites pour qu’un ordinateur portable avec 8 Go de mémoire garde une bonne marge, y compris dans les navigateurs qui gardent tout l’enregistrement en mémoire jusqu’à l’arrêt.",
+        "Chaque tranche d’une seconde est aussi écrite dans le stockage IndexedDB du navigateur dès son arrivée (environ 1 ms par écriture, 18 ms au maximum, lors de notre test). La copie est supprimée dès que l’enregistrement terminé est sur la page. Après un plantage, elle vous est proposée lors de votre prochaine visite de l’enregistreur, sous la forme de la suite continue de tranches depuis le début, et elle est oubliée au bout de sept jours.",
+        "L’envoi vers un autre outil place le fichier dans un stockage distinct du navigateur réservé à cet outil précis et ouvre sa page, qui le récupère une seule fois. Une transmission non récupérée en dix minutes est abandonnée. L’outil envoie ensuite le fichier avec son envoi habituel, en appliquant ses propres limites de taille et de durée."
+      ],
+      "whyItMatters": [
+        "La plupart des montages commencent par un enregistrement, et un enregistreur qui exige une installation ou un compte ajoute une étape entre vous et le montage. Ici, l’enregistrement est à un clic de l’outil qui le termine.",
+        "Un enregistrement de navigateur sans durée ni repères de navigation semble cassé dans de nombreux lecteurs et éditeurs. Corriger le conteneur avant le téléchargement fait que le fichier se comporte comme n’importe quelle autre vidéo.",
+        "Rien de l’enregistrement ne quitte votre ordinateur tant que vous ne décidez pas de l’envoyer, ce qui compte quand l’écran montre des e-mails, des documents ou le travail d’un client."
+      ],
+      "useCases": [
+        {
+          "title": "Tutoriels logiciels",
+          "description": "Enregistrez une fenêtre avec vos explications, coupez le faux départ et compressez-la pour un ticket ou une discussion."
+        },
+        {
+          "title": "Vidéos face caméra",
+          "description": "Filmez-vous avec la webcam et finalisez le clip dans Darkroom avec des sous-titres et de la musique."
+        },
+        {
+          "title": "Interviews et notes vocales",
+          "description": "Enregistrez le micro jusqu’à une heure et envoyez le fichier à l’outil de transcription audio pour en obtenir une version texte."
+        },
+        {
+          "title": "Rapports de bug",
+          "description": "Capturez l’onglet où quelque chose ne marche pas, avec son son, et téléchargez un fichier que les développeurs peuvent parcourir."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Une présentation de 10 minutes commentée",
+          "body": "Mode écran, un onglet du navigateur partagé en 1920 x 1080 avec le micro activé. Les diapositives changent toutes les quelques secondes, donc le WebM fait environ 3 à 5 Mo par minute, soit 30 à 50 Mo au total. L’arrêt prend environ une seconde pendant la réécriture du conteneur ; la lecture affiche 10:00 et saute instantanément. « Couper » ouvre alors l’outil de coupe avec le fichier sélectionné, et sa coupe sans perte préserve la qualité."
+        },
+        {
+          "title": "Une interview de 45 minutes au micro",
+          "body": "Le mode micro enregistre de l’Opus à 128 kbit/s, environ 1 Mo par minute, donc 45 minutes font environ 43 Mo. Le compte à rebours n’apparaît jamais (la limite est de 60 minutes). « Transcrire » ouvre l’outil de transcription audio avec le fichier sélectionné ; l’envoi et la transcription suivent ensuite les règles habituelles de cet outil."
+        }
+      ],
+      "whenNotToUse": "Ne l’utilisez pas pour des enregistrements plus longs que la limite (30 minutes pour l’écran ou la caméra, 60 pour le son) : découpez la session en plusieurs parties ou utilisez un enregistreur de bureau comme OBS Studio, qui écrit directement sur le disque. Sur un téléphone, l’enregistrement d’écran n’est généralement pas accessible aux pages web ; utilisez l’enregistreur d’écran intégré au téléphone et envoyez le fichier à l’outil dont vous avez besoin. Il ne permet pas non plus de dessiner sur l’écran, d’incruster votre caméra dans un coin de l’enregistrement d’écran ni de mettre le curseur en évidence.",
+      "whyMediaManipulator": [
+        "L’enregistrement est créé et conservé dans votre navigateur ; rien n’atteint nos serveurs tant que vous ne l’envoyez pas.",
+        "Enregistrer ne consomme aucune limite quotidienne ; seul l’outil auquel vous envoyez le fichier compte son propre travail.",
+        "Le fichier reçoit des repères de navigation avant le téléchargement, sans réencodage : vous gardez la qualité enregistrée par le navigateur.",
+        "Un clic transmet l’enregistrement, déjà sélectionné, à Darkroom, à l’outil de coupe, au compresseur ou à un outil de transcription."
+      ],
+      "privacyNote": "Un enregistrement est créé et conservé dans votre navigateur, et rien n’atteint nos serveurs tant que vous ne l’envoyez pas vers Darkroom, l’outil de coupe, le compresseur ou un outil de transcription ; à partir de là, il est traité comme n’importe quel autre envoi vers cet outil, et les statistiques n’incluent jamais le fichier, son nom, le titre d’une fenêtre ni le nom d’un périphérique. Le traitement s’exécute sur nos propres serveurs, pas sur un service de transcodage tiers. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans. Votre fichier source reste intact et le résultat est un nouveau fichier.",
+      "faq": [
+        {
+          "question": "Quelque chose est-il envoyé pendant que j’enregistre ?",
+          "answer": "Non. Le navigateur enregistre en mémoire et dans son propre stockage sur votre ordinateur. Un fichier n’est envoyé que lorsque vous cliquez sur l’un des boutons d’envoi, et seulement vers l’outil choisi. Si vous le téléchargez simplement, rien n’est envoyé."
+        },
+        {
+          "question": "Puis-je enregistrer le son de l’ordinateur ou d’un onglet ?",
+          "answer": "Dans Chrome et Edge, oui : cochez l’option de partage de l’audio de l’onglet dans la fenêtre de partage du navigateur. Lors du partage d’un écran entier sous Windows ou ChromeOS, ils peuvent aussi partager le son du système. Firefox et Safari ne le proposent pas aux pages web : vous ne pouvez y ajouter que le micro."
+        },
+        {
+          "question": "Pourquoi l’option Écran n’apparaît-elle pas sur mon téléphone ?",
+          "answer": "Les navigateurs Android ne permettent pas aux pages web de capturer l’écran, et la page ne propose que les modes que le navigateur prend réellement en charge. Caméra et Micro fonctionnent toujours. Pour enregistrer l’écran du téléphone, utilisez son enregistreur intégré et envoyez le fichier à l’outil dont vous avez besoin."
+        },
+        {
+          "question": "Quel est le format du fichier ?",
+          "answer": "WebM dans Chrome, Edge, Firefox et Safari 18.4 ou plus récent, avec une vidéo VP8 ou VP9 et un son Opus ; MP4 avec H.264 et AAC dans les versions antérieures de Safari. Darkroom, l’outil de coupe, le compresseur et les outils de transcription acceptent les deux. Pour obtenir un MP4 à partir d’un enregistrement WebM, envoyez-le vers Compresser ou ouvrez-le dans Darkroom et exportez en MP4."
+        },
+        {
+          "question": "Combien de temps peut durer un enregistrement ?",
+          "answer": "Trente minutes pour l’écran et la caméra, soixante pour le micro. La page affiche la limite avant le début, fait un compte à rebours pendant la dernière minute et s’arrête toute seule à la limite, en gardant tout ce qui a été enregistré jusque-là."
+        },
+        {
+          "question": "Que se passe-t-il si l’onglet plante pendant l’enregistrement ?",
+          "answer": "Chaque seconde est sauvegardée dans le navigateur au fil de l’enregistrement. Rouvrez l’enregistreur dans le même navigateur : il vous propose l’enregistrement interrompu, corrigé pour être lu et parcouru. Choisissez « Le garder » pour le récupérer ou « Le supprimer » pour l’oublier. Il est proposé pendant sept jours."
+        },
+        {
+          "question": "Pourquoi l’autorisation n’est-elle demandée qu’au clic sur Enregistrer ?",
+          "answer": "Pour qu’ouvrir la page n’allume jamais une caméra ni un micro. Si vous refusez, ou si le système bloque le navigateur, la page explique comment l’autoriser dans le navigateur que vous utilisez, y compris le réglage macOS Enregistrement de l’écran et audio du système."
+        }
+      ],
+      "related": [
+        {
+          "label": "Darkroom",
+          "to": "/tools/content-studio",
+          "description": "Montez l’enregistrement sur une timeline avec sous-titres, titres et musique."
+        },
+        {
+          "label": "Couper une vidéo",
+          "to": "/tools/video-trimmer",
+          "description": "Retirez le début et la fin d’un enregistrement d’écran ou de caméra sans réencodage."
+        },
+        {
+          "label": "Compresser une vidéo",
+          "to": "/tools/compress-video",
+          "description": "Allégez un long enregistrement pour pouvoir l’envoyer."
+        },
+        {
+          "label": "Transcrire une vidéo",
+          "to": "/tools/transcribe-video",
+          "description": "Transformez ce qui est dit dans un enregistrement en sous-titres ou en texte."
+        },
+        {
+          "label": "Extraire l’audio d’une vidéo",
+          "to": "/tools/extract-audio-from-video",
+          "description": "Ne gardez que la narration d’un enregistrement d’écran, sous forme de fichier audio."
+        }
+      ],
+      "embed": {
+        "title": "Enregistrer",
+        "description": "Choisissez Écran, Caméra ou Micro, cliquez sur Enregistrer et autorisez ce que demande le navigateur. À l’arrêt, relisez, téléchargez ou envoyez vers un autre outil."
+      },
+      "ogTitle": "Enregistrez votre écran, votre caméra ou votre micro",
+      "ogDescription": "Un enregistreur qui fonctionne dans le navigateur : écran avec micro et son de l’onglet, webcam ou voix seule. Le fichier reste sur votre ordinateur jusqu’à ce que vous décidiez quoi en faire."
+    },
   },
 } as const;
 
