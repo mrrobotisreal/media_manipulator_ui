@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "已連結的應用程式",
+      "intro": "你允許處理 Darkroom 專案的 AI 應用程式。中斷連結後，該應用程式的存取權會立即結束。",
+      "loading": "正在載入已連結的應用程式…",
+      "loadFailed": "無法載入已連結的應用程式。請重新載入頁面再試一次。",
+      "empty": "沒有已連結的應用程式。",
+      "connected": "連結於 {{date}}",
+      "lastUsed": "上次使用：{{date}}",
+      "neverUsed": "尚未使用",
+      "returnsTo": "返回至 {{host}}",
+      "permissionsLabel": "可以",
+      "permissions": {
+        "darkroom:read": "查看你的 Darkroom 專案",
+        "darkroom:edit": "編輯開啟中的專案",
+        "tools:run": "執行工具"
+      },
+      "disconnect": "中斷連結",
+      "disconnectTitle": "要中斷 {{app}} 的連結嗎？",
+      "disconnectBody": "{{app}} 會立即失去你帳號的存取權。如需再次使用，請從該應用程式重新連結。",
+      "disconnectConfirm": "中斷連結",
+      "cancel": "取消",
+      "disconnected": "已中斷 {{app}} 的連結。",
+      "disconnectFailed": "無法中斷 {{app}} 的連結。請再試一次。"
     }
   },
   "homeContent": {
@@ -3486,5 +3510,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "連結 AI 應用程式",
+    "eyebrow": "連結 AI 應用程式",
+    "title": "允許 {{app}} 使用你的帳號嗎？",
+    "intro": "{{app}} 要求處理你的 Darkroom 專案。它只會在你要求時動作，且僅限下列權限。",
+    "loading": "正在檢查要求…",
+    "signedOutTitle": "登入後繼續",
+    "signedOutBody": "有一個 AI 應用程式要求連結你的 Media Manipulator 帳號。登入後即可查看它要求的內容並做出決定。",
+    "signIn": "登入",
+    "permissionsTitle": "{{app}} 將能夠",
+    "permissions": {
+      "darkroom:read": "查看你的 Darkroom 專案：名稱、素材、軌道、標題和字幕。",
+      "darkroom:edit": "編輯你在 Darkroom 中開啟的專案。每次變更都是一個可以復原的步驟。",
+      "tools:run": "執行會計入你方案每日額度的工具。"
+    },
+    "cannotTitle": "它永遠無法",
+    "cannot": "刪除專案、開始匯出，或變更你的帳號或帳單。",
+    "appLabel": "應用程式",
+    "returnLabel": "返回至",
+    "unknownApp": "此應用程式不是 Claude 或 ChatGPT。只有在你知道開發者是誰時才允許。",
+    "loopbackWarning": "此應用程式在你自己的電腦上執行（{{host}}）。只有在你剛剛親自開始連結時才允許。",
+    "dataNote": "當你請 {{app}} 處理某個專案時，它會收到該專案的詳細資料，以及它執行的工具結果。此後適用該應用程式自己的條款和隱私權政策。",
+    "privacyLink": "我們如何處理這些資訊",
+    "disconnectNote": "你可以隨時在「帳號」的「隱私與資料」中中斷連結。",
+    "allow": "允許",
+    "deny": "拒絕",
+    "allowing": "正在連結…",
+    "denying": "正在取消…",
+    "redirecting": "正在返回 {{app}}…",
+    "goneTitle": "此要求已結束",
+    "goneBody": "它已獲得回覆，或已在 30 分鐘後過期。請從 AI 應用程式重新開始連結。",
+    "offTitle": "暫時無法連結 AI 應用程式",
+    "offBody": "此帳號暫時無法連結 AI 應用程式。",
+    "missingTitle": "沒有可顯示的要求",
+    "missingBody": "當有 AI 應用程式要求連結你的帳號時，就會開啟此頁面。請從 AI 應用程式開始連結。",
+    "failed": "發生錯誤。請再試一次。",
+    "retry": "再試一次"
   }
 }

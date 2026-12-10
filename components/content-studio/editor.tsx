@@ -78,7 +78,7 @@ import DraftRecoveryDialog from './draft-recovery-dialog';
 import VersionsPanel from './versions-panel';
 import CanvasDialog from './canvas-dialog';
 import { useStudioCopilot } from './studio-copilot';
-import { AgentSpikePopover } from './agent-spike';
+import { ConnectorLinkControl } from '@/components/content-studio/connector-link';
 import ExportsPanel from './exports-panel';
 import PreferencesDialog from './preferences-dialog';
 import MediaBin from './media-bin';
@@ -734,7 +734,7 @@ const Editor: React.FC<{
             {t('contentStudio.mixer.button')}
           </Button>
           {copilot.toggle}
-          <AgentSpikePopover projectId={projectId} embedded={embedded} />
+          <ConnectorLinkControl projectId={projectId} embedded={embedded} />
           <PreferencesDialog />
           <SpeedDialog />
           <ShortcutCheatSheet />
@@ -903,10 +903,12 @@ const EMPTY_DRAFT_SUMMARY: DraftChangeSummary = {
   otherChanges: false,
 };
 
-/** "Medi|Cinematic grade" → "Medi: Cinematic grade" (the brand comes from one place). */
-function historyLabelText(label: string): string {
-  // MM184: the agent spike is operator-only and English-only (its panel too), so "AI app" is not a key.
-  if (label.startsWith(AGENT_HISTORY_PREFIX)) return `AI app: ${label.slice(AGENT_HISTORY_PREFIX.length)}`;
+/**
+ * "Medi|Cinematic grade" → "Medi: Cinematic grade" (the brand comes from one place);
+ * "Agent|Add text" → "AI app: Add text" (MM208, localized).
+ */
+function historyLabelText(label: string, t: (key: string, opts?: Record<string, unknown>) => string): string {
+  if (label.startsWith(AGENT_HISTORY_PREFIX)) return t('contentStudio.connector.historyLabel', { step: label.slice(AGENT_HISTORY_PREFIX.length) });
   return label.startsWith(MEDI_HISTORY_PREFIX) ? `${MEDI_BRAND}: ${label.slice(MEDI_HISTORY_PREFIX.length)}` : label;
 }
 
@@ -925,8 +927,8 @@ const UndoRedoButtons: React.FC = () => {
   // MM109: a labelled step (Medi's edits) names itself in the tooltip: "Undo Medi: Cinematic grade".
   const undoName = useStudioStore((s) => (s.past.length ? s.undoLabel() : undefined));
   const redoName = useStudioStore((s) => (s.future.length ? s.redoLabel() : undefined));
-  const undoTitle = undoName ? t('contentStudio.editor.undoNamed', { step: historyLabelText(undoName) }) : t('contentStudio.editor.undo');
-  const redoTitle = redoName ? t('contentStudio.editor.redoNamed', { step: historyLabelText(redoName) }) : t('contentStudio.editor.redo');
+  const undoTitle = undoName ? t('contentStudio.editor.undoNamed', { step: historyLabelText(undoName, t) }) : t('contentStudio.editor.undo');
+  const redoTitle = redoName ? t('contentStudio.editor.redoNamed', { step: historyLabelText(redoName, t) }) : t('contentStudio.editor.redo');
   return (
     <div className="flex items-center gap-1">
       <Button

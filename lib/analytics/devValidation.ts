@@ -139,6 +139,8 @@ const feedbackSurface = z.enum(['result', 'studio_export', 'photo_export', 'vect
 const feedbackVerdict = z.enum(['up', 'down', 'failed']);
 const feedbackChars = z.enum(['0', '1-99', '100-249', '250+']);
 const feedbackEntry = z.enum(['footer', 'account']);
+// MM208: the connector's closed app vocabulary (the analytics catalog's).
+const connectorApp = z.enum(['claude', 'chatgpt', 'other']);
 
 const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } = {
   page_view: z
@@ -865,6 +867,12 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   general_feedback_opened: z.object({ entry: feedbackEntry }).strict(),
   general_feedback_sent: z
     .object({ entry: feedbackEntry, general_kind: z.enum(['idea', 'problem', 'other']), chars_bucket: feedbackChars })
+    .strict(),
+
+  connector_connected: z.object({ app: connectorApp, permissions_count: z.number().int().min(1).max(3) }).strict(),
+  connector_revoked: z.object({ app: connectorApp, entry: z.literal('account') }).strict(),
+  connector_call: z
+    .object({ tool: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/), outcome: z.enum(['ok', 'refused', 'error']) })
     .strict(),
 
   client_error: z
