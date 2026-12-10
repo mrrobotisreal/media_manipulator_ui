@@ -14,9 +14,13 @@ import { cn } from '@/lib/utils';
 import { NAV_HIT_EXTENSION } from '@/components/nav-control';
 
 /**
- * The daily-allowance readouts in the nav: the everyday allowance (`ops`) and, beside it
- * since MM90, the AI allowance (`ai_ops`, labelled "AI"). They are two separate counters,
- * so they are two separate meters: an AI job moves only the AI meter.
+ * The daily-allowance readouts in the nav: the everyday allowance (`ops`, labelled "Jobs")
+ * and, beside it since MM90, the AI allowance (`ai_ops`, labelled "AI"). They are two
+ * separate counters, so they are two separate meters: an AI job moves only the AI meter.
+ *
+ * MM177: each meter names its allowance in a small legend over the count, so "0 / 5" next to
+ * "0 / 3" is never a pair of bare numbers. Legend over count (not "Jobs 0 / 5" on one line)
+ * because the box is fixed: a translated label never widens the nav row.
  *
  * This is the conversion surface: it makes the value of an account visible
  * BEFORE the visitor hits a wall, which is the difference between an upgrade
@@ -50,8 +54,8 @@ interface GaugeProps {
 }
 
 interface GaugeLabelProps {
-  /** A short prefix naming the allowance ("AI"); the everyday meter has none. */
-  label?: string;
+  /** The legend naming the allowance: "Jobs" (everyday) or "AI". */
+  label: string;
 }
 
 const Gauge: React.FC<GaugeProps & GaugeLabelProps> = ({ used, limit, tone, pending, label }) => {
@@ -59,16 +63,20 @@ const Gauge: React.FC<GaugeProps & GaugeLabelProps> = ({ used, limit, tone, pend
   const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
   const count = pending ? '— / —' : unlimited ? '∞' : `${used} / ${limit}`;
   return (
-    <span className={cn('flex w-full flex-col items-stretch gap-1', tone)}>
-      {/* This readout is what WCAG 2.5.3 Label in Name calls the visible label
-          of the control that wraps it, so the accessible name has to contain it
-          verbatim — which is why `accessibility:quotaMeter.gauge` is phrased
-          "{{used}} / {{limit}} daily operations used" rather than "… 0 of 5 …",
-          and `aiGauge` starts with the same "AI 0 / 3" the AI meter shows.
-          Hiding this text instead does NOT satisfy the rule: axe compares the
-          accessible name against text visible on screen, aria-hidden or not. */}
-      <span className={cn('num text-[11px] leading-none', label && 'whitespace-nowrap')} data-testid="quota-meter-readout">
-        {label ? `${label} ${count}` : count}
+    <span className={cn('flex w-full flex-col items-stretch gap-0.5', tone)}>
+      {/* The legend, quiet, in the interface face: it names the allowance, the count is the
+          measurement. One line at any length (truncated, never wrapped). */}
+      <span className="truncate text-[10px] font-medium leading-3 text-muted-foreground" data-testid="quota-meter-label">
+        {label}
+      </span>
+      {/* The space keeps the legend and the count apart in the element's text ("Jobs 0 / 5"),
+          which is what WCAG 2.5.3 Label in Name compares the accessible name with; a
+          whitespace node between flex items takes no room. That is why
+          `accessibility:quotaMeter.gauge` and `aiGauge` both start "{{label}} {{used}} /
+          {{limit}}". Hiding this text instead does NOT satisfy the rule: axe compares the
+          accessible name against text visible on screen, aria-hidden or not. */}{' '}
+      <span className="num whitespace-nowrap text-[11px] leading-none" data-testid="quota-meter-readout">
+        {count}
       </span>
       <span
         aria-hidden="true"
@@ -84,20 +92,18 @@ const Gauge: React.FC<GaugeProps & GaugeLabelProps> = ({ used, limit, tone, pend
 };
 
 /**
- * Every state — loading, link, button — occupies exactly this box. Sharing the
- * class rather than a wrapper component keeps the rendered element a real
+ * Every state — loading, link, button — occupies exactly this box, and both meters share it.
+ * Sharing the class rather than a wrapper component keeps the rendered element a real
  * <a>/<button> with no extra node between it and the nav's flex row.
+ *
+ * MM177: 74px wide for both meters. The widest real count is a three-digit allowance at its
+ * limit, "700 / 700": 9 monospace characters, 9 x 0.6em x 11px = 59.4px, plus px-1.5 (12px)
+ * and the 2px border = 73.4px. The legend sits on its own line, so a long translation
+ * ("Trabalhos", "Завдання") truncates inside the box instead of widening it. Height: legend
+ * line 12px (room for descenders under `truncate`) + 2px + count 11px + 2px + rail 2px = 29px,
+ * inside the 30px the 36px box leaves after py-0.5 and the 1px border.
  */
-const SHELL = 'flex h-9 w-[68px] shrink-0 flex-col justify-center rounded-md px-2 py-1';
-
-/**
- * MM90: the AI meter's box. Same height, padding and grammar; wider, because its readout
- * carries the "AI" label: "AI 200 / 200" is 12 monospace characters, 12 x 0.6em x 11px
- * = 80px, plus 16px padding and the 2px border = 98px; 100px leaves the -0.01em tracking
- * and a localized two-letter label ("KI", "ИИ", "ШІ", "IA") the same room. Fixed in every
- * state like SHELL, so resolving the tier moves nothing.
- */
-const AI_SHELL = 'flex h-9 w-[100px] shrink-0 flex-col justify-center rounded-md px-2 py-1';
+const SHELL = 'flex h-9 w-[74px] shrink-0 flex-col justify-center rounded-md px-1.5 py-0.5';
 
 /** What each meter reads and says. Only `ops` and `ai_ops` have a nav meter. */
 type MeterMetric = 'ops' | 'ai_ops';
@@ -192,8 +198,8 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({ metric = 'ops', classNam
   const tone = pending ? 'text-muted-foreground' : unlimited ? 'text-data' : toneFor(used, limit);
   const remaining = unlimited ? Number.POSITIVE_INFINITY : Math.max(0, limit - used);
   const atLimit = !pending && remaining === 0;
-  const label = ai ? t('interface:quotaMeter.aiLabel') : undefined;
-  const shell = ai ? AI_SHELL : SHELL;
+  const label = t(ai ? 'interface:quotaMeter.aiLabel' : 'interface:quotaMeter.opsLabel');
+  const shell = SHELL;
 
   const gauge = <Gauge used={used} limit={limit} tone={tone} pending={pending} label={label} />;
 
@@ -224,11 +230,12 @@ export const QuotaMeter: React.FC<QuotaMeterProps> = ({ metric = 'ops', classNam
             .filter(Boolean)
             .join(' · ')
         : t('interface:quotaMeter.remaining', { remaining, limit });
+  // Each name starts with the meter's visible text ("Jobs 0 / 5", "AI 0 / 3", "Jobs ∞").
   const gaugeLabel = ai
     ? t('accessibility:quotaMeter.aiGauge', { label, used, limit })
     : unlimited
-      ? t('accessibility:quotaMeter.gaugeUnlimited')
-      : t('accessibility:quotaMeter.gauge', { used, limit });
+      ? t('accessibility:quotaMeter.gaugeUnlimited', { label })
+      : t('accessibility:quotaMeter.gauge', { label, used, limit });
 
   const shellClass = cn(
     shell,

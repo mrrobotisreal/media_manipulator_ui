@@ -2146,7 +2146,7 @@
       "anonymous": "開啟工具就能用。不必註冊，當天之後不會儲存任何內容。",
       "free": "六倍的每日用量、儲存的記錄，以及重新整理後仍然保留的 Darkroom 專案。",
       "premium": "4K 輸出、長檔案、GPU 佇列優先，以及無廣告。",
-      "pro": "Premium 的一切，加上高出許多的操作、AI 工作與匯出每日限額，以及最大的 Motion 額度。"
+      "pro": "Premium 的一切，加上高出許多的一般工作、AI 工作與匯出每日限額，以及最大的 Motion 額度。"
     },
     "rows": {
       "opsPerDay": "每日一般工作次數",
@@ -2225,8 +2225,8 @@
     "resets": "{{when}}重設",
     "usedOf": "{{used}} / {{limit}}",
     "metric": {
-      "ops": "轉換",
-      "ai_ops": "AI 操作",
+      "ops": "一般工作",
+      "ai_ops": "AI 工作",
       "export": "匯出"
     },
     "emptyHistory": "這裡還沒有內容。執行工具後，你的轉換會出現在這份清單中。",

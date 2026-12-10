@@ -45,7 +45,7 @@
       "appleSuccess": "Connexion avec Apple réussie."
     },
     "contextual": {
-      "signupTitle": "Vous avez utilisé vos {{limit}} conversions gratuites du jour",
+      "signupTitle": "Vous avez utilisé vos {{limit}} tâches gratuites du jour",
       "signupBody": "Un compte gratuit augmente votre quota quotidien, conserve votre historique de conversions et enregistre vos projets Darkroom.",
       "premiumTitle": "Vous avez atteint la limite du jour : {{limit}}",
       "premiumBody": "Premium augmente votre quota quotidien, débloque les exports 4K et le traitement prioritaire, et supprime les publicités.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/mois",
       "premiumUpgrade": "Passer à Premium",
       "comparePlans": "Comparer toutes les offres",
-      "opsPerDay": "{{count}} opérations par jour",
-      "opsPerDayUnlimited": "Opérations illimitées par jour",
+      "opsPerDay": "{{count}} tâches standard par jour",
+      "opsPerDayUnlimited": "Tâches standard illimitées par jour",
       "maxFileSize": "Fichiers jusqu'à {{size}}",
       "maxVideoLength": "Vidéos jusqu'à {{duration}}",
       "maxOutput": "Sortie jusqu'à {{height}}p",
@@ -160,15 +160,12 @@
     "learnMore": "Lire la politique de confidentialité complète"
   },
   "quotaMeter": {
-    "label": "Aujourd'hui",
+    "opsLabel": "Tâches",
     "aiLabel": "IA",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} sur {{limit}} restantes aujourd'hui",
     "atLimit": "Limite quotidienne atteinte",
     "unlimited": "Aucune limite quotidienne sur ce compte",
-    "resets": "Réinitialisation {{when}}",
-    "moreCta": "En obtenir plus"
+    "resets": "Réinitialisation {{when}}"
   },
   "accountMenu": {
     "signIn": "Se connecter",
@@ -631,8 +628,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium accepte des fichiers jusqu'à {{value}}.",
-      "ops": "Premium autorise {{value}} conversions par jour.",
-      "opsUnlimited": "Premium n'a pas de limite quotidienne de conversions.",
+      "ops": "Premium autorise {{value}} tâches standard par jour.",
+      "opsUnlimited": "Premium n'a pas de limite quotidienne de tâches standard.",
       "aiOps": "Premium autorise {{value}} tâches IA par jour.",
       "aiOpsUnlimited": "Premium n'a pas de limite quotidienne de tâches IA.",
       "exports": "Premium autorise {{value}} exports par jour.",
@@ -648,8 +645,8 @@
     "noHigherPlan": "Aucune offre ne relève davantage cette limite. Réduisez le réglage pour continuer.",
     "proNote": "La mise à niveau facture aujourd'hui la différence au prorata ; votre date de renouvellement ne change pas.",
     "proChange": {
-      "ops": "Pro autorise {{value}} conversions par jour.",
-      "opsUnlimited": "Pro n'a pas de limite quotidienne de conversions.",
+      "ops": "Pro autorise {{value}} tâches standard par jour.",
+      "opsUnlimited": "Pro n'a pas de limite quotidienne de tâches standard.",
       "aiOps": "Pro autorise {{value}} tâches IA par jour.",
       "aiOpsUnlimited": "Pro n'a pas de limite quotidienne de tâches IA.",
       "exports": "Pro autorise {{value}} exports par jour.",
@@ -688,8 +685,8 @@
   "quotaChip": {
     "title": "Voir les offres Premium",
     "ops": {
-      "remaining": "{{remaining}} conversions sur {{limit}} restantes aujourd'hui",
-      "empty": "Les {{limit}} conversions du jour sont utilisées"
+      "remaining": "{{remaining}} tâches standard sur {{limit}} restantes aujourd'hui",
+      "empty": "Les {{limit}} tâches standard du jour sont utilisées"
     },
     "ai_ops": {
       "remaining": "{{remaining}} tâches IA sur {{limit}} restantes aujourd'hui",
@@ -794,8 +791,8 @@
     "title": "Les offres en bref",
     "current": "Votre offre",
     "free": "Gratuit",
-    "ops": "{{value}} opérations par jour",
-    "opsUnlimited": "Opérations illimitées par jour",
+    "ops": "{{value}} tâches standard par jour",
+    "opsUnlimited": "Tâches standard illimitées par jour",
     "aiOps": "{{value}} tâches IA par jour",
     "aiOpsUnlimited": "Tâches IA illimitées par jour",
     "fileSize": "Fichiers jusqu'à {{value}}",

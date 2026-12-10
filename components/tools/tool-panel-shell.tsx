@@ -86,6 +86,8 @@ export function ToolPanelShell({
         heading={chrome.heading}
         subheading={chrome.subheading}
       />
+      {/* The panel's own chip slot, off when the focused panel renders the chip itself
+          beside its upload box (MM177: one chip per page). */}
       {chrome.showQuotaChip ? <ChipSkeleton className="mb-4" /> : null}
       <ToolPanelFormats
         labels={labels}
@@ -95,7 +97,8 @@ export function ToolPanelShell({
         allowedInputFormats={panel.allowedInputFormats}
       />
       {focused && labels.specialized ? (
-        // = SpecializedToolShell's empty state (components/specialized-tool-shell.tsx).
+        // = SpecializedToolShell's empty state (components/specialized-tool-shell.tsx): its
+        // chip, the page's only one, then its dropzone.
         <div className="space-y-4">
           <ChipSkeleton />
           <Dropzone
@@ -128,7 +131,11 @@ export function ToolPanelShell({
 /** = QuotaChip while the tier resolves (components/quota-chip.tsx). */
 function ChipSkeleton({ className }: { className?: string }) {
   return (
-    <div className={className ? `flex min-h-7 items-center ${className}` : 'flex min-h-7 items-center'} aria-hidden="true">
+    <div
+      className={className ? `flex min-h-7 items-center ${className}` : 'flex min-h-7 items-center'}
+      aria-hidden="true"
+      data-testid="quota-chip-skeleton"
+    >
       <span className="block h-7 w-44 animate-pulse rounded-full bg-surface-2 motion-reduce:animate-none" />
     </div>
   );

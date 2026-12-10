@@ -45,7 +45,7 @@
       "appleSuccess": "Apple 계정으로 로그인되었습니다."
     },
     "contextual": {
-      "signupTitle": "오늘 무료 변환 {{limit}}회를 모두 사용했어요",
+      "signupTitle": "오늘 무료 작업 {{limit}}회를 모두 사용했어요",
       "signupBody": "무료 계정을 만들면 일일 사용량이 늘어나고, 변환 기록이 보관되고, Darkroom 프로젝트가 저장돼요.",
       "premiumTitle": "오늘의 한도 {{limit}}회에 도달했어요",
       "premiumBody": "Premium은 일일 사용량을 늘리고, 4K 내보내기와 우선 처리를 제공하며, 광고를 없애 줘요.",
@@ -57,8 +57,8 @@
       "premiumPrice": "월 {{price}}",
       "premiumUpgrade": "Premium으로 업그레이드",
       "comparePlans": "모든 요금제 비교",
-      "opsPerDay": "하루 {{count}}회 작업",
-      "opsPerDayUnlimited": "하루 작업 횟수 무제한",
+      "opsPerDay": "하루 {{count}}회 일반 작업",
+      "opsPerDayUnlimited": "하루 일반 작업 횟수 무제한",
       "maxFileSize": "최대 {{size}} 파일",
       "maxVideoLength": "최대 {{duration}} 동영상",
       "maxOutput": "최대 {{height}}p 출력",
@@ -158,15 +158,12 @@
     "learnMore": "개인정보 처리방침 전문 읽기"
   },
   "quotaMeter": {
-    "label": "오늘",
+    "opsLabel": "작업",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "오늘 {{limit}}회 중 {{remaining}}회 남음",
     "atLimit": "일일 한도 도달",
     "unlimited": "이 계정에는 일일 한도가 없습니다",
-    "resets": "{{when}} 초기화",
-    "moreCta": "더 받기"
+    "resets": "{{when}} 초기화"
   },
   "accountMenu": {
     "signIn": "로그인",
@@ -628,8 +625,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium은 최대 {{value}} 파일까지 받을 수 있어요.",
-      "ops": "Premium은 하루 {{value}}회 변환이 가능해요.",
-      "opsUnlimited": "Premium은 일일 변환 한도가 없어요.",
+      "ops": "Premium은 하루 {{value}}회 일반 작업이 가능해요.",
+      "opsUnlimited": "Premium은 일일 일반 작업 한도가 없어요.",
       "aiOps": "Premium은 하루 {{value}}회 AI 작업이 가능해요.",
       "aiOpsUnlimited": "Premium은 일일 AI 작업 한도가 없어요.",
       "exports": "Premium은 하루 {{value}}회 내보내기가 가능해요.",
@@ -645,8 +642,8 @@
     "noHigherPlan": "이 한도를 더 늘려 주는 요금제는 없어요. 계속하려면 설정값을 낮춰 주세요.",
     "proNote": "업그레이드하면 차액이 오늘 청구되고 갱신일은 그대로 유지돼요.",
     "proChange": {
-      "ops": "Pro는 하루 {{value}}회 변환이 가능해요.",
-      "opsUnlimited": "Pro는 일일 변환 한도가 없어요.",
+      "ops": "Pro는 하루 {{value}}회 일반 작업이 가능해요.",
+      "opsUnlimited": "Pro는 일일 일반 작업 한도가 없어요.",
       "aiOps": "Pro는 하루 {{value}}회 AI 작업이 가능해요.",
       "aiOpsUnlimited": "Pro는 일일 AI 작업 한도가 없어요.",
       "exports": "Pro는 하루 {{value}}회 내보내기가 가능해요.",
@@ -685,8 +682,8 @@
   "quotaChip": {
     "title": "Premium 요금제 보기",
     "ops": {
-      "remaining": "오늘 변환 {{limit}}회 중 {{remaining}}회 남음",
-      "empty": "오늘 변환 {{limit}}회를 모두 사용함"
+      "remaining": "오늘 일반 작업 {{limit}}회 중 {{remaining}}회 남음",
+      "empty": "오늘 일반 작업 {{limit}}회를 모두 사용함"
     },
     "ai_ops": {
       "remaining": "오늘 AI 작업 {{limit}}회 중 {{remaining}}회 남음",
@@ -791,8 +788,8 @@
     "title": "요금제 한눈에 보기",
     "current": "내 요금제",
     "free": "무료",
-    "ops": "하루 {{value}}회 작업",
-    "opsUnlimited": "하루 작업 횟수 무제한",
+    "ops": "하루 {{value}}회 일반 작업",
+    "opsUnlimited": "하루 일반 작업 횟수 무제한",
     "aiOps": "하루 {{value}}회 AI 작업",
     "aiOpsUnlimited": "하루 AI 작업 횟수 무제한",
     "fileSize": "최대 {{value}} 파일",

@@ -45,7 +45,7 @@
       "appleSuccess": "Accesso effettuato con Apple."
     },
     "contextual": {
-      "signupTitle": "Hai usato le tue {{limit}} conversioni gratuite di oggi",
+      "signupTitle": "Hai usato i tuoi {{limit}} lavori gratuiti di oggi",
       "signupBody": "Un account gratuito aumenta la quota giornaliera, conserva la cronologia delle conversioni e salva i progetti Darkroom.",
       "premiumTitle": "Hai raggiunto il limite di oggi: {{limit}}",
       "premiumBody": "Premium aumenta la quota giornaliera, sblocca le esportazioni in 4K e l'elaborazione prioritaria, e toglie la pubblicità.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/mese",
       "premiumUpgrade": "Passa a Premium",
       "comparePlans": "Confronta tutti i piani",
-      "opsPerDay": "{{count}} operazioni al giorno",
-      "opsPerDayUnlimited": "Operazioni illimitate al giorno",
+      "opsPerDay": "{{count}} lavori standard al giorno",
+      "opsPerDayUnlimited": "Lavori standard illimitati al giorno",
       "maxFileSize": "File fino a {{size}}",
       "maxVideoLength": "Video fino a {{duration}}",
       "maxOutput": "Output fino a {{height}}p",
@@ -160,15 +160,12 @@
     "learnMore": "Leggi l'Informativa sulla privacy completa"
   },
   "quotaMeter": {
-    "label": "Oggi",
+    "opsLabel": "Lavori",
     "aiLabel": "IA",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} di {{limit}} rimaste per oggi",
     "atLimit": "Limite giornaliero raggiunto",
     "unlimited": "Nessun limite giornaliero su questo account",
-    "resets": "Si rinnova {{when}}",
-    "moreCta": "Ottieni di più"
+    "resets": "Si rinnova {{when}}"
   },
   "accountMenu": {
     "signIn": "Accedi",
@@ -631,8 +628,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium accetta file fino a {{value}}.",
-      "ops": "Premium consente {{value}} conversioni al giorno.",
-      "opsUnlimited": "Premium non ha limiti giornalieri di conversioni.",
+      "ops": "Premium consente {{value}} lavori standard al giorno.",
+      "opsUnlimited": "Premium non ha limiti giornalieri di lavori standard.",
       "aiOps": "Premium consente {{value}} lavori IA al giorno.",
       "aiOpsUnlimited": "Premium non ha limiti giornalieri di lavori IA.",
       "exports": "Premium consente {{value}} esportazioni al giorno.",
@@ -648,8 +645,8 @@
     "noHigherPlan": "Nessun piano alza ulteriormente questo limite. Riduci l'impostazione per continuare.",
     "proNote": "Il passaggio addebita oggi la differenza proporzionale; la data di rinnovo resta la stessa.",
     "proChange": {
-      "ops": "Pro consente {{value}} conversioni al giorno.",
-      "opsUnlimited": "Pro non ha limiti giornalieri di conversioni.",
+      "ops": "Pro consente {{value}} lavori standard al giorno.",
+      "opsUnlimited": "Pro non ha limiti giornalieri di lavori standard.",
       "aiOps": "Pro consente {{value}} lavori IA al giorno.",
       "aiOpsUnlimited": "Pro non ha limiti giornalieri di lavori IA.",
       "exports": "Pro consente {{value}} esportazioni al giorno.",
@@ -688,8 +685,8 @@
   "quotaChip": {
     "title": "Vedi i piani Premium",
     "ops": {
-      "remaining": "{{remaining}} di {{limit}} conversioni rimaste per oggi",
-      "empty": "Tutte le {{limit}} conversioni di oggi sono state usate"
+      "remaining": "{{remaining}} di {{limit}} lavori standard rimasti per oggi",
+      "empty": "Tutti i {{limit}} lavori standard di oggi sono stati usati"
     },
     "ai_ops": {
       "remaining": "{{remaining}} di {{limit}} lavori IA rimasti per oggi",
@@ -794,8 +791,8 @@
     "title": "I piani in breve",
     "current": "Il tuo piano",
     "free": "Gratuito",
-    "ops": "{{value}} operazioni al giorno",
-    "opsUnlimited": "Operazioni illimitate al giorno",
+    "ops": "{{value}} lavori standard al giorno",
+    "opsUnlimited": "Lavori standard illimitati al giorno",
     "aiOps": "{{value}} lavori IA al giorno",
     "aiOpsUnlimited": "Lavori IA illimitati al giorno",
     "fileSize": "File fino a {{value}}",

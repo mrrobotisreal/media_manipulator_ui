@@ -112,17 +112,17 @@ const TopNav: React.FC = () => {
 
               MM88: below 480px the lockup is the 36px mark alone. With the
               language picker back (MM51) and 44px targets, the controls need
-              220px signed out and 244px signed in (three 36px icons, then the
-              68px meter + a 36px account trigger, all gap-2): 36 + 244 = 280
-              fits the 288px a 320px phone leaves inside px-4. The type (~150px
-              at 18px semibold) plus its 10px gap makes it 440px, which fits
-              from 472px, hence 480. The
+              226px signed out and 250px signed in (three 36px icons, then the
+              74px meter (MM177: "Jobs" over its count) + a 36px account
+              trigger, all gap-2): 36 + 250 = 286 fits the 288px a 320px phone
+              leaves inside px-4. The type (~150px at 18px semibold) plus its
+              10px gap makes it 446px, which fits from 472px, hence 480. The
               link's aria-label names it at every width.
 
-              MM90: the AI meter (100px + an 8px gap) joins the row from md
-              (768px): 440 + 108 = 548 signed in, and signed out with the
-              longest "Sign in" label (~120px, es/pt) 36 + 3 x 36 + 68 + 100 +
-              120 + 5 x 8 + 160 = 632, both inside the 736px md leaves. Below
+              MM90: the AI meter (74px since MM177 + an 8px gap) joins the row
+              from md (768px): 446 + 82 = 528 signed in, and signed out with
+              the longest "Sign in" label (~120px, es/pt) 36 + 3 x 36 + 74 + 74
+              + 120 + 5 x 8 + 160 = 612, both inside the 736px md leaves. Below
               md the nav sheet shows both meters. */}
           <Wordmark size="sm" animated text={t("interface:common.brand")} textClassName="hidden min-[480px]:inline" />
           <span className="hidden border-s border-edge ps-3 text-xs text-muted-foreground 2xl:block">

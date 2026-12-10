@@ -248,8 +248,8 @@
       "viewResult": "View and download",
       "failed": "The job could not be started or did not finish. You can open the tool and try there.",
       "quota": {
-        "spendOps": "Uses 1 of your daily everyday operations.",
-        "spendAi": "Uses 1 of your daily AI operations.",
+        "spendOps": "Uses 1 of your daily everyday jobs.",
+        "spendAi": "Uses 1 of your daily AI jobs.",
         "unlimited": "You have no daily limit on this.",
         "left": "{{remaining}} of {{limit}} left today.",
         "limit": "{{limit}} a day on your plan."

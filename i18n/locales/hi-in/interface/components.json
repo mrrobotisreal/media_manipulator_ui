@@ -45,7 +45,7 @@
       "appleSuccess": "Apple से सफलतापूर्वक साइन इन हो गए।"
     },
     "contextual": {
-      "signupTitle": "आपने आज अपने {{limit}} मुफ़्त कन्वर्ज़न इस्तेमाल कर लिए हैं",
+      "signupTitle": "आपने आज अपने सभी {{limit}} मुफ़्त जॉब इस्तेमाल कर लिए हैं",
       "signupBody": "फ़्री अकाउंट आपका दैनिक कोटा बढ़ाता है, आपकी कन्वर्ज़न हिस्ट्री रखता है और Darkroom प्रोजेक्ट सेव करता है।",
       "premiumTitle": "आप आज की {{limit}} की सीमा तक पहुँच गए हैं",
       "premiumBody": "Premium आपका दैनिक कोटा बढ़ाता है, 4K एक्सपोर्ट और प्राथमिकता प्रोसेसिंग अनलॉक करता है, और विज्ञापन हटाता है।",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/माह",
       "premiumUpgrade": "Premium में अपग्रेड करें",
       "comparePlans": "सभी प्लान की तुलना करें",
-      "opsPerDay": "प्रतिदिन {{count}} ऑपरेशन",
-      "opsPerDayUnlimited": "प्रतिदिन असीमित ऑपरेशन",
+      "opsPerDay": "प्रतिदिन {{count}} सामान्य जॉब",
+      "opsPerDayUnlimited": "प्रतिदिन असीमित सामान्य जॉब",
       "maxFileSize": "{{size}} तक की फ़ाइलें",
       "maxVideoLength": "{{duration}} तक के वीडियो",
       "maxOutput": "{{height}}p तक का आउटपुट",
@@ -160,15 +160,12 @@
     "learnMore": "पूरी प्राइवेसी पॉलिसी पढ़ें"
   },
   "quotaMeter": {
-    "label": "आज",
+    "opsLabel": "जॉब",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "आज {{limit}} में से {{remaining}} बाकी",
     "atLimit": "दैनिक सीमा पूरी हुई",
     "unlimited": "इस अकाउंट पर कोई दैनिक सीमा नहीं",
-    "resets": "{{when}} रीसेट होगा",
-    "moreCta": "और पाएँ"
+    "resets": "{{when}} रीसेट होगा"
   },
   "accountMenu": {
     "signIn": "साइन इन",
@@ -631,8 +628,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium {{value}} तक की फ़ाइलें स्वीकार करता है।",
-      "ops": "Premium प्रतिदिन {{value}} कन्वर्ज़न की अनुमति देता है।",
-      "opsUnlimited": "Premium में कन्वर्ज़न की कोई दैनिक सीमा नहीं है।",
+      "ops": "Premium प्रतिदिन {{value}} सामान्य जॉब की अनुमति देता है।",
+      "opsUnlimited": "Premium में सामान्य जॉब की कोई दैनिक सीमा नहीं है।",
       "aiOps": "Premium प्रतिदिन {{value}} AI जॉब की अनुमति देता है।",
       "aiOpsUnlimited": "Premium में AI जॉब की कोई दैनिक सीमा नहीं है।",
       "exports": "Premium प्रतिदिन {{value}} एक्सपोर्ट की अनुमति देता है।",
@@ -648,8 +645,8 @@
     "noHigherPlan": "कोई भी प्लान इस सीमा को और नहीं बढ़ाता। जारी रखने के लिए सेटिंग कम करें।",
     "proNote": "अपग्रेड करने पर आज आनुपातिक अंतर लिया जाता है; आपकी रिन्यूअल तारीख़ वही रहती है।",
     "proChange": {
-      "ops": "Pro प्रतिदिन {{value}} कन्वर्ज़न की अनुमति देता है।",
-      "opsUnlimited": "Pro में कन्वर्ज़न की कोई दैनिक सीमा नहीं है।",
+      "ops": "Pro प्रतिदिन {{value}} सामान्य जॉब की अनुमति देता है।",
+      "opsUnlimited": "Pro में सामान्य जॉब की कोई दैनिक सीमा नहीं है।",
       "aiOps": "Pro प्रतिदिन {{value}} AI जॉब की अनुमति देता है।",
       "aiOpsUnlimited": "Pro में AI जॉब की कोई दैनिक सीमा नहीं है।",
       "exports": "Pro प्रतिदिन {{value}} एक्सपोर्ट की अनुमति देता है।",
@@ -688,8 +685,8 @@
   "quotaChip": {
     "title": "Premium प्लान देखें",
     "ops": {
-      "remaining": "आज {{limit}} में से {{remaining}} कन्वर्ज़न बाकी",
-      "empty": "आज सभी {{limit}} कन्वर्ज़न इस्तेमाल हो गए"
+      "remaining": "आज {{limit}} में से {{remaining}} सामान्य जॉब बाकी",
+      "empty": "आज सभी {{limit}} सामान्य जॉब इस्तेमाल हो गए"
     },
     "ai_ops": {
       "remaining": "आज {{limit}} में से {{remaining}} AI जॉब बाकी",
@@ -794,8 +791,8 @@
     "title": "प्लान एक नज़र में",
     "current": "आपका प्लान",
     "free": "फ़्री",
-    "ops": "प्रतिदिन {{value}} ऑपरेशन",
-    "opsUnlimited": "प्रतिदिन असीमित ऑपरेशन",
+    "ops": "प्रतिदिन {{value}} सामान्य जॉब",
+    "opsUnlimited": "प्रतिदिन असीमित सामान्य जॉब",
     "aiOps": "प्रतिदिन {{value}} AI जॉब",
     "aiOpsUnlimited": "प्रतिदिन असीमित AI जॉब",
     "fileSize": "{{value}} तक की फ़ाइलें",

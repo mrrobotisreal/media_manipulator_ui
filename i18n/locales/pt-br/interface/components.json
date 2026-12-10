@@ -45,7 +45,7 @@
       "appleSuccess": "Login com a Apple feito com sucesso"
     },
     "contextual": {
-      "signupTitle": "Você usou suas {{limit}} conversões gratuitas de hoje",
+      "signupTitle": "Você usou seus {{limit}} trabalhos gratuitos de hoje",
       "signupBody": "Uma conta gratuita aumenta sua cota diária, mantém seu histórico de conversões e salva projetos do Darkroom.",
       "premiumTitle": "Você atingiu o limite de hoje, de {{limit}}",
       "premiumBody": "O Premium aumenta sua cota diária, libera exportações em 4K e processamento prioritário, e remove os anúncios.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/mês",
       "premiumUpgrade": "Assinar o Premium",
       "comparePlans": "Comparar todos os planos",
-      "opsPerDay": "{{count}} operações por dia",
-      "opsPerDayUnlimited": "Operações ilimitadas por dia",
+      "opsPerDay": "{{count}} trabalhos comuns por dia",
+      "opsPerDayUnlimited": "Trabalhos comuns ilimitados por dia",
       "maxFileSize": "Arquivos de até {{size}}",
       "maxVideoLength": "Vídeos de até {{duration}}",
       "maxOutput": "Saída de até {{height}}p",
@@ -160,15 +160,12 @@
     "learnMore": "Ler a Política de Privacidade completa"
   },
   "quotaMeter": {
-    "label": "Hoje",
+    "opsLabel": "Trabalhos",
     "aiLabel": "IA",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} de {{limit}} restantes hoje",
     "atLimit": "Limite diário atingido",
     "unlimited": "Sem limite diário nesta conta",
-    "resets": "Renova {{when}}",
-    "moreCta": "Quero mais"
+    "resets": "Renova {{when}}"
   },
   "accountMenu": {
     "signIn": "Entrar",
@@ -631,8 +628,8 @@
     },
     "premiumChange": {
       "fileSize": "O Premium aceita arquivos de até {{value}}.",
-      "ops": "O Premium permite {{value}} conversões por dia.",
-      "opsUnlimited": "O Premium não tem limite diário de conversões.",
+      "ops": "O Premium permite {{value}} trabalhos comuns por dia.",
+      "opsUnlimited": "O Premium não tem limite diário de trabalhos comuns.",
       "aiOps": "O Premium permite {{value}} trabalhos de IA por dia.",
       "aiOpsUnlimited": "O Premium não tem limite diário de trabalhos de IA.",
       "exports": "O Premium permite {{value}} exportações por dia.",
@@ -648,8 +645,8 @@
     "noHigherPlan": "Nenhum plano aumenta mais este limite. Reduza a configuração para continuar.",
     "proNote": "Ao fazer o upgrade, a diferença proporcional é cobrada hoje; sua data de renovação continua a mesma.",
     "proChange": {
-      "ops": "O Pro permite {{value}} conversões por dia.",
-      "opsUnlimited": "O Pro não tem limite diário de conversões.",
+      "ops": "O Pro permite {{value}} trabalhos comuns por dia.",
+      "opsUnlimited": "O Pro não tem limite diário de trabalhos comuns.",
       "aiOps": "O Pro permite {{value}} trabalhos de IA por dia.",
       "aiOpsUnlimited": "O Pro não tem limite diário de trabalhos de IA.",
       "exports": "O Pro permite {{value}} exportações por dia.",
@@ -688,8 +685,8 @@
   "quotaChip": {
     "title": "Ver planos Premium",
     "ops": {
-      "remaining": "{{remaining}} de {{limit}} conversões restantes hoje",
-      "empty": "Todas as {{limit}} conversões de hoje foram usadas"
+      "remaining": "{{remaining}} de {{limit}} trabalhos comuns restantes hoje",
+      "empty": "Todos os {{limit}} trabalhos comuns de hoje foram usados"
     },
     "ai_ops": {
       "remaining": "{{remaining}} de {{limit}} trabalhos de IA restantes hoje",
@@ -794,8 +791,8 @@
     "title": "Planos em resumo",
     "current": "Seu plano",
     "free": "Gratuito",
-    "ops": "{{value}} operações por dia",
-    "opsUnlimited": "Operações ilimitadas por dia",
+    "ops": "{{value}} trabalhos comuns por dia",
+    "opsUnlimited": "Trabalhos comuns ilimitados por dia",
     "aiOps": "{{value}} trabalhos de IA por dia",
     "aiOpsUnlimited": "Trabalhos de IA ilimitados por dia",
     "fileSize": "Arquivos de até {{value}}",

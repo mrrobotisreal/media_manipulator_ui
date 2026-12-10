@@ -122,8 +122,35 @@ export interface PanelChrome {
   recommendedFormat: string | undefined;
   /** The focused panel this page renders instead of the generic dropzone + form, if any. */
   specializedPanel: EmbeddedTask | null;
-  /** MM78/MM75: the voice and summarize panels render their own chip. */
+  /**
+   * Whether the panel shows its own quota chip. False when the focused panel renders one
+   * beside its own upload box (`panelHasOwnChip`), so a page never shows two (MM177).
+   */
   showQuotaChip: boolean;
+}
+
+/**
+ * MM78/MM75: the voice panels and the summarize panel render their own quota chip. The
+ * summarize panel does it through SpecializedToolShell, and only once it can run.
+ */
+const OWN_CHIP_PANELS: Partial<Record<EmbeddedTask, true>> = {
+  voice_clone: true,
+  voice_design: true,
+  voice_convert: true,
+  summarize_video: true,
+  summarize_audio: true,
+};
+
+/**
+ * MM177 decision 1: the focused panels that render their own quota chip next to their own
+ * upload box: every SpecializedToolShell panel (`SPECIALIZED_DROPZONES`, plus summarize)
+ * and the voice panels. The embedded panel drops its chip for these, so the page says
+ * "N of N … left today" once. The metadata inspector, caption translator and stitch panels
+ * have no chip of their own and keep the panel's.
+ */
+export function panelHasOwnChip(task: EmbeddedTask | null | undefined): boolean {
+  if (!task) return false;
+  return Boolean(OWN_CHIP_PANELS[task] || SPECIALIZED_DROPZONES[task]);
 }
 
 export function describePanelChrome(p: PanelChromeInput): PanelChrome {
@@ -140,12 +167,6 @@ export function describePanelChrome(p: PanelChromeInput): PanelChrome {
       : p.defaultTask && SPECIALIZED_PANEL_TASKS[p.defaultTask]
         ? p.defaultTask
         : null;
-  const ownChip =
-    specializedPanel === 'voice_clone' ||
-    specializedPanel === 'voice_design' ||
-    specializedPanel === 'voice_convert' ||
-    specializedPanel === 'summarize_video' ||
-    specializedPanel === 'summarize_audio';
   return {
     accept: p.acceptOverride || ACCEPT_MAP[p.defaultMediaKind],
     heading: p.title || DEFAULT_TITLES[p.defaultMediaKind],
@@ -153,7 +174,7 @@ export function describePanelChrome(p: PanelChromeInput): PanelChrome {
     lockedOutputDisplay,
     recommendedFormat,
     specializedPanel,
-    showQuotaChip: !ownChip,
+    showQuotaChip: !panelHasOwnChip(specializedPanel),
   };
 }
 

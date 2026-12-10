@@ -244,8 +244,8 @@
       "viewResult": "檢視並下載",
       "failed": "無法開始作業，或作業未完成。你可以開啟工具並在該處再試一次。",
       "quota": {
-        "spendOps": "會使用 1 次每日一般操作額度。",
-        "spendAi": "會使用 1 次每日 AI 操作額度。",
+        "spendOps": "會使用 1 個每日一般工作額度。",
+        "spendAi": "會使用 1 個每日 AI 工作額度。",
         "unlimited": "這項功能沒有每日次數限制。",
         "left": "今天還剩 {{remaining}} / {{limit}} 次。",
         "limit": "你的方案每天可使用 {{limit}} 次。"

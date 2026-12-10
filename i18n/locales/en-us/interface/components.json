@@ -45,7 +45,7 @@
       "appleSuccess": "Signed in with Apple"
     },
     "contextual": {
-      "signupTitle": "You've used your {{limit}} free conversions today",
+      "signupTitle": "You've used all {{limit}} of today's free jobs",
       "signupBody": "A free account raises your daily allowance, keeps your conversion history, and saves Darkroom projects.",
       "premiumTitle": "You've hit today's limit of {{limit}}",
       "premiumBody": "Premium raises your daily allowance, unlocks 4K exports and priority processing, and removes ads.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/mo",
       "premiumUpgrade": "Upgrade to Premium",
       "comparePlans": "Compare all plans",
-      "opsPerDay": "{{count}} operations a day",
-      "opsPerDayUnlimited": "Unlimited operations a day",
+      "opsPerDay": "{{count}} everyday jobs a day",
+      "opsPerDayUnlimited": "Unlimited everyday jobs a day",
       "maxFileSize": "Files up to {{size}}",
       "maxVideoLength": "Videos up to {{duration}}",
       "maxOutput": "Output up to {{height}}p",
@@ -160,15 +160,12 @@
     "learnMore": "Read the full Privacy Policy"
   },
   "quotaMeter": {
-    "label": "Today",
+    "opsLabel": "Jobs",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} of {{limit}} left today",
     "atLimit": "Daily limit reached",
     "unlimited": "No daily limit on this account",
-    "resets": "Resets {{when}}",
-    "moreCta": "Get more"
+    "resets": "Resets {{when}}"
   },
   "accountMenu": {
     "signIn": "Sign in",
@@ -631,8 +628,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium accepts files up to {{value}}.",
-      "ops": "Premium allows {{value}} conversions a day.",
-      "opsUnlimited": "Premium has no daily conversion limit.",
+      "ops": "Premium allows {{value}} everyday jobs a day.",
+      "opsUnlimited": "Premium has no daily limit on everyday jobs.",
       "aiOps": "Premium allows {{value}} AI jobs a day.",
       "aiOpsUnlimited": "Premium has no daily AI job limit.",
       "exports": "Premium allows {{value}} exports a day.",
@@ -648,8 +645,8 @@
     "noHigherPlan": "No plan raises this limit further. Lower the setting to continue.",
     "proNote": "Upgrading charges the prorated difference today; your renewal date stays the same.",
     "proChange": {
-      "ops": "Pro allows {{value}} conversions a day.",
-      "opsUnlimited": "Pro has no daily conversion limit.",
+      "ops": "Pro allows {{value}} everyday jobs a day.",
+      "opsUnlimited": "Pro has no daily limit on everyday jobs.",
       "aiOps": "Pro allows {{value}} AI jobs a day.",
       "aiOpsUnlimited": "Pro has no daily AI job limit.",
       "exports": "Pro allows {{value}} exports a day.",
@@ -688,8 +685,8 @@
   "quotaChip": {
     "title": "See Premium plans",
     "ops": {
-      "remaining": "{{remaining}} of {{limit}} conversions left today",
-      "empty": "All {{limit}} conversions used today"
+      "remaining": "{{remaining}} of {{limit}} everyday jobs left today",
+      "empty": "All {{limit}} everyday jobs used today"
     },
     "ai_ops": {
       "remaining": "{{remaining}} of {{limit}} AI jobs left today",
@@ -794,8 +791,8 @@
     "title": "Plans at a glance",
     "current": "Your plan",
     "free": "Free",
-    "ops": "{{value}} operations a day",
-    "opsUnlimited": "Unlimited operations a day",
+    "ops": "{{value}} everyday jobs a day",
+    "opsUnlimited": "Unlimited everyday jobs a day",
     "aiOps": "{{value}} AI jobs a day",
     "aiOpsUnlimited": "Unlimited AI jobs a day",
     "fileSize": "Files up to {{value}}",
