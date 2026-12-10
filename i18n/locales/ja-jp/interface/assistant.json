@@ -354,7 +354,10 @@
         "textSize": "文字サイズ",
         "textColor": "文字色",
         "textGravity": "テキストの位置",
-        "depth": "深度"
+        "depth": "深度",
+        "speakers": "話者ラベルを付ける",
+        "speakerCount": "話者の数",
+        "wordTimings": "単語のタイミング（JSON）"
       },
       "values": {
         "Center": "中央",
