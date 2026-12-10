@@ -2210,7 +2210,7 @@
     "pendingFrom": "{{date}}起为Premium",
     "proBadge": "最适合Motion",
     "recommended": "推荐",
-    "motionNote": "SVG动画编辑器Motion正在逐步推出。这里列出了它的额度，让你可以看到每个套餐包含的内容。"
+    "motionNote": "SVG动画编辑器Motion目前为测试版，向所有人开放。每个套餐每天的Motion导出次数见上方表格。"
   },
   "account": {
     "title": "你的账号",
@@ -3024,6 +3024,7 @@
     "unmodified": "未经修改使用。其源代码可通过上方链接获取。"
   },
   "motionPage": {
+    "beta": "测试版",
     "guide": {
       "summaryTitle": "{{brand}}的工作原理",
       "whatItIsTitle": "它是什么",
