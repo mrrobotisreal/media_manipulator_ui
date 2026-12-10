@@ -160,11 +160,11 @@ describe('MM148: the home page loads motion only after idle', () => {
 });
 
 describe('MM155: /tools loads motion only after idle', () => {
-  it('the /tools Darkroom card is the shared focal card; Motion and Aperture are quiet (no beam)', () => {
+  it('the /tools Darkroom card is the shared focal card; Motion, Aperture and Medi (MM189) are quiet (no beam)', () => {
     const page = read('app/(localized)/[lang]/tools/page.tsx');
     expect(staticImports(page)).toContain('@/components/featured-editor-card');
     expect(page.match(/variant="focal"/g)?.length).toBe(1);
-    expect(page.match(/variant="quiet"/g)?.length).toBe(2);
+    expect(page.match(/variant="quiet"/g)?.length).toBe(3);
   });
 
   it('the result-count NumberTicker is a next/dynamic chunk fetched behind the idle gate', () => {

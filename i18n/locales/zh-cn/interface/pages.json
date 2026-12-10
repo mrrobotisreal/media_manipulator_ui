@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}}：另外 {{count}} 个",
     "alsoLine": "别名：{{names}}。",
     "photoEditor": "照片编辑器",
-    "apertureTutorial": "{{brand}}教程"
+    "apertureTutorial": "{{brand}}教程",
+    "mediTutorial": "{{brand}}教程"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "面包屑导航",

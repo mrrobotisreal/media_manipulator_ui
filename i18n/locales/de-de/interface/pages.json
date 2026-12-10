@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}}: {{count}} weitere",
     "alsoLine": "Auch: {{names}}.",
     "photoEditor": "Fotoeditor",
-    "apertureTutorial": "{{brand}}-Tutorial"
+    "apertureTutorial": "{{brand}}-Tutorial",
+    "mediTutorial": "{{brand}}-Tutorial"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Brotkrumen-Navigation",

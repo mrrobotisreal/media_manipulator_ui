@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}} : {{count}} de plus",
     "alsoLine": "Aussi : {{names}}.",
     "photoEditor": "Éditeur de photos",
-    "apertureTutorial": "Tutoriel {{brand}}"
+    "apertureTutorial": "Tutoriel {{brand}}",
+    "mediTutorial": "Tutoriel {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Fil d'Ariane",

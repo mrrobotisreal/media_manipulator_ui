@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}}: עוד {{count}}",
     "alsoLine": "כינויים נוספים: {{names}}.",
     "photoEditor": "עורך תמונות",
-    "apertureTutorial": "מדריך {{brand}}"
+    "apertureTutorial": "מדריך {{brand}}",
+    "mediTutorial": "מדריך {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "פירורי לחם",

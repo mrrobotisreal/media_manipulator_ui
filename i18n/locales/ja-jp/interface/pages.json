@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}}：ほか {{count}} 件",
     "alsoLine": "別名：{{names}}",
     "photoEditor": "フォトエディター",
-    "apertureTutorial": "{{brand}}のチュートリアル"
+    "apertureTutorial": "{{brand}}のチュートリアル",
+    "mediTutorial": "{{brand}}のチュートリアル"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "パンくずリスト",

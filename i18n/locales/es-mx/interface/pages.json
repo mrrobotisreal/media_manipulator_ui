@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}}: {{count}} más",
     "alsoLine": "También: {{names}}.",
     "photoEditor": "Editor de fotos",
-    "apertureTutorial": "Tutorial de {{brand}}"
+    "apertureTutorial": "Tutorial de {{brand}}",
+    "mediTutorial": "Tutorial de {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Ruta de navegación",

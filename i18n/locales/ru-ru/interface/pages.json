@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}}: еще {{count}}",
     "alsoLine": "Также: {{names}}.",
     "photoEditor": "Фоторедактор",
-    "apertureTutorial": "Урок по {{brand}}"
+    "apertureTutorial": "Урок по {{brand}}",
+    "mediTutorial": "Урок по {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Хлебные крошки",

@@ -8,16 +8,18 @@ import { analytics, EVENTS } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { ShineBorder } from '@/components/magicui/shine-border';
+import { EditorLabel } from '@/components/editor-label';
 import { CatalogCount } from '@/components/tools/catalog-count';
 import {
   CATALOG_CATEGORY_ORDER,
   CATALOG_GROUP_ORDER,
   type CatalogCategory,
+  type CatalogEditor,
   type CatalogGroup,
   type CatalogTool,
 } from '@/components/tools/tool-catalog-data';
 
-export type { CatalogCategory, CatalogGroup, CatalogTool } from '@/components/tools/tool-catalog-data';
+export type { CatalogCategory, CatalogEditor, CatalogGroup, CatalogTool } from '@/components/tools/tool-catalog-data';
 
 /**
  * Every string the catalog renders, resolved by the SERVER page from the
@@ -48,6 +50,12 @@ export interface ToolCatalogLabels {
 interface ToolCatalogProps {
   tools: CatalogTool[];
   labels: ToolCatalogLabels;
+  /**
+   * MM189: featured editors the search can find (Medi). They are never in the grid, the tabs or
+   * the count; a match shows above the results, under the "Editors" group label, whatever tab is
+   * active.
+   */
+  editors?: CatalogEditor[];
 }
 
 const fill = (template: string, vars: Record<string, string | number>) =>
@@ -62,7 +70,9 @@ const fill = (template: string, vars: Record<string, string | number>) =>
  * prepared by the server page so the localised names come from
  * getLocalizedToolPages, never from English baked into a module.
  */
-export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
+const NO_EDITORS: CatalogEditor[] = [];
+
+export default function ToolCatalog({ tools, labels, editors = NO_EDITORS }: ToolCatalogProps) {
   const categoryLabels = labels.categories;
   const localized = useLocalizedHref();
   const [query, setQuery] = useState('');
@@ -76,6 +86,13 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
       return words.every((w) => tool.search.includes(w));
     });
   }, [tools, category, normalizedQuery]);
+
+  // MM189: only while searching, so browsing the page shows the editors once, as featured cards.
+  const matchedEditors = useMemo(() => {
+    const words = normalizedQuery.split(/\s+/).filter(Boolean);
+    if (words.length === 0) return NO_EDITORS;
+    return editors.filter((editor) => words.every((w) => editor.search.includes(w)));
+  }, [editors, normalizedQuery]);
 
   const counts = useMemo(() => {
     const out: Record<string, number> = { all: tools.length };
@@ -187,10 +204,39 @@ export default function ToolCatalog({ tools, labels }: ToolCatalogProps) {
         ))}
       </nav>
 
+      {matchedEditors.length > 0 && (
+        <section className="my-8" aria-label={labels.groups.editor} data-testid="tool-catalog-editors" data-section="tools-search-editors">
+          <h2 className="mb-3 text-2xl font-semibold text-card-foreground">{labels.groups.editor}</h2>
+          <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {matchedEditors.map((editor) => (
+              <li key={editor.slug}>
+                {/* The grid card's look (MM155), with the editor's descriptor beside its name. */}
+                <MagicCard asChild tone="primary" strength="quiet" gradientSize={220} className="rounded-lg">
+                  <Link
+                    href={localized(`/tools/${editor.slug}`)}
+                    className="block h-full rounded-lg border border-border bg-background/40 p-4"
+                    data-testid={`tool-card-${editor.slug}`}
+                    data-track={`tools.card:${editor.slug}`}
+                  >
+                    <span className="block font-medium text-card-foreground">
+                      <EditorLabel brand={editor.name} descriptor={editor.descriptor} descriptorClassName="font-normal text-muted-foreground" />
+                    </span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{editor.tagline}</span>
+                  </Link>
+                </MagicCard>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {sections.length === 0 ? (
+        // An editor match is a result: "No tools match" under it would contradict it.
+        matchedEditors.length > 0 ? null : (
         <p className="rounded-lg border border-border bg-background/40 p-6 text-center text-sm text-muted-foreground" data-testid="tool-catalog-empty">
           {fill(labels.noResults, { query })}
         </p>
+        )
       ) : (
         sections.map(({ category: cat, groups, more }) => (
           <section key={cat} className="my-8" aria-label={categoryLabels[cat]} data-testid={`tool-catalog-section-${cat}`} data-section={`tools-group-${cat}`}>

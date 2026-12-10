@@ -2712,7 +2712,8 @@
     "moreTools": "{{category}}: thêm {{count}}",
     "alsoLine": "Còn gọi là: {{names}}.",
     "photoEditor": "Trình chỉnh sửa ảnh",
-    "apertureTutorial": "Hướng dẫn {{brand}}"
+    "apertureTutorial": "Hướng dẫn {{brand}}",
+    "mediTutorial": "Hướng dẫn {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Đường dẫn điều hướng",
