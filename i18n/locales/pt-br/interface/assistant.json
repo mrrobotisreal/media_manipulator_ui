@@ -189,7 +189,8 @@
           "captionWords_other": "{{count}} palavras de legenda enfatizadas",
           "captionWords_many": "{{count}} palavras de legenda enfatizadas",
           "canvas": "Formato da imagem alterado para {{aspect}}",
-          "keyframes_many": "{{clip}} animado com {{count}} quadros-chave"
+          "keyframes_many": "{{clip}} animado com {{count}} quadros-chave",
+          "rippleRange": "{{seconds}} s cortados de {{from}} s a {{to}} s, e o espaço foi fechado"
         },
         "field": {
           "opacity": "Opacidade",

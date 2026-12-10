@@ -83,4 +83,18 @@ describe('caption words digest (MM122)', () => {
     expect(d).toContain('  cue c1 · 0–1.5s · 0:big* 1:news');
     expect(d).not.toContain('cue c2');
   });
+
+  it('lists the longest pauses between words with the range ripple_delete_range would cut (MM198)', () => {
+    const w = (text: string, startSeconds: number, endSeconds: number) => ({ text, startSeconds, endSeconds });
+    const project = { ...studioFixture(), captions: [
+      { id: 'c1', startSeconds: 0, endSeconds: 6, text: 'one two three', words: [w('one', 0, 0.5), w('two', 2, 2.5), w('three', 2.9, 3.4)] },
+      { id: 'c2', startSeconds: 6, endSeconds: 7, text: 'four', words: [w('four', 6, 7)] },
+    ] };
+    const d = studioDigest({ project, assets, playhead: 0 });
+    expect(d).toContain('pauses (longest first; cut keeps 0.15s each side): 3.4–6s (2.6s, cut 3.55–5.85), 0.5–2s (1.5s, cut 0.65–1.85), 2.5–2.9s (0.4s, cut 2.65–2.75)');
+    // A transcript made against another timing is flagged instead.
+    const stale = studioDigest({ project: { ...project, transcriptFingerprint: 'deadbeef' }, assets, playhead: 0 });
+    expect(stale).toContain('pauses: the captions are out of date');
+    expect(stale).not.toContain('cut keeps');
+  });
 });

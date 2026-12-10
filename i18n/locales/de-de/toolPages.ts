@@ -198,7 +198,7 @@ const deToolPages = {
         'Setzt Spuren in Stapelreihenfolge zusammen, mit Zuschnitt, Einpassen, Transformation, einer Farbkorrektur im Lumetri-Stil (Belichtung, Kontrast, Sättigung, Farbtemperatur, Tönung, Dynamik), 3D-LUTs, Chroma-Key mit Pipette, Deckkraft und acht Füllmethoden.',
         'Animiert Position, Skalierung, Drehung, Deckkraft, Lautstärke, Panorama und Effektparameter mit Keyframes und fünf Easing-Kurven; bietet fünfzehn Übergänge und Titelclips aus Text- und Formebenen.',
         'Mischt Audio über Fader pro Spur, Panorama, Dreiband-EQ und Kompressor mit Live-Pegelanzeigen, dazu Ducking sowie Lautheits-Presets für Streaming, Podcast und Broadcast auf dem Master-Bus.',
-        'Erzeugt Untertitel mit Whisper auf unserer GPU, lässt Sie diese in einer Untertitelspur bearbeiten und exportiert sie ins Bild eingebrannt oder als SRT- oder VTT-Begleitdatei.',
+        'Erzeugt Untertitel mit Whisper auf unserer GPU, lässt Sie diese in einer Untertitelspur bearbeiten und exportiert sie ins Bild eingebrannt oder als SRT- oder VTT-Begleitdatei; im Transkript-Panel schneiden Sie das Video, indem Sie Wörter oder Pausen löschen, und „Stille entfernen“ strafft alle Lücken in einem Schritt.',
         'Exportiert Video als MP4, MOV, WebM oder MKV und reine Audioprojekte als MP3, WAV, Opus oder FLAC, in Zeichenflächengröße oder skaliert auf 720, 1080, 1440 oder 2160 Zeilen; der Exportdialog zeigt, welche Formate Ihr Tarif enthält, und ein Export-Panel führt Fortschritt und erneutes Rendern.',
       ],
       flowSteps: [

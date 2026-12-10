@@ -183,7 +183,8 @@
           "marker": "Đã thêm điểm đánh dấu tại {{at}} giây",
           "captionStyle": "Đã đổi kiểu phụ đề",
           "captionWords_other": "Đã nhấn mạnh {{count}} từ trong phụ đề",
-          "canvas": "Đã đổi tỉ lệ khung hình thành {{aspect}}"
+          "canvas": "Đã đổi tỉ lệ khung hình thành {{aspect}}",
+          "rippleRange": "đã cắt {{seconds}} giây từ {{from}} giây đến {{to}} giây và khép khoảng trống"
         },
         "field": {
           "opacity": "Độ mờ đục",

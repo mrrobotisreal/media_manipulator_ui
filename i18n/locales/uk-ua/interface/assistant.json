@@ -192,7 +192,8 @@
           "captionWords_many": "Виділено {{count}} слів у субтитрах",
           "canvas": "Формат кадру змінено на {{aspect}}",
           "keyframes_few": "Кліп {{clip}} анімовано: {{count}} ключові кадри",
-          "keyframes_many": "Кліп {{clip}} анімовано: {{count}} ключових кадрів"
+          "keyframes_many": "Кліп {{clip}} анімовано: {{count}} ключових кадрів",
+          "rippleRange": "Вирізано {{seconds}} с, з {{from}} по {{to}} с, проміжок закрито"
         },
         "field": {
           "opacity": "Непрозорість",

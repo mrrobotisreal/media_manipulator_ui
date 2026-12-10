@@ -4709,7 +4709,7 @@ const frToolPages = {
         'Composite les pistes dans l’ordre d’empilement avec recadrage, ajustement, transformation, un étalonnage colorimétrique de type Lumetri (exposition, contraste, saturation, température, teinte, vibrance), des LUT 3D, une incrustation chromatique avec pipette, l’opacité et huit modes de fusion.',
         'Anime la position, l’échelle, la rotation, l’opacité, le volume, le panoramique et les paramètres d’effets avec des images clés et cinq courbes d’accélération ; ajoute quinze transitions et des clips de titre construits à partir de calques de texte et de formes.',
         'Mixe l’audio via un fader par piste, un panoramique, un égaliseur trois bandes et un compresseur avec vumètres en direct, plus le ducking et des préréglages de loudness streaming, podcast et broadcast sur le bus master.',
-        'Génère des sous-titres avec Whisper sur notre GPU, vous laisse les modifier dans une piste de sous-titres et les exporte incrustés dans l’image ou sous forme de fichier SRT ou VTT séparé.',
+        'Génère des sous-titres avec Whisper sur notre GPU, vous laisse les modifier dans une piste de sous-titres et les exporte incrustés dans l’image ou sous forme de fichier SRT ou VTT séparé ; le panneau de transcription coupe la vidéo quand vous supprimez des mots ou des pauses, et Supprimer les silences resserre tous les blancs en une seule étape.',
         'Exporte un MP4 H.264 ou HEVC avec audio AAC, ou un MP3 ou WAV, à la taille de la zone de travail ou mis à l’échelle en 720, 1080, 1440 ou 2160 lignes, et conserve un panneau d’exports avec progression et nouveau rendu.',
       ],
       flowSteps: [

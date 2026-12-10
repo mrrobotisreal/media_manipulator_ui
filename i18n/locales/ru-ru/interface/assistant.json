@@ -192,7 +192,8 @@
           "captionWords_many": "Выделено {{count}} слов в субтитрах",
           "canvas": "Формат кадра изменён на {{aspect}}",
           "keyframes_few": "Клип {{clip}} анимирован: {{count}} ключевых кадра",
-          "keyframes_many": "Клип {{clip}} анимирован: {{count}} ключевых кадров"
+          "keyframes_many": "Клип {{clip}} анимирован: {{count}} ключевых кадров",
+          "rippleRange": "Вырезано {{seconds}} с, с {{from}} по {{to}} с, промежуток закрыт"
         },
         "field": {
           "opacity": "Непрозрачность",

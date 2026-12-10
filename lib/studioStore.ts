@@ -68,6 +68,8 @@ import { normalizeTrackEffects } from '@/lib/studio/audioPresets';
 import { DEFAULT_TITLE_FONT_FAMILY } from '@/lib/studio/titleFonts';
 import { titleFromTextOverlays } from '@/lib/studio/titleConvert';
 import { applyStudioOps } from '@/lib/assistant/ops/applyStudio';
+import { planRippleDelete, type TimeRange } from '@/lib/studio/rippleRange';
+import { carryTranscriptFingerprint, transcriptFingerprint } from '@/lib/studio/transcriptFingerprint';
 import { isLookEffectId, lookById, withLook } from '@/lib/studio/looks';
 import {
   MIN_CLIP_SECONDS,
@@ -91,6 +93,11 @@ import {
  */
 
 export type AssetIngestStatus = 'uploading' | 'processing' | 'ready' | 'failed';
+
+/** What a ripple range delete did (MM198): counts feed the panel's toast and the analytics buckets. */
+export type RippleDeleteOutcome =
+  | { ok: true; removedSeconds: number; removedWords: number; ranges: TimeRange[] }
+  | { ok: false; reason: 'empty' | 'locked' | 'busy' };
 
 /** A media-bin entry: the asset row plus its client-side ingest lifecycle. */
 export interface StudioAssetEntry {
@@ -190,6 +197,8 @@ interface StudioState {
   snapping: boolean;
   selectedMarkerId: string | null;
   markersPanelOpen: boolean;
+  /** MM198: the transcript panel (edit by text) is shown under the timeline toolbar. */
+  transcriptPanelOpen: boolean;
   /** Mixer drawer (part 19). Ephemeral UI state. */
   mixerOpen: boolean;
   cheatSheetOpen: boolean;
@@ -294,6 +303,7 @@ interface StudioState {
   notifyLocked: (trackId: string) => void;
   toggleSnapping: () => void;
   setMarkersPanelOpen: (open: boolean) => void;
+  setTranscriptPanelOpen: (open: boolean) => void;
   setCheatSheetOpen: (open: boolean) => void;
   /** Rename a lane; blank clears it back to the "V1"/"A1" default. */
   setTrackName: (trackId: string, name: string) => void;
@@ -314,6 +324,14 @@ interface StudioState {
   rippleTrimToPlayhead: (direction: 'prev' | 'next') => number;
   /** Razor tool: cut the clip (and its group) at timeline time `t`. */
   razorAt: (clipId: string, t: number) => boolean;
+  /**
+   * MM198 edit by text: cut timeline ranges out of every track and close the gaps (captions,
+   * words and markers follow). Several ranges are one undo step. A locked track in the way
+   * refuses the whole cut and raises the lock notice.
+   */
+  rippleDeleteRanges: (ranges: TimeRange[]) => RippleDeleteOutcome;
+  /** MM198: record that the captions match the current timing (after a fresh transcript). */
+  markTranscriptFresh: () => void;
   addMarker: (t?: number) => string | null;
   updateMarker: (id: string, patch: Partial<Pick<StudioMarker, 't' | 'name' | 'color' | 'comment'>>) => void;
   removeMarker: (id: string) => void;
@@ -816,6 +834,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
   snapping: true,
   selectedMarkerId: null,
   markersPanelOpen: false,
+  transcriptPanelOpen: false,
   mixerOpen: false,
   cheatSheetOpen: false,
   lockNotice: null,
@@ -885,6 +904,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
       selectedMarkerId: null,
       toolMode: 'select',
       markersPanelOpen: false,
+      transcriptPanelOpen: false,
       mixerOpen: false,
       cheatSheetOpen: false,
       lockNotice: null,
@@ -1340,6 +1360,39 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
     return did;
   },
 
+  rippleDeleteRanges: (ranges) => {
+    const s = get();
+    if (!s.project) return { ok: false, reason: 'empty' };
+    if (s.gestureDepth > 0) return { ok: false, reason: 'busy' };
+    const before = s.project;
+    const res = planRippleDelete(before, ranges);
+    if (!res.ok) {
+      if (res.reason === 'locked') set((st) => ({ lockNotice: lockNoticeFor(st, res.trackId) }));
+      return { ok: false, reason: res.reason };
+    }
+    // The cut moves the sound and the words together: a matching transcript still matches.
+    const project = carryTranscriptFingerprint(before, res.project, (id) => s.assets[id]?.asset.mediaKind);
+    mutate((st) => ({
+      project,
+      selectedClipIds: pruneSelection(st.selectedClipIds, project),
+      selectedCaptionId: pruneCaptionId(st.selectedCaptionId, project),
+      selectedMarkerId: pruneMarkerId(st.selectedMarkerId, project),
+      playhead: Math.max(0, Math.min(st.playhead, res.ranges[0].start)),
+      dirty: true,
+    }));
+    if (get().project !== project) return { ok: false, reason: 'locked' };
+    return { ok: true, removedSeconds: res.removedSeconds, removedWords: res.removedWords, ranges: res.ranges };
+  },
+
+  markTranscriptFresh: () =>
+    set((s) => {
+      if (!s.project) return {};
+      const fp = transcriptFingerprint(s.project.tracks, (id) => s.assets[id]?.asset.mediaKind);
+      if (s.project.transcriptFingerprint === fp) return {};
+      // Not an undo step: it records a fact about the captions just adopted, like `revision`.
+      return { project: { ...s.project, transcriptFingerprint: fp }, dirty: true };
+    }),
+
   // deleteSelected ripple-deletes every selected clip: each kept clip shifts
   // left by the total duration of selected clips that started before it,
   // closing gaps across one or many deletions.
@@ -1446,6 +1499,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
   notifyLocked: (trackId) => set((s) => ({ lockNotice: lockNoticeFor(s, trackId) })),
   toggleSnapping: () => set((s) => ({ snapping: !s.snapping })),
   setMarkersPanelOpen: (open) => set({ markersPanelOpen: open }),
+  setTranscriptPanelOpen: (open) => set({ transcriptPanelOpen: open }),
   setCheatSheetOpen: (open) => set({ cheatSheetOpen: open }),
 
   setTrackName: (trackId, name) =>
@@ -2526,6 +2580,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
       audio: p.audio,
       // v3: no marker UI yet — echo loaded markers so a save never drops them.
       markers: p.markers,
+      transcriptFingerprint: p.transcriptFingerprint,
       // Part 07: compare-and-set token. Omitted (legacy last-write-wins) when
       // the backend never gave us a revision.
       expectedRevision: get().revision ?? undefined,
