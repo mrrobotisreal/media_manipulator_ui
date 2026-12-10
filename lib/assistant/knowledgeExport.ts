@@ -1104,19 +1104,7 @@ function indexEntry(path: string, body: string) {
   };
 }
 
-/**
- * One entry per line (MM185): the same JSON with no indentation inside an
- * entry, which keeps diffs readable and the corpus under its 1.5 MB budget
- * (one-space indentation was about 50 KB of the 1.5 MB).
- */
-const stableJson = (v: unknown): string => {
-  if (Array.isArray(v)) return `[\n${v.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`;
-  if (v && typeof v === 'object') {
-    const lines = Object.entries(v as Record<string, unknown>).map(([k, x]) => `${JSON.stringify(k)}:${JSON.stringify(x)}`);
-    return `{\n${lines.join(',\n')}\n}\n`;
-  }
-  return JSON.stringify(v) + '\n';
-};
+const stableJson = (v: unknown) => JSON.stringify(v, null, 1) + '\n';
 
 // ---------------------------------------------------------------------------
 // The whole corpus
