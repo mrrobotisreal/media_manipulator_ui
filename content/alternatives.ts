@@ -1142,8 +1142,310 @@ const KAPWING: AlternativePage = {
   },
 };
 
+// MM187: Clideo, compared with our single-purpose video tools (not Darkroom: Clideo's draw is one
+// job per page). Facts read on 2026-12-09 (competitor-facts.md, "Clideo"). Its help centre was
+// read in a browser (plain fetches meet a Cloudflare challenge). Structure: a job-by-job map
+// (the `tools` block carries the comparison), then the free plan table, then where Clideo wins.
+const CLIDEO: AlternativePage = {
+  slug: 'clideo',
+  competitor: 'Clideo',
+  reviewed: false,
+  written: READ,
+  toolSlug: 'video-trimmer',
+  metaTitle: 'Clideo Alternative for Trims, Compression and GIFs',
+  metaDescription:
+    "Clideo's free tools export 720p with a corner watermark. Ours trim, compress, convert and caption video with no mark and no account. Where Clideo wins.",
+  kicker: 'Clideo alternative',
+  h1: 'A Clideo alternative for one quick video job at a time',
+  lede: {
+    text: "Clideo built its name on small, single-purpose video pages: cut, compress, make a GIF. Without a Pro plan, every file it exports carries a small Clideo watermark in the bottom-right corner, and video stops at 720p. Our single-job video tools work the same way, one upload and one result, with nothing added to the picture.",
+    cite: ['help-limits', 'pricing'],
+  },
+  cta: {
+    label: 'Trim a video now',
+    note: {
+      live: '{anonymous.opsPerDay} jobs a day without an account',
+      fallback: 'A free number of jobs a day, no account needed',
+    },
+  },
+  closing: 'One file, one job, and the corner stays empty.',
+  disclaimer:
+    'Media Manipulator is not affiliated with Clideo; the name is used here only to identify the service these tools are compared with.',
+  readout: [
+    {
+      label: 'Clideo, without Pro',
+      state: 'limited',
+      value: 'Watermark · 720p',
+      detail: { text: 'Uploads up to 500 MB, and visitors cannot use its AI features.', cite: ['help-limits'] },
+    },
+    {
+      label: 'Our video tools, as a guest',
+      state: 'open',
+      value: 'No mark',
+      detail: {
+        live: 'Files up to {anonymous.maxFileBytes} and videos up to {anonymous.maxVideoSeconds}.',
+        fallback: 'A file size and length allowance for guests, larger with an account.',
+      },
+    },
+  ],
+  sections: [
+    {
+      id: 'job-by-job',
+      heading: 'Clideo job by job, and the page that does it here',
+      paragraphs: [
+        'Clideo lists dozens of tools. Most visits are for a handful of them, and each of those has a single page on our site that takes one upload and hands back one file:',
+      ],
+      block: {
+        kind: 'tools',
+        items: [
+          {
+            toolSlug: 'video-trimmer',
+            label: 'Cut video → Video trimmer',
+            body: 'Keeps the stretch you mark. Where the format allows, the packets are copied rather than re-encoded, so the cut costs no quality and finishes about as fast as the file can be read.',
+          },
+          {
+            toolSlug: 'compress-video',
+            label: 'Compress video → Video compressor',
+            body: {
+              text: "Clideo's free plan offers what it calls basic compression. Ours picks a quality level, keeps the source resolution unless you ask for 1080p, 720p or 480p, and writes MP4 or WebM.",
+              cite: ['pricing'],
+            },
+          },
+          {
+            toolSlug: 'convert-video-to-animated-gif',
+            label: 'GIF maker → Video to GIF',
+            body: 'Turns a short MP4, WebM, MOV or MKV clip into a looping animated GIF.',
+          },
+          {
+            toolSlug: 'extract-audio-from-video',
+            label: 'Video to MP3 → Extract audio',
+            body: 'Saves the soundtrack as MP3, WAV, M4A, AAC, FLAC or OGG, and says so plainly when a video has no audio at all.',
+          },
+          {
+            toolSlug: 'transcribe-video',
+            label: 'Video to text → Transcribe video',
+            body: {
+              live: "Clideo reserves speech recognition for signed-in users with credits. Here a guest can transcribe to SRT, VTT, text or JSON as one of {anonymous.aiOpsPerDay} AI jobs a day.",
+              fallback: "Clideo reserves speech recognition for signed-in users with credits. Here a guest can transcribe to SRT, VTT, text or JSON from the daily AI allowance.",
+            },
+          },
+          {
+            toolSlug: 'content-studio',
+            label: 'Merge, speed or reverse → Darkroom',
+            body: 'For joining clips, changing speed or playing backwards there is no one-step page here. Darkroom, our timeline editor, does all three in a single project.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'compare',
+      heading: 'Clideo without Pro, next to our tools without an account',
+      paragraphs: [
+        {
+          text: 'Clideo has three kinds of user: visitors with no account, registered users on the free plan, and Pro subscribers. The first two share the same export limits, so one column covers both.',
+          cite: ['help-limits'],
+        },
+      ],
+      block: {
+        kind: 'comparison',
+        caption: 'Clideo for visitors and free accounts, and our single-purpose video tools for guests',
+        columns: { them: 'Clideo, visitor or free account', us: 'Our tools, guest' },
+        rows: [
+          {
+            label: 'Mark on the file',
+            them: { text: 'A small Clideo watermark, bottom right, on video and images', cite: ['help-limits'] },
+            us: 'Nothing is added',
+          },
+          {
+            label: 'Output resolution',
+            them: { text: '480p or 720p at standard quality, or GIF', cite: ['help-limits'] },
+            us: {
+              live: 'The source resolution unless you choose a smaller one; at most {anonymous.maxOutputHeight} lines when you set a height',
+              fallback: 'The source resolution unless you choose a smaller one',
+            },
+          },
+          {
+            label: 'Largest upload',
+            them: { text: '500 MB per file', cite: ['help-limits', 'pricing'] },
+            us: {
+              live: '{anonymous.maxFileBytes} per file, {free.maxFileBytes} with a free account',
+              fallback: 'A per-file cap for guests, larger with a free account',
+            },
+          },
+          {
+            label: 'Longest video',
+            them: { text: 'No length limit stated for the free plan', cite: ['help-limits'] },
+            us: {
+              live: '{anonymous.maxVideoSeconds} as a guest, {free.maxVideoSeconds} with a free account',
+              fallback: 'A length cap for guests, longer with a free account',
+            },
+          },
+          {
+            label: 'Speech to text',
+            them: { text: 'Not for visitors; ten credits a month once registered', cite: ['help-limits', 'help-credits'] },
+            us: {
+              live: '{anonymous.aiOpsPerDay} AI jobs a day as a guest',
+              fallback: 'A daily AI allowance as a guest',
+            },
+          },
+          {
+            label: 'Chaining tools',
+            them: { text: 'Download, then upload again to use another tool', cite: ['help-limits'] },
+            us: 'The same: each tool takes a file and returns a file',
+          },
+          {
+            label: 'Where your work is kept',
+            them: { text: 'Visitors: projects are not stored; registered users: 14 days', cite: ['help-limits', 'help-storage'] },
+            us: {
+              live: 'Results for {anonymous.resultRetentionHours} as a guest; with an account you pick the window',
+              fallback: 'Results for a fixed window as a guest; with an account you pick it',
+            },
+          },
+          {
+            label: 'Paid plan',
+            them: { text: 'Pro, $12 a month or $108 a year', cite: ['pricing'] },
+            us: {
+              live: 'Premium, {price.premium.monthly} a month or {price.premium.yearly} a year',
+              fallback: 'Premium, by the month or the year',
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: 'where-clideo-wins',
+      heading: 'Where Clideo is better',
+      paragraphs: [
+        'We do not cover everything Clideo does. If your job is on this list, Clideo is the better place for it.',
+      ],
+      block: {
+        kind: 'terms',
+        items: [
+          {
+            term: 'Breadth of small tools',
+            body: {
+              text: 'Clideo has single pages for merging, looping, reversing, changing speed, stop motion, memes, slideshows, filters and adding music. We have no one-step page for those; some of them are only possible in our timeline editor.',
+              cite: ['tools'],
+            },
+          },
+          {
+            term: 'Recording',
+            body: {
+              text: 'Clideo records the screen, a camera or audio straight into a project, up to fifteen minutes per session without Pro. We have no screen or camera recorder.',
+              cite: ['tools', 'help-limits'],
+            },
+          },
+          {
+            term: 'Translation and voiceover',
+            body: {
+              text: 'Clideo translates subtitles and adds an AI voiceover in another language, and turns typed text into narration. We translate subtitle files, but we do not dub or narrate a video.',
+              cite: ['tools', 'help-credits'],
+            },
+          },
+          {
+            term: 'Keeping projects',
+            body: {
+              text: 'A registered Clideo user can reopen projects from the last fourteen days, and Pro keeps them for as long as the subscription runs. Our single-purpose tools keep results, not editable projects.',
+              cite: ['help-storage'],
+            },
+          },
+          {
+            term: 'An editing assistant and an iPhone app',
+            body: {
+              text: 'Clideo has an AI agent that edits by chat for registered users on the desktop web, and its Pro plan covers an iOS editor. We have neither on these tools.',
+              cite: ['help-agent', 'help-pro'],
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: 'what-to-test',
+      heading: 'A two-minute test before you switch',
+      paragraphs: [
+        'Pick the clip you would normally take to Clideo and run it through the matching page here. Then compare three things: the corners of the frame, the pixel size of the result, and how long the download took to start playing. If a tool here cannot do the job, its page says so before you upload, under the heading about when not to use it.',
+        {
+          live: 'Larger files and longer videos are the usual reason to sign up: a free account moves the cap from {anonymous.maxFileBytes} to {free.maxFileBytes} per file and from {anonymous.maxVideoSeconds} to {free.maxVideoSeconds} of video.',
+          fallback: 'Larger files and longer videos are the usual reason to sign up: a free account raises both the per-file cap and the length of video a tool accepts.',
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: 'Does Clideo add a watermark?',
+      answer: {
+        text: "For visitors and free registered users, yes: Clideo's help centre says exported videos and images carry a small Clideo watermark in the bottom-right corner. Pro removes it.",
+        cite: ['help-limits'],
+      },
+    },
+    {
+      question: 'Do your tools keep the original resolution?',
+      answer:
+        'Yes, unless you choose a smaller height. The trimmer copies the original video stream whenever the format allows it, and the compressor scales only when you pick 1080p, 720p or 480p.',
+    },
+    {
+      question: 'Is there a Clideo-style video merger here?',
+      answer:
+        'Not as its own page. Put the clips on one track in Darkroom, our browser timeline editor, and export once; that also covers changing speed and reversing a clip.',
+    },
+    {
+      question: 'How many videos can I process without signing up?',
+      answer: {
+        live: '{anonymous.opsPerDay} everyday jobs a day, plus {anonymous.aiOpsPerDay} AI jobs such as transcription. A free account raises those to {free.opsPerDay} and {free.aiOpsPerDay}.',
+        fallback: 'A set number of everyday jobs and AI jobs each day. A free account raises both; the pricing page lists the current numbers.',
+      },
+    },
+    {
+      question: 'What does Clideo Pro cost compared with Premium?',
+      answer: {
+        text: 'Clideo Pro is $12 a month, or $108 billed once a year, and renews automatically until you stop it. Our Premium price, by month and by year, is on our pricing page and is filled into the table above.',
+        cite: ['pricing'],
+      },
+    },
+    {
+      question: 'What happens to my file after the job?',
+      answer: {
+        live: 'A guest’s upload and result are deleted after {anonymous.resultRetentionHours}. With an account you choose how long a result stays, from an hour to two years.',
+        fallback: 'A guest’s upload and result are deleted after a fixed window. With an account you choose how long a result stays.',
+      },
+    },
+  ],
+  sources: [
+    { id: 'pricing', publisher: 'Clideo', title: 'Pricing (monthly and yearly views)', href: 'https://clideo.com/pricing', read: READ },
+    {
+      id: 'help-limits',
+      publisher: 'Clideo Help Center',
+      title: 'Are there any usage limitations?',
+      href: 'https://help.clideo.com/hc/en-us/articles/4412770604562-Are-there-any-usage-limitations',
+      read: READ,
+    },
+    {
+      id: 'help-storage',
+      publisher: 'Clideo Help Center',
+      title: 'How long are my projects stored?',
+      href: 'https://help.clideo.com/hc/en-us/articles/4414003828882-How-long-are-my-projects-stored',
+      read: READ,
+    },
+    { id: 'help-credits', publisher: 'Clideo Help Center', title: 'How do credits work?', href: 'https://help.clideo.com/hc/en-us/articles/27594566356252', read: READ },
+    { id: 'help-agent', publisher: 'Clideo Help Center', title: 'AI Agent limits and credit usage', href: 'https://help.clideo.com/hc/en-us/articles/29180537784732', read: READ },
+    {
+      id: 'help-pro',
+      publisher: 'Clideo Help Center',
+      title: 'Clideo Pro plans',
+      href: 'https://help.clideo.com/hc/en-us/articles/4414012253842-Clideo-Pro-plans',
+      read: READ,
+    },
+    { id: 'tools', publisher: 'Clideo', title: 'Clideo Tools (the full list)', href: 'https://clideo.com/tools', read: READ },
+  ],
+  toolLink: {
+    label: 'Coming from Clideo?',
+    description: "Clideo's free limits next to ours, job by job, and what Clideo still does better.",
+  },
+};
+
 /** Every comparison page. One entry per address; no index page (ticket MM175 decision 2). */
-export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG, VEED, KAPWING];
+export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG, VEED, KAPWING, CLIDEO];
 
 export const ALTERNATIVES_PREFIX = '/alternatives/';
 

@@ -174,7 +174,7 @@ describe('MM175: head and identity', () => {
 
 // MM187: the four pages it adds (VEED, Kapwing, Clideo, FreeConvert) run through every check
 // above, plus these. `MM187_SLUGS` grows one page at a time (ticket decision 10).
-const MM187_SLUGS = ['veed', 'kapwing'] as const;
+const MM187_SLUGS = ['veed', 'kapwing', 'clideo'] as const;
 const mm187Pages = () => ALTERNATIVE_PAGES.filter((p) => (MM187_SLUGS as readonly string[]).includes(p.slug));
 
 /**

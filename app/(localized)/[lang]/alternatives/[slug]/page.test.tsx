@@ -242,3 +242,15 @@ describe('MM187: Kapwing', () => {
     expect(html).toContain('id="alt-where-kapwing-wins"');
   });
 });
+
+describe('MM187: Clideo', () => {
+  it('compares against the single-purpose tools, with live limits', async () => {
+    const html = await render('clideo');
+    // tiersFixture: guests 200 MB and 5 minutes, free 1 GB and 20 minutes, Premium $9 / $90.
+    expect(html).toContain('href="/tools/video-trimmer"');
+    expect(html).toContain('200 MB per file, 1 GB with a free account');
+    expect(html).toContain('5 minutes as a guest, 20 minutes with a free account');
+    expect(html).toContain('Premium, $9 a month or $90 a year');
+    expect(html).toContain('Pro, $12 a month or $108 a year');
+  });
+});
