@@ -4,6 +4,7 @@
     "badge": "Novo",
     "tagline": "Edite, sobreponha e mixe vídeo e áudio em uma linha do tempo multitrilha e depois exporte, direto no seu navegador.",
     "backToTools": "Voltar para as ferramentas",
+    "recordingWaiting": "Sua gravação ({{name}}) está pronta. Crie um projeto ou abra um recente, e ela será adicionada às mídias desse projeto.",
     "slots": {
       "mediaBin": {
         "title": "Mídia"
@@ -113,7 +114,11 @@
       "rebuildAll": "Reconstruir",
       "rebuildAllTitle": "Reconstruir pré-visualizações antigas?",
       "rebuildAllBody": "O Darkroom recodifica a pré-visualização de {{count}} clipe(s) a partir dos arquivos originais, alguns de cada vez. Você pode continuar editando; cada clipe passa para a nova pré-visualização quando ela fica pronta. Sua edição e sua exportação não são afetadas.",
-      "rebuildAllConfirm": "Reconstruir pré-visualizações"
+      "rebuildAllConfirm": "Reconstruir pré-visualizações",
+      "record": "Gravar",
+      "recordScreen": "Gravar tela",
+      "recordCamera": "Gravar câmera",
+      "recordMicrophone": "Gravar narração (microfone)"
     },
     "preview": {
       "empty": "Adicione um clipe para pré-visualizar sua edição",
