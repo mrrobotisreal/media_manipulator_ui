@@ -366,7 +366,10 @@
         "textSize": "Розмір тексту",
         "textColor": "Колір тексту",
         "textGravity": "Розташування тексту",
-        "depth": "Глибина"
+        "depth": "Глибина",
+        "speakers": "Позначити мовців",
+        "speakerCount": "Кількість мовців",
+        "wordTimings": "Пословні часові мітки (JSON)"
       },
       "values": {
         "Center": "По центру",

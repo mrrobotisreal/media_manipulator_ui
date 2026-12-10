@@ -6,6 +6,7 @@
     "outputFormat": "Формат виводу:",
     "language": "Мова: {{language}}",
     "duration": "Тривалість: {{duration}}",
+    "speakers": "Мовців: {{total}}",
     "noAudioStream": "Немає аудіопотоку",
     "noSpeech": "Розпізнаване мовлення відсутнє",
     "nothingToTranscribe": "Нічого розшифровувати",
