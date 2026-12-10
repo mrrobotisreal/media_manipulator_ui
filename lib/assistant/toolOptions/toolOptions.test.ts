@@ -56,6 +56,23 @@ describe('option-schema coverage (MM116a decision 1)', () => {
     expect(webp.kind === 'options' && 'format' in webp.schema.shape).toBe(false);
   });
 
+  it('MM218: the background remover offers png, webp and jpg and a white or black fill', () => {
+    const spec = optionsSpecForTool(tool('remove-background-from-image'));
+    expect(spec.kind === 'options' && spec.family).toBe('image:remove_background');
+    const props = optionsJsonSchema(spec)!.properties as Record<string, Record<string, unknown>>;
+    expect(props.format).toMatchObject({ enum: ['png', 'webp', 'jpg'], default: 'png' });
+    expect(props.backgroundFill).toMatchObject({ enum: ['white', 'black'], default: 'white' });
+    const ok = decodeOptions(encodeOptions({ format: 'jpg', backgroundFill: 'black' }), spec);
+    expect(ok).toEqual({ ok: true, options: { format: 'jpg', backgroundFill: 'black' } });
+    for (const bad of [{ format: 'gif' }, { format: 'avif' }, { backgroundFill: 'red' }, { backgroundFill: '#ffffff' }]) {
+      expect(decodeOptions(encodeOptions(bad), spec).ok, JSON.stringify(bad)).toBe(false);
+    }
+    // The generic converter, where Remove Background is only one choice, keeps every image format.
+    const generic = optionsJsonSchema(optionsSpecForTool(tool('image-converter')))!.properties as Record<string, Record<string, unknown>>;
+    expect(generic.format.enum).toContain('gif');
+    expect(generic).not.toHaveProperty('backgroundFill');
+  });
+
   it('compress-video exposes the real compressor ranges', () => {
     const js = optionsJsonSchema(optionsSpecForTool(tool('compress-video')))!;
     const props = js.properties as Record<string, Record<string, unknown>>;
@@ -152,6 +169,7 @@ describe('prefill reaches the form: the form resolver accepts what the schema ac
     ['image-converter', imageFormDefaults, imageConversionSchema, { format: 'jpg', quality: 85, filter: 'none', metadataMode: 'keep' }],
     ['add-text-to-image', imageFormDefaults, imageConversionSchema, { format: 'jpg', quality: 85, filter: 'none', metadataMode: 'keep' }],
     ['ai-image-upscaler', imageFormDefaults, imageConversionSchema, { format: 'jpg', quality: 85, filter: 'none', metadataMode: 'keep', ai: { operation: 'ai_upscale' } }],
+    ['remove-background-from-image', imageFormDefaults, imageConversionSchema, { format: 'png', quality: 85, filter: 'none', metadataMode: 'keep', ai: { operation: 'remove_background' } }],
     ['video-converter', videoFormDefaults, videoConversionSchema, { format: 'mp4', quality: 'medium', speed: 1, preserveAspectRatio: true }],
     ['change-video-speed', videoFormDefaults, videoConversionSchema, { format: 'mp4', quality: 'medium', speed: 1, preserveAspectRatio: true }],
     ['convert-video-to-animated-gif', videoFormDefaults, videoConversionSchema, { format: 'gif', quality: 'medium', speed: 1, preserveAspectRatio: true }],

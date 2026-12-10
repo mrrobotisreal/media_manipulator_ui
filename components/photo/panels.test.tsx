@@ -161,7 +161,7 @@ describe('dialogs', () => {
 });
 
 describe('Export dialog', () => {
-  const caps = (over: Partial<PhotoCapabilities> = {}): PhotoCapabilities => ({ enabled: true, render: true, formats: ['jpg', 'png', 'webp'], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: false, heal: false, tier: 'free', ...over });
+  const caps = (over: Partial<PhotoCapabilities> = {}): PhotoCapabilities => ({ enabled: true, render: true, formats: ['jpg', 'png', 'webp'], maxMegapixels: 12, photoProjects: 5, photoBatch: 0, aiMasks: false, heal: false, psd: false, tier: 'free', ...over });
   const doc = newPhotoDoc(6000, 4000); // 24 MP original
   const base = { open: true, onOpenChange: () => {}, doc, projectName: 'Beach', originalFile: null };
 

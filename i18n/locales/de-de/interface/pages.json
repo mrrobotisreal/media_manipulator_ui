@@ -262,7 +262,7 @@
         "title": "KI-Bildwerkzeuge",
         "items": [
           "<strong>Gesichtsunschärfe / Verpixelung / Schwarzer Balken</strong> — automatische Gesichtserkennung mit drei Datenschutzstilen.",
-          "<strong>Hintergrund entfernen</strong> — erzeugt ein transparentes PNG mit BiRefNet-, ISNet- oder U2Net-Modellen.",
+          "<strong>Hintergrund entfernen</strong> — stellt das Motiv mit BiRefNet-, ISNet- oder U2Net-Modellen frei, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.",
           "<strong>KI-Hochskalierung</strong> — Real-ESRGAN 2x oder 4x mit foto- oder anime-optimierten Modellen.",
           "<strong>Text/personenbezogene Daten schwärzen</strong> — OCR-basierte Schwärzung mit schwarzem Balken, Weichzeichnung oder Verpixelung.",
           "<strong>Objekt entfernen</strong> — Rechtecke über unerwünschten Objekten aufziehen, LaMa-Inpainting (simple-lama-inpainting) rekonstruiert den Hintergrund."
@@ -2675,6 +2675,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Verbundene Apps",
+      "intro": "KI-Apps, denen Sie die Arbeit mit Ihren Darkroom-Projekten erlaubt haben. Eine getrennte App verliert sofort den Zugriff.",
+      "loading": "Verbundene Apps werden geladen…",
+      "loadFailed": "Verbundene Apps konnten nicht geladen werden. Laden Sie die Seite neu.",
+      "empty": "Keine Apps verbunden.",
+      "connected": "Verbunden am {{date}}",
+      "lastUsed": "Zuletzt genutzt am {{date}}",
+      "neverUsed": "Noch nicht genutzt",
+      "returnsTo": "Leitet zurück zu {{host}}",
+      "permissionsLabel": "Darf",
+      "permissions": {
+        "darkroom:read": "Darkroom-Projekte sehen",
+        "darkroom:edit": "Das geöffnete Projekt bearbeiten",
+        "tools:run": "Werkzeuge ausführen"
+      },
+      "disconnect": "Trennen",
+      "disconnectTitle": "{{app}} trennen?",
+      "disconnectBody": "{{app}} verliert sofort den Zugriff auf Ihr Konto. Um die App wieder zu nutzen, verbinden Sie sie erneut aus der App heraus.",
+      "disconnectConfirm": "Trennen",
+      "cancel": "Abbrechen",
+      "disconnected": "{{app}} wurde getrennt.",
+      "disconnectFailed": "{{app}} konnte nicht getrennt werden. Versuchen Sie es erneut."
     }
   },
   "homeContent": {
@@ -2769,7 +2793,8 @@
     "moreTools": "{{category}}: {{count}} weitere",
     "alsoLine": "Auch: {{names}}.",
     "photoEditor": "Fotoeditor",
-    "apertureTutorial": "{{brand}}-Tutorial"
+    "apertureTutorial": "{{brand}}-Tutorial",
+    "mediTutorial": "{{brand}}-Tutorial"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Brotkrumen-Navigation",
@@ -3541,5 +3566,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "KI-App verbinden",
+    "eyebrow": "KI-App verbinden",
+    "title": "{{app}} Zugriff auf Ihr Konto erlauben?",
+    "intro": "{{app}} möchte mit Ihren Darkroom-Projekten arbeiten. Die App handelt nur, wenn Sie sie darum bitten, und nur mit den unten genannten Berechtigungen.",
+    "loading": "Anfrage wird geprüft…",
+    "signedOutTitle": "Melden Sie sich an, um fortzufahren",
+    "signedOutBody": "Eine KI-App möchte sich mit Ihrem Media-Manipulator-Konto verbinden. Melden Sie sich an, um zu sehen, was sie anfragt, und zu entscheiden.",
+    "signIn": "Anmelden",
+    "permissionsTitle": "{{app}} kann dann",
+    "permissions": {
+      "darkroom:read": "Ihre Darkroom-Projekte sehen: Namen, Clips, Spuren, Titel und Untertitel.",
+      "darkroom:edit": "Das in Darkroom geöffnete Projekt bearbeiten. Jede Änderung ist ein Schritt, den Sie rückgängig machen können.",
+      "tools:run": "Werkzeuge ausführen, die auf das Tageskontingent Ihres Tarifs angerechnet werden."
+    },
+    "cannotTitle": "Niemals möglich ist",
+    "cannot": "Ein Projekt löschen, einen Export starten oder Ihr Konto oder Ihre Abrechnung ändern.",
+    "appLabel": "App",
+    "returnLabel": "Leitet Sie zurück zu",
+    "unknownApp": "Diese App ist weder Claude noch ChatGPT. Erlauben Sie den Zugriff nur, wenn Sie wissen, wer sie entwickelt hat.",
+    "loopbackWarning": "Diese App läuft auf Ihrem eigenen Computer ({{host}}). Erlauben Sie den Zugriff nur, wenn Sie die Verbindung gerade selbst gestartet haben.",
+    "dataNote": "Wenn Sie {{app}} bitten, an einem Projekt zu arbeiten, erhält die App die Details dieses Projekts und die Ergebnisse der Werkzeuge, die sie ausführt. Danach gelten ihre eigenen Nutzungsbedingungen und Datenschutzbestimmungen.",
+    "privacyLink": "Wie wir damit umgehen",
+    "disconnectNote": "Sie können sie jederzeit trennen: Konto → Datenschutz & Daten.",
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "allowing": "Verbindung wird hergestellt…",
+    "denying": "Wird abgebrochen…",
+    "redirecting": "Sie werden zu {{app}} zurückgeleitet…",
+    "goneTitle": "Diese Anfrage ist beendet",
+    "goneBody": "Sie wurde bereits beantwortet oder ist nach 30 Minuten abgelaufen. Starten Sie die Verbindung erneut in der KI-App.",
+    "offTitle": "KI-Apps können noch nicht verbunden werden",
+    "offBody": "Dieses Konto kann noch keine KI-Apps verbinden.",
+    "missingTitle": "Keine Anfrage vorhanden",
+    "missingBody": "Diese Seite öffnet sich, wenn eine KI-App sich mit Ihrem Konto verbinden möchte. Starten Sie die Verbindung in der KI-App.",
+    "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+    "retry": "Erneut versuchen"
   }
 }

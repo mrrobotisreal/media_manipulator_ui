@@ -1,14 +1,16 @@
 /**
  * Client for MM95's photo routes (`internal/handlers/photo.go`, design §6.2).
  *
- *   POST   /photo/projects               multipart file, name?, doc? → 201 {project}
+ *   POST   /photo/projects               multipart file, name?, doc? → 201 {project, psd?}
+ *                                        (MM220: a PSD/PSB adds psd {bits?, colorMode, large};
+ *                                        422 photo_psd_no_composite when it has no flattened composite)
  *   GET    /photo/projects               {projects:[summary]}
  *   GET    /photo/projects/:id           {project, doc}
  *   PUT    /photo/projects/:id           If-Match: <revision>; {name?, doc} → {project, doc?}
  *                                        409 {error:"revision_conflict", revision}
  *   DELETE /photo/projects/:id
  *   GET    /photo/projects/:id/{original,proxy,thumb}
- *   GET    /photo/capabilities           {enabled, render, formats, maxMegapixels, photoProjects, photoBatch, aiMasks, heal, tier}
+ *   GET    /photo/capabilities           {enabled, render, formats, maxMegapixels, photoProjects, photoBatch, aiMasks, heal, psd, tier}
  *
  * Every project route needs a signed-in caller; anonymous users keep one
  * browser-local project (`localProject.ts`). Identity is attached by
@@ -17,6 +19,7 @@
 import { authedFetch } from '@/lib/auth/authedFetch';
 import { getBaseURL } from '@/lib/utils';
 import { PHOTO_FORMATS, parsePhotoDoc, type PhotoDoc } from '@/lib/photo/photoTypes';
+import { parsePsdInfo, type PhotoPsdInfo } from '@/lib/photo/psd';
 
 export interface PhotoProjectSummary {
   id: string;
@@ -29,6 +32,8 @@ export interface PhotoProjectSummary {
 }
 export interface PhotoProject extends PhotoProjectSummary {
   doc: PhotoDoc;
+  /** MM220: what the server read from a Photoshop file's header (create only). */
+  psd?: PhotoPsdInfo;
 }
 
 export class PhotoApiError extends Error {
@@ -94,7 +99,8 @@ function projectOf(body: Record<string, unknown>, fallbackDoc?: PhotoDoc): Photo
     doc = parsed.doc;
   }
   if (!doc) throw new PhotoApiError(200, 'photo_doc_missing');
-  return { ...summaryOf(p), doc };
+  const psd = parsePsdInfo(body.psd);
+  return psd ? { ...summaryOf(p), doc, psd } : { ...summaryOf(p), doc };
 }
 
 export async function listPhotoProjects(fetchImpl: FetchLike = authedFetch): Promise<PhotoProjectSummary[]> {
@@ -171,6 +177,8 @@ export interface PhotoCapabilities {
   photoBatch: number;
   aiMasks: boolean;
   heal: boolean;
+  /** MM220: the server's ImageMagick reads Photoshop files (checked at its start-up). */
+  psd: boolean;
   tier: string;
 }
 
@@ -189,6 +197,7 @@ const DEFAULT_CAPS: PhotoCapabilities = {
   photoBatch: 0,
   aiMasks: false,
   heal: false,
+  psd: false,
   tier: 'anonymous',
 };
 
@@ -206,6 +215,7 @@ export async function getPhotoCapabilities(fetchImpl: FetchLike = authedFetch, n
       photoBatch: n(b.photoBatch),
       aiMasks: b.aiMasks === true,
       heal: b.heal === true,
+      psd: b.psd === true,
       tier: s(b.tier, 'anonymous'),
     };
     capsCache = { at: now, value };

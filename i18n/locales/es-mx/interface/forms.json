@@ -96,7 +96,7 @@
       "title": "Herramientas de imagen con IA",
       "tooltipIntro": "Se ejecuta una operación de IA por tarea, en nuestro servidor GPU local. El flujo estándar de ImageMagick se omite para esa tarea.",
       "tooltipFacePrivacy": "<strong>Privacidad facial</strong>: detecta y oculta rostros (desenfoque, pixelado o caja negra).",
-      "tooltipRemoveBackground": "<strong>Eliminar fondo</strong>: genera un PNG transparente mediante rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Eliminar fondo</strong>: recorta el sujeto mediante rembg + BiRefNet/ISNet/U2Net, como PNG o WebP transparente, o como JPG sobre blanco o negro.",
       "tooltipAiUpscale": "<strong>Escalado con IA</strong>: Real-ESRGAN ncnn Vulkan 2x o 4x.",
       "tooltipRedactText": "<strong>Ocultar texto / datos personales</strong>: ocultación basada en OCR.",
       "tooltipRemoveObject": "<strong>Eliminar objeto</strong>: dibuja rectángulos sobre los objetos no deseados; el inpainting de LaMa reconstruye el área que ocultan.",
@@ -149,7 +149,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Segmentación Humana"
         },
-        "pngNote": "La salida siempre es PNG para conservar la transparencia."
+        "formatNote": "PNG y WebP mantienen el fondo transparente. JPG no tiene transparencia, así que para él elige blanco o negro debajo del formato.",
+        "jpgWarning": "JPG no tiene transparencia: el fondo eliminado pasa a ser el color que elijas aquí.",
+        "fillLabel": "Color de fondo para JPG",
+        "fill": {
+          "white": "Blanco",
+          "black": "Negro"
+        }
       },
       "upscale": {
         "scaleLabel": "Escala",
@@ -191,6 +197,7 @@
         "ocrNote": "La ocultación por OCR es un proceso de mejor esfuerzo. Revisa el resultado antes de compartirlo."
       },
       "aiActiveNote": "El formato, los filtros y otras opciones de imagen estándar se omiten cuando se selecciona una operación de IA.",
+      "aiActiveNoteCutout": "Los filtros, el tinte, el texto superpuesto y otras opciones de imagen estándar se omiten al quitar el fondo; solo se aplica el formato, con su calidad en WebP y JPG.",
       "operationLocked": "Preestablecido para esta herramienta"
     },
     "textOverlay": {

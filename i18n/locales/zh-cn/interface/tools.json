@@ -819,6 +819,21 @@
       "punchy-social": "社交媒体高饱和",
       "moody": "阴郁",
       "golden-hour": "黄金时刻"
+    },
+    "connector": {
+      "button": "AI 应用",
+      "title": "已连接的 AI 应用",
+      "body": "你连接的 AI 应用可以读取此项目，并按你的要求进行编辑。每次编辑都是一个可以撤销的步骤。",
+      "linked": "已关联。你连接的 AI 应用在此标签页中工作。",
+      "linking": "正在关联此标签页…",
+      "retrying": "连接已断开。{{seconds}} 秒后重试。",
+      "replaced": "另一个标签页接管了此项目。AI 应用现在在那个标签页中工作。",
+      "off": "连接器已关闭。",
+      "linkThisTab": "改为关联此标签页",
+      "manage": "管理已连接的应用",
+      "statusLinked": "已关联",
+      "statusNotLinked": "未关联",
+      "historyLabel": "AI 应用：{{step}}"
     }
   },
   "toolPage": {

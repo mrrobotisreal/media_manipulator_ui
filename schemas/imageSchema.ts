@@ -79,6 +79,8 @@ export const imageConversionSchema = z.object({
       'u2net_human_seg',
       'birefnet-portrait',
     ]).optional(),
+    // MM218: the colour a JPG cutout is flattened onto; the API ignores it for PNG and WebP.
+    backgroundFill: z.enum(['white', 'black']).optional(),
     upscaleScale: z.union([z.literal(2), z.literal(4)]).optional(),
     upscaleModel: z.enum(['realesrgan-x4plus', 'realesrgan-x4plus-anime', 'realesr-animevideov3']).optional(),
     textDetect: z.enum(['pii', 'all-text']).optional(),

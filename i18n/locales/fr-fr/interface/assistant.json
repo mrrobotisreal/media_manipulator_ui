@@ -328,6 +328,7 @@
         "stemFormat": "Format de sortie",
         "upscaleScale": "Facteur d’agrandissement",
         "faceMode": "Effet sur les visages",
+        "backgroundFill": "Fond du JPG",
         "textDetect": "Éléments à masquer",
         "textRedaction": "Style de masquage",
         "startTime": "Début",
@@ -432,7 +433,9 @@
         "treble_boost": "Renforcement des aigus",
         "video": "Vidéo",
         "vintage": "Vintage",
-        "vocal": "Voix"
+        "vocal": "Voix",
+        "white": "Blanc",
+        "black": "Noir"
       }
     }
   }

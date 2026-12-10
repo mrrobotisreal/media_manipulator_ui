@@ -1454,6 +1454,8 @@
       "recent": "Dự án của bạn",
       "signInFormat": "Đăng nhập để chỉnh sửa định dạng này.",
       "decodeFailed": "Không thể mở ảnh này.",
+      "psdNote": "Tệp Photoshop (PSD, PSB) được mở thành một ảnh đã gộp phẳng. Các lớp, văn bản và hiệu ứng được gộp đúng như lần lưu cuối cùng trong Photoshop.",
+      "psdNoComposite": "Tệp Photoshop này được lưu mà không có bản xem trước đã gộp phẳng. Hãy mở tệp trong Photoshop, bật “Tối đa hóa khả năng tương thích”, lưu lại rồi thử lại.",
       "fromFailed": "Không thể tải kết quả.",
       "replace": {
         "title": "Thay ảnh đã lưu trong trình duyệt này?",
