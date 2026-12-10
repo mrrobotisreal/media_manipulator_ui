@@ -169,7 +169,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       size_bytes: z.number(),
       file_size_mb: z.number().optional(),
       media_kind: mediaKind.optional(),
-      source: z.enum(['picker', 'drop', 'paste']).optional(),
+      source: z.enum(['picker', 'drop', 'paste', 'recorder']).optional(),
     })
     .strict(),
   file_rejected: z
@@ -856,6 +856,25 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     .object({ entry: feedbackEntry, general_kind: z.enum(['idea', 'problem', 'other']), chars_bucket: feedbackChars })
     .strict(),
 
+  recorder_started: z
+    .object({
+      mode: z.enum(['screen', 'camera', 'audio']),
+      surface: z.enum(['tool_page', 'darkroom']),
+      audio: z.enum(['none', 'mic', 'system', 'mic_system']),
+    })
+    .strict(),
+  recorder_completed: z
+    .object({
+      mode: z.enum(['screen', 'camera', 'audio']),
+      surface: z.enum(['tool_page', 'darkroom']),
+      length_bucket: z.enum(['0-10', '10-30', '30-60', '60-300', '300-1800', '1800+']),
+      size_bucket: z.enum(['<10mb', '10-100mb', '100mb-1gb', '1gb+']),
+      container: z.enum(['webm', 'mp4']),
+      stopped_by: z.enum(['user', 'limit', 'source_ended', 'error', 'recovered']),
+      finalize: z.enum(['remuxed', 'native', 'failed']),
+    })
+    .strict(),
+
   client_error: z
     .object({
       message: z.string(),
@@ -903,6 +922,8 @@ const TOOL_FUNNEL_EVENTS: ReadonlySet<string> = new Set<string>([
   EVENTS.DOWNLOAD_FAILED,
   EVENTS.TOOL_RESET,
   EVENTS.OPTIONS_CHANGED,
+  EVENTS.RECORDER_STARTED,
+  EVENTS.RECORDER_COMPLETED,
 ]);
 
 /**

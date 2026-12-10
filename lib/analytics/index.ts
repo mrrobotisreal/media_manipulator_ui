@@ -108,6 +108,7 @@ export {
   timelineDurationBucket,
   ttiMsBucket,
   voiceSecondsBucket,
+  recorderLengthBucket,
 } from './buckets';
 
 /**
