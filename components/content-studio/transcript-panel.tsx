@@ -104,9 +104,9 @@ export const TranscriptPanel: React.FC = () => {
         {hasWords && (
           <span className="text-[11px] text-muted-foreground">{t('contentStudio.transcript.wordCount', { count: transcript.wordCount })}</span>
         )}
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="flex w-full items-center gap-1.5 sm:ml-auto sm:w-auto">
           {hasWords && (
-            <label className="relative flex items-center">
+            <label className="relative flex min-w-0 flex-1 items-center sm:flex-none">
               <span className="sr-only">{t('contentStudio.transcript.search')}</span>
               <Search className="pointer-events-none absolute left-2 h-3.5 w-3.5 text-muted-foreground" aria-hidden />
               <input
@@ -114,22 +114,22 @@ export const TranscriptPanel: React.FC = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('contentStudio.transcript.search')}
-                className="h-7 w-40 rounded-md border border-input bg-transparent pl-7 pr-2 text-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="h-7 w-full min-w-0 rounded-md border border-input bg-transparent pl-7 pr-2 text-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:w-44"
               />
               {query && (
-                <span className="ml-1.5 text-[11px] tabular-nums text-muted-foreground" aria-live="polite">
+                <span className="ml-1.5 shrink-0 text-[11px] tabular-nums text-muted-foreground" aria-live="polite">
                   {t('contentStudio.transcript.matches', { count: matches.size })}
                 </span>
               )}
             </label>
           )}
           {canCut && (
-            <Button size="sm" variant="ghost" className="h-7" onClick={() => setSilencesOpen((v) => !v)} aria-expanded={silencesOpen}>
+            <Button size="sm" variant="ghost" className="h-7 shrink-0" onClick={() => setSilencesOpen((v) => !v)} aria-expanded={silencesOpen}>
               <Wind className="mr-1 h-3.5 w-3.5" />
               {t('contentStudio.transcript.removeSilences')}
             </Button>
           )}
-          <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => setOpen(false)} aria-label={t('contentStudio.transcript.close')}>
+          <Button size="icon" variant="ghost" className="h-7 w-7 shrink-0" onClick={() => setOpen(false)} aria-label={t('contentStudio.transcript.close')}>
             <X className="h-3.5 w-3.5" />
           </Button>
         </div>
@@ -181,8 +181,10 @@ const StaleNotice: React.FC = () => {
   const { t } = useLocalization('interface');
   return (
     <div className="mb-2 flex flex-wrap items-center gap-2 rounded-md border border-edge bg-surface-2 px-2.5 py-1.5" role="status" data-testid="transcript-stale">
-      <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-premium" aria-hidden />
-      <p className="text-xs text-foreground">{t('contentStudio.transcript.stale')}</p>
+      <p className="flex min-w-0 flex-1 items-start gap-2 text-xs text-foreground">
+        <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0 text-premium" aria-hidden />
+        {t('contentStudio.transcript.stale')}
+      </p>
       <Button size="sm" variant="secondary" className="ml-auto h-7" onClick={() => captionGenerateBridge.request(null)}>
         <Captions className="mr-1 h-3.5 w-3.5" />
         {t('contentStudio.transcript.generateAgain')}
@@ -289,6 +291,8 @@ const TranscriptText: React.FC<TextProps> = ({ transcript, selection, setSelecti
                   );
                 }
                 const spoken = tk.key === current;
+                // The space after a selected word stays struck through when the selection goes on.
+                const joined = selected && i < hi;
                 return (
                   <React.Fragment key={tk.key}>
                     <button
@@ -298,7 +302,7 @@ const TranscriptText: React.FC<TextProps> = ({ transcript, selection, setSelecti
                       aria-pressed={selected}
                       aria-current={spoken ? 'true' : undefined}
                       className={cn(
-                        'rounded-[3px] px-px transition-colors duration-150',
+                        'px-px transition-colors duration-150',
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                         selected
                           ? 'bg-destructive/15 text-destructive line-through decoration-destructive/70'
@@ -310,7 +314,8 @@ const TranscriptText: React.FC<TextProps> = ({ transcript, selection, setSelecti
                       )}
                     >
                       {tk.text}
-                    </button>{' '}
+                    </button>
+                    <span className={cn(joined && 'bg-destructive/15')}> </span>
                   </React.Fragment>
                 );
               })
@@ -367,9 +372,11 @@ export const RemoveSilences: React.FC<{ onDone: () => void }> = ({ onDone }) => 
 
   return (
     <div className="mb-2 rounded-md border border-edge bg-surface-2 p-2.5 animate-in fade-in slide-in-from-top-1 duration-200" data-testid="remove-silences">
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="flex min-w-56 flex-1 items-center gap-2 text-xs text-foreground" id="silence-threshold-label">
-          <span className="shrink-0">{t('contentStudio.transcript.threshold')}</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex items-center gap-2.5 text-xs text-foreground">
+          <span id="silence-threshold-label" className="shrink-0">
+            {t('contentStudio.transcript.threshold')}
+          </span>
           <Slider
             aria-labelledby="silence-threshold-label"
             min={SILENCE_THRESHOLD_MIN}
@@ -377,11 +384,11 @@ export const RemoveSilences: React.FC<{ onDone: () => void }> = ({ onDone }) => 
             step={SILENCE_THRESHOLD_STEP}
             value={[threshold]}
             onValueChange={(v) => setThreshold(Math.round((v[0] ?? SILENCE_THRESHOLD_DEFAULT) * 10) / 10)}
-            className="max-w-48"
+            className="w-32 sm:w-44"
           />
-          <span className="w-10 tabular-nums text-muted-foreground">{t('contentStudio.transcript.seconds', { seconds: secondsText(threshold) })}</span>
-        </label>
-        <p className="text-xs text-muted-foreground" aria-live="polite">
+          <span className="w-10 shrink-0 font-medium tabular-nums text-foreground">{t('contentStudio.transcript.seconds', { seconds: secondsText(threshold) })}</span>
+        </div>
+        <p className="text-xs font-medium text-foreground sm:ml-auto" aria-live="polite">
           {t('contentStudio.transcript.silencesSummary', { count: chosen.length, seconds: secondsText(saved) })}
         </p>
       </div>
