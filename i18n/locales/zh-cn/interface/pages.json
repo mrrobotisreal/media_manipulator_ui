@@ -2347,6 +2347,7 @@
         "ai_voice_cleanup": "人声清理",
         "ai_isolate_vocals": "人声分离",
         "ai_remove_vocals": "人声消除",
+        "ai_split_stems": "音轨拆分",
         "video_summary": "视频摘要"
       },
       "deletesOn": "{{date}}删除",

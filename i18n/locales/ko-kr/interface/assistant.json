@@ -318,6 +318,8 @@
         "trimStart": "자르기 시작",
         "trimEnd": "자르기 끝",
         "stemFormat": "출력 형식",
+        "vocalMode": "모드",
+        "stems": "스템",
         "upscaleScale": "업스케일 배율",
         "faceMode": "얼굴 효과",
         "backgroundFill": "JPG 배경",
@@ -427,7 +429,10 @@
         "vintage": "빈티지",
         "vocal": "보컬",
         "white": "흰색",
-        "black": "검은색"
+        "black": "검은색",
+        "remove": "보컬 제거",
+        "isolate": "보컬 분리",
+        "split": "스템으로 분리"
       }
     }
   }

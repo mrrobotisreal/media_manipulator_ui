@@ -408,7 +408,18 @@
       "next": "다음",
       "tooLarge": "브라우저에서 미리 보기에는 너무 큽니다.",
       "unreadable": "이 압축 파일은 브라우저에서 읽을 수 없습니다.",
-      "noSingleEntry": "개별 파일은 서버에서 다운로드할 수 없으므로 압축 파일 전체를 다운로드하세요."
+      "noSingleEntry": "개별 파일은 서버에서 다운로드할 수 없으므로 압축 파일 전체를 다운로드하세요.",
+      "stemsSummary_other": "스템 {{count}}개",
+      "stemNames": {
+        "vocals": "보컬",
+        "instrumental": "반주",
+        "drums": "드럼",
+        "bass": "베이스",
+        "guitar": "기타(악기)",
+        "piano": "피아노",
+        "other": "그 외"
+      },
+      "stemsNote": "각 스템은 다운로드하기 전에 여기서 들어 볼 수 있어요. 다운로드는 ZIP 전체를 저장하고, 각 행의 버튼은 그 스템만 저장해요."
     },
     "pdf": {
       "title": "PDF 미리보기",

@@ -326,6 +326,8 @@
         "trimStart": "תחילת הקיצוץ",
         "trimEnd": "סוף הקיצוץ",
         "stemFormat": "פורמט פלט",
+        "vocalMode": "מצב",
+        "stems": "סטמים",
         "upscaleScale": "פקטור הגדלה",
         "faceMode": "אפקט פנים",
         "backgroundFill": "רקע JPG",
@@ -435,7 +437,10 @@
         "vintage": "וינטג׳",
         "vocal": "ווקאלי",
         "white": "לבן",
-        "black": "שחור"
+        "black": "שחור",
+        "remove": "הסרת שירה",
+        "isolate": "בידוד שירה",
+        "split": "פיצול לסטמים"
       }
     }
   }

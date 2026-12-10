@@ -2347,6 +2347,7 @@
         "ai_voice_cleanup": "वॉइस क्लीनअप",
         "ai_isolate_vocals": "वोकल आइसोलेशन",
         "ai_remove_vocals": "वोकल रिमूवल",
+        "ai_split_stems": "स्टेम विभाजन",
         "video_summary": "वीडियो सारांश"
       },
       "deletesOn": "{{date}} को डिलीट होगा",
