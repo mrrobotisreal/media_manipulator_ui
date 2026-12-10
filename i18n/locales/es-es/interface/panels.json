@@ -80,7 +80,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Suelta tu {{hint}} aquí",
-    "selectHint": "o haz clic para seleccionarlo desde tu ordenador. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.",
+    "selectHint": "o haz clic para seleccionarlo desde tu ordenador",
     "selectFile": "Seleccionar archivo",
     "removeFile": "Quitar archivo",
     "uploadingPercent": "Subiendo {{percent}}%",
@@ -110,7 +110,7 @@
       "audio": "audio",
       "pdf": "PDF"
     },
-    "selectHint": "o haz clic para seleccionarlo desde tu ordenador. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.",
+    "selectHint": "o haz clic para seleccionarlo desde tu ordenador",
     "selectFile": "Seleccionar archivo",
     "removeFile": "Quitar archivo",
     "uploadingPercent": "Subiendo {{percent}}%",
