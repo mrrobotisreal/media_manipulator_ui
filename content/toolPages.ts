@@ -260,15 +260,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   {
     slug: 'content-studio',
     name: 'Darkroom',
-    h1: 'Darkroom',
-    tagline:
-      'Edit, layer, and mix video & audio on a multi-track timeline — then export MP4. A Premiere Pro–style editor, right in your browser.',
-    metaTitle: 'Darkroom — Free Online Multi-Track Video Editor | Media Manipulator',
-    metaDescription:
-      'Edit, layer, and mix video & audio on a multi-track timeline, then export MP4 — a free, Premiere Pro–style video editor that runs right in your browser. No signup, no install.',
-    ogTitle: '🎬 Darkroom — Free Multi-Track Video Editor in Your Browser',
-    ogDescription:
-      'Edit, layer & mix video and audio on a multi-track timeline, add titles, transitions & color, then export MP4. A Premiere Pro–style editor — right in your browser, no signup, totally free. Come try it! 🎬',
+    h1: 'Darkroom: Online Multi-Track Video Editor',
+    tagline: 'Edit, layer and mix video and audio on a multi-track timeline, then export, right in your browser.',
+    metaTitle: 'Free Online Video Editor, Multi-Track Timeline | Darkroom',
+    metaDescription: 'Darkroom is a free online video editor: edit, layer and mix video and audio on a multi-track timeline in your browser, then export. Nothing to install.',
+    ogTitle: 'Free Online Video Editor, Multi-Track Timeline',
+    ogDescription: 'Edit, layer and mix video and audio on a multi-track timeline, add titles, transitions and color, then export, right in your browser.',
     category: 'contentStudio',
     embed: {
       defaultMediaKind: 'video',
@@ -285,7 +282,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Animates position, scale, rotation, opacity, volume, pan and effect parameters with keyframes and five easing curves; adds fifteen transitions and title clips built from text and shape layers.',
       'Mixes audio through a per-track fader, pan, three-band EQ and compressor with live meters, plus ducking and streaming, podcast and broadcast loudness presets on the master bus.',
       'Generates captions with Whisper on our GPU, lets you edit them in a captions lane, and exports them burned into the picture or as an SRT or VTT sidecar.',
-      'Exports H.264 or HEVC MP4 with AAC audio, or MP3 or WAV, at the canvas size or scaled to 720, 1080, 1440 or 2160 lines, and keeps an exports panel with progress and re-render.',
+      'Exports video as MP4, MOV, WebM or MKV and audio-only projects as MP3, WAV, Opus or FLAC, at the canvas size or scaled to 720, 1080, 1440 or 2160 lines; the export dialog shows which formats your plan includes, and an exports panel keeps progress and re-render.',
     ],
     flowSteps: [
       {
@@ -356,7 +353,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'What can I export?',
         answer:
-          'MP4 with H.264 or HEVC video and AAC audio, or MP3 or WAV for audio-only projects. Video can go out at the canvas size or scaled to 720, 1080, 1440 or 2160 lines, with captions burned in, as an SRT or VTT sidecar, or omitted, and with a streaming, podcast or broadcast loudness preset on the mix.',
+          'Video as MP4, MOV, WebM or MKV, with H.264, HEVC, VP9, AV1 or ProRes video depending on the container, and audio-only projects as MP3, WAV, Opus or FLAC. The export dialog lists every format and marks the ones your plan does not include. Video can go out at the canvas size or scaled to 720, 1080, 1440 or 2160 lines, with captions burned in, as an SRT or VTT sidecar, or omitted, and with a streaming, podcast or broadcast loudness preset on the mix.',
       },
       {
         question: 'Which quality preset should I pick?',
@@ -446,12 +443,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       supportedInputFormats: [
         'MP4', 'MOV', 'WebM', 'MKV', 'JPG', 'PNG', 'WebP', 'MP3', 'WAV', 'AAC',
       ],
-      supportedOutputFormats: ['MP4 (H.264 / AAC)'],
+      supportedOutputFormats: ['MP4', 'MOV', 'WebM', 'MKV', 'MP3', 'WAV', 'Opus', 'FLAC'],
       maxFileNotes: [
         `Source and exported files are processed on our servers. ${RETENTION_PROMISE}.`,
       ],
       processingNotes: [
-        'Preview composites in the browser; the final export is encoded on the server to H.264 or HEVC MP4, or to MP3 or WAV audio.',
+        'Preview composites in the browser; the final export is encoded on the server to MP4, MOV, WebM or MKV video, or to MP3, WAV, Opus or FLAC audio. The export dialog shows which of these your plan includes.',
       ],
     },
   },
@@ -463,13 +460,13 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   {
     slug: 'motion',
     name: MOTION_BRAND,
-    h1: MOTION_BRAND,
+    h1: `${MOTION_BRAND}: Online SVG Animation Editor`,
     tagline:
       'Draw or import an SVG, animate it on a keyframe timeline, and export animated SVG, Lottie, React, JavaScript, Flutter or GIF, all in your browser.',
-    metaTitle: `${MOTION_BRAND}: Free Online SVG Animation Editor | Media Manipulator`,
+    metaTitle: `SVG Animation Editor Online: Export Lottie and GIF | ${MOTION_BRAND}`,
     metaDescription:
       'Animate SVG in your browser: keyframes, easing, holds, draw-on, motion paths and morphs. Export animated SVG, Lottie JSON, React, JS, Flutter or GIF.',
-    ogTitle: `${MOTION_BRAND}: Animate SVG in Your Browser`,
+    ogTitle: 'SVG Animation Editor Online: Export Lottie and GIF',
     ogDescription:
       'Import an SVG or draw one, animate it on a keyframe timeline, and export animated SVG, Lottie JSON, React, JavaScript, Flutter or GIF. Exports are made in your browser.',
     category: 'motion',
@@ -678,11 +675,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Remove EXIF Metadata from Images Online',
     tagline:
       'Strip GPS location, device, camera, and timestamp data from photos before you share them anywhere.',
-    metaTitle:
-      'Remove EXIF Metadata from Images Online (Free) | Media Manipulator',
-    metaDescription:
-      `Free online tool to remove EXIF, GPS, IPTC, and camera metadata from JPG, PNG, WebP, and HEIC images. No signup. ${RETENTION_PROMISE}.`,
-    ogTitle: 'Remove EXIF Metadata from Images Online',
+    metaTitle: 'Remove EXIF Data & Metadata from Photos | Media Manipulator',
+    metaDescription: 'Free online EXIF remover. Strip EXIF data, GPS, IPTC and camera metadata from JPG, PNG, WebP and HEIC photos, with a before and after report. No signup.',
+    ogTitle: 'Remove EXIF Data & Metadata from Photos',
     ogDescription:
       'Strip GPS location, camera, and timestamp metadata from images before sharing them publicly.',
     category: 'metadata',
@@ -728,7 +723,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Because the image is re-encoded, a JPG is written again at quality 85 and a PNG is written again losslessly. The strip is not a byte-for-byte copy with the metadata cut out.',
       'The before and after reports are the same MetadataDocument the inspector builds: group-keyed entries such as GPS:GPSLatitude or XMP-xmpMM:History, each classified by a catalogue of about 1,800 tags into 22 categories and four privacy classes (location, identity, device, history).',
       'The removed count excludes rows that change on every conversion (file name, size, modification date, MIME type, image size), so it reflects metadata that was actually dropped rather than bookkeeping.',
-      'Video and audio containers can be stripped too, from the video and audio converters: ffmpeg is run with -map_metadata -1 -map_chapters -1, and for MP4, MOV, M4A and M4V an exiftool -all= pass follows because ffmpeg leaves QuickTime keys and XMP behind.',
+      'This tool works on image files. The video and audio converters on this site have no metadata option.',
     ],
     whyItMatters: [
       'GPS tags resolve to a street address. A photo of a sofa for sale, posted from home, can tell a stranger where the sofa is.',
@@ -857,10 +852,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Compress Video Online Without Ruining Quality',
     tagline:
       'Shrink MP4, WebM, MOV, MKV, and AVI files for the web, email, social, and cloud uploads.',
-    metaTitle: 'Compress Video Online (Free) | Media Manipulator',
-    metaDescription:
-      `Free online video compressor. Reduce MP4, WebM, MOV, MKV, and AVI file size while keeping good quality. No signup. ${RETENTION_PROMISE}.`,
-    ogTitle: 'Compress Video Online Without Ruining Quality',
+    metaTitle: 'Compress Video Online: Reduce Video Size | Media Manipulator',
+    metaDescription: 'Free online video compressor. Reduce MP4, WebM, MOV, MKV and AVI file size while keeping good quality. Choose a compression level, then download.',
+    ogTitle: 'Compress Video Online: Reduce Video Size',
     ogDescription:
       'Shrink MP4, WebM, MOV, and AVI video files for the web without losing watchable quality.',
     category: 'video',
@@ -991,10 +985,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Transcode Video to HLS Online',
     tagline:
       'Package any video into an Apple HLS VOD bundle: master.m3u8, per-rendition .ts segments, ready for the web.',
-    metaTitle: 'Transcode Video to HLS Online | Free Adaptive Streaming Tool | Media Manipulator',
-    metaDescription:
-      'Free online HLS transcoder. Convert MP4, MOV, WebM, MKV into an HLS VOD package with 360p/480p/720p renditions, optional captions and storyboards.',
-    ogTitle: 'Transcode Video to HLS Online',
+    metaTitle: 'MP4 to HLS Converter Online (M3U8) | Media Manipulator',
+    metaDescription: 'Free online HLS transcoder. Convert MP4, MOV, WebM or MKV into an HLS package with several renditions, optional captions and storyboards.',
+    ogTitle: 'MP4 to HLS Converter Online (M3U8)',
     ogDescription:
       'Generate an adaptive HLS package (master.m3u8 + variant playlists + .ts segments) from any video — free, in your browser.',
     category: 'video',
@@ -1249,10 +1242,10 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Convert Video to Animated GIF Online',
     tagline:
       'Turn short MP4, WebM, MOV, or MKV clips into shareable animated GIFs in seconds.',
-    metaTitle: 'Convert Video to Animated GIF Online (Free) | Media Manipulator',
+    metaTitle: 'Video to GIF Converter Online (Free) | Media Manipulator',
     metaDescription:
       'Free online video-to-GIF converter. Turn short MP4, WebM, MOV, and MKV clips into animated GIFs with control over size and frame rate.',
-    ogTitle: 'Convert Video to Animated GIF Online',
+    ogTitle: 'Video to GIF Converter Online (Free)',
     ogDescription:
       'Turn short video clips into shareable animated GIFs. Control frame rate, dimensions, and loop.',
     category: 'video',
@@ -1375,9 +1368,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     tagline:
       'Pull the spoken words out of a video or audio file as WebVTT or SRT captions, plain text, or timestamped JSON.',
     metaTitle: 'Transcribe Video to Text Online (Free) | Media Manipulator',
-    metaDescription:
-      'Free online video transcription. Convert MP4, MOV, WebM, MKV, and audio files into searchable text, VTT captions, or JSON transcripts.',
-    ogTitle: 'Transcribe Video to Text Online',
+    metaDescription: 'Free online video transcription. Turn MP4, MOV, WebM, MKV and audio files into text, SRT or VTT captions, or a JSON transcript.',
+    ogTitle: 'Transcribe Video to Text Online (Free)',
     ogDescription:
       'Extract speech from videos into text, captions, or JSON transcripts. Runs on a local GPU server.',
     category: 'ai',
@@ -2402,10 +2394,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Resize Image Online Free',
     tagline:
       'Resize JPG, PNG, WebP, and GIF images to exact pixel dimensions while keeping the aspect ratio.',
-    metaTitle: 'Resize Image Online Free | Media Manipulator',
-    metaDescription:
-      `Free online image resizer. Resize JPG, PNG, WebP, and GIF images to exact pixel dimensions while keeping the aspect ratio. No signup. ${RETENTION_PROMISE}.`,
-    ogTitle: 'Resize Image Online Free',
+    metaTitle: 'Image Resizer: Resize Images Online Free | Media Manipulator',
+    metaDescription: 'Free online image resizer. Resize JPG, PNG, WebP and GIF images to exact pixel dimensions while keeping the aspect ratio. No signup.',
+    ogTitle: 'Image Resizer: Resize Images Online Free',
     ogDescription:
       'Resize JPG, PNG, WebP, and GIF images to exact pixel dimensions. Free, fast, no signup.',
     category: 'image',
@@ -2539,8 +2530,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     tagline:
       'Shrink JPG, PNG, and WebP file sizes for faster websites, smaller uploads, and easier sharing.',
     metaTitle: 'Compress Image Online Free | Media Manipulator',
-    metaDescription:
-      `Free online image compressor. Shrink JPG, PNG, and WebP file sizes while keeping good quality. No signup. ${RETENTION_PROMISE}.`,
+    metaDescription: 'Free online image compressor. Shrink JPG, PNG and WebP file sizes while keeping good quality. No signup.',
     ogTitle: 'Compress Image Online Free',
     ogDescription:
       'Shrink JPG, PNG, and WebP file sizes while keeping good quality. Free, fast, no signup.',
@@ -2675,8 +2665,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     tagline:
       'Automatically erase the background from any photo and download a clean, transparent PNG cutout.',
     metaTitle: 'Remove Background from Image Online Free | Media Manipulator',
-    metaDescription:
-      `Free online background remover. Automatically erase the background from any photo and download a transparent PNG. Runs on our own GPU — no third-party AI. ${RETENTION_PROMISE}.`,
+    metaDescription: 'Free online background remover. Automatically erase the background from a photo and download a transparent PNG. Runs on our own GPU.',
     ogTitle: 'Remove Background from Image Online Free',
     ogDescription:
       'Automatically erase the background from any photo and download a transparent PNG cutout. Free, no signup.',
@@ -2814,10 +2803,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Convert Image to PDF Online Free',
     tagline:
       'Turn JPG, PNG, and other images into a clean, shareable PDF document in one click.',
-    metaTitle: 'Convert Image to PDF Online Free | Media Manipulator',
-    metaDescription:
-      `Free online image to PDF converter. Turn JPG, PNG, and other images into a clean PDF document. No signup, no watermarks. ${RETENTION_PROMISE}.`,
-    ogTitle: 'Convert Image to PDF Online Free',
+    metaTitle: 'JPG to PDF Converter Online (Free) | Media Manipulator',
+    metaDescription: 'Free online image to PDF converter. Turn a JPG, PNG or other image into a PDF document. No signup.',
+    ogTitle: 'JPG to PDF Converter Online (Free)',
     ogDescription:
       'Turn JPG, PNG, and other images into a clean, shareable PDF. Free, fast, no signup.',
     category: 'image',
@@ -3160,10 +3148,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Convert PDF to JPG Online Free',
     tagline:
       'Render every page of a PDF to high-quality JPG images you can share, edit, or post.',
-    metaTitle: 'Convert PDF to JPG Online Free | Media Manipulator',
-    metaDescription:
-      `Free online PDF to JPG converter. Render every page of a PDF to high-quality JPG images, downloaded as a ZIP. No signup. ${RETENTION_PROMISE}.`,
-    ogTitle: 'Convert PDF to JPG Online Free',
+    metaTitle: 'PDF to JPG Converter Online (Free) | Media Manipulator',
+    metaDescription: 'Free online PDF to JPG converter. Render every page of a PDF to a JPG image and download the pages as a ZIP. No signup.',
+    ogTitle: 'PDF to JPG Converter Online (Free)',
     ogDescription:
       'Render every page of a PDF to high-quality JPG images. Free, fast, no signup.',
     category: 'image',
@@ -6746,8 +6733,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     tagline:
       'Cut a clip to the part you want with a fast, quality-preserving trim — no re-encode when possible.',
     metaTitle: 'Trim Video Online Free | Media Manipulator',
-    metaDescription:
-      `Free online video trimmer. Set a start and end time and cut your clip with a fast, lossless trim. MP4 output, no watermark, no signup. ${RETENTION_PROMISE}.`,
+    metaDescription: 'Free online video trimmer. Set a start and end time, cut the clip, and download it as MP4, MOV or WebM. No signup.',
     ogTitle: 'Trim Video Online Free',
     ogDescription:
       'Trim videos to the part you want with a fast, quality-preserving cut. Free, no watermark.',
@@ -7809,12 +7795,10 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'Extract Audio from Video',
     tagline:
       'Save the audio track from any video as a clean MP3, WAV, M4A, AAC, FLAC, or OGG file.',
-    metaTitle: 'Extract Audio from Video — MP3, WAV, M4A & More | Media Manipulator',
-    metaDescription:
-      `Free online tool to extract the audio from any video file (MP4, MOV, MKV, WebM, AVI). Output MP3, WAV, M4A, AAC, FLAC, or OGG. No signup. ${RETENTION_PROMISE}.`,
-    ogTitle: 'Extract Audio from Video',
-    ogDescription:
-      `Save MP4/MOV/MKV/WebM/AVI audio tracks as MP3, WAV, M4A, AAC, FLAC, or OGG. Free, no signup. ${RETENTION_PROMISE}.`,
+    metaTitle: 'Extract Audio from Video: MP3, WAV, M4A | Media Manipulator',
+    metaDescription: 'Free online tool to extract the audio from a video file (MP4, MOV, MKV, WebM, AVI). Save it as MP3, WAV, M4A, AAC, FLAC or OGG. No signup.',
+    ogTitle: 'Extract Audio from Video: MP3, WAV, M4A',
+    ogDescription: 'Save the audio track of an MP4, MOV, MKV, WebM or AVI video as MP3, WAV, M4A, AAC, FLAC or OGG. Free, no signup.',
     category: 'video',
     embed: {
       defaultMediaKind: 'video',
@@ -8421,11 +8405,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'AI Video Restoration Tool',
     tagline:
       'Upscale and restore a short video snippet with up to six AI models — Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT, and VRT — and compare every result side by side.',
-    metaTitle:
-      'AI Video Restoration Tool — Compare 6 Upscaling Models Online | Media Manipulator',
-    metaDescription:
-      'Free AI video restoration tool. Run a short clip through Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT, and VRT super-resolution models on our own GPU and download every result in one package.',
-    ogTitle: 'AI Video Restoration — Compare Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT & VRT',
+    metaTitle: 'Restore Old Video with AI Online | Media Manipulator',
+    metaDescription: 'Free AI video restoration. Run a short clip through Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT and VRT on our own GPU and download every result.',
+    ogTitle: 'Restore Old Video with AI Online',
     ogDescription:
       'Pick a snippet from your video, select restoration models, and download one package with every enhanced version plus the original for A/B comparison.',
     category: 'ai',
@@ -8583,11 +8565,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'AI Image Restoration & Upscaling Tool',
     tagline:
       'Clean up, upscale, and restore a photo with up to eight AI models — fidelity-preserving pre-clean (FBCNN, SCUNet, NAFNet), general upscalers (Real-ESRGAN, SwinIR, HAT), and face enhancement (GFPGAN, CodeFormer) — and compare every result against the original.',
-    metaTitle:
-      'AI Image Restoration & Upscaler — Compare 8 Models Online | Media Manipulator',
-    metaDescription:
-      'Free AI photo restoration and upscaling. Remove JPEG artifacts, denoise, and deblur, then upscale to 4K/8K with Real-ESRGAN, SwinIR, or HAT and enhance faces with GFPGAN/CodeFormer — all on our own GPU, compared side by side.',
-    ogTitle: 'AI Image Restoration & Upscaling — Pre-clean, Upscale & Enhance Faces',
+    metaTitle: 'Restore Old Photos Online with AI (Free) | Media Manipulator',
+    metaDescription: 'Free AI photo restoration and upscaling. Remove JPEG artifacts, denoise and deblur, upscale, enhance faces, and compare each model side by side.',
+    ogTitle: 'Restore Old Photos Online with AI (Free)',
     ogDescription:
       'Upload one image, optionally crop, optionally pre-clean, then run multiple upscaling and face models and compare every result inline against the original.',
     category: 'ai',
@@ -8742,10 +8722,9 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     h1: 'AI Document Scan — Scanned Pages & Handwriting to Searchable PDF / Word',
     tagline:
       'Turn scanned documents and handwritten field notes into a searchable, multi-page PDF and an editable Word document — printed pages get a faithful Tesseract text layer, handwriting is transcribed by a vision AI with uncertainty marked, never fabricated.',
-    metaTitle: 'AI Document Scan — Scanned Pages & Handwriting to PDF/Word | Media Manipulator',
-    metaDescription:
-      'Free AI document scanning: convert scanned images to a searchable PDF and image-to-Word OCR, plus transcribe handwritten notes to text. Reorder pages, mix printed and handwriting, all on our own GPU — verbatim, with uncertainty marked.',
-    ogTitle: 'AI Document Scan — Searchable PDF + Word from Scans & Handwriting',
+    metaTitle: 'Scan to Searchable PDF Online (OCR) | Media Manipulator',
+    metaDescription: 'Free AI document scanning. Turn photos of pages into a searchable PDF or a Word file, and transcribe handwritten notes to text, with unsure words marked.',
+    ogTitle: 'Scan to Searchable PDF Online (OCR)',
     ogDescription:
       'Upload one or more scanned pages — printed or handwritten — reorder them, and get a searchable PDF and an editable DOCX. Printed pages stay faithful; handwriting is transcribed verbatim with [illegible]/[?] markers preserved.',
     category: 'ai',

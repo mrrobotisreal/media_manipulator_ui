@@ -10,6 +10,7 @@ import { VoiceShowcaseFrame } from '@/components/voices/voice-showcase-frame';
 import { voiceShowcaseCopy } from '@/components/voices/voice-showcase-section';
 import { defaultDemoLanguageFor } from '@/content/voices';
 import { localizeHref } from '@/i18n/locales';
+import { toolLinkRel } from '@/content/reviewAllowlist';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { PageFaq } from '@/components/page-faq';
 
@@ -72,6 +73,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
               <MagicCard asChild tone="primary" strength="quiet" gradientSize={240} className="rounded-lg">
                 <Link
                   href={localizeHref(href, loc)}
+                  rel={toolLinkRel(href)}
                   data-track={`voices.make:${key}`}
                   className="group flex h-full flex-col rounded-lg border border-edge p-4 transition-colors hover:border-primary/50 focus-visible:border-primary/50"
                 >
@@ -194,7 +196,7 @@ const VoicesPage: React.FC<{ locale?: string }> = ({ locale }) => {
         </Panel>
         <Panel level="1" as="section" title={t('interface:voices.darkroom.title')} titleAs="h2" data-section="voices-darkroom">
           <p className="text-sm text-muted-foreground">{t('interface:voices.darkroomTip')}</p>
-          <InteractiveHoverLink tone="quiet" href={localizeHref('/tools/content-studio', loc)} className="mt-4" data-track="voices.darkroom:open">
+          <InteractiveHoverLink tone="quiet" href={localizeHref('/tools/content-studio', loc)} rel={toolLinkRel('/tools/content-studio')} className="mt-4" data-track="voices.darkroom:open">
             Darkroom
           </InteractiveHoverLink>
           <div className="mt-6 border-t border-edge pt-4">

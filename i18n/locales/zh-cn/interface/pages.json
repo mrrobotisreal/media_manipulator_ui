@@ -438,7 +438,7 @@
         "page": {
           "eyebrow": "视频教程",
           "title": "如何使用Darkroom",
-          "intro": "Darkroom是一款Premiere Pro风格的多轨视频编辑器，完全在你的浏览器中运行。上传视频、图片和音频，在时间线上排列它们，叠加和混合轨道，添加效果，然后导出成品MP4、MOV 或 MKV——无需安装软件。本指南将带你了解整个工作流程。",
+          "intro": "Darkroom是一款多轨视频编辑器，完全在你的浏览器中运行。上传视频、图片和音频，在时间线上排列它们，叠加和混合轨道，添加效果，然后导出成品MP4、MOV 或 MKV——无需安装软件。本指南将带你了解整个工作流程。",
           "overviewAlt": "Darkroom编辑器，显示媒体库、预览、片段效果面板和多轨时间线。",
           "overviewCaption": "Darkroom工作区：媒体库（左）、实时预览（中）、片段效果（右）和多轨时间线（底部）。",
           "create": {
@@ -2767,6 +2767,7 @@
     "eyebrow": "声音",
     "title": "我在ElevenLabs上的声音",
     "intro": "我是Mitchell Wintrow，Media Manipulator的创建者。我在ElevenLabs上制作了两个专业的声音克隆，两者都公开在ElevenLabs声音库中，任何人都可以将它们用于旁白、角色、视频和游戏。",
+    "metaDesc": "Media Manipulator创建者Mitchell Wintrow的两个专业声音克隆，公开在ElevenLabs声音库中，可用于旁白、视频和游戏。",
     "made": "两个声音都经过14种以上语言的测试和验证。下面的两个场景以其中八种语言播放。它们使用Eleven v4和音频标签渲染，音效来自ElevenLabs，原创配乐由Suno制作。",
     "languageLabel": "演示语言",
     "languageHint": "两个场景会一起切换。",
@@ -3004,7 +3005,7 @@
     "new": "新增",
     "improved": "改进",
     "fixed": "修复",
-    "metaTitle": "更新日志 | Media Manipulator",
+    "metaTitle": "更新日志：新工具、新功能与修复 | Media Manipulator",
     "metaDesc": "Media Manipulator的发布说明：新工具、账号功能、Darkroom更新和修复。"
   },
   "licenses": {
@@ -3212,7 +3213,7 @@
   },
   "contact": {
     "metaTitle": "联系Media Manipulator｜支持、隐私与媒体合作",
-    "metaDesc": "联系Media Manipulator背后的团队：支持与账单请发送至 support@media-manipulator.com，隐私请求请发送至 privacy@media-manipulator.com，也可以使用联系表单。我们通常会在两个工作日内回复。",
+    "metaDesc": "联系Media Manipulator背后的团队：支持与账单、隐私请求、媒体垂询，或使用联系表单。",
     "title": "联系Media Manipulator",
     "intro": "无论是问题、错误报告、账单问题、隐私请求还是合作想法，都可以通过表单给我们留言，或直接给我们发邮件。每条消息都由真人阅读。",
     "whoTitle": "你在联系谁",

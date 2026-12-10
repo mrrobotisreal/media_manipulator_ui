@@ -2,7 +2,7 @@
   "contentStudio": {
     "title": "Darkroom",
     "badge": "Novo",
-    "tagline": "Edite, sobreponha e mixe vídeo e áudio em uma linha do tempo multitrilha e exporte em MP4, MOV, WebM ou MKV. Um editor no estilo Premiere Pro, direto no seu navegador.",
+    "tagline": "Edite, sobreponha e mixe vídeo e áudio em uma linha do tempo multitrilha e depois exporte, direto no seu navegador.",
     "backToTools": "Voltar para as ferramentas",
     "slots": {
       "mediaBin": {

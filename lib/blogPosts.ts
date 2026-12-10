@@ -41,9 +41,9 @@ export const BLOG_POSTS: BlogPost[] = [
   // datePublished is the X date; dateModified the day it came here (the text is unchanged).
   {
     path: '/blog/introducing-sumrak',
-    title: 'Introducing Сумрак (Sumrak): the language app I built for myself | Media Manipulator',
+    title: 'Introducing Сумрак (Sumrak): A Language App I Built',
     description:
-      'Why and how I built Сумрак, a Russian-learning app of horror stories in my own cloned voice, spoken role-plays, a haunted grammar hotel and ТРКИ mock exams.',
+      'How I built Сумрак, a Russian-learning app of horror stories in my own cloned voice, spoken role-plays, a haunted grammar hotel and ТРКИ mock exams.',
     datePublished: '2026-11-22',
     dateModified: '2026-12-04',
     section: 'Projects',
@@ -62,10 +62,9 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     path: '/blog/video/video-compression-guide',
-    title:
-      'Video Compression Guide: Reduce File Size Without Ruining Quality | Media Manipulator',
+    title: 'How to Compress a Video: Codecs, Bitrate and File Size',
     description:
-      'Learn how video compression works, how codecs and bitrate affect quality, and how to reduce video file size for the web using practical Media Manipulator and FFmpeg concepts.',
+      'Learn how video compression works, how codecs and bitrate affect quality, and how to reduce video file size for the web.',
     datePublished: '2025-06-13',
     dateModified: '2026-10-28',
     section: 'Video',
@@ -80,8 +79,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     path: '/blog/image/image-optimization-guide',
-    title:
-      'Image Optimization Guide: Compress, Resize & Convert Images for the Web | Media Manipulator',
+    title: 'JPG vs PNG vs WebP: Image Optimization Guide for the Web',
     description:
       'Learn how to optimize JPG, PNG, WebP, AVIF, and GIF files for faster websites, smaller uploads, better quality, and privacy-safe sharing.',
     datePublished: '2025-06-14',
@@ -98,8 +96,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     path: '/blog/audio/audio-quality-guide',
-    title:
-      'Audio Quality Guide: Bitrate, Formats, Compression & Cleanup | Media Manipulator',
+    title: 'Audio Quality Guide: Bitrate, Formats and Compression',
     description:
       'Learn how audio bitrate, sample rate, channels, codecs, compression, cleanup, and transcription affect file size and quality.',
     datePublished: '2025-06-14',
@@ -196,7 +193,7 @@ export function blogIndexMetadata(locale: string = defaultLocale): Metadata {
   const override = getSeoOverride('/blog', locale);
   const title =
     override?.title ??
-    'Media Conversion, Compression & Editing Guides | Media Manipulator Blog';
+    'Media Conversion and Compression Guides | Media Manipulator';
   const description =
     override?.description ??
     'Learn how media formats, compression, metadata, transcription, and FFmpeg-powered file processing work with practical guides from Media Manipulator.';

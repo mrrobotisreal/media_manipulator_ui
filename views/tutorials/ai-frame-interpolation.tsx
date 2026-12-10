@@ -10,6 +10,7 @@ import { TutorialSpotlight } from '@/components/tutorials/tutorial-spotlight';
 import { TutorialByline, TutorialScreenshot } from '@/components/articles/article-byline';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { toolLinkRel } from '@/content/reviewAllowlist';
 
 const K = 'tutorialAiFrameInterpolation';
 
@@ -169,7 +170,7 @@ const AIFrameInterpolationTutorial: React.FC<{ locale?: string }> = ({ locale })
                         i18nKey="_inline"
                         defaults={item}
                         components={{
-                          linkTool: <Link href={localizeHref('/tools/ai-frame-interpolation', loc)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary" />,
+                          linkTool: <Link href={localizeHref('/tools/ai-frame-interpolation', loc)} rel={toolLinkRel('/tools/ai-frame-interpolation')} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary" />,
                           strong: <strong />,
                           em: <em />,
                         }}
@@ -193,7 +194,7 @@ const AIFrameInterpolationTutorial: React.FC<{ locale?: string }> = ({ locale })
               </ul>
 
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href={localizeHref('/tools/ai-frame-interpolation', loc)} className="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-[var(--accent-primary-hover)] transition-colors">
+                <Link href={localizeHref('/tools/ai-frame-interpolation', loc)} rel={toolLinkRel('/tools/ai-frame-interpolation')} className="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-[var(--accent-primary-hover)] transition-colors">
                   {t(`${K}.actions.tryTool`)}
                 </Link>
                 <Link href={localizeHref('/tutorials', loc)} className="bg-card border border-border text-card-foreground px-4 py-2 rounded-lg hover:bg-muted transition-colors">

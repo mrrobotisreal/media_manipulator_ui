@@ -224,8 +224,14 @@ const webApplicationToolLd = (tool: ToolPageContent, url: string = buildCanonica
 
 // Returns a FAQPage block, or null when the tool has no real FAQ entries — we
 // never emit an empty FAQPage.
-const faqPageLd = (tool: ToolPageContent): JsonLd | null => {
-  const entries = cleanFaqEntries(tool.faq);
+const faqPageLd = (tool: ToolPageContent): JsonLd | null => faqPageFromEntries(tool.faq);
+
+/**
+ * A FAQPage block from question/answer pairs, or null when none is real. Callers pass the
+ * strings the page shows, so every marked-up question is visible (MM186, spec §4.5).
+ */
+export function faqPageFromEntries(faq: { question: string; answer: string }[]): JsonLd | null {
+  const entries = cleanFaqEntries(faq);
   if (entries.length === 0) return null;
   return {
     '@context': 'https://schema.org',
@@ -239,7 +245,7 @@ const faqPageLd = (tool: ToolPageContent): JsonLd | null => {
       },
     })),
   };
-};
+}
 
 // howToLd surfaces the tool's flow-step copy as a Google-eligible HowTo
 // snippet. Only tools whose `flowSteps` are actually a step-by-step recipe
@@ -260,7 +266,6 @@ const howToLd = (
     '@type': 'HowTo',
     name,
     description: tool.tagline,
-    totalTime: 'PT2M',
     step: steps.map((step, idx) => ({
       '@type': 'HowToStep',
       position: idx + 1,
@@ -375,13 +380,11 @@ const techArticleLd = (params: {
 const ROUTES: RouteSeo[] = [
   {
     path: '/',
-    title:
-      'Free Online Media Converter, Editor, Transcriber & Metadata Tool | Media Manipulator',
+    title: 'Free Online Media Converter and Editor | Media Manipulator',
     description:
-      'Convert, edit, compress, transcribe, summarize, and inspect image, video, and audio files online. Media Manipulator supports media conversion, metadata tools, AI summaries, and privacy-focused file processing.',
+      'Convert, edit, compress, transcribe and inspect image, video and audio files online. Free tools plus browser editors for video, photos and SVG animation.',
     canonicalUrl: buildCanonical('/'),
-    ogTitle:
-      'Free Online Media Converter, Editor, Transcriber & Metadata Tool | Media Manipulator',
+    ogTitle: 'Free Online Media Converter and Editor',
     ogDescription:
       'Convert, edit, compress, transcribe, summarize, and inspect image, video, and audio files online with Media Manipulator.',
     ogType: 'website',
@@ -592,11 +595,11 @@ const ROUTES: RouteSeo[] = [
   */
   {
     path: '/about',
-    title: 'About Media Manipulator | Free Online Media Tools by CreaTV Ltd.',
+    title: 'About Media Manipulator, a Media Toolkit by CreaTV Ltd.',
     description:
-      'Media Manipulator is a free media utility from CreaTV Ltd. for converting, editing, compressing, transcribing, summarizing, and inspecting image, video, and audio files.',
+      'Media Manipulator is a free media utility from CreaTV Ltd. for converting, editing, compressing, transcribing and inspecting image, video and audio files.',
     canonicalUrl: buildCanonical('/about'),
-    ogTitle: 'About Media Manipulator | Free Online Media Tools by CreaTV Ltd.',
+    ogTitle: 'About Media Manipulator, a Media Toolkit by CreaTV Ltd.',
     ogDescription:
       'Media Manipulator is a free media utility from CreaTV Ltd. for converting, editing, transcribing, and inspecting media files.',
     ogType: 'website',
@@ -621,7 +624,7 @@ const ROUTES: RouteSeo[] = [
     path: '/contact',
     title: 'Contact Media Manipulator | Support, Privacy and Press',
     description:
-      'Contact the people behind Media Manipulator: support and billing at support@media-manipulator.com, privacy requests at privacy@media-manipulator.com, or the contact form. We usually reply within two business days.',
+      'Contact the people behind Media Manipulator: support and billing, privacy requests, press, or the contact form.',
     canonicalUrl: buildCanonical('/contact'),
     ogTitle: 'Contact Media Manipulator',
     ogDescription:
@@ -649,13 +652,11 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/how-it-works',
-    title:
-      'How Media Manipulator Works | File Conversion, AI Processing & Temporary Storage',
+    title: 'How Media Manipulator Works: Processing, AI and Storage',
     description:
-      'Learn how Media Manipulator processes files, converts media formats, handles AI transcription and summaries, scans uploads for safety, and keeps files 24 hours for guests or the period you choose with a free account.',
+      'How Media Manipulator processes files: format conversion, AI transcription and summaries, safety scans of uploads, and how long files are kept.',
     canonicalUrl: buildCanonical('/how-it-works'),
-    ogTitle:
-      'How Media Manipulator Works | Conversion, AI Processing & Temporary Storage',
+    ogTitle: 'How Media Manipulator Works: Processing, AI and Storage',
     ogDescription:
       'How files are processed, converted, transcribed, scanned, and temporarily stored on Media Manipulator.',
     ogType: 'website',
@@ -690,11 +691,11 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials',
-    title: 'Media Manipulator Tutorials | Learn Image, Video & Audio Tools',
+    title: 'Media Manipulator Tutorials: Image, Video and Audio Tools',
     description:
-      "Step-by-step tutorials for using Media Manipulator's image converter, video converter, audio converter, metadata tools, transcription tools, and AI media features.",
+      "Step-by-step tutorials for Media Manipulator's image, video and audio converters, metadata tools, transcription tools and AI media features.",
     canonicalUrl: buildCanonical('/tutorials'),
-    ogTitle: 'Media Manipulator Tutorials | Image, Video & Audio Tools',
+    ogTitle: 'Media Manipulator Tutorials: Image, Video and Audio Tools',
     ogDescription:
       'Step-by-step tutorials for the image, video, and audio converters and AI media features.',
     ogType: 'website',
@@ -724,7 +725,7 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/audio/getting-started',
-    title: 'Getting Started with Audio Conversion | Media Manipulator Tutorial',
+    title: 'Getting Started with Audio Conversion | Media Manipulator',
     description:
       "Learn how to convert, compress, clean up, and transcribe audio files with Media Manipulator's free online audio tools.",
     canonicalUrl: buildCanonical('/tutorials/audio/getting-started'),
@@ -779,7 +780,7 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/video/getting-started',
-    title: 'Getting Started with Video Conversion | Media Manipulator Tutorial',
+    title: 'Getting Started with Video Conversion | Media Manipulator',
     description:
       "Learn how to convert, compress, trim, cut, and transcribe video files with Media Manipulator's free online video tools.",
     canonicalUrl: buildCanonical('/tutorials/video/getting-started'),
@@ -834,7 +835,7 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/image/getting-started',
-    title: 'Getting Started with Image Conversion | Media Manipulator Tutorial',
+    title: 'Getting Started with Image Conversion | Media Manipulator',
     description:
       "Learn how to convert, resize, crop, filter, optimize, and remove metadata from images using Media Manipulator's free online image tools.",
     canonicalUrl: buildCanonical('/tutorials/image/getting-started'),
@@ -890,13 +891,11 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/ai-frame-interpolation',
-    title:
-      'What Is AI Frame Interpolation? How Video FPS Smoothing Works | Media Manipulator',
+    title: 'What Is Frame Interpolation? How AI FPS Smoothing Works',
     description:
-      'Learn how AI frame interpolation works, how it compares to basic FPS conversion, when to pick 48/60/120fps, common artifacts, and how to use the Media Manipulator AI Frame Interpolation tool.',
+      'How AI frame interpolation works, how it compares to basic FPS conversion, when a higher frame rate helps, and which artifacts to watch for.',
     canonicalUrl: buildCanonical('/tutorials/ai-frame-interpolation'),
-    ogTitle:
-      'What Is AI Frame Interpolation? How Video FPS Smoothing Works',
+    ogTitle: 'What Is Frame Interpolation? How AI FPS Smoothing Works',
     ogDescription:
       'Smooth video motion with AI frame interpolation. Compare AI interpolation vs basic FPS conversion, learn about RIFE, and see when to pick 48/60/120fps.',
     ogType: 'article',
@@ -938,84 +937,7 @@ const ROUTES: RouteSeo[] = [
           path: '/tutorials/ai-frame-interpolation',
         },
       ]),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Does AI frame interpolation improve video quality?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'It improves motion smoothness, not resolution or sharpness. The eye sees more frames per second, which makes motion feel less stuttery.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is AI frame interpolation the same as just increasing FPS?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No. Basic FPS conversion duplicates, drops, or blends frames; AI interpolation synthesizes new in-between frames using a neural network.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I convert 30fps to 60fps?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes — 30fps to 60fps is one of the most common targets and a good first test.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I convert 60fps to 120fps?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. 120fps roughly doubles the GPU work versus 60fps and produces a larger file.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Why can frame interpolation create artifacts?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The model has to guess what happens between two real frames, so fast motion, occlusions, scene cuts, hair, hands, and wheels can warp or smear in the synthesized frame.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What output format does the tool create?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'MP4 with H.264 video and AAC audio. v1 only emits MP4.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is 60fps always better than 30fps?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Not always — cinematic content is often intended at 24 or 30fps. Pick the FPS that matches how you want the result to feel.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is AI frame interpolation better than FFmpeg FPS conversion?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'For most clips, AI interpolation produces cleaner motion than FFmpeg minterpolate, though minterpolate is faster.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Why do scene cuts sometimes look strange after interpolation?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The model assumes adjacent frames belong to the same motion sequence; a hard scene cut breaks that assumption and can show a brief warp.',
-            },
-          },
-        ],
-      },
+      // The FAQPage is built by the page from the FAQ it renders, in its locale (MM186).
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -1029,12 +951,11 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/content-studio',
-    title:
-      'How to Use Darkroom: Multi-Track Video Editing in Your Browser | Media Manipulator',
+    title: 'How to Edit a Video in the Browser with Darkroom',
     description:
-      'Step-by-step Darkroom tutorial: import media, build a multi-track timeline, trim, split and ripple-delete, add cross-dissolves, color adjustments and text overlays, and export MP4 — all in your browser.',
+      'Step-by-step Darkroom tutorial: import media, build a multi-track timeline, trim and split clips, add transitions, color and text, then export.',
     canonicalUrl: buildCanonical('/tutorials/content-studio'),
-    ogTitle: 'How to Use Darkroom — Multi-Track Video Editing in Your Browser',
+    ogTitle: 'How to Edit a Video in the Browser with Darkroom',
     ogDescription:
       'Import media, build a multi-track timeline, add transitions, color and text overlays, and export MP4 with Darkroom.',
     ogType: 'article',
@@ -1077,9 +998,9 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/motion',
-    title: `How to Animate an SVG with ${MOTION_BRAND} | Media Manipulator Tutorial`,
+    title: `How to Animate an SVG with ${MOTION_BRAND} | Media Manipulator`,
     description:
-      `Step-by-step ${MOTION_BRAND} tutorial: import an SVG, animate it with keyframes, shape the timing with easing and holds, then export animated SVG, Lottie, code or GIF.`,
+      `Step-by-step ${MOTION_BRAND} tutorial: import an SVG, animate it with keyframes, shape the timing with easing and holds, then export SVG, Lottie, code or GIF.`,
     canonicalUrl: buildCanonical('/tutorials/motion'),
     ogTitle: `How to Animate an SVG with ${MOTION_BRAND}`,
     ogDescription:
@@ -1116,9 +1037,9 @@ const ROUTES: RouteSeo[] = [
   },
   {
     path: '/tutorials/aperture',
-    title: `How to Edit a Photo with ${PHOTO_BRAND} | Media Manipulator Tutorial`,
+    title: `How to Edit a Photo with ${PHOTO_BRAND} | Media Manipulator`,
     description:
-      `Step-by-step ${PHOTO_BRAND} tutorial: open a photo, fix light and color, make one color pop, edit with masks, heal blemishes, export at full resolution, reuse looks and batch-apply.`,
+      `Step-by-step ${PHOTO_BRAND} tutorial: open a photo, fix light and color, edit with masks, heal blemishes, export at full resolution and batch-apply a look.`,
     canonicalUrl: buildCanonical('/tutorials/aperture'),
     ogTitle: `How to Edit a Photo with ${PHOTO_BRAND}`,
     ogDescription:
@@ -1150,7 +1071,7 @@ const ROUTES: RouteSeo[] = [
     path: '/tutorials/medi',
     title: `How to Use ${MEDI_BRAND}, the Assistant | Media Manipulator Tutorial`,
     description:
-      `Three workflows with ${MEDI_BRAND}: find the right tool, prepare a job you confirm, and edit photos, video or animation by describing them, with a reason for every change.`,
+      `Three workflows with ${MEDI_BRAND}: find the right tool, prepare a job you confirm, and edit photos, video or animation by describing the change.`,
     canonicalUrl: buildCanonical('/tutorials/medi'),
     ogTitle: `How to Use ${MEDI_BRAND}, the Assistant`,
     ogDescription:
@@ -1212,53 +1133,6 @@ const ROUTES: RouteSeo[] = [
       breadcrumbList([
         { name: 'Home', path: '/' },
         { name: 'Tools', path: '/tools' },
-      ]),
-    ],
-  },
-  {
-    path: '/tools/content-studio',
-    title:
-      'Darkroom — Free Online Multi-Track Video Editor | Media Manipulator',
-    description:
-      'Darkroom (formerly Content Studio): edit, layer, and mix video & audio on a multi-track timeline, then export MP4 — a Premiere Pro–style video editor that runs right in your browser. No signup, free to use.',
-    canonicalUrl: buildCanonical('/tools/content-studio'),
-    ogTitle: 'Darkroom — Free Online Multi-Track Video Editor',
-    ogDescription:
-      'A Premiere Pro–style multi-track video editor in your browser. Trim, layer, and mix video & audio, then export MP4.',
-    ogType: 'website',
-    ogImage: DEFAULT_OG_IMAGE,
-    twitterCard: 'summary_large_image',
-    keywords: [
-      'online video editor',
-      'multi-track video editor',
-      'free video editor',
-      'browser video editor',
-      'timeline video editor',
-      'edit video online',
-      'mix audio and video',
-      'export MP4',
-    ],
-    jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebApplication',
-        name: `${SITE_NAME} — Darkroom`,
-        url: buildCanonical('/tools/content-studio'),
-        applicationCategory: 'MultimediaApplication',
-        operatingSystem: 'Web',
-        description:
-          'A Premiere Pro–style multi-track video editor in your browser. Trim, layer, and mix video & audio on a timeline, then export MP4.',
-        offers: aggregateOfferLd,
-        publisher: {
-          '@type': 'Organization',
-          name: ORG_NAME,
-          url: SITE_ORIGIN,
-        },
-      },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tools', path: '/tools' },
-        { name: 'Darkroom', path: '/tools/content-studio' },
       ]),
     ],
   },

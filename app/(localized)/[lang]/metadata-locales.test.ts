@@ -43,7 +43,7 @@ describe('MM92: localized <title> and description on the four reported pages', (
   );
 
   it('English keeps its hand-written titles', async () => {
-    expect(String((await pricingMetadata(params('en'))).title)).toBe('Pricing — Media Manipulator');
+    expect(String((await pricingMetadata(params('en'))).title)).toBe('Pricing and Plans: Compare Free and Paid | Media Manipulator');
     expect(String((await toolsMetadata(params('en'))).title)).toBe('Free Online Media Tools | Media Manipulator');
     expect(String((await accountMetadata(params('en'))).title)).toBe('Your account — Media Manipulator');
   });
