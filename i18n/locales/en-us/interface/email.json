@@ -43,6 +43,17 @@
       "subject": "Your account has been deleted",
       "body": "Your Media Manipulator account and the files saved to it have been deleted, as you requested. Any active subscription was cancelled.",
       "contact": "If you did not request this, reply to this email and tell us."
+    },
+    "appWaitlistConfirm": {
+      "subject": "Confirm your email for the Media Manipulator app",
+      "intro": "You asked us to tell you when the Media Manipulator app is out for {{platforms}}. Please confirm this is your email address:",
+      "platformAndroid": "Android",
+      "platformIos": "iPhone",
+      "platformBoth": "Android and iPhone",
+      "cta": "Confirm my email",
+      "promise": "We will send you one email when the app is available for the phone you picked, then delete your address. No newsletter, nothing else.",
+      "ignore": "Did not ask for this? Ignore this email: an address nobody confirms is deleted within 7 days.",
+      "unsubscribe": "Remove my address from the list"
     }
   }
 }
