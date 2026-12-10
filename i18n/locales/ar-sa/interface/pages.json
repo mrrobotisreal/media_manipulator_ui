@@ -2708,7 +2708,8 @@
     "moreTools": "{{category}}: {{count}} أخرى",
     "alsoLine": "ويُعرف أيضًا باسم: {{names}}.",
     "photoEditor": "محرر الصور",
-    "apertureTutorial": "درس {{brand}}"
+    "apertureTutorial": "درس {{brand}}",
+    "mediTutorial": "درس {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "مسار التنقل",
