@@ -4,6 +4,7 @@ import { Panel } from '@/components/darkroom/panel';
 import { CHANGELOG, type ChangelogTag } from '@/content/changelog';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { toolLinkRel } from '@/content/reviewAllowlist';
 
 const TAG_KEYS: Record<ChangelogTag, string> = {
   new: 'changelog.new',
@@ -64,7 +65,7 @@ const ChangelogPage: React.FC<{ locale?: string }> = ({ locale }) => {
                   {entry.links.map((l, i) => (
                     <React.Fragment key={l.href}>
                       {i > 0 ? ' · ' : null}
-                      <Link href={localizeHref(l.href, loc)} className="underline underline-offset-2">
+                      <Link href={localizeHref(l.href, loc)} rel={toolLinkRel(l.href)} className="underline underline-offset-2">
                         {l.label}
                       </Link>
                     </React.Fragment>

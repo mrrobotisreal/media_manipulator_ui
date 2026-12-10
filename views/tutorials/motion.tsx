@@ -7,6 +7,7 @@ import RelatedLinks from '@/components/related-links';
 import { TutorialByline, TutorialScreenshot } from '@/components/articles/article-byline';
 import { getServerT } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { toolLinkRel } from '@/content/reviewAllowlist';
 import { Panel } from '@/components/darkroom/panel';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { MOTION_BRAND } from '@/lib/vector/brand';
@@ -79,6 +80,7 @@ const MotionTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
                   <p className="text-muted-foreground mb-4">{t(`${K}.cta.body`)}</p>
                   <Link
                     href={localizeHref('/tools/motion', loc)}
+                    rel={toolLinkRel('/tools/motion')}
                     data-track="tutorial.cta:motion"
                     className="inline-flex items-center gap-2 bg-success text-success-foreground px-4 py-2 rounded-lg hover:bg-success/90 transition-colors"
                   >

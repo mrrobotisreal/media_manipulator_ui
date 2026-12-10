@@ -36,7 +36,8 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
   it('renders the H1 without a beta label (MM85), the four-step guide and the FAQ', async () => {
     const html = await render('en');
     // MM85: "(beta)" lives only in the editor chrome, never on the indexable H1.
-    expect(html).toMatch(/<h1[^>]*>Motion<\/h1>/);
+    // MM186: the H1 carries the page's main term (growth spec §3.2).
+    expect(html).toMatch(/<h1[^>]*>Motion: Online SVG Animation Editor<\/h1>/);
     expect(html).not.toContain('data-testid="motion-beta"');
     expect(html).not.toMatch(/\bbeta\b/i);
     expect(html).toContain('data-testid="motion-guide"');

@@ -14,7 +14,8 @@ describe('ROUTE_SEO_MAP /tools/motion', () => {
   it('exists with a title ≤ 70 and a description of about 155 characters', () => {
     expect(seo).toBeDefined();
     expect(seo.title.length).toBeLessThanOrEqual(70);
-    expect(seo.title).toMatch(/^Motion\b/);
+    // MM186 (growth spec §3.1 rule 3): editors carry their own name as the title suffix.
+    expect(seo.title).toMatch(/\| Motion$/);
     expect(seo.description.length).toBeGreaterThanOrEqual(120);
     expect(seo.description.length).toBeLessThanOrEqual(160);
     expect(seo.ogTitle.length).toBeGreaterThan(10);

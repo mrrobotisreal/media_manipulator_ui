@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
+import { toolLinkRel } from '@/content/reviewAllowlist';
 
 export interface RelatedLink {
   label: string;
@@ -51,6 +52,8 @@ const RelatedLinks: React.FC<RelatedLinksProps> = ({
           <li key={link.to + link.label}>
             <Link
               href={localized(link.to)}
+              // MM186 (spec §4.3): nofollow on a tool page outside the listed set.
+              rel={toolLinkRel(link.to)}
               className="group flex items-start gap-3 rounded-md border border-transparent hover:border-border hover:bg-muted/50 p-3 transition-colors"
             >
               <ArrowRight className="w-4 h-4 mt-1 text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" />

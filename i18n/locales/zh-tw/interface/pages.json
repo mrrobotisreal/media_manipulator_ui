@@ -438,7 +438,7 @@
         "page": {
           "eyebrow": "影片教學",
           "title": "如何使用 Darkroom",
-          "intro": "Darkroom 是一款 Premiere Pro 風格的多軌影片剪輯器，完全在你的瀏覽器中執行。上傳影片、圖片與音訊，在時間軸上排列、疊加並混合軌道、加入效果，然後匯出完成的 MP4、MOV 或 MKV，不需要安裝任何軟體。本指南會帶你走過整個工作流程。",
+          "intro": "Darkroom 是一款多軌影片剪輯器，完全在你的瀏覽器中執行。上傳影片、圖片與音訊，在時間軸上排列、疊加並混合軌道、加入效果，然後匯出完成的 MP4、MOV 或 MKV，不需要安裝任何軟體。本指南會帶你走過整個工作流程。",
           "overviewAlt": "Darkroom 編輯器，顯示媒體庫、預覽、素材效果面板與多軌時間軸。",
           "overviewCaption": "Darkroom 工作區：媒體庫（左）、即時預覽（中）、素材效果（右）與多軌時間軸（下）。",
           "create": {
@@ -2767,6 +2767,7 @@
     "eyebrow": "語音",
     "title": "我在 ElevenLabs 上的語音",
     "intro": "我是 Mitchell Wintrow，Media Manipulator 的創作者。我在 ElevenLabs 上製作了兩個專業的語音複製，兩者都公開在 ElevenLabs 語音庫中，任何人都可以用它們來做旁白、角色、影片與遊戲。",
+    "metaDesc": "Media Manipulator 創作者 Mitchell Wintrow 的兩個專業語音複製，公開在 ElevenLabs 語音庫中，可用於旁白、影片與遊戲。",
     "made": "兩個語音都經過 14 種以上語言的測試與驗證。下方的兩個場景以其中八種語言播放。它們以 Eleven v4 搭配音訊標籤轉譯，音效來自 ElevenLabs，原創配樂以 Suno 製作。",
     "languageLabel": "示範語言",
     "languageHint": "兩個場景會一起切換。",
@@ -3004,7 +3005,7 @@
     "new": "新功能",
     "improved": "改善",
     "fixed": "修正",
-    "metaTitle": "更新日誌 | Media Manipulator",
+    "metaTitle": "更新日誌：新工具、新功能與修正 | Media Manipulator",
     "metaDesc": "Media Manipulator 的版本說明：新工具、帳號功能、Darkroom 更新與修正。"
   },
   "licenses": {
@@ -3212,7 +3213,7 @@
   },
   "contact": {
     "metaTitle": "聯絡 Media Manipulator｜支援、隱私與媒體合作",
-    "metaDesc": "聯絡 Media Manipulator 背後的團隊：支援與帳單請寄至 support@media-manipulator.com，隱私請求請寄至 privacy@media-manipulator.com，也可以使用聯絡表單。我們通常會在兩個工作天內回覆。",
+    "metaDesc": "聯絡 Media Manipulator 背後的團隊：支援與帳單、隱私請求、媒體洽詢，或使用聯絡表單。",
     "title": "聯絡 Media Manipulator",
     "intro": "無論是問題、錯誤回報、帳單問題、隱私請求還是合作想法，都可以透過表單留言給我們，或直接寄電子郵件給我們。每一則訊息都由真人閱讀。",
     "whoTitle": "你在聯絡誰",

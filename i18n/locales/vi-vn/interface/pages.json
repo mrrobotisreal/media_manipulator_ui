@@ -438,7 +438,7 @@
         "page": {
           "eyebrow": "Hướng dẫn video",
           "title": "Cách dùng Darkroom",
-          "intro": "Darkroom là trình biên tập video đa track kiểu Premiere Pro, chạy hoàn toàn trong trình duyệt của bạn. Tải lên video, hình ảnh và âm thanh, sắp xếp chúng trên dòng thời gian, xếp lớp và phối các track, thêm hiệu ứng và xuất một video hoàn chỉnh (MP4, MOV hoặc MKV) — không cần cài phần mềm. Hướng dẫn này đi qua toàn bộ quy trình.",
+          "intro": "Darkroom là trình biên tập video đa track, chạy hoàn toàn trong trình duyệt của bạn. Tải lên video, hình ảnh và âm thanh, sắp xếp chúng trên dòng thời gian, xếp lớp và phối các track, thêm hiệu ứng và xuất một video hoàn chỉnh (MP4, MOV hoặc MKV) — không cần cài phần mềm. Hướng dẫn này đi qua toàn bộ quy trình.",
           "overviewAlt": "Trình biên tập Darkroom hiển thị khay phương tiện, bản xem trước, bảng hiệu ứng clip và dòng thời gian đa track.",
           "overviewCaption": "Không gian làm việc Darkroom: khay phương tiện (trái), xem trước trực tiếp (giữa), hiệu ứng clip (phải) và dòng thời gian đa track (dưới).",
           "create": {
@@ -2767,6 +2767,7 @@
     "eyebrow": "Giọng nói",
     "title": "Giọng nói của tôi trên ElevenLabs",
     "intro": "Tôi là Mitchell Wintrow, người tạo ra Media Manipulator. Tôi đã tạo hai bản sao giọng nói chuyên nghiệp trên ElevenLabs, và cả hai đều công khai trong thư viện giọng nói của ElevenLabs, nên bất kỳ ai cũng có thể dùng chúng cho thuyết minh, nhân vật, video và trò chơi.",
+    "metaDesc": "Hai bản sao giọng nói chuyên nghiệp của Mitchell Wintrow, người tạo ra Media Manipulator, công khai trong thư viện giọng nói ElevenLabs cho lồng tiếng, video và trò chơi.",
     "made": "Cả hai giọng đều được kiểm tra và xác nhận trong hơn 14 ngôn ngữ. Hai cảnh bên dưới phát bằng tám ngôn ngữ trong số đó. Chúng được kết xuất trên Eleven v4 với thẻ âm thanh, hiệu ứng âm thanh từ ElevenLabs và nhạc nền gốc được tạo trong Suno.",
     "languageLabel": "Ngôn ngữ demo",
     "languageHint": "Cả hai cảnh chuyển cùng lúc.",
@@ -3004,7 +3005,7 @@
     "new": "Mới",
     "improved": "Cải thiện",
     "fixed": "Đã sửa",
-    "metaTitle": "Nhật ký thay đổi | Media Manipulator",
+    "metaTitle": "Nhật ký thay đổi: công cụ, tính năng và bản sửa lỗi mới | Media Manipulator",
     "metaDesc": "Ghi chú phát hành của Media Manipulator: công cụ mới, tính năng tài khoản, cập nhật Darkroom và các bản sửa lỗi."
   },
   "licenses": {
@@ -3212,7 +3213,7 @@
   },
   "contact": {
     "metaTitle": "Liên hệ Media Manipulator | Hỗ trợ, quyền riêng tư và báo chí",
-    "metaDesc": "Liên hệ với những người đứng sau Media Manipulator: hỗ trợ và thanh toán qua support@media-manipulator.com, yêu cầu về quyền riêng tư qua privacy@media-manipulator.com, hoặc dùng biểu mẫu liên hệ. Chúng tôi thường trả lời trong vòng hai ngày làm việc.",
+    "metaDesc": "Liên hệ với những người đứng sau Media Manipulator: hỗ trợ và thanh toán, yêu cầu về quyền riêng tư, báo chí hoặc biểu mẫu liên hệ.",
     "title": "Liên hệ Media Manipulator",
     "intro": "Câu hỏi, báo lỗi, vấn đề thanh toán, yêu cầu về quyền riêng tư hay ý tưởng hợp tác: hãy gửi tin nhắn bằng biểu mẫu hoặc email trực tiếp cho chúng tôi. Mỗi tin nhắn đều do một con người đọc.",
     "whoTitle": "Bạn đang viết cho ai",
