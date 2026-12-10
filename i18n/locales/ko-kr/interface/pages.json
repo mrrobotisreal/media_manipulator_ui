@@ -2708,7 +2708,8 @@
     "moreTools": "{{category}}: {{count}}개 더",
     "alsoLine": "다른 이름: {{names}}.",
     "photoEditor": "사진 편집기",
-    "apertureTutorial": "{{brand}} 튜토리얼"
+    "apertureTutorial": "{{brand}} 튜토리얼",
+    "mediTutorial": "{{brand}} 튜토리얼"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "탐색 경로",
