@@ -60,6 +60,15 @@ export interface AlternativeStep {
   linksToTool?: boolean;
 }
 
+/** MM187: one tool the page talks about, linked by its slug (ticket decision 7: link, never embed). */
+export interface AlternativeToolLink {
+  toolSlug: string;
+  /** The link text: the tool's name as a reader would say it. */
+  label: string;
+  /** Which job of the other product this tool takes over. */
+  body: Para;
+}
+
 export type AlternativeBlock =
   | { kind: 'timeline'; label: string; events: AlternativeTimelineEvent[] }
   | { kind: 'terms'; items: AlternativeTerm[] }
@@ -69,7 +78,8 @@ export type AlternativeBlock =
       columns: { them: string; us: string };
       rows: AlternativeComparisonRow[];
     }
-  | { kind: 'steps'; steps: AlternativeStep[] };
+  | { kind: 'steps'; steps: AlternativeStep[] }
+  | { kind: 'tools'; items: AlternativeToolLink[] };
 
 export interface AlternativeSection {
   /** `data-section="alt-<id>"` and the heading's id. */
@@ -79,10 +89,14 @@ export interface AlternativeSection {
   block?: AlternativeBlock;
 }
 
-/** One line of the hero's status board: a service and where it stands. */
+/**
+ * One line of the hero's status board: a service and where it stands. `closed` switches its lamp
+ * off (a service that shut down), `limited` lights it amber (open, with a restriction the page is
+ * about), `open` is ours.
+ */
 export interface AlternativeReadout {
   label: string;
-  state: 'closed' | 'open';
+  state: 'closed' | 'limited' | 'open';
   value: string;
   detail: Para;
 }
@@ -513,8 +527,348 @@ const REMOVE_BG: AlternativePage = {
   },
 };
 
+// MM187: VEED, compared with Darkroom plus the single-step video tools. Facts read on
+// 2026-12-09 (docs/growth/research/competitor-facts.md, "VEED"). VEED's yearly price moved
+// between visits that day (a price test, apparently), so only its monthly prices are stated.
+// VEED's own pages disagree about the free-plan watermark (the editor's chart and help centre
+// say yes, the VEED AI launch pages say no for VEED AI); the page reports both, sourced.
+const VEED: AlternativePage = {
+  slug: 'veed',
+  competitor: 'VEED',
+  reviewed: false,
+  written: READ,
+  toolSlug: 'content-studio',
+  metaTitle: 'VEED Alternative With No Watermark | Media Manipulator',
+  metaDescription:
+    "VEED's free plan exports 720p with its logo on the video. Darkroom, our browser timeline editor, needs no account and marks nothing. Where each one wins.",
+  kicker: 'VEED alternative',
+  h1: 'A VEED alternative for editing without the watermark',
+  lede: {
+    text: "VEED's free plan exports at 720p, stops at ten minutes and, by its own pricing chart and help centre, puts the VEED logo on the video. Darkroom, our multi-track editor, runs in the browser with no account, and nothing is printed on the picture of any export it renders.",
+    cite: ['pricing', 'help-export'],
+  },
+  cta: {
+    label: 'Open Darkroom',
+    note: {
+      live: '{anonymous.exportsPerDay} exports a day as a guest, no sign-in',
+      fallback: 'A daily export allowance for guests, no sign-in',
+    },
+  },
+  closing: 'Cut it, mix it, export it, keep the corners clean.',
+  disclaimer:
+    'Media Manipulator is not affiliated with VEED; the name appears here only so a reader knows which product this page measures against.',
+  readout: [
+    {
+      label: 'VEED, free plan',
+      state: 'limited',
+      value: '720p, watermarked',
+      detail: { text: 'Its help centre says free exports carry a VEED.IO mark that moves around the frame.', cite: ['help-watermark', 'help-export'] },
+    },
+    {
+      label: 'Darkroom, as a guest',
+      state: 'open',
+      value: 'No watermark',
+      detail: {
+        live: 'Up to {anonymous.maxOutputHeight} lines, {anonymous.exportsPerDay} exports a day, no account.',
+        fallback: 'A daily export allowance, no account and no mark on the video.',
+      },
+    },
+  ],
+  sections: [
+    {
+      id: 'veed-free',
+      heading: "What VEED's free plan gives you, in its own words",
+      paragraphs: [
+        {
+          text: 'VEED sells three plans above Free: Creator at $25 and Pro at $45 a month per user when billed monthly, and Enterprise at a custom price. Seats multiply the bill, because every editor in a workspace is charged. The yearly rate is lower, but on the day we looked it changed from one visit to the next, so this page quotes only the monthly one.',
+          cite: ['pricing'],
+        },
+        {
+          text: 'The free plan is generous about some things and strict about others. Its upload limit is 1 GB and its storage 2 GB; exports stop at ten minutes and at 720p; automatic subtitles run to ten minutes a month; stock media is limited and the template library is closed.',
+          cite: ['pricing', 'help-export'],
+        },
+        {
+          text: "The watermark is the part people ask about. VEED's help centre says every project exported while logged out or on a free account carries a VEED.IO mark that cannot be moved or edited, and that upgrading later does not clean an old file: the project has to be exported again.",
+          cite: ['help-watermark', 'help-export'],
+        },
+        {
+          text: "On 19 November 2026 VEED launched VEED AI, an editing agent you steer with written prompts, and its launch pages say videos exported from VEED AI on the free plan carry no watermark. The pricing chart, read on the same day, still lists watermark-free exports as a paid feature. VEED's own pages do not reconcile the two, so make one test export before you count on either.",
+          cite: ['ai-launch', 'ai-guide', 'pricing'],
+        },
+      ],
+    },
+    {
+      id: 'compare',
+      heading: 'VEED free next to Darkroom without an account',
+      paragraphs: [
+        "VEED's column is its own pricing chart and help centre on the day this page was written; each line links to where it came from. Our column is read from the plan settings the export server enforces, at the time the page was built, so the two never disagree.",
+      ],
+      block: {
+        kind: 'comparison',
+        caption: "VEED's free plan and Darkroom used as a guest",
+        columns: { them: 'VEED, free plan', us: 'Darkroom, no account' },
+        rows: [
+          {
+            label: 'Account',
+            them: { text: 'Exports are possible logged out, with the watermark; the free plan itself is an account', cite: ['help-watermark'] },
+            us: 'Not needed; a guest gets one project tied to the browser session',
+          },
+          {
+            label: 'Mark on the video',
+            them: { text: 'A VEED.IO watermark, per the pricing chart and help centre; none on VEED AI exports, per its launch pages', cite: ['pricing', 'help-watermark', 'ai-launch'] },
+            us: 'None on any plan',
+          },
+          {
+            label: 'Highest export resolution',
+            them: { text: '720p', cite: ['pricing', 'help-export'] },
+            us: {
+              live: '{anonymous.maxOutputHeight} lines; {free.maxOutputHeight} with a free account',
+              fallback: 'Full HD as a guest, higher with a free account',
+            },
+          },
+          {
+            label: 'Length of one export',
+            them: { text: '10 minutes', cite: ['pricing'] },
+            us: 'No per-plan limit on the length of a Darkroom export',
+          },
+          {
+            label: 'How many exports',
+            them: { text: 'No daily cap listed on the pricing chart', cite: ['pricing'] },
+            us: {
+              live: '{anonymous.exportsPerDay} a day as a guest, {free.exportsPerDay} with a free account',
+              fallback: 'A daily allowance, larger with a free account',
+            },
+          },
+          {
+            label: 'Storage, and for how long',
+            them: { text: '2 GB in all, with uploads of up to 1 GB each', cite: ['pricing'] },
+            us: {
+              live: 'Media stays for {anonymous.resultRetentionHours} as a guest; signed in, you choose how long',
+              fallback: 'Media stays for a set window as a guest; signed in, you choose how long',
+            },
+          },
+          {
+            label: 'Automatic subtitles',
+            them: { text: '10 minutes a month; the subtitle download is a paid feature', cite: ['pricing'] },
+            us: {
+              live: 'Whisper captions count as AI jobs, {anonymous.aiOpsPerDay} a day as a guest, and export burned in or as SRT or VTT',
+              fallback: 'Whisper captions draw on the daily AI allowance and export burned in or as SRT or VTT',
+            },
+          },
+          {
+            label: 'Price of the first paid step',
+            them: { text: 'Creator, $25 a month per user, billed monthly', cite: ['pricing'] },
+            us: {
+              live: 'Premium, {price.premium.monthly} a month for one account',
+              fallback: 'Premium, one monthly price for one account (see Pricing)',
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: 'where-veed-wins',
+      heading: 'Where VEED is better',
+      paragraphs: [
+        'A comparison that only lists our strengths is an advert. These are the jobs where VEED does more, and if one of them is your job, VEED is the better tool for it.',
+      ],
+      block: {
+        kind: 'terms',
+        items: [
+          {
+            term: 'Templates and stock',
+            body: {
+              text: 'Paid VEED plans open a template library and a full stock audio and video catalogue, and Pro adds custom templates. Darkroom has neither: you bring every clip, picture and sound yourself.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            term: 'Recording in the browser',
+            body: {
+              text: 'Every VEED plan, the free one included, has a screen and camera recorder. Darkroom only records voiceover from a microphone.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            term: 'Editing by prompt or by script',
+            body: {
+              text: 'VEED AI edits from a written prompt, and VEED lets you cut a video by editing its transcript. Darkroom is a timeline you work by hand; there is no prompt editor and no text-based cutting.',
+              cite: ['ai-guide', 'pricing'],
+            },
+          },
+          {
+            term: 'Teams and brand kits',
+            body: {
+              text: 'VEED plans seat up to three editors, Enterprise adds reviewers, and paid plans keep brand kits. Darkroom projects belong to one account and cannot be shared for editing.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            term: 'Generative media and a developer API',
+            body: {
+              text: 'VEED generates avatars, voices, dubbing and images on credits, and sells a pay-as-you-go API with keys for lip sync, background removal and subtitles. We offer no public API, and Darkroom does not generate footage.',
+              cite: ['pricing', 'api'],
+            },
+          },
+          {
+            term: 'Phone apps',
+            body: {
+              text: 'VEED has Android and iOS apps beside its web editor, although its chart lists the iOS app for paid plans only. Darkroom is a browser editor made for a laptop-sized screen.',
+              cite: ['help-export', 'pricing'],
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: 'where-darkroom-fits',
+      heading: 'Where Darkroom is the better fit',
+      paragraphs: [
+        'Darkroom suits a person who has the footage already and wants a real timeline without paying to remove a logo. It has stacked tracks, razor, ripple, slip and slide edits, keyframes, a mixer with EQ and compression, LUTs and chroma key, and its exports are rendered on our GPU server, so a thin laptop finishes a long edit.',
+        {
+          live: 'A free account raises the ceiling to {free.exportsPerDay} exports a day at {free.maxOutputHeight} lines and keeps {free.studioProjects} saved projects. Premium, at {price.premium.monthly} a month, renders up to {premium.maxOutputHeight} lines; it is priced per account, not per seat.',
+          fallback:
+            'A free account raises the daily exports, the output height and the number of saved projects; Premium renders at the highest resolution we offer and is priced per account, not per seat. The pricing page lists the current numbers.',
+        },
+      ],
+    },
+    {
+      id: 'tools',
+      heading: 'Single jobs that do not need an editor',
+      paragraphs: [
+        'Plenty of people open VEED for one small task. Each of these is a single upload here, with no project to set up:',
+      ],
+      block: {
+        kind: 'tools',
+        items: [
+          {
+            toolSlug: 'transcribe-video',
+            label: 'Transcribe a video',
+            body: 'Spoken words out as SRT, VTT, plain text or timed JSON, from Whisper on our server.',
+          },
+          {
+            toolSlug: 'compress-video',
+            label: 'Compress a video',
+            body: 'A smaller MP4 or WebM for email or a chat app, with the quality chosen by you.',
+          },
+          {
+            toolSlug: 'video-trimmer',
+            label: 'Trim a video',
+            body: 'Keep the part you want; when the cut allows it, the stream is copied rather than re-encoded.',
+          },
+          {
+            toolSlug: 'convert-video-to-animated-gif',
+            label: 'Make a GIF from a clip',
+            body: 'A short looping GIF from an MP4, WebM, MOV or MKV clip.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'steps',
+      heading: 'From a VEED habit to a Darkroom export',
+      block: {
+        kind: 'steps',
+        steps: [
+          {
+            title: 'Open Darkroom and pick a canvas',
+            linksToTool: true,
+            body: 'Choose 16:9, 9:16, square, 4:5 or a custom size, and a frame rate of 24, 30 or 60.',
+          },
+          {
+            title: 'Drop in your media and cut',
+            body: 'Drag clips, images and audio into the bin, then onto the tracks. Split, trim and arrange them; add titles, captions and a voiceover.',
+          },
+          {
+            title: 'Export, then check the corners',
+            body: 'Pick MP4, MP3 or WAV and an output height your plan allows. The file lands in the exports panel with nothing stamped on it.',
+          },
+        ],
+      },
+    },
+  ],
+  faq: [
+    {
+      question: 'Does VEED put a watermark on free videos?',
+      answer: {
+        text: "By its help centre and pricing chart, yes: projects exported while logged out or on a free account carry a VEED.IO watermark, and only a paid plan exports without it. VEED's launch pages for VEED AI, its prompt editor, say free-plan exports from VEED AI carry none. VEED's site leaves the two side by side, so a test export is the surest check.",
+        cite: ['help-watermark', 'pricing', 'ai-launch'],
+      },
+    },
+    {
+      question: 'Is Darkroom really free without an account?',
+      answer: {
+        live: 'Yes, within a daily allowance: a guest keeps one project and can render {anonymous.exportsPerDay} exports a day at up to {anonymous.maxOutputHeight} lines. Exports have their own counter, separate from the single-step tools.',
+        fallback:
+          'Yes, within a daily allowance: a guest keeps one project and renders a set number of exports each day. Exports have their own counter, separate from the single-step tools.',
+      },
+    },
+    {
+      question: 'Can I export 4K?',
+      answer: {
+        live: 'On Premium, which renders up to {premium.maxOutputHeight} lines. A guest stops at {anonymous.maxOutputHeight} and a free account at {free.maxOutputHeight}; a height your plan cannot render is refused with a message, never quietly scaled down.',
+        fallback:
+          'On Premium. Guests and free accounts have lower ceilings, and a height your plan cannot render is refused with a message, never quietly scaled down.',
+      },
+    },
+    {
+      question: 'Can I bring a VEED project into Darkroom?',
+      answer:
+        'No; there is no import for another editor’s project file. Export the finished or partial video from VEED, then place that file on a Darkroom track and carry on from there.',
+    },
+    {
+      question: 'Which formats does Darkroom export?',
+      answer:
+        'As a guest, MP4 with H.264 video and AAC audio, or MP3 and WAV for audio-only projects. Higher plans add HEVC, then MOV, MKV and WebM with more codecs; the pricing page lists which plan exports what.',
+    },
+    {
+      question: 'Where is my footage processed?',
+      answer: {
+        live: 'The preview is drawn by your own browser; the export is rendered by ffmpeg on a GPU server we run. A guest’s project and its files are deleted after {anonymous.resultRetentionHours}.',
+        fallback: 'The preview is drawn by your own browser; the export is rendered by ffmpeg on a GPU server we run. A guest’s project and its files are deleted after a fixed window.',
+      },
+    },
+  ],
+  sources: [
+    { id: 'pricing', publisher: 'VEED', title: 'Pricing (plan cards and the full comparison chart, monthly billing)', href: 'https://www.veed.io/pricing', read: READ },
+    {
+      id: 'help-watermark',
+      publisher: 'VEED Help Center',
+      title: 'Will the videos I created have a VEED watermark on them? (updated 19 August 2026)',
+      href: 'https://support.veed.io/en/articles/7056370-will-the-videos-i-created-have-a-veed-watermark-on-them',
+      read: READ,
+    },
+    {
+      id: 'help-export',
+      publisher: 'VEED Help Center',
+      title: 'How to Export your project (updated 21 August 2026)',
+      href: 'https://support.veed.io/en/articles/10531327-how-to-export-your-project',
+      read: READ,
+    },
+    {
+      id: 'ai-launch',
+      publisher: 'VEED Newsroom',
+      title: 'VEED Launches VEED AI, an AI Video Editing Agent',
+      href: 'https://www.veed.io/newsroom/veed-ai-video-editing-agent',
+      read: READ,
+    },
+    {
+      id: 'ai-guide',
+      publisher: 'VEED',
+      title: 'VEED AI: what it is and how to make videos with it',
+      href: 'https://www.veed.io/learn/how-to-edit-a-video-with-veed-ai',
+      read: READ,
+    },
+    { id: 'api', publisher: 'VEED', title: 'Video APIs (keys, usage-based pricing)', href: 'https://www.veed.io/api', read: READ },
+  ],
+  toolLink: {
+    label: 'Coming from VEED?',
+    description: "How Darkroom compares with VEED's free plan, and where VEED still does more.",
+  },
+};
+
 /** Every comparison page. One entry per address; no index page (ticket MM175 decision 2). */
-export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG];
+export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG, VEED];
 
 export const ALTERNATIVES_PREFIX = '/alternatives/';
 
@@ -524,6 +878,15 @@ export function alternativePath(slug: string): string {
 
 export function getAlternativePage(slug: string): AlternativePage | undefined {
   return ALTERNATIVE_PAGES.find((p) => p.slug === slug);
+}
+
+/** Every tool page a comparison page links to: its primary action plus its `tools` blocks. */
+export function pageToolSlugs(page: AlternativePage): string[] {
+  const out = [page.toolSlug];
+  for (const section of page.sections) {
+    if (section.block?.kind === 'tools') out.push(...section.block.items.map((i) => i.toolSlug));
+  }
+  return [...new Set(out)];
 }
 
 /** The reviewed pages: the only ones indexable, listed in the sitemap and linked from a tool page. */
@@ -562,6 +925,7 @@ export function pageParas(page: AlternativePage): Para[] {
     if (block.kind === 'terms') out.push(...block.items.map((i) => i.body));
     if (block.kind === 'comparison') out.push(...block.rows.flatMap((r) => [r.them, r.us]));
     if (block.kind === 'steps') out.push(...block.steps.map((s) => s.body));
+    if (block.kind === 'tools') out.push(...block.items.map((i) => i.body));
   }
   out.push(...page.faq.map((f) => f.answer));
   return out;
@@ -578,6 +942,7 @@ export function pageLabels(page: AlternativePage): string[] {
     if (block.kind === 'terms') out.push(...block.items.map((i) => i.term));
     if (block.kind === 'comparison') out.push(block.caption, block.columns.them, block.columns.us, ...block.rows.map((r) => r.label));
     if (block.kind === 'steps') out.push(...block.steps.map((s) => s.title));
+    if (block.kind === 'tools') out.push(...block.items.map((i) => i.label));
   }
   out.push(...page.faq.map((f) => f.question));
   return out;

@@ -146,3 +146,88 @@ describe('MM175: the reviewed flag', () => {
     expect(sitemap().map((e) => e.url)).not.toContain(URL_REMOVE_BG);
   });
 });
+
+// MM187: every entry, not only remove-bg, is hidden as shipped and becomes indexable, listed and
+// linked from its English tool page by the flag alone. The tool page is rendered through
+// ToolLandingPage (the content-studio route wraps the same component around its editor panel).
+import ToolLandingPage from '@/components/tools/tool-landing-page';
+import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
+import { pageToolSlugs } from '@/content/alternatives';
+
+const landingHtml = (toolSlug: string, locale = 'en-US') =>
+  renderToStaticMarkup(<ToolLandingPage tool={getLocalizedToolBySlug(toolSlug, locale)!} panel={<div />} locale={locale} />);
+
+async function flipped<T>(slug: string, fn: () => Promise<T> | T): Promise<T> {
+  const page = getAlternativePage(slug)!;
+  const before = { reviewed: page.reviewed, lastReviewed: page.lastReviewed };
+  page.reviewed = true;
+  page.lastReviewed = '2026-12-11';
+  try {
+    return await fn();
+  } finally {
+    page.reviewed = before.reviewed;
+    page.lastReviewed = before.lastReviewed;
+  }
+}
+
+describe('MM187: every comparison page', () => {
+  it.each(ALTERNATIVE_PAGES.map((p) => [p.slug]))('%s renders: one H1, the primary action, every source, no ad', async (slug) => {
+    const page = getAlternativePage(slug)!;
+    const html = await render(slug);
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).toContain(`href="/tools/${page.toolSlug}"`);
+    expect(html).toContain('data-track="alt.cta:open-tool"');
+    expect(html).toContain(`not affiliated with ${page.competitor}`);
+    for (const s of page.sources) expect(html, s.id).toContain(`href="${s.href}"`);
+    for (const toolSlug of pageToolSlugs(page)) expect(html, toolSlug).toContain(`href="/tools/${toolSlug}"`);
+    expect(html).not.toContain('adsbygoogle');
+    expect(html).not.toMatch(/\{[a-z]+\.[a-zA-Z.]+\}/);
+    await expect(render(slug, 'fr')).rejects.toThrow('NEXT_NOT_FOUND');
+  });
+
+  it.each(ALTERNATIVE_PAGES.map((p) => [p.slug]))('%s: hidden as shipped, and the flag alone indexes, lists and links it', async (slug) => {
+    const page = getAlternativePage(slug)!;
+    const url = `${ORIGIN}/alternatives/${slug}`;
+    const link = `href="/alternatives/${slug}"`;
+
+    const hidden = await generateMetadata(params(slug));
+    expect(hidden.robots).toEqual({ index: false, follow: true });
+    expect(hidden.alternates?.canonical).toBe(url);
+    expect(hidden.alternates?.languages).toBeUndefined();
+    expect(sitemap().map((e) => e.url)).not.toContain(url);
+    expect(landingHtml(page.toolSlug)).not.toContain(link);
+    expect(await render(slug)).not.toContain('application/ld+json');
+
+    await flipped(slug, async () => {
+      expect((await generateMetadata(params(slug))).robots).toEqual({ index: true, follow: true });
+      expect(sitemap().find((e) => e.url === url)?.lastModified).toEqual(new Date('2026-12-11'));
+      const tool = landingHtml(page.toolSlug);
+      expect(tool).toContain(link);
+      expect(tool).toContain(`data-track="tool.alternative:${slug}"`);
+      expect(landingHtml(page.toolSlug, 'de')).not.toContain(link);
+      expect(await render(slug)).toContain('"@type":"FAQPage"');
+    });
+
+    expect(sitemap().map((e) => e.url)).not.toContain(url);
+  });
+});
+
+describe('MM187: VEED', () => {
+  it('fills Darkroom numbers from /api/tiers and keeps VEED figures as read', async () => {
+    const html = await render('veed');
+    // tiersFixture: guests 5 exports a day at 1080 lines, free 30 at 1440, Premium $9 (odd on purpose).
+    expect(html).toContain('5 exports a day as a guest, no sign-in');
+    expect(html).toContain('1080 lines; 1440 with a free account');
+    expect(html).toContain('Premium, $9 a month for one account');
+    expect(html).toContain('Creator, $25 a month per user, billed monthly');
+    expect(html).toContain('data-state="limited"');
+    expect(html).toContain('data-testid="alt-tools"');
+  });
+
+  it('falls back to number-free sentences when the API is unreachable', async () => {
+    fetchMock.mockRejectedValue(new Error('offline'));
+    const html = await render('veed');
+    expect(html).toContain('A daily export allowance for guests, no sign-in');
+    expect(html).not.toContain('$9');
+  });
+});
