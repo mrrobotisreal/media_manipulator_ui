@@ -323,7 +323,7 @@
         "trimEnd": "Ende kürzen",
         "stemFormat": "Ausgabeformat",
         "vocalMode": "Modus",
-        "stems": "Stems",
+        "stems": "Anzahl der Stems",
         "upscaleScale": "Hochskalierungsfaktor",
         "faceMode": "Gesichtseffekt",
         "backgroundFill": "JPG-Hintergrund",
