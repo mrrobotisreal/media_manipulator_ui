@@ -11,11 +11,14 @@ const auth = vi.hoisted(() => ({ current: null as null | { user: { uid: string; 
 const path = vi.hoisted(() => ({ current: '/de' }));
 
 vi.mock('next/link', () => ({
-  default: ({ href, children, prefetch: _p, ...rest }: { href: string; children: React.ReactNode; prefetch?: boolean }) => (
-    <a href={href} {...rest}>
-      {children}
-    </a>
-  ),
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode; prefetch?: boolean }) => {
+    delete rest.prefetch;
+    return (
+      <a href={href} {...rest}>
+        {children}
+      </a>
+    );
+  },
 }));
 vi.mock('next/navigation', () => ({ usePathname: () => path.current }));
 vi.mock('@/lib/auth/AuthProvider', () => ({ useAuth: () => auth.current }));
