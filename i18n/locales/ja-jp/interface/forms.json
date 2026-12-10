@@ -55,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>背景ノイズを除去</strong> — 仕上げチェーンなしのDeepFilterNetノイズ除去。",
       "tooltipIsolateVocals": "<strong>ボーカルを分離</strong> — Demucs htdemucsのボーカルステム（デフォルトでは元のファイルと同じ形式）。",
       "tooltipRemoveVocals": "<strong>ボーカルを除去／カラオケ</strong> — Demucsのインストゥルメンタルステム。",
+      "tooltipSplitStems": "<strong>ステムに分割</strong> — Demucsを一回実行するだけで、すべてのステムをZIPで返します：2（ボーカル、インストゥルメンタル）または4（ボーカル、ドラム、ベース、その他）。",
       "intro": "AI音声ツールはGPUジョブとして実行されるため、基本的な変換より時間がかかることがあります。",
       "operationLabel": "処理",
       "operations": {
@@ -62,7 +63,8 @@
         "clean_voice": "音声クリーンアップ",
         "remove_background_noise": "背景ノイズを除去",
         "isolate_vocals": "ボーカルを分離",
-        "remove_vocals": "ボーカルを除去／カラオケ"
+        "remove_vocals": "ボーカルを除去／カラオケ",
+        "split_stems": "ステムに分割"
       },
       "aiActiveNote": "AI処理を選択すると、ビットレート、EQ、その他の標準音声オプションはスキップされます。",
       "presetLocked": "このツールのプリセット"
@@ -79,7 +81,41 @@
       "withEstimate": "{{label}} · 約{{size}}",
       "help": "サイズは目安です。MP3はMP3のまま、ロスレスファイル（WAV、FLAC、AIFF）はFLACで返されます。",
       "helpNoEstimate": "MP3はMP3のまま、ロスレスファイル（WAV、FLAC、AIFF）はFLACで返されます。ロスレスにするにはFLACまたはWAVを選んでください。",
-      "wavHint": "WAVは約{{size}}になります。非常に大きなダウンロードです。FLACはロスレスで、サイズは約半分です。"
+      "wavHint": "WAVは約{{size}}になります。非常に大きなダウンロードです。FLACはロスレスで、サイズは約半分です。",
+      "helpStems": "ZIP内のすべてのステムがこの形式になります。"
+    },
+    "vocalModes": {
+      "label": "残すもの",
+      "modes": {
+        "remove": {
+          "label": "ボーカルを除去",
+          "description": "歌い手を除いた演奏を残します。カラオケやバッキングトラックに。"
+        },
+        "isolate": {
+          "label": "ボーカルを分離",
+          "description": "バンドを除いて、歌声だけを残します。"
+        },
+        "split": {
+          "label": "ステムに分割",
+          "description": "曲の各パートを別々のファイルにして、一つのZIPにまとめます。"
+        }
+      },
+      "countLabel": "ステムの数",
+      "countOption": "{{count}}",
+      "holds": "{{count}}個のファイル：{{stems}}。",
+      "stemNames": {
+        "vocals": "ボーカル",
+        "instrumental": "インストゥルメンタル",
+        "drums": "ドラム",
+        "bass": "ベース",
+        "guitar": "ギター",
+        "piano": "ピアノ",
+        "other": "その他"
+      },
+      "twoNote": "ボーカルは歌声、インストゥルメンタルはそれ以外のすべてで、「ボーカルを除去」と同じファイルです。",
+      "estimateNote": "ドラム、ベース、その他のステムは、各パートをモデルが推定したもので、スタジオの元のトラックではありません。ステム同士に多少のかぶりがあります。「その他」には、キーボード、シンセ、ストリングス、エフェクトなど残りのすべてが入ります。",
+      "sixNote": "六ステムではギターとピアノが加わります。ギターは十分使えます。ピアノは最も弱いステムで、かぶりやアーティファクトが最も多くなります。",
+      "oneJob": "ステムの数にかかわらず、AIジョブは一回です。"
     }
   },
   "videoForm": {

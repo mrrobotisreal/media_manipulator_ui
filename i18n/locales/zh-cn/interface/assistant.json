@@ -318,6 +318,8 @@
         "trimStart": "裁剪开头",
         "trimEnd": "裁剪结尾",
         "stemFormat": "输出格式",
+        "vocalMode": "模式",
+        "stems": "音轨",
         "upscaleScale": "放大倍数",
         "faceMode": "人脸效果",
         "backgroundFill": "JPG背景",
@@ -430,7 +432,10 @@
         "vintage": "怀旧",
         "vocal": "人声",
         "white": "白色",
-        "black": "黑色"
+        "black": "黑色",
+        "remove": "消除人声",
+        "isolate": "分离人声",
+        "split": "拆分为音轨"
       }
     }
   }

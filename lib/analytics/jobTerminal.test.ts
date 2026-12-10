@@ -10,12 +10,14 @@ vi.mock('./activationEvents', () => ({ activationEvents: { jobCompleted: h.activ
 
 import { markJobSpeakers, markJobStarted, resetJobTimingsForTests } from './jobTimings';
 import { reportJobTerminal, resetJobTerminalForTests, resultFormatOf } from './jobTerminal';
+import { noteJobStems, resetJobStemsForTests } from './jobStems';
 
 beforeEach(() => {
   h.track.mockReset();
   h.activation.mockReset();
   resetJobTerminalForTests();
   resetJobTimingsForTests();
+  resetJobStemsForTests();
 });
 
 describe('reportJobTerminal', () => {
@@ -60,6 +62,17 @@ describe('reportJobTerminal', () => {
     markJobSpeakers('ghost', 'on');
     reportJobTerminal({ id: 'ghost', status: 'completed' });
     expect(h.track.mock.calls[3][1]).not.toHaveProperty('speakers');
+  });
+
+  it('MM201: a stem split carries its count on job_completed and job_failed', () => {
+    noteJobStems('s1', { ai: { operation: 'split_stems', stems: 4 } });
+    noteJobStems('s2', { ai: { operation: 'split_stems', stems: 2 } });
+    reportJobTerminal({ id: 's1', status: 'completed', resultFileName: 'Song_stems.zip' });
+    reportJobTerminal({ id: 's2', status: 'failed', currentStage: 'Separating' });
+    expect(h.track.mock.calls[0][1]).toMatchObject({ job_id: 's1', stems: 4, output_format: 'zip' });
+    expect(h.track.mock.calls[1][1]).toMatchObject({ job_id: 's2', stems: 2 });
+    reportJobTerminal({ id: 'plain', status: 'completed' });
+    expect(h.track.mock.calls[2][1]).not.toHaveProperty('stems');
   });
 
   it('a stage that is not a short identifier falls back to processing', () => {

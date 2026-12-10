@@ -12,6 +12,11 @@ export interface PublicFeatures {
   /** FEEDBACK_ENABLED: /api/feedback/* is mounted. */
   feedback: boolean;
   /**
+   * AI_DEMUCS_6S_ENABLED (MM201): the vocal remover's split accepts six stems. An API from
+   * before MM201 omits it, which reads as off.
+   */
+  stems6: boolean;
+  /**
    * TRANSCRIBE_SPEAKERS_ENABLED (MM200): the transcription pages may offer "Label speakers". An
    * API from before MM200 omits it, which reads as off.
    */
@@ -39,6 +44,6 @@ export async function fetchPublicFeatures(fetcher: FeaturesFetcher = publicFetch
   if (!body || typeof body !== 'object' || typeof (body as Record<string, unknown>).feedback !== 'boolean') {
     throw new Error('features: malformed body');
   }
-  const { reviews, feedback, speakers } = body as Record<string, unknown>;
-  return { reviews: reviews === true, feedback: feedback === true, speakers: speakers === true };
+  const { reviews, feedback, stems6, speakers } = body as Record<string, unknown>;
+  return { reviews: reviews === true, feedback: feedback === true, stems6: stems6 === true, speakers: speakers === true };
 }

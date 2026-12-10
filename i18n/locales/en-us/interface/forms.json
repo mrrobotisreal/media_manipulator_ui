@@ -55,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>Remove Background Noise</strong> — DeepFilterNet denoise without the polish chain.",
       "tooltipIsolateVocals": "<strong>Isolate Vocals</strong> — Demucs htdemucs vocal stem (same format as your file by default).",
       "tooltipRemoveVocals": "<strong>Remove Vocals / Karaoke</strong> — Demucs instrumental stem.",
+      "tooltipSplitStems": "<strong>Split into stems</strong> — one Demucs run returns every stem in a ZIP: 2 (vocals, instrumental) or 4 (vocals, drums, bass, other).",
       "intro": "AI audio tools run as GPU jobs and may take longer than basic conversion.",
       "operationLabel": "Operation",
       "operations": {
@@ -62,7 +63,8 @@
         "clean_voice": "Clean Voice",
         "remove_background_noise": "Remove Background Noise",
         "isolate_vocals": "Isolate Vocals",
-        "remove_vocals": "Remove Vocals / Karaoke"
+        "remove_vocals": "Remove Vocals / Karaoke",
+        "split_stems": "Split into stems"
       },
       "aiActiveNote": "Bitrate, EQ, and other standard audio options are skipped when an AI operation is selected.",
       "presetLocked": "Preset for this tool"
@@ -79,7 +81,41 @@
       "withEstimate": "{{label}} · about {{size}}",
       "help": "Sizes are estimates. An MP3 stays MP3; a lossless file (WAV, FLAC, AIFF) comes back as FLAC.",
       "helpNoEstimate": "An MP3 stays MP3; a lossless file (WAV, FLAC, AIFF) comes back as FLAC. Pick FLAC or WAV for lossless.",
-      "wavHint": "WAV will be about {{size}}. That is a very large download; FLAC is lossless and about half the size."
+      "wavHint": "WAV will be about {{size}}. That is a very large download; FLAC is lossless and about half the size.",
+      "helpStems": "Every stem in the ZIP uses this format."
+    },
+    "vocalModes": {
+      "label": "What to keep",
+      "modes": {
+        "remove": {
+          "label": "Remove vocals",
+          "description": "Keep the music without the singer, for karaoke and backing tracks."
+        },
+        "isolate": {
+          "label": "Isolate vocals",
+          "description": "Keep only the singing, without the band."
+        },
+        "split": {
+          "label": "Split into stems",
+          "description": "Get every part of the song as its own file, in one ZIP."
+        }
+      },
+      "countLabel": "Number of stems",
+      "countOption": "{{count}}",
+      "holds": "{{count}} files: {{stems}}.",
+      "stemNames": {
+        "vocals": "vocals",
+        "instrumental": "instrumental",
+        "drums": "drums",
+        "bass": "bass",
+        "guitar": "guitar",
+        "piano": "piano",
+        "other": "other"
+      },
+      "twoNote": "Vocals is the singing; instrumental is everything else, the same file Remove vocals gives you.",
+      "estimateNote": "Drums, bass and the others are the model's estimate of each part, not the studio's original tracks: expect some bleed between them. Other is whatever is left: keys, synths, strings and effects.",
+      "sixNote": "Six stems adds guitar and piano. Guitar is usable; piano is the weakest stem, with the most bleed and artifacts.",
+      "oneJob": "One AI job, whatever the number of stems."
     }
   },
   "videoForm": {

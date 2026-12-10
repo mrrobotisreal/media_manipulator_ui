@@ -8066,13 +8066,14 @@ const ptPtToolPages = {
       metaDescription: 'Remova a voz de uma música com IA e descarregue o instrumental no mesmo formato do seu ficheiro, ou em FLAC ou WAV. Karaoke e faixas de treino, na nossa própria GPU. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.',
       ogTitle: 'Remover a voz de uma música para karaoke',
       ogDescription: 'Retire o canto de uma música com IA e transfira o instrumental em MP3, FLAC ou WAV.',
-      intro: 'Noites de karaoke, treino de canto e gravações de versões precisam todas da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU em modo de duas faixas, que divide a mistura em «voz» e «todo o resto», e devolve a faixa com todo o resto. Por predefinição, o instrumental volta no mesmo formato do seu ficheiro, pelo que um MP3 a 320 kbps continua a ser um MP3 a 320 kbps em vez de inchar até se tornar um WAV; FLAC e WAV estão disponíveis quando quer um ficheiro sem perdas para editar.',
+      intro: 'Noites de karaoke, treino de canto e gravações de versões precisam todas da banda sem o cantor. Esta página passa a música pelo Demucs (o modelo htdemucs) na nossa GPU em modo de duas faixas, que divide a mistura em «voz» e «todo o resto», e devolve a faixa com todo o resto. Por predefinição, o instrumental volta no mesmo formato do seu ficheiro, pelo que um MP3 a 320 kbps continua a ser um MP3 a 320 kbps em vez de inchar até se tornar um WAV; FLAC e WAV estão disponíveis quando quer um ficheiro sem perdas para editar. Escolha antes Separar em faixas para receber todas as partes da música numa única execução, num ZIP: duas faixas (voz e instrumental), quatro (voz, bateria, baixo e outros) ou seis com guitarra e piano quando o formulário as disponibiliza.',
       whatItDoes: [
         'Executa o Demucs htdemucs com --two-stems=vocals, pelo que o modelo estima apenas duas partes: a voz principal e o acompanhamento.',
         'Mantém a faixa no_vocals e descarta a faixa vocal; o resultado é um único ficheiro estéreo sem o canto.',
         'Converte «Igual ao original» num formato concreto no carregamento: MP3 continua MP3, AAC/M4A continua AAC/M4A, OGG e Opus ficam como estão, e entradas WAV, FLAC, AIFF ou ALAC voltam como FLAC.',
         'Escreve faixas MP3 e AAC a 320 kbps em vez dos 192 kbps que as outras ferramentas de áudio usam, para que a codificação não acrescente perdas audíveis à separação.',
         'Mostra um tamanho de saída estimado para cada escolha de formato antes de começar, com base na duração do seu ficheiro.',
+        'Em Separar em faixas, faz uma única execução do Demucs para o número escolhido e devolve todas as faixas num ZIP com o nome da sua música, cada uma com a mesma regra de formato; o resultado lista as faixas com um leitor para cada uma.',
       ],
       flowSteps: [
         {
@@ -8080,16 +8081,16 @@ const ptPtToolPages = {
           description: 'Uma faixa que seja sua ou que tenha licença para usar, em MP3, WAV, FLAC, M4A, AAC, OGG ou Opus.',
         },
         {
-          title: 'Remover vocais está predefinido',
-          description: 'A operação está fixa; «Formato de saída» é, por predefinição, Igual ao original, com MP3, FLAC e WAV como alternativas.',
+          title: 'Escolha o que manter',
+          description: 'Remover vocais está selecionado; mude para Isolar vocais ou Separar em faixas e escolha o número de faixas. O Formato de saída é por predefinição Igual à entrada, com MP3, FLAC e WAV como alternativas.',
         },
         {
           title: 'O Demucs separa a mistura',
-          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e escreve vocals.wav e no_vocals.wav.',
+          description: 'O modelo percorre a música em segmentos de 7 segundos na nossa GPU e escreve vocals.wav e no_vocals.wav, ou um ficheiro por faixa numa separação.',
         },
         {
           title: 'Codificar e transferir',
-          description: 'A faixa no_vocals é codificada no formato resolvido e disponibilizada para transferência.',
+          description: 'A faixa pedida é codificada no formato resolvido e disponibilizada para transferência; uma separação codifica todas as faixas e junta-as num ZIP.',
         },
       ],
       advancedDetails: [
@@ -8099,6 +8100,8 @@ const ptPtToolPages = {
         'A regra existe por causa de uma tarefa real: um MP3 de 87 minutos e 68 MB voltou uma vez como um WAV de 880 MB. O PCM não acrescenta uma fidelidade que uma fonte com perdas nunca teve, por isso a predefinição nunca aumenta áudio com perdas para WAV; escolher WAV explicitamente continua a ser respeitado.',
         'A separação nunca é perfeita. As caudas de reverberação da voz, as harmonias de apoio e tudo o que o modelo ouve como «semelhante a voz» (alguns sintetizadores solistas, assobios) podem passar para o instrumental, e misturas densas separam-se pior do que produções modernas e bem espaçadas.',
         'O formulário avisa quando uma escolha de WAV ultrapassaria os 500 MB, já que o WAV estéreo de 16 bits a 44,1 kHz ocupa 176 400 bytes por segundo, cerca de 10,6 MB por minuto.',
+        'Separar em faixas com 2 é a mesma execução em duas faixas, mantendo as duas metades; 4 executa o htdemucs sem --two-stems e mantém voz, bateria, baixo e outros; 6 executa o modelo de seis fontes htdemucs_6s, que acrescenta guitarra e piano. Seja qual for o número, é uma execução e uma tarefa de IA.',
+        'A bateria, o baixo e as restantes faixas são a estimativa que o modelo faz de cada parte a partir da mistura final, não a multipista em que a música foi gravada, por isso conte com alguma fuga: um prato de choque em outros, um sintetizador grave no baixo. Outros contém o que resta, como teclados, cordas e efeitos. Com seis faixas a guitarra é aproveitável e o piano é a faixa mais fraca, com mais fugas e artefactos; os próprios autores do modelo classificam o modelo de seis fontes como experimental.',
       ],
       whyItMatters: [
         'Não existem versões instrumentais oficiais da maioria das músicas, e as faixas de acompanhamento licenciadas são muitas vezes regravadas em vez de usarem o arranjo original.',
@@ -8122,6 +8125,10 @@ const ptPtToolPages = {
           title: 'Música de fundo para vídeo',
           description: 'Obtenha uma base sem voz a partir de música que tem licença para usar num projeto do Darkroom.',
         },
+        {
+          title: 'Tocar com uma parte silenciada',
+          description: 'Separe a música em quatro faixas e retire a bateria ou o baixo no seu editor de áudio para tocar essa parte você mesmo.',
+        },
       ],
       workedExamples: [
         {
@@ -8133,13 +8140,13 @@ const ptPtToolPages = {
           body: 'Um WAV estéreo de 16 bits a 44,1 kHz ocupa 176 400 bytes por segundo, pelo que 290 segundos são cerca de 51 MB, ainda dentro do limite de 5 minutos para visitantes. Como a entrada é sem perdas, Igual ao original resolve-se para FLAC: o formulário estima o FLAC em cerca de 55 por cento do tamanho do PCM, cerca de 28 MB, e o valor real depende da música. Escolher WAV devolve a faixa como PCM de 16 bits com cerca de 51 MB, o mesmo tamanho da entrada; escolher MP3 dá cerca de 11,6 MB a 320 kbps. Os três vêm da mesma faixa no_vocals; só o codificador muda.',
         },
       ],
-      whenNotToUse: 'Não use isto em música que não seja sua ou para a qual não tenha licença; é responsável pela forma como o resultado é usado. Também é a ferramenta errada quando quer o cantor e não a banda (essa é a operação de isolar vocais no mesmo formulário), quando precisa de uma divisão em quatro partes com bateria, baixo e outros instrumentos (esta página só produz voz e acompanhamento), ou quando a gravação é fala e não canto, que as páginas Limpar voz e de ruído de fundo tratam melhor. Gravações mono muito antigas e gravações piratas ao vivo com a voz a passar para todos os microfones separam-se mal, por isso conte com fantasmas audíveis nesses casos.',
+      whenNotToUse: 'Não use isto em música que não seja sua ou para a qual não tenha licença; é responsável pela forma como o resultado é usado. É a ferramenta errada quando a gravação é fala e não canto, que as páginas Limpar voz e de ruído de fundo tratam melhor, e quando precisa da multipista original: as faixas separadas são estimativas tiradas da mistura final, nunca as faixas em que a música foi gravada. Gravações mono muito antigas e gravações piratas ao vivo com a voz a passar para todos os microfones separam-se mal, por isso conte com fantasmas audíveis nesses casos.',
       whyMediaManipulator: [
         'A separação corre numa GPU operada por nós com o modelo Demucs htdemucs; a sua música não é enviada para um serviço externo de separação de faixas.',
         'Por predefinição, a saída segue o seu ficheiro, com a faixa MP3 ou AAC codificada a 320 kbps, e FLAC ou WAV a um clique de distância.',
         'A estimativa de tamanho de cada formato é mostrada antes de começar, por isso um WAV enorme é uma escolha, não uma surpresa.',
       ],
-      privacyNote: 'A sua música é guardada na pasta da tarefa e passada ao Demucs na nossa própria GPU, que escreve as faixas de voz e de acompanhamento num diretório de trabalho; só o acompanhamento é codificado para a sua transferência, e o diretório de trabalho (incluindo a faixa de voz descartada) é eliminado quando a tarefa termina. O instrumental codificado fica com a tarefa. Os carregamentos de áudio passam também por um passo de análise automática no nosso servidor que transcreve o ficheiro com o Whisper para uma revisão interna guardada com a tarefa. Nenhum fornecedor de IA terceiro está envolvido. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.',
+      privacyNote: 'A sua música é guardada na pasta da tarefa e passada ao Demucs na nossa própria GPU, que escreve as suas faixas num diretório de trabalho; Remover vocais codifica só o acompanhamento para a sua transferência, Separar em faixas codifica todas as faixas num ZIP, e o diretório de trabalho (incluindo qualquer faixa que não pediu) é eliminado quando a tarefa termina. O resultado codificado fica com a tarefa. Os carregamentos de áudio passam também por um passo de análise automática no nosso servidor que transcreve o ficheiro com o Whisper para uma revisão interna guardada com a tarefa. Nenhum fornecedor de IA terceiro está envolvido. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.',
       faq: [
         {
           question: 'Todos os vestígios do cantor vão desaparecer?',
@@ -8155,7 +8162,11 @@ const ptPtToolPages = {
         },
         {
           question: 'Posso obter só a voz em vez do acompanhamento?',
-          answer: 'Sim, escolha Isolar vocais no menu de operações do conversor de áudio; mantém a faixa vocals.wav da mesma execução do Demucs em duas faixas e descarta o acompanhamento.',
+          answer: 'Sim: escolha Isolar vocais no topo do formulário. Mantém a faixa vocals.wav da mesma execução do Demucs em duas faixas e descarta o acompanhamento. Para manter as duas metades de uma única execução, escolha Separar em faixas com 2.',
+        },
+        {
+          question: 'Posso obter a bateria, o baixo e os outros instrumentos em ficheiros separados?',
+          answer: 'Sim: escolha Separar em faixas e depois 4. Recebe voz, bateria, baixo e outros num ZIP, e cada faixa pode ser ouvida no resultado antes da transferência. São estimativas separadas da mistura, não as faixas originais do estúdio, por isso alguma fuga entre elas é normal. Quando o formulário disponibiliza 6, a guitarra e o piano também saem de outros; a guitarra é aproveitável, o piano é a faixa mais fraca.',
         },
         {
           question: 'Posso carregar um videoclipe em vez de um ficheiro de áudio?',
@@ -8163,7 +8174,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Quantas músicas por dia posso separar gratuitamente?',
-          answer: 'Cada música é uma tarefa de IA: por predefinição, 3 por dia sem conta, 10 com uma conta gratuita, 100 no Premium e 200 no Pro. O limite de IA é contabilizado à parte, por isso separar músicas deixa o seu limite normal intacto. As músicas estão limitadas a 5 minutos para visitantes e a 20 minutos para contas gratuitas, e a 2 horas nos planos pagos; /pricing tem a tabela atual.',
+          answer: 'Cada música é uma tarefa de IA, e uma separação também é uma só tarefa, quer devolva duas faixas quer seis. O limite de IA é contabilizado à parte, por isso separar músicas deixa o seu limite normal intacto. Quantas tarefas por dia tem e a duração máxima da música que pode carregar dependem do seu plano: o formulário indica ambos em tempo real, e /pricing tem a tabela atual.',
         },
         {
           question: 'É legal criar uma faixa de karaoke desta forma?',
@@ -8172,7 +8183,7 @@ const ptPtToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'A remoção de voz usa o limite de IA; esse limite e os limites de duração dependem do seu plano e são indicados em tempo real no formulário.',
+          'A remoção de voz, o isolamento de voz e a separação em faixas usam o limite de IA, e uma separação conta como uma tarefa seja qual for o número de faixas; esse limite e os limites de duração dependem do seu plano e são indicados em tempo real no formulário.',
         ],
       },
       related: [
@@ -8204,7 +8215,7 @@ const ptPtToolPages = {
       ],
       embed: {
         title: 'Remover a voz de uma música',
-        description: 'Carregue uma música. Remover vocais já está selecionado, e o instrumental volta no mesmo formato do seu ficheiro (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para obter um ficheiro sem perdas. Prima converter.',
+        description: 'Carregue uma música e escolha o que manter: Remover vocais (o instrumental), Isolar vocais (o canto) ou Separar em faixas (cada parte num ZIP). Os resultados voltam no mesmo formato do seu ficheiro (MP3 continua MP3); escolha FLAC ou WAV em Formato de saída para obter ficheiros sem perdas. Prima converter.',
       },
     },
 

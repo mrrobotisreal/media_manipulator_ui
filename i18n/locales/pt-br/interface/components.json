@@ -411,7 +411,19 @@
       "next": "Próximo",
       "tooLarge": "Grande demais para pré-visualizar no navegador.",
       "unreadable": "Não foi possível ler este arquivo compactado no navegador.",
-      "noSingleEntry": "Arquivos individuais não podem ser baixados do servidor, então baixe o arquivo compactado inteiro."
+      "noSingleEntry": "Arquivos individuais não podem ser baixados do servidor, então baixe o arquivo compactado inteiro.",
+      "stemsSummary_one": "{{count}} stem",
+      "stemsSummary_other": "{{count}} stems",
+      "stemNames": {
+        "vocals": "Vocais",
+        "instrumental": "Instrumental",
+        "drums": "Bateria",
+        "bass": "Baixo",
+        "guitar": "Guitarra",
+        "piano": "Piano",
+        "other": "Outros"
+      },
+      "stemsNote": "Cada stem pode ser ouvido aqui antes do download. Baixar salva o ZIP inteiro; o botão de cada linha salva só aquele stem."
     },
     "pdf": {
       "title": "Pré-visualização do PDF",

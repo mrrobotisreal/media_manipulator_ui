@@ -25,6 +25,7 @@ import { activationEvents } from './activationEvents';
 import { analytics } from './client';
 import { EVENTS, normalizeMediaKind, type JobCompletedProps, type TrackOptions } from './events';
 import { takeJobTiming } from './jobTimings';
+import { takeJobStems } from './jobStems';
 
 /** The fields of a polled job snapshot this module reads (both pollers' shapes satisfy it). */
 export interface JobTerminalSnapshot {
@@ -82,6 +83,8 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
 
   try {
     const timing = takeJobTiming(job.id);
+    // MM201: a stem split's count, repeated on its terminal event.
+    const stems = takeJobStems(job.id);
     const durationMs = timing ? Date.now() - timing.startedAt : undefined;
     // The tool and media kind the job was STARTED under (markJobStarted) win over the page's
     // current context: a visitor who navigated to another tool mid-job must not have this
@@ -100,6 +103,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
         output_bytes: job.resultSizeBytes,
         output_format: resultFormatOf(job.resultFileName),
         queue_wait_ms: typeof job.queueWaitMs === 'number' ? job.queueWaitMs : undefined,
+        ...stems,
         ...(timing?.speakers ? { speakers: timing.speakers } : {}),
       };
       analytics.track(EVENTS.JOB_COMPLETED, props, trackOptions);
@@ -112,6 +116,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
           duration_ms: durationMs,
           reason: 'processing_failed',
           stage: stageOf(job.currentStage),
+          ...stems,
           ...(timing?.speakers ? { speakers: timing.speakers } : {}),
         },
         trackOptions,

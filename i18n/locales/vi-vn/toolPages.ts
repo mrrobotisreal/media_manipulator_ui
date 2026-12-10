@@ -8071,13 +8071,14 @@ const viToolPages = {
       metaDescription: 'Loại bỏ giọng hát khỏi bài hát bằng AI và tải bản nhạc nền về cùng định dạng với tệp của bạn, hoặc FLAC hoặc WAV. Bản karaoke và bản luyện tập, trên GPU của chúng tôi. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Loại bỏ giọng hát khỏi bài hát để làm karaoke',
       ogDescription: 'Loại bỏ tiếng hát khỏi bài hát bằng AI và tải bản nhạc nền về dạng MP3, FLAC hoặc WAV.',
-      intro: 'Những buổi tối karaoke, luyện hát và thu bản cover đều cần ban nhạc mà không có ca sĩ. Trang này đưa bài hát qua Demucs (mô hình htdemucs) trên GPU của chúng tôi ở chế độ hai stem, tách bản phối thành "giọng hát" và "mọi thứ còn lại", rồi trả về stem mọi thứ còn lại. Bản nhạc nền mặc định trả về cùng định dạng với tệp của bạn, nên một tệp MP3 320 kbps vẫn là MP3 320 kbps thay vì phình to thành WAV; FLAC và WAV luôn sẵn sàng khi bạn muốn một tệp không mất dữ liệu để chỉnh sửa.',
+      intro: 'Những buổi tối karaoke, luyện hát và thu bản cover đều cần ban nhạc mà không có ca sĩ. Trang này đưa bài hát qua Demucs (mô hình htdemucs) trên GPU của chúng tôi ở chế độ hai stem, tách bản phối thành "giọng hát" và "mọi thứ còn lại", rồi trả về stem mọi thứ còn lại. Bản nhạc nền mặc định trả về cùng định dạng với tệp của bạn, nên một tệp MP3 320 kbps vẫn là MP3 320 kbps thay vì phình to thành WAV; FLAC và WAV luôn sẵn sàng khi bạn muốn một tệp không mất dữ liệu để chỉnh sửa. Hãy chọn Tách thành stem để nhận mọi phần của bài hát từ một lượt chạy, trong một tệp ZIP: hai stem (giọng hát và nhạc nền), bốn (giọng hát, trống, bass và khác), hoặc sáu với guitar và piano khi biểu mẫu có cung cấp.',
       whatItDoes: [
         'Chạy Demucs htdemucs với --two-stems=vocals, nên mô hình chỉ ước tính hai phần: giọng hát chính và phần đệm.',
         'Giữ stem no_vocals và bỏ stem giọng hát; kết quả là một tệp stereo đã loại bỏ tiếng hát.',
         'Quy "Giống tệp gốc" về một định dạng cụ thể khi tải lên: MP3 vẫn là MP3, AAC/M4A vẫn là AAC/M4A, OGG và Opus giữ nguyên, còn đầu vào WAV, FLAC, AIFF hoặc ALAC trả về dạng FLAC.',
         'Ghi stem MP3 và AAC ở 320 kbps thay vì 192 kbps như các công cụ âm thanh khác, để bước mã hóa không thêm suy hao nghe thấy được lên trên quá trình tách.',
         'Hiển thị dung lượng đầu ra ước tính cho từng lựa chọn định dạng trước khi bạn bắt đầu, dựa trên độ dài tệp của bạn.',
+        'Ở chế độ Tách thành stem, chạy Demucs một lượt cho số stem bạn chọn và trả về mọi stem trong một tệp ZIP mang tên bài hát của bạn, mỗi stem theo cùng quy tắc định dạng; kết quả liệt kê các stem, mỗi stem có trình phát riêng.',
       ],
       flowSteps: [
         {
@@ -8085,16 +8086,16 @@ const viToolPages = {
           description: 'Một bản nhạc bạn sở hữu hoặc được cấp phép sử dụng, ở dạng MP3, WAV, FLAC, M4A, AAC, OGG hoặc Opus.',
         },
         {
-          title: 'Loại bỏ giọng hát được đặt sẵn',
-          description: 'Thao tác được cố định; "Định dạng đầu ra" mặc định là Giống tệp gốc, với MP3, FLAC và WAV là các lựa chọn khác.',
+          title: 'Chọn phần giữ lại',
+          description: 'Loại bỏ giọng hát đang được chọn; chuyển sang Tách giọng hát hoặc Tách thành stem và chọn số stem. Định dạng đầu ra mặc định là Giống đầu vào, với MP3, FLAC và WAV là các lựa chọn khác.',
         },
         {
           title: 'Demucs tách bản phối',
-          description: 'Mô hình xử lý bài hát theo từng đoạn 7 giây trên GPU của chúng tôi và ghi ra vocals.wav và no_vocals.wav.',
+          description: 'Mô hình xử lý bài hát theo từng đoạn 7 giây trên GPU của chúng tôi và ghi vocals.wav và no_vocals.wav, hoặc mỗi stem một tệp khi tách.',
         },
         {
           title: 'Mã hóa và tải xuống',
-          description: 'Stem no_vocals được mã hóa theo định dạng đã xác định và sẵn sàng để tải xuống.',
+          description: 'Stem bạn yêu cầu được mã hóa theo định dạng đã xác định và sẵn sàng để tải xuống; khi tách, mọi stem đều được mã hóa và gộp vào một ZIP.',
         },
       ],
       advancedDetails: [
@@ -8104,6 +8105,8 @@ const viToolPages = {
         'Quy tắc này ra đời từ một tác vụ có thật: một tệp MP3 87 phút, 68 MB từng trả về thành tệp WAV 880 MB. PCM không thêm được độ trung thực mà một nguồn mất dữ liệu chưa từng có, nên giờ đây mặc định không bao giờ phóng to âm thanh mất dữ liệu thành WAV; việc chủ động chọn WAV vẫn được đáp ứng.',
         'Việc tách không bao giờ hoàn hảo. Đuôi tiếng vang của giọng hát, bè hòa âm và bất cứ thứ gì mô hình nghe như "giống giọng người" (một số tiếng synth lead, tiếng huýt sáo) có thể lọt vào bản nhạc nền, và các bản phối dày đặc tách kém hơn các bản sản xuất hiện đại, thoáng.',
         'Biểu mẫu cảnh báo khi lựa chọn WAV sẽ vượt quá 500 MB, vì WAV 44,1 kHz stereo 16-bit là 176.400 byte mỗi giây, khoảng 10,6 MB mỗi phút.',
+        'Tách thành stem với 2 là cùng lượt chạy hai stem nhưng giữ cả hai nửa; 4 chạy htdemucs không có --two-stems và giữ giọng hát, trống, bass và khác; 6 chạy mô hình sáu nguồn htdemucs_6s, thêm guitar và piano. Dù số stem là bao nhiêu, đó vẫn là một lượt chạy và một tác vụ AI.',
+        'Trống, bass và các stem còn lại là ước tính của mô hình cho từng phần từ bản phối hoàn chỉnh, không phải bản thu nhiều track mà bài hát được ghi âm, nên sẽ có chút lẫn tiếng: tiếng hi-hat trong khác, tiếng synth trầm trong bass. Khác chứa mọi thứ còn lại, như phím, dây và hiệu ứng. Với sáu stem, guitar dùng được và piano là stem yếu nhất, lẫn tiếng và nhiễu nhiều nhất; chính những người tạo ra mô hình cũng gọi mô hình sáu nguồn là thử nghiệm.',
       ],
       whyItMatters: [
         'Hầu hết bài hát không có bản nhạc nền chính thức, và các bản backing track có bản quyền thường được thu âm lại thay vì giữ bản phối gốc.',
@@ -8127,6 +8130,10 @@ const viToolPages = {
           title: 'Nhạc nền cho video',
           description: 'Lấy một nền nhạc không lời từ nhạc bạn được cấp phép sử dụng cho dự án Darkroom.',
         },
+        {
+          title: 'Chơi cùng với một phần bị tắt',
+          description: 'Tách bài hát thành bốn stem rồi bỏ trống hoặc bass trong trình chỉnh sửa âm thanh để tự chơi phần đó.',
+        },
       ],
       workedExamples: [
         {
@@ -8138,13 +8145,13 @@ const viToolPages = {
           body: 'Một tệp WAV stereo 16-bit 44,1 kHz là 176.400 byte mỗi giây, nên 290 giây là khoảng 51 MB, vẫn trong giới hạn 5 phút cho khách. Vì đầu vào không mất dữ liệu, Giống tệp gốc được xác định là FLAC: biểu mẫu ước tính tệp FLAC khoảng 55 phần trăm kích thước PCM, khoảng 28 MB, và con số thực tế tùy vào bản nhạc. Chọn WAV thay vào đó sẽ trả stem về dạng PCM 16-bit khoảng 51 MB, bằng kích thước đầu vào; chọn MP3 cho khoảng 11,6 MB ở 320 kbps. Cả ba đều từ cùng một stem no_vocals, chỉ khác bộ mã hóa.',
         },
       ],
-      whenNotToUse: 'Đừng dùng công cụ này với nhạc bạn không sở hữu hoặc không có giấy phép; bạn chịu trách nhiệm về cách sử dụng kết quả. Đây cũng là công cụ không phù hợp khi bạn muốn giữ ca sĩ thay vì ban nhạc (đó là thao tác tách giọng hát trong cùng biểu mẫu), khi bạn cần tách bốn phần thành trống, bass và các nhạc cụ khác (trang này chỉ tạo ra giọng hát và phần đệm), hoặc khi bản ghi là lời nói thay vì tiếng hát, vốn được các trang Làm sạch giọng nói và tiếng ồn nền xử lý tốt hơn. Các bản thu mono rất cũ và bản thu lén buổi diễn trực tiếp có giọng hát lọt vào mọi micro sẽ tách kém, nên hãy chờ đợi những tiếng vọng mờ nghe thấy được ở đó.',
+      whenNotToUse: 'Đừng dùng công cụ này với nhạc bạn không sở hữu hoặc không có giấy phép; bạn chịu trách nhiệm về cách sử dụng kết quả. Đây là công cụ không phù hợp khi bản ghi là lời nói thay vì tiếng hát, vốn được các trang Làm sạch giọng nói và tiếng ồn nền xử lý tốt hơn, và khi bạn cần bản thu nhiều track gốc: các stem tách ra là ước tính từ bản phối hoàn chỉnh, không bao giờ là các track mà bài hát được ghi âm. Các bản thu mono rất cũ và bản thu lén buổi diễn trực tiếp có giọng hát lọt vào mọi micro sẽ tách kém, nên hãy chờ đợi những tiếng vọng mờ nghe thấy được ở đó.',
       whyMediaManipulator: [
         'Việc tách chạy trên GPU do chúng tôi vận hành với mô hình Demucs htdemucs; nhạc của bạn không được gửi đến dịch vụ tách stem bên ngoài.',
         'Mặc định đầu ra theo tệp của bạn, với stem MP3 hoặc AAC được mã hóa ở 320 kbps, và FLAC hoặc WAV chỉ cách một cú nhấp.',
         'Dung lượng ước tính cho từng định dạng được hiển thị trước khi bạn bắt đầu, nên một tệp WAV quá lớn là lựa chọn của bạn, không phải điều bất ngờ.',
       ],
-      privacyNote: 'Bài hát của bạn được lưu trong thư mục tác vụ và chuyển cho Demucs trên GPU của chính chúng tôi, mô hình này ghi stem giọng hát và stem phần đệm vào thư mục nháp; chỉ phần đệm được mã hóa thành tệp tải xuống của bạn, và thư mục nháp (kể cả stem giọng hát bị bỏ đi) bị xóa khi tác vụ kết thúc. Bản nhạc nền đã mã hóa được giữ cùng tác vụ. Tệp âm thanh tải lên cũng đi qua một bước phân tích tự động trên máy chủ của chúng tôi, bước này chép lời tệp bằng Whisper cho một lượt rà soát nội bộ được giữ cùng tác vụ. Không có nhà cung cấp AI bên thứ ba nào tham gia. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+      privacyNote: 'Bài hát của bạn được lưu trong thư mục tác vụ và chuyển cho Demucs trên GPU của chính chúng tôi, mô hình này ghi các stem vào thư mục nháp; Loại bỏ giọng hát chỉ mã hóa phần đệm thành tệp tải xuống của bạn, Tách thành stem mã hóa mọi stem vào một tệp ZIP, và thư mục nháp (kể cả mọi stem bạn không yêu cầu) bị xóa khi tác vụ kết thúc. Kết quả đã mã hóa được giữ cùng tác vụ. Tệp âm thanh tải lên cũng đi qua một bước phân tích tự động trên máy chủ của chúng tôi, bước này chép lời tệp bằng Whisper cho một lượt rà soát nội bộ được giữ cùng tác vụ. Không có nhà cung cấp AI bên thứ ba nào tham gia. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       faq: [
         {
           question: 'Mọi dấu vết của ca sĩ có biến mất hết không?',
@@ -8160,7 +8167,11 @@ const viToolPages = {
         },
         {
           question: 'Tôi có thể lấy riêng giọng hát thay vì phần nhạc nền không?',
-          answer: 'Có, hãy chọn Tách giọng hát trong menu thao tác của bộ chuyển đổi âm thanh; thao tác này giữ stem vocals.wav từ cùng lượt chạy Demucs hai stem và bỏ phần đệm.',
+          answer: 'Có: hãy chọn Tách giọng hát ở đầu biểu mẫu. Chế độ này giữ stem vocals.wav từ cùng lượt chạy Demucs hai stem và bỏ phần đệm. Để giữ cả hai nửa từ một lượt chạy, hãy chọn Tách thành stem với 2.',
+        },
+        {
+          question: 'Tôi có thể nhận trống, bass và các nhạc cụ khác thành tệp riêng không?',
+          answer: 'Có: hãy chọn Tách thành stem rồi chọn 4. Bạn nhận được giọng hát, trống, bass và khác trong một tệp ZIP, và có thể nghe từng stem trong kết quả trước khi tải xuống. Đây là các ước tính được tách từ bản phối, không phải các track gốc từ phòng thu, nên giữa chúng có chút lẫn tiếng là bình thường. Khi biểu mẫu có 6, guitar và piano cũng được tách khỏi khác; guitar dùng được, piano là stem yếu nhất.',
         },
         {
           question: 'Tôi có thể tải lên video ca nhạc thay vì tệp âm thanh không?',
@@ -8168,7 +8179,7 @@ const viToolPages = {
         },
         {
           question: 'Mỗi ngày tôi có thể tách miễn phí bao nhiêu bài hát?',
-          answer: 'Mỗi bài hát là một tác vụ AI: mặc định 3 mỗi ngày khi không có tài khoản, 10 với tài khoản miễn phí, 100 với Premium và 200 với Pro. Hạn mức tác vụ AI được tính riêng, nên việc tách bài hát không ảnh hưởng đến hạn mức tác vụ thường của bạn. Bài hát bị giới hạn 5 phút với khách và 20 phút với tài khoản miễn phí, 2 giờ với các gói trả phí; /pricing có bảng hiện hành.',
+          answer: 'Mỗi bài hát là một tác vụ AI, và một lần tách cũng chỉ là một tác vụ, dù trả về hai stem hay sáu. Hạn mức tác vụ AI được tính riêng, nên việc tách bài hát không ảnh hưởng đến hạn mức tác vụ thường của bạn. Số tác vụ mỗi ngày và độ dài tối đa của bài hát bạn có thể tải lên tùy theo gói của bạn: biểu mẫu hiển thị trực tiếp cả hai, và /pricing có bảng hiện hành.',
         },
         {
           question: 'Tạo bản karaoke theo cách này có hợp pháp không?',
@@ -8177,7 +8188,7 @@ const viToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'Loại bỏ giọng hát dùng hạn mức tác vụ AI; hạn mức này và giới hạn độ dài tùy theo gói của bạn và được hiển thị trực tiếp trong biểu mẫu.',
+          'Loại bỏ giọng hát, tách giọng hát và tách thành stem đều dùng hạn mức tác vụ AI, và một lần tách được tính là một tác vụ dù có bao nhiêu stem; hạn mức này và giới hạn độ dài tùy theo gói của bạn và được hiển thị trực tiếp trong biểu mẫu.',
         ],
       },
       related: [
@@ -8209,7 +8220,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Loại bỏ giọng hát khỏi bài hát',
-        description: 'Tải bài hát lên. Loại bỏ giọng hát đã được chọn sẵn, và bản nhạc nền trả về cùng định dạng với tệp của bạn (MP3 vẫn là MP3); chọn FLAC hoặc WAV trong Định dạng đầu ra để có tệp không mất dữ liệu. Nhấn chuyển đổi.',
+        description: 'Tải bài hát lên và chọn phần giữ lại: Loại bỏ giọng hát (nhạc nền), Tách giọng hát (tiếng hát) hoặc Tách thành stem (mọi phần trong một ZIP). Kết quả trả về cùng định dạng với tệp của bạn (MP3 vẫn là MP3); chọn FLAC hoặc WAV trong Định dạng đầu ra để có tệp không mất dữ liệu. Nhấn chuyển đổi.',
       },
     },
 

@@ -55,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>Eliminar ruido de fondo</strong>: reducción de ruido con DeepFilterNet sin la cadena de pulido.",
       "tooltipIsolateVocals": "<strong>Aislar voces</strong>: pista vocal con Demucs htdemucs (por defecto, en el mismo formato que tu archivo).",
       "tooltipRemoveVocals": "<strong>Eliminar voces / Karaoke</strong>: pista instrumental con Demucs.",
+      "tooltipSplitStems": "<strong>Separar en pistas</strong>: una sola pasada de Demucs devuelve todas las pistas en un ZIP: 2 (voz, instrumental) o 4 (voz, batería, bajo, otros).",
       "intro": "Las herramientas de audio con IA se ejecutan como tareas de GPU y pueden tardar más que una conversión básica.",
       "operationLabel": "Operación",
       "operations": {
@@ -62,7 +63,8 @@
         "clean_voice": "Limpiar voz",
         "remove_background_noise": "Eliminar ruido de fondo",
         "isolate_vocals": "Aislar voces",
-        "remove_vocals": "Eliminar voces / Karaoke"
+        "remove_vocals": "Eliminar voces / Karaoke",
+        "split_stems": "Separar en pistas"
       },
       "aiActiveNote": "La tasa de bits, el ecualizador y otras opciones de audio estándar se omiten cuando se selecciona una operación de IA.",
       "presetLocked": "Preestablecido para esta herramienta"
@@ -79,7 +81,41 @@
       "withEstimate": "{{label}} · unos {{size}}",
       "help": "Los tamaños son estimaciones. Un MP3 sigue siendo MP3; un archivo sin pérdida (WAV, FLAC, AIFF) vuelve como FLAC.",
       "helpNoEstimate": "Un MP3 sigue siendo MP3; un archivo sin pérdida (WAV, FLAC, AIFF) vuelve como FLAC. Elige FLAC o WAV para conservar la calidad sin pérdida.",
-      "wavHint": "El WAV pesará unos {{size}}. Es una descarga muy grande; FLAC es sin pérdida y pesa aproximadamente la mitad."
+      "wavHint": "El WAV pesará unos {{size}}. Es una descarga muy grande; FLAC es sin pérdida y pesa aproximadamente la mitad.",
+      "helpStems": "Todas las pistas del ZIP usan este formato."
+    },
+    "vocalModes": {
+      "label": "Qué conservar",
+      "modes": {
+        "remove": {
+          "label": "Quitar voz",
+          "description": "Conserva la música sin el cantante, para karaoke y pistas de acompañamiento."
+        },
+        "isolate": {
+          "label": "Aislar voz",
+          "description": "Conserva solo el canto, sin la banda."
+        },
+        "split": {
+          "label": "Separar en pistas",
+          "description": "Cada parte de la canción en su propio archivo, en un ZIP."
+        }
+      },
+      "countLabel": "Número de pistas",
+      "countOption": "{{count}}",
+      "holds": "{{count}} archivos: {{stems}}.",
+      "stemNames": {
+        "vocals": "voz",
+        "instrumental": "instrumental",
+        "drums": "batería",
+        "bass": "bajo",
+        "guitar": "guitarra",
+        "piano": "piano",
+        "other": "otros"
+      },
+      "twoNote": "Voz es el canto; instrumental es todo lo demás, el mismo archivo que da Quitar voz.",
+      "estimateNote": "La batería, el bajo y las demás pistas son la estimación del modelo para cada parte, no las pistas originales del estudio: espera algo de sangrado entre ellas. Otros es lo que queda: teclados, sintetizadores, cuerdas y efectos.",
+      "sixNote": "Seis pistas añaden guitarra y piano. La guitarra es aprovechable; el piano es la pista más débil, con más sangrado y artefactos.",
+      "oneJob": "Un trabajo de IA, sea cual sea el número de pistas."
     }
   },
   "videoForm": {

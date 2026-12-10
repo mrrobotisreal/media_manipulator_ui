@@ -411,7 +411,19 @@
       "next": "Suivant",
       "tooLarge": "Trop volumineux pour un aperçu dans le navigateur.",
       "unreadable": "Cette archive n'a pas pu être lue dans le navigateur.",
-      "noSingleEntry": "Les fichiers individuels ne peuvent pas être téléchargés depuis le serveur : téléchargez l'archive entière."
+      "noSingleEntry": "Les fichiers individuels ne peuvent pas être téléchargés depuis le serveur : téléchargez l'archive entière.",
+      "stemsSummary_one": "{{count}} stem",
+      "stemsSummary_other": "{{count}} stems",
+      "stemNames": {
+        "vocals": "Voix",
+        "instrumental": "Instrumental",
+        "drums": "Batterie",
+        "bass": "Basse",
+        "guitar": "Guitare",
+        "piano": "Piano",
+        "other": "Autres"
+      },
+      "stemsNote": "Chaque stem s’écoute ici avant le téléchargement. Télécharger enregistre le ZIP entier ; le bouton d’une ligne enregistre ce stem seul."
     },
     "pdf": {
       "title": "Aperçu du PDF",

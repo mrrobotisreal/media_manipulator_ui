@@ -8064,13 +8064,14 @@ const frToolPages = {
       metaDescription: 'Supprimez la voix d’une chanson avec l’IA et téléchargez l’instrumental dans le même format que votre fichier, ou en FLAC ou WAV. Pistes de karaoké et d’entraînement, sur notre propre GPU. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       ogTitle: 'Supprimer la voix d’une chanson pour le karaoké',
       ogDescription: 'Retirez le chant d’une chanson avec l’IA et téléchargez l’instrumental en MP3, FLAC ou WAV.',
-      intro: 'Les soirées karaoké, l’entraînement au chant et les enregistrements de reprises ont tous besoin du groupe sans le chanteur. Cette page fait passer la chanson dans Demucs (le modèle htdemucs) sur notre GPU en mode deux pistes, qui sépare le mixage en « voix » et « tout le reste », et renvoie la piste tout-le-reste. L’instrumental revient par défaut dans le même format que votre fichier : un MP3 à 320 kbit/s reste un MP3 à 320 kbit/s au lieu de gonfler en WAV ; FLAC et WAV sont là quand vous voulez un fichier sans perte pour le montage.',
+      intro: 'Les soirées karaoké, l’entraînement au chant et les enregistrements de reprises ont tous besoin du groupe sans le chanteur. Cette page fait passer la chanson dans Demucs (le modèle htdemucs) sur notre GPU en mode deux pistes, qui sépare le mixage en « voix » et « tout le reste », et renvoie la piste tout-le-reste. L’instrumental revient par défaut dans le même format que votre fichier : un MP3 à 320 kbit/s reste un MP3 à 320 kbit/s au lieu de gonfler en WAV ; FLAC et WAV sont là quand vous voulez un fichier sans perte pour le montage. Choisissez plutôt Séparer en stems pour obtenir chaque partie de la chanson en un seul passage, dans un seul ZIP : deux stems (voix et instrumental), quatre (voix, batterie, basse et autres) ou six avec guitare et piano lorsque le formulaire les propose.',
       whatItDoes: [
         'Exécute Demucs htdemucs avec --two-stems=vocals, si bien que le modèle n’estime que deux parties : la voix principale et l’accompagnement.',
         'Conserve la piste no_vocals et écarte la piste vocale ; le résultat est un seul fichier stéréo dont le chant a été retiré.',
         'Résout « Identique à l’entrée » en un format concret à l’import : MP3 reste MP3, AAC/M4A reste AAC/M4A, OGG et Opus restent tels quels, et les entrées WAV, FLAC, AIFF ou ALAC reviennent en FLAC.',
         'Écrit les pistes MP3 et AAC à 320 kbit/s plutôt qu’aux 192 kbit/s utilisés par les autres outils audio, pour que l’encodage n’ajoute pas de perte audible par-dessus la séparation.',
         'Affiche une estimation de la taille de sortie pour chaque format avant de commencer, à partir de la durée de votre fichier.',
+        'En mode Séparer en stems, lance un seul passage de Demucs pour le nombre choisi et renvoie chaque stem dans un ZIP nommé d’après votre chanson, chacun selon la même règle de format ; le résultat liste les stems avec un lecteur pour chacun.',
       ],
       flowSteps: [
         {
@@ -8078,16 +8079,16 @@ const frToolPages = {
           description: 'Un morceau dont vous détenez les droits ou une licence d’utilisation, en MP3, WAV, FLAC, M4A, AAC, OGG ou Opus.',
         },
         {
-          title: 'Supprimer les voix est préréglé',
-          description: 'L’opération est fixée ; « Format de sortie » est par défaut sur Identique à l’entrée, avec MP3, FLAC et WAV en alternative.',
+          title: 'Choisissez ce que vous gardez',
+          description: 'Supprimer les voix est sélectionné ; passez à Isoler les voix ou Séparer en stems et choisissez le nombre de stems. « Format de sortie » vaut par défaut Identique à l’entrée, avec MP3, FLAC et WAV comme alternatives.',
         },
         {
           title: 'Demucs sépare le mixage',
-          description: 'Le modèle parcourt la chanson par segments de 7 secondes sur notre GPU et écrit vocals.wav et no_vocals.wav.',
+          description: 'Le modèle parcourt la chanson par segments de 7 secondes sur notre GPU et écrit vocals.wav et no_vocals.wav, ou un fichier par stem lors d’une séparation.',
         },
         {
           title: 'Encodez et téléchargez',
-          description: 'La piste no_vocals est encodée dans le format résolu et proposée au téléchargement.',
+          description: 'Le stem demandé est encodé dans le format retenu et proposé au téléchargement ; une séparation encode chaque stem et les regroupe dans un ZIP.',
         },
       ],
       advancedDetails: [
@@ -8097,6 +8098,8 @@ const frToolPages = {
         'La règle vient d’une tâche réelle : un MP3 de 87 minutes et 68 Mo est un jour revenu en WAV de 880 Mo. Le PCM n’ajoute aucune fidélité qu’une source avec perte n’a jamais eue, le défaut ne gonfle donc plus jamais un audio avec perte en WAV ; choisir WAV explicitement reste respecté.',
         'La séparation n’est jamais parfaite. Les queues de réverbération sur la voix, les harmonies d’accompagnement et tout ce que le modèle perçoit comme « proche de la voix » (certains leads de synthé, des sifflements) peuvent fuir dans l’instrumental, et les mixages denses se séparent moins bien que les productions modernes et bien aérées.',
         'Le formulaire avertit quand un choix WAV dépasserait 500 Mo, puisque le WAV stéréo 44,1 kHz 16 bits pèse 176 400 octets par seconde, soit environ 10,6 Mo par minute.',
+        'Séparer en stems avec 2 est le même passage à deux stems en gardant les deux moitiés ; 4 lance htdemucs sans --two-stems et garde voix, batterie, basse et autres ; 6 lance le modèle à six sources htdemucs_6s, qui ajoute guitare et piano. Quel que soit le nombre, c’est un passage et une tâche IA.',
+        'La batterie, la basse et les autres stems sont l’estimation de chaque partie par le modèle à partir du mixage final, pas le multipiste sur lequel la chanson a été enregistrée : attendez-vous donc à un peu de repisse, un charleston dans autres, un synthé grave dans la basse. Autres contient tout ce qui reste, comme les claviers, les cordes et les effets. En six stems, la guitare est exploitable et le piano est le stem le plus faible, avec le plus de repisse et d’artefacts ; les créateurs du modèle qualifient eux-mêmes le modèle à six sources d’expérimental.',
       ],
       whyItMatters: [
         'Les versions instrumentales officielles n’existent pas pour la plupart des chansons, et les pistes d’accompagnement sous licence sont souvent réenregistrées plutôt que l’arrangement original.',
@@ -8120,6 +8123,10 @@ const frToolPages = {
           title: 'Musique de fond pour vidéo',
           description: 'Tirez un fond sans voix d’une musique que vous êtes autorisé à utiliser pour un projet Darkroom.',
         },
+        {
+          title: 'Jouer avec une partie coupée',
+          description: 'Séparez la chanson en quatre stems et retirez la batterie ou la basse dans votre éditeur audio pour jouer cette partie vous-même.',
+        },
       ],
       workedExamples: [
         {
@@ -8131,13 +8138,13 @@ const frToolPages = {
           body: 'Un WAV stéréo 44,1 kHz 16 bits pèse 176 400 octets par seconde, donc 290 secondes font environ 51 Mo, toujours dans le plafond visiteur de 5 minutes. Comme l’entrée est sans perte, Identique à l’entrée se résout en FLAC : le formulaire estime le FLAC à environ 55 pour cent de la taille PCM, soit environ 28 Mo, le chiffre réel dépendant de la musique. Choisir WAV à la place renvoie la piste en PCM 16 bits d’environ 51 Mo, la même taille que l’entrée ; choisir MP3 donne environ 11,6 Mo à 320 kbit/s. Les trois proviennent de la même piste no_vocals, seul l’encodeur diffère.',
         },
       ],
-      whenNotToUse: 'N’exécutez pas cet outil sur de la musique dont vous ne détenez ni les droits ni une licence ; vous êtes responsable de l’usage fait du résultat. C’est aussi le mauvais outil si vous voulez le chanteur plutôt que le groupe (c’est l’opération isoler les voix du même formulaire), si vous avez besoin d’une séparation en quatre parties avec batterie, basse et autres instruments (cette page ne produit que la voix et l’accompagnement), ou si l’enregistrement est de la parole plutôt que du chant, ce que les pages Nettoyer la voix et bruit de fond traitent mieux. Les très vieux enregistrements mono et les captations live pirates où la voix repisse dans chaque micro se séparent mal : attendez-vous à des fantômes audibles.',
+      whenNotToUse: 'N’exécutez pas cet outil sur de la musique dont vous ne détenez ni les droits ni une licence ; vous êtes responsable de l’usage fait du résultat. C’est le mauvais outil si l’enregistrement est de la parole plutôt que du chant, ce que les pages Nettoyer la voix et bruit de fond traitent mieux, et si vous avez besoin du multipiste d’origine : les stems séparés sont des estimations tirées du mixage final, jamais les pistes sur lesquelles la chanson a été enregistrée. Les très vieux enregistrements mono et les captations live pirates où la voix repisse dans chaque micro se séparent mal : attendez-vous à des fantômes audibles.',
       whyMediaManipulator: [
         'La séparation s’exécute sur un GPU que nous exploitons avec le modèle Demucs htdemucs ; votre musique n’est pas envoyée à un service extérieur de séparation de pistes.',
         'La sortie suit votre fichier par défaut, avec la piste MP3 ou AAC encodée à 320 kbit/s, et FLAC ou WAV à un clic.',
         'L’estimation de taille de chaque format est affichée avant de commencer, pour qu’un WAV surdimensionné soit un choix, pas une surprise.',
       ],
-      privacyNote: 'Votre chanson est stockée dans son dossier de tâche et transmise à Demucs sur notre propre GPU, qui écrit les pistes voix et accompagnement dans un répertoire de travail ; seul l’accompagnement est encodé dans votre téléchargement, et le répertoire de travail (y compris la piste vocale écartée) est supprimé à la fin de la tâche. L’instrumental encodé est conservé avec la tâche. Les imports audio passent aussi par une étape d’analyse automatisée sur notre serveur qui transcrit le fichier avec Whisper pour une revue interne conservée avec la tâche. Aucun fournisseur d’IA tiers n’intervient. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
+      privacyNote: 'Votre chanson est stockée dans son dossier de tâche et transmise à Demucs sur notre propre GPU, qui écrit ses stems dans un répertoire de travail ; Supprimer les voix n’encode que l’accompagnement dans votre téléchargement, Séparer en stems encode chaque stem dans un seul ZIP, et le répertoire de travail (y compris tout stem que vous n’avez pas demandé) est supprimé à la fin de la tâche. Le résultat encodé est conservé avec la tâche. Les imports audio passent aussi par une étape d’analyse automatisée sur notre serveur qui transcrit le fichier avec Whisper pour une revue interne conservée avec la tâche. Aucun fournisseur d’IA tiers n’intervient. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       faq: [
         {
           question: 'Toute trace du chanteur aura-t-elle disparu ?',
@@ -8153,7 +8160,11 @@ const frToolPages = {
         },
         {
           question: 'Puis-je obtenir la voix seule plutôt que l’accompagnement ?',
-          answer: 'Oui, choisissez Isoler les voix dans le menu des opérations du convertisseur audio ; il conserve la piste vocals.wav de la même exécution Demucs en deux pistes et écarte l’accompagnement.',
+          answer: 'Oui : choisissez Isoler les voix en haut du formulaire. Ce mode garde la piste vocals.wav du même passage Demucs à deux stems et écarte l’accompagnement. Pour garder les deux moitiés d’un seul passage, choisissez Séparer en stems avec 2.',
+        },
+        {
+          question: 'Puis-je obtenir la batterie, la basse et les autres instruments dans des fichiers séparés ?',
+          answer: 'Oui : choisissez Séparer en stems puis 4. Vous obtenez voix, batterie, basse et autres dans un ZIP, et chaque stem s’écoute dans le résultat avant le téléchargement. Ce sont des estimations séparées du mixage, pas les pistes d’origine du studio, donc un peu de repisse entre elles est normal. Lorsque le formulaire propose 6, la guitare et le piano sortent aussi de autres ; la guitare est exploitable, le piano est le stem le plus faible.',
         },
         {
           question: 'Puis-je importer un clip vidéo plutôt qu’un fichier audio ?',
@@ -8161,7 +8172,7 @@ const frToolPages = {
         },
         {
           question: 'Combien de chansons par jour puis-je séparer gratuitement ?',
-          answer: 'Chaque chanson est une tâche IA : par défaut 3 par jour sans compte, 10 avec un compte gratuit, 100 avec Premium et 200 avec Pro. Le quota IA est compté à part : séparer des chansons laisse donc votre quota standard intact. Les chansons sont plafonnées à 5 minutes pour les visiteurs et 20 minutes pour les comptes gratuits, avec 2 heures sur les offres payantes ; /pricing contient le tableau actuel.',
+          answer: 'Chaque chanson est une tâche IA, et une séparation aussi, qu’elle renvoie deux stems ou six. Le quota IA est compté à part : séparer des chansons laisse donc votre quota standard intact. Le nombre de tâches par jour et la durée maximale d’une chanson importée dépendent de votre offre : le formulaire affiche les deux en direct, et /pricing contient le tableau actuel.',
         },
         {
           question: 'Est-il légal de créer une piste karaoké de cette façon ?',
@@ -8170,7 +8181,7 @@ const frToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'La suppression des voix utilise le quota IA ; celui-ci et les limites de durée dépendent de votre offre et sont affichés en direct dans le formulaire.',
+          'La suppression des voix, l’isolation des voix et la séparation en stems utilisent le quota IA, une séparation comptant pour une seule tâche quel que soit le nombre de stems ; le quota et les limites de durée dépendent de votre offre et sont affichés en direct dans le formulaire.',
         ],
       },
       related: [
@@ -8202,7 +8213,7 @@ const frToolPages = {
       ],
       embed: {
         title: 'Supprimer la voix d’une chanson',
-        description: 'Importez une chanson. Supprimer les voix est déjà sélectionné, et l’instrumental revient dans le même format que votre fichier (un MP3 reste un MP3) ; choisissez FLAC ou WAV sous Format de sortie pour du sans perte. Appuyez sur convertir.',
+        description: 'Importez une chanson et choisissez ce que vous gardez : Supprimer les voix (l’instrumental), Isoler les voix (le chant) ou Séparer en stems (chaque partie dans un ZIP). Les résultats reviennent dans le même format que votre fichier (un MP3 reste un MP3) ; choisissez FLAC ou WAV sous Format de sortie pour du sans perte. Appuyez sur convertir.',
       },
     },
 

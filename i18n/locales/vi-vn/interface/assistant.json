@@ -318,6 +318,8 @@
         "trimStart": "Cắt đầu",
         "trimEnd": "Cắt cuối",
         "stemFormat": "Định dạng đầu ra",
+        "vocalMode": "Chế độ",
+        "stems": "Stem",
         "upscaleScale": "Hệ số phóng to",
         "faceMode": "Hiệu ứng khuôn mặt",
         "backgroundFill": "Nền JPG",
@@ -430,7 +432,10 @@
         "vintage": "Cổ điển xưa",
         "vocal": "Giọng hát",
         "white": "Trắng",
-        "black": "Đen"
+        "black": "Đen",
+        "remove": "Loại bỏ giọng hát",
+        "isolate": "Tách giọng hát",
+        "split": "Tách thành stem"
       }
     }
   }

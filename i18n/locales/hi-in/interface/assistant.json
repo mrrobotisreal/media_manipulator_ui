@@ -322,6 +322,8 @@
         "trimStart": "ट्रिम शुरुआत",
         "trimEnd": "ट्रिम अंत",
         "stemFormat": "आउटपुट फ़ॉर्मैट",
+        "vocalMode": "मोड",
+        "stems": "स्टेम",
         "upscaleScale": "अपस्केल गुणक",
         "faceMode": "चेहरे पर इफ़ेक्ट",
         "backgroundFill": "JPG बैकग्राउंड",
@@ -434,7 +436,10 @@
         "vintage": "विंटेज",
         "vocal": "वोकल",
         "white": "सफ़ेद",
-        "black": "काला"
+        "black": "काला",
+        "remove": "वोकल हटाएँ",
+        "isolate": "वोकल अलग करें",
+        "split": "स्टेम में बाँटें"
       }
     }
   }
