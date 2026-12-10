@@ -75,7 +75,7 @@ describe('MM153: the reviews marquee slot', () => {
     const popular = withSlot.indexOf('Popular tools') >= 0 ? withSlot.indexOf('Popular tools') : withSlot.indexOf('href="/tools/');
     expect(how).toBeGreaterThan(-1);
     expect(slot).toBeGreaterThan(how);
-    expect(withSlot.lastIndexOf('<ul class="grid gap-2 sm:grid-cols-2">')).toBeGreaterThan(slot);
+    expect(withSlot.lastIndexOf('<ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">')).toBeGreaterThan(slot);
     expect(popular).toBeGreaterThan(-1);
     const without = renderToStaticMarkup(<HomeContent locale="en-US" />);
     expect(without).not.toContain('lg:order-1 lg:col-span-2');
@@ -107,5 +107,21 @@ describe('MM181: the home cards say what the editors are', () => {
     expect(screen.getByRole('link').getAttribute('href')).toBe('/tools/content-studio');
     expect(screen.getByRole('link').getAttribute('data-track')).toBe('home.darkroom:open');
     cleanup();
+  });
+});
+
+describe('MM179: nothing on the home page is wider than a 320px phone', () => {
+  // An implicit grid track is `auto` and grows to its widest unbreakable content (a long
+  // translated word, a nowrap name); `grid-cols-1` is minmax(0, 1fr) and never does.
+  it('the content grid and the popular-tools list use a minmax(0, 1fr) column below their breakpoints', () => {
+    const doc = new DOMParser().parseFromString(renderToStaticMarkup(<HomeContent locale="vi-VN" />), 'text/html');
+    const cls = (el: Element | null) => (el?.getAttribute('class') ?? '').split(/\s+/);
+    expect(cls(doc.querySelector('[data-testid="home-content"]'))).toContain('grid-cols-1');
+    expect(cls(doc.querySelector('[data-section="home-popular-tools"] ul'))).toContain('grid-cols-1');
+  });
+
+  it('the converter grid in the hero does the same', () => {
+    const src = readFileSync(join(__dirname, '..', '..', 'views', 'file-converter-app.tsx'), 'utf8');
+    expect(src).toMatch(/className="mx-auto grid w-full max-w-\[1600px\] grid-cols-1 [^"]*" data-section="home-converter"/);
   });
 });
