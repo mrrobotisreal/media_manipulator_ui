@@ -358,7 +358,10 @@
         "textSize": "टेक्स्ट का आकार",
         "textColor": "टेक्स्ट का रंग",
         "textGravity": "टेक्स्ट की जगह",
-        "depth": "गहराई"
+        "depth": "गहराई",
+        "speakers": "बोलने वालों को लेबल करें",
+        "speakerCount": "बोलने वालों की संख्या",
+        "wordTimings": "शब्दों की टाइमिंग (JSON)"
       },
       "values": {
         "Center": "बीच में",
