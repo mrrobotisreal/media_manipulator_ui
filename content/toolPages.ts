@@ -285,7 +285,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Animates position, scale, rotation, opacity, volume, pan and effect parameters with keyframes and five easing curves; adds fifteen transitions and title clips built from text and shape layers.',
       'Mixes audio through a per-track fader, pan, three-band EQ and compressor with live meters, plus ducking and streaming, podcast and broadcast loudness presets on the master bus.',
       'Generates captions with Whisper on our GPU, lets you edit them in a captions lane, and exports them burned into the picture or as an SRT or VTT sidecar.',
-      'Exports H.264 or HEVC MP4 with AAC audio, or MP3 or WAV, at the canvas size or scaled to 720, 1080, 1440 or 2160 lines, and keeps an exports panel with progress and re-render.',
+      'Exports video as MP4, MOV, WebM or MKV and audio-only projects as MP3, WAV, Opus or FLAC, at the canvas size or scaled to 720, 1080, 1440 or 2160 lines; the export dialog shows which formats your plan includes, and an exports panel keeps progress and re-render.',
     ],
     flowSteps: [
       {
@@ -356,7 +356,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'What can I export?',
         answer:
-          'MP4 with H.264 or HEVC video and AAC audio, or MP3 or WAV for audio-only projects. Video can go out at the canvas size or scaled to 720, 1080, 1440 or 2160 lines, with captions burned in, as an SRT or VTT sidecar, or omitted, and with a streaming, podcast or broadcast loudness preset on the mix.',
+          'Video as MP4, MOV, WebM or MKV, with H.264, HEVC, VP9, AV1 or ProRes video depending on the container, and audio-only projects as MP3, WAV, Opus or FLAC. The export dialog lists every format and marks the ones your plan does not include. Video can go out at the canvas size or scaled to 720, 1080, 1440 or 2160 lines, with captions burned in, as an SRT or VTT sidecar, or omitted, and with a streaming, podcast or broadcast loudness preset on the mix.',
       },
       {
         question: 'Which quality preset should I pick?',
@@ -446,12 +446,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       supportedInputFormats: [
         'MP4', 'MOV', 'WebM', 'MKV', 'JPG', 'PNG', 'WebP', 'MP3', 'WAV', 'AAC',
       ],
-      supportedOutputFormats: ['MP4 (H.264 / AAC)'],
+      supportedOutputFormats: ['MP4', 'MOV', 'WebM', 'MKV', 'MP3', 'WAV', 'Opus', 'FLAC'],
       maxFileNotes: [
         `Source and exported files are processed on our servers. ${RETENTION_PROMISE}.`,
       ],
       processingNotes: [
-        'Preview composites in the browser; the final export is encoded on the server to H.264 or HEVC MP4, or to MP3 or WAV audio.',
+        'Preview composites in the browser; the final export is encoded on the server to MP4, MOV, WebM or MKV video, or to MP3, WAV, Opus or FLAC audio. The export dialog shows which of these your plan includes.',
       ],
     },
   },
@@ -728,7 +728,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Because the image is re-encoded, a JPG is written again at quality 85 and a PNG is written again losslessly. The strip is not a byte-for-byte copy with the metadata cut out.',
       'The before and after reports are the same MetadataDocument the inspector builds: group-keyed entries such as GPS:GPSLatitude or XMP-xmpMM:History, each classified by a catalogue of about 1,800 tags into 22 categories and four privacy classes (location, identity, device, history).',
       'The removed count excludes rows that change on every conversion (file name, size, modification date, MIME type, image size), so it reflects metadata that was actually dropped rather than bookkeeping.',
-      'Video and audio containers can be stripped too, from the video and audio converters: ffmpeg is run with -map_metadata -1 -map_chapters -1, and for MP4, MOV, M4A and M4V an exiftool -all= pass follows because ffmpeg leaves QuickTime keys and XMP behind.',
+      'This tool works on image files. The video and audio converters on this site have no metadata option.',
     ],
     whyItMatters: [
       'GPS tags resolve to a street address. A photo of a sofa for sale, posted from home, can tell a stranger where the sofa is.',

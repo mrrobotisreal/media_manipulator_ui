@@ -199,7 +199,7 @@ const deToolPages = {
         'Animiert Position, Skalierung, Drehung, Deckkraft, Lautstärke, Panorama und Effektparameter mit Keyframes und fünf Easing-Kurven; bietet fünfzehn Übergänge und Titelclips aus Text- und Formebenen.',
         'Mischt Audio über Fader pro Spur, Panorama, Dreiband-EQ und Kompressor mit Live-Pegelanzeigen, dazu Ducking sowie Lautheits-Presets für Streaming, Podcast und Broadcast auf dem Master-Bus.',
         'Erzeugt Untertitel mit Whisper auf unserer GPU, lässt Sie diese in einer Untertitelspur bearbeiten und exportiert sie ins Bild eingebrannt oder als SRT- oder VTT-Begleitdatei.',
-        'Exportiert H.264- oder HEVC-MP4 mit AAC-Audio oder MP3 bzw. WAV, in Zeichenflächengröße oder skaliert auf 720, 1080, 1440 oder 2160 Zeilen, und führt ein Export-Panel mit Fortschritt und erneutem Rendern.',
+        'Exportiert Video als MP4, MOV, WebM oder MKV und reine Audioprojekte als MP3, WAV, Opus oder FLAC, in Zeichenflächengröße oder skaliert auf 720, 1080, 1440 oder 2160 Zeilen; der Exportdialog zeigt, welche Formate Ihr Tarif enthält, und ein Export-Panel führt Fortschritt und erneutes Rendern.',
       ],
       flowSteps: [
         {
@@ -278,7 +278,7 @@ const deToolPages = {
         },
         {
           question: 'Was kann ich exportieren?',
-          answer: 'MP4 mit H.264- oder HEVC-Video und AAC-Audio, oder MP3 bzw. WAV für reine Audioprojekte. Video kann in Zeichenflächengröße oder skaliert auf 720, 1080, 1440 oder 2160 Zeilen ausgegeben werden, mit eingebrannten Untertiteln, als SRT- oder VTT-Begleitdatei oder ohne Untertitel, und mit einem Lautheits-Preset für Streaming, Podcast oder Broadcast auf dem Mix.',
+          answer: 'Video als MP4, MOV, WebM oder MKV, je nach Container mit H.264-, HEVC-, VP9-, AV1- oder ProRes-Video, und reine Audioprojekte als MP3, WAV, Opus oder FLAC. Der Exportdialog listet alle Formate auf und markiert die, die Ihr Tarif nicht enthält. Video kann in Zeichenflächengröße oder skaliert auf 720, 1080, 1440 oder 2160 Zeilen ausgegeben werden, mit eingebrannten Untertiteln, als SRT- oder VTT-Begleitdatei oder ohne Untertitel, und mit einem Lautheits-Preset für Streaming, Podcast oder Broadcast auf dem Mix.',
         },
         {
           question: 'Welches Qualitäts-Preset soll ich wählen?',
@@ -306,7 +306,7 @@ const deToolPages = {
           'Quell- und Exportdateien werden auf unseren Servern verarbeitet. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
         ],
         processingNotes: [
-          'Die Vorschau wird im Browser zusammengesetzt; der endgültige Export wird auf dem Server als H.264- oder HEVC-MP4 oder als MP3- oder WAV-Audio kodiert.',
+          'Die Vorschau wird im Browser zusammengesetzt; der endgültige Export wird auf dem Server als MP4-, MOV-, WebM- oder MKV-Video oder als MP3-, WAV-, Opus- oder FLAC-Audio kodiert. Der Exportdialog zeigt, welche davon Ihr Tarif enthält.',
         ],
       },
       related: [
@@ -387,7 +387,7 @@ const deToolPages = {
         'Da das Bild neu kodiert wird, wird ein JPG mit Qualität 85 neu geschrieben und ein PNG verlustfrei neu geschrieben. Das Entfernen ist keine Byte-für-Byte-Kopie mit herausgeschnittenen Metadaten.',
         'Die Berichte vor und nach dem Vorgang sind dasselbe MetadataDocument, das der Inspektor erstellt: nach Gruppe benannte Einträge wie GPS:GPSLatitude oder XMP-xmpMM:History, jeder durch einen Katalog von etwa 1.800 Tags in 22 Kategorien und vier Datenschutzklassen (Standort, Identität, Gerät, Verlauf) eingeordnet.',
         'Die Anzahl der entfernten Einträge lässt Zeilen aus, die sich bei jeder Konvertierung ändern (Dateiname, Größe, Änderungsdatum, MIME-Typ, Bildgröße), sodass sie tatsächlich entfernte Metadaten widerspiegelt und keine Buchhaltung.',
-        'Video- und Audiocontainer lassen sich ebenfalls bereinigen, über die Video- und Audiokonverter: ffmpeg wird mit -map_metadata -1 -map_chapters -1 ausgeführt, und bei MP4, MOV, M4A und M4V folgt ein Durchgang mit exiftool -all=, weil ffmpeg QuickTime-Schlüssel und XMP zurücklässt.',
+        'Dieses Tool verarbeitet Bilddateien. Die Video- und Audiokonverter dieser Website haben keine Metadaten-Option.',
       ],
       whyItMatters: [
         'GPS-Tags lassen sich zu einer Straßenadresse auflösen. Ein von zu Hause gepostetes Foto eines Sofas zum Verkauf kann einem Fremden sagen, wo das Sofa steht.',
