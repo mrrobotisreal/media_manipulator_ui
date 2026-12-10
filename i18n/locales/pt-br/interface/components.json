@@ -291,6 +291,12 @@
     "result": "Resultado",
     "runAnother": "Fazer outra",
     "size": "Tamanho",
+    "sizeSummary": {
+      "sizes": "De {{before}} para {{after}}",
+      "smaller": "De {{before}} para {{after}}, {{percent}} menor",
+      "larger": "De {{before}} para {{after}}, maior que o original",
+      "lowerQuality": "Experimente uma qualidade mais baixa para ter um arquivo menor."
+    },
     "keepsUntil": "Guardado até",
     "loading": "Carregando pré-visualização…",
     "loadFailed": "Não foi possível carregar o resultado.",

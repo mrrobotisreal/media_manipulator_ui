@@ -291,10 +291,16 @@
       "noRecharge": "הורדה חוזרת אף פעם לא מריצה את העבודה מחדש ולא גובה עליה."
     },
     "compare": "Compare",
-    "original": "Original",
-    "result": "Result",
+    "original": "מקור",
+    "result": "תוצאה",
     "runAnother": "Run another",
-    "size": "Size",
+    "size": "גודל",
+    "sizeSummary": {
+      "sizes": "מ־{{before}} ל־{{after}}",
+      "smaller": "מ־{{before}} ל־{{after}}, קטן ב־{{percent}}",
+      "larger": "מ־{{before}} ל־{{after}}, גדול מהמקור",
+      "lowerQuality": "נסו איכות נמוכה יותר כדי לקבל קובץ קטן יותר."
+    },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
     "loadFailed": "Could not load the result.",
