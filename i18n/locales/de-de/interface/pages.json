@@ -262,7 +262,7 @@
         "title": "KI-Bildwerkzeuge",
         "items": [
           "<strong>Gesichtsunschärfe / Verpixelung / Schwarzer Balken</strong> — automatische Gesichtserkennung mit drei Datenschutzstilen.",
-          "<strong>Hintergrund entfernen</strong> — erzeugt ein transparentes PNG mit BiRefNet-, ISNet- oder U2Net-Modellen.",
+          "<strong>Hintergrund entfernen</strong> — stellt das Motiv mit BiRefNet-, ISNet- oder U2Net-Modellen frei, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.",
           "<strong>KI-Hochskalierung</strong> — Real-ESRGAN 2x oder 4x mit foto- oder anime-optimierten Modellen.",
           "<strong>Text/personenbezogene Daten schwärzen</strong> — OCR-basierte Schwärzung mit schwarzem Balken, Weichzeichnung oder Verpixelung.",
           "<strong>Objekt entfernen</strong> — Rechtecke über unerwünschten Objekten aufziehen, LaMa-Inpainting (simple-lama-inpainting) rekonstruiert den Hintergrund."
