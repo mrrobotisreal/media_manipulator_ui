@@ -1,6 +1,6 @@
 import { describe as suite, expect, it } from 'vitest';
 import { TOOL_PAGES } from '@/content/toolPages';
-import { describe, extensionOf, kindOfFileName, kindOfOriginal, mimeForFileName, type ResultKind, type ResultMode } from './describe';
+import { describe, extensionOf, targetBytesOf, kindOfFileName, kindOfOriginal, mimeForFileName, type ResultKind, type ResultMode } from './describe';
 
 const job = (resultFileName?: string, extra: Record<string, unknown> = {}) => ({
   id: 'job-1',
@@ -260,5 +260,18 @@ suite('describe: summary (MM75)', () => {
     expect(d.kind).toBe('summary');
     expect(d.mime).toBe('text/markdown');
     expect(describe({ job: job('clip_summary.md'), mode: 'summarize' }).kind).toBe('summary');
+  });
+});
+
+suite('describe: target size (MM185)', () => {
+  it('a job asked to fit a size carries it to the result panel', () => {
+    expect(describe({ job: job('clip.mp4', { options: { targetSizeBytes: 20_000_000 } }), task: 'compress_video' }).targetBytes).toBe(20_000_000);
+    expect(describe({ job: job('clip.mp4'), task: 'compress_video' }).targetBytes).toBeUndefined();
+  });
+  it('only a positive number is a target', () => {
+    expect(targetBytesOf({ targetSizeBytes: 100_000 })).toBe(100_000);
+    expect(targetBytesOf({ targetSizeBytes: '100000' })).toBeUndefined();
+    expect(targetBytesOf({ targetSizeBytes: 0 })).toBeUndefined();
+    expect(targetBytesOf(undefined)).toBeUndefined();
   });
 });

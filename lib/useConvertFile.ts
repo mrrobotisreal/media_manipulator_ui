@@ -44,7 +44,7 @@ export class TargetTooSmallError extends Error {
 }
 
 /** Reads a refusal body; a `target_too_small` one becomes a TargetTooSmallError, else null. */
-async function targetRefusal(response: Response): Promise<TargetTooSmallError | null> {
+export async function targetRefusal(response: Response): Promise<TargetTooSmallError | null> {
   if (response.status !== 422) return null;
   try {
     const body = (await response.clone().json()) as { error?: unknown; reason?: unknown; minimumBytes?: unknown; targetBytes?: unknown };
