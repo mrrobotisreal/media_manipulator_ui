@@ -262,7 +262,7 @@
         "title": "AI图片工具",
         "items": [
           "<strong>人脸模糊/像素化/黑色遮挡</strong>——自动人脸检测，三种隐私样式。",
-          "<strong>移除背景</strong>——使用BiRefNet、ISNet或U2Net模型输出透明PNG。",
+          "<strong>移除背景</strong>——使用BiRefNet、ISNet或U2Net模型抠出主体，输出透明PNG或WebP，或白色、黑色背景的JPG。",
           "<strong>AI超分辨率</strong>——使用照片或动漫调优模型进行Real-ESRGAN 2倍或4倍放大。",
           "<strong>涂抹文本/个人信息</strong>——基于OCR的涂抹，支持黑色遮挡、模糊或像素化样式。",
           "<strong>移除物体</strong>——在不需要的物体上绘制矩形，由LaMa修复算法（simple-lama-inpainting）重建背景。"

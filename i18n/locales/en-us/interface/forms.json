@@ -96,7 +96,7 @@
       "title": "AI Image Tools",
       "tooltipIntro": "One AI operation runs per job, on our local GPU server. The standard ImageMagick pipeline is skipped for that job.",
       "tooltipFacePrivacy": "<strong>Face Privacy</strong> — detect and obscure faces (blur, pixelate, or black box).",
-      "tooltipRemoveBackground": "<strong>Remove Background</strong> — outputs a transparent PNG via rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Remove Background</strong> — cuts out the subject with rembg + BiRefNet/ISNet/U2Net, as a transparent PNG or WebP, or a JPG on white or black.",
       "tooltipAiUpscale": "<strong>AI Upscale</strong> — Real-ESRGAN ncnn Vulkan 2x or 4x.",
       "tooltipRedactText": "<strong>Redact Text / PII</strong> — OCR-based redaction.",
       "tooltipRemoveObject": "<strong>Remove Object</strong> — draw rectangles over unwanted objects; LaMa inpainting reconstructs the area behind them.",
@@ -149,7 +149,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Output is always PNG so transparency is preserved."
+        "formatNote": "PNG and WebP keep the background transparent. JPG has no transparency, so pick white or black for it under the format.",
+        "jpgWarning": "JPG has no transparency: the removed background becomes the colour you pick here.",
+        "fillLabel": "Background colour for JPG",
+        "fill": {
+          "white": "White",
+          "black": "Black"
+        }
       },
       "upscale": {
         "scaleLabel": "Scale",
@@ -191,6 +197,7 @@
         "ocrNote": "OCR redaction is best effort. Please review output before sharing."
       },
       "aiActiveNote": "Format, filters, and other standard image options are skipped when an AI operation is selected.",
+      "aiActiveNoteCutout": "Filters, tint, text overlay and the other standard image options are skipped for the background remover; only the format applies, with its quality for WebP and JPG.",
       "operationLocked": "Preset for this tool"
     },
     "textOverlay": {

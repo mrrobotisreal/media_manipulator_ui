@@ -262,7 +262,7 @@
         "title": "AI画像ツール",
         "items": [
           "<strong>顔のぼかし／モザイク／黒塗り</strong> — 3種類のプライバシースタイルを備えた自動顔検出。",
-          "<strong>背景を除去</strong> — BiRefNet、ISNet、U2Netモデルを使って透過PNGを出力。",
+          "<strong>背景を除去</strong> — BiRefNet、ISNet、U2Netモデルで被写体を切り抜き、透過のPNGかWebP、または白か黒の背景のJPGで出力。",
           "<strong>AIアップスケール</strong> — 写真向けまたはアニメ向けに調整されたモデルによるReal-ESRGANの2倍または4倍。",
           "<strong>テキスト／個人情報をマスキング</strong> — 黒塗り、ぼかし、モザイクのスタイルによるOCRベースのマスキング。",
           "<strong>オブジェクトを除去</strong> — 不要なオブジェクトの上に長方形を描くと、LaMaインペインティング（simple-lama-inpainting）が背景を再構成。"

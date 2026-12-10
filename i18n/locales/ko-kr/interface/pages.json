@@ -262,7 +262,7 @@
         "title": "AI 이미지 도구",
         "items": [
           "<strong>얼굴 흐림 / 픽셀화 / 검은 상자</strong> — 세 가지 보호 스타일을 제공하는 자동 얼굴 감지.",
-          "<strong>배경 제거</strong> — BiRefNet, ISNet 또는 U2Net 모델로 투명 PNG를 출력.",
+          "<strong>배경 제거</strong> — BiRefNet, ISNet 또는 U2Net 모델로 피사체를 잘라 내 투명 PNG나 WebP, 또는 흰색이나 검은색 배경의 JPG로 출력.",
           "<strong>AI 업스케일</strong> — 사진용 또는 애니메이션용 모델을 사용하는 Real-ESRGAN 2배 또는 4배.",
           "<strong>텍스트 / 개인정보 가리기</strong> — 검은 상자, 흐림 또는 픽셀화 스타일의 OCR 기반 가리기.",
           "<strong>개체 제거</strong> — 원하지 않는 개체 위에 사각형을 그리면 LaMa 인페인팅(simple-lama-inpainting)이 배경을 다시 채워요."

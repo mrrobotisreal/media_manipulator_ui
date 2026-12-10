@@ -320,6 +320,7 @@
         "stemFormat": "Định dạng đầu ra",
         "upscaleScale": "Hệ số phóng to",
         "faceMode": "Hiệu ứng khuôn mặt",
+        "backgroundFill": "Nền JPG",
         "textDetect": "Nội dung cần ẩn",
         "textRedaction": "Kiểu che",
         "startTime": "Bắt đầu",
@@ -424,7 +425,9 @@
         "treble_boost": "Tăng âm cao",
         "video": "Video",
         "vintage": "Cổ điển xưa",
-        "vocal": "Giọng hát"
+        "vocal": "Giọng hát",
+        "white": "Trắng",
+        "black": "Đen"
       }
     }
   }
