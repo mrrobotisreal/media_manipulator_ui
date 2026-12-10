@@ -120,6 +120,15 @@
     "deleteAccount": "删除账户",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "编辑器",
+    "descriptor": {
+      "studio": "视频编辑器",
+      "photo": "照片编辑器",
+      "vector": "SVG动画工具",
+      "assistant": "AI助手"
+    }
+  },
   "languageSelector": {
     "label": "语言",
     "current": "当前语言：{{language}}",
