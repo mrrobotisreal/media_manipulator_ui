@@ -1444,8 +1444,273 @@ const CLIDEO: AlternativePage = {
   },
 };
 
+// MM187: FreeConvert, compared with our converters and compressors. Facts read on 2026-12-09
+// (competitor-facts.md, "FreeConvert"). The difference is the meter: FreeConvert counts
+// conversion minutes, we count jobs, so the page is built around how each one runs out, then
+// the "better" list (FreeConvert wins on formats, batches, target size, imports and an API).
+// Only allowlisted tool pages are linked; the noindex converter hubs are not.
+const FREECONVERT: AlternativePage = {
+  slug: 'freeconvert',
+  competitor: 'FreeConvert',
+  reviewed: false,
+  written: READ,
+  toolSlug: 'compress-video',
+  metaTitle: 'FreeConvert Alternative Without Conversion Minutes',
+  metaDescription:
+    'FreeConvert meters free use in conversion minutes, 20 a day. Our converters and compressors count jobs instead. Where FreeConvert is better, and why.',
+  kicker: 'FreeConvert alternative',
+  h1: 'A FreeConvert alternative that counts files, not minutes',
+  lede: {
+    text: 'FreeConvert gives visitors twenty conversion minutes a day, with a cap of five minutes for any single file. A long video can use up the day in one go. Our compressors and converters count each file as one job, whatever its length, and you do not need an account for either.',
+    cite: ['pricing'],
+  },
+  cta: {
+    label: 'Open the video compressor',
+    note: {
+      live: '{anonymous.opsPerDay} files a day, no account',
+      fallback: 'A daily file allowance, no account',
+    },
+  },
+  closing: 'One file in, one smaller file out, one job counted.',
+  disclaimer:
+    'Media Manipulator is not affiliated with FreeConvert; its name is used only so the reader knows which service is being compared.',
+  readout: [
+    {
+      label: 'FreeConvert, free',
+      state: 'limited',
+      value: '20 min a day',
+      detail: { text: 'Conversion minutes measure time on its servers; one file may use at most five.', cite: ['pricing'] },
+    },
+    {
+      label: 'Our converters, as a guest',
+      state: 'open',
+      value: 'Per file',
+      detail: {
+        live: '{anonymous.opsPerDay} jobs a day, files up to {anonymous.maxFileBytes}.',
+        fallback: 'A daily number of jobs, each file counted once.',
+      },
+    },
+  ],
+  sections: [
+    {
+      id: 'meters',
+      heading: 'Two ways of counting free use',
+      paragraphs: [
+        {
+          text: "FreeConvert's meter is time. A conversion minute is the time a file spends being converted on its servers, so a photo or a document usually costs one, while a large video or a demanding codec costs more. Free use is twenty minutes a day for the website and its API together, with no account needed on the website, and FreeConvert refunds the minutes of a task that fails.",
+          cite: ['pricing'],
+        },
+        {
+          live: 'Our meter is the job. Compressing a two-hour lecture and converting a single photo each count once against the daily allowance, {anonymous.opsPerDay} for a guest and {free.opsPerDay} with a free account, and a job that fails gives its unit back. What a long video does run into is the length limit: {anonymous.maxVideoSeconds} for a guest and {free.maxVideoSeconds} with a free account.',
+          fallback:
+            'Our meter is the job. Compressing a two-hour lecture and converting a single photo each count once against the daily allowance, and a job that fails gives its unit back. What a long video does run into is the length limit, which a free account raises.',
+        },
+        'Neither model is simply better. Many small images favour FreeConvert, where each costs about a minute and paid plans convert a hundred at a time. A handful of big videos favours counting per job.',
+      ],
+    },
+    {
+      id: 'compare',
+      heading: 'FreeConvert free next to our tools for guests',
+      block: {
+        kind: 'comparison',
+        caption: "FreeConvert's free use and Media Manipulator's converters and compressors used without an account",
+        columns: { them: 'FreeConvert, free', us: 'Media Manipulator, guest' },
+        rows: [
+          {
+            label: 'Daily allowance',
+            them: { text: 'Twenty conversion minutes, shared by website and API', cite: ['pricing'] },
+            us: {
+              live: '{anonymous.opsPerDay} jobs, one per file',
+              fallback: 'A number of jobs, one per file',
+            },
+          },
+          {
+            label: 'Per file',
+            them: { text: 'Five conversion minutes at most, and 1 GB', cite: ['pricing', 'video-converter'] },
+            us: {
+              live: 'Up to {anonymous.maxFileBytes} and {anonymous.maxVideoSeconds} of video',
+              fallback: 'A file size and video length cap for guests',
+            },
+          },
+          {
+            label: 'Account',
+            them: { text: 'Not needed on the website; needed to use free minutes through the API', cite: ['pricing'] },
+            us: 'Not needed',
+          },
+          {
+            label: 'Getting files in',
+            them: { text: 'From the device, Dropbox, Google Drive, OneDrive or a URL', cite: ['video-converter'] },
+            us: 'From the device, one file per job',
+          },
+          {
+            label: 'Compression control',
+            them: { text: 'A target size as a percentage of the original, or a target quality, with codec choice', cite: ['video-compressor'] },
+            us: 'Three quality levels and an optional smaller height; no target size',
+          },
+          {
+            label: 'When files are deleted',
+            them: { text: 'Automatically, 8 hours after conversion', cite: ['video-converter', 'api'] },
+            us: {
+              live: 'Deleted after {anonymous.resultRetentionHours} for a guest; signed in, you set the time',
+              fallback: 'Deleted after a fixed window for a guest; signed in, you set the time',
+            },
+          },
+          {
+            label: 'First paid plan',
+            them: { text: 'Basic, $12.99 a month, or $10.83 a month paid yearly', cite: ['pricing'] },
+            us: {
+              live: 'Premium, {price.premium.monthly} a month',
+              fallback: 'Premium, at the monthly price on our pricing page',
+            },
+          },
+          {
+            label: 'Ads',
+            them: { text: 'Removed on paid plans', cite: ['pricing'] },
+            us: 'Shown to free visitors; removed on Premium',
+          },
+        ],
+      },
+    },
+    {
+      id: 'where-freeconvert-wins',
+      heading: 'Where FreeConvert is better',
+      paragraphs: ['FreeConvert is a bigger converter than ours, and on several jobs that settles it.'],
+      block: {
+        kind: 'terms',
+        items: [
+          {
+            term: 'Number of formats',
+            body: {
+              text: 'FreeConvert lists more than 500 image formats, camera RAW included, and its API handles more than 200. Our converters cover the formats people send most, not the long tail.',
+              cite: ['image-converter', 'api'],
+            },
+          },
+          {
+            term: 'Batches and merging',
+            body: {
+              text: 'Every paid FreeConvert plan converts a hundred files at a time and merges a hundred files. Each job here takes one file.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            term: 'A target file size',
+            body: {
+              text: "FreeConvert's compressor can aim for a size, as a percentage of the original. Ours offers quality levels instead, so hitting an upload limit exactly can take a second try.",
+              cite: ['video-compressor'],
+            },
+          },
+          {
+            term: 'Imports from the cloud',
+            body: {
+              text: 'FreeConvert pulls files from Dropbox, Google Drive, OneDrive or a link. Here a file must come from your device.',
+              cite: ['video-converter'],
+            },
+          },
+          {
+            term: 'A developer API',
+            body: {
+              text: 'FreeConvert sells a conversion API with chained jobs, webhooks and imports from cloud storage, and free minutes cover it too. We have no public API.',
+              cite: ['api', 'pricing'],
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: 'tools',
+      heading: 'Our converters and compressors',
+      paragraphs: ['Each of these is a single page that takes one file and returns one file:'],
+      block: {
+        kind: 'tools',
+        items: [
+          {
+            toolSlug: 'compress-video',
+            label: 'Shrink a video file',
+            body: 'Three levels from smallest file to high quality, an optional step down to 1080p, 720p or 480p, and H.264 or WebM output.',
+          },
+          {
+            toolSlug: 'compress-image',
+            label: 'Compress an image',
+            body: 'Smaller JPG, PNG and WebP files for a website or an email attachment.',
+          },
+          {
+            toolSlug: 'image-resizer',
+            label: 'Resize an image',
+            body: 'Exact pixel dimensions for JPG, PNG, WebP and GIF, keeping the aspect ratio when you want it kept.',
+          },
+          {
+            toolSlug: 'pdf-to-jpg',
+            label: 'Turn a PDF into JPGs',
+            body: 'One JPG per page, delivered in a zip when there are several.',
+          },
+          {
+            toolSlug: 'image-to-pdf',
+            label: 'Put images in a PDF',
+            body: 'A JPEG goes into the PDF untouched; other images are stored without loss.',
+          },
+          {
+            toolSlug: 'remove-exif-metadata',
+            label: 'Strip photo metadata',
+            body: 'Location, camera and time data removed before a photo goes anywhere public.',
+          },
+        ],
+      },
+    },
+  ],
+  faq: [
+    {
+      question: 'What is a conversion minute on FreeConvert?',
+      answer: {
+        text: 'FreeConvert counts the time your file spends converting on its servers. Photos and documents usually take about one minute; large files and advanced codecs take more. Free use is twenty minutes a day, at most five for one file.',
+        cite: ['pricing'],
+      },
+    },
+    {
+      question: 'Is one long video really just one job here?',
+      answer: {
+        live: 'Yes, as long as it fits the per-file limits: {anonymous.maxFileBytes} and {anonymous.maxVideoSeconds} as a guest, or {free.maxFileBytes} and {free.maxVideoSeconds} with a free account.',
+        fallback: 'Yes, as long as it fits the per-file size and length limits, which a free account raises.',
+      },
+    },
+    {
+      question: 'Can I compress a video to an exact size, like 25 MB?',
+      answer:
+        'Not here. The compressor works by quality level, so the result depends on the footage. If you need a fixed size, pick the smallest-file level and a lower height, then check the result.',
+    },
+    {
+      question: 'Can I convert many files at once?',
+      answer: {
+        text: 'Not here; each job takes one file. Paid FreeConvert plans run a hundred conversions at a time.',
+        cite: ['pricing'],
+      },
+    },
+    {
+      question: 'Do your converters add a watermark?',
+      answer: 'No. A converted or compressed file comes back without any mark, on every plan.',
+    },
+    {
+      question: 'Which is cheaper for a paid plan?',
+      answer: {
+        text: 'FreeConvert Basic is $12.99 a month, or $10.83 a month paid yearly, and stays metered in conversion minutes. Our Premium is priced per month too, with a daily job allowance instead of minutes; its price is in the table above, read live from our plan settings.',
+        cite: ['pricing'],
+      },
+    },
+  ],
+  sources: [
+    { id: 'pricing', publisher: 'FreeConvert', title: 'Pricing (monthly and yearly views, FAQ)', href: 'https://www.freeconvert.com/pricing', read: READ },
+    { id: 'video-converter', publisher: 'FreeConvert', title: 'Online Video Converter', href: 'https://www.freeconvert.com/video-converter', read: READ },
+    { id: 'video-compressor', publisher: 'FreeConvert', title: 'Video Compressor (advanced settings)', href: 'https://www.freeconvert.com/video-compressor', read: READ },
+    { id: 'image-converter', publisher: 'FreeConvert', title: 'Image Converter', href: 'https://www.freeconvert.com/image-converter', read: READ },
+    { id: 'api', publisher: 'FreeConvert', title: 'File Conversion API', href: 'https://www.freeconvert.com/api', read: READ },
+  ],
+  toolLink: {
+    label: 'Coming from FreeConvert?',
+    description: 'Jobs against conversion minutes, and the jobs where FreeConvert is the better pick.',
+  },
+};
+
 /** Every comparison page. One entry per address; no index page (ticket MM175 decision 2). */
-export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG, VEED, KAPWING, CLIDEO];
+export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG, VEED, KAPWING, CLIDEO, FREECONVERT];
 
 export const ALTERNATIVES_PREFIX = '/alternatives/';
 

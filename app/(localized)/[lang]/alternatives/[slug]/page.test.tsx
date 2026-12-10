@@ -254,3 +254,18 @@ describe('MM187: Clideo', () => {
     expect(html).toContain('Pro, $12 a month or $108 a year');
   });
 });
+
+describe('MM187: FreeConvert', () => {
+  it('compares jobs against conversion minutes, with live limits', async () => {
+    const html = await render('freeconvert');
+    // tiersFixture: guests 5 jobs, 200 MB, 5 minutes; free 30 jobs and 20 minutes.
+    expect(html).toContain('href="/tools/compress-video"');
+    expect(html).toContain('5 jobs, one per file');
+    expect(html).toContain('Up to 200 MB and 5 minutes of video');
+    expect(html).toContain('5 for a guest and 30 with a free account');
+    expect(html).toContain('Basic, $12.99 a month, or $10.83 a month paid yearly');
+    // Only allowlisted tool pages are linked, never the thin converter hubs.
+    expect(html).not.toContain('href="/tools/video-converter"');
+    expect(html).not.toContain('href="/tools/image-converter"');
+  });
+});
