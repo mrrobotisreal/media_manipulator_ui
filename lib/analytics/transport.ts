@@ -72,7 +72,26 @@ export interface BatchEnvelope {
    * stores the batch flagged is_self, so it stays out of every aggregate. Sent only when on.
    */
   self_excluded?: true;
+  /**
+   * MM205: a program is driving this browser (`navigator.webdriver === true`: WebDriver,
+   * Playwright, Puppeteer, Selenium). The server stores the batch flagged is_bot, so an
+   * automated site check that sends an ordinary browser user agent stays out of the
+   * visitor numbers. Sent only when true; a person's browser never sends it.
+   */
+  automated?: true;
   events: Record<string, unknown>[];
+}
+
+/**
+ * Whether a program is driving this browser. `navigator.webdriver` is the standard flag
+ * (WebDriver spec) that automation sets; it is false or absent for a person. Cannot throw.
+ */
+export function isAutomatedBrowser(): boolean {
+  try {
+    return typeof navigator !== 'undefined' && navigator.webdriver === true;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -149,6 +168,7 @@ export function buildEnvelope(
   };
   if (Object.keys(context).length > 0) envelope.context = context;
   if (isSelfExcluded()) envelope.self_excluded = true;
+  if (isAutomatedBrowser()) envelope.automated = true;
   return envelope;
 }
 
