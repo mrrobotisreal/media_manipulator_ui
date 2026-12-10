@@ -120,6 +120,15 @@
     "deleteAccount": "アカウントを削除",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "エディター",
+    "descriptor": {
+      "studio": "動画エディター",
+      "photo": "フォトエディター",
+      "vector": "SVGアニメーター",
+      "assistant": "AIコパイロット"
+    }
+  },
   "languageSelector": {
     "label": "言語",
     "current": "現在の言語：{{language}}",

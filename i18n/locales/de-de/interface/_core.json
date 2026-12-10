@@ -123,6 +123,15 @@
     "deleteAccount": "Konto löschen",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "Editoren",
+    "descriptor": {
+      "studio": "Videoeditor",
+      "photo": "Fotoeditor",
+      "vector": "SVG-Animator",
+      "assistant": "KI-Copilot"
+    }
+  },
   "languageSelector": {
     "label": "Sprache",
     "current": "Aktuelle Sprache: {{language}}",
