@@ -33,6 +33,8 @@ export interface ConnectorActivityEntry {
   after?: StudioProject;
 }
 
+export type ConnectorStopState = 'none' | 'stopping' | 'stopped';
+
 export interface ConnectorPlan {
   title: string;
   steps: string[];
@@ -46,22 +48,44 @@ interface ConnectorActivityState {
   plan: ConnectorPlan | null;
   /** Clip ids an edit just changed, for a brief highlight; cleared after HIGHLIGHT_MS. */
   highlighted: string[];
-  /** The user pressed Stop; the banner offers to let apps work here again. */
-  stopped: boolean;
+  /**
+   * Stop on the banner: 'stopping' from the press until the API has ended the link (the tab
+   * already refuses every command), then 'stopped' (the link is closed and never reconnects).
+   * Kept for the whole tab, across projects; only "Let AI apps work here again" lifts it.
+   */
+  stopState: ConnectorStopState;
   /** Answered calls this session (the connector_stopped calls_bucket). */
   calls: number;
+  /** The open link's id (Stop names it), or null while not linked. */
+  linkId: string | null;
+  /** Bumped to restart the link ("Link this tab instead", "Let AI apps work here again"). */
+  epoch: number;
   record: (e: Omit<ConnectorActivityEntry, 'id' | 'at'>, app: ConnectorApp | null) => void;
   setPlan: (plan: Omit<ConnectorPlan, 'at'>, app: ConnectorApp | null) => void;
   highlight: (clipIds: string[]) => void;
-  setStopped: (stopped: boolean) => void;
+  setStopState: (stopState: ConnectorStopState) => void;
+  setLinkId: (linkId: string | null) => void;
+  /** Lift Stop and link again. */
+  resume: () => void;
+  /** Link again without touching anything else ("Link this tab instead"). */
+  relink: () => void;
   dismissPlan: () => void;
+  /** Another project opened in this tab: forget what the app did (Stop stays). */
+  resetSession: () => void;
+  /** Everything, Stop included (tests). */
   reset: () => void;
 }
 
 let seq = 0;
 let highlightTimer: ReturnType<typeof setTimeout> | null = null;
 
-const empty = { app: null, entries: [], plan: null, highlighted: [], stopped: false, calls: 0 };
+const session = { app: null, entries: [], plan: null, highlighted: [], calls: 0 };
+const empty = { ...session, stopState: 'none' as ConnectorStopState, linkId: null, epoch: 0 };
+
+const clearHighlightTimer = () => {
+  if (highlightTimer) clearTimeout(highlightTimer);
+  highlightTimer = null;
+};
 
 export const useConnectorActivity = create<ConnectorActivityState>((set) => ({
   ...empty,
@@ -80,11 +104,17 @@ export const useConnectorActivity = create<ConnectorActivityState>((set) => ({
       set({ highlighted: [] });
     }, HIGHLIGHT_MS);
   },
-  setStopped: (stopped) => set({ stopped }),
+  setStopState: (stopState) => set({ stopState }),
+  setLinkId: (linkId) => set({ linkId }),
+  resume: () => set((s) => ({ stopState: 'none', epoch: s.epoch + 1 })),
+  relink: () => set((s) => ({ epoch: s.epoch + 1 })),
   dismissPlan: () => set({ plan: null }),
+  resetSession: () => {
+    clearHighlightTimer();
+    set({ ...session });
+  },
   reset: () => {
-    if (highlightTimer) clearTimeout(highlightTimer);
-    highlightTimer = null;
+    clearHighlightTimer();
     set({ ...empty });
   },
 }));
@@ -98,11 +128,17 @@ export function callsBucket(n: number): '0' | '1' | '2-5' | '6-20' | '21+' {
   return '21+';
 }
 
-/** The newest successful edit, if it is still the latest step in the editor's history. */
+/**
+ * The app's edit that produced the document open now, or null. "Undo its last change" undoes that
+ * step and nothing else: after any edit of the user's own the document is not one the app made,
+ * so the button turns off. Two app edits in a row undo one at a time, newest first, and a redo
+ * makes the step undoable again (snapshots are compared by identity, ADR ui/0001).
+ */
 export function undoableAppEdit(entries: readonly ConnectorActivityEntry[], current: StudioProject | null): ConnectorActivityEntry | null {
+  if (!current) return null;
   for (let i = entries.length - 1; i >= 0; i--) {
     const e = entries[i];
-    if (e.outcome === 'ok' && e.after) return current !== null && e.after === current ? e : null;
+    if (e.outcome === 'ok' && e.after === current) return e;
   }
   return null;
 }

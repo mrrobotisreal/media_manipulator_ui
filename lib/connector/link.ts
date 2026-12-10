@@ -154,7 +154,15 @@ export interface ConnectorCommandContext {
   store: ConnectorStore;
   /** The plan's per-word caption editor (Medi's `set_caption_words`). */
   captionWordEdit?: () => boolean;
+  /**
+   * MM209: the user pressed Stop. From that moment the tab answers every command with this
+   * refusal, before the API has even ended the link.
+   */
+  stopped?: () => boolean;
 }
+
+/** What a command gets once the user has pressed Stop (the model reads it). */
+export const STOPPED_REFUSAL = 'the user pressed Stop in Darkroom; AI app access to this tab has ended';
 
 /** The most characters a transcript answer carries (the API's digest cap applies on top). */
 export const TRANSCRIPT_MAX_CHARS = 20_000;
@@ -202,6 +210,7 @@ export function answerWithTouched(
 ): { result: ConnectorResult; touched: string[]; after?: StudioProject } | null {
   if (cmd.type !== 'read' && cmd.type !== 'edits' && cmd.type !== 'plan') return null;
   const base = { linkId: ctx.linkId, callId: cmd.callId };
+  if (ctx.stopped?.()) return { result: { ...base, applied: false, errors: [STOPPED_REFUSAL] }, touched: [] };
   const s = ctx.store.getState();
   if (!s.project || s.project.id !== ctx.projectId) {
     return { result: { ...base, applied: false, errors: ['the linked project is no longer open in this tab'] }, touched: [] };
@@ -227,6 +236,8 @@ export interface ConnectorLinkOptions {
   store: ConnectorStore;
   signal: AbortSignal;
   captionWordEdit?: () => boolean;
+  /** MM209: true once the user pressed Stop (every command is refused from then on). */
+  stopped?: () => boolean;
   onState?: (s: ConnectorLinkState) => void;
   /**
    * Called once per answered tool call with the tool's fixed name, its group, the app and how the
@@ -335,7 +346,7 @@ async function linkOnce(opts: ConnectorLinkOptions, emit: (s: ConnectorLinkState
         return;
       }
       if (!linkId || ended) return;
-      const ctx = { projectId, linkId, store: opts.store, captionWordEdit: opts.captionWordEdit };
+      const ctx = { projectId, linkId, store: opts.store, captionWordEdit: opts.captionWordEdit, stopped: opts.stopped };
       queue = queue.then(async () => {
         const answered = answerWithTouched(cmd, ctx);
         if (!answered) return;
