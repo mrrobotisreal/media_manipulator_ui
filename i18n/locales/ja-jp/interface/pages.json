@@ -2210,7 +2210,7 @@
     "pendingFrom": "{{date}}からPremium",
     "proBadge": "Motionに最適",
     "recommended": "おすすめ",
-    "motionNote": "SVGアニメーションエディターのMotionを展開中です。各プランに何が含まれるかわかるよう、利用枠を掲載しています。"
+    "motionNote": "SVGアニメーションエディターのMotionはベータ版で、どなたでもご利用いただけます。各プランの1日あたりのMotionエクスポート数は上の表に掲載しています。"
   },
   "account": {
     "title": "アカウント",
@@ -3024,6 +3024,7 @@
     "unmodified": "未改変で使用。ソースコードは上記のリンクから入手できます。"
   },
   "motionPage": {
+    "beta": "ベータ",
     "guide": {
       "summaryTitle": "{{brand}}の仕組み",
       "whatItIsTitle": "これは何？",
