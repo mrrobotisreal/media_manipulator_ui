@@ -196,9 +196,12 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const [originalFile, setOriginalFile] = React.useState<File | null>(null);
   const [serverId, setServerId] = React.useState<string | null>(null);
   const [isLocal, setIsLocal] = React.useState(false);
-  const [panel, setPanel] = React.useState<PanelId | 'layers'>('basic');
-  /** MM221: Develop (adjustments) or Compose (text layers); UI state only, `?mode=compose` deep link. */
-  const [mode, setModeState] = React.useState<'develop' | 'compose'>('develop');
+  /**
+   * MM221: Develop (adjustments) or Compose (text layers); UI state only. The `?mode=compose` deep
+   * link (the ?panel= pattern) is read once here: the editor only renders in the browser.
+   */
+  const [mode, setModeState] = React.useState<'develop' | 'compose'>(() => (new URLSearchParams(window.location.search).get('mode') === 'compose' ? 'compose' : 'develop'));
+  const [panel, setPanel] = React.useState<PanelId | 'layers'>(() => (mode === 'compose' ? 'text' : 'basic'));
   const [fontsLoading, setFontsLoading] = React.useState(false);
   const [contentGated, setContentGated] = React.useState(false);
   const [openError, setOpenError] = React.useState<string | null>(null);
@@ -333,10 +336,18 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
     },
     [pa],
   );
-  // ?mode=compose deep link (the ?panel= pattern): applied once on mount.
+  // Opened on ?mode=compose: load the text engines once, as the switch does.
   React.useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('mode') === 'compose') setMode('compose', false);
-  }, [setMode]);
+    if (mode !== 'compose') return;
+    let alive = true;
+    void loadTextEngines()
+      .catch(() => undefined)
+      .finally(() => alive && setFontsLoading(false));
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount only: later switches load through setMode
+  }, []);
   // Keep the URL's ?mode in step with the switch (replaceState: no history entry, no reload).
   React.useEffect(() => {
     const url = new URL(window.location.href);
