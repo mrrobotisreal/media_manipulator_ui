@@ -362,7 +362,7 @@
           "uploaded": "What you type and the page you are on; in an editor, a short summary of your project and, when an edit needs it, a small preview image.",
           "where": "Anthropic's Claude models, reached through OpenRouter. Only Anthropic, with no fallback to other providers.",
           "others": "OpenRouter and Anthropic. Medi does not send them your original files.",
-          "deleted": "Signed in: conversations follow the time you choose. Not signed in: not stored. We never store preview images. Anthropic states that by default it deletes what it receives within 30 days, except where it must keep it longer for legal reasons or to enforce its usage policies."
+          "deleted": "Signed in: conversations follow the time you choose. Not signed in: not stored. We never store preview images. What Anthropic keeps is described in the Privacy Policy."
         }
       ],
       "providers": "Our hosting and network providers carry every upload on its way to our servers.",
