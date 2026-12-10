@@ -23,6 +23,18 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // MM191: Darkroom's "Isolate music" passed the wrong mode; the transcribe-audio page claimed word timings.
+  {
+    id: '2026-12-09-isolate-music-and-transcript-timings',
+    date: '2026-12-09',
+    title: 'Isolate music works in Darkroom, and the audio transcription page describes its JSON correctly',
+    body: '"Isolate music (AI)" in the Darkroom media bin failed every time: the server asked the vocal separation model for a mode it does not have. It now keeps everything except the vocals and adds the result to your bin as a new audio asset. Since 28 October a failed job has not counted against your AI allowance, but each failed run left an asset ending in "music" in the bin that never finished; you can delete it from its menu. The Transcribe Audio page also said its JSON output has a timestamp for every word. It does not: each segment has a start and an end time, and the page now says so in every language.',
+    tags: ['fixed'],
+    links: [
+      { label: 'Darkroom', href: '/tools/content-studio' },
+      { label: 'Transcribe audio', href: '/tools/transcribe-audio' },
+    ],
+  },
   // Home converter: Extract audio and Compress modes for a dropped video.
   {
     id: '2026-12-03-home-extract-audio-compress',

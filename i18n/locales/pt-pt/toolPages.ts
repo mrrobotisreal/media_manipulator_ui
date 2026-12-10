@@ -2959,7 +2959,7 @@ const ptPtToolPages = {
       metaDescription: 'Transcrição de áudio online gratuita. Converta gravações MP3, WAV, M4A, OGG ou FLAC em texto simples, legendas VTT ou SRT, ou JSON com marcas temporais. Corre na nossa própria GPU, sem IA de terceiros.',
       ogTitle: 'Transcrever áudio em texto online',
       ogDescription: 'Gravações, entrevistas e notas de voz em texto. Grátis, sem registo.',
-      intro: 'Entrevistas, aulas, notas de voz e gravações de reuniões são muito mais úteis como texto: pesquisáveis, citáveis, traduzíveis. O Media Manipulator transcreve áudio com um modelo Whisper num servidor GPU que nós operamos, pelo que a sua gravação nunca sai da nossa infraestrutura, e devolve texto simples, legendas VTT ou SRT, ou uma transcrição JSON com marcas temporais por palavra.',
+      intro: 'Entrevistas, aulas, notas de voz e gravações de reuniões são muito mais úteis como texto: pesquisáveis, citáveis, traduzíveis. O Media Manipulator transcreve áudio com um modelo Whisper num servidor GPU que nós operamos, pelo que a sua gravação nunca sai da nossa infraestrutura, e devolve texto simples, legendas VTT ou SRT, ou uma transcrição JSON com o início e o fim de cada segmento.',
       whatItDoes: [
         'Transcreve MP3, WAV, M4A, OGG, FLAC e outro áudio com o Whisper.',
         'Produz texto simples, VTT, SRT ou JSON com marcas temporais.',
@@ -3032,7 +3032,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Posso obter identificação dos oradores?',
-          answer: 'Ainda não. A saída JSON tem marcas temporais por palavra pelas quais pode segmentar.',
+          answer: 'Ainda não. Cada segmento da saída JSON tem um início e um fim.',
         },
         {
           question: 'Conta para o meu limite?',
