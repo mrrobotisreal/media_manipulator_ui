@@ -292,6 +292,14 @@ export const EVENTS = {
   GENERAL_FEEDBACK_OPENED: 'general_feedback_opened',
   GENERAL_FEEDBACK_SENT: 'general_feedback_sent',
 
+  // --- AI app connector (MM208, design DARKROOM_AGENT_MCP.md) -----------------
+  // The consent page's Allow, Account "Connected apps" Disconnect, and each tool call the linked
+  // Darkroom tab answers. `app` is the closed vocabulary the API derives from the app's address,
+  // never the name a client registered. Never a token, a project's content or a tool's arguments.
+  CONNECTOR_CONNECTED: 'connector_connected',
+  CONNECTOR_REVOKED: 'connector_revoked',
+  CONNECTOR_CALL: 'connector_call',
+
   // --- Quality --------------------------------------------------------------
   CLIENT_ERROR: 'client_error',
   WEB_VITAL: 'web_vital',
@@ -511,6 +519,11 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   result_feedback_detailed: PRIORITY_NORMAL,
   general_feedback_opened: PRIORITY_NORMAL,
   general_feedback_sent: PRIORITY_NORMAL,
+
+  // AI app connector (MM208)
+  connector_connected: PRIORITY_HIGH,
+  connector_revoked: PRIORITY_HIGH,
+  connector_call: PRIORITY_NORMAL,
 
   // Quality
   client_error: PRIORITY_HIGH,
@@ -1846,6 +1859,26 @@ export interface GeneralFeedbackSentProps {
   chars_bucket: FeedbackCharsBucketProp;
 }
 
+/** MM208: the app a connector grant belongs to (from its address, never its registered name). */
+export type ConnectorAppProp = 'claude' | 'chatgpt' | 'other';
+
+export interface ConnectorConnectedProps {
+  app: ConnectorAppProp;
+  /** How many of the three permissions were granted (1-3). */
+  permissions_count: number;
+}
+
+export interface ConnectorRevokedProps {
+  app: ConnectorAppProp;
+  entry: 'account';
+}
+
+export interface ConnectorCallProps {
+  /** The tool's fixed name (`get_project`, `add_text` today). */
+  tool: string;
+  outcome: 'ok' | 'refused' | 'error';
+}
+
 export interface ClientErrorProps {
   message: string;
   /** Hash of message+stack, used to dedupe an error loop down to one event. */
@@ -2055,6 +2088,10 @@ export interface EventPropsMap {
   result_feedback_detailed: ResultFeedbackDetailedProps;
   general_feedback_opened: GeneralFeedbackOpenedProps;
   general_feedback_sent: GeneralFeedbackSentProps;
+
+  connector_connected: ConnectorConnectedProps;
+  connector_revoked: ConnectorRevokedProps;
+  connector_call: ConnectorCallProps;
 
   client_error: ClientErrorProps;
   web_vital: WebVitalProps;

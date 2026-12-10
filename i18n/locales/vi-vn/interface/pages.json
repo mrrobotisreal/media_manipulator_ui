@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Ứng dụng đã kết nối",
+      "intro": "Các ứng dụng AI bạn đã cho phép làm việc với dự án Darkroom của bạn. Ngắt kết nối một ứng dụng sẽ chấm dứt quyền truy cập của nó ngay lập tức.",
+      "loading": "Đang tải các ứng dụng đã kết nối…",
+      "loadFailed": "Không thể tải các ứng dụng đã kết nối. Hãy tải lại trang để thử lại.",
+      "empty": "Chưa có ứng dụng nào được kết nối.",
+      "connected": "Kết nối ngày {{date}}",
+      "lastUsed": "Dùng lần cuối {{date}}",
+      "neverUsed": "Chưa dùng lần nào",
+      "returnsTo": "Trở lại {{host}}",
+      "permissionsLabel": "Có thể",
+      "permissions": {
+        "darkroom:read": "Xem các dự án Darkroom của bạn",
+        "darkroom:edit": "Chỉnh sửa dự án đang mở",
+        "tools:run": "Chạy công cụ"
+      },
+      "disconnect": "Ngắt kết nối",
+      "disconnectTitle": "Ngắt kết nối {{app}}?",
+      "disconnectBody": "{{app}} sẽ mất quyền truy cập tài khoản của bạn ngay lập tức. Để dùng lại, hãy kết nối lại từ ứng dụng.",
+      "disconnectConfirm": "Ngắt kết nối",
+      "cancel": "Hủy",
+      "disconnected": "Đã ngắt kết nối {{app}}.",
+      "disconnectFailed": "Không thể ngắt kết nối {{app}}. Hãy thử lại."
     }
   },
   "homeContent": {
@@ -3485,5 +3509,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Kết nối ứng dụng AI",
+    "eyebrow": "Kết nối ứng dụng AI",
+    "title": "Cho phép {{app}} dùng tài khoản của bạn?",
+    "intro": "{{app}} đang yêu cầu làm việc với các dự án Darkroom của bạn. Ứng dụng chỉ hành động khi bạn yêu cầu, trong phạm vi các quyền bên dưới.",
+    "loading": "Đang kiểm tra yêu cầu…",
+    "signedOutTitle": "Đăng nhập để tiếp tục",
+    "signedOutBody": "Một ứng dụng AI đang yêu cầu kết nối với tài khoản Media Manipulator của bạn. Đăng nhập để xem ứng dụng yêu cầu gì và quyết định.",
+    "signIn": "Đăng nhập",
+    "permissionsTitle": "{{app}} sẽ có thể",
+    "permissions": {
+      "darkroom:read": "Xem các dự án Darkroom của bạn: tên, clip, track, tiêu đề và phụ đề.",
+      "darkroom:edit": "Chỉnh sửa dự án bạn đang mở trong Darkroom. Mỗi thay đổi là một bước bạn có thể hoàn tác.",
+      "tools:run": "Chạy các công cụ được tính vào hạn mức hằng ngày của gói bạn dùng."
+    },
+    "cannotTitle": "Ứng dụng sẽ không bao giờ có thể",
+    "cannot": "Xóa dự án, bắt đầu xuất video, hay thay đổi tài khoản hoặc thông tin thanh toán của bạn.",
+    "appLabel": "Ứng dụng",
+    "returnLabel": "Đưa bạn trở lại",
+    "unknownApp": "Ứng dụng này không phải Claude hay ChatGPT. Chỉ cho phép nếu bạn biết ai đã tạo ra nó.",
+    "loopbackWarning": "Ứng dụng này chạy trên chính máy tính của bạn ({{host}}). Chỉ cho phép nếu chính bạn vừa bắt đầu kết nối.",
+    "dataNote": "Khi bạn yêu cầu {{app}} làm việc với một dự án, ứng dụng sẽ nhận thông tin chi tiết của dự án đó và kết quả của các công cụ nó chạy. Từ đó, điều khoản và chính sách quyền riêng tư của ứng dụng sẽ được áp dụng.",
+    "privacyLink": "Cách chúng tôi xử lý việc này",
+    "disconnectNote": "Bạn có thể ngắt kết nối bất cứ lúc nào trong Tài khoản, mục Quyền riêng tư & dữ liệu.",
+    "allow": "Cho phép",
+    "deny": "Từ chối",
+    "allowing": "Đang kết nối…",
+    "denying": "Đang hủy…",
+    "redirecting": "Đang đưa bạn trở lại {{app}}…",
+    "goneTitle": "Yêu cầu này đã kết thúc",
+    "goneBody": "Yêu cầu đã được trả lời, hoặc đã hết hạn sau 30 phút. Hãy bắt đầu kết nối lại từ ứng dụng AI.",
+    "offTitle": "Chưa thể kết nối ứng dụng AI",
+    "offBody": "Tài khoản này chưa thể kết nối ứng dụng AI.",
+    "missingTitle": "Không có yêu cầu nào để hiển thị",
+    "missingBody": "Trang này mở ra khi một ứng dụng AI yêu cầu kết nối với tài khoản của bạn. Hãy bắt đầu kết nối từ ứng dụng AI.",
+    "failed": "Đã xảy ra lỗi. Hãy thử lại.",
+    "retry": "Thử lại"
   }
 }

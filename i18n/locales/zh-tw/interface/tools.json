@@ -819,6 +819,21 @@
       "punchy-social": "社群高飽和",
       "moody": "陰鬱",
       "golden-hour": "黃金時刻"
+    },
+    "connector": {
+      "button": "AI 應用程式",
+      "title": "已連結的 AI 應用程式",
+      "body": "你連結的 AI 應用程式可以讀取此專案，並依你的要求進行編輯。每次編輯都是一個可以復原的步驟。",
+      "linked": "已綁定。你連結的 AI 應用程式在此分頁中運作。",
+      "linking": "正在綁定此分頁…",
+      "retrying": "連線中斷。{{seconds}} 秒後重試。",
+      "replaced": "另一個分頁接手了此專案。AI 應用程式現在在那個分頁中運作。",
+      "off": "連接器已關閉。",
+      "linkThisTab": "改為綁定此分頁",
+      "manage": "管理已連結的應用程式",
+      "statusLinked": "已綁定",
+      "statusNotLinked": "未綁定",
+      "historyLabel": "AI 應用程式：{{step}}"
     }
   },
   "toolPage": {

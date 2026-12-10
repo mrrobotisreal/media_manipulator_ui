@@ -829,6 +829,21 @@
       "punchy-social": "Vivace per i social",
       "moody": "Cupo",
       "golden-hour": "Ora d’oro"
+    },
+    "connector": {
+      "button": "App di IA",
+      "title": "App di IA collegata",
+      "body": "Un'app di IA che hai collegato può leggere questo progetto e apportare le modifiche che le chiedi. Ogni modifica è un passaggio che puoi annullare.",
+      "linked": "Abbinata. La tua app di IA collegata lavora in questa scheda.",
+      "linking": "Abbinamento di questa scheda…",
+      "retrying": "Connessione persa. Nuovo tentativo tra {{seconds}} s.",
+      "replaced": "Un'altra scheda ha preso questo progetto. Le app di IA ora lavorano in quella scheda.",
+      "off": "Il connettore è disattivato.",
+      "linkThisTab": "Abbina questa scheda",
+      "manage": "Gestisci app collegate",
+      "statusLinked": "abbinata",
+      "statusNotLinked": "non abbinata",
+      "historyLabel": "App di IA: {{step}}"
     }
   },
   "toolPage": {
