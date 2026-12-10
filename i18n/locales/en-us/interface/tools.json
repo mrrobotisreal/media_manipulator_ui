@@ -882,7 +882,7 @@
         "active": "{{app}} is editing this project",
         "activeUnnamed": "An AI app is editing this project",
         "reconnecting": "The link to this tab dropped. Reconnecting…",
-        "showActivity": "What it did ({{count}})",
+        "showActivity": "What it did ({{n}})",
         "activityLabel": "What the AI app did in this session",
         "undo": "Undo its last change",
         "undoNone": "Works while the AI app’s change is the latest step",

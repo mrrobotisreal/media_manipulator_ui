@@ -100,7 +100,7 @@ export function ConnectorBanner({ projectId }: { projectId: string }) {
               aria-controls="connector-activity"
               onClick={() => setOpen((v) => !v)}
             >
-              {t(`${K}.showActivity`, { count: entries.length })}
+              {t(`${K}.showActivity`, { n: entries.length })}
               <ChevronDown className={cn('size-3.5 transition-transform duration-[var(--dur-base)]', open && 'rotate-180')} aria-hidden />
             </button>
           ) : null}
