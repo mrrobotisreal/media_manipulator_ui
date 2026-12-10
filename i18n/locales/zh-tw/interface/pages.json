@@ -2708,7 +2708,8 @@
     "moreTools": "{{category}}：另外 {{count}} 個",
     "alsoLine": "另稱：{{names}}。",
     "photoEditor": "照片編輯器",
-    "apertureTutorial": "{{brand}} 教學"
+    "apertureTutorial": "{{brand}} 教學",
+    "mediTutorial": "{{brand}} 教學"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "導覽路徑",
