@@ -374,7 +374,10 @@
         "textSize": "حجم النص",
         "textColor": "لون النص",
         "textGravity": "موضع النص",
-        "depth": "العمق"
+        "depth": "العمق",
+        "speakers": "تسمية المتحدثين",
+        "speakerCount": "عدد المتحدثين",
+        "wordTimings": "توقيتات الكلمات (JSON)"
       },
       "values": {
         "Center": "الوسط",
