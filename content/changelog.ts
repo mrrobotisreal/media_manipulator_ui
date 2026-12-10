@@ -23,6 +23,18 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // MM210: Medi builds an edit in Darkroom (add_clip from the bin, Build it, undo the whole build).
+  {
+    id: '2026-12-10-medi-builds-an-edit',
+    date: '2026-12-10',
+    title: 'Medi can build a short cut in Darkroom from the files in your bin',
+    body: 'Medi in Darkroom now sees your media bin: each file\'s name, kind and length, and whether it is already on the timeline. It can put a file from the bin on a track, with in and out points, as one undo step. Ask for something like a 20-second cut with a title and press Plan my edit: the plan gets a Build it button that shows how many steps it has and how many of today\'s edits they will use before you start. Build it runs the steps one after another, reads the project again between them and stops at the first step that cannot be done, with a plain message. Each step is its own undo step, and Undo the whole build puts the project back as it was. With automatic applying switched off, every step waits for Apply. Medi only uses what is in your bin, so it says so instead of inventing footage or music, and it never starts an export itself: when the build is done, Next: export is a button you press. New starter in the panel: Build a short cut.',
+    tags: ['new'],
+    links: [
+      { label: 'Medi', href: '/tools/medi' },
+      { label: 'Darkroom', href: '/tools/content-studio' },
+    ],
+  },
   // MM185: compress to a target size (video in MB with Discord, WhatsApp and email presets; JPG and WebP in KB).
   {
     id: '2026-12-10-compress-to-target-size',

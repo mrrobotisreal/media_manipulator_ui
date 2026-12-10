@@ -16563,7 +16563,7 @@ const itToolPages = {
         "Risponde alle domande sul sito partendo dalle sue pagine di aiuto, così una domanda come quale strumento riduce un video per l'e-mail riceve uno strumento preciso e un'impostazione, non una risposta generica. Parla solo di Media Manipulator e declina con cortesia tutto il resto.",
         "Ti permette di trascinare un file sulla guida con la graffetta. Medi legge i dettagli tecnici del file, come tipo, dimensione, durata, risoluzione e codec, e li usa per consigliarti uno strumento e le sue impostazioni.",
         "Prepara lavori con un solo strumento. Di' cosa vuoi, oppure trascina un file e scrivi semplicemente fallo, e Medi mostra una scheda di conferma con le impostazioni nella tua lingua, quanto è lunga la coda e quale quota giornaliera il lavoro userebbe. Non avvia mai nulla da solo: l'unica cosa che lo fa è il pulsante della scheda.",
-        "Modifica dentro Aperture, Darkroom e Motion a partire da richieste come rendila più cupa, accorcia le pause o fai entrare il titolo da sinistra. La modifica diventa un unico passaggio annullabile, con un breve motivo per ogni cambiamento.",
+        "Modifica dentro Aperture, Darkroom e Motion a partire da richieste come rendila più cupa, accorcia le pause o fai entrare il titolo da sinistra. La modifica diventa un unico passaggio annullabile, con un breve motivo per ogni cambiamento. In Darkroom può anche montare un breve video con i file del tuo contenitore multimediale: Pianifica la modifica scrive i passaggi, Montalo li esegue uno alla volta e Annulla tutto il montaggio li toglie tutti.",
         "Verifica il proprio lavoro con i numeri. Dopo una modifica può misurare l'anteprima, per esempio la luminosità e quanta parte dell'immagine è bruciata nel nero o nel bianco, oppure il volume dell'audio, e correggere per un massimo di tre tornate, citando ogni volta il valore che è cambiato.",
       ],
       flowSteps: [
@@ -16642,7 +16642,7 @@ const itToolPages = {
         },
         {
           question: "Quanto mi costa una modifica del copilota?",
-          answer: "Ogni messaggio che produce una modifica usa una delle tue modifiche giornaliere del copilota; pianificare un'intera modifica passo dopo passo ne usa alcune. La guida, le domande e gli annullamenti sono gratuiti. Il numero giornaliero di ogni piano è nella tabella di questa pagina e nella pagina dei prezzi.",
+          answer: "Ogni messaggio che produce una modifica usa una delle tue modifiche giornaliere del copilota; pianificare un'intera modifica passo dopo passo ne usa alcune, e ogni passaggio di un montaggio in Darkroom ne usa altre. Il pannello mostra quanto userà un piano o un montaggio prima che tu prema. La guida, le domande e gli annullamenti sono gratuiti. Il numero giornaliero di ogni piano è nella tabella di questa pagina e nella pagina dei prezzi.",
         },
         {
           question: "Quali strumenti può configurare Medi per me?",

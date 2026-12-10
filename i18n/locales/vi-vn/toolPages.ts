@@ -16569,7 +16569,7 @@ const viToolPages = {
         "Trả lời câu hỏi về trang web dựa trên các trang trợ giúp của chính trang, nên một câu hỏi như công cụ nào thu nhỏ video để gửi email sẽ nhận được tên một công cụ cụ thể và một thiết lập, chứ không phải câu trả lời chung chung. Nó chỉ nói về Media Manipulator và lịch sự từ chối mọi chủ đề khác.",
         "Cho phép bạn thả một tệp vào trợ lý hướng dẫn bằng biểu tượng kẹp giấy. Medi đọc các thông số kỹ thuật của tệp, chẳng hạn loại, kích thước, thời lượng, độ phân giải và codec, rồi dùng chúng để đề xuất công cụ và thiết lập.",
         "Chuẩn bị các tác vụ dùng một công cụ. Hãy nói điều bạn muốn, hoặc thả một tệp và nói cứ chạy đi, rồi Medi hiển thị một thẻ xác nhận với các thiết lập bằng ngôn ngữ của bạn, hàng đợi dài bao lâu và tác vụ sẽ dùng hạn mức hằng ngày nào. Nó không bao giờ tự bắt đầu việc gì; chỉ có nút trên thẻ mới làm được điều đó.",
-        "Chỉnh sửa bên trong Aperture, Darkroom và Motion theo những yêu cầu như làm cho ảnh u buồn hơn, rút ngắn các khoảng lặng hoặc cho tiêu đề trượt vào từ bên trái. Chỉnh sửa được ghi thành một bước hoàn tác, kèm một lý do ngắn cho từng thay đổi.",
+        "Chỉnh sửa bên trong Aperture, Darkroom và Motion theo những yêu cầu như làm cho ảnh u buồn hơn, rút ngắn các khoảng lặng hoặc cho tiêu đề trượt vào từ bên trái. Chỉnh sửa được ghi thành một bước hoàn tác, kèm một lý do ngắn cho từng thay đổi. Trong Darkroom, nó còn có thể dựng một đoạn cắt ngắn từ các tệp trong khay phương tiện của bạn: Lên kế hoạch chỉnh sửa viết ra các bước, Dựng chạy từng bước một và Hoàn tác toàn bộ bản dựng gỡ bỏ tất cả cùng lúc.",
         "Tự kiểm tra kết quả bằng số liệu. Sau một chỉnh sửa, nó có thể đo bản xem trước, ví dụ độ sáng và tỷ lệ phần ảnh bị cắt về đen hoặc trắng, hoặc độ to của âm thanh, rồi điều chỉnh tối đa ba vòng, mỗi lần đều dẫn ra con số đã thay đổi.",
       ],
       flowSteps: [
@@ -16648,7 +16648,7 @@ const viToolPages = {
         },
         {
           question: "Một chỉnh sửa bằng copilot tốn của tôi bao nhiêu?",
-          answer: "Mỗi tin nhắn tạo ra một chỉnh sửa dùng một lượt chỉnh sửa bằng copilot hằng ngày của bạn; lập kế hoạch cho cả một chỉnh sửa theo từng bước sẽ dùng vài lượt. Trợ lý hướng dẫn, việc đặt câu hỏi và hoàn tác đều miễn phí. Số lượt hằng ngày của từng gói có trong bảng trên trang này và trên trang bảng giá.",
+          answer: "Mỗi tin nhắn tạo ra một chỉnh sửa dùng một lượt chỉnh sửa bằng copilot hằng ngày của bạn; lập kế hoạch cho cả một chỉnh sửa theo từng bước sẽ dùng vài lượt, và mỗi bước dựng trong Darkroom dùng thêm. Bảng cho biết một kế hoạch hoặc một lần dựng sẽ dùng bao nhiêu trước khi bạn nhấn nút. Trợ lý hướng dẫn, việc đặt câu hỏi và hoàn tác đều miễn phí. Số lượt hằng ngày của từng gói có trong bảng trên trang này và trên trang bảng giá.",
         },
         {
           question: "Medi có thể thiết lập sẵn những công cụ nào cho tôi?",

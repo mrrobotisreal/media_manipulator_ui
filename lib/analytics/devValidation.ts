@@ -784,6 +784,17 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   assistant_job_confirmed: z
     .object({ surface: assistantSurface, tool: z.string().regex(/^[a-z0-9-]{1,120}$/), mode: z.enum(['run', 'open']), quota_metric: z.enum(['ops', 'ai_ops']) })
     .strict(),
+  assistant_build_started: z
+    .object({ surface: assistantSurface, steps_bucket: z.enum(['1', '2-3', '4-6', '7-10', '11+']), capped: z.boolean(), auto_apply: z.boolean() })
+    .strict(),
+  assistant_build_completed: z
+    .object({
+      surface: assistantSurface,
+      steps_bucket: z.enum(['1', '2-3', '4-6', '7-10', '11+']),
+      done_bucket: z.enum(['0', '1', '2-3', '4-6', '7-10', '11+']),
+      outcome: z.enum(['completed', 'step_failed', 'stopped', 'discarded', 'limit', 'error']),
+    })
+    .strict(),
   assistant_limit_hit: z
     .object({ surface: assistantSurface, tier: z.enum(['anonymous', 'free', 'premium', 'pro', 'operator']) })
     .strict(),

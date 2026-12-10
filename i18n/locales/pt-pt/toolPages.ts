@@ -16564,7 +16564,7 @@ const ptPtToolPages = {
         "Responde a perguntas sobre o site com base nas próprias páginas de ajuda, por isso uma pergunta como qual a ferramenta que reduz um vídeo para enviar por e-mail recebe o nome de uma ferramenta e uma definição, não uma resposta genérica. Só fala sobre o Media Manipulator e recusa educadamente tudo o resto.",
         "Permite-lhe largar um ficheiro no guia com o clipe. O Medi lê os dados técnicos do ficheiro, como o tipo, o tamanho, a duração, a resolução e os codecs, e utiliza-os para recomendar uma ferramenta e as respetivas definições.",
         "Prepara tarefas de uma só ferramenta. Diga o que pretende, ou largue um ficheiro e diga simplesmente «executa», e o Medi mostra um cartão de confirmação com as definições no seu idioma, o tamanho da fila de espera e a quota diária que a tarefa iria utilizar. Nunca inicia nada por si; o botão do cartão é a única coisa que o faz.",
-        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como «dá-lhe um ambiente mais sombrio», «encurta as pausas» ou «faz o título entrar a deslizar pela esquerda». A edição fica registada como um único passo de anulação, com um breve motivo para cada alteração.",
+        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como «dá-lhe um ambiente mais sombrio», «encurta as pausas» ou «faz o título entrar a deslizar pela esquerda». A edição fica registada como um único passo de anulação, com um breve motivo para cada alteração. No Darkroom também consegue montar um vídeo curto com os ficheiros do seu painel de multimédia: Planear a minha edição escreve os passos, Montar executa-os um a um e Anular a montagem inteira retira-os todos.",
         "Verifica o próprio trabalho com números. Depois de uma edição, consegue medir a pré-visualização, por exemplo a luminosidade e a parte da imagem recortada a preto ou a branco, ou a intensidade sonora do áudio, e ajustar até três rondas, citando de cada vez o valor que mudou.",
       ],
       flowSteps: [
@@ -16643,7 +16643,7 @@ const ptPtToolPages = {
         },
         {
           question: "Quanto me custa uma edição do copiloto?",
-          answer: "Cada mensagem que faz uma edição utiliza uma das suas edições diárias do copiloto; planear uma edição completa passo a passo utiliza algumas. O guia, as perguntas e as anulações são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
+          answer: "Cada mensagem que faz uma edição utiliza uma das suas edições diárias do copiloto; planear uma edição completa passo a passo utiliza algumas, e cada passo de uma montagem no Darkroom utiliza mais. O painel mostra o que um plano ou uma montagem vai utilizar antes de premir o botão. O guia, as perguntas e as anulações são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
         },
         {
           question: "Que ferramentas o Medi pode configurar por mim?",
