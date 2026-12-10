@@ -27,6 +27,7 @@
 import { STATIC_STUDIO_OUTPUTS } from '@/lib/studio/studioOutputs';
 import { STUDIO_CAPTION_ANIMATIONS, STUDIO_CAPTION_LOOK_IDS } from '@/lib/studioTypes';
 import { z } from 'zod';
+import { CUT_SECONDS_BUCKETS, SILENCE_THRESHOLD_BUCKETS, TRANSCRIPT_WORDS_BUCKETS } from './buckets';
 
 import type { AnalyticsClient } from './client';
 import { EVENTS, type EventPropsMap, type PropertyValue } from './events';
@@ -519,6 +520,25 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     .strict(),
   studio_caption_look_limit_hit: z
     .object({ tier: z.string(), limit: z.number().int().min(0), host: studioHostEnum.optional() })
+    .strict(),
+  // MM198 edit by text: buckets only, never the words.
+  studio_transcript_cut: z
+    .object({
+      source: z.enum(['ui', 'medi']),
+      kind: z.enum(['words', 'pause', 'mixed', 'range']),
+      wordsBucket: z.enum(TRANSCRIPT_WORDS_BUCKETS),
+      secondsBucket: z.enum(CUT_SECONDS_BUCKETS),
+      host: studioHostEnum.optional(),
+    })
+    .strict(),
+  studio_silences_removed: z
+    .object({
+      foundBucket: z.enum(['0', '1-10', '11-50', '51-200', '200+']),
+      removedBucket: z.enum(['0', '1-10', '11-50', '51-200', '200+']),
+      savedSecondsBucket: z.enum(CUT_SECONDS_BUCKETS),
+      thresholdBucket: z.enum(SILENCE_THRESHOLD_BUCKETS),
+      host: studioHostEnum.optional(),
+    })
     .strict(),
   studio_export_started: studioExportProps,
   studio_export_completed: studioExportProps,

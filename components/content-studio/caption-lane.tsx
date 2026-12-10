@@ -37,6 +37,7 @@ export const CaptionControls: React.FC<{ projectId: string }> = ({ projectId }) 
   const setCaptions = useStudioStore((s) => s.setCaptions);
   const setCaptionStyle = useStudioStore((s) => s.setCaptionStyle);
   const setCaptionsEnabled = useStudioStore((s) => s.setCaptionsEnabled);
+  const markTranscriptFresh = useStudioStore((s) => s.markTranscriptFresh);
   const { generate, isGenerating } = useGenerateCaptions(projectId);
   const [jobId, setJobId] = React.useState<string | null>(null);
   const [language, setLanguage] = React.useState('');
@@ -51,6 +52,9 @@ export const CaptionControls: React.FC<{ projectId: string }> = ({ projectId }) 
           if (!res.ok) return;
           const fresh = studioProjectSchema.parse(await res.json());
           setCaptions(fresh.captions);
+          // MM198: the new transcript matches the timing it was made from (the transcript panel
+          // cuts by it until the timing changes some other way).
+          markTranscriptFresh();
           if (fresh.captionStyle) setCaptionStyle(fresh.captionStyle);
           // First-class studio event (part 10, ADR ws/0003), not the tool funnel: the
           // studio is an editor, not an upload → job → download flow, and forcing it into

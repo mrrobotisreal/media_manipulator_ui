@@ -228,7 +228,7 @@ const setCaptionWords = op(
 const rippleDeleteRange = op(
   'ripple_delete_range',
   { startSeconds: time, endSeconds: time },
-  'Cut the timeline from startSeconds to endSeconds out of EVERY track and close the gap (endSeconds must be after startSeconds): later clips, captions and markers move left, caption words inside the range go. Use it to remove a pause or a stretch of speech (take the times from the digest\'s pauses or caption words); for several pauses, send one op per pause. A locked track in the way refuses the whole cut.',
+  'Cut the timeline from startSeconds to endSeconds out of EVERY track and close the gap (endSeconds must be after startSeconds): later clips, captions and markers move left, caption words inside the range go. Use it to remove a pause or a stretch of speech (take the times from the digest\'s pauses or caption words); for several pauses, send one op per pause, LATEST FIRST (each cut moves everything after it left, so an earlier range keeps its digest times). A locked track in the way refuses the whole cut.',
 );
 const setCanvas = op('set_canvas', { aspect: z.enum(CANVAS_ASPECTS) }, 'Change the frame shape (16:9 landscape, 9:16 vertical, 1:1 square, 4:5 portrait).');
 
