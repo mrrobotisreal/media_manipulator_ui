@@ -908,8 +908,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'WebM output runs libvpx-vp9 with -b:v 0 -crf N and Opus audio; if the server FFmpeg build lacked VP9 or Opus it would fall back to VP8 and Vorbis. The same N is passed, but VP9 reads CRF on a 0 to 63 scale, so 26 is a relatively high quality setting there.',
       'A resolution choice becomes scale=-1:1080, scale=-1:720 or scale=-1:480: height fixed, width computed from the source aspect ratio. The height is applied as given, so picking 1080p for a 720p source upscales it and makes the file larger, not smaller; pick a height at or below the source.',
       'Remove the audio track adds -an. Otherwise the audio is re-encoded by the FFmpeg native AAC encoder at its default bitrate (no -b:a is passed; for stereo that is typically about 128 kbps), which is a small fraction of the file at any level.',
-      'Compression by quality is CRF-driven, so the output size follows the content: static slides compress far harder than confetti or water. The server validates CRF to 0 to 51 and the compression level to one of the three names before any encoding starts; a target size may not be sent together with a CRF or a bitrate.',
-      'A target size is a two-pass encode. Pass 1 analyses the video with the audio off and writes a stats file; pass 2 encodes at the planned average bitrate (-b:v with -pass 2 for libx264 and libvpx-vp9, x265-params pass=2 for libx265). The budget is the target less 4% for rate-control drift and the container overhead, minus the audio, which steps down from 128 to 32 kbps as the target shrinks.',
+      'Compression is CRF-driven, so the output size follows the content: static slides compress far harder than confetti or water. The server validates CRF to 0 to 51 and the compression level to one of the three names before any encoding starts.',
+      'A target size is a two-pass encode. Pass 1 analyses the video with the audio off and writes a stats file; pass 2 encodes at the planned average bitrate (-b:v with -pass 2 for libx264 and libvpx-vp9, x265-params pass=2 for libx265). The budget is the target less 4% for rate-control drift and the container overhead, minus the audio, which steps down from 128 to 32 kbps as the target shrinks. A target size cannot be combined with a CRF or a bitrate.',
       'The planner works out how many bits each pixel of each frame would get and steps the short side down to 1080, 720 or 480 when that is too few (0.05 bits per pixel for H.264, 0.035 for H.265 and VP9); it never scales up. If the encoded file is still over the target it runs once more at a bitrate scaled by the overshoot; if that is over too, the file is deleted and the job fails, and the failed job gives its daily operation back.',
       'Before any encoding the server probes the upload. When the target is below what the video\'s length allows (at least 100 kbps of picture plus the smallest audio and the container overhead), the request is refused at once with the smallest size that would work, so you can raise the target or trim the video.',
       'The upload is also queued for the automated content analysis that every standard conversion receives: frames are sampled and described by a local vision model, and audio is transcribed on our own hardware. The analysis result is stored with the job, not shared.',
@@ -948,7 +948,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'How much smaller will the file be?',
         answer:
-          'By quality, it depends on the source bitrate and the content: a phone clip at 12 Mbps shrinks dramatically at CRF 26, while a file already encoded at a modest bitrate shrinks little, because CRF spends what the picture needs. If you need a particular number, use Target size instead and the result will be at or under it.',
+          'It depends on the source bitrate and the content. A phone clip at 12 Mbps has a lot of headroom and shrinks dramatically at CRF 26; a file that was already encoded at a modest bitrate shrinks little, because CRF spends what the picture needs. Dropping to 720p and removing audio always help. If you need a particular number, use Target size instead and the result will be at or under it.',
       },
       {
         question: 'How do I compress a video for Discord?',
@@ -973,7 +973,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Is compressing a video free, and what are the limits?',
         answer:
-          'By default a guest gets 5 operations a day with files up to 200 MB and 5 minutes of video, output up to 1080p; a free account raises that to 30 a day, 1 GB and 20 minutes. A compression that fails is refunded, and compressing to a target size counts as one operation like any other. The current numbers are on the pricing page.',
+          'By default a guest gets 5 operations a day with files up to 200 MB and 5 minutes of video, output up to 1080p; a free account raises that to 30 a day, 1 GB and 20 minutes. A compression that fails is refunded. The current numbers are on the pricing page.',
       },
     ],
     related: [
