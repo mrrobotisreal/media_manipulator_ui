@@ -7,7 +7,7 @@
  * "Medi: <summary>" and one Undo restores the previous document byte for byte. The undo token
  * only acts while that edit is still the latest step, so it can never undo the user's own work.
  */
-import { LAYER_TYPES, type LayerType, type PhotoDoc } from '@/lib/photo/photoTypes';
+import { LAYER_TYPES, isContentLayer, textParamsSchema, type LayerType, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
 import type { PhotoState } from '@/lib/photo/photoStore';
 import { metricsFromHistogram } from '@/lib/assistant/metrics';
 import type { Histogram } from '@/lib/photo/gl/histogram';
@@ -39,7 +39,7 @@ export function describePhotoOp(op: PhotoOp, before: PhotoDoc, t: Translate): st
   const typeName = (type: string) => ((LAYER_TYPES as readonly string[]).includes(type) ? t(`photo.layers.type.${type}`) : type);
   const layerName = (id: string) => {
     const l = before.layers.find((x) => x.id === id);
-    return l ? l.name || typeName(l.type) : id;
+    return l ? l.name || (isContentLayer(l) ? t('photo.compose.layerText') : typeName(l.type)) : id;
   };
   const out: string[] = [];
   {
@@ -89,17 +89,20 @@ export function photoChangeLines(ops: PhotoOp[], before: PhotoDoc, t: Translate)
   return perOpLines(ops, (op) => describePhotoOp(op, before, t));
 }
 
-const layerLabel = (l: { name?: string; type: string }, t: Translate) => l.name || ((LAYER_TYPES as readonly string[]).includes(l.type) ? t(`photo.layers.type.${l.type}`) : l.type);
+const layerLabel = (l: PhotoLayer, t: Translate) => l.name || (isContentLayer(l) ? t('photo.compose.layerText') : (LAYER_TYPES as readonly string[]).includes(l.type) ? t(`photo.layers.type.${l.type}`) : l.type);
 
 /** `before → after` values of one op, read off the documents either side of it (MM114 diff card). */
 export function photoValueChanges(prev: PhotoDoc, next: PhotoDoc, t: Translate) {
   const out: CopilotDiffLine['values'] = [];
   for (const layer of next.layers) {
     const old = prev.layers.find((l) => l.id === layer.id);
-    const base = old ?? ({ ...layer, params: defaultParams(layer.type as LayerType), opacity: 1, blend: 'normal', enabled: true } as typeof layer);
+    const content = isContentLayer(layer);
+    const base = old ?? ({ ...layer, params: content ? textParamsSchema.parse({}) : defaultParams(layer.type as LayerType), opacity: 1, blend: 'normal', enabled: true } as typeof layer);
     const name = layerLabel(layer, t);
-    const pick = (l: typeof layer) => ({ ...(l.params as Record<string, unknown>), opacity: l.opacity, blend: l.blend, enabled: l.enabled });
-    for (const c of leafChanges(pick(base), pick(layer), t, (path) => `${name}: ${labelOr((k) => t(k), `photo.params.${layer.type}.${path}`, path)}`)) out.push(c);
+    // MM221: a text layer's own fields and its box (never the outlines).
+    const pick = (l: typeof layer) => ({ ...(l.params as Record<string, unknown>), ...(isContentLayer(l) ? { box: l.box } : {}), opacity: l.opacity, blend: l.blend, enabled: l.enabled });
+    const labelKey = (path: string) => (content ? `photo.compose.param.${path.split('.')[0]}` : `photo.params.${layer.type}.${path}`);
+    for (const c of leafChanges(pick(base), pick(layer), t, (path) => `${name}: ${labelOr((k) => t(k), labelKey(path), path)}`)) out.push(c);
   }
   if (JSON.stringify(prev.geometry) !== JSON.stringify(next.geometry)) {
     for (const c of leafChanges(prev.geometry, next.geometry, t, (path) => `${t('assistant.copilot.staged.geometry')}: ${path}`)) out.push(c);

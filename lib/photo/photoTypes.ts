@@ -346,6 +346,8 @@ type LayerCommon = {
   opacity: number;
   blend: BlendMode;
   mask: LayerMask | null;
+  /** Never present on an adjustment layer (MM221: `kind` marks a content layer). */
+  kind?: never;
 };
 export type AdjustmentLayer = {
   [K in LayerType]: LayerCommon & { type: K; params: ParamsOf<K> };
@@ -545,6 +547,8 @@ export type TextLayer = {
   lock?: boolean;
   params: TextParams;
   shaped: ShapedText | null;
+  /** Never present: lets code that only knows adjustments read `layer.type` on any layer (undefined here). */
+  type?: never;
 };
 export type ContentLayer = TextLayer;
 export type PhotoLayer = AdjustmentLayer | ContentLayer;

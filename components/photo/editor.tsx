@@ -796,10 +796,11 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const openPanel = (p: PanelId) => setPanel(p);
   const selection = usePhotoStore((s) => s.selection);
   const selType = usePhotoStore((s) => s.doc?.layers.find((l) => l.id === s.selection)?.type);
+  const selKind = usePhotoStore((s) => s.doc?.layers.find((l) => l.id === s.selection)?.kind);
   const [seenSel, setSeenSel] = React.useState<string | null>(null);
   if (selection !== seenSel) {
     setSeenSel(selection);
-    const p = selType ? panelForLayer(selType) : null;
+    const p = selKind === 'text' ? 'text' : selType ? panelForLayer(selType) : null;
     if (p) setPanel(p);
   }
 

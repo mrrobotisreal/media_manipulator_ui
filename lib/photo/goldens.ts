@@ -12,6 +12,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 
+import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { fromBytes, renderDocCPU, toBytes, type AlphaImage, type FloatImage, type MaskAssets } from '@/lib/photo/colorMath';
 import { canonicalPhotoDoc, parsePhotoDoc, type PhotoDoc } from '@/lib/photo/photoTypes';
 
@@ -257,7 +258,7 @@ export const TEXT_GOLDEN_DOCS: Record<string, () => Record<string, unknown>> = {
       T(
         { x: 0.5, y: 0.5, w: 0.9, h: 0.4, rotate: 0 },
         {
-          text: 'Aperture fi',
+          text: `${PHOTO_BRAND} fi`,
           family: 'Inter',
           weight: 700,
           size: 0.2,
@@ -310,7 +311,7 @@ export const TEXT_GOLDEN_DOCS: Record<string, () => Record<string, unknown>> = {
     layers: [
       T(
         { x: 0.82, y: 0.92, w: 0.3, h: 0.08, rotate: 0 },
-        { text: '© 2026 Aperture', family: 'DejaVu Sans', size: 0.045, align: 'right', vAlign: 'bottom', fill: { color: '#ffffff', alpha: 0.8 }, shadow: { color: '#000000', alpha: 0.5, dx: 0.003, dy: 0.003, blur: 0.004 } },
+        { text: `© 2026 ${PHOTO_BRAND}`, family: 'DejaVu Sans', size: 0.045, align: 'right', vAlign: 'bottom', fill: { color: '#ffffff', alpha: 0.8 }, shadow: { color: '#000000', alpha: 0.5, dx: 0.003, dy: 0.003, blur: 0.004 } },
         { opacity: 0.9 },
       ),
     ],

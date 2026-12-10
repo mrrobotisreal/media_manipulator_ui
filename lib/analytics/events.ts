@@ -215,6 +215,11 @@ export const EVENTS = {
   PHOTO_PRESETS_MIGRATED: 'photo_presets_migrated',
   // MM220: a Photoshop file (PSD, PSB) opened as one flattened picture, or refused.
   PHOTO_PSD_OPENED: 'photo_psd_opened',
+  // MM221: Compose mode and text layers (never the text itself).
+  PHOTO_MODE_CHANGED: 'photo_mode_changed',
+  PHOTO_CONTENT_LAYER_ADDED: 'photo_content_layer_added',
+  PHOTO_TEXT_EDITED: 'photo_text_edited',
+  PHOTO_CONTENT_GATED: 'photo_content_gated',
 
   // --- Medi (code name assistant, MM107) --------------------------------------
   // One vocabulary for the guide and the three copilots: every event carries
@@ -1550,6 +1555,35 @@ export interface PhotoExportCompletedProps {
   ms: string;
   /** vectorBytesBucket of the result (absent for a batch). */
   bytes_bucket?: string;
+  /** MM221: countBucket of the content (text) layers in the exported doc. */
+  content_layers?: string;
+}
+
+/** MM221: the Develop / Compose switch (or a ?mode=compose deep link); the mode switched to. */
+export interface PhotoModeChangedProps {
+  mode: 'develop' | 'compose';
+}
+/** MM221: a content layer was added (Text tool or a Medi add_text). */
+export interface PhotoContentLayerAddedProps {
+  kind: 'text';
+}
+/**
+ * MM221: a text layer's text or style changed, at most once per layer per 10 s. `scripts` is
+ * `textScriptsProp` (closed list, comma-joined); `lines` a bucket 1|2-3|4-10|11+. Never the text.
+ */
+export interface PhotoTextEditedProps {
+  family: string;
+  scripts: string;
+  lines: '1' | '2-3' | '4-10' | '11+';
+  has_outline: boolean;
+  has_shadow: boolean;
+  has_background: boolean;
+}
+/** MM221: the plan's content-layer cap (`photoContentLayers`) stopped an add, or the server refused with photo_content_limit. */
+export interface PhotoContentGatedProps {
+  kind: 'text';
+  limit: number;
+  tier: Tier;
 }
 
 export interface PhotoExportFailedProps {
@@ -2085,6 +2119,10 @@ export interface EventPropsMap {
   photo_preset_saved: PhotoPresetSavedProps;
   photo_presets_migrated: PhotoPresetsMigratedProps;
   photo_psd_opened: PhotoPsdOpenedProps;
+  photo_mode_changed: PhotoModeChangedProps;
+  photo_content_layer_added: PhotoContentLayerAddedProps;
+  photo_text_edited: PhotoTextEditedProps;
+  photo_content_gated: PhotoContentGatedProps;
   photo_compare_used: PhotoCompareUsedProps;
   photo_project_saved: PhotoProjectSavedProps;
   photo_export_started: PhotoExportStartedProps;

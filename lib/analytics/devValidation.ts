@@ -690,8 +690,21 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     .object({ format: photoFormat, megapixels_bucket: z.string(), layers: z.string(), masks: z.string(), batch_size: z.string() })
     .strict(),
   photo_export_completed: z
-    .object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), bytes_bucket: z.string().optional() })
+    .object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), bytes_bucket: z.string().optional(), content_layers: z.string().optional() })
     .strict(),
+  photo_mode_changed: z.object({ mode: z.enum(['develop', 'compose']) }).strict(),
+  photo_content_layer_added: z.object({ kind: z.literal('text') }).strict(),
+  photo_text_edited: z
+    .object({
+      family: z.string().max(80),
+      scripts: z.string().regex(/^(latin|cyrillic|greek|hebrew|arabic|devanagari|cjk|hangul|other)(,(latin|cyrillic|greek|hebrew|arabic|devanagari|cjk|hangul|other))*$/),
+      lines: z.enum(['1', '2-3', '4-10', '11+']),
+      has_outline: z.boolean(),
+      has_shadow: z.boolean(),
+      has_background: z.boolean(),
+    })
+    .strict(),
+  photo_content_gated: z.object({ kind: z.literal('text'), limit: z.number().int(), tier }).strict(),
   photo_export_failed: z.object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), reason: photoFailReason }).strict(),
   photo_export_gated: z
     .object({ reason: z.enum(['megapixels', 'batch', 'projects']), tier, upgrade_path: z.enum(['signup', 'premium', 'pro', 'none']) })

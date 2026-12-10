@@ -22,6 +22,7 @@ import {
 import { cachedMaskAssets } from '@/lib/photo/maskAssets';
 import { BRUSH_SIZE_MAX, BRUSH_SIZE_MIN } from '@/lib/photo/brushEngine';
 import { usePhotoStore } from '@/lib/photo/photoStore';
+import { layerDisplayName } from '@/lib/photo/layerOps';
 import { addColorTarget } from '@/lib/photo/maskOps';
 import { LAYER_TYPES, type MaskComponent } from '@/lib/photo/photoTypes';
 import { onMaskAdded } from '@/lib/photo/seams';
@@ -309,7 +310,7 @@ export function MasksPanel() {
               >
                 {doc.layers.map((l) => (
                   <option key={l.id} value={l.id}>
-                    {l.name || t(`photo.layers.type.${l.type}`)}
+                    {layerDisplayName(l, t)}
                   </option>
                 ))}
               </select>

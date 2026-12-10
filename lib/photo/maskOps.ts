@@ -120,7 +120,7 @@ export function shareLayerMask(doc: PhotoDoc, layerId: string): { doc: PhotoDoc;
   const layer = layerById(doc, layerId);
   if (!layer?.mask) return { doc, ref: null };
   if (isMaskRef(layer.mask)) return { doc, ref: layer.mask.ref };
-  const ref = uniqueMaskId(doc, layer.name || layer.type);
+  const ref = uniqueMaskId(doc, layer.name || layer.type || layer.kind);
   return {
     ref,
     doc: { ...doc, masks: { ...doc.masks, [ref]: layer.mask }, layers: doc.layers.map((l) => (l.id === layerId ? ({ ...l, mask: { ref } } as PhotoLayer) : l)) },
