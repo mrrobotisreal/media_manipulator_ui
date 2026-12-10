@@ -9,6 +9,7 @@ import {
   UPLOAD_LIMITS_KEYS,
   UPLOAD_LIMITS_SEPARATOR,
   uploadLimitsCopy,
+  uploadLimitsPending,
   uploadLimitsSizers,
   type UploadDailyMetric,
   type UploadLengthKind,
@@ -22,6 +23,8 @@ export interface UploadLimitsLineProps {
   length: UploadLengthKind;
   /** The allowance this box spends (`quotaMetricForTask`); null prints no daily number. */
   metric: UploadDailyMetric;
+  /** False where the upload is deleted once read (metadata inspector): no retention is stated. */
+  keepsFiles?: boolean;
   className?: string;
 }
 
@@ -34,7 +37,7 @@ export interface UploadLimitsLineProps {
  * `file_limit_hint`). While the limits are unknown, or their request failed, it shows the
  * retention sentence alone. Its height never changes (UploadLimitsStack).
  */
-export function UploadLimitsLine({ length, metric, className }: UploadLimitsLineProps) {
+export function UploadLimitsLine({ length, metric, keepsFiles = true, className }: UploadLimitsLineProps) {
   const auth = useAuth();
   const { t, language } = useLocalization(['interface']);
   const upgrade = useUpgradeAction('file_limit_hint');
@@ -46,8 +49,8 @@ export function UploadLimitsLine({ length, metric, className }: UploadLimitsLine
   if (!auth) return null;
 
   const ready = !auth.loading && auth.limits !== null;
-  const copy = uploadLimitsCopy({ limits: auth.limits, tier: auth.tier, ready, length, metric, locale, t: tr });
-  const sizers = uploadLimitsSizers({ length, metric, locale, t: tr });
+  const copy = uploadLimitsCopy({ limits: auth.limits, tier: auth.tier, ready, length, metric, keepsFiles, locale, t: tr });
+  const sizers = uploadLimitsSizers({ length, metric, keepsFiles, locale, t: tr });
   const upsell =
     // File size is a limit Pro does not raise (MM40 decision 3): paid tiers see no upsell.
     copy.state === 'pending' || isPaidTier(auth.tier) || !upgrade.visible
@@ -55,7 +58,7 @@ export function UploadLimitsLine({ length, metric, className }: UploadLimitsLine
       : tr(auth.tier === 'anonymous' ? UPLOAD_LIMITS_KEYS.moreFree : UPLOAD_LIMITS_KEYS.morePremium);
 
   return (
-    <UploadLimitsStack sizers={[tr(UPLOAD_LIMITS_KEYS.pending), sizers.guest, sizers.account]} className={className}>
+    <UploadLimitsStack sizers={[uploadLimitsPending(tr, keepsFiles), sizers.guest, sizers.account]} className={className}>
       {copy.text}
       {upsell ? (
         <>

@@ -33,6 +33,11 @@ export interface UploadLimitsCopyInput {
   ready: boolean;
   length: UploadLengthKind;
   metric: UploadDailyMetric;
+  /**
+   * False where the upload is deleted as soon as it has been read (the metadata inspector):
+   * the line then states no retention at all, and nothing while the limits are unknown.
+   */
+  keepsFiles?: boolean;
   locale: string;
   t: UploadLimitsTranslate;
 }
@@ -155,6 +160,7 @@ function buildText(
   guest: boolean,
   length: UploadLengthKind,
   metric: UploadDailyMetric,
+  keepsFiles: boolean,
   t: UploadLimitsTranslate,
 ): string {
   const parts: string[] = [];
@@ -163,14 +169,21 @@ function buildText(
   const dailyKey = metric ? DAILY_KEY[metric] : undefined;
   if (dailyKey && facts.daily) parts.push(t(dailyKey, { value: facts.daily }));
   if (guest) {
-    if (facts.guestRetention) parts.push(t(UPLOAD_LIMITS_KEYS.guestDeleted, { period: facts.guestRetention }));
+    if (keepsFiles && facts.guestRetention) {
+      parts.push(t(UPLOAD_LIMITS_KEYS.guestDeleted, { period: facts.guestRetention }));
+    }
     parts.push(t(UPLOAD_LIMITS_KEYS.noAccount));
-  } else {
+  } else if (keepsFiles) {
     // Signed in, retention is the user's own choice (MM26), not a plan limit: the plan's
     // resultRetentionHours is only the server default and is never printed as a promise.
     parts.push(t(UPLOAD_LIMITS_KEYS.accountKept));
   }
   return parts.join(UPLOAD_LIMITS_SEPARATOR);
+}
+
+/** The line while the limits are unknown: the retention sentence, or nothing where no file is kept. */
+export function uploadLimitsPending(t: UploadLimitsTranslate, keepsFiles = true): string {
+  return keepsFiles ? t(UPLOAD_LIMITS_KEYS.pending) : '';
 }
 
 /**
@@ -180,8 +193,8 @@ function buildText(
  * with "kept for the time you chose in Account" in place of the guest window.
  */
 export function uploadLimitsCopy(input: UploadLimitsCopyInput): UploadLimitsCopy {
-  const { limits, tier, ready, length, metric, locale, t } = input;
-  if (!ready || !limits) return { state: 'pending', text: t(UPLOAD_LIMITS_KEYS.pending) };
+  const { limits, tier, ready, length, metric, locale, t, keepsFiles = true } = input;
+  if (!ready || !limits) return { state: 'pending', text: uploadLimitsPending(t, keepsFiles) };
   const guest = tier === 'anonymous';
   const dailyValue = metric === 'ai_ops' ? limits.aiOpsPerDay : metric === 'ops' ? limits.opsPerDay : 0;
   const facts: Facts = {
@@ -194,7 +207,7 @@ export function uploadLimitsCopy(input: UploadLimitsCopyInput): UploadLimitsCopy
     // the same window as internal/retention.GuestHours).
     guestRetention: guest ? formatRetentionPeriod(limits.resultRetentionHours, locale) : null,
   };
-  return { state: guest ? 'guest' : 'account', text: buildText(facts, guest, length, metric, t) };
+  return { state: guest ? 'guest' : 'account', text: buildText(facts, guest, length, metric, keepsFiles, t) };
 }
 
 /**
@@ -206,10 +219,11 @@ export function uploadLimitsCopy(input: UploadLimitsCopyInput): UploadLimitsCopy
 export function uploadLimitsSizers(args: {
   length: UploadLengthKind;
   metric: UploadDailyMetric;
+  keepsFiles?: boolean;
   locale: string;
   t: UploadLimitsTranslate;
 }): { guest: string; account: string } {
-  const { length, metric, locale, t } = args;
+  const { length, metric, locale, t, keepsFiles = true } = args;
   const wide = 8888;
   const facts: Facts = {
     size: unitFormat(locale, 'megabyte', wide, 'short'),
@@ -217,9 +231,10 @@ export function uploadLimitsSizers(args: {
     daily: countFormat(locale, wide),
     guestRetention: unitFormat(locale, 'hour', wide, 'long'),
   };
-  const guest = buildText(facts, true, length, metric, t) + UPLOAD_LIMITS_SEPARATOR + t(UPLOAD_LIMITS_KEYS.moreFree);
+  const guest =
+    buildText(facts, true, length, metric, keepsFiles, t) + UPLOAD_LIMITS_SEPARATOR + t(UPLOAD_LIMITS_KEYS.moreFree);
   const account =
-    buildText({ ...facts, guestRetention: null }, false, length, metric, t) +
+    buildText({ ...facts, guestRetention: null }, false, length, metric, keepsFiles, t) +
     UPLOAD_LIMITS_SEPARATOR +
     t(UPLOAD_LIMITS_KEYS.morePremium);
   return { guest, account };

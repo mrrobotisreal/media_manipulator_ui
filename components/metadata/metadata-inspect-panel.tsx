@@ -102,9 +102,9 @@ export default function MetadataInspectPanel({ accept = 'image/*,video/*,audio/*
           className="hidden"
           aria-label={t('embeddedToolPanel.selectFile')}
         />
-        {/* MM178: inspecting spends no allowance and probes no length, so the line states the
-            size cap and how long files are kept. */}
-        <UploadLimitsLine className="mt-3" length={null} metric={null} />
+        {/* MM178: inspecting spends no allowance, probes no length and deletes the file once
+            it is read (the hint above says so), so the line states the size cap alone. */}
+        <UploadLimitsLine className="mt-3" length={null} metric={null} keepsFiles={false} />
       </div>
     );
   }

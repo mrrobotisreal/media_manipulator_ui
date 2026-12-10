@@ -125,6 +125,20 @@ describe('uploadLimitsCopy', () => {
   });
 });
 
+describe('keepsFiles: false (metadata inspector, the file is deleted once read)', () => {
+  it('states no retention for a guest or an account, and nothing while pending', () => {
+    const guest = uploadLimitsCopy({ limits: GUEST, tier: 'anonymous', ready: true, length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
+    expect(guest.text).toBe(['interface:upgradeSurfaces.fileLimit{size=150 MB}', 'interface:uploadLimits.noAccount'].join(' · '));
+    const account = uploadLimitsCopy({ limits: FREE, tier: 'free', ready: true, length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
+    expect(account.text).toBe('interface:upgradeSurfaces.fileLimit{size=3 GB}');
+    const pending = uploadLimitsCopy({ limits: null, tier: 'anonymous', ready: true, length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
+    expect(pending).toEqual({ state: 'pending', text: '' });
+    const { guest: g, account: a } = uploadLimitsSizers({ length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
+    expect(g).not.toContain('guestDeleted');
+    expect(a).not.toContain('accountKept');
+  });
+});
+
 describe('formatting goes through Intl, in the page locale', () => {
   it('sizes in binary units', () => {
     expect(formatUploadSize(150 * MB, 'en-US')).toBe('150 MB');
