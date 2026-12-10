@@ -299,7 +299,8 @@
       "sizes": "{{before}} से {{after}}",
       "smaller": "{{before}} से {{after}}, {{percent}} छोटी",
       "larger": "{{before}} से {{after}}, मूल से बड़ी",
-      "lowerQuality": "छोटी फ़ाइल के लिए कम क्वालिटी आज़माएँ।"
+      "lowerQuality": "छोटी फ़ाइल के लिए कम क्वालिटी आज़माएँ।",
+      "target": "टारगेट {{target}}, नतीजा {{after}}"
     },
     "keepsUntil": "तक रखा जाएगा",
     "loading": "प्रीव्यू लोड हो रहा है…",
