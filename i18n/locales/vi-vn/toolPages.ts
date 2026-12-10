@@ -2964,7 +2964,7 @@ const viToolPages = {
       metaDescription: 'Chép lời âm thanh trực tuyến miễn phí. Chuyển bản ghi MP3, WAV, M4A, OGG hoặc FLAC thành văn bản thuần, phụ đề VTT hoặc SRT, hoặc JSON có dấu thời gian. Chạy trên GPU của chính chúng tôi, không dùng AI của bên thứ ba.',
       ogTitle: 'Chuyển âm thanh thành văn bản trực tuyến',
       ogDescription: 'Biến bản ghi âm, buổi phỏng vấn và ghi chú giọng nói thành văn bản. Miễn phí, không cần đăng ký.',
-      intro: 'Phỏng vấn, bài giảng, ghi chú giọng nói và bản ghi cuộc họp hữu ích hơn nhiều khi ở dạng văn bản: có thể tìm kiếm, trích dẫn, dịch. Media Manipulator chép lời âm thanh bằng mô hình Whisper trên máy chủ GPU do chúng tôi vận hành, nên bản ghi của bạn không bao giờ rời khỏi hạ tầng của chúng tôi, và trả về văn bản thuần, phụ đề VTT hoặc SRT, hoặc bản chép lời JSON có dấu thời gian cho từng từ.',
+      intro: 'Phỏng vấn, bài giảng, ghi chú giọng nói và bản ghi cuộc họp hữu ích hơn nhiều khi ở dạng văn bản: có thể tìm kiếm, trích dẫn, dịch. Media Manipulator chép lời âm thanh bằng mô hình Whisper trên máy chủ GPU do chúng tôi vận hành, nên bản ghi của bạn không bao giờ rời khỏi hạ tầng của chúng tôi, và trả về văn bản thuần, phụ đề VTT hoặc SRT, hoặc bản chép lời JSON có thời điểm bắt đầu và kết thúc của từng đoạn.',
       whatItDoes: [
         'Chép lời MP3, WAV, M4A, OGG, FLAC và các định dạng âm thanh khác bằng Whisper.',
         'Xuất văn bản thuần, VTT, SRT hoặc JSON có dấu thời gian.',
@@ -3037,7 +3037,7 @@ const viToolPages = {
         },
         {
           question: 'Tôi có thể nhận nhãn người nói không?',
-          answer: 'Chưa. Đầu ra JSON có dấu thời gian theo từng từ để bạn tự phân đoạn.',
+          answer: 'Chưa. Mỗi đoạn trong đầu ra JSON đều có thời điểm bắt đầu và thời điểm kết thúc.',
         },
         {
           question: 'Việc này có bị tính vào hạn mức của tôi không?',

@@ -6430,7 +6430,7 @@ const esToolPages = {
       metaDescription: 'Transcripción de audio gratuita en línea. Convierte grabaciones MP3, WAV, M4A, OGG o FLAC en texto sin formato, subtítulos VTT o SRT, o JSON con marcas de tiempo. Se ejecuta en nuestra propia GPU, sin IA de terceros.',
       ogTitle: 'Transcribir audio a texto en línea',
       ogDescription: 'Grabaciones, entrevistas y notas de voz a texto. Gratis, sin registro.',
-      intro: 'Las entrevistas, las clases, las notas de voz y las grabaciones de reuniones son mucho más útiles como texto: se pueden buscar, citar y traducir. Media Manipulator transcribe el audio con un modelo Whisper en un servidor GPU que operamos nosotros, así que tu grabación nunca sale de nuestra infraestructura, y devuelve texto sin formato, subtítulos VTT o SRT, o una transcripción JSON con marcas de tiempo por palabra.',
+      intro: 'Las entrevistas, las clases, las notas de voz y las grabaciones de reuniones son mucho más útiles como texto: se pueden buscar, citar y traducir. Media Manipulator transcribe el audio con un modelo Whisper en un servidor GPU que operamos nosotros, así que tu grabación nunca sale de nuestra infraestructura, y devuelve texto sin formato, subtítulos VTT o SRT, o una transcripción JSON con un tiempo de inicio y de fin para cada segmento.',
       whatItDoes: [
         'Transcribe MP3, WAV, M4A, OGG, FLAC y otros audios con Whisper.',
         'Genera texto sin formato, VTT, SRT o JSON con marcas de tiempo.',
@@ -6503,7 +6503,7 @@ const esToolPages = {
         },
         {
           question: '¿Puedo obtener etiquetas de hablante?',
-          answer: 'Todavía no. La salida JSON tiene marcas de tiempo por palabra con las que puedes segmentar.',
+          answer: 'Todavía no. Cada segmento de la salida JSON tiene un tiempo de inicio y uno de fin.',
         },
         {
           question: '¿Esto cuenta para mi cupo?',

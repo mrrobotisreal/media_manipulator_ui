@@ -1,3 +1,4 @@
+import { fetchPublicFeatures, type FeaturesFetcher } from '@/lib/features/api';
 import { getBaseURL } from '@/lib/utils';
 
 /**
@@ -223,14 +224,18 @@ export async function sendGeneralFeedback(fetcher: FeedbackFetcher, body: Genera
 }
 
 /**
- * Whether the general box can be offered (the footer and Account links). There is no job to
- * read, so this asks for a job id that cannot exist: mounted routes answer the JSON 404,
- * unmounted ones gin's plain 404, a store-less API a 503 (treated as off). One request per
- * tab session; the answer is kept in sessionStorage (`mm.feedback.enabled`).
+ * Whether the general box can be offered (the footer and Account links). One answer per tab
+ * session, kept in sessionStorage (`mm.feedback.enabled`).
+ *
+ * MM190: asks the API's public `GET /api/features` (`{feedback}`, a 200 with a 5-minute HTTP
+ * cache, sent without identity). An API from before MM190 answers that with a 404; then the
+ * old probe runs (`legacyProbe`). Any other failure (network, 5xx, 429, a body that is not the
+ * contract) says nothing about the flag: offer nothing now, ask again on the next page.
+ *
+ * `fetcher` is the identity-carrying fetch the legacy probe uses (authedFetch in the app);
+ * `featuresFetcher` defaults to a plain fetch with no credentials.
  */
-const PROBE_JOB = 'feedback-probe';
-
-export async function probeFeedbackEnabled(fetcher: FeedbackFetcher): Promise<boolean> {
+export async function probeFeedbackEnabled(fetcher: FeedbackFetcher, featuresFetcher?: FeaturesFetcher): Promise<boolean> {
   if (isFeedbackOff()) return false;
   try {
     const cached = window.sessionStorage.getItem(PROBE_KEY);
@@ -241,10 +246,10 @@ export async function probeFeedbackEnabled(fetcher: FeedbackFetcher): Promise<bo
   }
   let on = false;
   try {
-    const state = await fetchJobFeedback(fetcher, PROBE_JOB);
-    on = state.status !== 'off';
+    const features = await fetchPublicFeatures(featuresFetcher);
+    on = features ? features.feedback : await legacyProbe(fetcher);
   } catch {
-    // A network failure says nothing about the flag: offer nothing now, ask again next page.
+    // Not an answer about the flag: offer nothing now, ask again next page.
     return false;
   }
   if (!on) {
@@ -257,4 +262,16 @@ export async function probeFeedbackEnabled(fetcher: FeedbackFetcher): Promise<bo
     // Private mode: the next page asks again.
   }
   return true;
+}
+
+/**
+ * The pre-MM190 check, for an API without /api/features: there is no job to read, so it asks
+ * for a job id that cannot exist. Mounted routes answer the JSON 404, unmounted ones gin's
+ * plain 404, a store-less API a 503 (treated as off). Throws on a network failure.
+ */
+const PROBE_JOB = 'feedback-probe';
+
+async function legacyProbe(fetcher: FeedbackFetcher): Promise<boolean> {
+  const state = await fetchJobFeedback(fetcher, PROBE_JOB);
+  return state.status !== 'off';
 }

@@ -54,6 +54,39 @@ export function isEnglishOnlyPath(path: string): boolean {
   );
 }
 
+/**
+ * MM176: addresses people and crawlers guess, each sent to the page that answers it. Exact
+ * match or the path with a trailing slash (`/docs/x`, `/faqs` and `/tools/login` stay 404s).
+ * One permanent (308) hop with the query string kept. The locale prefix is kept when the
+ * target is translated (`/de/faq` → `/de/pricing#faq`) and dropped when it is English only
+ * (`/de/signup` → `/sign-up`, the rule above). A target's own query wins: `auth=signin` opens
+ * the sign-in window (`lib/auth/authParam.ts`). `/docs` changes when a public API and its
+ * docs exist.
+ */
+export const LEGACY_PATH_REDIRECTS: Readonly<Record<string, string>> = {
+  '/login': '/account?auth=signin',
+  '/signin': '/account?auth=signin',
+  '/sign-in': '/account?auth=signin',
+  '/log-in': '/account?auth=signin',
+  '/signup': '/sign-up',
+  '/register': '/sign-up',
+  '/faq': '/pricing#faq',
+  '/docs': '/tutorials',
+};
+
+/** The 308 for a legacy `path` (locale prefix already removed), or null. */
+function legacyRedirect(request: NextRequest, path: string, prefix: string | null, translator: boolean): NextResponse | null {
+  const target = LEGACY_PATH_REDIRECTS[path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path];
+  if (!target) return null;
+  const url = new URL(target, request.nextUrl.origin);
+  // Translator deployments keep their own locale's view of English-only pages too.
+  if (prefix && (translator || !isEnglishOnlyPath(url.pathname))) url.pathname = `/${prefix}${url.pathname}`;
+  const params = new URLSearchParams(request.nextUrl.search);
+  url.searchParams.forEach((value, key) => params.set(key, value));
+  url.search = params.toString();
+  return NextResponse.redirect(url, 308);
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -79,6 +112,9 @@ export function proxy(request: NextRequest) {
   // /en/... → permanent redirect to the canonical unprefixed URL (production).
   // Translator deployments serve it instead: it is their English view.
   if (pathname === '/en' || pathname.startsWith('/en/')) {
+    // MM176: `/en/login` goes straight to the target (one hop; `/en/account` on a translator).
+    const legacy = legacyRedirect(request, pathname.slice('/en'.length) || '/', translatorHome ? 'en' : null, !!translatorHome);
+    if (legacy) return legacy;
     if (translatorHome) return NextResponse.next();
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice('/en'.length) || '/';
@@ -89,6 +125,8 @@ export function proxy(request: NextRequest) {
 
   // Any registered prefix (i18n/locales.ts) — already locale-prefixed.
   if (first && isSupportedPrefix(first)) {
+    const legacy = legacyRedirect(request, pathname.slice(first.length + 1) || '/', first, !!translatorHome);
+    if (legacy) return legacy;
     // MM145: /sign-up is English only until MM146 translates it (MM175: so are the
     // /alternatives/ pages). A localized QR or campaign link permanently redirects to the
     // English page with its query string (`?m=hoodie`, utm_*) intact; a page-level redirect
@@ -103,6 +141,11 @@ export function proxy(request: NextRequest) {
     }
     return NextResponse.next();
   }
+
+  // MM176: guessed addresses (/login, /faq, ...). On a translator deployment the next hop adds
+  // its locale.
+  const legacy = legacyRedirect(request, pathname, null, !!translatorHome);
+  if (legacy) return legacy;
 
   // Translator deployment: unprefixed → the deployment's locale (temporary, so
   // nothing caches it beyond the deployment that issued it).

@@ -91,3 +91,13 @@ describe('footer Cookie settings (MM82 decision 4)', () => {
     expect(requestConsentReview).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('footer FAQ link (MM176)', () => {
+  it('sits right after Pricing and opens the pricing page’s questions, localized', () => {
+    render(<Footer />);
+    const faq = screen.getByRole('link', { name: core.footer.faq });
+    expect(faq.getAttribute('href')).toBe('/ru/pricing#faq');
+    const pricing = screen.getByRole('link', { name: core.topNav.pricing });
+    expect(faq.closest('li')!.previousElementSibling).toBe(pricing.closest('li'));
+  });
+});

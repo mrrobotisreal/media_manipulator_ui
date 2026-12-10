@@ -47,7 +47,7 @@ const isNavActive = (currentPath: string, linkHref: string): boolean => {
 // row has no room for them: with them, the links need 1297px (English) to
 // 1432px (Russian) on one line, which either wrapped two-word links onto two
 // lines or pushed the row off-screen on a 1280-1440px laptop.
-const NAV_LINKS: { key: string; href: string; desktop?: false }[] = [
+const NAV_LINKS: { key: string; href: string; desktop?: false; labelKey?: string }[] = [
   { key: "home", href: "/" },
   { key: "tools", href: "/tools" },
   { key: "voices", href: "/voices" },
@@ -57,6 +57,8 @@ const NAV_LINKS: { key: string; href: string; desktop?: false }[] = [
   { key: "blog", href: "/blog" },
   // MM85: mobile sheet only; the desktop row has no room (see above).
   { key: "contact", href: "/contact", desktop: false },
+  // MM176: the pricing page's questions, beside the footer's link. Mobile sheet only.
+  { key: "faq", href: "/pricing#faq", desktop: false, labelKey: "interface:footer.faq" },
   { key: "privacyPolicy", href: "/privacy-policy", desktop: false },
   { key: "termsOfService", href: "/terms-of-service", desktop: false },
   // { key: "blog", href: "/blog" },
@@ -99,7 +101,7 @@ const TopNav: React.FC = () => {
     key: link.key,
     href: localized(link.href),
     active: isNavActive(neutralPath, link.href),
-    title: t(`interface:topNav.${link.key}`),
+    title: t(link.labelKey ?? `interface:topNav.${link.key}`),
     desktop: link.desktop !== false,
   }));
 
