@@ -297,7 +297,8 @@
       "sizes": "{{before}} → {{after}}",
       "smaller": "{{before}} → {{after}}，縮小 {{percent}}",
       "larger": "{{before}} → {{after}}，比原始檔案更大",
-      "lowerQuality": "想要更小的檔案，可以試試較低的品質。"
+      "lowerQuality": "想要更小的檔案，可以試試較低的品質。",
+      "target": "目標 {{target}}，結果 {{after}}"
     },
     "keepsUntil": "保留至",
     "loading": "正在載入預覽…",
