@@ -79,7 +79,7 @@
   },
   "specializedToolShell": {
     "dropHere": "將你的{{hint}}拖放到這裡",
-    "selectHint": "或點選以從電腦中選擇。訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。",
+    "selectHint": "或點選以從電腦中選擇",
     "selectFile": "選擇檔案",
     "removeFile": "移除檔案",
     "uploadingPercent": "上傳中 {{percent}}%",
@@ -109,7 +109,7 @@
       "audio": "音訊",
       "pdf": "PDF"
     },
-    "selectHint": "或點選以從電腦中選擇。訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。",
+    "selectHint": "或點選以從電腦中選擇",
     "selectFile": "選擇檔案",
     "removeFile": "移除檔案",
     "uploadingPercent": "上傳中 {{percent}}%",

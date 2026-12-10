@@ -7,6 +7,9 @@ import { describe as describeResult } from '@/lib/results/describe';
 import { ResultPanel } from '@/components/results/result-panel';
 import { FailedJobFeedback } from '@/components/feedback/failed-job-feedback';
 import { QuotaChip } from '@/components/quota-chip';
+import { UploadLimitsLine } from '@/components/account/upload-limits-line';
+import { quotaMetricForTask } from '@/lib/auth/quotaMetric';
+import { lengthKindForAccept } from '@/lib/auth/uploadLimitsCopy';
 import { DropzoneCopy, SELECT_FILE_BUTTON, dropzoneClass } from '@/components/tools/panel-chrome';
 import { getFileType } from '@/lib/utils';
 import {
@@ -234,6 +237,12 @@ const SpecializedToolShell: React.FC<SpecializedToolShellProps> = ({
             accept={accept}
             onChange={handleFileSelect}
             className="hidden"
+          />
+          {/* MM178: the visitor's limits for this box (the shell mirrors it). */}
+          <UploadLimitsLine
+            className="mt-3"
+            length={lengthKindForAccept(accept)}
+            metric={quotaMetricForTask(quotaTask)}
           />
         </div>
       ) : (

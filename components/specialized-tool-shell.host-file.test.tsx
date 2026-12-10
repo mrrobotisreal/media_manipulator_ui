@@ -16,6 +16,7 @@ vi.mock('@/i18n/useLocalization', () => ({
       return typeof found === 'string' ? found : key;
     },
     formatFileSize: (n: number) => `${n} B`,
+    language: { code: 'en-US' },
   }),
 }));
 vi.mock('@/lib/auth/AuthProvider', () => ({ useAuth: () => null }));

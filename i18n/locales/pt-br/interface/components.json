@@ -191,6 +191,13 @@
     "nudgeBodyPremium": "O Premium adiciona exportações em 4K, processamento prioritário e zero anúncios.",
     "nudgeAction": "Veja o que você ganha"
   },
+  "uploadLimits": {
+    "audioLength": "Áudios de até {{duration}}",
+    "mediaLength": "Vídeos e áudios de até {{duration}}",
+    "guestDeleted": "Arquivos excluídos após {{period}}",
+    "noAccount": "Não precisa de conta",
+    "accountKept": "Arquivos guardados pelo tempo que você escolheu em Conta"
+  },
   "consentBanner": {
     "label": "Escolhas de cookies e análise",
     "body": "Usamos análise própria e que respeita a privacidade para saber quais ferramentas são usadas e onde elas falham. Seus arquivos nunca fazem parte disso, e você pode mudar essa escolha a qualquer momento.",

@@ -189,6 +189,13 @@
     "nudgeBodyPremium": "Premium新增4K导出、优先处理，并且无广告。",
     "nudgeAction": "看看你能获得什么"
   },
+  "uploadLimits": {
+    "audioLength": "音频最长{{duration}}",
+    "mediaLength": "视频和音频最长{{duration}}",
+    "guestDeleted": "文件在{{period}}后删除",
+    "noAccount": "无需账号",
+    "accountKept": "文件按你在“账号”中选择的时长保留"
+  },
   "consentBanner": {
     "label": "Cookie和分析选项",
     "body": "我们使用尊重隐私的第一方分析来了解哪些工具被使用以及哪里出了问题。你的文件绝不会包含在内，并且你可以随时更改此设置。",

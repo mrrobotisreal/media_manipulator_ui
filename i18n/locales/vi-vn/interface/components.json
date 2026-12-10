@@ -189,6 +189,13 @@
     "nudgeBodyPremium": "Premium thêm xuất 4K, xử lý ưu tiên và không quảng cáo.",
     "nudgeAction": "Xem bạn nhận được gì"
   },
+  "uploadLimits": {
+    "audioLength": "Âm thanh dài tối đa {{duration}}",
+    "mediaLength": "Video và âm thanh dài tối đa {{duration}}",
+    "guestDeleted": "Tệp bị xóa sau {{period}}",
+    "noAccount": "Không cần tài khoản",
+    "accountKept": "Tệp được lưu trong thời gian bạn chọn ở Tài khoản"
+  },
   "consentBanner": {
     "label": "Lựa chọn về cookie và phân tích",
     "body": "Chúng tôi dùng phân tích của bên thứ nhất, tôn trọng quyền riêng tư, để biết công cụ nào được dùng và lỗi ở đâu. Tệp của bạn không bao giờ nằm trong đó, và bạn có thể thay đổi lựa chọn này bất cứ lúc nào.",

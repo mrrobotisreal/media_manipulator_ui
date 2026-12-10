@@ -79,7 +79,7 @@
   },
   "specializedToolShell": {
     "dropHere": "{{hint}}をここにドロップ",
-    "selectHint": "またはクリックしてパソコンから選択。ゲストのファイルは24時間保存されます。無料アカウントなら24時間から2年までの間で選べます。",
+    "selectHint": "またはクリックしてパソコンから選択",
     "selectFile": "ファイルを選択",
     "removeFile": "ファイルを削除",
     "uploadingPercent": "アップロード中 {{percent}}%",
@@ -109,7 +109,7 @@
       "audio": "音声",
       "pdf": "PDF"
     },
-    "selectHint": "またはクリックしてパソコンから選択。ゲストのファイルは24時間保存されます。無料アカウントなら24時間から2年までの間で選べます。",
+    "selectHint": "またはクリックしてパソコンから選択",
     "selectFile": "ファイルを選択",
     "removeFile": "ファイルを削除",
     "uploadingPercent": "アップロード中 {{percent}}%",
