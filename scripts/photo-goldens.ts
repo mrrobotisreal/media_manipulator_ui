@@ -14,6 +14,7 @@ import {
   EXTRA_DOC_LAYERS,
   EXTRA_FULL_DOCS,
   GEOMETRY_BORDER_PX,
+  TEXT_GOLDEN_DOCS,
   buildFullDoc,
   FIXTURES_ROOT,
   GOLDEN_IMAGES,
@@ -24,6 +25,9 @@ import {
   goldenPath,
   renderGolden,
 } from '../lib/photo/goldens';
+import { GOLDEN_ASPECT, shapeBody, shapeCase } from '../lib/photo/text/goldenText';
+import { SHAPING_CASES } from '../lib/photo/text/shapingCases';
+import { SHAPING_DIR } from '../lib/photo/text/shapingFixtures';
 
 for (const [name, layers] of Object.entries(EXTRA_DOC_LAYERS)) {
   const p = goldenDocPath(name);
@@ -35,6 +39,18 @@ for (const [name, body] of Object.entries(EXTRA_FULL_DOCS)) {
   const p = goldenDocPath(name);
   writeFileSync(p, `${canonicalPhotoDoc(buildFullDoc(body()))}\n`);
 }
+
+// MM221: text raster golden docs (shaped here, so renderers only fill) and the shaping goldens.
+async function writeText() {
+  for (const [name, body] of Object.entries(TEXT_GOLDEN_DOCS)) {
+    writeFileSync(goldenDocPath(name), `${canonicalPhotoDoc(buildFullDoc(await shapeBody(body(), GOLDEN_ASPECT)))}\n`);
+  }
+  mkdirSync(SHAPING_DIR, { recursive: true });
+  for (const [name, c] of Object.entries(SHAPING_CASES)) {
+    writeFileSync(join(SHAPING_DIR, `${name}.json`), `${JSON.stringify(await shapeCase(c))}\n`);
+  }
+}
+void writeText().then(() => {
 
 mkdirSync(dirname(goldenPath('x', 'y')), { recursive: true });
 const manifest: Record<string, unknown> = {};
@@ -51,3 +67,4 @@ for (const { name, doc } of goldenDocs()) {
 }
 writeFileSync(join(FIXTURES_ROOT, 'golden-manifest.json'), `${JSON.stringify(manifest, null, 1)}\n`);
 console.log(`${n} goldens`);
+});
