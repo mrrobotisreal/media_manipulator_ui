@@ -27,7 +27,7 @@ import { STUDIO_LOOKS } from '@/lib/studio/looks';
 /** The slice of the Darkroom store the adapter needs (the real store satisfies it). */
 export interface StudioCopilotState {
   project: StudioProject | null;
-  assets: Record<string, { asset: { originalFileName: string; displayName?: string; mediaKind: StudioDigestAsset['kind']; durationSeconds: number } } | undefined>;
+  assets: Record<string, { asset: { originalFileName: string; displayName?: string; mediaKind: StudioDigestAsset['kind']; durationSeconds: number; hasAudio?: boolean }; status?: string } | undefined>;
   playhead: number;
   selectedClipIds: string[];
   past: StudioProject[];
@@ -67,15 +67,15 @@ export interface StudioAdapterDeps {
 const timelineLength = (p: StudioProject) => Math.max(0, ...p.tracks.flatMap((tr) => tr.clips.map(clipEnd)));
 
 /** Ops whose result is visible in the preview (the verify loop sends a frame after these). */
-export const STUDIO_VISUAL_OPS: ReadonlySet<string> = new Set(['grade', 'apply_look', 'add_title', 'set_transform', 'set_canvas', 'set_keyframes', 'set_transition', 'freeze_frame']);
+export const STUDIO_VISUAL_OPS: ReadonlySet<string> = new Set(['grade', 'apply_look', 'add_title', 'set_transform', 'set_canvas', 'set_keyframes', 'set_transition', 'freeze_frame', 'add_clip']);
 
 /** The plain-words "what I changed" lines of an applied op list (templated keys, never model text). */
-export function describeStudioOps(ops: StudioOp[], before: StudioProject, t: Translate): string[] {
-  return ops.flatMap((o) => describeStudioOp(o, before, t));
+export function describeStudioOps(ops: StudioOp[], before: StudioProject, t: Translate, assets?: StudioCopilotState['assets']): string[] {
+  return ops.flatMap((o) => describeStudioOp(o, before, t, assets));
 }
 
-/** One op's lines (the change card shows them per op). */
-export function describeStudioOp(o: StudioOp, before: StudioProject, t: Translate): string[] {
+/** One op's lines (the change card shows them per op). `assets` names a bin file for add_clip. */
+export function describeStudioOp(o: StudioOp, before: StudioProject, t: Translate, assets?: StudioCopilotState['assets']): string[] {
   const clipName = (id: string) => {
     for (const tr of before.tracks) {
       const c = tr.clips.find((x) => x.id === id);
@@ -147,6 +147,17 @@ export function describeStudioOp(o: StudioOp, before: StudioProject, t: Translat
       case 'set_canvas':
         k('canvas', { aspect: (CANVAS_ASPECTS as readonly string[]).includes(o.aspect) ? o.aspect : '' });
         break;
+      case 'add_clip': {
+        // MM210: the bin file's own name and the track it goes on (the first unlocked one of its kind by default).
+        const a = assets?.[o.assetId];
+        const name = a ? a.asset.displayName || a.asset.originalFileName : o.assetId;
+        const kind = a?.asset.mediaKind === 'audio' ? 'audio' : 'video';
+        const first = before.tracks.filter((tr) => tr.kind === kind && !tr.locked).sort((x, y) => x.index - y.index)[0];
+        const track = o.track ? o.track.toUpperCase() : first ? trackLabel(first) : kind === 'audio' ? 'A1' : 'V1';
+        if (o.start === undefined) k('addClipEnd', { name, track });
+        else k('addClip', { name, track, at: Math.round(o.start * 10) / 10 });
+        break;
+      }
       case 'ripple_delete_range':
         k('rippleRange', { from: Math.round(o.startSeconds * 10) / 10, to: Math.round(o.endSeconds * 10) / 10, seconds: Math.round((o.endSeconds - o.startSeconds) * 10) / 10 });
         break;
@@ -157,8 +168,8 @@ export function describeStudioOp(o: StudioOp, before: StudioProject, t: Translat
 
 
 /** Per-op lines of the change card (MM114). */
-export function studioChangeLines(ops: StudioOp[], before: StudioProject, t: Translate): CopilotChangeLine[] {
-  return perOpLines(ops, (o) => describeStudioOp(o, before, t));
+export function studioChangeLines(ops: StudioOp[], before: StudioProject, t: Translate, assets?: StudioCopilotState['assets']): CopilotChangeLine[] {
+  return perOpLines(ops, (o) => describeStudioOp(o, before, t, assets));
 }
 
 /** The user-facing numbers of a clip that an op can change (the diff card compares these). */
@@ -299,7 +310,7 @@ export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
       const token: CopilotEditToken = { id: tokenSeq };
       tokens.set(token.id, { after: after.project as StudioProject, depth: after.past.length });
       const list = ops as StudioOp[];
-      return { ok: true, token, opCount: list.length, opKinds: Array.from(new Set(list.map((o) => o.op))), changes: describeStudioOps(list, before, deps.t), lines: studioChangeLines(list, before, deps.t) };
+      return { ok: true, token, opCount: list.length, opKinds: Array.from(new Set(list.map((o) => o.op))), changes: describeStudioOps(list, before, deps.t, s.assets), lines: studioChangeLines(list, before, deps.t, s.assets) };
     },
     preview(ops): CopilotPreviewResult {
       const s = deps.store.getState();
@@ -307,6 +318,8 @@ export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
       const ctx = {
         assetKind: (id: string) => s.assets[id]?.asset.mediaKind,
         assetDuration: (id: string) => s.assets[id]?.asset.durationSeconds,
+        assetReady: (id: string) => (s.assets[id]?.status ?? 'ready') === 'ready',
+        assetHasAudio: (id: string) => !!s.assets[id]?.asset.hasAudio,
         lockedViolation,
         signedIn: deps.signedIn?.(),
         captionWordEdit: deps.captionWordEdit?.(),
@@ -319,7 +332,7 @@ export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
       for (const op of list) {
         const step = applyStudioOps(running, [op], ctx);
         if (!step.ok) return step;
-        const text = describeStudioOp(op, running, deps.t).join('; ');
+        const text = describeStudioOp(op, running, deps.t, s.assets).join('; ');
         if (text) lines.push({ text, op: op.op, raw: op, ...(op.reason ? { reason: op.reason } : {}), values: studioValueChanges(running, step.project, deps.t) });
         running = step.project;
       }

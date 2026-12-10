@@ -187,7 +187,9 @@
           "captionWords_one": "Emphasised {{count}} caption word",
           "captionWords_other": "Emphasised {{count}} caption words",
           "canvas": "Changed the frame to {{aspect}}",
-          "rippleRange": "Cut {{seconds}} s from {{from}} s to {{to}} s and closed the gap"
+          "rippleRange": "Cut {{seconds}} s from {{from}} s to {{to}} s and closed the gap",
+          "addClip": "Added {{name}} to {{track}} at {{at}} s",
+          "addClipEnd": "Added {{name}} to the end of {{track}}"
         },
         "field": {
           "opacity": "Opacity",
