@@ -49,6 +49,7 @@ import {
 } from '@/components/tools/panel-chrome';
 import { DeepLinkContext, useDeepLinkOptions } from '@/lib/assistant/toolOptions/useDeepLink';
 import type { OptionValues } from '@/lib/assistant/toolOptions/codec';
+import type { CompressTargetProps } from '@/lib/analytics/events';
 import { isVocalStemJob } from '@/lib/results/mp3Download';
 import { isStemFormatChoice, isStemOperation, stemOutputFormat, type StemFormatChoice } from '@/lib/audio/stemFormat';
 
@@ -258,6 +259,8 @@ export interface ImageFormPresets {
   defaultFilter?: string;
   /** MM116a: validated `?o=` deep-link options (lib/assistant/toolOptions), win over the defaults. */
   options?: OptionValues;
+  /** MM185: the compress-image page offers a target size in KB (JPG and WebP). */
+  targetSize?: boolean;
 }
 
 /** Output containers/codecs the embedded video converter understands. Mirrors
@@ -712,7 +715,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     if (file) onFileChosen(file);
   }, []);
 
-  const handleConvert = (data: ConversionFormData) => {
+  const handleConvert = (data: ConversionFormData, compress?: CompressTargetProps) => {
     if (!selectedFile) return;
     setConversionOptions(data);
     setConversionJob(null);
@@ -721,7 +724,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     // the clock that produces a real duration. Emitting a "conversion started" event at the
     // click, as the old code did, counted submissions that the server rejected as
     // conversions and made the funnel's success rate look worse than it was.
-    convertMutate({ file: selectedFile, options: data });
+    convertMutate({ file: selectedFile, options: data, compress });
   };
 
   // EXIF page: "Strip everything" in the inspector. Same container as the input (HEIC/TIFF/BMP
@@ -896,6 +899,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     effect: preset?.kind === 'image_effect' ? preset.effect : undefined,
     defaultFilter: preset?.kind === 'image_effect' ? preset.filter : undefined,
     options: deepLink,
+    targetSize: defaultTask === 'compress_image',
   };
 
   const pdfPresets: PdfFormPresets = {

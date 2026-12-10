@@ -2155,5 +2155,35 @@
         "pro": "Exports above {{mp}} MP are included with Pro."
       }
     }
+  },
+  "compressTarget": {
+    "modeLabel": "Compress by",
+    "modes": {
+      "quality": "Quality",
+      "target": "Target size"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "Email"
+    },
+    "video": {
+      "label": "Make the file no larger than",
+      "chipsLabel": "Size limits of common places to send video",
+      "empty": "Type a size, or pick where the video is going.",
+      "hint": "The result will be {{target}} or smaller. We pick the bitrate, and the resolution if the size needs it.",
+      "alreadyUnder": "This file is {{size}}, already under {{target}}. There is nothing to compress; send it as it is, or pick a smaller size.",
+      "tooSmall": "This video cannot get that small. The smallest possible is about {{size}}, or trim the video first.",
+      "useSmallest": "Use {{size}}",
+      "note": "Two passes over the video: the first measures it, the second spends the size you set. It takes about twice as long as compressing by quality."
+    },
+    "image": {
+      "label": "Make the image no larger than",
+      "chipsLabel": "Common image size limits",
+      "empty": "Type a size in KB, or pick one. Leave it empty to use the quality number.",
+      "hint": "The result will be {{target}} or smaller. We try qualities first, then shrink the dimensions if that is not enough.",
+      "alreadyUnder": "This image is {{size}}, already under {{target}}. There is nothing to compress; pick a smaller size.",
+      "formatOnly": "A target size works with JPG or WebP. PNG is lossless, so pick JPG or WebP as the output to aim at a size.",
+      "qualityByTarget": "Set by the target size."
+    }
   }
 }

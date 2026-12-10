@@ -20,7 +20,7 @@ import {
   trimValid,
 } from '@/lib/assistant/toolOptions/requests';
 import type { ConversionFormData } from '@/schemas/types';
-import { MB, VIDEO_TARGET_BOUNDS, targetBytesFrom, videoPresetById, videoPresetBytes } from '@/lib/compressPresets';
+import { MB, VIDEO_TARGET_BOUNDS, compressTags, targetBytesFrom, videoPresetById, videoPresetBytes } from '@/lib/compressPresets';
 import type { SpecializedToolOptions } from '@/lib/useSpecializedMediaTool';
 import type { TranscribeFormData, TranscribeOutputFormat } from '@/lib/useTranscribeFile';
 
@@ -42,7 +42,7 @@ export interface JobEmbed {
 export type FileKind = 'image' | 'video' | 'audio' | 'pdf';
 
 export type JobPlan =
-  | { submit: 'convert'; needs: FileKind[]; request: ConversionFormData }
+  | { submit: 'convert'; needs: FileKind[]; request: ConversionFormData; compress?: ReturnType<typeof compressTags> }
   | { submit: 'specialized'; needs: FileKind[]; request: SpecializedToolOptions }
   | { submit: 'transcribe'; needs: FileKind[]; request: TranscribeFormData };
 
@@ -80,6 +80,7 @@ export function planJob(family: string, o: OptionValues, embed: JobEmbed): JobPl
   const videoFormat = embed.lockedVideoOutputFormat ?? str(o.format) ?? embed.defaultVideoOutputFormat ?? 'mp4';
   switch (family) {
     case 'video:compress': {
+      const targetSizeBytes = videoTargetBytesOf(o);
       const level = (COMPRESSION_LEVELS as readonly string[]).includes(str(o.level) ?? '') ? (o.level as (typeof COMPRESSION_LEVELS)[number]) : ((COMPRESSION_LEVELS as readonly string[]).includes(embed.defaultVideoCompressionPreset ?? '') ? (embed.defaultVideoCompressionPreset as (typeof COMPRESSION_LEVELS)[number]) : 'balanced');
       const resolution = (RESOLUTIONS as readonly string[]).includes(str(o.resolution) ?? '') ? (o.resolution as (typeof RESOLUTIONS)[number]) : 'keep';
       return {
@@ -93,8 +94,9 @@ export function planJob(family: string, o: OptionValues, embed: JobEmbed): JobPl
           stripAudio: o.stripAudio === true,
           crfOverride: numOf(o.crf) ?? '',
           // MM185: a preset chip or a typed size (the page's own rule: the preset wins).
-          targetSizeBytes: videoTargetBytesOf(o),
+          targetSizeBytes,
         }),
+        compress: compressTags(targetSizeBytes, videoPresetById(str(o.preset))?.id),
       };
     }
     case 'video:resize':

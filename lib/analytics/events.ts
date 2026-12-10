@@ -620,7 +620,20 @@ export interface UploadFailedProps {
   transport?: 'post' | 'presigned_put';
 }
 
-export interface JobStartedProps {
+/**
+ * MM185: how a compression was asked for, on job_started and repeated on its terminal event.
+ * Only compress video / compress image send these.
+ */
+export interface CompressTargetProps {
+  /** `quality` (level or quality number) or `target_size` (a size in bytes). */
+  compress_mode?: 'quality' | 'target_size';
+  /** The size the visitor asked for, in bytes (target_size only). */
+  target_size_bytes?: number;
+  /** The chip that set the size (video discord|whatsapp|email, image 50kb|100kb|200kb|1mb), or `custom`. */
+  target_preset?: string;
+}
+
+export interface JobStartedProps extends CompressTargetProps {
   job_id: string;
   /** A stable hash of the option set, so popular configurations are countable. */
   options_hash?: string;
@@ -628,7 +641,7 @@ export interface JobStartedProps {
   source_format?: string;
 }
 
-export interface JobCompletedProps {
+export interface JobCompletedProps extends CompressTargetProps {
   job_id: string;
   /** From lib/analytics/jobTimings, never from component state. */
   duration_ms?: number;
@@ -638,7 +651,7 @@ export interface JobCompletedProps {
   queue_wait_ms?: number;
 }
 
-export interface JobFailedProps {
+export interface JobFailedProps extends CompressTargetProps {
   job_id: string;
   duration_ms?: number;
   reason?: string;

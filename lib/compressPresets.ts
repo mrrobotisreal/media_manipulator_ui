@@ -34,8 +34,13 @@ export type TargetPresetProp = VideoPresetId | ImagePresetId | 'custom';
 
 export interface VideoSizePreset {
   id: VideoPresetId;
-  /** Plain-text platform name shown on the chip (a brand name, never translated). */
+  /** The platform whose page the number comes from (a brand name, never translated). */
   platform: string;
+  /**
+   * The chip's word when it is not the platform: "Email" is a word to translate
+   * (`compressTarget.presetNames.email`), while Discord and WhatsApp are names shown as they are.
+   */
+  labelKey?: 'compressTarget.presetNames.email';
   /** The limit in decimal megabytes. */
   megabytes: number;
   /** The platform's own page the number was read from. */
@@ -67,6 +72,7 @@ export const VIDEO_SIZE_PRESETS: readonly VideoSizePreset[] = [
   {
     id: 'email',
     platform: 'Gmail',
+    labelKey: 'compressTarget.presetNames.email',
     megabytes: 25,
     source: 'https://support.google.com/mail/answer/6584',
     readOn: '2026-12-10',
@@ -88,6 +94,11 @@ export const IMAGE_TARGET_BOUNDS = { min: 1 * KB, max: 100 * MB } as const;
 export const IMAGE_TARGET_FORMATS = ['jpg', 'webp'] as const;
 
 export const videoPresetBytes = (p: VideoSizePreset): number => p.megabytes * MB;
+
+/** A video preset's limit in megabytes, for page copy (`${presetMegabytes('discord')} MB`). */
+export function presetMegabytes(id: VideoPresetId): number {
+  return VIDEO_SIZE_PRESETS.find((p) => p.id === id)!.megabytes;
+}
 
 export function videoPresetById(id: string | null | undefined): VideoSizePreset | undefined {
   return VIDEO_SIZE_PRESETS.find((p) => p.id === id);
@@ -138,3 +149,21 @@ export function formatDecimalSize(bytes: number, formatNumber: NumberFormatter, 
   }
   return `${formatNumber(bytes / KB, { maximumFractionDigits: bytes < 10 * KB ? 1 : 0 })} ${t('units.kilobytes', { defaultValue: 'KB' })}`;
 }
+
+/**
+ * The analytics tags of a compression (MM185): `quality` when no target is set, otherwise the
+ * target in bytes and the chip that set it (`custom` when typed).
+ */
+export function compressTags(
+  targetBytes: number | null | undefined,
+  preset: VideoPresetId | ImagePresetId | null | undefined,
+): { compress_mode: 'quality' | 'target_size'; target_size_bytes?: number; target_preset?: TargetPresetProp } {
+  if (typeof targetBytes !== 'number' || !(targetBytes > 0)) return { compress_mode: 'quality' };
+  return { compress_mode: 'target_size', target_size_bytes: Math.round(targetBytes), target_preset: preset ?? 'custom' };
+}
+
+/**
+ * The API's smallest possible size, as the megabytes to offer back: rounded UP to 0.1 MB, so the
+ * suggested target is never below what the server said it can reach.
+ */
+export const suggestedMegabytes = (minimumBytes: number): number => Math.ceil(minimumBytes / (MB / 10)) / 10;

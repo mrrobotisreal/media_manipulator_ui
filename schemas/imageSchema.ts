@@ -5,6 +5,8 @@ export const imageConversionSchema = z.object({
   width: z.number().min(1).max(4096).optional(),
   height: z.number().min(1).max(4096).optional(),
   quality: z.number().min(1).max(100).default(85),
+  // MM185: compress to a size (JPG and WebP); the API searches the quality, then the dimensions.
+  targetSizeBytes: z.number().int().min(1000).max(100_000_000).optional(),
   filter: z.enum(['none', 'grayscale', 'sepia', 'blur', 'sharpen', 'swirl', 'barrel-distortion', 'oil-painting', 'vintage', 'emboss', 'charcoal', 'sketch', 'rotate-45º', 'rotate-90º', 'rotate-180º', 'rotate-270º']).default('none'),
   tint: z.string().optional(),
   crop: z.object({

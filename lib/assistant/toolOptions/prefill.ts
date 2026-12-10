@@ -36,6 +36,8 @@ export function imageFormDefaults(o: OptionValues): Dict {
   return drop({
     format: o.format,
     quality: o.quality,
+    // MM185: the compress-image target, in KB on the link and in bytes on the form.
+    targetSizeBytes: typeof o.targetKB === 'number' ? o.targetKB * 1000 : undefined,
     width: o.width,
     height: o.height,
     filter: o.filter,
@@ -59,6 +61,8 @@ export function videoFormDefaults(o: OptionValues): Dict {
   return drop({
     format: o.format,
     quality: o.quality,
+    // MM185: the compress-image target, in KB on the link and in bytes on the form.
+    targetSizeBytes: typeof o.targetKB === 'number' ? o.targetKB * 1000 : undefined,
     width: o.width,
     height: o.height,
     preserveAspectRatio: o.preserveAspectRatio,
