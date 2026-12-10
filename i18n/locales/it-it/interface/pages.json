@@ -262,7 +262,7 @@
         "title": "Strumenti immagine IA",
         "items": [
           "<strong>Sfocatura / pixel / riquadro nero sui volti</strong>: rilevamento automatico dei volti con tre stili di privacy.",
-          "<strong>Rimuovi sfondo</strong>: produce un PNG trasparente con i modelli BiRefNet, ISNet o U2Net.",
+          "<strong>Rimuovi sfondo</strong>: scontorna il soggetto con i modelli BiRefNet, ISNet o U2Net, come PNG o WebP trasparente, oppure come JPG su bianco o nero.",
           "<strong>Upscaling IA</strong>: Real-ESRGAN 2x o 4x con modelli ottimizzati per foto o anime.",
           "<strong>Oscura testo / dati personali</strong>: oscuramento basato su OCR con riquadro nero, sfocatura o pixel.",
           "<strong>Rimuovi oggetto</strong>: disegna dei rettangoli sugli oggetti indesiderati e l'inpainting LaMa (simple-lama-inpainting) ricostruisce lo sfondo."
