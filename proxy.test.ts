@@ -236,3 +236,32 @@ describe('MM145: English-only /sign-up', () => {
     expect(location.searchParams.get('m')).toBe('cap');
   });
 });
+
+// MM175: the comparison pages are English only. Every locale prefix 308s to the English
+// address, query kept; the English address is served from the English tree.
+describe('MM175: English-only /alternatives/<slug>', () => {
+  it.each(publicLocalePrefixes.map((p) => [p]))('/%s/alternatives/remove-bg → 308 /alternatives/remove-bg', (prefix) => {
+    const res = run(`/${prefix}/alternatives/remove-bg?utm_source=x`);
+    expect(res.status).toBe(308);
+    const location = new URL(res.headers.get('location')!);
+    expect(location.pathname).toBe('/alternatives/remove-bg');
+    expect(location.searchParams.get('utm_source')).toBe('x');
+  });
+
+  it('also redirects the trailing-slash form', () => {
+    const res = run('/de/alternatives/remove-bg/');
+    expect(res.status).toBe(308);
+    expect(new URL(res.headers.get('location')!).pathname).toBe('/alternatives/remove-bg');
+  });
+
+  it('serves /alternatives/remove-bg from the English tree', () => {
+    expect(rewriteTarget(run('/alternatives/remove-bg'))).toBe('/en/alternatives/remove-bg');
+  });
+
+  it('leaves look-alike paths and the (non-existent) index under a locale alone', () => {
+    for (const path of ['/ru/alternatives', '/ru/alternatives/', '/ru/alternatives-x', '/ru/tools/alternatives/remove-bg']) {
+      const res = run(path);
+      expect(isPassThrough(res), path).toBe(true);
+    }
+  });
+});

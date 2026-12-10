@@ -9,6 +9,7 @@ import { isSeoFullIndex } from '@/lib/seoFlags';
 import { CHANGELOG } from '@/content/changelog';
 import { isTranslatorEnv } from '@/lib/translator/mode';
 import { PAGE_DATES, TOOL_PAGES_DEFAULT_REVIEWED, TUTORIAL_DATES } from '@/content/pageDates';
+import { alternativeSitemapPages } from '@/content/alternatives';
 
 // Review-safe sitemap: the core pages, the review-allowed tool pages and (MM85)
 // the blog and tutorial detail pages, which are original, bylined and dated.
@@ -94,7 +95,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(path, TUTORIAL_DATES[path].dateModified, 'monthly', 0.6),
   );
 
-  if (!isSeoFullIndex()) return [...coreEntries, ...toolEntries, ...blogEntries, ...tutorialEntries];
+  // MM175: a comparison page is listed only once Mitch has reviewed it (`reviewed: true` in
+  // content/alternatives.ts); before that it is noindex. English only, so no alternates.
+  const alternativeEntries = alternativeSitemapPages().map(({ path, lastModified }) => ({
+    url: new URL(path, SITE_ORIGIN).toString(),
+    lastModified: new Date(lastModified),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  if (!isSeoFullIndex()) return [...coreEntries, ...toolEntries, ...blogEntries, ...tutorialEntries, ...alternativeEntries];
 
   const seen = new Set<string>(toolEntries.map((e) => e.url));
   // MM84: alias pages are never in the sitemap (they canonicalise elsewhere).
@@ -107,7 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Original content, so it is indexable, but only listed under the flag.
   const changelogEntry = entry('/changelog', CHANGELOG[0]?.date ?? PAGE_DATES['/'], 'weekly', 0.5);
 
-  return [...coreEntries, ...toolEntries, ...fullToolEntries, ...blogEntries, ...tutorialEntries, changelogEntry];
+  return [...coreEntries, ...toolEntries, ...fullToolEntries, ...blogEntries, ...tutorialEntries, changelogEntry, ...alternativeEntries];
 }
 
 /** A tool page's own lastReviewed, else the catalog-wide default (MM84 sets it per page). */

@@ -15,6 +15,7 @@ import { localizeHref } from '@/i18n/locales';
 import { getServerT } from '@/lib/i18n/server';
 import { getToolPanelShellLabels } from '@/components/tools/tool-panel-shell-labels';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
+import { alternativePath, alternativesForTool } from '@/content/alternatives';
 
 /**
  * Server-rendered tool landing page. All marketing/SEO copy (intro, formats,
@@ -70,6 +71,10 @@ export default function ToolLandingPage({
   const relatedLinks = tool.related.filter((link) =>
     isReviewSafeInternalHref(link.to),
   );
+  // MM175: a comparison page (/alternatives/<slug>) is linked from its tool page only once Mitch
+  // has reviewed it (before that it is noindex and nothing indexable links to it), and only on
+  // the English page: the comparison pages are English only.
+  const alternatives = loc === 'en-US' ? alternativesForTool(tool.slug) : [];
   const sf = tool.supportedFormats;
   const hasFormats =
     !!sf &&
@@ -408,6 +413,23 @@ export default function ToolLandingPage({
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {alternatives.length > 0 && (
+            <section className="mt-12 grid gap-3 md:grid-cols-2" aria-label={alternatives[0].toolLink.label} data-section="tool-alternatives">
+              {alternatives.map((alt) => (
+                <Link
+                  key={alt.slug}
+                  href={alternativePath(alt.slug)}
+                  data-track={`tool.alternative:${alt.slug}`}
+                  data-testid="tool-alternative-link"
+                  className="block rounded-md border border-edge bg-surface-2/40 p-4 transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-edge-strong hover:bg-surface-2"
+                >
+                  <span className="font-medium text-card-foreground">{alt.toolLink.label}</span>
+                  <span className="block text-sm text-muted-foreground mt-1">{alt.toolLink.description}</span>
+                </Link>
+              ))}
             </section>
           )}
 
