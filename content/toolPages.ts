@@ -1406,7 +1406,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'The exact extraction command is ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, so a stereo 48 kHz track is folded to mono and resampled before Whisper sees it. That intermediate costs 32 KB per second (about 1.9 MB per minute) of disk while the job runs and is removed afterwards.',
       'whisper-ctranslate2 is launched with --model medium --device cuda --compute_type float16 --vad_filter True and --output_format json; the API parses that JSON and renders your chosen format itself. The model is a server setting (WHISPER_CT2_MODEL), so medium is the default, not a promise.',
       'VTT output starts with the WEBVTT header and numbers each cue; timestamps are HH:MM:SS.mmm. SRT is the same cue list with comma millisecond separators. A segment whose end equals its start is given half a second so players still display it.',
-      'JSON output contains language, hasAudio, hasSpeech, transcript, durationSeconds and a segments array of {id, start, end, text} with times rounded to the millisecond. There are no per-word timings and no confidence scores in this output.',
+      'JSON output contains language, hasAudio, hasSpeech, transcript, durationSeconds and a segments array of {id, start, end, text} with times rounded to the millisecond. Tick Word timings (JSON) and each segment also gets a words array of {word, start, end, probability}; with speaker labels, each segment and each word also names its speaker. A segment has no confidence score of its own.',
       'Only one Whisper process runs at a time by default (WHISPER_GPU_CONCURRENCY=1), and the GPU scheduler checks free VRAM before starting; the medium model in float16 needs about 3.5 GB plus a 512 MB margin. If the card is busy your job waits in the queue rather than failing.',
       'With the VAD filter on, a file that is all music or very faint speech can come back with "Audio was detected but no recognizable speech was found." That message is written into the transcript file so the download is never empty.',
     ],
@@ -1437,7 +1437,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Does the JSON transcript include confidence scores or word timings?',
         answer:
-          'No. Each segment has an id, a start and end time in seconds (rounded to the millisecond) and its text. The file also records the detected language, the duration and whether speech was found, but there are no per-word timings and no probabilities.',
+          'Word timings, yes: choose JSON and tick Word timings (JSON), and each segment lists its words, each with a start and end time in seconds and the probability the model gave that word. Without it, each segment has an id, a start and end time (rounded to the millisecond) and its text. The file also records the detected language, the duration and whether speech was found; a segment has no confidence score of its own.',
+      },
+      {
+        question: 'Can I get speaker labels?',
+        answer:
+          'When the form shows Label speakers, tick it and every line is named Speaker 1, Speaker 2 and so on, in the order the voices first speak: a voice tag on each VTT cue, the name at each change of speaker in SRT and TXT, and a speaker field on each JSON segment. You can set the number of speakers from 2 to 8 or leave it on automatic. The names stay in English in the file, and putting real names in their place is up to you. If you do not see the option, it is not switched on yet.',
       },
       {
         question: 'How long a file can I transcribe?',
@@ -1483,7 +1488,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       },
     ],
     whenNotToUse:
-      'Do not use this when you need per-word timings, speaker labels, or confidence scores: the output has none of those, only segment-level timestamps. It is also the wrong tool for a file whose audio is music with no speech, since the voice-activity filter will skip it and you will get a short message instead of lyrics. If you only need to listen to the file, or you want captions translated into another language, you are after a different step. And if the recording is longer than your plan allows (5 minutes as a guest, 20 minutes on a free account by default), trim it first or sign in.',
+      'Do not use this when you need people\'s real names on the lines: speaker labels, where the form offers them, say Speaker 1, Speaker 2 and so on, and naming them is up to you. It is also the wrong tool for a file whose audio is music with no speech, since the voice-activity filter will skip it and you will get a short message instead of lyrics. If you only need to listen to the file, or you want captions translated into another language, you are after a different step. And if the recording is longer than your plan allows (5 minutes as a guest, 20 minutes on a free account by default), trim it first or sign in.',
     primaryKeyword: 'transcribe video online',
     secondaryKeywords: [
       'video to text',

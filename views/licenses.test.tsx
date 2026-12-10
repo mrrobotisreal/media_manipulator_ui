@@ -32,6 +32,20 @@ describe('/licenses page', () => {
     expect(html).toContain('https://mozilla.org/MPL/2.0/');
   });
 
+  it('MM200: the speaker model is listed CC-BY-4.0 with its source, and the page says it runs on our server', () => {
+    const m = LICENSES.find((l) => l.name === 'pyannote/speaker-diarization-community-1');
+    expect(m).toMatchObject({
+      kind: 'model',
+      license: 'CC-BY-4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      source: 'https://huggingface.co/pyannote/speaker-diarization-community-1',
+      modified: false,
+      embeddedInExports: false,
+    });
+    expect(html).toContain('id="pyannote/speaker-diarization-community-1"');
+    expect(html).toContain('runs on our own server, never in your browser');
+  });
+
   it('renders localized chrome', () => {
     expect(html).toContain('Open-source licences');
     expect(renderToStaticMarkup(<LicensesPage locale="de-DE" />)).toContain('id="mediabunny"');
