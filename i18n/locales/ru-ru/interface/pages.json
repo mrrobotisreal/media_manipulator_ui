@@ -2742,7 +2742,9 @@
     "aliasHeading": "Полное руководство, примеры и FAQ",
     "aliasLink": "Прочитайте полное руководство по «{{name}}»",
     "workedExamplesHeading": "Примеры с реальными числами",
-    "whenNotToUseHeading": "Когда этот инструмент не подходит"
+    "whenNotToUseHeading": "Когда этот инструмент не подходит",
+    "sizePresetsHeading": "Сжать до размера",
+    "sizePresetUse": "Использовать этот размер"
   },
   "contentStudioGuide": {
     "summaryTitle": "Как работает Darkroom — краткое руководство",

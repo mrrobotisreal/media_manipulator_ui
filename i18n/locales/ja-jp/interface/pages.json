@@ -2742,7 +2742,9 @@
     "aliasHeading": "詳しいガイド・実例・よくある質問",
     "aliasLink": "{{name}} の詳しいガイドを読む",
     "workedExamplesHeading": "実例",
-    "whenNotToUseHeading": "このツールが向かない場合"
+    "whenNotToUseHeading": "このツールが向かない場合",
+    "sizePresetsHeading": "サイズを指定して圧縮",
+    "sizePresetUse": "このサイズにする"
   },
   "contentStudioGuide": {
     "summaryTitle": "Darkroomの仕組み — クイックガイド",

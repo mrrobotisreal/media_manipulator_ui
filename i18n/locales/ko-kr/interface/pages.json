@@ -2742,7 +2742,9 @@
     "aliasHeading": "전체 가이드, 예시 및 FAQ",
     "aliasLink": "{{name}} 전체 가이드 읽기",
     "workedExamplesHeading": "실제 예시",
-    "whenNotToUseHeading": "이 도구를 쓰지 말아야 할 때"
+    "whenNotToUseHeading": "이 도구를 쓰지 말아야 할 때",
+    "sizePresetsHeading": "크기를 정해 압축",
+    "sizePresetUse": "이 크기 사용"
   },
   "contentStudioGuide": {
     "summaryTitle": "Darkroom 작동 방식 — 빠른 가이드",

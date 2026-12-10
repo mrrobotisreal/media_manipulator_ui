@@ -2742,7 +2742,9 @@
     "aliasHeading": "الدليل الكامل والأمثلة والأسئلة الشائعة",
     "aliasLink": "اقرأ الدليل الكامل لأداة {{name}}",
     "workedExamplesHeading": "أمثلة عملية",
-    "whenNotToUseHeading": "متى لا تستخدم هذه الأداة"
+    "whenNotToUseHeading": "متى لا تستخدم هذه الأداة",
+    "sizePresetsHeading": "الضغط إلى حجم محدد",
+    "sizePresetUse": "استخدم هذا الحجم"
   },
   "contentStudioGuide": {
     "summaryTitle": "كيف يعمل Darkroom: دليل سريع",
