@@ -547,7 +547,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
         question: `Is ${MOTION_BRAND} free?`,
         answer:
           // MM188: no plan number here; the plan table on this page reads them from /api/tiers.
-          `Yes. Opening ${MOTION_BRAND}, drawing, animating, saving in this browser and exporting a static SVG are free, unlimited and need no account. ${MOTION_BRAND} is in beta and open to everyone. Animated exports count toward a daily allowance that depends on your plan; the plan table on this page shows each plan's daily exports and formats, read live from our servers.`,
+          `Yes. Opening ${MOTION_BRAND}, drawing, animating, saving in this browser and exporting a static SVG are free, unlimited and need no account. ${MOTION_BRAND} is in beta and open to everyone. Animated exports count toward your plan's daily allowance; the plan table on this page shows each plan's live allowance and formats.`,
       },
       {
         question: 'Which formats can I export?',
@@ -558,7 +558,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
         question: 'What are the limits?',
         answer:
           // MM188: the per-plan numbers live in the plan table; only caps that are the same on every plan stay here.
-          'Animated exports are counted per day and reset at midnight UTC; a refused export is not counted, but an export you cancel after the count has been taken is. Visitors without an account save projects only in their browser. Your plan sets how many animated exports you get each day, how many projects you can save to your account and the longest animation you can export: the plan table on this page shows each of these, read live from our servers, and so does the pricing page. SVG and Lottie imports are capped at 4 MB each, GIF export at 50 fps and 2 GB of output.',
+          'Animated exports are counted per day and reset at midnight UTC; a refused export is not counted, but an export you cancel after the count has been taken is. Visitors without an account save projects only in their browser. Your plan sets your daily exports, saved projects and longest export; the plan table on this page and the pricing page show each live. SVG and Lottie imports are capped at 4 MB each, GIF export at 50 fps and 2 GB of output.',
       },
       {
         question: 'Can I animate an SVG I already have?',
