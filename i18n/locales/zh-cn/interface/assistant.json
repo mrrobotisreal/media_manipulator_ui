@@ -165,7 +165,9 @@
         "flip": "已翻转照片",
         "crop": "已裁剪照片",
         "cropAspect": "已裁剪为{{aspect}}",
-        "cropReset": "已移除裁剪"
+        "cropReset": "已移除裁剪",
+        "addText": "已添加文字图层",
+        "updateText": "已修改{{layer}}"
       },
       "colors": {
         "red": "红色",

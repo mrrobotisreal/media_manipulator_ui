@@ -2223,7 +2223,7 @@
         "center": "Centro",
         "right": "Derecha"
       },
-      "vAlign": "Vertical",
+      "vAlign": "Alineación vertical",
       "vAlignOption": {
         "top": "Arriba",
         "middle": "En medio",
@@ -2284,7 +2284,7 @@
         "box": "Posición",
         "opacity": "Opacidad",
         "blend": "Modo de fusión",
-        "enabled": "Visible"
+        "enabled": "Visibilidad"
       }
     }
   },

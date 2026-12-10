@@ -1595,7 +1595,8 @@
       "redEye": "احمرار العين",
       "detail": "التفاصيل",
       "presets": "الإعدادات المسبقة",
-      "history": "السجل"
+      "history": "السجل",
+      "text": "النص"
     },
     "slider": {
       "reset": "إعادة ضبط",
@@ -1769,7 +1770,10 @@
       "blendMode": {
         "normal": "عادي",
         "luminosity": "الإضاءة",
-        "color": "اللون"
+        "color": "اللون",
+        "multiply": "ضرب",
+        "screen": "شاشة",
+        "overlay": "تراكب"
       },
       "duplicate": "تكرار",
       "delete": "حذف",
@@ -2142,7 +2146,27 @@
         "maskGesture": "إعداد القناع",
         "geometryGesture": "إعداد الهندسة",
         "layerGesture": "إعداد الطبقة",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "إضافة نص",
+        "editText": "تعديل النص",
+        "moveText": "نقل النص",
+        "resizeText": "تغيير حجم النص",
+        "rotateText": "تدوير النص",
+        "lockText": "قفل النص",
+        "unlockText": "إلغاء قفل النص",
+        "alignText": "محاذاة النص",
+        "textColor": "لون النص",
+        "background": "مربع الخلفية",
+        "bold": "عريض",
+        "font": "الخط",
+        "fontSize": "حجم الخط",
+        "letterSpacing": "تباعد الأحرف",
+        "lineHeight": "تباعد الأسطر",
+        "outline": "الحد",
+        "shadow": "الظل",
+        "uppercase": "أحرف كبيرة",
+        "wrap": "التفاف الأسطر",
+        "textGesture": "إعداد النص"
       }
     },
     "shortcuts": {
@@ -2236,6 +2260,106 @@
       "sizes": {
         "premium": "الصادرات التي تتجاوز {{mp}} MP مضمّنة في Premium.",
         "pro": "الصادرات التي تتجاوز {{mp}} MP مضمّنة في Pro."
+      }
+    },
+    "compose": {
+      "modeLabel": "وضع التحرير",
+      "mode": {
+        "develop": "التحميض",
+        "compose": "التركيب"
+      },
+      "toolsLabel": "أدوات التركيب",
+      "tool": {
+        "move": "النقل والتحويل",
+        "text": "النص: انقر على الصورة لوضع نص"
+      },
+      "addText": "إضافة نص",
+      "defaultText": "نصك هنا",
+      "placeholder": "اكتب نصك",
+      "noSelection": "حدد طبقة نص على الصورة أو في الطبقات، أو أضف واحدة.",
+      "loadingFonts": "جارٍ تحميل الخطوط…",
+      "limit": "طبقات النص: {{used}} من {{limit}}",
+      "limitReached_zero": "لا تتيح باقتك أي طبقة نص في الصورة ({{count}}).",
+      "limitReached_one": "تتيح باقتك طبقة نص واحدة لكل صورة ({{count}}).",
+      "limitReached_two": "تتيح باقتك طبقتَي نص لكل صورة ({{count}}).",
+      "limitReached_few": "تتيح باقتك {{count}} طبقات نص لكل صورة.",
+      "limitReached_many": "تتيح باقتك {{count}} طبقة نص لكل صورة.",
+      "limitReached_other": "تتيح باقتك {{count}} طبقة نص لكل صورة.",
+      "text": "النص",
+      "font": "الخط",
+      "bold": "عريض",
+      "uppercase": "أحرف كبيرة",
+      "size": "الحجم",
+      "lineHeight": "تباعد الأسطر",
+      "letterSpacing": "تباعد الأحرف",
+      "align": "المحاذاة",
+      "alignOption": {
+        "left": "يسار",
+        "center": "وسط",
+        "right": "يمين"
+      },
+      "vAlign": "الموضع العمودي",
+      "vAlignOption": {
+        "top": "أعلى",
+        "middle": "منتصف",
+        "bottom": "أسفل"
+      },
+      "wrap": "الالتفاف",
+      "wrapOption": {
+        "box": "داخل المربع",
+        "none": "بلا التفاف"
+      },
+      "style": "النمط",
+      "fill": "اللون",
+      "opacity": "التعتيم",
+      "outline": "الحد",
+      "outlineColor": "لون الحد",
+      "outlineWidth": "سُمك الحد",
+      "shadow": "الظل",
+      "shadowColor": "لون الظل",
+      "shadowX": "إزاحة الظل أفقيًا",
+      "shadowY": "إزاحة الظل عموديًا",
+      "shadowBlur": "نعومة الظل",
+      "background": "مربع الخلفية",
+      "backgroundColor": "لون المربع",
+      "padding": "الحشوة",
+      "radius": "استدارة الزوايا",
+      "backgroundMode": "شكل المربع",
+      "backgroundModeOption": {
+        "block": "مربع واحد",
+        "line": "لكل سطر"
+      },
+      "box": "الموضع",
+      "rotate": "الدوران",
+      "boxWidth": "عرض المربع",
+      "lock": "قفل على الصورة",
+      "unlock": "إلغاء القفل",
+      "scaleHandle": "تغيير الحجم",
+      "rotateHandle": "تدوير",
+      "kindText": "طبقة نص",
+      "kindAdjustment": "طبقة تعديل",
+      "layerText": "نص",
+      "layerNamed": "نص: {{text}}",
+      "batchNote": "تُطبَّق طبقات النص كما هي: تحصل كل صورة على الخطوط نفسها وفواصل الأسطر نفسها.",
+      "param": {
+        "text": "النص",
+        "family": "الخط",
+        "weight": "سُمك الخط",
+        "size": "الحجم",
+        "lineHeight": "تباعد الأسطر",
+        "letterSpacing": "تباعد الأحرف",
+        "align": "المحاذاة",
+        "vAlign": "المحاذاة العمودية",
+        "wrap": "الالتفاف",
+        "fill": "اللون",
+        "outline": "الحد",
+        "shadow": "الظل",
+        "background": "مربع الخلفية",
+        "uppercase": "أحرف كبيرة",
+        "box": "الموضع",
+        "opacity": "التعتيم",
+        "blend": "وضع المزج",
+        "enabled": "مرئي"
       }
     }
   },

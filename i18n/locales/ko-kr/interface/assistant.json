@@ -165,7 +165,9 @@
         "flip": "사진을 뒤집었어요",
         "crop": "사진을 잘랐어요",
         "cropAspect": "{{aspect}} 비율로 잘랐어요",
-        "cropReset": "자르기를 해제했어요"
+        "cropReset": "자르기를 해제했어요",
+        "addText": "텍스트 레이어를 추가했어요",
+        "updateText": "{{layer}} 레이어를 변경했어요"
       },
       "colors": {
         "red": "빨강",

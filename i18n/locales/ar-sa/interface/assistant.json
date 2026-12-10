@@ -185,7 +185,9 @@
         "flip": "قلبت الصورة",
         "crop": "اقتصصت الصورة",
         "cropAspect": "اقتصصت الصورة بنسبة {{aspect}}",
-        "cropReset": "أزلت الاقتصاص"
+        "cropReset": "أزلت الاقتصاص",
+        "addText": "أضفت طبقة نص",
+        "updateText": "عدّلت {{layer}}"
       },
       "colors": {
         "red": "الأحمر",

@@ -1560,7 +1560,8 @@
       "redEye": "עיניים אדומות",
       "detail": "פרטים",
       "presets": "הגדרות מוכנות",
-      "history": "היסטוריה"
+      "history": "היסטוריה",
+      "text": "טקסט"
     },
     "slider": {
       "reset": "איפוס",
@@ -1734,7 +1735,10 @@
       "blendMode": {
         "normal": "רגיל",
         "luminosity": "בהירות",
-        "color": "צבע"
+        "color": "צבע",
+        "multiply": "הכפלה",
+        "screen": "מסך",
+        "overlay": "שכבת-על"
       },
       "duplicate": "שכפול",
       "delete": "מחיקה",
@@ -2101,7 +2105,27 @@
         "maskGesture": "הגדרת מסכה",
         "geometryGesture": "הגדרת גיאומטריה",
         "layerGesture": "הגדרת שכבה",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "הוספת טקסט",
+        "editText": "עריכת טקסט",
+        "moveText": "הזזת טקסט",
+        "resizeText": "שינוי גודל הטקסט",
+        "rotateText": "סיבוב טקסט",
+        "lockText": "נעילת טקסט",
+        "unlockText": "ביטול נעילת טקסט",
+        "alignText": "יישור טקסט",
+        "textColor": "צבע הטקסט",
+        "background": "תיבת רקע",
+        "bold": "מודגש",
+        "font": "גופן",
+        "fontSize": "גודל גופן",
+        "letterSpacing": "מרווח בין אותיות",
+        "lineHeight": "מרווח בין שורות",
+        "outline": "קו מתאר",
+        "shadow": "צל",
+        "uppercase": "אותיות רישיות בלבד",
+        "wrap": "גלישת שורות",
+        "textGesture": "הגדרת טקסט"
       }
     },
     "shortcuts": {
@@ -2177,6 +2201,103 @@
       "sizes": {
         "premium": "ייצואים מעל {{mp}} MP כלולים ב-Premium.",
         "pro": "ייצואים מעל {{mp}} MP כלולים ב-Pro."
+      }
+    },
+    "compose": {
+      "modeLabel": "מצב עריכה",
+      "mode": {
+        "develop": "פיתוח",
+        "compose": "קומפוזיציה"
+      },
+      "toolsLabel": "כלי קומפוזיציה",
+      "tool": {
+        "move": "הזזה ושינוי צורה",
+        "text": "טקסט: לחצו על התמונה כדי למקם טקסט"
+      },
+      "addText": "הוספת טקסט",
+      "defaultText": "הטקסט שלכם",
+      "placeholder": "הקלידו את הטקסט",
+      "noSelection": "בחרו שכבת טקסט על התמונה או בחלונית השכבות, או הוסיפו אחת.",
+      "loadingFonts": "טוען גופנים…",
+      "limit": "שכבות טקסט: {{used}} מתוך {{limit}}",
+      "limitReached_one": "התוכנית שלכם מאפשרת שכבת טקסט {{count}} לכל תמונה.",
+      "limitReached_two": "התוכנית שלכם מאפשרת {{count}} שכבות טקסט לכל תמונה.",
+      "limitReached_other": "התוכנית שלכם מאפשרת {{count}} שכבות טקסט לכל תמונה.",
+      "text": "טקסט",
+      "font": "גופן",
+      "bold": "מודגש",
+      "uppercase": "אותיות רישיות בלבד",
+      "size": "גודל",
+      "lineHeight": "מרווח בין שורות",
+      "letterSpacing": "מרווח בין אותיות",
+      "align": "יישור",
+      "alignOption": {
+        "left": "שמאל",
+        "center": "מרכז",
+        "right": "ימין"
+      },
+      "vAlign": "מיקום אנכי",
+      "vAlignOption": {
+        "top": "למעלה",
+        "middle": "באמצע",
+        "bottom": "למטה"
+      },
+      "wrap": "גלישה",
+      "wrapOption": {
+        "box": "בתוך התיבה",
+        "none": "ללא גלישה"
+      },
+      "style": "סגנון",
+      "fill": "צבע",
+      "opacity": "אטימות",
+      "outline": "קו מתאר",
+      "outlineColor": "צבע קו המתאר",
+      "outlineWidth": "עובי קו המתאר",
+      "shadow": "צל",
+      "shadowColor": "צבע הצל",
+      "shadowX": "היסט אופקי של הצל",
+      "shadowY": "היסט אנכי של הצל",
+      "shadowBlur": "רכות הצל",
+      "background": "תיבת רקע",
+      "backgroundColor": "צבע התיבה",
+      "padding": "ריפוד",
+      "radius": "עיגול פינות",
+      "backgroundMode": "צורת התיבה",
+      "backgroundModeOption": {
+        "block": "תיבה אחת",
+        "line": "לכל שורה"
+      },
+      "box": "מיקום",
+      "rotate": "סיבוב",
+      "boxWidth": "רוחב התיבה",
+      "lock": "נעילה על התמונה",
+      "unlock": "ביטול נעילה",
+      "scaleHandle": "שינוי גודל",
+      "rotateHandle": "סיבוב",
+      "kindText": "שכבת טקסט",
+      "kindAdjustment": "שכבת התאמה",
+      "layerText": "טקסט",
+      "layerNamed": "טקסט: {{text}}",
+      "batchNote": "שכבות טקסט מוחלות כמו שהן: כל תמונה מקבלת את אותם גופנים ואת אותן שבירות שורה.",
+      "param": {
+        "text": "טקסט",
+        "family": "גופן",
+        "weight": "עובי הגופן",
+        "size": "גודל",
+        "lineHeight": "מרווח בין שורות",
+        "letterSpacing": "מרווח בין אותיות",
+        "align": "יישור",
+        "vAlign": "יישור אנכי",
+        "wrap": "גלישה",
+        "fill": "צבע",
+        "outline": "קו מתאר",
+        "shadow": "צל",
+        "background": "תיבת רקע",
+        "uppercase": "אותיות רישיות בלבד",
+        "box": "מיקום",
+        "opacity": "אטימות",
+        "blend": "מצב מיזוג",
+        "enabled": "גלוי"
       }
     }
   },
