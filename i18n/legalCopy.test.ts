@@ -21,8 +21,8 @@ const load = (code: string): Pages =>
   JSON.parse(readFileSync(join(__dirname, "locales", code.toLowerCase(), "interface", "pages.json"), "utf8"));
 const flatten = (v: unknown): string => JSON.stringify(v);
 const en = load("en-US");
-/** The legal pages' current revision day (MM154 bumped it from MM107's 2026-11-04). */
-const LEGAL_DAY = "2026-12-01";
+/** The legal pages' current revision day (MM208 bumped it from MM154's 2026-12-01). */
+const LEGAL_DAY = "2026-12-10";
 
 /**
  * The calendar day a localized legal date names, as YYYY-MM-DD: ISO (2026-10-26), D.M.Y /
