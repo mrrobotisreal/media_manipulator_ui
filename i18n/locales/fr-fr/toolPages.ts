@@ -16532,7 +16532,7 @@ const frToolPages = {
         "Répond aux questions sur le site à partir de ses propres pages d’aide : une question comme « quel outil réduit une vidéo pour l’envoyer par e-mail ? » reçoit un outil précis et un réglage, pas une réponse générique. Il ne parle que de Media Manipulator et décline poliment tout autre sujet.",
         "Vous permet de déposer un fichier sur le guide grâce au trombone. Medi lit les caractéristiques techniques du fichier, comme son type, sa taille, sa durée, sa résolution et ses codecs, et s’en sert pour recommander un outil et ses réglages.",
         "Prépare des tâches portant sur un seul outil. Dites ce que vous voulez, ou déposez un fichier et dites simplement « lance-le », et Medi affiche une carte de confirmation avec les réglages dans votre langue, la longueur de la file d’attente et le quota quotidien que la tâche utiliserait. Il ne démarre jamais rien lui-même ; seul le bouton de la carte le fait.",
-        "Modifie vos projets dans Aperture, Darkroom et Motion à partir d’une demande comme « rends-la plus sombre et mystérieuse », « resserre les pauses » ou « fais glisser le titre depuis la gauche ». La modification s’enregistre comme une seule étape d’annulation, avec une courte raison pour chaque changement.",
+        "Modifie vos projets dans Aperture, Darkroom et Motion à partir d’une demande comme « rends-la plus sombre et mystérieuse », « resserre les pauses » ou « fais glisser le titre depuis la gauche ». La modification s’enregistre comme une seule étape d’annulation, avec une courte raison pour chaque changement. Dans Darkroom, il peut aussi réaliser un court montage à partir des fichiers de votre chutier : Planifier ma retouche rédige les étapes, Monter les exécute une par une, et Annuler tout le montage les retire toutes.",
         "Vérifie son propre travail avec des chiffres. Après une modification, il peut mesurer l’aperçu, par exemple la luminosité et la part de l’image écrêtée au noir ou au blanc, ou l’intensité sonore de l’audio, puis corriger sur trois passes au maximum, en citant à chaque fois le chiffre qui a bougé.",
       ],
       flowSteps: [
@@ -16611,7 +16611,7 @@ const frToolPages = {
         },
         {
           question: "Combien me coûte une modification du copilote ?",
-          answer: "Chaque message qui produit une modification utilise une de vos modifications quotidiennes du copilote ; planifier toute une modification étape par étape en utilise quelques-unes. Le guide, les questions et les annulations sont gratuits. Le nombre quotidien de chaque offre figure dans le tableau de cette page et sur la page des tarifs.",
+          answer: "Chaque message qui produit une modification utilise une de vos modifications quotidiennes du copilote ; planifier toute une modification étape par étape en utilise quelques-unes, et chaque étape d’un montage dans Darkroom en utilise d’autres. Le panneau indique ce qu’un plan ou un montage utilisera avant que vous n’appuyiez. Le guide, les questions et les annulations sont gratuits. Le nombre quotidien de chaque offre figure dans le tableau de cette page et sur la page des tarifs.",
         },
         {
           question: "Quels outils Medi peut-il configurer pour moi ?",

@@ -752,7 +752,7 @@
             "body": "En Aperture, Darkroom o Motion, pulsa Ctrl+J y describe lo que quieres. Cada editor tiene sugerencias para empezar.",
             "steps": [
               "En Aperture, prueba con corregir la iluminación, darle un aire sombrío, dejar solo el rojo o estilo de película antigua.",
-              "En Darkroom, prueba con etalonaje cinematográfico, añadir un rótulo inferior, recortar las pausas o que la voz se oiga más clara.",
+              "En Darkroom, prueba con etalonaje cinematográfico, añadir un rótulo inferior, recortar las pausas, que la voz se oiga más clara o montar un corte breve con los archivos de tu depósito de medios.",
               "En Motion, prueba con un rótulo inferior que entre deslizándose, revela mi logotipo o anima la entrada de este texto.",
               "Lee la lista de cambios que aparece y, después, consérvala, ajústala con un mensaje de seguimiento o deshazla."
             ],
@@ -783,7 +783,7 @@
           },
           "plan": {
             "title": "Planificar mi edición",
-            "body": "Para un cambio mayor, «Planificar mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. Un plan usa varias de tus ediciones diarias, y el panel te dice cuántas antes de que lo pulses."
+            "body": "Para un cambio mayor, «Planificar mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. En Darkroom, el plan tiene en su lugar un botón «Montarlo»: ejecuta los pasos uno tras otro, vuelve a leer tu proyecto entre ellos y se detiene en el primer paso que no se puede hacer. Cada paso es su propio paso de deshacer, y «Deshacer todo el montaje» deja el proyecto como estaba antes del primero. Un plan usa varias de tus ediciones diarias y cada paso de un montaje usa más; el panel te muestra ambas cosas antes de que pulses nada. {{brand}} solo monta con los archivos de tu depósito de medios, así que nunca se inventa imágenes ni música."
           },
           "undo": {
             "title": "Deshacer",

@@ -16538,7 +16538,7 @@ const ptBrToolPages = {
         "Responde a perguntas sobre o site com base nas próprias páginas de ajuda, então uma pergunta como qual ferramenta reduz um vídeo para mandar por e-mail recebe o nome de uma ferramenta e uma configuração, não uma resposta genérica. Ele só fala sobre o Media Manipulator e recusa com educação qualquer outro assunto.",
         "Permite soltar um arquivo no guia com o clipe de papel. O Medi lê os detalhes técnicos do arquivo, como tipo, tamanho, duração, resolução e codecs, e os usa para recomendar uma ferramenta e as configurações dela.",
         "Prepara trabalhos de uma única ferramenta. Diga o que você quer, ou solte um arquivo e diga só pode fazer, e o Medi mostra um cartão de confirmação com as configurações no seu idioma, o tamanho da fila e qual cota diária o trabalho usaria. Ele nunca inicia nada sozinho; o botão do cartão é a única coisa que faz isso.",
-        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como deixe mais sombrio, encurte as pausas ou faça o título entrar deslizando pela esquerda. A edição entra como uma única etapa de desfazer, com um motivo curto para cada mudança.",
+        "Edita dentro do Aperture, do Darkroom e do Motion a partir de um pedido como deixe mais sombrio, encurte as pausas ou faça o título entrar deslizando pela esquerda. A edição entra como uma única etapa de desfazer, com um motivo curto para cada mudança. No Darkroom ele também monta um corte curto com os arquivos da sua biblioteca de mídia: Planejar minha edição escreve as etapas, Montar executa uma por uma e Desfazer a montagem inteira tira todas de uma vez.",
         "Confere o próprio trabalho com números. Depois de uma edição, ele pode medir a pré-visualização, por exemplo o brilho e quanto da imagem ficou estourado no preto ou no branco, ou a sonoridade do áudio, e ajustar em até três rodadas, citando a cada vez o número que mudou.",
       ],
       flowSteps: [
@@ -16617,7 +16617,7 @@ const ptBrToolPages = {
         },
         {
           question: "Quanto me custa uma edição do copiloto?",
-          answer: "Cada mensagem que faz uma edição usa uma das suas edições diárias do copiloto; planejar uma edição inteira passo a passo usa algumas. O guia, as perguntas e o desfazer são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
+          answer: "Cada mensagem que faz uma edição usa uma das suas edições diárias do copiloto; planejar uma edição inteira passo a passo usa algumas, e cada etapa de uma montagem no Darkroom usa mais. O painel mostra o que um plano ou uma montagem vai usar antes de você apertar. O guia, as perguntas e o desfazer são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
         },
         {
           question: "Quais ferramentas o Medi pode configurar para mim?",

@@ -752,7 +752,7 @@
             "body": "Dentro Aperture, Darkroom o Motion, premi Ctrl+J e descrivi cosa vuoi. Ogni editor ha dei suggerimenti iniziali da provare.",
             "steps": [
               "In Aperture, prova correggi l'illuminazione, rendila più suggestiva, mantieni solo il rosso o look pellicola vintage.",
-              "In Darkroom, prova color grading cinematografico, aggiungi un sottopancia, accorcia le pause o rendi la voce più chiara.",
+              "In Darkroom, prova color grading cinematografico, aggiungi un sottopancia, accorcia le pause, rendi la voce più chiara o monta un breve video con i file del tuo contenitore multimediale.",
               "In Motion, prova un sottopancia che scivola dentro, rivela il mio logo o anima l'entrata di questo testo.",
               "Leggi l'elenco delle modifiche che compare, poi tienilo, aggiustalo con un messaggio successivo o annullalo."
             ],
@@ -783,7 +783,7 @@
           },
           "plan": {
             "title": "Pianifica la modifica",
-            "body": "Per un cambiamento più ampio, Pianifica la modifica fa scrivere a {{brand}} l'intera modifica prima sotto forma di passaggi. Puoi eseguire un singolo passaggio, oppure tutti. Un piano usa diverse delle tue modifiche giornaliere, e il pannello ti dice quante prima che tu lo prema."
+            "body": "Per un cambiamento più ampio, Pianifica la modifica fa scrivere a {{brand}} l'intera modifica prima sotto forma di passaggi. Puoi eseguire un singolo passaggio, oppure tutti. In Darkroom, invece, il piano ha un pulsante Montalo: esegue i passaggi uno dopo l'altro, rilegge il progetto tra un passaggio e l'altro e si ferma al primo che non si può eseguire. Ogni passaggio è un passaggio annullabile a sé, e Annulla tutto il montaggio riporta il progetto com'era prima del primo. Un piano usa diverse delle tue modifiche giornaliere e ogni passaggio di un montaggio ne usa altre; il pannello ti mostra entrambe le cose prima che tu prema qualcosa. {{brand}} monta solo con i file del tuo contenitore multimediale, quindi non inventa mai riprese né musica."
           },
           "undo": {
             "title": "Annulla",

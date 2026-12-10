@@ -4,6 +4,7 @@
  * MM107); this file only maps raw numbers and stream codes onto their enums and buckets.
  */
 import type {
+  AssistantBuildStepsBucket,
   AssistantFailReasonProp,
   AssistantLatencyBucket,
   AssistantOutcomeProp,
@@ -26,6 +27,16 @@ export function latencyBucket(ms: number): AssistantLatencyBucket {
   if (ms < 10_000) return '3-10s';
   if (ms < 30_000) return '10-30s';
   return '30s+';
+}
+
+/** MM210: a count of build steps. */
+export function buildStepsBucket(n: number): AssistantBuildStepsBucket {
+  if (n <= 0) return '0';
+  if (n === 1) return '1';
+  if (n <= 3) return '2-3';
+  if (n <= 6) return '4-6';
+  if (n <= 10) return '7-10';
+  return '11+';
 }
 
 /** Apply → undo (MM108+). */
