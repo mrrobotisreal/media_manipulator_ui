@@ -806,15 +806,15 @@ const esMxToolPages = {
     'remove-background-from-image': {
       name: 'Eliminar el fondo de una imagen',
       h1: 'Eliminar el fondo de una imagen en línea gratis',
-      tagline: 'Borra automáticamente el fondo de cualquier foto y descarga un recorte PNG limpio y transparente.',
+      tagline: 'Borra automáticamente el fondo de cualquier foto y descarga un recorte limpio: PNG o WebP transparente, o JPG sobre blanco o negro.',
       metaTitle: 'Eliminar el fondo de una imagen en línea gratis | Media Manipulator',
-      metaDescription: 'Eliminador de fondos gratuito en línea. Borra automáticamente el fondo de cualquier foto y descarga un PNG transparente. Funciona en nuestra propia GPU, sin IA de terceros. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
+      metaDescription: 'Eliminador de fondos gratuito en línea. Borra el fondo de una foto y descarga un PNG o WebP transparente, o un JPG sobre blanco. Funciona en nuestra propia GPU, sin IA de terceros. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       ogTitle: 'Eliminar el fondo de una imagen en línea gratis',
-      ogDescription: 'Borra automáticamente el fondo de cualquier foto y descarga un recorte PNG transparente. Gratis y sin registro.',
-      intro: 'Esta página abre el conversor de imágenes con la operación de IA fijada en Eliminar fondo y la salida fijada en PNG. Cuando conviertes, el servidor le entrega tu archivo a rembg, una herramienta de segmentación de código abierto que se ejecuta en una GPU de nuestra propiedad: por defecto carga el modelo BiRefNet General, predice qué píxeles pertenecen al sujeto y escribe un PNG cuyo canal alfa es transparente en todo lo demás. En el formulario puedes elegir otros seis modelos (un BiRefNet más ligero, una variante para retratos, ISNet y tres versiones de U2Net) para los casos en que el modelo general se equivoca con el cabello, el vidrio o una persona frente a un fondo recargado.',
+      ogDescription: 'Borra automáticamente el fondo de cualquier foto y descarga un recorte PNG o WebP transparente, o un JPG sobre blanco o negro. Gratis y sin registro.',
+      intro: 'Esta página abre el conversor de imágenes con la operación de IA fijada en Eliminar fondo y la salida en PNG, WebP o JPG. Cuando conviertes, el servidor le entrega tu archivo a rembg, una herramienta de segmentación de código abierto que se ejecuta en una GPU de nuestra propiedad: por defecto carga el modelo BiRefNet General, predice qué píxeles pertenecen al sujeto y escribe un PNG cuyo canal alfa es transparente en todo lo demás. El PNG se entrega tal cual; para WebP, ImageMagick lo vuelve a codificar conservando la transparencia, y para JPG, que no tiene canal alfa, ImageMagick coloca el sujeto sobre el fondo blanco o negro que elijas. En el formulario puedes elegir otros seis modelos (un BiRefNet más ligero, una variante para retratos, ISNet y tres versiones de U2Net) para los casos en que el modelo general se equivoca con el cabello, el vidrio o una persona frente a un fondo recargado.',
       whatItDoes: [
         'Ejecuta rembg con el modelo que elijas (BiRefNet General, salvo que lo cambies) y devuelve el sujeto sobre un fondo transparente.',
-        'Siempre escribe PNG, porque la transparencia necesita un canal alfa y la API fuerza la extensión .png para esta operación.',
+        'Guarda PNG (por defecto) o WebP con el fondo transparente, o JPG con el fondo relleno de blanco o negro, porque JPG no tiene canal alfa.',
         'Conserva todas las dimensiones en píxeles de lo que subes; el recorte no se redimensiona ni se reencuadra.',
         'Se ejecuta en nuestra propia GPU mediante ONNX Runtime con CUDA; ninguna imagen se envía a un servicio de IA externo.',
         'Cuenta como un trabajo cotidiano, la misma unidad que una simple conversión de formato, no como un trabajo de IA.',
@@ -833,15 +833,15 @@ const esMxToolPages = {
           description: 'rembg i -m <model> input output.png se ejecuta con el entorno CUDA de ONNX Runtime cargado.',
         },
         {
-          title: 'Descarga el PNG transparente',
-          description: 'El resultado es converted.png en la carpeta de salida del trabajo.',
+          title: 'Descarga el recorte',
+          description: 'El resultado es converted.png, .webp o .jpg, en la carpeta de salida del trabajo, en el formato que elegiste.',
         },
       ],
       advancedDetails: [
         'La llamada es RemoveBackground en ai_tools.go: un shell bash carga el script de entorno CUDA de ONNX Runtime, asigna a U2NET_HOME el directorio de modelos del servidor y ejecuta rembg i -m <model> <input> <output>. Los pesos de los modelos se guardan en caché en el servidor, así que el primer trabajo después de un reinicio puede tardar un poco más mientras se cargan.',
         'Los nombres de modelo aceptados son birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg y birefnet-portrait; cualquier otro valor se rechaza antes de que empiece el trabajo. Un valor vacío se convierte en birefnet-general.',
-        'La ruta de IA sustituye por completo la cadena de ImageMagick, así que el número de calidad, los filtros, el tinte, la superposición de texto y las opciones de metadatos del formulario no tienen ningún efecto en esta operación; la salida es lo que escriba rembg.',
-        'Como el paso normal de copia con exiftool no se ejecuta en las operaciones de IA, el PNG no lleva EXIF del original. Si necesitas las etiquetas en el recorte, el editor de metadatos puede agregarlas en un segundo trabajo.',
+        'La ruta de IA sustituye la cadena de ImageMagick, así que los filtros, el tinte, la superposición de texto y las opciones de metadatos del formulario no tienen ningún efecto en esta operación. Un PNG es exactamente lo que escribe rembg. Para WebP y JPG se ejecuta un paso de ImageMagick después de rembg que usa el número de calidad: WebP conserva el canal alfa con esa calidad, y JPG se aplana con -background white o black, -alpha remove y -alpha off antes de codificarse.',
+        'Como el paso normal de copia con exiftool no se ejecuta en las operaciones de IA, el recorte no lleva EXIF del original. Si necesitas las etiquetas en él, el editor de metadatos puede agregarlas en un segundo trabajo.',
         'El tamaño de salida depende del sujeto: las zonas totalmente transparentes se comprimen casi a nada en PNG, así que un producto pequeño en un lienzo grande da un archivo pequeño, mientras que un sujeto que ocupa todo el encuadre da un archivo cercano a un PNG sin pérdida del original.',
       ],
       whyItMatters: [
@@ -877,13 +877,13 @@ const esMxToolPages = {
           body: 'Entrada: una selfie WebP de 640 KB y 1080 x 1080 frente a un librero. Cambia el modelo a BiRefNet Portrait, ajustado para personas y cabello. La salida es un PNG de 1080 x 1080 con la persona opaca y los estantes totalmente transparentes. Con 1.17 megapíxeles, la pasada del modelo es rápida; la mayor parte del tiempo real se va en la subida y en escribir el PNG. Como la ruta de IA omite la copia de metadatos, el PNG no tiene EXIF, que suele ser justo lo que quieres para una imagen de perfil.',
         },
       ],
-      whenNotToUse: 'No uses esta herramienta cuando el sujeto no sea una sola cosa bien definida: una multitud, un paisaje, un patrón o un interior sin un primer plano evidente no le dan al modelo nada que separar, y la máscara será arbitraria. Tampoco es la herramienta adecuada cuando quieres un desenfoque suave detrás del sujeto en lugar de transparencia, cuando necesitas el resultado en JPG (JPG no puede contener el canal alfa, así que tendrías que aplanarlo después) ni cuando la entrada es una captura de pantalla o un dibujo lineal, casos en los que ISNet o una selección manual en un editor funcionan mejor que un modelo entrenado con fotos.',
+      whenNotToUse: 'No uses esta herramienta cuando el sujeto no sea una sola cosa bien definida: una multitud, un paisaje, un patrón o un interior sin un primer plano evidente no le dan al modelo nada que separar, y la máscara será arbitraria. Tampoco es la herramienta adecuada cuando quieres un desenfoque suave detrás del sujeto en lugar de transparencia, cuando el nuevo fondo debe ser de un color distinto del blanco o el negro, o una imagen (descarga un PNG y móntalo en un editor), ni cuando la entrada es una captura de pantalla o un dibujo lineal, casos en los que ISNet o una selección manual en un editor funcionan mejor que un modelo entrenado con fotos.',
       whyMediaManipulator: [
         'Siete modelos de segmentación reales aparecen con su nombre, así que puedes pasar del modelo general a una versión de retrato o de U2Net cuando un borde sale mal.',
-        'La salida es un PNG transparente normal a resolución completa, sin marca de agua ni reducción de tamaño forzada.',
+        'La salida es un recorte normal a resolución completa, sin marca de agua ni reducción de tamaño forzada, como PNG o WebP transparente, o como JPG sobre blanco o negro.',
         'El modelo se ejecuta en hardware que operamos nosotros, y la herramienta estándar no requiere cuenta. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       ],
-      privacyNote: 'Tu foto se escribe en uploads/<jobId>/ en nuestro servidor y la lee rembg, que se ejecuta en una GPU de la misma máquina; el recorte va a outputs/<jobId>/converted.png. No se llama a ninguna API externa para la segmentación y nada de tu imagen se usa para entrenar ningún modelo. Como toda imagen subida, el archivo también se examina una vez en un paso de análisis automatizado con un modelo de visión alojado en nuestro servidor, y ese resumen se guarda con el trabajo. El PNG no lleva EXIF del original porque el paso de copia de metadatos no se ejecuta en las operaciones de IA. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
+      privacyNote: 'Tu foto se escribe en uploads/<jobId>/ en nuestro servidor y la lee rembg, que se ejecuta en una GPU de la misma máquina; el recorte va a outputs/<jobId>/, como converted.png, .webp o .jpg. No se llama a ninguna API externa para la segmentación y nada de tu imagen se usa para entrenar ningún modelo. Como toda imagen subida, el archivo también se examina una vez en un paso de análisis automatizado con un modelo de visión alojado en nuestro servidor, y ese resumen se guarda con el trabajo. El recorte no lleva EXIF del original porque el paso de copia de metadatos no se ejecuta en las operaciones de IA. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       faq: [
         {
           question: '¿Eliminar el fondo es gratis?',
@@ -894,12 +894,12 @@ const esMxToolPages = {
           answer: 'Deja BiRefNet General para objetos, productos y la mayoría de las fotos. Elige BiRefNet Portrait o U2Net Segmentación Humana para personas, y BiRefNet General Lite o U2Net Lite cuando quieras una pasada más rápida sobre una imagen grande.',
         },
         {
-          question: '¿Por qué la salida siempre es PNG?',
-          answer: 'La API fuerza la extensión .png en esta operación porque el recorte necesita un canal alfa; JPG no lo tiene y mostraría el fondo en negro o en blanco. Convierte a otro formato después, una vez que lo hayas aplanado sobre un color.',
+          question: '¿Qué formato debo descargar?',
+          answer: 'PNG, el formato por defecto, conserva la transparencia sin pérdida y se abre en cualquier sitio. WebP también conserva la transparencia y suele pesar mucho menos, lo que va bien para una página web. JPG no tiene ninguna transparencia, así que el fondo eliminado pasa a ser blanco o negro, según lo que elijas junto al formato; úsalo cuando la imagen vaya a ir sobre ese color de todos modos.',
         },
         {
           question: '¿Puedo obtener un fondo blanco en lugar de transparencia?',
-          answer: 'No directamente con esta herramienta. Coloca el PNG sobre una capa blanca en cualquier editor o en Darkroom; los píxeles transparentes toman el color que tengan debajo.',
+          answer: 'Sí. Elige JPG como formato y deja Blanco (o elige Negro) en la opción de fondo que aparece debajo; el fondo eliminado se rellena con ese color. Para cualquier otro color, descarga un PNG y colócalo sobre una capa de ese color en un editor o en Darkroom.',
         },
         {
           question: '¿Funciona con cabello, pelaje y vidrio?',
@@ -911,12 +911,12 @@ const esMxToolPages = {
         },
         {
           question: '¿El recorte conserva mis datos EXIF?',
-          answer: 'No. Las operaciones de IA omiten la copia con exiftool que hace el conversor normal, así que el PNG no tiene etiquetas de cámara, fecha ni GPS.',
+          answer: 'No. Las operaciones de IA omiten la copia con exiftool que hace el conversor normal, así que el recorte no tiene etiquetas de cámara, fecha ni GPS, sin importar el formato que elijas.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'La salida siempre es un PNG transparente. La eliminación de fondo se ejecuta en nuestro servidor GPU local, no en una API de terceros.',
+          'PNG y WebP conservan el fondo transparente; JPG no tiene transparencia, así que el fondo queda blanco o negro, como elijas. La eliminación de fondo se ejecuta en nuestro servidor GPU local, no en una API de terceros.',
         ],
       },
       related: [
@@ -948,7 +948,7 @@ const esMxToolPages = {
       ],
       embed: {
         title: 'Eliminar el fondo de una imagen',
-        description: 'Sube una foto. Esta herramienta viene preconfigurada con el eliminador de fondo con IA y entrega un PNG transparente. Solo sube y convierte — el sujeto se conserva y el fondo se borra.',
+        description: 'Sube una foto. Esta herramienta viene preconfigurada con el eliminador de fondo con IA. Deja PNG o elige WebP para un recorte transparente, o JPG para poner el sujeto sobre blanco o negro.',
       },
     },
     'image-to-pdf': {

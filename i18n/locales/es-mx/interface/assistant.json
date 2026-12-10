@@ -327,6 +327,7 @@
         "stemFormat": "Formato de salida",
         "upscaleScale": "Factor de ampliación",
         "faceMode": "Efecto en rostros",
+        "backgroundFill": "Fondo del JPG",
         "textDetect": "Qué ocultar",
         "textRedaction": "Estilo de censura",
         "startTime": "Inicio",
@@ -431,7 +432,9 @@
         "treble_boost": "Refuerzo de agudos",
         "video": "Video",
         "vintage": "Vintage",
-        "vocal": "Voz"
+        "vocal": "Voz",
+        "white": "Blanco",
+        "black": "Negro"
       }
     }
   }
