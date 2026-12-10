@@ -45,7 +45,7 @@
       "appleSuccess": "Erfolgreich mit Apple angemeldet."
     },
     "contextual": {
-      "signupTitle": "Sie haben Ihre {{limit}} kostenlosen Konvertierungen für heute aufgebraucht",
+      "signupTitle": "Sie haben alle {{limit}} kostenlosen Aufträge für heute verbraucht",
       "signupBody": "Ein kostenloses Konto erhöht Ihr Tageskontingent, speichert Ihren Konvertierungsverlauf und sichert Darkroom-Projekte.",
       "premiumTitle": "Sie haben das heutige Limit von {{limit}} erreicht",
       "premiumBody": "Premium erhöht Ihr Tageskontingent, schaltet 4K-Exporte und vorrangige Verarbeitung frei und entfernt Werbung.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/Monat",
       "premiumUpgrade": "Auf Premium upgraden",
       "comparePlans": "Alle Tarife vergleichen",
-      "opsPerDay": "{{count}} Vorgänge pro Tag",
-      "opsPerDayUnlimited": "Unbegrenzte Vorgänge pro Tag",
+      "opsPerDay": "{{count}} Standardaufträge pro Tag",
+      "opsPerDayUnlimited": "Unbegrenzte Standardaufträge pro Tag",
       "maxFileSize": "Dateien bis zu {{size}}",
       "maxVideoLength": "Videos bis zu {{duration}}",
       "maxOutput": "Ausgabe bis zu {{height}}p",
@@ -160,6 +160,7 @@
     "learnMore": "Vollständige Datenschutzerklärung lesen"
   },
   "quotaMeter": {
+    "opsLabel": "Aufträge",
     "aiLabel": "KI",
     "remaining": "{{remaining}} von {{limit}} heute übrig",
     "atLimit": "Tageslimit erreicht",
@@ -621,8 +622,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium akzeptiert Dateien bis {{value}}.",
-      "ops": "Premium erlaubt {{value}} Konvertierungen pro Tag.",
-      "opsUnlimited": "Premium hat kein tägliches Konvertierungslimit.",
+      "ops": "Premium erlaubt {{value}} Standardaufträge pro Tag.",
+      "opsUnlimited": "Premium hat kein tägliches Limit für Standardaufträge.",
       "aiOps": "Premium erlaubt {{value}} KI-Aufträge pro Tag.",
       "aiOpsUnlimited": "Premium hat kein tägliches Limit für KI-Aufträge.",
       "exports": "Premium erlaubt {{value}} Exporte pro Tag.",
@@ -638,8 +639,8 @@
     "noHigherPlan": "Kein Tarif erhöht dieses Limit weiter. Verringere die Einstellung, um fortzufahren.",
     "proNote": "Beim Upgrade wird heute die anteilige Differenz abgebucht; dein Verlängerungsdatum bleibt gleich.",
     "proChange": {
-      "ops": "Pro erlaubt {{value}} Konvertierungen pro Tag.",
-      "opsUnlimited": "Pro hat kein tägliches Konvertierungslimit.",
+      "ops": "Pro erlaubt {{value}} Standardaufträge pro Tag.",
+      "opsUnlimited": "Pro hat kein tägliches Limit für Standardaufträge.",
       "aiOps": "Pro erlaubt {{value}} KI-Aufträge pro Tag.",
       "aiOpsUnlimited": "Pro hat kein tägliches Limit für KI-Aufträge.",
       "exports": "Pro erlaubt {{value}} Exporte pro Tag.",
@@ -678,8 +679,8 @@
   "quotaChip": {
     "title": "Premium-Tarife ansehen",
     "ops": {
-      "remaining": "Noch {{remaining}} von {{limit}} Konvertierungen heute",
-      "empty": "Alle {{limit}} Konvertierungen heute verbraucht"
+      "remaining": "Noch {{remaining}} von {{limit}} Standardaufträgen heute",
+      "empty": "Alle {{limit}} Standardaufträge heute verbraucht"
     },
     "ai_ops": {
       "remaining": "Noch {{remaining}} von {{limit}} KI-Aufträgen heute",
@@ -784,8 +785,8 @@
     "title": "Tarife im Überblick",
     "current": "Dein Tarif",
     "free": "Kostenlos",
-    "ops": "{{value}} Operationen pro Tag",
-    "opsUnlimited": "Unbegrenzte Operationen pro Tag",
+    "ops": "{{value}} Standardaufträge pro Tag",
+    "opsUnlimited": "Unbegrenzte Standardaufträge pro Tag",
     "aiOps": "{{value}} KI-Aufträge pro Tag",
     "aiOpsUnlimited": "Unbegrenzte KI-Aufträge pro Tag",
     "fileSize": "Dateien bis {{value}}",

@@ -248,8 +248,8 @@
       "viewResult": "Ansehen und herunterladen",
       "failed": "Der Auftrag konnte nicht gestartet werden oder wurde nicht abgeschlossen. Sie können das Tool öffnen und es dort erneut versuchen.",
       "quota": {
-        "spendOps": "Verbraucht 1 Ihrer täglichen Standardvorgänge.",
-        "spendAi": "Verbraucht 1 Ihrer täglichen KI-Vorgänge.",
+        "spendOps": "Verbraucht 1 Ihrer täglichen Standardaufträge.",
+        "spendAi": "Verbraucht 1 Ihrer täglichen KI-Aufträge.",
         "unlimited": "Hierfür gilt für Sie kein Tageslimit.",
         "left": "Heute noch {{remaining}} von {{limit}} übrig.",
         "limit": "{{limit}} pro Tag in Ihrem Tarif."
