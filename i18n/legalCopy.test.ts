@@ -536,6 +536,8 @@ describe("MM100 Aperture legal copy", () => {
       "follow the retention period you choose",
       "listed in your data export",
       "kept only in your browser",
+      // MM221: text layers (and MM222's shapes) are part of the editing document.
+      "any text and shapes you add",
       "kept for 24 hours",
       "our own GPU server",
       "none of your photos is sent to a third-party service",
