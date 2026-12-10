@@ -319,6 +319,7 @@
         "stemFormat": "出力形式",
         "upscaleScale": "拡大倍率",
         "faceMode": "顔のエフェクト",
+        "backgroundFill": "JPGの背景",
         "textDetect": "隠す対象",
         "textRedaction": "墨消しのスタイル",
         "startTime": "開始",
@@ -423,7 +424,9 @@
         "treble_boost": "高音強調",
         "video": "動画",
         "vintage": "ヴィンテージ",
-        "vocal": "ボーカル"
+        "vocal": "ボーカル",
+        "white": "白",
+        "black": "黒"
       }
     }
   }

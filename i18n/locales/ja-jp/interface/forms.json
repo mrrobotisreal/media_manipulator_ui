@@ -96,7 +96,7 @@
       "title": "AI画像ツール",
       "tooltipIntro": "1つのジョブにつき1つのAI処理が、当社のローカルGPUサーバーで実行されます。そのジョブでは標準のImageMagickパイプラインはスキップされます。",
       "tooltipFacePrivacy": "<strong>顔のプライバシー</strong> — 顔を検出して隠します（ぼかし、モザイク、黒塗り）。",
-      "tooltipRemoveBackground": "<strong>背景を除去</strong> — rembg + BiRefNet/ISNet/U2Netで透過PNGを出力します。",
+      "tooltipRemoveBackground": "<strong>背景を除去</strong> — rembg + BiRefNet/ISNet/U2Netで被写体を切り抜き、透過のPNGかWebP、または白か黒の背景のJPGで出力します。",
       "tooltipAiUpscale": "<strong>AIアップスケール</strong> — Real-ESRGAN ncnn Vulkanによる2倍または4倍。",
       "tooltipRedactText": "<strong>テキスト／個人情報をマスキング</strong> — OCRベースのマスキング。",
       "tooltipRemoveObject": "<strong>オブジェクトを除去</strong> — 不要なオブジェクトの上に長方形を描くと、LaMaインペインティングがその背後の領域を再構成します。",
@@ -148,7 +148,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "透明度を保持するため、出力は常にPNGです。"
+        "formatNote": "PNGとWebPは背景を透過のまま保ちます。JPGには透過がないため、形式の下で白か黒を選んでください。",
+        "jpgWarning": "JPGには透過がありません。消去した背景は、ここで選んだ色になります。",
+        "fillLabel": "JPGの背景色",
+        "fill": {
+          "white": "白",
+          "black": "黒"
+        }
       },
       "upscale": {
         "scaleLabel": "倍率",
