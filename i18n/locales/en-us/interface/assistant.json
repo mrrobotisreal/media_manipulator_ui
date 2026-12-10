@@ -324,6 +324,8 @@
         "trimStart": "Trim start",
         "trimEnd": "Trim end",
         "stemFormat": "Output format",
+        "vocalMode": "Mode",
+        "stems": "Stems",
         "upscaleScale": "Upscale factor",
         "faceMode": "Face effect",
         "backgroundFill": "JPG background",
@@ -437,6 +439,9 @@
         "vocal": "Vocal",
         "white": "White",
         "black": "Black",
+        "remove": "Remove vocals",
+        "isolate": "Isolate vocals",
+        "split": "Split into stems",
         "discord": "Discord",
         "whatsapp": "WhatsApp",
         "email": "Email"

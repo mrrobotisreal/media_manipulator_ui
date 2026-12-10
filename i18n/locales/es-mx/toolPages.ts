@@ -3562,13 +3562,14 @@ const esMxToolPages = {
       metaDescription: 'Quita la voz de una canción con IA y descarga el instrumental en el mismo formato que tu archivo, o en FLAC o WAV. Karaoke y pistas de práctica, en nuestra propia GPU. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       ogTitle: 'Quitar la voz de una canción para karaoke',
       ogDescription: 'Quita el canto de una canción con IA y descarga el instrumental en MP3, FLAC o WAV.',
-      intro: 'Las noches de karaoke, la práctica de canto y las versiones propias necesitan lo mismo: la banda sin el cantante. Esta página procesa la canción con Demucs (el modelo htdemucs) en nuestra GPU en modo de dos pistas, que divide la mezcla en «voz» y «todo lo demás», y te devuelve la pista de todo lo demás. De forma predeterminada, el instrumental llega en el mismo formato que tu archivo, así que un MP3 de 320 kbps sigue siendo un MP3 de 320 kbps en lugar de inflarse hasta convertirse en un WAV; FLAC y WAV están disponibles cuando quieres un archivo sin pérdida para editar.',
+      intro: 'Las noches de karaoke, la práctica de canto y las versiones propias necesitan lo mismo: la banda sin el cantante. Esta página procesa la canción con Demucs (el modelo htdemucs) en nuestra GPU en modo de dos pistas, que divide la mezcla en «voz» y «todo lo demás», y te devuelve la pista de todo lo demás. De forma predeterminada, el instrumental llega en el mismo formato que tu archivo, así que un MP3 de 320 kbps sigue siendo un MP3 de 320 kbps en lugar de inflarse hasta convertirse en un WAV; FLAC y WAV están disponibles cuando quieres un archivo sin pérdida para editar. Elige en su lugar Separar en pistas para obtener todas las partes de la canción en una sola pasada y en un ZIP: dos pistas (voz e instrumental), cuatro (voz, batería, bajo y otros) o seis con guitarra y piano cuando el formulario las ofrece.',
       whatItDoes: [
         'Ejecuta Demucs htdemucs con --two-stems=vocals, así que el modelo estima solo dos partes: la voz principal y el acompañamiento.',
         'Conserva la pista no_vocals y descarta la pista vocal; el resultado es un archivo estéreo sin el canto.',
         'Al subir el archivo, convierte «Igual que la entrada» en un formato concreto: MP3 sigue siendo MP3, AAC/M4A sigue siendo AAC/M4A, OGG y Opus se quedan como están, y las entradas WAV, FLAC, AIFF o ALAC vuelven como FLAC.',
         'Escribe las pistas MP3 y AAC a 320 kbps en lugar de los 192 kbps que usan las demás herramientas de audio, para que la codificación no añada una pérdida audible a la de la separación.',
         'Muestra un tamaño de salida estimado para cada formato antes de empezar, según la duración de tu archivo.',
+        'En Separar en pistas, ejecuta una sola pasada de Demucs para el número que elijas y devuelve todas las pistas en un ZIP con el nombre de tu canción, cada una con la misma regla de formato; el resultado muestra las pistas en una lista con un reproductor para cada una.',
       ],
       flowSteps: [
         {
@@ -3576,16 +3577,16 @@ const esMxToolPages = {
           description: 'Una pista que poseas o que tengas licencia para usar, en MP3, WAV, FLAC, M4A, AAC, OGG u Opus.',
         },
         {
-          title: 'Quitar voz ya está elegido',
-          description: 'La operación está fija; «Formato de salida» tiene como valor predeterminado «Igual que la entrada», con MP3, FLAC y WAV como alternativas.',
+          title: 'Elige qué conservar',
+          description: 'Quitar voz está seleccionado; cambia a Aislar voz o Separar en pistas y elige el número de pistas. El formato de salida es por defecto Igual que la entrada, con MP3, FLAC y WAV como alternativas.',
         },
         {
           title: 'Demucs separa la mezcla',
-          description: 'El modelo procesa la canción en segmentos de 7 segundos en nuestra GPU y escribe vocals.wav y no_vocals.wav.',
+          description: 'El modelo recorre la canción en segmentos de 7 segundos en nuestra GPU y escribe vocals.wav y no_vocals.wav, o un archivo por pista en una separación.',
         },
         {
           title: 'Codifica y descarga',
-          description: 'La pista no_vocals se codifica en el formato resuelto y se ofrece para descargar.',
+          description: 'La pista que pediste se codifica en el formato resuelto y se ofrece para descargar; una separación codifica todas las pistas y las comprime en un ZIP.',
         },
       ],
       advancedDetails: [
@@ -3595,6 +3596,8 @@ const esMxToolPages = {
         'La regla existe por un trabajo real: un MP3 de 87 minutos y 68 MB volvió una vez como un WAV de 880 MB. El PCM no añade la fidelidad que una fuente con pérdida nunca tuvo, así que el valor predeterminado ya nunca agranda un audio con pérdida a WAV; si eliges WAV explícitamente, se respeta.',
         'La separación nunca es perfecta. Las colas de reverberación de la voz, las armonías de los coros y todo lo que el modelo percibe como «parecido a una voz» (algunos sintetizadores solistas, silbidos) pueden filtrarse al instrumental, y las mezclas densas se separan peor que las producciones modernas y con buena separación espacial.',
         'El formulario avisa cuando elegir WAV daría más de 500 MB, ya que un WAV estéreo de 16 bits a 44.1 kHz ocupa 176,400 bytes por segundo, unos 10.6 MB por minuto.',
+        'Separar en pistas con 2 es la misma pasada de dos pistas conservando ambas mitades; 4 ejecuta htdemucs sin --two-stems y conserva voz, batería, bajo y otros; 6 ejecuta el modelo de seis fuentes htdemucs_6s, que añade guitarra y piano. Sea cual sea el número, es una pasada y un trabajo de IA.',
+        'La batería, el bajo y las demás pistas son la estimación que hace el modelo de cada parte a partir de la mezcla final, no la multipista con la que se grabó la canción, así que espera algo de sangrado: un hi-hat en otros, un sintetizador grave en el bajo. Otros contiene lo que queda, como teclados, cuerdas y efectos. Con seis pistas la guitarra es aprovechable y el piano es la pista más débil, con más sangrado y artefactos; los propios creadores del modelo califican de experimental el modelo de seis fuentes.',
       ],
       whyItMatters: [
         'La mayoría de las canciones no tienen versión instrumental oficial, y las pistas de acompañamiento con licencia suelen ser regrabaciones en lugar del arreglo original.',
@@ -3618,6 +3621,10 @@ const esMxToolPages = {
           title: 'Música de fondo para video',
           description: 'Saca una base sin voz de música que tengas licencia para usar en un proyecto de Darkroom.',
         },
+        {
+          title: 'Tocar con una parte en silencio',
+          description: 'Separa la canción en cuatro pistas y deja fuera la batería o el bajo en tu editor de audio para tocar esa parte tú mismo.',
+        },
       ],
       workedExamples: [
         {
@@ -3629,13 +3636,13 @@ const esMxToolPages = {
           body: 'Un WAV estéreo de 16 bits a 44.1 kHz ocupa 176,400 bytes por segundo, así que 290 segundos son unos 51 MB, todavía dentro del límite de 5 minutos para visitantes. Como la entrada es sin pérdida, Igual que la entrada se resuelve como FLAC: el formulario estima el FLAC en aproximadamente el 55 por ciento del tamaño PCM, unos 28 MB, y la cifra real depende de la música. Si eliges WAV, la pista vuelve como PCM de 16 bits de unos 51 MB, el mismo tamaño que la entrada; si eliges MP3, obtienes unos 11.6 MB a 320 kbps. Las tres salidas vienen de la misma pista no_vocals; solo cambia el codificador.',
         },
       ],
-      whenNotToUse: 'No lo uses con música que no te pertenezca o para la que no tengas licencia; eres responsable del uso que hagas del resultado. Tampoco es la herramienta adecuada si quieres al cantante en lugar de la banda (para eso está la operación Aislar voces en el mismo formulario), si necesitas una división en cuatro partes con batería, bajo y otros instrumentos (esta página solo produce voz y acompañamiento), o si la grabación es habla y no canto, algo que las páginas Limpiar voz y Quitar el ruido de fondo resuelven mejor. Las grabaciones mono muy antiguas y las grabaciones piratas en vivo con la voz colándose en todos los micrófonos se separan mal, así que espera fantasmas audibles en esos casos.',
+      whenNotToUse: 'No lo uses con música que no te pertenezca o para la que no tengas licencia; eres responsable del uso que hagas del resultado. No es la herramienta adecuada si la grabación es habla y no canto, algo que las páginas Limpiar voz y Quitar el ruido de fondo resuelven mejor, ni si necesitas la multipista original: las pistas separadas son estimaciones de la mezcla final, nunca las pistas con las que se grabó la canción. Las grabaciones mono muy antiguas y las grabaciones piratas en vivo con la voz colándose en todos los micrófonos se separan mal, así que espera fantasmas audibles en esos casos.',
       whyMediaManipulator: [
         'La separación se ejecuta en una GPU que operamos nosotros con el modelo Demucs htdemucs; tu música no se envía a un servicio externo de separación de pistas.',
         'La salida sigue a tu archivo de forma predeterminada, con la pista MP3 o AAC codificada a 320 kbps, y FLAC o WAV a un clic.',
         'El tamaño estimado de cada formato se muestra antes de empezar, así que un WAV enorme es una elección, no una sorpresa.',
       ],
-      privacyNote: 'Tu canción se almacena en la carpeta de su trabajo y se pasa a Demucs en nuestra propia GPU, que escribe las pistas de voz y de acompañamiento en un directorio de trabajo; solo el acompañamiento se codifica en tu descarga, y el directorio de trabajo (incluida la pista vocal descartada) se elimina cuando termina el trabajo. El instrumental codificado se queda con el trabajo. Las subidas de audio también pasan por un paso de análisis automatizado en nuestro servidor que transcribe el archivo con Whisper para una revisión interna que se guarda con el trabajo. No interviene ningún proveedor de IA de terceros. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
+      privacyNote: 'Tu canción se almacena en la carpeta de su trabajo y se pasa a Demucs en nuestra propia GPU, que escribe sus pistas en un directorio de trabajo; Quitar voz codifica solo el acompañamiento en tu descarga, Separar en pistas codifica todas las pistas en un ZIP, y el directorio de trabajo (incluida cualquier pista que no pediste) se elimina cuando termina el trabajo. El resultado codificado se queda con el trabajo. Las subidas de audio también pasan por un paso de análisis automatizado en nuestro servidor que transcribe el archivo con Whisper para una revisión interna que se guarda con el trabajo. No interviene ningún proveedor de IA de terceros. Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años.',
       faq: [
         {
           question: '¿Desaparecerá todo rastro del cantante?',
@@ -3651,7 +3658,11 @@ const esMxToolPages = {
         },
         {
           question: '¿Puedo obtener solo la voz en lugar del acompañamiento?',
-          answer: 'Sí, elige Aislar voces en el menú de operaciones del conversor de audio; conserva la pista vocals.wav de la misma ejecución de Demucs en dos pistas y descarta el acompañamiento.',
+          answer: 'Sí: elige Aislar voz al principio del formulario. Conserva la pista vocals.wav de la misma pasada de Demucs de dos pistas y descarta el acompañamiento. Para conservar las dos mitades de una sola pasada, elige Separar en pistas con 2.',
+        },
+        {
+          question: '¿Puedo obtener la batería, el bajo y los demás instrumentos en archivos separados?',
+          answer: 'Sí: elige Separar en pistas y 4. Obtienes voz, batería, bajo y otros en un ZIP, y cada pista se puede escuchar en el resultado antes de descargarla. Son estimaciones separadas de la mezcla, no las pistas originales del estudio, así que es normal algo de sangrado entre ellas. Cuando el formulario ofrece 6, la guitarra y el piano también salen de otros; la guitarra es aprovechable y el piano es la pista más débil.',
         },
         {
           question: '¿Puedo subir un videoclip en lugar de un archivo de audio?',
@@ -3659,7 +3670,7 @@ const esMxToolPages = {
         },
         {
           question: '¿Cuántas canciones al día puedo separar gratis?',
-          answer: 'Cada canción es un trabajo de IA: de forma predeterminada, 3 al día sin cuenta, 10 con una cuenta gratuita, 100 en Premium y 200 en Pro. La cuota de IA se cuenta aparte, así que separar canciones no toca tu cuota habitual. Las canciones se limitan a 5 minutos para visitantes y 20 minutos para cuentas gratuitas, y a 2 horas en los planes de pago; /pricing tiene la tabla actual.',
+          answer: 'Cada canción es un trabajo de IA, y una separación también es un trabajo, devuelva dos pistas o seis. La cuota de IA se cuenta aparte, así que separar canciones no toca tu cuota habitual. Cuántos trabajos al día tienes y la duración máxima de la canción que puedes subir dependen de tu plan: el formulario muestra ambos en tiempo real y /pricing tiene la tabla actual.',
         },
         {
           question: '¿Es legal hacer una pista de karaoke de esta manera?',
@@ -3668,7 +3679,7 @@ const esMxToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'Quitar la voz usa la cuota de IA; esa cuota y los límites de duración dependen de tu plan y se muestran en tiempo real en el formulario.',
+          'Quitar la voz, aislar la voz y separar en pistas usan la cuota de IA, y una separación cuenta como un solo trabajo sin importar el número de pistas; esa cuota y los límites de duración dependen de tu plan y se muestran en tiempo real en el formulario.',
         ],
       },
       related: [
@@ -3698,7 +3709,7 @@ const esMxToolPages = {
           description: 'Obtén la letra como texto a partir de la mezcla original.',
         },
       ],
-      embed: { title: 'Quitar la voz de una canción', description: 'Sube una canción. Quitar voz ya está seleccionado y el instrumental llega en el mismo formato que tu archivo (un MP3 sigue siendo MP3); elige FLAC o WAV en Formato de salida para obtenerlo sin pérdida. Pulsa convertir.' },
+      embed: { title: 'Quitar la voz de una canción', description: 'Sube una canción y elige qué conservar: Quitar voz (el instrumental), Aislar voz (el canto) o Separar en pistas (cada parte en un ZIP). Los resultados llegan en el mismo formato que tu archivo (un MP3 sigue siendo MP3); elige FLAC o WAV en Formato de salida para obtenerlos sin pérdida. Pulsa convertir.' },
     },
     // 2026-10-28 catalog expansion: name + tagline for the /tools catalog cards (model-written, needs native review).
     'inspect-metadata': {

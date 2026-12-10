@@ -36,6 +36,7 @@ import {
   type OptionShape,
 } from './fields';
 import { IMAGE_TARGET_BOUNDS, KB, MB, VIDEO_SIZE_PRESETS, VIDEO_TARGET_BOUNDS, type VideoPresetId } from '@/lib/compressPresets';
+import { DEFAULT_STEM_COUNT, VOCAL_MODES, modeForOperation } from '@/lib/audio/stems';
 
 const VIDEO_PRESET_IDS = VIDEO_SIZE_PRESETS.map((p) => p.id) as [VideoPresetId, ...VideoPresetId[]];
 
@@ -45,7 +46,7 @@ export interface OptionsSpecInput {
   slug?: string;
   defaultMediaKind: 'image' | 'video' | 'audio' | 'pdf' | 'document' | string;
   defaultTask?: string;
-  preset?: { kind: string; panel?: string; aiOperation?: string; effect?: string } | undefined;
+  preset?: { kind: string; panel?: string; aiOperation?: string; effect?: string; vocalModes?: boolean } | undefined;
   lockedOutputFormat?: string;
   lockedVideoOutputFormat?: string;
   lockedExtractAudioFormat?: string;
@@ -166,7 +167,24 @@ function videoSpec(p: OptionsSpecInput): OptionsSpec {
 function audioSpec(p: OptionsSpecInput): OptionsSpec {
   const aiOp = p.preset?.kind === 'audio' ? p.preset.aiOperation : undefined;
   if (aiOp === 'isolate_vocals' || aiOp === 'remove_vocals') {
-    return spec('audio:stems', { stemFormat: pick(['auto', 'mp3', 'flac', 'wav'] as const, { label: 'Output format', description: 'auto keeps the input format.', default: 'auto' }) });
+    const stemFormat = pick(['auto', 'mp3', 'flac', 'wav'] as const, { label: 'Output format', description: 'auto keeps the input format.', default: 'auto' });
+    // MM201: the vocal remover page has three modes; its link carries the mode and the count too.
+    if (p.preset?.kind === 'audio' && p.preset.vocalModes) {
+      return spec('audio:stems', {
+        vocalMode: pick(VOCAL_MODES as readonly ['remove', 'isolate', 'split'], {
+          label: 'Mode',
+          description: 'remove keeps the music, isolate keeps the singer, split returns every stem in one ZIP.',
+          default: modeForOperation(aiOp),
+        }),
+        stems: field(z.union([z.literal(2), z.literal(4), z.literal(6)]), {
+          label: 'Stems',
+          description: 'Only for split: 2 = vocals + instrumental, 4 = vocals, drums, bass, other; 6 adds guitar and piano and is offered only when the server has it on.',
+          default: DEFAULT_STEM_COUNT,
+        }),
+        stemFormat,
+      });
+    }
+    return spec('audio:stems', { stemFormat });
   }
   if (aiOp) return spec('audio:ai', { format: pick(AUDIO_FORMATS, { label: 'Output format', default: 'mp3' }) });
   const locked = !!p.lockedOutputFormat;

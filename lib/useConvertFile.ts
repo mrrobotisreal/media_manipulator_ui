@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import type { ConversionFormData } from '@/schemas/types';
 import { useLocalization } from '@/i18n/useLocalization';
 import { authedFetch } from '@/lib/auth/authedFetch';
+import { noteJobStems, stemsPropOf } from '@/lib/analytics/jobStems';
 import { getBaseURL, getFileType } from '@/lib/utils';
 import {
   analytics,
@@ -223,6 +224,7 @@ const useConvertFile = (
       // page that uses the generic panel, so a hardcoded slug would be wrong somewhere;
       // passing null made peekJobToolSlug useless for the highest-volume tool on the site.
       markJobStarted(data.jobId, getToolSlug(), mediaKind, variables.compress);
+      noteJobStems(data.jobId, variables.options);
       analytics.track(
         EVENTS.JOB_STARTED,
         {
@@ -230,6 +232,8 @@ const useConvertFile = (
           source_format: safeFileExtension(variables.file.name),
           target_format: variables.options.format,
           ...variables.compress,
+          // MM201: a stem split's count; nothing for every other job.
+          ...stemsPropOf(variables.options),
         },
         { job_id: data.jobId, media_kind: mediaKind },
       );

@@ -320,6 +320,8 @@
         "trimStart": "トリミング開始位置",
         "trimEnd": "トリミング終了位置",
         "stemFormat": "出力形式",
+        "vocalMode": "モード",
+        "stems": "ステム",
         "upscaleScale": "拡大倍率",
         "faceMode": "顔のエフェクト",
         "backgroundFill": "JPGの背景",
@@ -433,6 +435,9 @@
         "vocal": "ボーカル",
         "white": "白",
         "black": "黒",
+        "remove": "ボーカルを除去",
+        "isolate": "ボーカルを分離",
+        "split": "ステムに分割",
         "discord": "Discord",
         "whatsapp": "WhatsApp",
         "email": "メール"

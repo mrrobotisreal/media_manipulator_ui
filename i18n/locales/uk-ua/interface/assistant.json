@@ -332,6 +332,8 @@
         "trimStart": "Обрізати початок",
         "trimEnd": "Обрізати кінець",
         "stemFormat": "Вихідний формат",
+        "vocalMode": "Режим",
+        "stems": "Стеми",
         "upscaleScale": "Коефіцієнт збільшення",
         "faceMode": "Ефект для облич",
         "backgroundFill": "Тло JPG",
@@ -445,6 +447,9 @@
         "vocal": "Вокал",
         "white": "Білий",
         "black": "Чорний",
+        "remove": "Видалити вокал",
+        "isolate": "Виділити вокал",
+        "split": "Розділити на стеми",
         "discord": "Discord",
         "whatsapp": "WhatsApp",
         "email": "Пошта"

@@ -3579,13 +3579,14 @@ const deToolPages = {
       metaDescription: 'Entfernen Sie Gesang mit KI aus einem Song und laden Sie das Instrumental im Format Ihrer Datei oder als FLAC oder WAV herunter. Karaoke- und Übungsspuren, auf unserer eigenen GPU. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       ogTitle: 'Gesang aus einem Song für Karaoke entfernen',
       ogDescription: 'Entfernen Sie den Gesang mit KI aus einem Song und laden Sie das Instrumental als MP3, FLAC oder WAV herunter.',
-      intro: 'Karaoke-Abende, Gesangsübung und Cover-Aufnahmen brauchen alle die Band ohne den Sänger. Diese Seite lässt den Song durch Demucs (das Modell htdemucs) auf unserer GPU im Zwei-Stem-Modus laufen, der den Mix in „Gesang“ und „alles andere“ aufteilt, und liefert den Stem „alles andere“ zurück. Das Instrumental kommt standardmäßig im Format Ihrer Datei zurück, ein MP3 mit 320 kbps bleibt also ein MP3 mit 320 kbps, statt zu einem WAV anzuschwellen; FLAC und WAV stehen bereit, wenn Sie eine verlustfreie Datei zum Bearbeiten möchten.',
+      intro: 'Karaoke-Abende, Gesangsübung und Cover-Aufnahmen brauchen alle die Band ohne den Sänger. Diese Seite lässt den Song durch Demucs (das Modell htdemucs) auf unserer GPU im Zwei-Stem-Modus laufen, der den Mix in „Gesang“ und „alles andere“ aufteilt, und liefert den Stem „alles andere“ zurück. Das Instrumental kommt standardmäßig im Format Ihrer Datei zurück, ein MP3 mit 320 kbps bleibt also ein MP3 mit 320 kbps, statt zu einem WAV anzuschwellen; FLAC und WAV stehen bereit, wenn Sie eine verlustfreie Datei zum Bearbeiten möchten. Wählen Sie stattdessen „In Stems aufteilen“, um jeden Teil des Songs aus einem Lauf in einer ZIP zu erhalten: zwei Stems (Gesang und Instrumental), vier (Gesang, Drums, Bass und Sonstiges) oder sechs mit Gitarre und Klavier, wo das Formular sie anbietet.',
       whatItDoes: [
         'Führt Demucs htdemucs mit --two-stems=vocals aus, sodass das Modell nur zwei Teile schätzt: den Leadgesang und die Begleitung.',
         'Behält den Stem no_vocals und verwirft den Gesangs-Stem; das Ergebnis ist eine Stereodatei ohne Gesang.',
         'Löst „Wie Eingabe“ beim Upload zu einem konkreten Format auf: MP3 bleibt MP3, AAC/M4A bleibt AAC/M4A, OGG und Opus bleiben, wie sie sind, und WAV-, FLAC-, AIFF- oder ALAC-Eingaben kommen als FLAC zurück.',
         'Schreibt MP3- und AAC-Stems mit 320 kbps statt der 192 kbps der anderen Audio-Tools, damit die Kodierung keinen hörbaren Verlust zur Trennung hinzufügt.',
         'Zeigt vor dem Start für jede Formatwahl eine geschätzte Ausgabegröße, basierend auf der Länge Ihrer Datei.',
+        'Führt bei „In Stems aufteilen“ einen Demucs-Lauf für die gewählte Anzahl aus und liefert alle Stems in einer nach Ihrem Song benannten ZIP, jeden nach derselben Formatregel; das Ergebnis listet die Stems mit einem Player für jeden.',
       ],
       flowSteps: [
         {
@@ -3593,16 +3594,16 @@ const deToolPages = {
           description: 'Ein Track, den Sie besitzen oder zu dessen Nutzung Sie lizenziert sind, als MP3, WAV, FLAC, M4A, AAC, OGG oder Opus.',
         },
         {
-          title: '„Gesang entfernen“ ist voreingestellt',
-          description: 'Die Operation ist fest; „Ausgabeformat“ steht standardmäßig auf „Wie Eingabe“, mit MP3, FLAC und WAV als Alternativen.',
+          title: 'Wählen, was Sie behalten',
+          description: '„Gesang entfernen“ ist ausgewählt; wechseln Sie zu „Gesang isolieren“ oder „In Stems aufteilen“ und wählen Sie die Anzahl der Stems. „Ausgabeformat“ steht standardmäßig auf „Wie Eingabe“, mit MP3, FLAC und WAV als Alternativen.',
         },
         {
           title: 'Demucs trennt den Mix',
-          description: 'Das Modell arbeitet den Song in 7-Sekunden-Abschnitten auf unserer GPU ab und schreibt vocals.wav und no_vocals.wav.',
+          description: 'Das Modell arbeitet den Song in 7-Sekunden-Abschnitten auf unserer GPU ab und schreibt vocals.wav und no_vocals.wav, bei einer Aufteilung eine Datei pro Stem.',
         },
         {
           title: 'Kodieren und herunterladen',
-          description: 'Der Stem no_vocals wird im aufgelösten Format kodiert und zum Download angeboten.',
+          description: 'Der gewünschte Stem wird im aufgelösten Format kodiert und zum Download angeboten; eine Aufteilung kodiert jeden Stem und packt sie in eine ZIP.',
         },
       ],
       advancedDetails: [
@@ -3612,6 +3613,8 @@ const deToolPages = {
         'Die Regel gibt es wegen eines echten Auftrags: Ein 87-minütiges MP3 mit 68 MB kam einmal als WAV mit 880 MB zurück. PCM fügt keine Treue hinzu, die eine verlustbehaftete Quelle nie hatte, der Standard vergrößert verlustbehaftetes Audio also nie mehr zu WAV; die explizite Wahl von WAV wird weiterhin berücksichtigt.',
         'Die Trennung ist nie perfekt. Hallfahnen des Gesangs, Begleitharmonien und alles, was das Modell als „stimmähnlich“ hört (manche Synth-Leads, Pfeifen), können ins Instrumental durchsickern, und dichte Mixe trennen sich schlechter als moderne, gut gestaffelte Produktionen.',
         'Das Formular warnt, wenn eine WAV-Wahl über 500 MB läge, da WAV mit 44,1 kHz Stereo und 16 Bit 176.400 Bytes pro Sekunde sind, etwa 10,6 MB pro Minute.',
+        '„In Stems aufteilen“ mit 2 ist derselbe Zwei-Stem-Lauf, bei dem beide Hälften behalten werden; 4 führt htdemucs ohne --two-stems aus und behält Gesang, Drums, Bass und Sonstiges; 6 führt das Sechs-Quellen-Modell htdemucs_6s aus, das Gitarre und Klavier hinzufügt. Bei jeder Anzahl ist es ein Lauf und ein KI-Auftrag.',
+        'Drums, Bass und die übrigen Stems sind die Schätzung des Modells für jeden Teil aus dem fertigen Mix, nicht die Mehrspuraufnahme, auf der der Song entstand; rechnen Sie also mit etwas Übersprechen: eine Hi-Hat in Sonstiges, ein tiefer Synth im Bass. Sonstiges enthält alles, was übrig bleibt, etwa Keys, Streicher und Effekte. Bei sechs Stems ist die Gitarre brauchbar und das Klavier der schwächste Stem, mit dem meisten Übersprechen und den meisten Artefakten; die Entwickler des Modells nennen das Sechs-Quellen-Modell selbst experimentell.',
       ],
       whyItMatters: [
         'Offizielle Instrumentalversionen existieren für die meisten Songs nicht, und lizenzierte Begleitspuren sind oft neu eingespielt statt das Originalarrangement.',
@@ -3635,6 +3638,10 @@ const deToolPages = {
           title: 'Hintergrundmusik für Video',
           description: 'Ziehen Sie ein gesangsfreies Musikbett aus Musik, zu deren Nutzung Sie lizenziert sind, für ein Darkroom-Projekt.',
         },
+        {
+          title: 'Mit einem stummgeschalteten Part mitspielen',
+          description: 'Teilen Sie den Song in vier Stems und lassen Sie Drums oder Bass in Ihrem Audio-Editor weg, um diesen Part selbst zu spielen.',
+        },
       ],
       workedExamples: [
         {
@@ -3646,13 +3653,13 @@ const deToolPages = {
           body: 'Ein Stereo-WAV mit 44,1 kHz und 16 Bit sind 176.400 Bytes pro Sekunde, 290 Sekunden sind also etwa 51 MB, noch innerhalb der Gastgrenze von 5 Minuten. Da die Eingabe verlustfrei ist, löst „Wie Eingabe“ zu FLAC auf: Das Formular schätzt das FLAC auf grob 55 Prozent der PCM-Größe, etwa 28 MB, und die tatsächliche Zahl hängt von der Musik ab. Die Wahl von WAV liefert den Stem stattdessen als 16-Bit-PCM mit etwa 51 MB, so groß wie die Eingabe; die Wahl von MP3 ergibt etwa 11,6 MB bei 320 kbps. Alle drei stammen aus demselben no_vocals-Stem, nur der Encoder unterscheidet sich.',
         },
       ],
-      whenNotToUse: 'Führen Sie dies nicht bei Musik aus, die Sie nicht besitzen oder für die Sie keine Lizenz haben; Sie sind dafür verantwortlich, wie das Ergebnis verwendet wird. Es ist auch das falsche Tool, wenn Sie den Sänger statt der Band möchten (das ist die Operation „Gesang isolieren“ im selben Formular), wenn Sie eine Vier-Wege-Trennung in Drums, Bass und andere Instrumente brauchen (diese Seite erzeugt nur Gesang und Begleitung) oder wenn die Aufnahme Sprache statt Gesang ist, was die Seiten „Stimme säubern“ und „Hintergrundgeräusche entfernen“ besser behandeln. Sehr alte Monoaufnahmen und Live-Bootlegs, bei denen der Gesang in jedes Mikrofon einstreut, trennen sich schlecht, rechnen Sie dort also mit hörbaren Geistern.',
+      whenNotToUse: 'Führen Sie dies nicht bei Musik aus, die Sie nicht besitzen oder für die Sie keine Lizenz haben; Sie sind dafür verantwortlich, wie das Ergebnis verwendet wird. Es ist das falsche Tool, wenn die Aufnahme Sprache statt Gesang ist, was die Seiten „Stimme säubern“ und „Hintergrundgeräusche entfernen“ besser behandeln, und wenn Sie die Original-Mehrspuraufnahme brauchen: Getrennte Stems sind Schätzungen aus dem fertigen Mix, nie die Spuren, auf denen der Song aufgenommen wurde. Sehr alte Monoaufnahmen und Live-Bootlegs, bei denen der Gesang in jedes Mikrofon einstreut, trennen sich schlecht, rechnen Sie dort also mit hörbaren Geistern.',
       whyMediaManipulator: [
         'Die Trennung läuft auf einer GPU, die wir betreiben, mit dem Demucs-Modell htdemucs; Ihre Musik wird nicht an einen externen Stem-Dienst gesendet.',
         'Die Ausgabe folgt standardmäßig Ihrer Datei, mit dem kodierten MP3- oder AAC-Stem bei 320 kbps, und FLAC oder WAV sind einen Klick entfernt.',
         'Die Größenschätzung für jedes Format wird vor dem Start angezeigt, sodass ein übergroßes WAV eine Entscheidung ist, keine Überraschung.',
       ],
-      privacyNote: 'Ihr Song wird in seinem Auftragsordner gespeichert und an Demucs auf unserer eigenen GPU übergeben, das die Gesangs- und Begleitungs-Stems in ein Arbeitsverzeichnis schreibt; nur die Begleitung wird in Ihren Download kodiert, und das Arbeitsverzeichnis (einschließlich des verworfenen Gesangs-Stems) wird gelöscht, wenn der Auftrag endet. Das kodierte Instrumental bleibt beim Auftrag. Audio-Uploads durchlaufen außerdem einen automatisierten Analyseschritt auf unserem Server, der die Datei mit Whisper für eine interne Prüfung transkribiert, die beim Auftrag bleibt. Kein externer KI-Anbieter ist beteiligt. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
+      privacyNote: 'Ihr Song wird in seinem Auftragsordner gespeichert und an Demucs auf unserer eigenen GPU übergeben, das seine Stems in ein Arbeitsverzeichnis schreibt; „Gesang entfernen“ kodiert nur die Begleitung in Ihren Download, „In Stems aufteilen“ kodiert jeden Stem in eine ZIP, und das Arbeitsverzeichnis (einschließlich aller Stems, die Sie nicht angefordert haben) wird gelöscht, wenn der Auftrag endet. Das kodierte Ergebnis bleibt beim Auftrag. Audio-Uploads durchlaufen außerdem einen automatisierten Analyseschritt auf unserem Server, der die Datei mit Whisper für eine interne Prüfung transkribiert, die beim Auftrag bleibt. Kein externer KI-Anbieter ist beteiligt. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       faq: [
         {
           question: 'Ist jede Spur des Sängers weg?',
@@ -3668,7 +3675,11 @@ const deToolPages = {
         },
         {
           question: 'Kann ich statt der Begleitung nur den Gesang bekommen?',
-          answer: 'Ja, wählen Sie „Gesang isolieren“ im Operationsmenü des Audiokonverters; es behält den Stem vocals.wav aus demselben Zwei-Stem-Demucs-Lauf und verwirft die Begleitung.',
+          answer: 'Ja: Wählen Sie oben im Formular „Gesang isolieren“. Es behält den Stem vocals.wav aus demselben Zwei-Stem-Demucs-Lauf und verwirft die Begleitung. Um beide Hälften aus einem Lauf zu behalten, wählen Sie „In Stems aufteilen“ mit 2.',
+        },
+        {
+          question: 'Kann ich Drums, Bass und andere Instrumente als einzelne Dateien bekommen?',
+          answer: 'Ja: Wählen Sie „In Stems aufteilen“ und 4. Sie erhalten Gesang, Drums, Bass und Sonstiges in einer ZIP, und jeder Stem lässt sich im Ergebnis vor dem Download abspielen. Es sind aus dem Mix getrennte Schätzungen, nicht die Originalspuren aus dem Studio, daher ist etwas Übersprechen zwischen ihnen normal. Wo das Formular 6 anbietet, kommen auch Gitarre und Klavier aus Sonstiges heraus; die Gitarre ist brauchbar, das Klavier der schwächste Stem.',
         },
         {
           question: 'Kann ich statt einer Audiodatei ein Musikvideo hochladen?',
@@ -3676,7 +3687,7 @@ const deToolPages = {
         },
         {
           question: 'Wie viele Songs pro Tag kann ich kostenlos trennen?',
-          answer: 'Jeder Song ist ein KI-Auftrag: standardmäßig 3 pro Tag ohne Konto, 10 mit einem kostenlosen Konto, 100 bei Premium und 200 bei Pro. Das KI-Kontingent wird separat gezählt, das Trennen von Songs lässt Ihr Standardkontingent also unangetastet. Songs sind für Gäste auf 5 Minuten und für kostenlose Konten auf 20 Minuten begrenzt, mit 2 Stunden bei bezahlten Tarifen; /pricing hat die aktuelle Tabelle.',
+          answer: 'Jeder Song ist ein KI-Auftrag, und eine Aufteilung ist ebenfalls ein Auftrag, ob sie zwei Stems liefert oder sechs. Das KI-Kontingent wird separat gezählt, das Trennen von Songs lässt Ihr Standardkontingent also unangetastet. Wie viele Aufträge pro Tag Sie haben und wie lang ein hochgeladener Song sein darf, hängt von Ihrem Tarif ab: Das Formular zeigt beides live, und /pricing hat die aktuelle Tabelle.',
         },
         {
           question: 'Ist es legal, auf diese Weise eine Karaoke-Version zu erstellen?',
@@ -3685,7 +3696,7 @@ const deToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'Das Entfernen von Gesang nutzt das KI-Kontingent; dieses und die Längenlimits hängen von Ihrem Tarif ab und werden live im Formular angezeigt.',
+          'Gesang entfernen, Gesang isolieren und Stem-Trennungen nutzen das KI-Kontingent, wobei eine Aufteilung unabhängig von der Anzahl der Stems als ein Auftrag zählt; das Kontingent und die Längenlimits hängen von Ihrem Tarif ab und werden live im Formular angezeigt.',
         ],
       },
       related: [
@@ -3717,7 +3728,7 @@ const deToolPages = {
       ],
       embed: {
         title: 'Gesang aus einem Song entfernen',
-        description: 'Laden Sie einen Song hoch. „Gesang entfernen“ ist bereits gewählt, und das Instrumental kommt im Format Ihrer Datei zurück (MP3 bleibt MP3); wählen Sie unter „Ausgabeformat“ FLAC oder WAV für verlustfrei. Klicken Sie auf Konvertieren.',
+        description: 'Laden Sie einen Song hoch und wählen Sie, was Sie behalten: „Gesang entfernen“ (das Instrumental), „Gesang isolieren“ (den Gesang) oder „In Stems aufteilen“ (jeden Teil in einer ZIP). Ergebnisse kommen im Format Ihrer Datei zurück (MP3 bleibt MP3); wählen Sie unter „Ausgabeformat“ FLAC oder WAV für verlustfrei. Klicken Sie auf Konvertieren.',
       },
     },
     // 2026-10-28 catalog expansion: name + tagline for the /tools catalog cards (model-written, needs native review).

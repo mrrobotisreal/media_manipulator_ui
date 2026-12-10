@@ -111,6 +111,11 @@ export type EmbedPreset =
        * the stem choice: 'auto' (same as the input, MM81), 'mp3', 'flac' or 'wav'.
        */
       format?: string;
+      /**
+       * MM201: the vocal remover's three modes (remove, isolate, split into stems) instead of a
+       * fixed operation. `aiOperation` is the mode it opens in; a `?o=` link may pick another.
+       */
+      vocalModes?: true;
     }
   | {
       kind: 'video';
@@ -5384,25 +5389,26 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     embed: {
       defaultMediaKind: 'audio',
       defaultTask: 'audio_converter',
-      preset: { kind: 'audio', aiOperation: 'remove_vocals', hideOperationSelect: true, format: 'auto' },
+      preset: { kind: 'audio', aiOperation: 'remove_vocals', hideOperationSelect: true, format: 'auto', vocalModes: true },
       title: 'Remove vocals from a song',
       description:
-        'Upload a song. Remove Vocals is already selected, and the instrumental comes back in the same format as your file (MP3 stays MP3); pick FLAC or WAV under Output format for lossless. Press convert.',
+        'Upload a song and choose what to keep: Remove vocals (the instrumental), Isolate vocals (the singing) or Split into stems (every part in one ZIP). Results come back in the same format as your file (MP3 stays MP3); pick FLAC or WAV under Output format for lossless. Press convert.',
     },
     intro:
-      'Karaoke nights, singing practice and cover recordings all need the band without the singer. This page runs the song through Demucs (the htdemucs model) on our GPU in two-stem mode, which splits the mix into "vocals" and "everything else", and returns the everything-else stem. The instrumental comes back in the same format as your file by default, so a 320 kbps MP3 stays a 320 kbps MP3 instead of swelling into a WAV; FLAC and WAV are there when you want a lossless file for editing.',
+      'Karaoke nights, singing practice and cover recordings all need the band without the singer. This page runs the song through Demucs (the htdemucs model) on our GPU in two-stem mode, which splits the mix into "vocals" and "everything else", and returns the everything-else stem. The instrumental comes back in the same format as your file by default, so a 320 kbps MP3 stays a 320 kbps MP3 instead of swelling into a WAV; FLAC and WAV are there when you want a lossless file for editing. Choose Split into stems instead to get every part of the song from one run, in one ZIP: two stems (vocals and instrumental), four (vocals, drums, bass and other), or six with guitar and piano where the form offers it.',
     whatItDoes: [
       'Runs Demucs htdemucs with --two-stems=vocals, so the model estimates only two parts: the lead vocal and the accompaniment.',
       'Keeps the no_vocals stem and discards the vocal stem; the result is one stereo file with the singing removed.',
       'Resolves "Same as input" to a concrete format on upload: MP3 stays MP3, AAC/M4A stays AAC/M4A, OGG and Opus stay as they are, and WAV, FLAC, AIFF or ALAC inputs come back as FLAC.',
       'Writes MP3 and AAC stems at 320 kbps rather than the 192 kbps the other audio tools use, so the encode does not add audible loss on top of the separation.',
       'Shows an estimated output size for each format choice before you start, based on the length of your file.',
+      'In Split into stems, runs one Demucs pass for the count you pick and returns every stem in a ZIP named after your song, each stem in the same format rule; the result lists the stems with a player for each.',
     ],
     flowSteps: [
       { title: 'Upload a song', description: 'A track you own or are licensed to use, in MP3, WAV, FLAC, M4A, AAC, OGG or Opus.' },
-      { title: 'Remove Vocals is preset', description: 'The operation is fixed; "Output format" defaults to Same as input, with MP3, FLAC and WAV as alternatives.' },
-      { title: 'Demucs separates the mix', description: 'The model works through the song in 7-second segments on our GPU and writes vocals.wav and no_vocals.wav.' },
-      { title: 'Encode and download', description: 'The no_vocals stem is encoded in the resolved format and offered for download.' },
+      { title: 'Choose what to keep', description: 'Remove vocals is selected; switch to Isolate vocals or Split into stems and pick the number of stems. "Output format" defaults to Same as input, with MP3, FLAC and WAV as alternatives.' },
+      { title: 'Demucs separates the mix', description: 'The model works through the song in 7-second segments on our GPU and writes vocals.wav and no_vocals.wav, or one file per stem in a split.' },
+      { title: 'Encode and download', description: 'The stem you asked for is encoded in the resolved format and offered for download; a split encodes every stem and zips them.' },
     ],
     advancedDetails: [
       'The exact invocation is demucs -n htdemucs --two-stems=vocals --segment 7; the segment length bounds GPU memory and lets long tracks run on a single card. Demucs writes 44.1 kHz stereo stems whatever the input rate or channel count, so a mono or 48 kHz source comes back as 44.1 kHz stereo.',
@@ -5411,6 +5417,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'The rule exists because of a real job: an 87-minute, 68 MB MP3 once came back as an 880 MB WAV. PCM adds no fidelity a lossy source never had, so the default now never upsizes lossy audio to WAV; choosing WAV explicitly is still honoured.',
       'Separation is never perfect. Reverb tails on the vocal, backing harmonies and anything the model hears as "voice-like" (some synth leads, whistles) can leak into the instrumental, and dense mixes separate worse than modern, well-spaced productions.',
       'The form warns when a WAV choice would be over 500 MB, since WAV at 44.1 kHz stereo 16-bit is 176,400 bytes per second, about 10.6 MB per minute.',
+      'Split into stems with 2 is the same two-stem run with both halves kept; 4 runs htdemucs without --two-stems and keeps vocals, drums, bass and other; 6 runs the six-source htdemucs_6s model, which adds guitar and piano. Whatever the count, it is one run and one AI job.',
+      'Drums, bass and the other stems are the model\'s estimate of each part from the finished mix, not the multitrack the song was recorded on, so expect some bleed: a hi-hat in other, a low synth in bass. Other holds whatever is left, such as keys, strings and effects. In six stems guitar is usable and piano is the weakest stem, with the most bleed and artifacts; the model\'s makers call the six-source model experimental.',
     ],
     whyItMatters: [
       'Official instrumental versions do not exist for most songs, and licensed backing tracks are often re-recorded rather than the original arrangement.',
@@ -5422,6 +5430,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       { title: 'Vocal practice', description: 'Rehearse your part over the original band without the lead singer in your ear.' },
       { title: 'Covers and remixes', description: 'Use the instrumental as the bed for your own vocal take.' },
       { title: 'Background music for video', description: 'Pull a vocal-free bed from music you are licensed to use for a Darkroom project.' },
+      { title: 'Play along with one part muted', description: 'Split into four stems and leave out the drums or the bass in your audio editor to play that part yourself.' },
     ],
     whyMediaManipulator: [
       'Separation runs on a GPU we operate with the Demucs htdemucs model; your music is not sent to an outside stem service.',
@@ -5429,12 +5438,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'The size estimate for each format is shown before you start, so an oversized WAV is a choice, not a surprise.',
     ],
     privacyNote:
-      `Your song is stored in its job folder and passed to Demucs on our own GPU, which writes the vocal and accompaniment stems into a scratch directory; only the accompaniment is encoded into your download, and the scratch directory (including the discarded vocal stem) is deleted when the job ends. The encoded instrumental is kept with the job. Audio uploads also pass through an automated analysis step on our server that transcribes the file with Whisper for an internal review kept with the job. No third-party AI provider is involved. ${RETENTION_PROMISE}.`,
+      `Your song is stored in its job folder and passed to Demucs on our own GPU, which writes its stems into a scratch directory; Remove vocals encodes only the accompaniment into your download, Split into stems encodes every stem into one ZIP, and the scratch directory (including any stem you did not ask for) is deleted when the job ends. The encoded result is kept with the job. Audio uploads also pass through an automated analysis step on our server that transcribes the file with Whisper for an internal review kept with the job. No third-party AI provider is involved. ${RETENTION_PROMISE}.`,
     supportedFormats: {
       supportedInputFormats: ['mp3', 'wav', 'flac', 'm4a', 'aac', 'ogg', 'opus'],
       supportedOutputFormats: ['mp3', 'flac', 'wav', 'm4a', 'ogg', 'opus'],
       processingNotes: [
-        'Vocal removal uses the AI allowance; it and the length limits depend on your plan and are shown live in the form.',
+        'Vocal removal, vocal isolation and stem splits use the AI allowance, a split counting as one job whatever the number of stems; the allowance and the length limits depend on your plan and are shown live in the form.',
       ],
     },
     faq: [
@@ -5456,7 +5465,12 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Can I get the vocals alone instead of the backing?',
         answer:
-          'Yes, choose Isolate Vocals in the operation menu of the audio converter; it keeps the vocals.wav stem from the same two-stem Demucs run and discards the accompaniment.',
+          'Yes: choose Isolate vocals at the top of the form. It keeps the vocals.wav stem from the same two-stem Demucs run and discards the accompaniment. To keep both halves from one run, choose Split into stems with 2.',
+      },
+      {
+        question: 'Can I get the drums, bass and other instruments as separate files?',
+        answer:
+          'Yes: choose Split into stems and pick 4. You get vocals, drums, bass and other in one ZIP, and each stem plays in the result before you download. They are estimates separated from the mix, not the studio\'s original tracks, so a little bleed between them is normal. Where the form offers 6, guitar and piano come out of other as well; guitar is usable, piano is the weakest stem.',
       },
       {
         question: 'Can I upload a music video instead of an audio file?',
@@ -5466,7 +5480,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'How many songs a day can I separate for free?',
         answer:
-          'Each song is one AI job: by default 3 per day without an account, 10 with a free account, 100 on Premium and 200 on Pro. The AI allowance is counted separately, so separating songs leaves your everyday allowance intact. Songs are capped at 5 minutes for guests and 20 minutes for free accounts, with 2 hours on paid plans; /pricing has the current table.',
+          'Each song is one AI job, and a split is one job too, whether it returns two stems or six. The AI allowance is counted separately, so separating songs leaves your everyday allowance intact. How many jobs a day you get and the longest song you can upload depend on your plan: the form shows both live, and /pricing has the current table.',
       },
       {
         question: 'Is it legal to make a karaoke track this way?',
@@ -5481,7 +5495,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       { label: 'Darkroom', to: '/tools/content-studio', description: 'Use the instrumental as the music bed in a video edit.' },
       { label: 'Transcribe video', to: '/tools/transcribe-video', description: 'Get the lyrics as text from the original mix.' },
     ],
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-10',
     workedExamples: [
       {
         title: 'A 4-minute 320 kbps MP3 (about 9.6 MB) with Same as input',
@@ -5493,7 +5507,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       },
     ],
     whenNotToUse:
-      'Do not run this on music you do not own or hold a licence for; you are responsible for how the result is used. It is also the wrong tool when you want the singer rather than the band (that is the isolate-vocals operation in the same form), when you need a four-way split into drums, bass and other instruments (this page only produces vocals and accompaniment), or when the recording is speech rather than singing, which the Clean Voice and background-noise pages handle better. Very old mono recordings and live bootlegs with the vocal bleeding into every microphone separate poorly, so expect audible ghosts there.',
+      'Do not run this on music you do not own or hold a licence for; you are responsible for how the result is used. It is the wrong tool when the recording is speech rather than singing, which the Clean Voice and background-noise pages handle better, and when you need the original multitrack: split stems are estimates from the finished mix, never the tracks the song was recorded on. Very old mono recordings and live bootlegs with the vocal bleeding into every microphone separate poorly, so expect audible ghosts there.',
     primaryKeyword: 'remove vocals from song',
     secondaryKeywords: [
       'karaoke maker online',
@@ -5501,6 +5515,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'vocal remover',
       'ai vocal remover',
       'create backing track',
+      'stem splitter',
+      'split song into stems',
     ],
   },
 

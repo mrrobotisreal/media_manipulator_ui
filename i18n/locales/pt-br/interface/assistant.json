@@ -328,6 +328,8 @@
         "trimStart": "Cortar início",
         "trimEnd": "Cortar fim",
         "stemFormat": "Formato de saída",
+        "vocalMode": "Modo",
+        "stems": "Número de stems",
         "upscaleScale": "Fator de ampliação",
         "faceMode": "Efeito no rosto",
         "backgroundFill": "Fundo do JPG",
@@ -441,6 +443,9 @@
         "vocal": "Vocal",
         "white": "Branco",
         "black": "Preto",
+        "remove": "Remover vocais",
+        "isolate": "Isolar vocais",
+        "split": "Separar em stems",
         "discord": "Discord",
         "whatsapp": "WhatsApp",
         "email": "E-mail"

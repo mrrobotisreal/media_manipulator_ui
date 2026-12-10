@@ -412,7 +412,19 @@
       "next": "Next",
       "tooLarge": "Too large to preview in the browser.",
       "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive.",
+      "stemsSummary_one": "{{count}} stem",
+      "stemsSummary_other": "{{count}} stems",
+      "stemNames": {
+        "vocals": "Vocals",
+        "instrumental": "Instrumental",
+        "drums": "Drums",
+        "bass": "Bass",
+        "guitar": "Guitar",
+        "piano": "Piano",
+        "other": "Other"
+      },
+      "stemsNote": "Each stem plays here before you download. Download saves the whole ZIP; the button on a row saves that stem alone."
     },
     "pdf": {
       "title": "PDF preview",

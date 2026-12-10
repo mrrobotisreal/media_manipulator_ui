@@ -416,7 +416,21 @@
       "next": "Next",
       "tooLarge": "Too large to preview in the browser.",
       "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive.",
+      "stemsSummary_one": "{{count}} стем",
+      "stemsSummary_few": "{{count}} стема",
+      "stemsSummary_many": "{{count}} стемов",
+      "stemsSummary_other": "{{count}} стема",
+      "stemNames": {
+        "vocals": "Вокал",
+        "instrumental": "Инструментал",
+        "drums": "Ударные",
+        "bass": "Бас",
+        "guitar": "Гитара",
+        "piano": "Фортепиано",
+        "other": "Прочее"
+      },
+      "stemsNote": "Каждый стем можно прослушать здесь до скачивания. «Скачать» сохраняет весь ZIP; кнопка в строке сохраняет только этот стем."
     },
     "pdf": {
       "title": "PDF preview",

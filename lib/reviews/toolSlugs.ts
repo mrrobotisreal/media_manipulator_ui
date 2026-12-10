@@ -43,6 +43,8 @@ export const REVIEW_TOOL_SLUGS: Readonly<Record<string, string>> = {
   ai_remove_background_noise: 'remove-background-noise',
   ai_isolate_vocals: 'isolate-vocals-from-song',
   ai_remove_vocals: 'remove-vocals-from-song',
+  // MM201: the stem split is a mode of the vocal remover page.
+  ai_split_stems: 'remove-vocals-from-song',
   ai_frame_interpolation: 'ai-frame-interpolation',
   // The editors: one page each.
   studio_export: 'content-studio',

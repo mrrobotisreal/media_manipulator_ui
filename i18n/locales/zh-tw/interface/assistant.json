@@ -320,6 +320,8 @@
         "trimStart": "修剪開頭",
         "trimEnd": "修剪結尾",
         "stemFormat": "輸出格式",
+        "vocalMode": "模式",
+        "stems": "分軌",
         "upscaleScale": "放大倍率",
         "faceMode": "臉部效果",
         "backgroundFill": "JPG 背景",
@@ -433,6 +435,9 @@
         "vocal": "人聲",
         "white": "白色",
         "black": "黑色",
+        "remove": "移除人聲",
+        "isolate": "分離人聲",
+        "split": "拆成分軌",
         "discord": "Discord",
         "whatsapp": "WhatsApp",
         "email": "電子郵件"

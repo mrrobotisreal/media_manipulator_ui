@@ -424,7 +424,23 @@
       "next": "التالي",
       "tooLarge": "كبير جدًا للمعاينة في المتصفح.",
       "unreadable": "تعذّرت قراءة هذا الأرشيف في المتصفح.",
-      "noSingleEntry": "لا يمكن تنزيل الملفات المفردة من الخادم، لذا نزّل الأرشيف بأكمله."
+      "noSingleEntry": "لا يمكن تنزيل الملفات المفردة من الخادم، لذا نزّل الأرشيف بأكمله.",
+      "stemsSummary_zero": "لا توجد مسارات ({{count}})",
+      "stemsSummary_one": "مسار واحد ({{count}})",
+      "stemsSummary_two": "مساران ({{count}})",
+      "stemsSummary_few": "{{count}} مسارات",
+      "stemsSummary_many": "{{count}} مسارًا",
+      "stemsSummary_other": "{{count}} مسار",
+      "stemNames": {
+        "vocals": "الغناء",
+        "instrumental": "الموسيقى",
+        "drums": "الطبول",
+        "bass": "الباص",
+        "guitar": "الغيتار",
+        "piano": "البيانو",
+        "other": "أخرى"
+      },
+      "stemsNote": "يمكن الاستماع إلى كل مسار هنا قبل التنزيل. يحفظ «تنزيل» ملف ZIP كاملًا؛ وزر كل صف يحفظ ذلك المسار وحده."
     },
     "pdf": {
       "title": "معاينة PDF",
