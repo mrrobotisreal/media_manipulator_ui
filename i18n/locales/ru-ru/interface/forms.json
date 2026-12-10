@@ -96,7 +96,7 @@
       "title": "Инструменты ИИ для изображений",
       "tooltipIntro": "На задание выполняется одна ИИ-операция на нашем локальном GPU-сервере. Для этого задания стандартный конвейер ImageMagick пропускается.",
       "tooltipFacePrivacy": "<strong>Приватность лиц</strong> — обнаружение и скрытие лиц (размытие, пикселизация или черный прямоугольник).",
-      "tooltipRemoveBackground": "<strong>Удаление фона</strong> — выводит прозрачный PNG с помощью rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Удаление фона</strong> — вырезает объект с помощью rembg + BiRefNet/ISNet/U2Net, в прозрачном PNG или WebP либо в JPG на белом или черном.",
       "tooltipAiUpscale": "<strong>ИИ-увеличение</strong> — Real-ESRGAN ncnn Vulkan 2x или 4x.",
       "tooltipRedactText": "<strong>Скрытие текста / персональных данных</strong> — скрытие на основе OCR.",
       "tooltipRemoveObject": "<strong>Удаление объекта</strong> — нарисуйте прямоугольники поверх нежелательных объектов; инпейнтинг LaMa восстанавливает область под ними.",
@@ -151,7 +151,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Вывод всегда в формате PNG, чтобы сохранить прозрачность."
+        "formatNote": "PNG и WebP сохраняют фон прозрачным. У JPG прозрачности нет, поэтому для него выберите белый или черный под форматом.",
+        "jpgWarning": "У JPG нет прозрачности: удаленный фон станет цветом, который вы выберете здесь.",
+        "fillLabel": "Цвет фона для JPG",
+        "fill": {
+          "white": "Белый",
+          "black": "Черный"
+        }
       },
       "upscale": {
         "scaleLabel": "Масштаб",
