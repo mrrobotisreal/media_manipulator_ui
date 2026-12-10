@@ -362,7 +362,10 @@
         "textSize": "גודל טקסט",
         "textColor": "צבע טקסט",
         "textGravity": "מיקום הטקסט",
-        "depth": "עומק"
+        "depth": "עומק",
+        "speakers": "תיוג דוברים",
+        "speakerCount": "מספר הדוברים",
+        "wordTimings": "תזמוני מילים (JSON)"
       },
       "values": {
         "Center": "מרכז",
