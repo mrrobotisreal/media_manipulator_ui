@@ -231,3 +231,14 @@ describe('MM187: VEED', () => {
     expect(html).not.toContain('$9');
   });
 });
+
+describe('MM187: Kapwing', () => {
+  it('fills Darkroom numbers from /api/tiers and keeps Kapwing figures as read', async () => {
+    const html = await render('kapwing');
+    // tiersFixture: Premium $9 a month, $90 a year; free accounts 30 exports and 5 projects.
+    expect(html).toContain('Premium: $9, or $90 for a year');
+    expect(html).toContain('raises the allowance to 30 exports a day and 5 saved projects');
+    expect(html).toContain('Pro: $24 billed monthly, or $16 a month on the annual plan');
+    expect(html).toContain('id="alt-where-kapwing-wins"');
+  });
+});

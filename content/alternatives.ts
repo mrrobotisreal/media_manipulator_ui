@@ -867,8 +867,283 @@ const VEED: AlternativePage = {
   },
 };
 
+// MM187: Kapwing, compared with Darkroom plus single-step tools. Facts read on 2026-12-09
+// (competitor-facts.md, "Kapwing"). Kapwing's own pages disagree on its free limits (the pricing
+// chart says 720p and four minutes; older tool pages say 1080p, one minute, 250 MB); the page
+// uses the pricing chart and says the others exist. Kapwing is strongest where we are weakest
+// (teams, stock, templates, an AI-agent connector), so that section leads the comparison.
+const KAPWING: AlternativePage = {
+  slug: 'kapwing',
+  competitor: 'Kapwing',
+  reviewed: false,
+  written: READ,
+  toolSlug: 'content-studio',
+  metaTitle: 'Kapwing Alternative: No 4-Minute Cap or Watermark',
+  metaDescription:
+    "Kapwing's free plan stops at four minutes, 720p and a watermark. Darkroom, our browser editor, needs no account and marks nothing. Where Kapwing wins.",
+  kicker: 'Kapwing alternative',
+  h1: 'A Kapwing alternative when four free minutes are not enough',
+  lede: {
+    text: 'On its free plan, Kapwing exports up to four minutes at a time, thirty minutes a month, at 720p and with its watermark. Darkroom, our timeline editor, has no monthly minute budget and no mark on the picture, and you can open it without an account. Kapwing is still the stronger choice for a team, and this page says where.',
+    cite: ['pricing'],
+  },
+  cta: {
+    label: 'Try Darkroom free',
+    note: {
+      live: 'Guests export {anonymous.exportsPerDay} times a day, clean',
+      fallback: 'Guests get a daily export allowance, clean',
+    },
+  },
+  closing: 'A long edit, a clean file, no minute meter.',
+  disclaimer:
+    'Media Manipulator is not affiliated with Kapwing, and this page names Kapwing only to say which product it is being compared with.',
+  readout: [
+    {
+      label: 'Kapwing Free',
+      state: 'limited',
+      value: '4 min · 720p · watermark',
+      detail: { text: 'Thirty minutes of export a month, and files are stored for three days.', cite: ['pricing'] },
+    },
+    {
+      label: 'Darkroom for guests',
+      state: 'open',
+      value: 'Clean exports',
+      detail: {
+        live: '{anonymous.exportsPerDay} a day at up to {anonymous.maxOutputHeight} lines, kept for {anonymous.resultRetentionHours}.',
+        fallback: 'A daily export allowance with no minute budget and no mark on the video.',
+      },
+    },
+  ],
+  sections: [
+    {
+      id: 'where-kapwing-wins',
+      heading: 'Where Kapwing is better',
+      paragraphs: [
+        'We start with the other side, because for many readers it settles the question. Kapwing is built around a shared workspace, and Darkroom is a single-user editor. If several people touch every video, read this list first.',
+      ],
+      block: {
+        kind: 'terms',
+        items: [
+          {
+            term: 'Working as a team',
+            body: {
+              text: 'Every Kapwing plan, the free one included, lets you invite team members, comment, share a project link and edit together in real time. A Darkroom project belongs to one account and cannot be opened by a colleague.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            term: 'Stock, templates and recording',
+            body: {
+              text: 'Kapwing ships free stock templates, a starter set of stock clips, photos, music and GIFs (unlimited on paid plans), and a screen, camera and audio recorder. Darkroom offers none of these; you bring every asset.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            term: 'Editing through an AI assistant',
+            body: {
+              text: 'Since 12 October 2026 any Kapwing user can connect Claude or ChatGPT to their workspace through the Kapwing MCP and ask it to upload, subtitle, dub or export. Darkroom has no public connector of that kind.',
+              cite: ['mcp', 'mcp-notes'],
+            },
+          },
+          {
+            term: 'Importing from a link',
+            body: {
+              text: 'Kapwing can pull a video in from a pasted link. Darkroom needs the file on your machine first.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            term: 'Dubbing, lip sync and voice clones',
+            body: {
+              text: 'Paid Kapwing plans dub videos on credits, and Business adds lip sync and custom voice clones. We have no dubbing or lip sync in the editor.',
+              cite: ['pricing'],
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: 'free-plan',
+      heading: 'The free plan, side by side',
+      paragraphs: [
+        {
+          text: "Kapwing's own pages do not agree about the free plan. Its editor page says free exports reach 1080p, and its converter page mentions one-minute exports and a 250 MB upload limit. The pricing chart, which we take as the current word, says 720p, four minutes per export and 2 GB per upload.",
+          cite: ['editor', 'convert', 'pricing'],
+        },
+      ],
+      block: {
+        kind: 'comparison',
+        caption: "Kapwing's free plan and Darkroom without an account",
+        columns: { them: 'Kapwing, Free', us: 'Darkroom, guest' },
+        rows: [
+          {
+            label: 'Starting',
+            them: { text: 'No account needed to get started, by its AI editor page', cite: ['ai'] },
+            us: 'No account; one project kept with the browser session',
+          },
+          {
+            label: 'Watermark',
+            them: { text: 'On every free export', cite: ['pricing', 'editor'] },
+            us: 'Never',
+          },
+          {
+            label: 'Longest export',
+            them: { text: 'Four minutes per video', cite: ['pricing'] },
+            us: 'As long as the timeline; the plan sets no length',
+          },
+          {
+            label: 'Export budget',
+            them: { text: 'Thirty minutes of video a month', cite: ['pricing'] },
+            us: {
+              live: '{anonymous.exportsPerDay} exports a day, counted separately from the other tools',
+              fallback: 'A number of exports a day, counted separately from the other tools',
+            },
+          },
+          {
+            label: 'Resolution',
+            them: { text: '720p', cite: ['pricing'] },
+            us: {
+              live: 'Up to {anonymous.maxOutputHeight} lines, or {free.maxOutputHeight} with a free account',
+              fallback: 'Full HD, or more with a free account',
+            },
+          },
+          {
+            label: 'How long files stay',
+            them: { text: 'Three days of storage, five gigabytes in all', cite: ['pricing'] },
+            us: {
+              live: '{anonymous.resultRetentionHours} for a guest; an account chooses its own window',
+              fallback: 'A fixed window for a guest; an account chooses its own',
+            },
+          },
+          {
+            label: 'Captions out as a file',
+            them: { text: 'SRT and VTT downloads are for paid plans', cite: ['pricing'] },
+            us: 'SRT or VTT beside the video, or burned in, on every plan',
+          },
+          {
+            label: 'Monthly price of the first paid plan',
+            them: { text: 'Pro: $24 billed monthly, or $16 a month on the annual plan', cite: ['pricing'] },
+            us: {
+              live: 'Premium: {price.premium.monthly}, or {price.premium.yearly} for a year',
+              fallback: 'Premium, monthly or yearly; the pricing page has the current price',
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: 'long-videos',
+      heading: 'Why the minute meter matters',
+      paragraphs: [
+        {
+          text: 'A four-minute export cap shapes what you can make. A podcast episode, a lecture, a gaming session or a wedding film runs well past it, and on the free plan thirty minutes is the whole month. Kapwing lifts those limits on Pro, where exports run to two hours.',
+          cite: ['pricing'],
+        },
+        'Darkroom counts exports, not minutes. A twenty-minute edit costs one export, the same as a ten-second clip, and the render runs on our GPU server, so the length of the timeline decides how long you wait, not whether you are allowed. Footage you cannot upload is the real limit: every source goes to our server for proxies and rendering.',
+        {
+          live: 'Signing in for free raises the allowance to {free.exportsPerDay} exports a day and {free.studioProjects} saved projects, and the media stays as long as you choose rather than {anonymous.resultRetentionHours}.',
+          fallback: 'Signing in for free raises the daily allowance and the number of saved projects, and the media stays as long as you choose rather than for the guest window.',
+        },
+      ],
+    },
+    {
+      id: 'tools',
+      heading: 'Kapwing tools you may not need an editor for',
+      paragraphs: [
+        "Kapwing's free chart puts several helpers behind its paid plans. Each of these runs here as its own page, with no project and no watermark:",
+      ],
+      block: {
+        kind: 'tools',
+        items: [
+          {
+            toolSlug: 'transcribe-video',
+            label: 'Get a transcript or SRT file',
+            body: {
+              text: 'Kapwing keeps transcript and SRT or VTT downloads for paid plans; here they come from one upload, and use the AI allowance.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            toolSlug: 'remove-background-from-image',
+            label: 'Cut out a photo',
+            body: {
+              text: 'Kapwing lists its image background remover on paid plans only. Ours returns a transparent PNG and counts as an everyday job.',
+              cite: ['pricing'],
+            },
+          },
+          {
+            toolSlug: 'clean-voice-audio',
+            label: 'Clean up a voice recording',
+            body: 'Reduce hiss, room tone and rumble in a podcast, interview or voice memo before it goes on the timeline.',
+          },
+          {
+            toolSlug: 'video-trimmer',
+            label: 'Just trim a clip',
+            body: 'When the whole job is cutting the start and end, a project is overkill.',
+          },
+        ],
+      },
+    },
+  ],
+  faq: [
+    {
+      question: 'Is Kapwing free?',
+      answer: {
+        text: 'It has a free plan with ten credits, exports of up to four minutes at 720p and thirty minutes a month, all carrying a Kapwing watermark. Kapwing does not offer a trial of its paid plans.',
+        cite: ['pricing'],
+      },
+    },
+    {
+      question: 'Does Darkroom limit how long my video can be?',
+      answer:
+        'No plan sets a maximum length for a Darkroom export. What a plan limits is the number of exports a day, the output height and the formats on offer; a long timeline simply takes longer to render.',
+    },
+    {
+      question: 'Can my team edit a Darkroom project together?',
+      answer:
+        'Not today. A project belongs to the account that made it, or to the browser session of a guest, and there is no shared editing, commenting or review link. For that, Kapwing is the better tool.',
+    },
+    {
+      question: 'Can I use Darkroom from Claude or ChatGPT like the Kapwing MCP?',
+      answer: {
+        text: 'No. Kapwing opened its MCP connector to all users on 12 October 2026; Darkroom has no public connector. Inside Darkroom, signed-in users can ask our own assistant to make edits.',
+        cite: ['mcp-notes'],
+      },
+    },
+    {
+      question: 'What does the first paid plan cost on each?',
+      answer: {
+        text: 'Kapwing Pro is $24 a month billed monthly, or $16 a month on annual billing, and it is a subscription that renews until you cancel. Our Premium price is on our pricing page, and it is per account.',
+        cite: ['pricing'],
+      },
+    },
+    {
+      question: 'Is anything stamped on a Darkroom export?',
+      answer: 'Nothing. Guests, free accounts and paid plans all get the frames exactly as the timeline composes them.',
+    },
+  ],
+  sources: [
+    { id: 'pricing', publisher: 'Kapwing', title: 'Pricing (plan cards, monthly and annual, and the comparison chart)', href: 'https://www.kapwing.com/pricing', read: READ },
+    { id: 'editor', publisher: 'Kapwing', title: 'Online Video Editor (FAQ)', href: 'https://www.kapwing.com/video-editor', read: READ },
+    { id: 'convert', publisher: 'Kapwing', title: 'Video Converter Online (FAQ)', href: 'https://www.kapwing.com/tools/convert', read: READ },
+    { id: 'ai', publisher: 'Kapwing', title: 'AI Video Editor (FAQ: does Kapwing require an account?)', href: 'https://www.kapwing.com/ai', read: READ },
+    { id: 'mcp', publisher: 'Kapwing', title: 'Kapwing MCP: video editing inside ChatGPT and Claude', href: 'https://www.kapwing.com/mcp', read: READ },
+    {
+      id: 'mcp-notes',
+      publisher: 'Kapwing Help Center',
+      title: 'Release Notes, Kapwing MCP (last updated 27 October 2026)',
+      href: 'https://www.kapwing.com/help/release-notes-kapwing-mcp/',
+      read: READ,
+    },
+  ],
+  toolLink: {
+    label: 'Coming from Kapwing?',
+    description: "Darkroom against Kapwing's free plan, including the things Kapwing does better.",
+  },
+};
+
 /** Every comparison page. One entry per address; no index page (ticket MM175 decision 2). */
-export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG, VEED];
+export const ALTERNATIVE_PAGES: AlternativePage[] = [REMOVE_BG, VEED, KAPWING];
 
 export const ALTERNATIVES_PREFIX = '/alternatives/';
 
