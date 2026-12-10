@@ -273,7 +273,9 @@
         "px": "px",
         "s": "초",
         "semitones": "반음",
-        "x": "배"
+        "x": "배",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "자막 형식",
@@ -354,7 +356,10 @@
         "textSize": "텍스트 크기",
         "textColor": "텍스트 색상",
         "textGravity": "텍스트 위치",
-        "depth": "깊이"
+        "depth": "깊이",
+        "targetMB": "목표 크기",
+        "targetKB": "목표 크기",
+        "preset": "크기 프리셋"
       },
       "values": {
         "Center": "가운데",
@@ -427,7 +432,10 @@
         "vintage": "빈티지",
         "vocal": "보컬",
         "white": "흰색",
-        "black": "검은색"
+        "black": "검은색",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "이메일"
       }
     }
   }
