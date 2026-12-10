@@ -20,6 +20,14 @@ vi.mock('@/lib/billing/useUpgradeAction', () => ({
     return h.upgrade;
   },
 }));
+vi.mock('@/i18n/useLocalizedHref', () => ({ useLocalizedHref: () => (p: string) => `/de${p}` }));
+vi.mock('next/link', () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
 vi.mock('@/i18n/useLocalization', async () => {
   const m = await import('@/lib/billing/test-utils');
   return { useLocalization: () => m.fakeLocalization() };
@@ -88,6 +96,29 @@ describe('UploadLimitsLine', () => {
       ].join(' · '),
     );
     expect(visible(container)).not.toContain('guestDeleted');
+  });
+
+  it('MM193: the retention fact links to "What happens to your file" in the page locale, nothing else does', () => {
+    authAs('anonymous', GUEST_LIMITS);
+    const { container, unmount } = render(<UploadLimitsLine length="video" metric="ops" />);
+    const links = container.querySelectorAll('[data-upload-limits] > p a');
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute('href')).toBe('/de/how-it-works#your-files');
+    expect(links[0].textContent).toBe('interface:uploadLimits.guestDeleted|period=36 hours');
+    expect(links[0].getAttribute('data-track')).toBe('tool.upload-limits:your-files');
+    unmount();
+    authAs('free', FREE_LIMITS);
+    const signedIn = render(<UploadLimitsLine length="video" metric="ops" />);
+    expect(signedIn.container.querySelector('[data-upload-limits] > p a')?.textContent).toBe('interface:uploadLimits.accountKept');
+    signedIn.unmount();
+    authAs('anonymous', null, true);
+    const pending = render(<UploadLimitsLine length="video" metric="ops" />);
+    expect(pending.container.querySelector('[data-upload-limits] > p a')?.textContent).toBe('interface:common.retentionPromiseShort');
+    pending.unmount();
+    // The metadata inspector states no retention, so it has no link.
+    authAs('anonymous', GUEST_LIMITS);
+    const inspector = render(<UploadLimitsLine length={null} metric={null} keepsFiles={false} />);
+    expect(inspector.container.querySelector('[data-upload-limits] a')).toBeNull();
   });
 
   it('a paid plan sees its limits and no upsell', () => {

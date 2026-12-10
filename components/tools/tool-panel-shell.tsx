@@ -9,6 +9,7 @@ import {
   ToolPanelIntro,
   ToolPanelSection,
   UploadLimitsStack,
+  UploadLimitsText,
   describePanelChrome,
   dropzoneClass,
   type FormatLabels,
@@ -59,7 +60,7 @@ export interface ToolPanelShellLabels extends FormatLabels {
    * MM178: the upload-limits line while the tier resolves: the retention sentence, and the
    * stand-ins that hold the line's final height (`UploadLimitsLine`, `uploadLimitsSizers`).
    */
-  uploadLimits: { pending: string; sizers: readonly string[] };
+  uploadLimits: { pending: string; sizers: readonly string[]; yourFilesHref: string };
   footerHref: string;
   footerPrefix: string;
   footerLink: string;
@@ -170,7 +171,7 @@ function Dropzone({
       </button>
       <input type="file" accept={accept} disabled className="hidden" aria-label={selectFile} />
       <UploadLimitsStack className="mt-3" sizers={uploadLimits.sizers}>
-        {uploadLimits.pending}
+        <UploadLimitsText text={uploadLimits.pending} retention={uploadLimits.pending || null} href={uploadLimits.yourFilesHref} />
       </UploadLimitsStack>
     </div>
   );

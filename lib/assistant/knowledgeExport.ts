@@ -117,7 +117,7 @@ function fill(s: string, brand: string = PHOTO_BRAND): string {
     .replace(/\{\{brand\}\}/g, brand)
     // `{{medi}}` always means the assistant (the pricing rows use it beside `{{brand}}`).
     .replace(/\{\{medi\}\}/g, MEDI_BRAND)
-    .replace(/<\/?(strong|em|code|b|i|br|span)[^>]*>/g, '')
+    .replace(/<\/?(strong|em|code|b|i|br|span|link)[^>]*>/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
