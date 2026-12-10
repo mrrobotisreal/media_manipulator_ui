@@ -297,7 +297,8 @@
       "sizes": "{{before}} → {{after}}",
       "smaller": "{{before}} → {{after}}（{{percent}}縮小）",
       "larger": "{{before}} → {{after}}（元のファイルより大きくなりました）",
-      "lowerQuality": "ファイルを小さくするには、品質を下げてお試しください。"
+      "lowerQuality": "ファイルを小さくするには、品質を下げてお試しください。",
+      "target": "目標 {{target}}、結果 {{after}}"
     },
     "keepsUntil": "保存期限",
     "loading": "プレビューを読み込み中…",
