@@ -273,7 +273,9 @@
         "px": "px",
         "s": "秒",
         "semitones": "半音",
-        "x": "倍"
+        "x": "倍",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "转录格式",
@@ -354,7 +356,10 @@
         "textSize": "文字大小",
         "textColor": "文字颜色",
         "textGravity": "文字位置",
-        "depth": "深度"
+        "depth": "深度",
+        "targetMB": "目标大小",
+        "targetKB": "目标大小",
+        "preset": "预设大小"
       },
       "values": {
         "Center": "居中",
@@ -427,7 +432,10 @@
         "vintage": "怀旧",
         "vocal": "人声",
         "white": "白色",
-        "black": "黑色"
+        "black": "黑色",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "电子邮件"
       }
     }
   }
