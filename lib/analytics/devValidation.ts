@@ -202,6 +202,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   job_started: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       options_hash: z.string().optional(),
       target_format: z.string().optional(),
       source_format: z.string().optional(),
@@ -210,6 +211,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   job_completed: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       duration_ms: z.number().optional(),
       output_bytes: z.number().optional(),
       output_format: z.string().optional(),
@@ -219,6 +221,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   job_failed: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       duration_ms: z.number().optional(),
       reason: z.string().optional(),
       stage: z.string().optional(),

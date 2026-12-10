@@ -25,6 +25,7 @@ import { EVENTS, getToolSlug, setContext } from '@/lib/analytics';
 import { MEDI_BRAND } from '@/lib/assistant/brand';
 import { loadJobTool } from '@/lib/assistant/jobs/tool';
 import { planJob, resultFileName, runBlock, type FileKind, type JobPlan } from '@/lib/assistant/jobs/plan';
+import { useSpeakersEnabled } from '@/lib/features/useSpeakersEnabled';
 import { settingRows, valueKey, CODE_VALUES } from '@/lib/assistant/jobs/settings';
 import { actionHref } from '@/lib/assistant/links';
 import type { AssistantTrack } from '@/lib/assistant/useAssistantStream';
@@ -67,9 +68,11 @@ function JobCardBody({ callId, params, locale, file: fileProp, track, onOpen, jo
   const toolQ = useQuery({ queryKey: ['assistant-job-tool', p.tool], queryFn: () => loadJobTool(p.tool), staleTime: Infinity, gcTime: Infinity });
   const tool = toolQ.data ?? null;
   const options = p.options;
+  // MM200: whether the server labels speakers (asked only for a transcription card).
+  const speakersOn = useSpeakersEnabled(tool?.spec.kind === 'options' && tool.spec.family === 'transcribe');
   const plan: JobPlan | null = React.useMemo(
-    () => (tool && tool.spec.kind === 'options' ? planJob(tool.spec.family, options ?? {}, tool.embed) : null),
-    [tool, options],
+    () => (tool && tool.spec.kind === 'options' ? planJob(tool.spec.family, options ?? {}, tool.embed, { speakers: speakersOn }) : null),
+    [tool, options, speakersOn],
   );
   const rows = React.useMemo(() => (tool ? settingRows(tool.spec, options) : []), [tool, options]);
 

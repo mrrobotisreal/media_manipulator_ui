@@ -20,6 +20,8 @@
  */
 
 export interface JobTiming {
+  /** MM200: whether a transcription asked for speaker labels, repeated on its terminal event. */
+  speakers?: 'on' | 'off';
   startedAt: number;
   toolSlug: string | null;
   mediaKind?: string;
@@ -75,6 +77,16 @@ export function takeJobDuration(jobId: string): number | undefined {
 /** The tool slug a job was started under, without consuming it. */
 export function peekJobToolSlug(jobId: string): string | null | undefined {
   return timings.get(jobId)?.toolSlug;
+}
+
+/**
+ * MM200: note that a started transcription did (`on`) or did not (`off`) ask for speaker labels,
+ * so job_completed / job_failed carry the same `speakers` as its job_started. Call it right after
+ * markJobStarted; a job that was never marked is ignored.
+ */
+export function markJobSpeakers(jobId: string, speakers: 'on' | 'off'): void {
+  const timing = timings.get(jobId);
+  if (timing) timing.speakers = speakers;
 }
 
 export function forgetJob(jobId: string): void {

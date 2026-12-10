@@ -358,7 +358,10 @@
         "textSize": "Text size",
         "textColor": "Text colour",
         "textGravity": "Text position",
-        "depth": "Depth"
+        "depth": "Depth",
+        "speakers": "Label speakers",
+        "speakerCount": "Number of speakers",
+        "wordTimings": "Word timings (JSON)"
       },
       "values": {
         "Center": "Center",

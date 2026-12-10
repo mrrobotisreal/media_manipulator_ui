@@ -629,6 +629,8 @@ export interface JobStartedProps {
   options_hash?: string;
   target_format?: string;
   source_format?: string;
+  /** MM200: transcription only, whether speaker labels were asked for. */
+  speakers?: 'on' | 'off';
 }
 
 export interface JobCompletedProps {
@@ -639,6 +641,8 @@ export interface JobCompletedProps {
   output_format?: string;
   /** Accepted → processing wait on the shared GPU queue, when the API reports it. */
   queue_wait_ms?: number;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
 export interface JobFailedProps {
@@ -646,6 +650,8 @@ export interface JobFailedProps {
   duration_ms?: number;
   reason?: string;
   stage?: string;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
 export interface ResultPreviewedProps {

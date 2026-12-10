@@ -61,7 +61,8 @@ export function TranscriptView({ result, analysis, isLoading, isAnalysisLoading,
   const [raw, setRaw] = useState(false);
 
   const cues = useMemo(() => (result ? transcriptCues(result) : []), [result]);
-  const texts = useMemo(() => cues.map((c) => c.text), [cues]);
+  // MM200: a labelled line is searchable by its speaker too ("Speaker 2" finds their lines).
+  const texts = useMemo(() => cues.map((c) => (c.speaker ? `${c.speaker}: ${c.text}` : c.text)), [cues]);
   const search = useRowSearch(texts);
   const media = useOriginalMedia(original);
   const sync = useMediaSync(cues, media, onSeek);
@@ -96,6 +97,7 @@ export function TranscriptView({ result, analysis, isLoading, isAnalysisLoading,
                 </>
               )}
               {result.durationSeconds ? ` • ${t('transcribeResultView.duration', { duration: formatDuration(result.durationSeconds) })}` : ''}
+              {result.speakerCount ? ` • ${t('transcribeResultView.speakers', { count: result.speakerCount })}` : ''}
             </p>
           </div>
         </div>
@@ -199,6 +201,12 @@ export function TranscriptView({ result, analysis, isLoading, isAnalysisLoading,
                       <span className="num">{formatDuration(cue.endMs / 1000)}</span>
                     </div>
                     <div className="whitespace-pre-wrap text-card-foreground">
+                      {cue.speaker && (
+                        // The name is the file's own ("Speaker 1", English in every format).
+                        <span lang="en" dir="ltr" data-testid="cue-speaker" className="me-1.5 font-semibold">
+                          <Highlight text={`${cue.speaker}:`} query={search.query} />
+                        </span>
+                      )}
                       <Highlight text={cue.text} query={search.query} />
                     </div>
                   </div>

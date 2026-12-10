@@ -8,7 +8,7 @@ const h = vi.hoisted(() => ({ track: vi.fn(), activation: vi.fn() }));
 vi.mock('./client', () => ({ analytics: { track: h.track } }));
 vi.mock('./activationEvents', () => ({ activationEvents: { jobCompleted: h.activation } }));
 
-import { markJobStarted, resetJobTimingsForTests } from './jobTimings';
+import { markJobSpeakers, markJobStarted, resetJobTimingsForTests } from './jobTimings';
 import { reportJobTerminal, resetJobTerminalForTests, resultFormatOf } from './jobTerminal';
 
 beforeEach(() => {
@@ -42,6 +42,24 @@ describe('reportJobTerminal', () => {
       { job_id: 'j2' },
     );
     expect(h.activation).not.toHaveBeenCalled();
+  });
+
+  it('MM200: a transcription repeats its speakers on|off on the terminal event; other jobs carry none', () => {
+    markJobStarted('t1', 'transcribe-audio', 'audio');
+    markJobSpeakers('t1', 'on');
+    reportJobTerminal({ id: 't1', status: 'completed', resultFileName: 'talk.vtt' });
+    expect(h.track.mock.calls[0][1]).toMatchObject({ job_id: 't1', speakers: 'on' });
+    markJobStarted('t2', 'transcribe-audio', 'video');
+    markJobSpeakers('t2', 'off');
+    reportJobTerminal({ id: 't2', status: 'failed', currentStage: 'transcribe' });
+    expect(h.track.mock.calls[1][1]).toMatchObject({ job_id: 't2', speakers: 'off', reason: 'processing_failed' });
+    markJobStarted('c1', 'compress-video', 'video');
+    reportJobTerminal({ id: 'c1', status: 'completed' });
+    expect(h.track.mock.calls[2][1]).not.toHaveProperty('speakers');
+    // A job that was never started in this tab is not given one.
+    markJobSpeakers('ghost', 'on');
+    reportJobTerminal({ id: 'ghost', status: 'completed' });
+    expect(h.track.mock.calls[3][1]).not.toHaveProperty('speakers');
   });
 
   it('a stage that is not a short identifier falls back to processing', () => {
