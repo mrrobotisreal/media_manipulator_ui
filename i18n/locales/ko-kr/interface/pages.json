@@ -2290,6 +2290,7 @@
         "ai_voice_cleanup": "음성 정리",
         "ai_isolate_vocals": "보컬 분리",
         "ai_remove_vocals": "보컬 제거",
+        "ai_split_stems": "스템 분리",
         "video_summary": "동영상 요약"
       },
       "deletesOn": "{{date}}에 삭제",
