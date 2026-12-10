@@ -5,6 +5,8 @@ import { Panel } from '@/components/darkroom/panel';
 import { REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
 import type { ToolPageContent } from '@/content/toolPages';
 import { getLocalizedToolPages } from '@/i18n/toolPageContent';
+import { EditorLabel } from '@/components/editor-label';
+import { editorDescriptorKey, editorForToolSlug } from '@/lib/editors';
 import { localizeHref } from '@/i18n/locales';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 
@@ -164,22 +166,34 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
         titleAs="h2"
       >
         <ul className="grid gap-2 sm:grid-cols-2">
-          {popular.map((tool) => (
-            <li key={tool.slug}>
-              <Link
-                href={href(`/tools/${tool.slug}`)}
-                data-track={`home.popular:${tool.slug}`}
-                className="block rounded-md border border-edge bg-surface-2/40 p-3 transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-edge-strong hover:bg-surface-2"
-              >
-                <span className="block truncate text-sm font-medium text-foreground">
-                  {tool.name}
-                </span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">
-                  {tool.tagline}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {popular.map((tool) => {
+            // MM181: Medi's card names what it is, "Medi · AI copilot" (the one editor in this grid).
+            const editor = editorForToolSlug(tool.slug);
+            return (
+              <li key={tool.slug}>
+                <Link
+                  href={href(`/tools/${tool.slug}`)}
+                  data-track={`home.popular:${tool.slug}`}
+                  className="block rounded-md border border-edge bg-surface-2/40 p-3 transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-edge-strong hover:bg-surface-2"
+                >
+                  <span className="block truncate text-sm font-medium text-foreground">
+                    {editor ? (
+                      <EditorLabel
+                        brand={tool.name}
+                        descriptor={t(editorDescriptorKey(editor.id))}
+                        descriptorClassName="font-normal text-muted-foreground"
+                      />
+                    ) : (
+                      tool.name
+                    )}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">
+                    {tool.tagline}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </Panel>
 

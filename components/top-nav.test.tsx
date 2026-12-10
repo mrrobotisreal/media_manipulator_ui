@@ -119,3 +119,66 @@ describe('MM176: FAQ in the mobile menu', () => {
     expect(contact.nextElementSibling).toBe(faq);
   });
 });
+
+describe('MM181: the Editors entry', () => {
+  const EDITORS = [
+    ['Darkroom', 'Video editor', '/tools/content-studio', 'nav.editors:studio'],
+    ['Aperture', 'Photo editor', '/tools/aperture', 'nav.editors:photo'],
+    ['Motion', 'SVG animator', '/tools/motion', 'nav.editors:vector'],
+    ['Medi', 'AI copilot', '/tools/medi', 'nav.editors:assistant'],
+  ] as const;
+
+  it('wide screens: a menu right after Tools lists the four editors with descriptors', async () => {
+    const { fireEvent, within } = await import('@testing-library/react');
+    renderNav();
+    const trigger = screen.getByRole('button', { name: 'Editors' });
+    expect(trigger.getAttribute('data-track')).toBe('nav.editors');
+    // In the desktop row, the item after Tools.
+    const tools = screen.getAllByRole('link', { name: 'Tools' })[0];
+    expect(tools.closest('li')!.nextElementSibling).toBe(trigger.closest('li'));
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(trigger);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    const panel = document.getElementById(trigger.getAttribute('aria-controls')!)!;
+    const links = within(panel).getAllByRole('link');
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(EDITORS.map((e) => e[2]));
+    for (const [brand, descriptor, href, track] of EDITORS) {
+      // Decision 7: "Darkroom, Video editor".
+      const link = within(panel).getByRole('link', { name: `${brand}, ${descriptor}` });
+      expect(link.getAttribute('href')).toBe(href);
+      expect(link.getAttribute('data-track')).toBe(track);
+      expect(link.className).toMatch(/(?:^|\s)min-h-11(?:\s|$)/);
+    }
+  });
+
+  it('phone menu: a group of the four right after Tools, 44px tiles', async () => {
+    const { fireEvent, within } = await import('@testing-library/react');
+    renderNav();
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const sheet = await screen.findByRole('dialog');
+    const group = within(sheet).getByRole('group', { name: 'Editors' });
+    const tools = within(sheet).getByRole('link', { name: 'Tools' });
+    expect(tools.nextElementSibling).toBe(group);
+    const links = within(group).getAllByRole('link');
+    expect(links).toHaveLength(4);
+    for (const [i, [brand, descriptor, href, track]] of EDITORS.entries()) {
+      expect(within(group).getByRole('link', { name: `${brand}, ${descriptor}` })).toBe(links[i]);
+      expect(links[i].getAttribute('href')).toBe(href);
+      expect(links[i].getAttribute('data-track')).toBe(track);
+      expect(links[i].className).toMatch(/(?:^|\s)min-h-11(?:\s|$)/);
+    }
+  });
+
+  it('the desktop links and the Editors trigger are 44px tall (text-sm 20px line + py-3)', () => {
+    renderNav();
+    const trigger = screen.getByRole('button', { name: 'Editors' });
+    expect(trigger.className).toMatch(/(?:^|\s)h-11(?:\s|$)/);
+    const row = trigger.closest('ul')!;
+    for (const link of row.querySelectorAll('a')) {
+      expect(link.className).toMatch(/(?:^|\s)py-3(?:\s|$)/);
+      expect(link.className).toMatch(/(?:^|\s)text-sm(?:\s|$)/);
+      expect(link.className).toMatch(/(?:^|\s)whitespace-nowrap(?:\s|$)/);
+    }
+    expect(trigger.className).toMatch(/(?:^|\s)whitespace-nowrap(?:\s|$)/);
+  });
+});

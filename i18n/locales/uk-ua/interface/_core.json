@@ -129,6 +129,15 @@
     "deleteAccount": "Видалити обліковий запис",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "Редактори",
+    "descriptor": {
+      "studio": "Відеоредактор",
+      "photo": "Фоторедактор",
+      "vector": "SVG-аніматор",
+      "assistant": "ШІ-помічник"
+    }
+  },
   "languageSelector": {
     "label": "Мова",
     "current": "Поточна мова: {{language}}",

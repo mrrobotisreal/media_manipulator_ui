@@ -37,7 +37,8 @@ afterEach(() => {
 describe('footer (MM48 decision 9)', () => {
   it('links Motion and the open-source licences page, localized', () => {
     render(<Footer />);
-    expect(screen.getByRole('link', { name: 'Motion' }).getAttribute('href')).toBe('/ru/tools/motion');
+    // MM181: the link now says what Motion is; the accessible name is "Motion, SVG animator".
+    expect(screen.getByRole('link', { name: 'Motion, SVG animator' }).getAttribute('href')).toBe('/ru/tools/motion');
     expect(screen.getByRole('link', { name: core.footer.licenses }).getAttribute('href')).toBe('/ru/licenses');
     expect(screen.getByRole('link', { name: core.footer.deleteAccount }).getAttribute('href')).toBe('/ru/delete-account');
   });
@@ -99,5 +100,30 @@ describe('footer FAQ link (MM176)', () => {
     expect(faq.getAttribute('href')).toBe('/ru/pricing#faq');
     const pricing = screen.getByRole('link', { name: core.topNav.pricing });
     expect(faq.closest('li')!.previousElementSibling).toBe(pricing.closest('li'));
+  });
+});
+
+describe('footer editors (MM181)', () => {
+  const EXPECTED = [
+    ['Darkroom', 'Video editor', '/ru/tools/content-studio', 'footer.editors:studio'],
+    ['Aperture', 'Photo editor', '/ru/tools/aperture', 'footer.editors:photo'],
+    ['Motion', 'SVG animator', '/ru/tools/motion', 'footer.editors:vector'],
+    ['Medi', 'AI copilot', '/ru/tools/medi', 'footer.editors:assistant'],
+  ] as const;
+
+  it('lists the four editors right after Tools, each "Brand · descriptor", Medi included', () => {
+    render(<Footer />);
+    const tools = screen.getByRole('link', { name: core.topNav.tools });
+    let row = tools.closest('li')!;
+    for (const [brand, descriptor, href, track] of EXPECTED) {
+      row = row.nextElementSibling as HTMLLIElement;
+      const link = row.querySelector('a')!;
+      // Decision 7: the accessible name reads "Darkroom, Video editor"; the dot is visual only.
+      expect(screen.getByRole('link', { name: `${brand}, ${descriptor}` })).toBe(link);
+      expect(link.textContent).toBe(`${brand} ·, ${descriptor}`);
+      expect(link.querySelector('[aria-hidden="true"]')!.textContent).toBe(' ·');
+      expect(link.getAttribute('href')).toBe(href);
+      expect(link.getAttribute('data-track')).toBe(track);
+    }
   });
 });

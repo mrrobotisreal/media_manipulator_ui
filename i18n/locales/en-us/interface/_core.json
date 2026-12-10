@@ -123,6 +123,15 @@
     "deleteAccount": "Delete account",
     "jobsCompleted": "{{value}} jobs completed"
   },
+  "editors": {
+    "label": "Editors",
+    "descriptor": {
+      "studio": "Video editor",
+      "photo": "Photo editor",
+      "vector": "SVG animator",
+      "assistant": "AI copilot"
+    }
+  },
   "languageSelector": {
     "label": "Language",
     "current": "Current language: {{language}}",

@@ -2,9 +2,11 @@
 
 import { Clapperboard } from 'lucide-react';
 
+import { EditorLabel } from '@/components/editor-label';
 import { FeaturedEditorCard } from '@/components/featured-editor-card';
 import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
+import { editorDescriptorKey } from '@/lib/editors';
 
 /**
  * The home page's "Try Darkroom" card: MM148's one focal moment (decision 2). Same link,
@@ -13,6 +15,8 @@ import { useLocalizedHref } from '@/i18n/useLocalizedHref';
  * `FeaturedEditorCard` (MM155), which the /tools featured cards use too.
  *
  * Everything else on the page stays quiet so this reads as the one thing that moves at rest.
+ *
+ * MM181: the title says what Darkroom is, "Darkroom · Video editor", from lib/editors.ts.
  */
 export function DarkroomCtaCard() {
   const { t } = useLocalization(['interface']);
@@ -27,7 +31,13 @@ export function DarkroomCtaCard() {
       className="mt-8 mb-8 w-full max-w-5xl"
       href={localized('/tools/content-studio')}
       icon={<Clapperboard aria-hidden="true" className="h-7 w-7 text-data" />}
-      title={t('interface:home.contentStudioCta.title')}
+      title={
+        <EditorLabel
+          brand={t('interface:home.contentStudioCta.title')}
+          descriptor={t(editorDescriptorKey('studio'))}
+          descriptorClassName="font-normal text-muted-foreground"
+        />
+      }
       badge={t('interface:home.contentStudioCta.badge')}
       badgeTone="success"
       body={t('interface:home.contentStudioCta.body')}

@@ -20,6 +20,7 @@ import { applyStudioOps } from '@/lib/assistant/ops/applyStudio';
 import { lockedViolation } from '@/lib/studioStore';
 import { studioDigest, type StudioDigestAsset } from '@/lib/assistant/digest/studio';
 import { CANVAS_ASPECTS, type StudioOp } from '@/lib/assistant/ops/studio';
+import { clipEnd } from '@/lib/studio/previewEngine';
 import { trackLabel } from '@/lib/assistant/ops/applyStudio';
 import { STUDIO_LOOKS } from '@/lib/studio/looks';
 
@@ -59,7 +60,11 @@ export interface StudioAdapterDeps {
   captionWordEdit?: () => boolean;
   /** MM122: Medi emphasised caption words (studio_caption_word_edited {kind: emphasis, source: medi}). */
   onCaptionWordsEdited?: () => void;
+  /** MM198: Medi cut a range (studio_transcript_cut {source: medi, kind: range}); counts of the whole apply. */
+  onRangeCut?: (cut: { removedSeconds: number; removedWords: number }) => void;
 }
+
+const timelineLength = (p: StudioProject) => Math.max(0, ...p.tracks.flatMap((tr) => tr.clips.map(clipEnd)));
 
 /** Ops whose result is visible in the preview (the verify loop sends a frame after these). */
 export const STUDIO_VISUAL_OPS: ReadonlySet<string> = new Set(['grade', 'apply_look', 'add_title', 'set_transform', 'set_canvas', 'set_keyframes', 'set_transition', 'freeze_frame']);
@@ -141,6 +146,9 @@ export function describeStudioOp(o: StudioOp, before: StudioProject, t: Translat
         break;
       case 'set_canvas':
         k('canvas', { aspect: (CANVAS_ASPECTS as readonly string[]).includes(o.aspect) ? o.aspect : '' });
+        break;
+      case 'ripple_delete_range':
+        k('rippleRange', { from: Math.round(o.startSeconds * 10) / 10, to: Math.round(o.endSeconds * 10) / 10, seconds: Math.round((o.endSeconds - o.startSeconds) * 10) / 10 });
         break;
     }
   }
@@ -279,6 +287,14 @@ export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
         if (o.op === 'set_caption_words') deps.onCaptionWordsEdited?.();
       }
       const after = deps.store.getState();
+      const cuts = (ops as StudioOp[]).filter((o) => o.op === 'ripple_delete_range');
+      if (cuts.length && after.project) {
+        const words = (p: StudioProject) => p.captions.reduce((n, c) => n + (c.words?.length ?? 0), 0);
+        deps.onRangeCut?.({
+          removedSeconds: Math.max(0, timelineLength(before) - timelineLength(after.project)),
+          removedWords: Math.max(0, words(before) - words(after.project)),
+        });
+      }
       tokenSeq += 1;
       const token: CopilotEditToken = { id: tokenSeq };
       tokens.set(token.id, { after: after.project as StudioProject, depth: after.past.length });

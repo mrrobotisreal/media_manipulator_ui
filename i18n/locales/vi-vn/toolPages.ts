@@ -4716,7 +4716,7 @@ const viToolPages = {
         'Ghép lớp các track theo thứ tự chồng, với cắt khung, khớp khung, biến đổi, chỉnh màu kiểu Lumetri (phơi sáng, tương phản, độ bão hòa, nhiệt độ màu, sắc độ, độ rực), LUT 3D, tách nền chroma key bằng ống nhỏ giọt, độ mờ và tám chế độ hòa trộn.',
         'Tạo hoạt ảnh cho vị trí, tỷ lệ, xoay, độ mờ, âm lượng, cân bằng trái phải và tham số hiệu ứng bằng keyframe với năm đường cong easing; thêm mười lăm kiểu chuyển cảnh và clip tiêu đề dựng từ các lớp văn bản và hình khối.',
         'Trộn âm thanh qua fader, pan, EQ ba dải và bộ nén trên từng track với đồng hồ đo trực tiếp, cùng tính năng tự động hạ âm và các thiết lập độ ồn cho phát trực tuyến, podcast và phát sóng trên bus tổng.',
-        'Tạo phụ đề bằng Whisper trên GPU của chúng tôi, cho phép bạn chỉnh sửa chúng trong làn phụ đề, rồi xuất chúng ghi thẳng vào hình hoặc dưới dạng tệp đi kèm SRT hoặc VTT.',
+        'Tạo phụ đề bằng Whisper trên GPU của chúng tôi, cho phép bạn chỉnh sửa chúng trong làn phụ đề, rồi xuất chúng ghi thẳng vào hình hoặc dưới dạng tệp đi kèm SRT hoặc VTT; bảng Bản chép lời cho phép cắt video bằng cách xóa từ hoặc khoảng ngừng, và Xóa khoảng lặng khép mọi khoảng trống trong một bước.',
         'Xuất MP4 H.264 hoặc HEVC với âm thanh AAC, hoặc MP3 hoặc WAV, ở kích thước vùng dựng hoặc co giãn về 720, 1080, 1440 hoặc 2160 dòng, và có bảng xuất hiển thị tiến trình cùng tùy chọn kết xuất lại.',
       ],
       flowSteps: [

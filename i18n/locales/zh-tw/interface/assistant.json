@@ -183,7 +183,8 @@
           "marker": "已在 {{at}} 秒加入標記",
           "captionStyle": "已修改字幕樣式",
           "captionWords_other": "已強調 {{count}} 個字幕字詞",
-          "canvas": "已將畫面比例改為 {{aspect}}"
+          "canvas": "已將畫面比例改為 {{aspect}}",
+          "rippleRange": "已剪掉從 {{from}} 秒到 {{to}} 秒的 {{seconds}} 秒，並補上空隙"
         },
         "field": {
           "opacity": "不透明度",

@@ -281,7 +281,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Composites tracks in stacking order with crop, fit, transform, a Lumetri-style colour grade (exposure, contrast, saturation, temperature, tint, vibrance), 3D LUTs, chroma key with an eyedropper, opacity and eight blend modes.',
       'Animates position, scale, rotation, opacity, volume, pan and effect parameters with keyframes and five easing curves; adds fifteen transitions and title clips built from text and shape layers.',
       'Mixes audio through a per-track fader, pan, three-band EQ and compressor with live meters, plus ducking and streaming, podcast and broadcast loudness presets on the master bus.',
-      'Generates captions with Whisper on our GPU, lets you edit them in a captions lane, and exports them burned into the picture or as an SRT or VTT sidecar.',
+      'Generates captions with Whisper on our GPU, lets you edit them in a captions lane, and exports them burned into the picture or as an SRT or VTT sidecar; the transcript panel cuts the video by deleting words or pauses, and Remove silences tightens every gap in one step.',
       'Exports video as MP4, MOV, WebM or MKV and audio-only projects as MP3, WAV, Opus or FLAC, at the canvas size or scaled to 720, 1080, 1440 or 2160 lines; the export dialog shows which formats your plan includes, and an exports panel keeps progress and re-render.',
     ],
     flowSteps: [

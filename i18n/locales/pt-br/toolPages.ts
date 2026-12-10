@@ -4715,7 +4715,7 @@ const ptBrToolPages = {
         'Compõe as pistas em ordem de empilhamento com recorte, ajuste, transformação, correção de cor no estilo Lumetri (exposição, contraste, saturação, temperatura, tonalidade, vibração), LUTs 3D, chroma key com conta-gotas, opacidade e oito modos de mesclagem.',
         'Anima posição, escala, rotação, opacidade, volume, pan e parâmetros de efeitos com keyframes e cinco curvas de suavização; adiciona quinze transições e clipes de título construídos com camadas de texto e forma.',
         'Mixa o áudio com fader por pista, pan, equalizador de três bandas e compressor com medidores ao vivo, além de ducking e predefinições de loudness para streaming, podcast e broadcast no barramento master.',
-        'Gera legendas com o Whisper na nossa GPU, deixa você editá-las em uma faixa de legendas e as exporta gravadas na imagem ou como arquivo SRT ou VTT separado.',
+        'Gera legendas com o Whisper na nossa GPU, deixa você editá-las em uma faixa de legendas e as exporta gravadas na imagem ou como arquivo SRT ou VTT separado; o painel de transcrição corta o vídeo quando você apaga palavras ou pausas, e Remover silêncios encurta todos os intervalos de uma vez.',
         'Exporta MP4 em H.264 ou HEVC com áudio AAC, ou MP3 ou WAV, no tamanho da tela ou redimensionado para 720, 1080, 1440 ou 2160 linhas, e mantém um painel de exportações com progresso e renderização de novo.',
       ],
       flowSteps: [
