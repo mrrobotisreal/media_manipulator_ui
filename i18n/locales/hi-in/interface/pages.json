@@ -2708,7 +2708,8 @@
     "moreTools": "{{category}}: {{count}} और",
     "alsoLine": "ये भी: {{names}}।",
     "photoEditor": "फ़ोटो एडिटर",
-    "apertureTutorial": "{{brand}} ट्यूटोरियल"
+    "apertureTutorial": "{{brand}} ट्यूटोरियल",
+    "mediTutorial": "{{brand}} ट्यूटोरियल"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "ब्रेडक्रम",
