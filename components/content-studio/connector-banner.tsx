@@ -61,7 +61,7 @@ export function ConnectorBanner({ projectId }: { projectId: string }) {
         data-testid="connector-banner"
         className="mm-motion-always animate-in fade-in-0 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-edge bg-surface-1 px-4 py-2.5 shadow-[inset_0_1px_0_var(--edge-highlight)]"
       >
-        <p className="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted-foreground" role="status">
+        <p className="flex min-w-0 flex-1 basis-64 items-center gap-2 text-sm text-muted-foreground" role="status">
           {stopState === 'stopping' ? <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden /> : <OctagonX className="size-4 shrink-0" aria-hidden />}
           {stopState === 'stopping' ? t(`${K}.stopping`) : t(`${K}.stopped`)}
         </p>
@@ -78,10 +78,10 @@ export function ConnectorBanner({ projectId }: { projectId: string }) {
     <section
       aria-label={t(`${K}.region`)}
       data-testid="connector-banner"
-      className="mm-motion-always animate-in fade-in-0 slide-in-from-top-1 rounded-lg border border-edge border-l-2 border-l-data bg-surface-1 shadow-[inset_0_1px_0_var(--edge-highlight)]"
+      className="mm-motion-always animate-in fade-in-0 slide-in-from-top-1 rounded-lg border border-edge border-s-2 border-s-data bg-surface-1 shadow-[inset_0_1px_0_var(--edge-highlight)]"
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 basis-64 items-center gap-2.5">
           {/* The dot pulses twice each time a call lands (keyed on the newest call), then rests. */}
           <span className="relative flex size-2 shrink-0" aria-hidden>
             {latest && link?.kind === 'linked' ? (
