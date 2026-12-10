@@ -7,6 +7,7 @@ import { getLocalizedToolPages } from '@/i18n/toolPageContent';
 import { REVIEW_CATALOG_SLUGS, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
 import { isSeoFullIndex } from '@/lib/seoFlags';
 import { Panel } from '@/components/darkroom/panel';
+import { EditorIcon } from '@/components/editor-icon';
 import { FeaturedEditorCard } from '@/components/featured-editor-card';
 import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
 import ToolCatalog, { type ToolCatalogLabels } from '@/components/tools/tool-catalog';
@@ -17,6 +18,10 @@ import { getServerMetadataT, getServerT } from '@/lib/i18n/server';
 import { SITE_NAME } from '@/lib/seo';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { getSeoOverride } from '@/lib/seoOverrides';
+import { EDITORS, editorDescriptorKey } from '@/lib/editors';
+
+// MM189: Medi's entry in MM181's list of editors (its address, mark and descriptor key).
+const MEDI_EDITOR = EDITORS.find((editor) => editor.id === 'assistant')!;
 
 type PageParams = { params: Promise<{ lang: string }> };
 
@@ -66,6 +71,8 @@ export default async function ToolsIndexPage({ params }: PageParams) {
   const motion = localizedPages.find((tool) => tool.slug === 'motion');
   // MM100: Aperture is featured beside them.
   const aperture = localizedPages.find((tool) => tool.slug === 'aperture');
+  // MM189: Medi, the AI copilot, is the fourth featured card (it was in no list on this page).
+  const medi = localizedPages.find((tool) => tool.slug === 'medi');
   const catalogTools = buildCatalogTools(localizedPages, {
     featuredSlugs: new Set<string>(REVIEW_INDEXED_TOOL_SLUGS),
     listedSlugs: new Set<string>(REVIEW_CATALOG_SLUGS),
@@ -170,6 +177,24 @@ export default async function ToolsIndexPage({ params }: PageParams) {
                 title={aperture.name}
                 badge={t('toolsIndex.photoEditor')}
                 body={aperture.tagline}
+                cta={t('toolsIndex.open')}
+              />
+            )}
+
+            {/* Featured: Medi (MM189). Quiet like Motion and Aperture; its badge is MM181's
+                "AI copilot" descriptor and its icon is Medi's own mark, drawn in the same tile. */}
+            {medi && (
+              <FeaturedEditorCard
+                variant="quiet"
+                linkTestId="tools-featured-medi"
+                section="tools-featured-medi"
+                track="tools.featured:medi"
+                className="mb-8"
+                href={localizeHref(MEDI_EDITOR.href, locale)}
+                icon={<EditorIcon editor={MEDI_EDITOR} className="size-7" />}
+                title={medi.name}
+                badge={t(editorDescriptorKey(MEDI_EDITOR.id))}
+                body={medi.tagline}
                 cta={t('toolsIndex.open')}
               />
             )}
