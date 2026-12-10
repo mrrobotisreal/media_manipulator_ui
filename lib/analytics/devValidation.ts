@@ -772,6 +772,15 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     })
     .strict(),
 
+  // MM180: the app waitlist note. Never the email address.
+  app_waitlist_opened: z.object({ placement: z.enum(['home', 'footer']) }).strict(),
+  app_waitlist_sent: z
+    .object({
+      placement: z.enum(['home', 'footer']),
+      platforms: z.enum(['android', 'ios', 'android_ios']),
+    })
+    .strict(),
+
   // MM153: the public reviews marquee.
   reviews_marquee_viewed: z
     .object({
