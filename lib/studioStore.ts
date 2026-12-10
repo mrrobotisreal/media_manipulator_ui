@@ -229,7 +229,11 @@ interface StudioState {
    * all-or-nothing as ONE history entry labelled `Medi: <summary>`, honouring locked tracks.
    * Never uses loadProject/restoreDraft (they clear history). Refused while a gesture is open.
    */
-  applyAssistantOps: (summary: string, ops: unknown, opts?: { signedIn?: boolean; captionWordEdit?: boolean }) => StudioAssistantApplyResult;
+  applyAssistantOps: (
+    summary: string,
+    ops: unknown,
+    opts?: { signedIn?: boolean; captionWordEdit?: boolean; historyPrefix?: typeof MEDI_HISTORY_PREFIX | typeof AGENT_HISTORY_PREFIX },
+  ) => StudioAssistantApplyResult;
   /** MM109: the label of the step Undo / Redo would take (undefined = unlabelled). */
   undoLabel: () => string | undefined;
   redoLabel: () => string | undefined;
@@ -750,6 +754,8 @@ export type StudioAssistantApplyResult =
 
 /** History label prefix of a Medi edit (shown as "Medi: <summary>" in the undo tooltip). */
 export const MEDI_HISTORY_PREFIX = 'Medi|';
+/** MM184: history label prefix of an outside AI app's edit (the agent spike; "AI app: <summary>" in the undo tooltip). */
+export const AGENT_HISTORY_PREFIX = 'Agent|';
 
 type StudioPatch = Partial<StudioState> | ((s: StudioState) => Partial<StudioState>);
 
@@ -952,7 +958,7 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
     if (JSON.stringify(res.project) === JSON.stringify(before)) {
       return { ok: false, reason: 'validation', errors: ['the edit changes nothing in this timeline'] };
     }
-    const label = `${MEDI_HISTORY_PREFIX}${summary.trim().slice(0, 60)}`;
+    const label = `${opts?.historyPrefix ?? MEDI_HISTORY_PREFIX}${summary.trim().slice(0, 60)}`;
     // One entry, written directly (not through `mutate`, whose lock guard would only raise a
     // notice: applyStudioOps already refused a locked change with a reason the model can read).
     set((st) => {

@@ -241,6 +241,16 @@ interface TokenState {
 
 let tokenSeq = 0;
 
+/** The digest Medi sends as context, built from the store at call time ('' with no project). Also the MM184 agent spike's `get_project`. */
+export function studioStateDigest(s: Pick<StudioCopilotState, 'project' | 'assets' | 'playhead' | 'selectedClipIds'>): string {
+  if (!s.project) return '';
+  const assets: Record<string, StudioDigestAsset> = {};
+  for (const [id, e] of Object.entries(s.assets)) {
+    if (e) assets[id] = { name: e.asset.displayName || e.asset.originalFileName, kind: e.asset.mediaKind, durationSeconds: e.asset.durationSeconds };
+  }
+  return studioDigest({ project: s.project, assets, playhead: s.playhead, selectedClipIds: s.selectedClipIds });
+}
+
 export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
   const tokens = new Map<number, TokenState>();
   const live = (tok: CopilotEditToken): TokenState | null => {
@@ -254,13 +264,7 @@ export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
     frameOnMessage: true,
     isVisual: (ops) => Array.isArray(ops) && ops.some((o) => STUDIO_VISUAL_OPS.has((o as { op?: string })?.op ?? '')),
     digest() {
-      const s = deps.store.getState();
-      if (!s.project) return '';
-      const assets: Record<string, StudioDigestAsset> = {};
-      for (const [id, e] of Object.entries(s.assets)) {
-        if (e) assets[id] = { name: e.asset.displayName || e.asset.originalFileName, kind: e.asset.mediaKind, durationSeconds: e.asset.durationSeconds };
-      }
-      return studioDigest({ project: s.project, assets, playhead: s.playhead, selectedClipIds: s.selectedClipIds });
+      return studioStateDigest(deps.store.getState());
     },
     captureFrame: () => deps.captureFrame(),
     projectId: () => deps.projectId(),
