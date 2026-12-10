@@ -96,7 +96,7 @@
       "title": "Công cụ hình ảnh AI",
       "tooltipIntro": "Mỗi tác vụ chạy một thao tác AI, trên máy chủ GPU cục bộ của chúng tôi. Quy trình ImageMagick tiêu chuẩn được bỏ qua trong tác vụ đó.",
       "tooltipFacePrivacy": "<strong>Bảo vệ khuôn mặt</strong> — phát hiện và che khuôn mặt (làm mờ, pixel hóa hoặc hộp đen).",
-      "tooltipRemoveBackground": "<strong>Xóa nền</strong> — xuất PNG trong suốt qua rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Xóa nền</strong> — cắt chủ thể qua rembg + BiRefNet/ISNet/U2Net, xuất PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.",
       "tooltipAiUpscale": "<strong>Nâng cấp bằng AI</strong> — Real-ESRGAN ncnn Vulkan 2x hoặc 4x.",
       "tooltipRedactText": "<strong>Che văn bản / thông tin cá nhân</strong> — che dựa trên OCR.",
       "tooltipRemoveObject": "<strong>Xóa đối tượng</strong> — vẽ hình chữ nhật lên các đối tượng không mong muốn; inpainting LaMa tái tạo vùng phía sau chúng.",
@@ -148,7 +148,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Đầu ra luôn là PNG để giữ độ trong suốt."
+        "formatNote": "PNG và WebP giữ nền trong suốt. JPG không có độ trong suốt, nên hãy chọn trắng hoặc đen bên dưới định dạng.",
+        "jpgWarning": "JPG không có độ trong suốt: phần nền đã xóa sẽ thành màu bạn chọn ở đây.",
+        "fillLabel": "Màu nền cho JPG",
+        "fill": {
+          "white": "Trắng",
+          "black": "Đen"
+        }
       },
       "upscale": {
         "scaleLabel": "Tỷ lệ",

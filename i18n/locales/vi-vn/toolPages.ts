@@ -5311,15 +5311,15 @@ const viToolPages = {
     'remove-background-from-image': {
       name: 'Xóa nền ảnh',
       h1: 'Xóa nền ảnh trực tuyến miễn phí',
-      tagline: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt PNG trong suốt, sạch sẽ.',
+      tagline: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt sạch sẽ: PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.',
       metaTitle: 'Xóa nền ảnh trực tuyến miễn phí | Media Manipulator',
-      metaDescription: 'Công cụ xóa nền ảnh trực tuyến miễn phí. Tự động xóa nền của mọi bức ảnh và tải về PNG trong suốt. Chạy trên GPU của chúng tôi, không dùng AI của bên thứ ba. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+      metaDescription: 'Công cụ xóa nền ảnh trực tuyến miễn phí. Tự động xóa nền của mọi bức ảnh và tải về PNG hoặc WebP trong suốt, hoặc JPG nền trắng. Chạy trên GPU của chúng tôi, không dùng AI của bên thứ ba. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ogTitle: 'Xóa nền ảnh trực tuyến miễn phí',
-      ogDescription: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt PNG trong suốt. Miễn phí, không cần đăng ký.',
-      intro: 'Trang này mở bộ chuyển đổi ảnh với thao tác AI được khóa ở Xóa nền và đầu ra được khóa ở PNG. Khi bạn chuyển đổi, máy chủ giao tệp của bạn cho rembg, một công cụ phân đoạn mã nguồn mở, chạy trên GPU do chúng tôi sở hữu: theo mặc định, nó tải mô hình BiRefNet General, dự đoán điểm ảnh nào thuộc về chủ thể và ghi ra một tệp PNG có kênh alpha trong suốt ở mọi chỗ còn lại. Biểu mẫu còn cho chọn sáu mô hình khác (một bản BiRefNet nhẹ hơn, một biến thể chân dung, ISNet và ba bản dựng U2Net) cho những trường hợp mô hình tổng quát xử lý sai tóc, đồ thủy tinh hoặc người đứng trước phông nền rối mắt.',
+      ogDescription: 'Tự động xóa nền của mọi bức ảnh và tải về ảnh cắt PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen. Miễn phí, không cần đăng ký.',
+      intro: 'Trang này mở bộ chuyển đổi ảnh với thao tác AI được khóa ở Xóa nền và đầu ra có thể chọn PNG, WebP hoặc JPG. Khi bạn chuyển đổi, máy chủ giao tệp của bạn cho rembg, một công cụ phân đoạn mã nguồn mở, chạy trên GPU do chúng tôi sở hữu: theo mặc định, nó tải mô hình BiRefNet General, dự đoán điểm ảnh nào thuộc về chủ thể và ghi ra một tệp PNG có kênh alpha trong suốt ở mọi chỗ còn lại. PNG được giao nguyên trạng; WebP được ImageMagick mã hóa lại và giữ độ trong suốt; còn JPG không có kênh alpha, nên ImageMagick đặt chủ thể lên nền trắng hoặc đen mà bạn chọn. Biểu mẫu còn cho chọn sáu mô hình khác (một bản BiRefNet nhẹ hơn, một biến thể chân dung, ISNet và ba bản dựng U2Net) cho những trường hợp mô hình tổng quát xử lý sai tóc, đồ thủy tinh hoặc người đứng trước phông nền rối mắt.',
       whatItDoes: [
         'Chạy rembg với mô hình bạn chọn (BiRefNet General nếu bạn không đổi) và trả về chủ thể trên nền trong suốt.',
-        'Luôn ghi ra PNG, vì độ trong suốt cần kênh alpha và API bắt buộc phần mở rộng .png cho thao tác này.',
+        'Lưu PNG (mặc định) hoặc WebP với nền trong suốt, hoặc JPG với nền được tô trắng hay đen, vì JPG không có kênh alpha.',
         'Giữ nguyên kích thước điểm ảnh đầy đủ của tệp tải lên; ảnh cắt không bị đổi kích thước hay cắt xén.',
         'Thực thi trên GPU của chính chúng tôi qua ONNX Runtime với CUDA; không có ảnh nào được gửi đến dịch vụ AI bên ngoài.',
         'Được tính là một tác vụ thường, cùng đơn vị với một lần chuyển đổi định dạng thông thường, không phải tác vụ AI.',
@@ -5338,15 +5338,15 @@ const viToolPages = {
           description: 'Lệnh rembg i -m <model> input output.png chạy sau khi môi trường CUDA của ONNX Runtime được nạp.',
         },
         {
-          title: 'Tải xuống PNG trong suốt',
-          description: 'Kết quả là converted.png trong thư mục đầu ra của tác vụ.',
+          title: 'Tải xuống ảnh cắt',
+          description: 'Kết quả là converted.png, .webp hoặc .jpg trong thư mục đầu ra của tác vụ, tùy định dạng bạn chọn.',
         },
       ],
       advancedDetails: [
         'Lời gọi là RemoveBackground trong ai_tools.go: một shell bash nạp script môi trường CUDA của ONNX Runtime, đặt U2NET_HOME thành thư mục mô hình trên máy chủ và chạy rembg i -m <model> <input> <output>. Trọng số mô hình được lưu đệm trên máy chủ, nên tác vụ đầu tiên sau khi khởi động lại có thể lâu hơn một chút trong lúc chúng được tải.',
         'Các tên mô hình được chấp nhận là birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg và birefnet-portrait; mọi giá trị khác đều bị từ chối trước khi tác vụ bắt đầu. Giá trị trống sẽ thành birefnet-general.',
-        'Nhánh AI thay thế hoàn toàn quy trình ImageMagick, nên số chất lượng, bộ lọc, màu phủ, chữ phủ và các tùy chọn siêu dữ liệu trong biểu mẫu không có tác dụng với thao tác này; đầu ra chính là những gì rembg ghi ra.',
-        'Vì bước sao chép bằng exiftool thông thường không chạy với các thao tác AI, tệp PNG không mang EXIF nào từ ảnh gốc. Nếu bạn cần các thẻ đó trên ảnh cắt, trình chỉnh sửa siêu dữ liệu có thể thêm chúng trong một tác vụ thứ hai.',
+        'Nhánh AI thay thế quy trình ImageMagick, nên bộ lọc, màu phủ, chữ phủ và các tùy chọn siêu dữ liệu trong biểu mẫu không có tác dụng với thao tác này. PNG chính là những gì rembg ghi ra. WebP và JPG đi qua một bước ImageMagick sau rembg, dùng số chất lượng: WebP giữ kênh alpha ở mức chất lượng đó, còn JPG được làm phẳng bằng -background white hoặc black, -alpha remove và -alpha off trước khi mã hóa.',
+        'Vì bước sao chép bằng exiftool thông thường không chạy với các thao tác AI, ảnh cắt không mang EXIF nào từ ảnh gốc. Nếu bạn cần các thẻ đó trên ảnh cắt, trình chỉnh sửa siêu dữ liệu có thể thêm chúng trong một tác vụ thứ hai.',
         'Dung lượng đầu ra phụ thuộc vào chủ thể: các vùng hoàn toàn trong suốt nén gần như về không trong PNG, nên một sản phẩm nhỏ trên khung lớn cho tệp nhỏ, còn chủ thể chiếm trọn khung hình cho tệp gần bằng một bản PNG không mất dữ liệu của ảnh gốc.',
       ],
       whyItMatters: [
@@ -5382,13 +5382,13 @@ const viToolPages = {
           body: 'Đầu vào: một ảnh selfie WebP 640 KB, 1080 x 1080, chụp trước kệ sách. Chuyển mô hình sang BiRefNet Portrait, được tinh chỉnh cho người và tóc. Đầu ra là một tệp PNG 1080 x 1080 với người hiện rõ hoàn toàn và các kệ sách hoàn toàn trong suốt. Với 1,17 megapixel, lượt chạy mô hình diễn ra nhanh; phần lớn thời gian thực tế là việc tải lên và ghi PNG. Vì nhánh AI bỏ qua bước sao chép siêu dữ liệu, tệp PNG không có EXIF, thường là điều bạn muốn cho ảnh hồ sơ.',
         },
       ],
-      whenNotToUse: 'Đừng dùng công cụ này khi chủ thể không phải là một vật riêng biệt duy nhất: một đám đông, một phong cảnh, một họa tiết hay một không gian nội thất không có tiền cảnh rõ ràng khiến mô hình không có gì để tách, và mặt nạ sẽ tùy tiện. Đây cũng là công cụ không phù hợp khi bạn muốn làm mờ nhẹ phía sau chủ thể thay vì làm trong suốt, khi bạn cần kết quả ở dạng JPG (JPG không chứa được kênh alpha, nên bạn sẽ phải làm phẳng ảnh sau đó), và khi đầu vào là ảnh chụp màn hình hoặc hình vẽ nét, nơi ISNet hoặc thao tác chọn thủ công trong trình chỉnh sửa hiệu quả hơn một mô hình được huấn luyện trên ảnh chụp.',
+      whenNotToUse: 'Đừng dùng công cụ này khi chủ thể không phải là một vật riêng biệt duy nhất: một đám đông, một phong cảnh, một họa tiết hay một không gian nội thất không có tiền cảnh rõ ràng khiến mô hình không có gì để tách, và mặt nạ sẽ tùy tiện. Đây cũng là công cụ không phù hợp khi bạn muốn làm mờ nhẹ phía sau chủ thể thay vì làm trong suốt, khi nền mới cần một màu khác trắng hoặc đen, hay một hình ảnh (hãy tải PNG về và ghép trong trình chỉnh sửa), và khi đầu vào là ảnh chụp màn hình hoặc hình vẽ nét, nơi ISNet hoặc thao tác chọn thủ công trong trình chỉnh sửa hiệu quả hơn một mô hình được huấn luyện trên ảnh chụp.',
       whyMediaManipulator: [
         'Bảy mô hình phân đoạn thực thụ được hiển thị theo tên, nên bạn có thể chuyển từ mô hình tổng quát sang bản chân dung hoặc bản U2Net khi một đường viền ra sai.',
-        'Đầu ra là một tệp PNG trong suốt thuần túy ở độ phân giải đầy đủ, không hình mờ và không bị ép giảm kích thước.',
+        'Đầu ra là ảnh cắt ở độ phân giải đầy đủ, không hình mờ và không bị ép giảm kích thước: PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.',
         'Mô hình chạy trên phần cứng do chúng tôi vận hành, và công cụ tiêu chuẩn không cần tài khoản. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ],
-      privacyNote: 'Ảnh của bạn được ghi vào uploads/<jobId>/ trên máy chủ của chúng tôi và được rembg đọc, chạy trên GPU trong cùng máy; ảnh cắt được ghi vào outputs/<jobId>/converted.png. Không có API bên ngoài nào được gọi để phân đoạn và không có gì từ ảnh của bạn được dùng để huấn luyện bất cứ thứ gì. Như mọi ảnh tải lên, tệp cũng được kiểm tra một lần bởi một bước phân tích tự động dùng mô hình thị giác chạy trên máy chủ của chúng tôi, và bản tóm tắt đó được lưu cùng tác vụ. Tệp PNG không mang EXIF từ ảnh gốc vì bước sao chép siêu dữ liệu không chạy với các thao tác AI. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+      privacyNote: 'Ảnh của bạn được ghi vào uploads/<jobId>/ trên máy chủ của chúng tôi và được rembg đọc, chạy trên GPU trong cùng máy; ảnh cắt được ghi vào outputs/<jobId>/ dưới dạng converted.png, .webp hoặc .jpg. Không có API bên ngoài nào được gọi để phân đoạn và không có gì từ ảnh của bạn được dùng để huấn luyện bất cứ thứ gì. Như mọi ảnh tải lên, tệp cũng được kiểm tra một lần bởi một bước phân tích tự động dùng mô hình thị giác chạy trên máy chủ của chúng tôi, và bản tóm tắt đó được lưu cùng tác vụ. Ảnh cắt không mang EXIF từ ảnh gốc vì bước sao chép siêu dữ liệu không chạy với các thao tác AI. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       faq: [
         {
           question: 'Xóa nền có miễn phí không?',
@@ -5399,12 +5399,12 @@ const viToolPages = {
           answer: 'Giữ BiRefNet General cho đồ vật, sản phẩm và hầu hết ảnh chụp. Chọn BiRefNet Portrait hoặc U2Net Human Segmentation cho ảnh người, và BiRefNet General Lite hoặc U2Net Lite khi bạn muốn xử lý nhanh hơn trên ảnh lớn.',
         },
         {
-          question: 'Vì sao đầu ra luôn là PNG?',
-          answer: 'API bắt buộc phần mở rộng .png cho thao tác này vì ảnh cắt cần kênh alpha; JPG không có kênh này và sẽ hiển thị nền thành màu đen hoặc trắng. Hãy chuyển sang định dạng khác sau đó nếu bạn đã làm phẳng ảnh lên một nền màu.',
+          question: 'Tôi nên tải về định dạng nào?',
+          answer: 'PNG, định dạng mặc định, giữ độ trong suốt không mất dữ liệu và mở được ở hầu hết mọi nơi. WebP cũng giữ độ trong suốt và thường nhỏ hơn nhiều, nên hợp với trang web. JPG hoàn toàn không có độ trong suốt, nên phần nền đã xóa sẽ thành màu trắng hoặc đen bạn chọn cạnh định dạng; hãy chọn nó khi ảnh đằng nào cũng sẽ được đặt trên màu đó.',
         },
         {
           question: 'Tôi có thể nhận nền trắng thay vì nền trong suốt không?',
-          answer: 'Không trực tiếp từ công cụ này. Hãy đặt tệp PNG lên một lớp trắng trong bất kỳ trình chỉnh sửa nào hoặc trong Darkroom; các điểm ảnh trong suốt sẽ mang màu của lớp bên dưới.',
+          answer: 'Có. Chọn định dạng JPG và giữ màu trắng trong lựa chọn nền hiện ra bên dưới (hoặc chọn đen); phần nền đã xóa sẽ được tô bằng màu đó. Với màu khác, hãy tải PNG về và đặt nó lên một lớp màu đó trong bất kỳ trình chỉnh sửa nào hoặc trong Darkroom.',
         },
         {
           question: 'Công cụ có xử lý được tóc, lông và đồ thủy tinh không?',
@@ -5416,12 +5416,12 @@ const viToolPages = {
         },
         {
           question: 'Ảnh cắt có giữ dữ liệu EXIF của tôi không?',
-          answer: 'Không. Các thao tác AI bỏ qua bước sao chép bằng exiftool mà bộ chuyển đổi thông thường thực hiện, nên tệp PNG không có thẻ máy ảnh, ngày tháng hay GPS.',
+          answer: 'Không. Các thao tác AI bỏ qua bước sao chép bằng exiftool mà bộ chuyển đổi thông thường thực hiện, nên dù bạn chọn định dạng nào, ảnh cắt cũng không có thẻ máy ảnh, ngày tháng hay GPS.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'Đầu ra luôn là PNG trong suốt. Xóa nền chạy trên máy chủ GPU cục bộ của chúng tôi, không qua API của bên thứ ba.',
+          'PNG và WebP giữ nền trong suốt; JPG không có độ trong suốt, nên nền sẽ thành màu trắng hoặc đen bạn chọn. Xóa nền chạy trên máy chủ GPU cục bộ của chúng tôi, không qua API của bên thứ ba.',
         ],
       },
       related: [
@@ -5453,7 +5453,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Xóa nền khỏi ảnh',
-        description: 'Tải lên một bức ảnh. Công cụ này được đặt sẵn ở chế độ xóa nền bằng AI và xuất ra PNG trong suốt. Chỉ cần tải lên và chuyển đổi — chủ thể được giữ lại và nền bị xóa.',
+        description: 'Tải lên một bức ảnh. Công cụ này được đặt sẵn ở chế độ xóa nền bằng AI. Giữ PNG hoặc chọn WebP để có ảnh cắt trong suốt, hoặc chọn JPG để chủ thể nằm trên nền trắng hay đen.',
       },
     },
     'image-to-pdf': {
