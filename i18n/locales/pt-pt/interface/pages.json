@@ -2210,7 +2210,7 @@
     "pendingFrom": "Premium a partir de {{date}}",
     "proBadge": "Ideal para o Motion",
     "recommended": "Recomendado",
-    "motionNote": "O Motion, o editor de animação SVG, está a ser lançado. As suas quotas estão listadas para que possa ver o que cada plano inclui."
+    "motionNote": "O Motion, o editor de animação SVG, está em beta e aberto a todos. As exportações diárias do Motion de cada plano estão na tabela acima."
   },
   "account": {
     "title": "A sua conta",
@@ -3024,6 +3024,7 @@
     "unmodified": "Utilizada sem modificações. O seu código-fonte está disponível na ligação acima."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Como funciona o {{brand}}",
       "whatItIsTitle": "O que é",
