@@ -2214,7 +2214,7 @@
     "pendingFrom": "Premium اعتبارًا من {{date}}",
     "proBadge": "الأفضل لـ Motion",
     "recommended": "موصى به",
-    "motionNote": "يجري طرح Motion، محرر تحريك SVG. وحصصه مدرجة لتتمكن من معرفة ما تتضمنه كل باقة."
+    "motionNote": "Motion، محرر تحريك SVG، في مرحلته التجريبية ومتاح للجميع. وعدد تصديرات Motion اليومية لكل باقة موضح في الجدول أعلاه."
   },
   "account": {
     "title": "حسابك",
@@ -3030,6 +3030,7 @@
     "unmodified": "مستخدمة دون تعديل. كودها المصدري متاح على الرابط أعلاه."
   },
   "motionPage": {
+    "beta": "تجريبي",
     "guide": {
       "summaryTitle": "كيف يعمل {{brand}}",
       "whatItIsTitle": "ما هو",

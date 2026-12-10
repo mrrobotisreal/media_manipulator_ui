@@ -78,7 +78,7 @@ const frToolPages = {
       workedExamples: [
         {
           title: 'Un tracé progressif de logo de 2 secondes en SVG animé',
-          body: 'Un logotype de quelques tracés avec l’animateur Tracé progressif sur 2 000 ms, exporté en SVG animé. Le tracé progressif est une animation de stroke-dasharray et stroke-dashoffset, que le CSS peut exprimer dans tous les grands navigateurs ; l’exportateur écrit donc un bloc <style> de @keyframes et aucun script. Le fichier est votre SVG plus quelques centaines d’octets de CSS, il se lance dès qu’il est dans la page, et il compte comme un export svg_animated : sans compte, c’est l’un des 2 par jour et dans la limite de durée de 10 secondes des visiteurs ; avec un compte gratuit, l’un des 5. L’export est une transformation de chaîne dans votre navigateur et se termine immédiatement.',
+          body: 'Un logotype de quelques tracés avec l’animateur Tracé progressif sur 2 000 ms, exporté en SVG animé. Le tracé progressif est une animation de stroke-dasharray et stroke-dashoffset, que le CSS peut exprimer dans tous les grands navigateurs ; l’exportateur écrit donc un bloc <style> de @keyframes et aucun script. Le fichier est votre SVG plus quelques centaines d’octets de CSS, il se lance dès qu’il est dans la page, et il compte comme un export svg_animated sur le quota quotidien de votre offre (le tableau des offres sur cette page indique le quota de chaque offre et l’animation la plus longue qu’elle peut exporter). L’export est une transformation de chaîne dans votre navigateur et se termine immédiatement.',
         },
         {
           title: 'Une boucle de morphing 400 x 400 en GIF',
@@ -95,7 +95,7 @@ const frToolPages = {
       faq: [
         {
           question: 'Motion est-il gratuit ?',
-          answer: 'Oui. Ouvrir Motion, dessiner, animer, enregistrer dans ce navigateur et exporter un SVG statique est gratuit, illimité et ne nécessite aucun compte. Les exports animés sont décomptés d’un quota quotidien qui dépend de votre offre : par défaut 2 par jour sans compte (SVG animé uniquement), 5 avec un compte gratuit, 30 avec Premium et 150 avec Pro. Le tableau des offres sur cette page indique le quota en vigueur et les formats de chaque offre.',
+          answer: 'Oui. Ouvrir Motion, dessiner, animer, enregistrer dans ce navigateur et exporter un SVG statique est gratuit, illimité et ne nécessite aucun compte. Motion est en bêta et ouvert à tous. Les exports animés sont décomptés d’un quota quotidien qui dépend de votre offre ; le tableau des offres sur cette page indique le nombre d’exports par jour et les formats de chaque offre, tels que nos serveurs les fournissent.',
         },
         {
           question: 'Quels formats puis-je exporter ?',
@@ -103,7 +103,7 @@ const frToolPages = {
         },
         {
           question: 'Quelles sont les limites ?',
-          answer: 'Les exports animés sont comptés par jour et réinitialisés à minuit UTC ; un export refusé n’est pas compté, mais un export que vous annulez après le décompte l’est. Les visiteurs sans compte n’enregistrent leurs projets que dans leur navigateur et peuvent exporter des animations d’une durée maximale de 10 secondes ; un compte gratuit enregistre 3 projets dans le compte, Premium 25, Pro sans limite. Les imports SVG et Lottie sont plafonnés à 4 Mo chacun, l’export GIF à 50 fps et 2 Go de sortie. Tous les chiffres à jour figurent dans le tableau des offres sur cette page et sur la page des tarifs.',
+          answer: 'Les exports animés sont comptés par jour et réinitialisés à minuit UTC ; un export refusé n’est pas compté, mais un export que vous annulez après le décompte l’est. Les visiteurs sans compte n’enregistrent leurs projets que dans leur navigateur. Votre offre fixe le nombre d’exports animés par jour, le nombre de projets que vous pouvez enregistrer dans votre compte et la durée maximale d’une animation exportée : le tableau des offres sur cette page indique tout cela, tel que nos serveurs le fournissent, tout comme la page des tarifs. Les imports SVG et Lottie sont plafonnés à 4 Mo chacun, l’export GIF à 50 fps et 2 Go de sortie.',
         },
         {
           question: 'Puis-je animer un SVG que je possède déjà ?',

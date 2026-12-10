@@ -2214,7 +2214,7 @@
     "pendingFrom": "Premium à partir du {{date}}",
     "proBadge": "Idéal pour Motion",
     "recommended": "Recommandé",
-    "motionNote": "Motion, l'éditeur d'animation SVG, se déploie progressivement. Ses quotas sont listés pour que vous voyiez ce que chaque offre inclut."
+    "motionNote": "Motion, l'éditeur d'animation SVG, est en bêta et ouvert à tous. Le nombre d'exports Motion par jour de chaque offre figure dans le tableau ci-dessus."
   },
   "account": {
     "title": "Votre compte",
@@ -3030,6 +3030,7 @@
     "unmodified": "Utilisée sans modification. Son code source est disponible au lien ci-dessus."
   },
   "motionPage": {
+    "beta": "Bêta",
     "guide": {
       "summaryTitle": "Comment fonctionne {{brand}}",
       "whatItIsTitle": "Ce que c'est",
