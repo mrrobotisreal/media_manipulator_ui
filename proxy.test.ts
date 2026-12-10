@@ -5,7 +5,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
-import { config, proxy } from './proxy';
+import { LEGACY_PATH_REDIRECTS, config, proxy } from './proxy';
 import { publicLocalePrefixes, translatorLocales } from './i18n/locales';
 
 const ORIGIN = 'https://www.media-manipulator.com';
@@ -263,5 +263,109 @@ describe('MM175: English-only /alternatives/<slug>', () => {
       const res = run(path);
       expect(isPassThrough(res), path).toBe(true);
     }
+  });
+});
+
+// MM176: the guessed addresses. One 308 each, query kept, locale prefix kept when the target is
+// translated; English-only targets drop it. Anything not in the table still reaches the 404.
+describe('MM176: legacy path redirects', () => {
+  const location = (res: Response) => new URL(res.headers.get('location')!);
+  const ROWS = Object.entries(LEGACY_PATH_REDIRECTS);
+
+  it('is the table the ticket decided', () => {
+    expect(LEGACY_PATH_REDIRECTS).toEqual({
+      '/login': '/account?auth=signin',
+      '/signin': '/account?auth=signin',
+      '/sign-in': '/account?auth=signin',
+      '/log-in': '/account?auth=signin',
+      '/signup': '/sign-up',
+      '/register': '/sign-up',
+      '/faq': '/pricing#faq',
+      '/docs': '/tutorials',
+    });
+  });
+
+  it.each(ROWS)('%s → 308 %s, query kept', (from, to) => {
+    const target = new URL(to, ORIGIN);
+    for (const path of [from, `${from}/`, `/en${from}`]) {
+      const res = run(`${path}?utm_source=grok&x=1`);
+      expect(res.status, path).toBe(308);
+      const loc = location(res);
+      expect(loc.origin, path).toBe(ORIGIN);
+      expect(loc.pathname, path).toBe(target.pathname);
+      expect(loc.hash, path).toBe(target.hash);
+      expect(loc.searchParams.get('utm_source'), path).toBe('grok');
+      expect(loc.searchParams.get('x'), path).toBe('1');
+      target.searchParams.forEach((value, key) => expect(loc.searchParams.get(key), path).toBe(value));
+    }
+  });
+
+  it.each(publicLocalePrefixes.map((p) => [p]))('/%s/<row> keeps the prefix for translated targets only', (prefix) => {
+    for (const [from, to] of ROWS) {
+      const res = run(`/${prefix}${from}?utm_source=grok`);
+      expect(res.status, from).toBe(308);
+      const target = new URL(to, ORIGIN);
+      const loc = location(res);
+      // /sign-up is English only (MM145): no prefix, one hop.
+      expect(loc.pathname, from).toBe(target.pathname === '/sign-up' ? '/sign-up' : `/${prefix}${target.pathname}`);
+      expect(loc.hash, from).toBe(target.hash);
+      expect(loc.searchParams.get('utm_source'), from).toBe('grok');
+      if (target.pathname === '/account') expect(loc.searchParams.get('auth'), from).toBe('signin');
+    }
+  });
+
+  it('the target’s own query wins over a same-named one on the request', () => {
+    const loc = location(run('/login?auth=signup&next=1'));
+    expect(loc.searchParams.get('auth')).toBe('signin');
+    expect(loc.searchParams.get('next')).toBe('1');
+  });
+
+  it('leaves unknown and look-alike paths on the normal route (still a 404 page)', () => {
+    for (const path of ['/no-such-page', '/faqs', '/docs/api', '/login-help', '/tools/login', '/signups']) {
+      const res = run(path);
+      expect(res.status, path).not.toBe(308);
+      expect(rewriteTarget(res), path).toBe(`/en${path}`);
+    }
+    for (const path of ['/de/no-such-page', '/de/docs/api', '/de/faqs']) {
+      const res = run(path);
+      expect(isPassThrough(res), path).toBe(true);
+    }
+  });
+
+  it('the real pages are not redirected', () => {
+    expect(rewriteTarget(run('/sign-up'))).toBe('/en/sign-up');
+    expect(rewriteTarget(run('/account?auth=signin'))).toBe('/en/account');
+    expect(rewriteTarget(run('/pricing'))).toBe('/en/pricing');
+    expect(rewriteTarget(run('/tutorials'))).toBe('/en/tutorials');
+  });
+
+  describe('on a translator deployment (MM56)', () => {
+    afterEach(() => vi.unstubAllEnvs());
+    const asGerman = () => {
+      vi.stubEnv('NEXT_PUBLIC_DEPLOY_ROLE', 'translator');
+      vi.stubEnv('NEXT_PUBLIC_TRANSLATOR_LOCALE', 'de-DE');
+    };
+
+    it('keeps its own locale, English-only targets included', () => {
+      asGerman();
+      for (const [from, to] of [
+        ['/de/login', '/de/account'],
+        ['/de/signup', '/de/sign-up'],
+        ['/en/faq', '/en/pricing'],
+        ['/en/signup', '/en/sign-up'],
+      ]) {
+        const res = run(from);
+        expect(res.status, from).toBe(308);
+        expect(location(res).pathname, from).toBe(to);
+      }
+    });
+
+    it('sends an unprefixed guess to the unprefixed target; the next hop adds the locale', () => {
+      asGerman();
+      const res = run('/faq');
+      expect(res.status).toBe(308);
+      expect(location(res).pathname).toBe('/pricing');
+      expect(location(res).hash).toBe('#faq');
+    });
   });
 });
