@@ -198,7 +198,8 @@
           "keyframes_zero": "حرّكت {{clip}} بدون إطارات مفتاحية ({{count}})",
           "keyframes_two": "حرّكت {{clip}} بإطارين مفتاحيين ({{count}})",
           "keyframes_few": "حرّكت {{clip}} بـ {{count}} إطارات مفتاحية",
-          "keyframes_many": "حرّكت {{clip}} بـ {{count}} إطارًا مفتاحيًا"
+          "keyframes_many": "حرّكت {{clip}} بـ {{count}} إطارًا مفتاحيًا",
+          "rippleRange": "قُصّت {{seconds}} ث من {{from}} ث إلى {{to}} ث وأُغلقت الفجوة"
         },
         "field": {
           "opacity": "العتامة",
