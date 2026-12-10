@@ -829,7 +829,7 @@ const ImageConversionForm: React.FC<{
 
           {aiOperation && aiOperation !== 'none' && (
             <p className="text-xs text-muted-foreground">
-              {t('interface:imageForm.ai.aiActiveNote')}
+              {t(isCutout ? 'interface:imageForm.ai.aiActiveNoteCutout' : 'interface:imageForm.ai.aiActiveNote')}
             </p>
           )}
         </div>

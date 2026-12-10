@@ -197,6 +197,7 @@
         "ocrNote": "OCR redaction is best effort. Please review output before sharing."
       },
       "aiActiveNote": "Format, filters, and other standard image options are skipped when an AI operation is selected.",
+      "aiActiveNoteCutout": "Filters, tint, text overlay and the other standard image options are skipped for the background remover; only the format applies, with its quality for WebP and JPG.",
       "operationLocked": "Preset for this tool"
     },
     "textOverlay": {

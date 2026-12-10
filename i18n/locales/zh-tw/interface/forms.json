@@ -195,6 +195,7 @@
         "ocrNote": "OCR 遮蔽為盡力而為。分享前請先檢查輸出。"
       },
       "aiActiveNote": "選擇 AI 操作時，會略過格式、濾鏡及其他標準圖片選項。",
+      "aiActiveNoteCutout": "移除背景時，會略過濾鏡、色調、文字疊加及其他標準圖片選項；只有格式會生效，WebP 與 JPG 也會使用其品質。",
       "operationLocked": "此工具的預設組"
     },
     "textOverlay": {

@@ -197,6 +197,7 @@
         "ocrNote": "A censura por OCR é feita com o melhor esforço possível. Revise a saída antes de compartilhar."
       },
       "aiActiveNote": "Formato, filtros e outras opções padrão de imagem são ignorados quando uma operação de IA está selecionada.",
+      "aiActiveNoteCutout": "Filtros, tonalidade, texto sobreposto e outras opções padrão de imagem são ignorados na remoção de fundo; só o formato se aplica, com sua qualidade para WebP e JPG.",
       "operationLocked": "Predefinição desta ferramenta"
     },
     "textOverlay": {

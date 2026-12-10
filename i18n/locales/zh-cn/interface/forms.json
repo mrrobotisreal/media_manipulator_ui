@@ -195,6 +195,7 @@
         "ocrNote": "OCR涂抹仅尽力而为。分享前请检查输出。"
       },
       "aiActiveNote": "选择AI操作后，格式、滤镜和其他标准图片选项将被跳过。",
+      "aiActiveNoteCutout": "移除背景时，滤镜、色调、文字叠加和其他标准图片选项将被跳过；只有格式生效，WebP和JPG还会使用其质量。",
       "operationLocked": "此工具的预设"
     },
     "textOverlay": {

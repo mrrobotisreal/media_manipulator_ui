@@ -59,6 +59,9 @@ describe('MM218: background remover formats on its tool page', () => {
     expect(optionsOf(select)).toEqual(['png', 'webp', 'jpg']);
     expect(select.value).toBe('png');
     expect(select.disabled).toBe(false);
+    // The AI note no longer says the format is skipped (it is honoured here).
+    expect(screen.getByText(en.imageForm.ai.aiActiveNoteCutout)).toBeTruthy();
+    expect(screen.queryByText(en.imageForm.ai.aiActiveNote)).toBeNull();
   });
 
   it('shows the warning and the colour choice only for JPG', async () => {
@@ -146,6 +149,7 @@ describe('MM218: the generic image converter', () => {
     render(<ImageConversionForm onSubmit={onSubmit} isLoading={false} presets={{ defaultOutputFormat: 'jpg' }} />);
     fireEvent.change(screen.getByDisplayValue(en.imageForm.ai.operations.none), { target: { value: 'ai_upscale' } });
     await waitFor(() => expect(formatSelect().value).toBe('png'));
+    expect(screen.getByText(en.imageForm.ai.aiActiveNote)).toBeTruthy();
     const data = await submit(onSubmit);
     expect(data.format).toBe('png');
     expect(data.ai).not.toHaveProperty('backgroundFill');

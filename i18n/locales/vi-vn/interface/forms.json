@@ -195,6 +195,7 @@
         "ocrNote": "Che bằng OCR chỉ ở mức tốt nhất có thể. Vui lòng kiểm tra đầu ra trước khi chia sẻ."
       },
       "aiActiveNote": "Định dạng, bộ lọc và các tùy chọn hình ảnh tiêu chuẩn khác được bỏ qua khi chọn một thao tác AI.",
+      "aiActiveNoteCutout": "Bộ lọc, màu phủ, chữ phủ và các tùy chọn hình ảnh tiêu chuẩn khác được bỏ qua khi xóa nền; chỉ định dạng được áp dụng, kèm chất lượng cho WebP và JPG.",
       "operationLocked": "Thiết lập sẵn cho công cụ này"
     },
     "textOverlay": {

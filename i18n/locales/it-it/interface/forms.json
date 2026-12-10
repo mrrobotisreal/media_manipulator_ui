@@ -197,6 +197,7 @@
         "ocrNote": "L'oscuramento via OCR non è garantito. Controlla il risultato prima di condividerlo."
       },
       "aiActiveNote": "Formato, filtri e le altre opzioni immagine standard vengono ignorati quando è selezionata un'operazione IA.",
+      "aiActiveNoteCutout": "Filtri, tinta, testo sovrapposto e le altre opzioni immagine standard vengono ignorati nella rimozione dello sfondo; vale solo il formato, con la sua qualità per WebP e JPG.",
       "operationLocked": "Preimpostazione di questo strumento"
     },
     "textOverlay": {

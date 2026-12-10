@@ -197,6 +197,7 @@
         "ocrNote": "Le caviardage par OCR est fait au mieux. Vérifiez le résultat avant de le partager."
       },
       "aiActiveNote": "Le format, les filtres et les autres options image standard sont ignorés lorsqu'une opération IA est sélectionnée.",
+      "aiActiveNoteCutout": "Les filtres, la teinte, le texte superposé et les autres options image standard sont ignorés pour la suppression d'arrière-plan ; seul le format s'applique, avec sa qualité pour WebP et JPG.",
       "operationLocked": "Préréglé pour cet outil"
     },
     "textOverlay": {

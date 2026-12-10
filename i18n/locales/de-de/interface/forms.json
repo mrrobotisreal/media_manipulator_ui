@@ -197,6 +197,7 @@
         "ocrNote": "Die OCR-Schwärzung erfolgt nach bestem Ermessen. Bitte prüfen Sie das Ergebnis, bevor Sie es weitergeben."
       },
       "aiActiveNote": "Format, Filter und andere Standard-Bildoptionen werden übersprungen, wenn eine KI-Operation ausgewählt ist.",
+      "aiActiveNoteCutout": "Filter, Tönung, Textüberlagerung und andere Standard-Bildoptionen werden beim Entfernen des Hintergrunds übersprungen; nur das Format gilt, bei WebP und JPG mit seiner Qualität.",
       "operationLocked": "Voreinstellung für dieses Tool"
     },
     "textOverlay": {

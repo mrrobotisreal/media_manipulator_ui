@@ -197,6 +197,7 @@
         "ocrNote": "La ocultación por OCR es un proceso de mejor esfuerzo. Revisa el resultado antes de compartirlo."
       },
       "aiActiveNote": "El formato, los filtros y otras opciones de imagen estándar se omiten cuando se selecciona una operación de IA.",
+      "aiActiveNoteCutout": "Los filtros, el tinte, el texto superpuesto y otras opciones de imagen estándar se omiten al quitar el fondo; solo se aplica el formato, con su calidad en WebP y JPG.",
       "operationLocked": "Preestablecido para esta herramienta"
     },
     "textOverlay": {
