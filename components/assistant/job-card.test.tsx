@@ -91,7 +91,7 @@ describe('JobCard (MM116b)', () => {
     expect(rows.textContent).toContain('Smallest');
     expect(rows.textContent).toContain('Resolution');
     expect(rows.textContent).toContain('720');
-    expect(screen.getByTestId('medi-job-costs').textContent).toContain('Uses 1 of your daily everyday operations.');
+    expect(screen.getByTestId('medi-job-costs').textContent).toContain('Uses 1 of your daily everyday jobs.');
     expect(screen.getByTestId('medi-job-costs').textContent).toContain('7 of 10 left today.');
     expect(screen.getByTestId('medi-job-queue').textContent).toBe('No wait: it starts right away.');
     expect(screen.getByTestId('medi-job-file').textContent).toContain('trip.mov');
@@ -227,7 +227,7 @@ describe('JobCard (MM116b)', () => {
   it('an AI job shows the AI allowance; an exhausted allowance does not offer Start', async () => {
     card(params({ tool: 'transcribe-audio', toolName: 'Transcribe Audio', family: 'transcribe', options: { format: 'srt' }, quota: { metric: 'ai_ops', limit: 3, remaining: 0 }, queueEstimate: { gpu: true, bucket: 'long', waiting: 5 } }), new File([new Uint8Array(4)], 't.mp3', { type: 'audio/mpeg' }));
     await screen.findByTestId('medi-job-open', {}, { timeout: 8000 });
-    expect(screen.getByTestId('medi-job-costs').textContent).toContain('Uses 1 of your daily AI operations.');
+    expect(screen.getByTestId('medi-job-costs').textContent).toContain('Uses 1 of your daily AI jobs.');
     expect(screen.getByTestId('medi-job-costs').textContent).toContain('0 of 3 left today.');
     expect(screen.getByTestId('medi-job-queue').textContent).toContain('A longer wait');
     expect(screen.queryByTestId('medi-job-start')).toBeNull();

@@ -2146,7 +2146,7 @@
       "anonymous": "Open a tool and go. Nothing to sign up for, nothing stored beyond the day.",
       "free": "Six times the daily volume, saved history, and Darkroom projects that survive a refresh.",
       "premium": "4K output, long files, priority on the GPU queue, and no ads.",
-      "pro": "Everything in Premium, much higher daily limits for operations, AI jobs and exports, and the largest Motion allowance."
+      "pro": "Everything in Premium, much higher daily limits for everyday jobs, AI jobs and exports, and the largest Motion allowance."
     },
     "rows": {
       "opsPerDay": "Everyday jobs per day",
@@ -2225,8 +2225,8 @@
     "resets": "Resets {{when}}",
     "usedOf": "{{used}} of {{limit}}",
     "metric": {
-      "ops": "Conversions",
-      "ai_ops": "AI operations",
+      "ops": "Everyday jobs",
+      "ai_ops": "AI jobs",
       "export": "Exports"
     },
     "emptyHistory": "Nothing here yet. Your conversions appear in this list once you run a tool.",
