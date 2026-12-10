@@ -2210,7 +2210,7 @@
     "pendingFrom": "Premium dal {{date}}",
     "proBadge": "Il migliore per Motion",
     "recommended": "Consigliato",
-    "motionNote": "Motion, l'editor di animazioni SVG, è in fase di rilascio. Le sue quote sono elencate così puoi vedere cosa include ogni piano."
+    "motionNote": "Motion, l'editor di animazioni SVG, è in beta e aperto a tutti. Le esportazioni Motion giornaliere di ogni piano sono nella tabella qui sopra."
   },
   "account": {
     "title": "Il tuo account",
@@ -3024,6 +3024,7 @@
     "unmodified": "Usata senza modifiche. Il suo codice sorgente è disponibile al link qui sopra."
   },
   "motionPage": {
+    "beta": "Beta",
     "guide": {
       "summaryTitle": "Come funziona {{brand}}",
       "whatItIsTitle": "Cos'è",
