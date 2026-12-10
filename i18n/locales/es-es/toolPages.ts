@@ -78,7 +78,7 @@ const esToolPages = {
       workedExamples: [
         {
           title: 'Un dibujo progresivo de logotipo de 2 segundos como SVG animado',
-          body: 'Un logotipo tipográfico de unos pocos trazados con el animador de dibujo progresivo durante 2.000 ms, exportado como SVG animado. El dibujo progresivo es una animación de stroke-dasharray y stroke-dashoffset, que CSS puede expresar en todos los navegadores principales, así que el exportador escribe un bloque <style> de @keyframes y ningún script. El archivo es tu SVG más unos pocos cientos de bytes de CSS, se reproduce en cuanto está en la página y cuenta como una exportación svg_animated: sin cuenta, es una de 2 al día y está dentro del límite de 10 segundos de duración para visitantes; con una cuenta gratuita, una de 5. La exportación es una transformación de texto en tu navegador y termina al instante.',
+          body: 'Un logotipo tipográfico de unos pocos trazados con el animador de dibujo progresivo durante 2.000 ms, exportado como SVG animado. El dibujo progresivo es una animación de stroke-dasharray y stroke-dashoffset, que CSS puede expresar en todos los navegadores principales, así que el exportador escribe un bloque <style> de @keyframes y ningún script. El archivo es tu SVG más unos pocos cientos de bytes de CSS, se reproduce en cuanto está en la página y cuenta como una exportación svg_animated del cupo diario de tu plan (la tabla de planes de esta página muestra el cupo de cada plan y la animación más larga que puede exportar). La exportación es una transformación de texto en tu navegador y termina al instante.',
         },
         {
           title: 'Un bucle de morfosis de 400 x 400 como GIF',
@@ -95,7 +95,7 @@ const esToolPages = {
       faq: [
         {
           question: '¿Motion es gratis?',
-          answer: 'Sí. Abrir Motion, dibujar, animar, guardar en este navegador y exportar un SVG estático es gratis, ilimitado y no requiere cuenta. Las exportaciones animadas cuentan para un cupo diario que depende de tu plan: por defecto, 2 al día sin cuenta (solo SVG animado), 5 con una cuenta gratuita, 30 con Premium y 150 con Pro. La tabla de planes de esta página muestra el cupo y los formatos vigentes de cada plan.',
+          answer: 'Sí. Abrir Motion, dibujar, animar, guardar en este navegador y exportar un SVG estático es gratis, ilimitado y no requiere cuenta. Motion está en beta y abierto a todo el mundo. Las exportaciones animadas cuentan para un cupo diario que depende de tu plan; la tabla de planes de esta página muestra las exportaciones diarias y los formatos de cada plan, obtenidos directamente de nuestros servidores.',
         },
         {
           question: '¿Qué formatos puedo exportar?',
@@ -103,7 +103,7 @@ const esToolPages = {
         },
         {
           question: '¿Cuáles son los límites?',
-          answer: 'Las exportaciones animadas se cuentan por día y se restablecen a medianoche UTC; una exportación rechazada no se cuenta, pero una que cancelas después de haberse contabilizado sí. Los visitantes sin cuenta solo guardan proyectos en su navegador y pueden exportar animaciones de hasta 10 segundos; una cuenta gratuita guarda 3 proyectos en la cuenta, Premium 25 y Pro sin límite. Las importaciones de SVG y Lottie tienen un límite de 4 MB cada una, y la exportación a GIF, de 50 fps y 2 GB de salida. Todas las cifras actuales están en la tabla de planes de esta página y en la página de precios.',
+          answer: 'Las exportaciones animadas se cuentan por día y se restablecen a medianoche UTC; una exportación rechazada no se cuenta, pero una que cancelas después de haberse contabilizado sí. Los visitantes sin cuenta solo guardan proyectos en su navegador. Tu plan determina cuántas exportaciones animadas tienes al día, cuántos proyectos puedes guardar en tu cuenta y la duración máxima de la animación que puedes exportar: la tabla de planes de esta página muestra todo ello, obtenido directamente de nuestros servidores, y también la página de precios. Las importaciones de SVG y Lottie tienen un límite de 4 MB cada una, y la exportación a GIF, de 50 fps y 2 GB de salida.',
         },
         {
           question: '¿Puedo animar un SVG que ya tengo?',
