@@ -64,6 +64,7 @@ export default function Providers({
   children,
   locale = defaultLanguage,
   resources: localeResources,
+  languageLinks,
 }: {
   children: React.ReactNode;
   /** Locale code resolved from the `[lang]` URL segment by the root layout. */
@@ -73,6 +74,12 @@ export default function Providers({
    * (`i18n/localeResources.ts`). Undefined for English, which is bundled.
    */
   resources?: ClientBundle;
+  /**
+   * MM174: the server-rendered list of plain links to each indexable locale
+   * (`components/language-links.tsx`), shown in the footer. Passed from the
+   * localized root layout so its markup never enters the client bundle.
+   */
+  languageLinks?: React.ReactNode;
 }) {
   const [queryClient] = useState(getQueryClient);
   // The i18next instance must speak the same language as the server HTML it
@@ -167,7 +174,7 @@ export default function Providers({
                 moves focus here (the next Tab continues inside the content), and
                 no outline because it is a landmark, not a control. */}
             <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 outline-none">{children}</main>
-            <Footer />
+            <Footer languageLinks={languageLinks} />
             {toaster}
             <MediGuide />
             {TranslatorWorkbench ? <TranslatorWorkbench /> : null}

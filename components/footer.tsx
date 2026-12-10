@@ -44,7 +44,16 @@ const LEGAL_LINK_KEYS: { key: string; href: string; labelKey?: string }[] = [
   { key: 'deleteAccount', href: '/delete-account', labelKey: 'interface:footer.deleteAccount' },
 ];
 
-const Footer: React.FC = () => {
+type FooterProps = {
+  /**
+   * MM174: server-rendered links to each indexable locale's home page
+   * (`components/language-links.tsx`), passed down from the localized root
+   * layout through `Providers`. Rendered under the contact line.
+   */
+  languageLinks?: React.ReactNode;
+};
+
+const Footer: React.FC<FooterProps> = ({ languageLinks }) => {
   const { t } = useLocalization(['interface', 'accessibility']);
   const localized = useLocalizedHref();
 
@@ -102,6 +111,7 @@ const Footer: React.FC = () => {
                 support@media-manipulator.com
               </a>
             </p>
+            {languageLinks}
           </div>
 
           <div>
