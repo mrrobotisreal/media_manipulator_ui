@@ -1026,11 +1026,13 @@ function photoDocs(): Array<[string, string]> {
       `Panels: ${PHOTO_PANEL_IDS.map((p) => `${p} (${panelName(p)})`).join(', ')}, plus Layers and History.`,
       `Blend modes for a layer: ${BLEND_MODES.join(', ')}. Layers can be reordered, hidden, duplicated, renamed and faded with opacity.`,
       'Every change is one undo step (Mod+Z / Shift+Mod+Z). Hold \\ to see the original. Exports are rendered from the original at full resolution on the server (JPG, PNG, WebP, AVIF, TIFF) and count as one everyday job; the preview is drawn in the browser with WebGL2.',
+      // MM220: the open screen's Photoshop line, word for word, plus who can use it.
+      `Opening Photoshop files: ${str(photo, 'open.psdNote')} Signed-in users only (the server reads the picture Photoshop stored in the file; guests are asked to sign in, as for HEIC). A file saved without "Maximize Compatibility" is refused with: ${str(photo, 'open.psdNoComposite')} For layers kept apart, send the user to Photoshop; ${PHOTO_BRAND} has no PSD export.`,
       `Tool pages that open the editor on a panel: ${Object.entries(PHOTO_PAGE_WIRING).map(([slug, w]) => `${slug} → ${w.panel}${w.preset ? ` + ${w.preset}` : ''}`).join('; ')}.`,
       '### Shortcuts',
       // The copilot shortcut's label names Medi, not the editor (MM108).
       ...PHOTO_SHORTCUTS.map((s) => `- ${s.keys.join(' or ')}: ${(s.id === 'medi' ? str(photo, `shortcuts.action.${s.id}`).replace(PHOTO_BRAND, MEDI_BRAND) : str(photo, `shortcuts.action.${s.id}`)) || s.id}`),
-    ], ['panels', 'layers', 'layer stack', 'undo', 'redo', 'history', 'export', 'save', 'jpg', 'png', 'webp', 'avif', 'tiff', 'full resolution', 'before after', 'compare', 'shortcuts', 'batch']),
+    ], ['panels', 'layers', 'layer stack', 'undo', 'redo', 'history', 'export', 'save', 'jpg', 'png', 'webp', 'avif', 'tiff', 'full resolution', 'before after', 'compare', 'shortcuts', 'batch', 'psd', 'psb', 'photoshop', 'maximize compatibility', 'flattened']),
   );
   return docs;
 }

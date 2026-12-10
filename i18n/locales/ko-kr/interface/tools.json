@@ -819,6 +819,21 @@
       "punchy-social": "SNS용 선명함",
       "moody": "무디",
       "golden-hour": "골든 아워"
+    },
+    "connector": {
+      "button": "AI 앱",
+      "title": "연결된 AI 앱",
+      "body": "연결한 AI 앱은 이 프로젝트를 읽고 요청한 편집을 할 수 있어요. 편집할 때마다 실행 취소할 수 있는 한 단계가 돼요.",
+      "linked": "연동됨. 연결된 AI 앱이 이 탭에서 작업해요.",
+      "linking": "이 탭을 연동하는 중…",
+      "retrying": "연결이 끊겼어요. {{seconds}}초 후 다시 시도해요.",
+      "replaced": "다른 탭이 이 프로젝트를 가져갔어요. 이제 AI 앱은 그 탭에서 작업해요.",
+      "off": "커넥터가 꺼져 있어요.",
+      "linkThisTab": "대신 이 탭 연동",
+      "manage": "연결된 앱 관리",
+      "statusLinked": "연동됨",
+      "statusNotLinked": "연동 안 됨",
+      "historyLabel": "AI 앱: {{step}}"
     }
   },
   "toolPage": {

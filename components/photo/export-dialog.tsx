@@ -323,6 +323,7 @@ export function ExportDialog(props: ExportDialogProps) {
               photoBatch={capabilities?.photoBatch ?? 0}
               signedIn={signedIn}
               renderReady={renderReady}
+              psd={capabilities?.psd === true}
               onGated={onBatchWall}
               onFinished={onBatchFinished}
               onStart={() => setPhotoBatchContext({ format, megapixels: effectiveMp, doc })}

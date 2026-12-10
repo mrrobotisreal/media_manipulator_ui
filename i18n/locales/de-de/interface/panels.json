@@ -1466,6 +1466,8 @@
       "recent": "Ihre Projekte",
       "signInFormat": "Melden Sie sich an, um dieses Format zu bearbeiten.",
       "decodeFailed": "Dieses Foto konnte nicht geöffnet werden.",
+      "psdNote": "Photoshop-Dateien (PSD, PSB) werden als ein zusammengefügtes Bild geöffnet. Ebenen, Text und Effekte werden so zusammengeführt, wie Photoshop sie zuletzt gespeichert hat.",
+      "psdNoComposite": "Diese Photoshop-Datei wurde ohne zusammengefügte Vorschau gespeichert. Öffnen Sie sie in Photoshop, aktivieren Sie „Kompatibilität maximieren“, speichern Sie und versuchen Sie es erneut.",
       "fromFailed": "Das Ergebnis konnte nicht geladen werden.",
       "replace": {
         "title": "In diesem Browser gespeichertes Foto ersetzen?",

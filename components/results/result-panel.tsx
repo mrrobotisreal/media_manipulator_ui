@@ -665,7 +665,7 @@ function ResultPanelBody({
             data-track="tool.share"
             data-track-via="share_link_copied"
             disabled={shareAction.busy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2 disabled:opacity-60"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2 disabled:opacity-60"
           >
             {shareAction.busy ? (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />
@@ -680,7 +680,7 @@ function ResultPanelBody({
             type="button"
             onClick={onRunAnother}
             data-track="tool.result:run-another"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-edge px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-2"
           >
             <RotateCcw aria-hidden="true" className="size-4" />
             {t('resultPanel.runAnother')}

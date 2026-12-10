@@ -1466,6 +1466,8 @@
       "recent": "I tuoi progetti",
       "signInFormat": "Accedi per modificare questo formato.",
       "decodeFailed": "Impossibile aprire questa foto.",
+      "psdNote": "I file di Photoshop (PSD, PSB) si aprono come un'unica immagine unita. Livelli, testo ed effetti vengono uniti come Photoshop li ha salvati l'ultima volta.",
+      "psdNoComposite": "Questo file di Photoshop è stato salvato senza un'anteprima unita. Aprilo in Photoshop, attiva «Massimizza compatibilità», salvalo e riprova.",
       "fromFailed": "Impossibile caricare il risultato.",
       "replace": {
         "title": "Sostituire la foto salvata in questo browser?",

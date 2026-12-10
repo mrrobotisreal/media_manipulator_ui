@@ -1454,6 +1454,8 @@
       "recent": "你的项目",
       "signInFormat": "登录后才能编辑此格式。",
       "decodeFailed": "无法打开此照片。",
+      "psdNote": "Photoshop文件（PSD、PSB）会作为一张拼合图像打开。图层、文字和效果会按Photoshop最后一次保存时的样子合并。",
+      "psdNoComposite": "此Photoshop文件保存时没有拼合预览。请在Photoshop中打开它，开启“最大兼容”，保存后再试一次。",
       "fromFailed": "无法加载结果。",
       "replace": {
         "title": "替换保存在此浏览器中的照片？",

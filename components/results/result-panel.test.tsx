@@ -144,6 +144,13 @@ describe('ResultPanel', () => {
     expect(screen.queryByRole('radiogroup', { name: 'Compare' })).toBeNull();
   });
 
+  it('MM179: every action in the row is a 44px touch target (min-h-11)', () => {
+    render(<ResultPanel descriptor={descriptorFor('unknown', 'out.xyz')} onRunAnother={vi.fn()} />);
+    for (const name of [/Download/, /Run another/]) {
+      expect(screen.getByRole('button', { name }).className.split(/\s+/)).toContain('min-h-11');
+    }
+  });
+
   it('shows Run another only when asked', () => {
     const onRunAnother = vi.fn();
     render(<ResultPanel descriptor={descriptorFor('unknown', 'out.xyz')} onRunAnother={onRunAnother} />);

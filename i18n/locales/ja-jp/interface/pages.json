@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "接続済みアプリ",
+      "intro": "Darkroomのプロジェクトでの作業を許可したAIアプリです。接続を解除すると、そのアプリのアクセスはすぐに終了します。",
+      "loading": "接続済みアプリを読み込んでいます…",
+      "loadFailed": "接続済みアプリを読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
+      "empty": "接続済みのアプリはありません。",
+      "connected": "{{date}}に接続",
+      "lastUsed": "最終使用：{{date}}",
+      "neverUsed": "まだ使用されていません",
+      "returnsTo": "戻り先：{{host}}",
+      "permissionsLabel": "できること",
+      "permissions": {
+        "darkroom:read": "Darkroomのプロジェクトを見る",
+        "darkroom:edit": "開いているプロジェクトを編集する",
+        "tools:run": "ツールを実行する"
+      },
+      "disconnect": "接続を解除",
+      "disconnectTitle": "{{app}}の接続を解除しますか？",
+      "disconnectBody": "{{app}}はすぐにアカウントへアクセスできなくなります。再び使うには、アプリからもう一度接続してください。",
+      "disconnectConfirm": "接続を解除",
+      "cancel": "キャンセル",
+      "disconnected": "{{app}}の接続を解除しました。",
+      "disconnectFailed": "{{app}}の接続を解除できませんでした。もう一度お試しください。"
     }
   },
   "homeContent": {
@@ -2712,7 +2736,8 @@
     "moreTools": "{{category}}：ほか {{count}} 件",
     "alsoLine": "別名：{{names}}",
     "photoEditor": "フォトエディター",
-    "apertureTutorial": "{{brand}}のチュートリアル"
+    "apertureTutorial": "{{brand}}のチュートリアル",
+    "mediTutorial": "{{brand}}のチュートリアル"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "パンくずリスト",
@@ -3486,5 +3511,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "AIアプリを接続",
+    "eyebrow": "AIアプリを接続",
+    "title": "{{app}}にアカウントの使用を許可しますか？",
+    "intro": "{{app}}がDarkroomのプロジェクトでの作業を求めています。動作するのはあなたが依頼したときだけで、下記の権限の範囲に限られます。",
+    "loading": "リクエストを確認しています…",
+    "signedOutTitle": "続けるにはサインインしてください",
+    "signedOutBody": "AIアプリがMedia Manipulatorアカウントへの接続を求めています。サインインすると、求められている内容を確認して判断できます。",
+    "signIn": "サインイン",
+    "permissionsTitle": "{{app}}にできること",
+    "permissions": {
+      "darkroom:read": "Darkroomのプロジェクトを見る：名前、クリップ、トラック、タイトル、字幕。",
+      "darkroom:edit": "Darkroomで開いているプロジェクトを編集する。変更は1つずつ元に戻せるステップになります。",
+      "tools:run": "プランの1日の利用枠にカウントされるツールを実行する。"
+    },
+    "cannotTitle": "決してできないこと",
+    "cannot": "プロジェクトの削除、書き出しの開始、アカウントや請求情報の変更。",
+    "appLabel": "アプリ",
+    "returnLabel": "戻り先",
+    "unknownApp": "このアプリはClaudeでもChatGPTでもありません。作成者がわかる場合にのみ許可してください。",
+    "loopbackWarning": "このアプリはお使いのコンピューター上で動作しています（{{host}}）。たった今ご自身で接続を始めた場合にのみ許可してください。",
+    "dataNote": "{{app}}にプロジェクトの作業を依頼すると、そのプロジェクトの詳細と、実行したツールの結果がそのアプリに渡ります。その後はそのアプリの利用規約とプライバシーポリシーが適用されます。",
+    "privacyLink": "データの取り扱いについて",
+    "disconnectNote": "アカウントの「プライバシーとデータ」から、いつでも接続を解除できます。",
+    "allow": "許可",
+    "deny": "拒否",
+    "allowing": "接続しています…",
+    "denying": "キャンセルしています…",
+    "redirecting": "{{app}}に戻っています…",
+    "goneTitle": "このリクエストは終了しました",
+    "goneBody": "すでに回答済みか、30分が経過して期限切れになりました。AIアプリからもう一度接続を始めてください。",
+    "offTitle": "AIアプリの接続はまだ利用できません",
+    "offBody": "このアカウントではまだAIアプリを接続できません。",
+    "missingTitle": "表示するリクエストがありません",
+    "missingBody": "このページは、AIアプリがアカウントへの接続を求めたときに開きます。AIアプリから接続を始めてください。",
+    "failed": "問題が発生しました。もう一度お試しください。",
+    "retry": "再試行"
   }
 }

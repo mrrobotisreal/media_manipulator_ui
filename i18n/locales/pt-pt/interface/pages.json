@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Apps ligadas",
+      "intro": "Apps de IA a que permitiu trabalhar com os seus projetos do Darkroom. Desligar uma termina o acesso dela de imediato.",
+      "loading": "A carregar as suas apps ligadas…",
+      "loadFailed": "Não foi possível carregar as suas apps ligadas. Recarregue a página para tentar novamente.",
+      "empty": "Nenhuma app ligada.",
+      "connected": "Ligada a {{date}}",
+      "lastUsed": "Última utilização a {{date}}",
+      "neverUsed": "Ainda não utilizada",
+      "returnsTo": "Regressa a {{host}}",
+      "permissionsLabel": "Pode",
+      "permissions": {
+        "darkroom:read": "Ver os seus projetos do Darkroom",
+        "darkroom:edit": "Editar o projeto aberto",
+        "tools:run": "Executar ferramentas"
+      },
+      "disconnect": "Desligar",
+      "disconnectTitle": "Desligar {{app}}?",
+      "disconnectBody": "{{app}} perde o acesso à sua conta de imediato. Para voltar a utilizá-la, ligue-a novamente a partir da app.",
+      "disconnectConfirm": "Desligar",
+      "cancel": "Cancelar",
+      "disconnected": "{{app}} foi desligada.",
+      "disconnectFailed": "Não foi possível desligar {{app}}. Tente novamente."
     }
   },
   "homeContent": {
@@ -2712,7 +2736,8 @@
     "moreTools": "{{category}}: mais {{count}}",
     "alsoLine": "Também: {{names}}.",
     "photoEditor": "Editor de fotografias",
-    "apertureTutorial": "Tutorial do {{brand}}"
+    "apertureTutorial": "Tutorial do {{brand}}",
+    "mediTutorial": "Tutorial do {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Navegação estrutural",
@@ -3486,5 +3511,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Ligar uma app de IA",
+    "eyebrow": "Ligar uma app de IA",
+    "title": "Permitir que {{app}} utilize a sua conta?",
+    "intro": "{{app}} está a pedir para trabalhar com os seus projetos do Darkroom. Só atua quando lhe pede, com as permissões abaixo.",
+    "loading": "A verificar o pedido…",
+    "signedOutTitle": "Inicie sessão para continuar",
+    "signedOutBody": "Uma app de IA está a pedir para se ligar à sua conta do Media Manipulator. Inicie sessão para ver o que pede e decidir.",
+    "signIn": "Iniciar sessão",
+    "permissionsTitle": "{{app}} poderá",
+    "permissions": {
+      "darkroom:read": "Ver os seus projetos do Darkroom: nomes, clipes, faixas, títulos e legendas.",
+      "darkroom:edit": "Editar o projeto que tem aberto no Darkroom. Cada alteração é um passo que pode anular.",
+      "tools:run": "Executar ferramentas que contam para o limite diário do seu plano."
+    },
+    "cannotTitle": "Nunca poderá",
+    "cannot": "Eliminar um projeto, iniciar uma exportação ou alterar a sua conta ou faturação.",
+    "appLabel": "Aplicação",
+    "returnLabel": "Leva-o de volta para",
+    "unknownApp": "Esta app não é o Claude nem o ChatGPT. Só a permita se souber quem a criou.",
+    "loopbackWarning": "Esta app é executada no seu próprio computador ({{host}}). Só a permita se tiver sido o utilizador a iniciar a ligação agora mesmo.",
+    "dataNote": "Quando pede a {{app}} para trabalhar num projeto, recebe os detalhes desse projeto e os resultados das ferramentas que executa. A partir daí, aplicam-se os termos e a política de privacidade dessa app.",
+    "privacyLink": "Como tratamos isto",
+    "disconnectNote": "Pode desligá-la a qualquer momento em Conta, no separador Privacidade e dados.",
+    "allow": "Permitir",
+    "deny": "Recusar",
+    "allowing": "A ligar…",
+    "denying": "A cancelar…",
+    "redirecting": "A levá-lo de volta para {{app}}…",
+    "goneTitle": "Este pedido terminou",
+    "goneBody": "Já foi respondido ou expirou ao fim de 30 minutos. Inicie novamente a ligação a partir da app de IA.",
+    "offTitle": "Ainda não é possível ligar apps de IA",
+    "offBody": "Esta conta ainda não pode ligar apps de IA.",
+    "missingTitle": "Nenhum pedido para mostrar",
+    "missingBody": "Esta página abre quando uma app de IA pede para se ligar à sua conta. Inicie a ligação a partir da app de IA.",
+    "failed": "Ocorreu um erro. Tente novamente.",
+    "retry": "Tentar novamente"
   }
 }

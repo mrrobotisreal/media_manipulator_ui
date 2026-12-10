@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Apps conectadas",
+      "intro": "Apps de IA a las que les permitiste trabajar con tus proyectos de Darkroom. Al desconectar una, pierde el acceso al instante.",
+      "loading": "Cargando tus apps conectadas…",
+      "loadFailed": "No se pudieron cargar tus apps conectadas. Vuelve a cargar la página.",
+      "empty": "No hay apps conectadas.",
+      "connected": "Conectada el {{date}}",
+      "lastUsed": "Último uso: {{date}}",
+      "neverUsed": "Aún sin usar",
+      "returnsTo": "Devuelve a {{host}}",
+      "permissionsLabel": "Puede",
+      "permissions": {
+        "darkroom:read": "Ver tus proyectos de Darkroom",
+        "darkroom:edit": "Editar el proyecto abierto",
+        "tools:run": "Ejecutar herramientas"
+      },
+      "disconnect": "Desconectar",
+      "disconnectTitle": "¿Desconectar {{app}}?",
+      "disconnectBody": "{{app}} pierde el acceso a tu cuenta al instante. Para volver a usarla, conéctala de nuevo desde la app.",
+      "disconnectConfirm": "Desconectar",
+      "cancel": "Cancelar",
+      "disconnected": "Se desconectó {{app}}.",
+      "disconnectFailed": "No se pudo desconectar {{app}}. Inténtalo de nuevo."
     }
   },
   "homeContent": {
@@ -2712,7 +2736,8 @@
     "moreTools": "{{category}}: {{count}} más",
     "alsoLine": "También: {{names}}.",
     "photoEditor": "Editor de fotos",
-    "apertureTutorial": "Tutorial de {{brand}}"
+    "apertureTutorial": "Tutorial de {{brand}}",
+    "mediTutorial": "Tutorial de {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Ruta de navegación",
@@ -3486,5 +3511,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Conectar una app de IA",
+    "eyebrow": "Conectar una app de IA",
+    "title": "¿Permitir que {{app}} use tu cuenta?",
+    "intro": "{{app}} pide permiso para trabajar con tus proyectos de Darkroom. Solo actúa cuando se lo pides y con los permisos que ves abajo.",
+    "loading": "Comprobando la solicitud…",
+    "signedOutTitle": "Inicia sesión para continuar",
+    "signedOutBody": "Una app de IA quiere conectarse a tu cuenta de Media Manipulator. Inicia sesión para ver qué pide y decidir.",
+    "signIn": "Iniciar sesión",
+    "permissionsTitle": "{{app}} podrá",
+    "permissions": {
+      "darkroom:read": "Ver tus proyectos de Darkroom: nombres, clips, pistas, títulos y subtítulos.",
+      "darkroom:edit": "Editar el proyecto que tienes abierto en Darkroom. Cada cambio es un paso que puedes deshacer.",
+      "tools:run": "Ejecutar herramientas que cuentan para el límite diario de tu plan."
+    },
+    "cannotTitle": "Nunca podrá",
+    "cannot": "Eliminar un proyecto, iniciar una exportación ni cambiar tu cuenta o tu facturación.",
+    "appLabel": "Aplicación",
+    "returnLabel": "Te devuelve a",
+    "unknownApp": "Esta app no es Claude ni ChatGPT. Permítela solo si sabes quién la creó.",
+    "loopbackWarning": "Esta app se ejecuta en tu propia computadora ({{host}}). Permítela solo si acabas de iniciar tú la conexión.",
+    "dataNote": "Cuando pides a {{app}} que trabaje en un proyecto, recibe los detalles de ese proyecto y los resultados de las herramientas que ejecuta. A partir de ahí se aplican sus propias condiciones y su política de privacidad.",
+    "privacyLink": "Cómo lo tratamos",
+    "disconnectNote": "Puedes desconectarla cuando quieras en Cuenta, en Privacidad y datos.",
+    "allow": "Permitir",
+    "deny": "Denegar",
+    "allowing": "Conectando…",
+    "denying": "Cancelando…",
+    "redirecting": "Volviendo a {{app}}…",
+    "goneTitle": "Esta solicitud terminó",
+    "goneBody": "Ya se respondió o caducó a los 30 minutos. Vuelve a iniciar la conexión desde la app de IA.",
+    "offTitle": "Aún no se pueden conectar apps de IA",
+    "offBody": "Esta cuenta todavía no puede conectar apps de IA.",
+    "missingTitle": "No hay ninguna solicitud",
+    "missingBody": "Esta página se abre cuando una app de IA pide conectarse a tu cuenta. Inicia la conexión desde la app de IA.",
+    "failed": "Algo salió mal. Inténtalo de nuevo.",
+    "retry": "Reintentar"
   }
 }

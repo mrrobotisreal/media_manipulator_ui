@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "已连接的应用",
+      "intro": "你允许处理 Darkroom 项目的 AI 应用。断开连接后，该应用的访问会立即终止。",
+      "loading": "正在加载已连接的应用…",
+      "loadFailed": "无法加载已连接的应用。请刷新页面重试。",
+      "empty": "没有已连接的应用。",
+      "connected": "连接于 {{date}}",
+      "lastUsed": "上次使用：{{date}}",
+      "neverUsed": "尚未使用",
+      "returnsTo": "返回至 {{host}}",
+      "permissionsLabel": "可以",
+      "permissions": {
+        "darkroom:read": "查看你的 Darkroom 项目",
+        "darkroom:edit": "编辑打开的项目",
+        "tools:run": "运行工具"
+      },
+      "disconnect": "断开连接",
+      "disconnectTitle": "断开 {{app}} 的连接？",
+      "disconnectBody": "{{app}} 将立即失去对你账号的访问权限。如需再次使用，请从该应用重新连接。",
+      "disconnectConfirm": "断开连接",
+      "cancel": "取消",
+      "disconnected": "已断开 {{app}} 的连接。",
+      "disconnectFailed": "无法断开 {{app}} 的连接。请重试。"
     }
   },
   "homeContent": {
@@ -2712,7 +2736,8 @@
     "moreTools": "{{category}}：另外 {{count}} 个",
     "alsoLine": "别名：{{names}}。",
     "photoEditor": "照片编辑器",
-    "apertureTutorial": "{{brand}}教程"
+    "apertureTutorial": "{{brand}}教程",
+    "mediTutorial": "{{brand}}教程"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "面包屑导航",
@@ -3486,5 +3511,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "连接 AI 应用",
+    "eyebrow": "连接 AI 应用",
+    "title": "允许 {{app}} 使用你的账号吗？",
+    "intro": "{{app}} 请求处理你的 Darkroom 项目。它只会在你要求时操作，且仅限下列权限。",
+    "loading": "正在检查请求…",
+    "signedOutTitle": "登录后继续",
+    "signedOutBody": "有一个 AI 应用请求连接你的 Media Manipulator 账号。登录后可查看它请求的内容并做出决定。",
+    "signIn": "登录",
+    "permissionsTitle": "{{app}} 将能够",
+    "permissions": {
+      "darkroom:read": "查看你的 Darkroom 项目：名称、片段、轨道、标题和字幕。",
+      "darkroom:edit": "编辑你在 Darkroom 中打开的项目。每次更改都是一个可以撤销的步骤。",
+      "tools:run": "运行计入你套餐每日额度的工具。"
+    },
+    "cannotTitle": "它永远无法",
+    "cannot": "删除项目、开始导出，或更改你的账号或账单。",
+    "appLabel": "应用",
+    "returnLabel": "返回至",
+    "unknownApp": "此应用不是 Claude 或 ChatGPT。只有在你知道开发者是谁时才允许。",
+    "loopbackWarning": "此应用在你自己的电脑上运行（{{host}}）。只有在你刚刚亲自发起连接时才允许。",
+    "dataNote": "当你让 {{app}} 处理某个项目时，它会收到该项目的详细信息以及它运行的工具结果。此后适用该应用自己的条款和隐私政策。",
+    "privacyLink": "我们如何处理这些信息",
+    "disconnectNote": "你可以随时在“账号”的“隐私与数据”中断开连接。",
+    "allow": "允许",
+    "deny": "拒绝",
+    "allowing": "正在连接…",
+    "denying": "正在取消…",
+    "redirecting": "正在返回 {{app}}…",
+    "goneTitle": "此请求已结束",
+    "goneBody": "它已被回应，或已在 30 分钟后过期。请从 AI 应用重新发起连接。",
+    "offTitle": "暂时无法连接 AI 应用",
+    "offBody": "此账号暂时无法连接 AI 应用。",
+    "missingTitle": "没有可显示的请求",
+    "missingBody": "当有 AI 应用请求连接你的账号时，会打开此页面。请从 AI 应用发起连接。",
+    "failed": "出了点问题。请重试。",
+    "retry": "重试"
   }
 }

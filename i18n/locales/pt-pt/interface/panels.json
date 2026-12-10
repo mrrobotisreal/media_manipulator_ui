@@ -1466,6 +1466,8 @@
       "recent": "Os seus projetos",
       "signInFormat": "Inicie sessão para editar este formato.",
       "decodeFailed": "Não foi possível abrir esta fotografia.",
+      "psdNote": "Os ficheiros do Photoshop (PSD, PSB) abrem como uma única imagem achatada. As camadas, o texto e os efeitos são unidos tal como o Photoshop os guardou da última vez.",
+      "psdNoComposite": "Este ficheiro do Photoshop foi guardado sem uma pré-visualização achatada. Abra-o no Photoshop, ative «Maximizar compatibilidade», guarde e tente novamente.",
       "fromFailed": "Não foi possível carregar o resultado.",
       "replace": {
         "title": "Substituir a fotografia guardada neste navegador?",

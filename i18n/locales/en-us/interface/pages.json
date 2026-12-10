@@ -2618,6 +2618,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Connected apps",
+      "intro": "AI apps you allowed to work with your Darkroom projects. Disconnecting one ends its access at once.",
+      "loading": "Loading your connected apps…",
+      "loadFailed": "Could not load your connected apps. Reload to try again.",
+      "empty": "No apps are connected.",
+      "connected": "Connected {{date}}",
+      "lastUsed": "Last used {{date}}",
+      "neverUsed": "Not used yet",
+      "returnsTo": "Returns to {{host}}",
+      "permissionsLabel": "Can",
+      "permissions": {
+        "darkroom:read": "See your Darkroom projects",
+        "darkroom:edit": "Edit the open project",
+        "tools:run": "Run tools"
+      },
+      "disconnect": "Disconnect",
+      "disconnectTitle": "Disconnect {{app}}?",
+      "disconnectBody": "{{app}} loses access to your account at once. To use it again, connect it again from the app.",
+      "disconnectConfirm": "Disconnect",
+      "cancel": "Cancel",
+      "disconnected": "{{app}} was disconnected.",
+      "disconnectFailed": "Could not disconnect {{app}}. Try again."
     }
   },
   "homeContent": {
@@ -2712,7 +2736,8 @@
     "moreTools": "{{category}}: {{count}} more",
     "alsoLine": "Also: {{names}}.",
     "photoEditor": "Photo editor",
-    "apertureTutorial": "{{brand}} tutorial"
+    "apertureTutorial": "{{brand}} tutorial",
+    "mediTutorial": "{{brand}} tutorial"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Breadcrumb",
@@ -3486,5 +3511,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Connect an AI app",
+    "eyebrow": "Connect an AI app",
+    "title": "Allow {{app}} to use your account?",
+    "intro": "{{app}} is asking to work with your Darkroom projects. It acts only when you ask it to, with the permissions below.",
+    "loading": "Checking the request…",
+    "signedOutTitle": "Sign in to continue",
+    "signedOutBody": "An AI app is asking to connect to your Media Manipulator account. Sign in to see what it asks for and decide.",
+    "signIn": "Sign in",
+    "permissionsTitle": "{{app}} will be able to",
+    "permissions": {
+      "darkroom:read": "See your Darkroom projects: names, clips, tracks, titles and captions.",
+      "darkroom:edit": "Edit the project you have open in Darkroom. Each change is one step you can undo.",
+      "tools:run": "Run tools that count against your plan's daily allowance."
+    },
+    "cannotTitle": "It will never be able to",
+    "cannot": "Delete a project, start an export, or change your account or billing.",
+    "appLabel": "App",
+    "returnLabel": "Sends you back to",
+    "unknownApp": "This app is not Claude or ChatGPT. Allow it only if you know who made it.",
+    "loopbackWarning": "This app runs on your own computer ({{host}}). Allow it only if you started the connection yourself just now.",
+    "dataNote": "When you ask {{app}} to work on a project, it receives that project's details and the results of the tools it runs. Its own terms and privacy policy then apply.",
+    "privacyLink": "How we handle this",
+    "disconnectNote": "You can disconnect it at any time in Account, under Privacy & data.",
+    "allow": "Allow",
+    "deny": "Deny",
+    "allowing": "Connecting…",
+    "denying": "Cancelling…",
+    "redirecting": "Sending you back to {{app}}…",
+    "goneTitle": "This request has ended",
+    "goneBody": "It was already answered, or it expired after 30 minutes. Start the connection again from the AI app.",
+    "offTitle": "Connecting AI apps is not available yet",
+    "offBody": "This account cannot connect AI apps yet.",
+    "missingTitle": "No request to show",
+    "missingBody": "This page opens when an AI app asks to connect to your account. Start the connection from the AI app.",
+    "failed": "Something went wrong. Try again.",
+    "retry": "Try again"
   }
 }

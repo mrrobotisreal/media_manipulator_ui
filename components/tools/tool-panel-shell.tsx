@@ -143,7 +143,7 @@ function ChipSkeleton({ className }: { className?: string }) {
       aria-hidden="true"
       data-testid="quota-chip-skeleton"
     >
-      <span className="block h-7 w-44 animate-pulse rounded-full bg-surface-2 motion-reduce:animate-none" />
+      <span className="block h-[30px] w-44 animate-pulse rounded-full bg-surface-2" />
     </div>
   );
 }

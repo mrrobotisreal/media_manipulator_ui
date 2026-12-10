@@ -1454,6 +1454,8 @@
       "recent": "你的專案",
       "signInFormat": "登入後才能編輯此格式。",
       "decodeFailed": "無法開啟此照片。",
+      "psdNote": "Photoshop 檔案（PSD、PSB）會以一張平面化影像開啟。圖層、文字和效果會依 Photoshop 最後一次儲存時的樣子合併。",
+      "psdNoComposite": "這個 Photoshop 檔案儲存時沒有平面化預覽。請在 Photoshop 中開啟它，開啟「最大相容性」，儲存後再試一次。",
       "fromFailed": "無法載入結果。",
       "replace": {
         "title": "取代儲存在此瀏覽器中的照片？",

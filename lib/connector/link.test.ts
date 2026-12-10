@@ -1,5 +1,5 @@
 /**
- * MM184 acceptance 3: a command from the agent spike's stream calls `applyAssistantOps` once, adds
+ * MM184 acceptance 3, carried into MM208: a command from the connector's stream calls `applyAssistantOps` once, adds
  * one undo entry (labelled as the AI app's), and posts the result. Runs the real link loop over a
  * real SSE body against the real Darkroom store; only fetch and the identity headers are faked.
  */
@@ -17,7 +17,7 @@ vi.mock('@/lib/auth/visitorHeader', () => ({ visitorHeader: () => ({}) }));
 import { useStudioStore, AGENT_HISTORY_PREFIX, MEDI_HISTORY_PREFIX } from '@/lib/studioStore';
 import type { StudioAsset } from '@/lib/studioTypes';
 import { STUDIO_FIXTURE_ASSETS, studioFixture } from '@/lib/assistant/ops/studioFixture';
-import { answerMcpSpikeCommand, clipUtf8, parseMcpSpikeCommand, runMcpSpikeLink, type McpSpikeLinkState } from './link';
+import { answerConnectorCommand, clipUtf8, parseConnectorCommand, runConnectorLink, type ConnectorLinkState } from './link';
 
 const store = () => useStudioStore.getState();
 
@@ -51,12 +51,12 @@ function fakeAPI(events: unknown[], linkStatus = 200) {
   const posted: Posted[] = [];
   const linkCalls: string[] = [];
   const fetchMock = vi.fn(async (input: string, init?: RequestInit) => {
-    if (input.includes('/mcp-spike/link')) {
+    if (input.includes('/connector/link')) {
       linkCalls.push(input);
       if (linkStatus !== 200) return new Response('404 page not found', { status: linkStatus });
       return new Response(body(sse(events)), { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
     }
-    if (input.includes('/mcp-spike/result')) {
+    if (input.includes('/connector/result')) {
       posted.push({ url: input, body: JSON.parse(String(init?.body)), headers: new Headers(init?.headers) });
       return new Response('{"ok":true}', { status: 200 });
     }
@@ -67,14 +67,15 @@ function fakeAPI(events: unknown[], linkStatus = 200) {
 }
 
 /** Run the link until its first drop, then stop (the sleep before a reconnect aborts it). */
-async function runOnce(projectId = 'proj-1') {
+async function runOnce(projectId = 'proj-1', calls: { tool: string; outcome: string }[] = []) {
   const ac = new AbortController();
-  const states: McpSpikeLinkState[] = [];
-  await runMcpSpikeLink({
+  const states: ConnectorLinkState[] = [];
+  await runConnectorLink({
     projectId,
     store: useStudioStore,
     signal: ac.signal,
     onState: (s) => states.push(s),
+    onCall: (c) => calls.push(c),
     sleep: async () => ac.abort(),
   });
   return states;
@@ -87,21 +88,23 @@ afterEach(() => {
   store().closeProject();
 });
 
-describe('Darkroom agent spike link (MM184)', () => {
+describe('AI app connector tab link (MM184, MM208)', () => {
   it('an edits command calls applyAssistantOps once, adds one undo entry, and posts the result', async () => {
     const ops = [{ op: 'add_title', template: 'title', lines: ['Hello'], start: 2, duration: 4 }];
     const { posted, linkCalls } = fakeAPI([
       { type: 'linked', linkId: 'link-1', projectId: 'proj-1' },
-      { type: 'edits', callId: 'call-1', summary: 'Add text "Hello"', ops },
+      { type: 'edits', callId: 'call-1', summary: 'Add text "Hello"', ops, tool: 'add_text' },
     ]);
     const apply = vi.spyOn(store(), 'applyAssistantOps');
     const pastBefore = store().past.length;
     const titlesBefore = JSON.stringify(store().project).split('"Hello"').length;
 
-    const states = await runOnce();
+    const calls: { tool: string; outcome: string }[] = [];
+    const states = await runOnce('proj-1', calls);
 
+    expect(calls).toEqual([{ tool: 'add_text', outcome: 'ok' }]);
     expect(linkCalls).toHaveLength(1);
-    expect(linkCalls[0]).toContain('/mcp-spike/link?projectId=proj-1');
+    expect(linkCalls[0]).toContain('/connector/link?projectId=proj-1');
     expect(apply).toHaveBeenCalledTimes(1);
     expect(apply).toHaveBeenCalledWith('Add text "Hello"', ops, expect.objectContaining({ historyPrefix: AGENT_HISTORY_PREFIX }));
     expect(store().past.length).toBe(pastBefore + 1);
@@ -110,7 +113,7 @@ describe('Darkroom agent spike link (MM184)', () => {
     expect(store().dirty).toBe(true); // the autosave picks it up like any edit
 
     expect(posted).toHaveLength(1);
-    expect(posted[0].url).toContain('/mcp-spike/result');
+    expect(posted[0].url).toContain('/connector/result');
     expect(posted[0].body).toEqual({ linkId: 'link-1', callId: 'call-1', applied: true, errors: [] });
     expect(posted[0].headers.get('Authorization')).toBe('Bearer test-id-token');
     expect(states.map((s) => s.kind)).toEqual(['connecting', 'linked', 'retrying']);
@@ -145,8 +148,13 @@ describe('Darkroom agent spike link (MM184)', () => {
     ]);
     const pastBefore = store().past.length;
     const before = store().project;
-    await runOnce();
+    const calls: { tool: string; outcome: string }[] = [];
+    await runOnce('proj-1', calls);
     store().endGesture();
+    expect(calls).toEqual([
+      { tool: 'add_text', outcome: 'refused' },
+      { tool: 'add_text', outcome: 'refused' },
+    ]);
     expect(store().project).toBe(before);
     expect(store().past.length).toBe(pastBefore);
     expect(posted.map((x) => x.body.callId)).toEqual(['call-2', 'call-3']);
@@ -166,7 +174,7 @@ describe('Darkroom agent spike link (MM184)', () => {
     expect(posted[0].body).toMatchObject({ callId: 'call-x', applied: false, errors: ['the linked project is no longer open in this tab'] });
   });
 
-  it('stops on "replaced" and on 404 (spike off), without reconnecting', async () => {
+  it('stops on "replaced" and on 404 (connector off), without reconnecting', async () => {
     fakeAPI([{ type: 'linked', linkId: 'link-1', projectId: 'proj-1' }, { type: 'replaced' }]);
     expect((await runOnce()).map((s) => s.kind)).toEqual(['connecting', 'linked', 'replaced']);
     const { linkCalls } = fakeAPI([], 404);
@@ -181,11 +189,14 @@ describe('Darkroom agent spike link (MM184)', () => {
   });
 
   it('parses only the commands it knows, and clips the digest on a character boundary', () => {
-    expect(parseMcpSpikeCommand('not json')).toBeNull();
-    expect(parseMcpSpikeCommand('{"type":"edits"}')).toBeNull();
-    expect(parseMcpSpikeCommand('{"type":"export","callId":"c"}')).toBeNull();
-    expect(parseMcpSpikeCommand('{"type":"read","callId":"c"}')).toEqual({ type: 'read', callId: 'c' });
-    expect(answerMcpSpikeCommand({ type: 'replaced' }, { projectId: 'proj-1', linkId: 'l', store: useStudioStore })).toBeNull();
+    expect(parseConnectorCommand('not json')).toBeNull();
+    expect(parseConnectorCommand('{"type":"edits"}')).toBeNull();
+    expect(parseConnectorCommand('{"type":"export","callId":"c"}')).toBeNull();
+    expect(parseConnectorCommand('{"type":"read","callId":"c"}')).toEqual({ type: 'read', callId: 'c', tool: 'get_project' });
+    expect(parseConnectorCommand('{"type":"read","callId":"c","tool":"get_project"}')).toMatchObject({ tool: 'get_project' });
+    // A tool name that is not a plain identifier never reaches analytics.
+    expect(parseConnectorCommand('{"type":"edits","callId":"c","ops":[],"tool":"<b>x</b>"}')).toMatchObject({ tool: 'add_text' });
+    expect(answerConnectorCommand({ type: 'replaced' }, { projectId: 'proj-1', linkId: 'l', store: useStudioStore })).toBeNull();
     const s = 'aé😀b';
     expect(clipUtf8(s, 100)).toBe(s);
     expect(clipUtf8(s, 4)).toBe('aé');
