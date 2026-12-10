@@ -213,6 +213,8 @@ export const EVENTS = {
   // MM103: user presets on the account.
   PHOTO_PRESET_SAVED: 'photo_preset_saved',
   PHOTO_PRESETS_MIGRATED: 'photo_presets_migrated',
+  // MM220: a Photoshop file (PSD, PSB) opened as one flattened picture, or refused.
+  PHOTO_PSD_OPENED: 'photo_psd_opened',
 
   // --- Medi (code name assistant, MM107) --------------------------------------
   // One vocabulary for the guide and the three copilots: every event carries
@@ -448,6 +450,7 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   photo_preset_applied: PRIORITY_NORMAL,
   photo_preset_saved: PRIORITY_NORMAL,
   photo_presets_migrated: PRIORITY_NORMAL,
+  photo_psd_opened: PRIORITY_NORMAL,
   photo_compare_used: PRIORITY_LOW,
   photo_project_saved: PRIORITY_NORMAL,
   photo_export_started: PRIORITY_HIGH,
@@ -1458,6 +1461,21 @@ export interface PhotoPresetsMigratedProps {
   declined: boolean;
 }
 
+/**
+ * MM220: one Photoshop open attempt (signed in; the server reads the stored composite).
+ * `bits` and `color_mode` come from the API's reading of the file header, and are left
+ * out when it did not answer them. Never a filename or a layer name.
+ */
+export type PhotoPsdOutcome = 'ok' | 'no_composite' | 'too_large' | 'decode_failed';
+export type PhotoPsdColorMode = 'bitmap' | 'gray' | 'indexed' | 'rgb' | 'cmyk' | 'multichannel' | 'duotone' | 'lab' | 'other';
+export interface PhotoPsdOpenedProps {
+  /** `layered` is reserved for MM224. */
+  mode: 'flattened';
+  outcome: PhotoPsdOutcome;
+  bits?: '1' | '8' | '16' | '32';
+  color_mode?: PhotoPsdColorMode;
+}
+
 export interface PhotoCompareUsedProps {
   mode: PhotoCompareMode;
 }
@@ -1984,6 +2002,7 @@ export interface EventPropsMap {
   photo_preset_applied: PhotoPresetAppliedProps;
   photo_preset_saved: PhotoPresetSavedProps;
   photo_presets_migrated: PhotoPresetsMigratedProps;
+  photo_psd_opened: PhotoPsdOpenedProps;
   photo_compare_used: PhotoCompareUsedProps;
   photo_project_saved: PhotoProjectSavedProps;
   photo_export_started: PhotoExportStartedProps;

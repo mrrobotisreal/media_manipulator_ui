@@ -659,6 +659,14 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   photo_preset_applied: z.object({ preset_id: z.string(), builtin: z.boolean(), scope: z.enum(['builtin', 'server', 'local']) }).strict(),
   photo_preset_saved: z.object({ builtin: z.literal(false), scope: z.enum(['server', 'local']), layers: z.string() }).strict(),
   photo_presets_migrated: z.object({ count: z.string(), declined: z.boolean() }).strict(),
+  photo_psd_opened: z
+    .object({
+      mode: z.literal('flattened'),
+      outcome: z.enum(['ok', 'no_composite', 'too_large', 'decode_failed']),
+      bits: z.enum(['1', '8', '16', '32']).optional(),
+      color_mode: z.enum(['bitmap', 'gray', 'indexed', 'rgb', 'cmyk', 'multichannel', 'duotone', 'lab', 'other']).optional(),
+    })
+    .strict(),
   photo_compare_used: z.object({ mode: z.enum(['hold', 'split', 'wipe']) }).strict(),
   photo_project_saved: z.object({ layers: z.string(), masks: z.string(), heals: z.string(), doc_bytes_bucket: z.string() }).strict(),
   photo_export_started: z
