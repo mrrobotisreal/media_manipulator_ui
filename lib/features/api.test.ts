@@ -8,7 +8,7 @@ const json = (status: number, body: unknown) =>
 describe('fetchPublicFeatures (GET /api/features, MM190)', () => {
   it('reads both switches from {API}/features', async () => {
     const fetcher = vi.fn<FeaturesFetcher>(async () => json(200, { reviews: true, feedback: false }));
-    expect(await fetchPublicFeatures(fetcher)).toEqual({ reviews: true, feedback: false, stems6: false, speakers: false });
+    expect(await fetchPublicFeatures(fetcher)).toEqual({ reviews: true, feedback: false, stems6: false, speakers: false, connector: false });
     expect(String(fetcher.mock.calls[0][0])).toMatch(/\/api\/features$/);
   });
 
@@ -18,17 +18,22 @@ describe('fetchPublicFeatures (GET /api/features, MM190)', () => {
   });
 
   it('a switch it does not send reads off; unknown fields are ignored', async () => {
-    expect(await fetchPublicFeatures(async () => json(200, { feedback: true, darkroomAgent: true }))).toEqual({ reviews: false, feedback: true, stems6: false, speakers: false });
+    expect(await fetchPublicFeatures(async () => json(200, { feedback: true, darkroomAgent: true }))).toEqual({ reviews: false, feedback: true, stems6: false, speakers: false, connector: false });
   });
 
   it('MM201: stems6 is read when the API sends it, and only a literal true is on', async () => {
-    expect(await fetchPublicFeatures(async () => json(200, { reviews: false, feedback: false, stems6: true }))).toEqual({ reviews: false, feedback: false, stems6: true, speakers: false });
+    expect(await fetchPublicFeatures(async () => json(200, { reviews: false, feedback: false, stems6: true }))).toEqual({ reviews: false, feedback: false, stems6: true, speakers: false, connector: false });
     expect((await fetchPublicFeatures(async () => json(200, { feedback: false, stems6: 'true' })))?.stems6).toBe(false);
   });
 
   it('MM200: speakers is read when the API sends it, and only a literal true is on', async () => {
-    expect(await fetchPublicFeatures(async () => json(200, { reviews: false, feedback: false, speakers: true }))).toEqual({ reviews: false, feedback: false, stems6: false, speakers: true });
+    expect(await fetchPublicFeatures(async () => json(200, { reviews: false, feedback: false, speakers: true }))).toEqual({ reviews: false, feedback: false, stems6: false, speakers: true, connector: false });
     expect((await fetchPublicFeatures(async () => json(200, { feedback: false, speakers: 'true' })))?.speakers).toBe(false);
+  });
+
+  it('MM209: connector is read when the API sends it, and only a literal true is on', async () => {
+    expect((await fetchPublicFeatures(async () => json(200, { feedback: false, connector: true })))?.connector).toBe(true);
+    expect((await fetchPublicFeatures(async () => json(200, { feedback: false, connector: 1 })))?.connector).toBe(false);
   });
 
   it('throws on any other status, a malformed body and a network failure', async () => {

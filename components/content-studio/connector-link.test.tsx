@@ -1,6 +1,6 @@
 /**
- * MM208 (from MM184's spike test): Darkroom's "AI app" control links the tab only for an account
- * with a connected app. It renders nothing and asks nothing inside the CreaTV embed or signed out,
+ * MM208 (from MM184's spike test), MM209: Darkroom's "AI app" control links the tab only for an
+ * account with a connected app, and offers "Connect an AI app" only while MCP_PUBLIC is on. It renders nothing and asks nothing inside the CreaTV embed or signed out,
  * renders nothing against a closed connector (404) or with no app connected, and never links then.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -11,7 +11,7 @@ const h = vi.hoisted(() => ({ auth: null as unknown, link: vi.fn(() => null as u
 
 vi.mock('@/lib/auth/AuthProvider', () => ({ useAuth: () => h.auth }));
 vi.mock('@/lib/firebase', () => ({ getCurrentIdToken: async () => 'test-id-token' }));
-vi.mock('@/lib/analytics', () => ({ getSessionId: () => 'test-session' }));
+vi.mock('@/lib/analytics', () => ({ getSessionId: () => 'test-session', analytics: { track: vi.fn() }, EVENTS: {} }));
 vi.mock('@/lib/auth/visitorHeader', () => ({ visitorHeader: () => ({}) }));
 vi.mock('@/lib/connector/useConnectorLink', () => ({ useConnectorLink: h.link }));
 vi.mock('@/i18n/useLocalizedHref', () => ({ useLocalizedHref: () => (p: string) => p }));
@@ -24,6 +24,7 @@ vi.mock('@/i18n/useLocalization', async () => {
   return { useLocalization: () => ({ t }) };
 });
 
+import { useConnectorActivity } from '@/lib/connector/activity';
 import { ConnectorLinkControl } from './connector-link';
 
 function mount(embedded = false) {
@@ -48,6 +49,7 @@ function fakeFetch(statusCode: number, status: unknown = { enabled: true, connec
 
 afterEach(() => {
   cleanup();
+  useConnectorActivity.getState().reset();
   vi.unstubAllGlobals();
   h.link.mockClear();
   h.link.mockImplementation(() => null);
@@ -94,6 +96,36 @@ describe('ConnectorLinkControl (MM208)', () => {
     expect(toggle.textContent).toContain('(linked)');
     fireEvent.click(toggle);
     expect(await screen.findByText('Linked. Your connected AI app works on this tab.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Stop$/ })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Manage connected apps' }).getAttribute('href')).toBe('/account?tab=privacy');
+    // Operators only (public false): no "Connect an AI app" steps.
+    expect(screen.queryByTestId('connector-connect')).toBeNull();
+  });
+
+  it('MM209 decision 7: with MCP_PUBLIC on and no app yet, offers "Connect an AI app" (beta) with the address and steps, and links nothing', async () => {
+    fakeFetch(200, { enabled: true, public: true, address: 'https://api.example.test/connector/mcp', connectedApps: 0, links: [] });
+    h.auth = { user: { uid: 'u1' }, limits: null };
+    mount();
+    const toggle = await screen.findByTestId('connector-link-toggle');
+    expect(toggle.textContent).toContain('Connect an AI app');
+    expect(toggle.textContent).toContain('Beta');
+    neverLinked();
+    fireEvent.click(toggle);
+    const panel = await screen.findByTestId('connector-connect');
+    expect(panel.textContent).toContain('https://api.example.test/connector/mcp');
+    expect(panel.textContent).toContain('Customize → Connectors → Add → Add custom connector');
+    expect(panel.textContent).toContain('Add custom MCP server');
+    expect(panel.textContent).toContain('cannot delete a project, start an export, or change your account or billing');
+    expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy();
+  });
+
+  it('an address that is not https is never shown', async () => {
+    fakeFetch(200, { enabled: true, public: true, address: 'javascript:alert(1)', connectedApps: 0, links: [] });
+    h.auth = { user: { uid: 'u1' }, limits: null };
+    mount();
+    fireEvent.click(await screen.findByTestId('connector-link-toggle'));
+    const panel = await screen.findByTestId('connector-connect');
+    expect(panel.textContent).not.toContain('javascript');
+    expect(screen.queryByRole('button', { name: 'Copy' })).toBeNull();
   });
 });

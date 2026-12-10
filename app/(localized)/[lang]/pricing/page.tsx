@@ -5,7 +5,7 @@ import { resolveLangParam } from '@/lib/i18n/routeLocale';
 import { localeIndexing } from '@/lib/metadata';
 import { defaultLocale, localizeHref } from '@/i18n/locales';
 import { getServerMetadataT } from '@/lib/i18n/server';
-import { loadPublicTiers } from '@/lib/auth/loadTiers';
+import { loadPublicFeatures, loadPublicTiers } from '@/lib/auth/loadTiers';
 import { getSeoOverride } from '@/lib/seoOverrides';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_ORIGIN, pricingProductLd } from '@/lib/seo';
 import { JsonLdBlocks } from '@/components/seo/json-ld';
@@ -73,7 +73,7 @@ export const revalidate = 300;
 export default async function Pricing({ params }: PageParams) {
   const { lang } = await params;
   const locale = resolveLangParam(lang);
-  const data = await loadPublicTiers(revalidate);
+  const [data, features] = await Promise.all([loadPublicTiers(revalidate), loadPublicFeatures(revalidate)]);
   if (!data || !data.tiers?.length) {
     return (
       <div className="container mx-auto px-4 py-16">
@@ -86,7 +86,7 @@ export default async function Pricing({ params }: PageParams) {
   return (
     <>
       <JsonLdBlocks blocks={[product]} />
-      <PricingView data={data} locale={locale} reviews={<ReviewsMarquee locale={locale} page="pricing" className="mt-14" />} />
+      <PricingView data={data} locale={locale} features={{ connector: features?.connector === true }} reviews={<ReviewsMarquee locale={locale} page="pricing" className="mt-14" />} />
     </>
   );
 }
