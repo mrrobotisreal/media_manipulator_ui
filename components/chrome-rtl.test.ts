@@ -16,6 +16,10 @@ const ROOT = join(__dirname, '..');
 const CHROME = [
   'components/top-nav.tsx',
   'components/footer.tsx',
+  // MM181: the Editors menu, the phone menu's editor tiles and the label they share.
+  'components/editors-nav.tsx',
+  'components/editor-label.tsx',
+  'components/editor-icon.tsx',
   'components/language-selector.tsx',
   'components/consent/consent-banner.tsx',
   'components/consent/consent-gate.tsx',
