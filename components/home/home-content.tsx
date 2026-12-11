@@ -9,6 +9,7 @@ import { EditorLabel } from '@/components/editor-label';
 import { editorDescriptorKey, editorForToolSlug } from '@/lib/editors';
 import { localizeHref } from '@/i18n/locales';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
+import { AiFinePrint, aiNoteMarkerFor } from '@/components/home/ai-fine-print';
 
 /**
  * Server-rendered body copy for `/` (and its locale-prefixed siblings).
@@ -212,10 +213,12 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
         <ul className="space-y-3 text-sm text-muted-foreground">
           {notDone.map((item) => (
             <li key={item}>
-              <ServerTrans i18nKey="_inline" defaults={item} locale={locale} components={{ strong: <strong className="text-foreground" /> }} />
+              {/* MM228: `<fn></fn>` in the no-third-party-AI item is the marker of the note below. */}
+              <ServerTrans i18nKey="_inline" defaults={item} locale={locale} components={{ strong: <strong className="text-foreground" />, fn: aiNoteMarkerFor(locale) }} />
             </li>
           ))}
         </ul>
+        <AiFinePrint locale={locale} />
       </Panel>
 
       <Panel

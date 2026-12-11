@@ -7,6 +7,7 @@ import { MagicCard } from '@/components/magicui/magic-card';
 import RelatedLinks from '@/components/related-links';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { AiFinePrint, aiNoteMarkerFor } from '@/components/home/ai-fine-print';
 
 const LINK =
   'text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary';
@@ -135,8 +136,10 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
                 <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.localAi.title')}</h3>
                   <p>
-                    <ServerTrans locale={locale} i18nKey="interface:about.whyChoose.localAi.body" components={{ strong: <strong /> }} />
+                    <ServerTrans locale={locale} i18nKey="interface:about.whyChoose.localAi.body" components={{ strong: <strong />, fn: aiNoteMarkerFor(locale) }} />
                   </p>
+                  {/* MM228: the same fine print as the home page, under the same promise. */}
+                  <AiFinePrint locale={locale} />
                 </SectionCard>
                 <SectionCard>
                   <h3 className="font-semibold mb-2 text-card-foreground">{t('about.whyChoose.realTools.title')}</h3>

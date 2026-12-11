@@ -1,7 +1,7 @@
 {
   "about": {
     "title": "About Media Manipulator — A Free Online Media Converter, Editor & AI Toolkit",
-    "intro": "Media Manipulator is a free online media converter, editor, transcriber, and metadata inspector for images, videos, and audio files. It is built and operated by <strong>CreaTV Ltd.</strong> and runs entirely on infrastructure we own — including a dedicated GPU server for AI features — so your files never leave systems we control.",
+    "intro": "Media Manipulator is a free online media converter, editor, transcriber, and metadata inspector for images, videos, and audio files. It is built and operated by <strong>CreaTV Ltd.</strong>, and its tools run on servers we operate, including a dedicated GPU server for the AI tools, so your files never leave systems we control.",
     "mission": {
       "title": "Our Mission",
       "p1": "We started Media Manipulator because most \"free media converter\" sites are slow, upsell aggressively, paywall basic features behind sign-ups, send your files to third-party AI providers, or quietly retain uploads indefinitely. We wanted a free file converter online that you can trust: open in a browser, drop in a file, pick a setting, get a usable result. No account required, no software to install, no permanent storage of your media.",
@@ -65,7 +65,7 @@
       },
       "localAi": {
         "title": "Local AI on Our Own GPU",
-        "body": "AI features — face blur, background removal, AI upscale, OCR-based PII redaction, voice cleanup, vocal isolation, transcription, and AI summaries — run on a dedicated NVIDIA GPU server that <strong>CreaTV Ltd.</strong> owns and operates. We do not send your files to OpenAI, Anthropic, Google, AWS Bedrock, or any other third-party AI provider."
+        "body": "The AI tools — face blur, background removal, AI upscale, OCR-based PII redaction, voice cleanup, vocal isolation, transcription, and AI summaries — run on a dedicated NVIDIA GPU server that <strong>CreaTV Ltd.</strong> owns and operates. Your files are never sent to OpenAI, Anthropic, Google, AWS Bedrock, or any other third-party AI provider.<fn></fn>"
       },
       "realTools": {
         "title": "Real Tools, Not Toy Converters",
@@ -128,7 +128,7 @@
       "role": "Founder and sole engineer",
       "photoAlt": "Portrait of Mitchell Wintrow, founder and sole engineer of Media Manipulator",
       "p1": "Media Manipulator is built by <strong>Mitchell Wintrow</strong>, its founder and sole engineer. Mitchell is a senior software engineer who builds mobile, web and backend systems; by day he works on mobile ad revenue at People Inc. He designs, writes and runs every part of Media Manipulator himself, from the editors in your browser to the API and the GPU server behind the AI tools.",
-      "p2": "Media Manipulator is operated by <strong>CreaTV Ltd.</strong>, based in Colorado, USA, which also makes CreaTV Studio. Being a one-person operation is why the site works the way it does: no third-party AI integrations to babysit, no files kept longer than you choose, and one place for your media work instead of ten single-purpose converter sites.",
+      "p2": "Media Manipulator is operated by <strong>CreaTV Ltd.</strong>, based in Colorado, USA, which also makes CreaTV Studio. Being a one-person operation is why the site works the way it does: AI tools that run on models we host ourselves, no files kept longer than you choose, and one place for your media work instead of ten single-purpose converter sites.",
       "contact": "Support, bugs and billing: <supportLink>support@media-manipulator.com</supportLink>. Privacy and data requests: <privacyLink>privacy@media-manipulator.com</privacyLink>. Or write to us through the <linkContact>contact page</linkContact>."
     },
     "supportedFormats": {
@@ -337,7 +337,7 @@
           "examples": "Video editor",
           "uploaded": "The media you add to a project.",
           "where": "Editing and the preview run in your browser; preview copies, exports and AI steps are made on our servers.",
-          "others": "No AI company, unless you ask Medi (last row). Media and projects are stored in Amazon S3.",
+          "others": "No AI company, unless you ask Medi (last row) or connect an AI app yourself. Media and projects are stored in Amazon S3.",
           "deleted": "Guests: after 24 hours. Signed in: projects and their media follow the time you choose."
         },
         {
@@ -359,7 +359,7 @@
         {
           "tool": "Medi",
           "examples": "The assistant",
-          "uploaded": "What you type and the page you are on; in an editor, a short summary of your project and, when an edit needs it, a small preview image.",
+          "uploaded": "What you type, the page you are on and, if you drop a file in, its technical details; in an editor, a short summary of your project (in Darkroom with your captions' text) and, when an edit needs it, a small preview image.",
           "where": "Anthropic's Claude models, reached through OpenRouter. Only Anthropic, with no fallback to other providers.",
           "others": "OpenRouter and Anthropic. Medi does not send them your original files.",
           "deleted": "Signed in: conversations follow the time you choose. Not signed in: not stored. We never store preview images. What Anthropic keeps is described in the Privacy Policy."
@@ -376,7 +376,7 @@
       },
       "medi": {
         "title": "What Medi sends",
-        "body": "Medi is the one feature that uses an outside AI service. Your message, the page you are on and, in an editor, a short summary of your project and a small preview image when an edit needs it go through OpenRouter to Anthropic's Claude models. We set every request to go only to Anthropic, with no fallback to other providers and with providers that collect user data excluded. Medi does not send your original files."
+        "body": "Medi is the one feature that uses an outside AI service. Your message, the page you are on, the technical details of a file you drop in and, in an editor, a short summary of your project (in Darkroom with your captions' text and times) and a small preview image when an edit needs it go through OpenRouter to Anthropic's Claude models. We set every request to go only to Anthropic, with no fallback to other providers and with providers that collect user data excluded. Medi does not send your original files, your account's name or email address, or your IP address."
       },
       "policy": "The <link>Privacy Policy</link> has the full details."
     },
@@ -2769,11 +2769,13 @@
       "eyebrow": "What we don't do",
       "title": "The things we leave out on purpose",
       "items": [
-        "<strong>No third-party AI.</strong> Your files are never sent to an outside AI provider. Transcription, background removal, upscaling and every other AI tool run on our own GPU server.",
+        "<strong>No third-party AI on your files.</strong> Transcription, background removal, upscaling and every other AI tool run on our own GPU server, and your files are never sent to an outside AI provider.<fn></fn>",
         "<strong>No watermarks on your files.</strong> Converted images, videos, audio and documents come back without a logo or a mark. The one exception is synthetic speech from the voice tools, which carries an inaudible marker that identifies it as AI-generated.",
         "<strong>No account needed for most tools.</strong> Conversion, compression, trimming and metadata removal work without signing up. A free account adds a larger daily allowance, saved projects and control over how long your files are kept.",
         "<strong>No files kept longer than you choose.</strong> Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years, and you can delete any file sooner from your account."
-      ]
+      ],
+      "aiNoteRef": "Note on Medi and connected AI apps",
+      "aiNote": "Medi, the assistant, is the exception: what you ask it goes through OpenRouter to Anthropic's Claude, only to answer you or make your edit, with just what that needs, such as a short project summary or a small preview. It never carries your original files, your account's name or email, or your IP address, and it is not used to train models. An AI app you connect yourself sees the Darkroom project you have open, under that app's own terms. <link>What happens to your file</link>"
     },
     "whoMakes": {
       "eyebrow": "Who makes this",
@@ -2798,7 +2800,7 @@
     "open": "Open",
     "privacyAriaLabel": "Privacy & file handling",
     "privacyTitle": "Your files stay private",
-    "privacyBody": "Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years. AI features run on a GPU server we operate — your files are not shared with third-party AI providers, and no account is required.",
+    "privacyBody": "Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years. The AI tools run on a GPU server we operate, so your files are not shared with third-party AI providers, and no account is required.",
     "learnMoreAriaLabel": "Learn more",
     "newHereTitle": "New here?",
     "newHereBody": "Step-by-step tutorials walk you through the image, video, and audio tools and the Darkroom editor.",
@@ -2884,7 +2886,7 @@
     "limitationsTitle": "Limitations",
     "limitationsBody": "Darkroom is actively evolving. Core editing — multi-track timeline, trim/split, layering, audio mixing, and export to MP4, MOV, WebM, MKV, MP3, WAV or Opus — is available now. Advanced effects continue to be added over time.",
     "privacyTitle": "Privacy",
-    "privacyBody": "Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years. No account is required and files are never shared with third-party providers."
+    "privacyBody": "Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years. No account is required. Your original files never go to an AI company; if you ask Medi or connect an AI app, it receives a summary of your project and, when an edit needs it, a small preview."
   },
   "voices": {
     "eyebrow": "Voices",
@@ -3596,7 +3598,7 @@
       },
       "gpu": {
         "name": "AI on our own GPUs",
-        "body": "Upscaling, restoration, transcription, background and noise removal run on servers we operate. No file you upload goes to a third-party AI provider."
+        "body": "Upscaling, restoration, transcription, background and noise removal run on servers we operate, and none of them sends your file to a third-party AI provider."
       }
     },
     "finalTitle": "Start editing tonight.",

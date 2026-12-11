@@ -128,6 +128,8 @@ function fill(s: string, brand: string = PHOTO_BRAND): string {
     // `{{medi}}` always means the assistant (the pricing rows use it beside `{{brand}}`).
     .replace(/\{\{medi\}\}/g, MEDI_BRAND)
     .replace(/<\/?(strong|em|code|b|i|br|span)[^>]*>/g, '')
+    // MM228: the footnote marker of the no-third-party-AI promise is markup, not text.
+    .replace(/<fn><\/fn>/g, '')
     // MM193: the bare <link> of How it works' policy line (not <linkTutorials> and the like).
     .replace(/<\/?link>/g, '')
     .replace(/\s+/g, ' ')
@@ -363,7 +365,7 @@ function pageSpecs(): PageSpec[] {
       title: `${SITE_NAME} home`,
       category: 'home',
       summary: seoDesc('/'),
-      details: [str(core(), 'home.hero.subtitle'), ...flatten(at(p, 'homeContent'))],
+      details: [str(core(), 'home.hero.subtitle'), ...flatten(at(p, 'homeContent'), /^aiNoteRef$/)],
       keywords: ['home', 'homepage', 'converter', 'upload a file', 'start', ...seoKeywords('/')],
     },
     {

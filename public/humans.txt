@@ -34,7 +34,7 @@ Development: ESLint, PostCSS
 /* BACKEND */
 API: Go (Gin), PostgreSQL, Redis
 Media Processing: FFmpeg, ImageMagick, gifsicle, exiftool
-AI: Self-hosted models on owner-operated NVIDIA GPUs; no third-party AI providers
+AI: Self-hosted models on owner-operated NVIDIA GPUs; no third-party AI providers for the tools (Medi, the assistant, uses Anthropic's Claude via OpenRouter)
 AI Models: Whisper, Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT, VRT, GFPGAN, CodeFormer, RIFE, BiRefNet, Demucs, DeepFilterNet, LaMa, Tesseract
 
 /* INFRASTRUCTURE */

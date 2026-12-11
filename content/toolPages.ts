@@ -276,7 +276,7 @@ export interface ToolPageContent {
 }
 
 const sharedPrivacyNote =
-  `Your uploads are processed on our own servers. ${RETENTION_PROMISE}. We do not share your files with third-party AI providers, and AI features run on a local GPU server we operate. No login or account is required.`;
+  `Your uploads are processed on our own servers. ${RETENTION_PROMISE}. We do not share your files with third-party AI providers, and the AI tools run on a local GPU server we operate. No login or account is required.`;
 
 const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   // ----------------------------------------------------------------------- CONTENT STUDIO
@@ -366,7 +366,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'One account, one place: transcribe, compress or strip metadata from the same files you edit, and generate voiceover or captions on the same GPU server.',
     ],
     privacyNote:
-      `Darkroom keeps your media on our servers for as long as the project exists: uploads go to the media bin as assets, the server renders preview proxies, filmstrips and waveform peaks from them, and exports are built by ffmpeg into outputs/<jobId>/ on the render host. When you ask for captions, the audio is sent to Whisper on our own GPU and the resulting cues are stored with the project. The project document, its assets, versions and exports can be deleted from the editor or your Account page. ${RETENTION_PROMISE}. Uploaded video and audio also pass through an automated analysis step on our own server. Nothing is sent to a third-party AI provider and no file is used to train anything.`,
+      `Darkroom keeps your media on our servers for as long as the project exists: uploads go to the media bin as assets, the server renders preview proxies, filmstrips and waveform peaks from them, and exports are built by ffmpeg into outputs/<jobId>/ on the render host. When you ask for captions, the audio is sent to Whisper on our own GPU and the resulting cues are stored with the project. The project document, its assets, versions and exports can be deleted from the editor or your Account page. ${RETENTION_PROMISE}. Uploaded video and audio also pass through an automated analysis step on our own server. Your media never goes to a third-party AI provider and no file is used to train anything; if you ask Medi, a summary of the project and, when an edit needs it, a small preview go to Anthropic through OpenRouter.`,
     faq: [
       {
         question: 'Is Darkroom free?',
