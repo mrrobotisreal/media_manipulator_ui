@@ -144,11 +144,11 @@
     "hero": {
       "title": "免費線上媒體轉換、編輯、轉錄與中繼資料工具",
       "subtitle": "直接在瀏覽器中轉換、壓縮、編輯、轉錄、摘要、檢視中繼資料並清理圖片、影片與音訊檔案。",
-      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateTemplate": "直接在瀏覽器中轉換、壓縮、編輯、轉錄、摘要、檢視中繼資料並清理{{media}}檔案。",
       "rotateWords": [
-        "image",
-        "video",
-        "audio"
+        "圖片",
+        "影片",
+        "音訊"
       ],
       "popularLabel": "熱門工具",
       "allTools": "所有工具",

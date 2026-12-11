@@ -675,7 +675,7 @@
       "roomSize": "Taille de la pièce",
       "roomRange": "0 % à 100 %",
       "wetDry": "Mélange wet/dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Sec ← → Mouillé"
     },
     "delay": {
       "title": "Délai et écho",

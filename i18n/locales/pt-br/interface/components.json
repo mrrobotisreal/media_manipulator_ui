@@ -777,7 +777,7 @@
     "fail": "Problema",
     "basicOnly": "Só o status geral está disponível no momento.",
     "lastChecked": "Última verificação {{time}}",
-    "metaTitle": "Status | Media Manipulator"
+    "metaTitle": "Status do serviço | Media Manipulator"
   },
   "share": {
     "button": "Compartilhar",

@@ -147,11 +147,11 @@
     "hero": {
       "title": "मुफ़्त ऑनलाइन मीडिया कन्वर्टर, एडिटर, ट्रांसक्राइबर और मेटाडेटा टूल",
       "subtitle": "इमेज, वीडियो और ऑडियो फ़ाइलों को सीधे अपने ब्राउज़र से कन्वर्ट, कंप्रेस, एडिट, ट्रांसक्राइब और सारांशित करें, उनका मेटाडेटा देखें और उन्हें साफ़ करें।",
-      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateTemplate": "{{media}} फ़ाइलों को सीधे अपने ब्राउज़र से कन्वर्ट, कंप्रेस, एडिट, ट्रांसक्राइब और सारांशित करें, उनका मेटाडेटा देखें और उन्हें साफ़ करें।",
       "rotateWords": [
-        "image",
-        "video",
-        "audio"
+        "इमेज",
+        "वीडियो",
+        "ऑडियो"
       ],
       "popularLabel": "लोकप्रिय टूल",
       "allTools": "सभी टूल",

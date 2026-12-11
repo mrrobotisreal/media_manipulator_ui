@@ -181,7 +181,7 @@
       "renameTrackHint": "Nhấp đúp để đổi tên",
       "lock": "Khóa track",
       "unlock": "Mở khóa track",
-      "solo": "Solo track",
+      "solo": "Bật solo track",
       "unsolo": "Bỏ solo",
       "show": "Hiện track",
       "hide": "Ẩn track",
@@ -374,7 +374,7 @@
         "add": "Thêm hiệu ứng",
         "lumetri": "Màu Lumetri",
         "lut": "LUT",
-        "chromakey": "Chroma key",
+        "chromakey": "Tách nền (chroma key)",
         "empty": "Không có hiệu ứng. Thêm Lumetri, LUT hoặc chroma key.",
         "moveUp": "Chuyển lên",
         "moveDown": "Chuyển xuống",
@@ -408,9 +408,9 @@
         "eases": {
           "linear": "Tuyến tính",
           "hold": "Giữ",
-          "easeIn": "Ease in",
-          "easeOut": "Ease out",
-          "easeBoth": "Ease cả hai"
+          "easeIn": "Chậm vào",
+          "easeOut": "Chậm ra",
+          "easeBoth": "Chậm vào và ra"
         }
       },
       "sectionTitle": "Tiêu đề",
@@ -814,7 +814,7 @@
       "clear": "Bỏ phong cách",
       "cinematic": "Điện ảnh",
       "teal-orange": "Xanh mòng két và cam",
-      "bleach-bypass": "Bleach bypass",
+      "bleach-bypass": "Tẩy bạc một phần",
       "warm-film": "Phim ấm",
       "cool-night": "Đêm lạnh",
       "vintage": "Cổ điển",

@@ -1448,7 +1448,7 @@
             ],
             "bullets": [
               "閲覧したページと、そのページに積極的に関与していた時間",
-              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
+              "ページのどの部分を見たか、ページ上のどこをクリックしたか（位置のみ。入力した内容は記録しません）",
               "使用したツールとその結果 — ファイルの選択、アップロードの開始または失敗、ジョブの開始・完了・失敗、結果のプレビュー、ダウンロードの開始または完了",
               "処理したファイルの拡張子、ファイルサイズ、メディアの種類",
               "選択したツール設定（自由入力テキストではなく、プリセット値や範囲として記録）",
@@ -2928,7 +2928,7 @@
     },
     "darkroomTip": "ElevenLabsでセリフをレンダリングしてダウンロードし、その音声をDarkroomのメディアビンにドロップすれば、編集の下に敷くことができます。",
     "sumrak": "これらのボイスは、私が作ったロシア語学習アプリСумракの物語のナレーションも担当しています。<linkSumrak>winapps.ioで詳しく読む</linkSumrak>。",
-    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
+    "sumrakImageAlt": "Сумракアプリのアイコンとロゴ、キャッチコピー「Learn Russian, one nightmare at a time」（「ロシア語を、悪夢ひとつずつ」）",
     "home": {
       "eyebrow": "ボイス",
       "title": "Media Manipulatorの裏側の声を聞く",

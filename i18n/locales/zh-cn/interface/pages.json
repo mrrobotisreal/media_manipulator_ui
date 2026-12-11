@@ -1448,7 +1448,7 @@
             ],
             "bullets": [
               "浏览的页面以及您在页面上的活跃时长；",
-              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
+              "您查看了页面的哪些部分、在页面上的哪个位置点击，仅记录位置，绝不记录您输入的内容；",
               "您使用了哪个工具及其结果——已选择文件、上传已开始或失败、任务已开始、完成或失败、已预览结果、下载已开始或完成；",
               "您处理的文件的扩展名、文件大小和媒体类型；",
               "您选择的工具设置，以预设值或范围而非自由文本记录；",
@@ -2928,7 +2928,7 @@
     },
     "darkroomTip": "在ElevenLabs上渲染一句台词，下载后将音频拖入Darkroom的媒体库，放在你的剪辑之下。",
     "sumrak": "它们还为我开发的俄语学习应用Сумрак中的故事配音。<linkSumrak>在winapps.io上了解更多</linkSumrak>。",
-    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
+    "sumrakImageAlt": "Сумрак 应用图标和文字标志，配有标语“Learn Russian, one nightmare at a time”（“学俄语，一次一个噩梦”）",
     "home": {
       "eyebrow": "声音",
       "title": "听听Media Manipulator背后的声音",

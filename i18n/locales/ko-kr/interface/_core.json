@@ -144,11 +144,11 @@
     "hero": {
       "title": "무료 온라인 미디어 변환, 편집, 전사 및 메타데이터 도구",
       "subtitle": "이미지, 동영상, 오디오 파일을 브라우저에서 바로 변환, 압축, 편집, 전사, 요약하고 메타데이터를 확인하고 정리하세요.",
-      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateTemplate": "{{media}} 파일을 브라우저에서 바로 변환, 압축, 편집, 전사, 요약하고 메타데이터를 확인하고 정리하세요.",
       "rotateWords": [
-        "image",
-        "video",
-        "audio"
+        "이미지",
+        "동영상",
+        "오디오"
       ],
       "popularLabel": "인기 도구",
       "allTools": "모든 도구",
