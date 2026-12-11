@@ -55,9 +55,9 @@ const isNavActive = (currentPath: string, linkHref: string): boolean => {
 const NAV_LINKS: { key: string; href: string; desktop?: false; labelKey?: string }[] = [
   { key: "home", href: "/" },
   { key: "tools", href: "/tools" },
-  // MM207: mobile sheet only. In the desktop row a visitor who came to convert a file met
-  // "Voices" third, before About; the page stays in this sheet and in the footer.
-  { key: "voices", href: "/voices", desktop: false },
+  // MM207 took Voices out of the desktop row (a planner's proposal); Mitch put it back on
+  // 2026-12-11. It is in the desktop row, the sheet (after the Editors group) and the footer.
+  { key: "voices", href: "/voices" },
   { key: "about", href: "/about" },
   { key: "howItWorks", href: "/how-it-works" },
   { key: "tutorials", href: "/tutorials" },
@@ -73,11 +73,14 @@ const NAV_LINKS: { key: string; href: string; desktop?: false; labelKey?: string
 
 // The desktop row's link type, colour and underline; the Editors trigger reuses it.
 // MM181: py-3 makes each link 44px tall (was 36px), and the underline moved from bottom-1 to
-// bottom-2 so it sits exactly where it did; the row's width is unchanged.
+// bottom-2 so it sits exactly where it did.
+// 2026-12-11 (Voices back in the row): px-2 (was px-3) and a list gap of 0 (was 4px) put
+// 16px between labels instead of 28px, which is the 92px the eighth item needs; the 44px
+// hit areas abut, as the controls' do. The underline's inset follows the padding.
 const DESKTOP_LINK =
-  "relative whitespace-nowrap px-3 py-3 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] " +
+  "relative whitespace-nowrap px-2 py-3 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] " +
   // Grows from the inline start: left in LTR, right in Arabic/Hebrew.
-  "after:absolute after:inset-x-3 after:bottom-2 after:h-0.5 ltr:after:origin-left rtl:after:origin-right after:bg-primary " +
+  "after:absolute after:inset-x-2 after:bottom-2 after:h-0.5 ltr:after:origin-left rtl:after:origin-right after:bg-primary " +
   "after:transition-transform after:duration-[var(--dur-base)] after:ease-[var(--ease-instrument)]";
 const DESKTOP_LINK_ACTIVE = "font-semibold text-foreground after:scale-x-100";
 const DESKTOP_LINK_IDLE = "font-medium text-muted-foreground hover:text-foreground after:scale-x-0";
@@ -154,13 +157,14 @@ const TopNav: React.FC = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        {/* Links never wrap. Measured with every link on one line, the row
-            (logo, links, controls) needs up to 1073px (English), so the desktop
-            row starts at xl and the tagline beside the logo at 2xl (1280px
-            English, 1187px Russian). Below xl the sheet takes over, as on a
-            phone. */}
+        {/* Links never wrap. From xl to 2xl the row has 1248px (the container
+            stops at 1280px). Measured signed out with both allowance meters,
+            the widest case, on 2026-12-11 with eight items (Voices back): the
+            row needs 1044px in English, 1158px in German and 1214px in Russian,
+            so the desktop row starts at xl; below xl the sheet takes over, as on
+            a phone. The tagline beside the logo appears at 2xl. */}
         <NavigationMenu viewport={false} className="hidden xl:flex">
-          <NavigationMenuList>
+          <NavigationMenuList className="gap-0">
             {components.filter((component) => component.desktop).map((component) => {
               const active = component.active;
               return (

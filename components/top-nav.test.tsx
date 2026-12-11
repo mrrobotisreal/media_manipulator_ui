@@ -183,20 +183,35 @@ describe('MM181: the Editors entry', () => {
   });
 });
 
-describe('MM207: Voices leaves the desktop row', () => {
-  it('the desktop row has no "Voices"; the phone menu still has it, after the Editors group', async () => {
+describe('Voices is back in the desktop row (Mitch, 2026-12-11; MM207 had taken it out)', () => {
+  it('the desktop row has Voices after Editors; the phone menu still has it, after the Editors group', async () => {
     const { fireEvent, within } = await import('@testing-library/react');
     renderNav();
     // Before the sheet opens only the desktop row is rendered.
-    const row = screen.getByRole('button', { name: 'Editors' }).closest('ul')!;
-    expect(within(row).queryByRole('link', { name: 'Voices' })).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Voices' })).toBeNull();
-    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Home', 'Tools', 'About', 'How it works', 'Tutorials', 'Blog']);
+    const trigger = screen.getByRole('button', { name: 'Editors' });
+    const row = trigger.closest('ul')!;
+    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Home', 'Tools', 'Voices', 'About', 'How it works', 'Tutorials', 'Blog']);
+    const voices = within(row).getByRole('link', { name: 'Voices' });
+    expect(voices.getAttribute('href')).toBe('/voices');
+    expect(trigger.closest('li')!.nextElementSibling).toBe(voices.closest('li'));
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const sheet = await screen.findByRole('dialog');
-    const voices = within(sheet).getByRole('link', { name: 'Voices' });
-    expect(voices.getAttribute('href')).toBe('/voices');
-    expect(within(sheet).getByRole('group', { name: 'Editors' }).nextElementSibling).toBe(voices);
+    const inSheet = within(sheet).getByRole('link', { name: 'Voices' });
+    expect(inSheet.getAttribute('href')).toBe('/voices');
+    expect(within(sheet).getByRole('group', { name: 'Editors' }).nextElementSibling).toBe(inSheet);
+  });
+
+  it('eight items fit from xl: links px-2 and a list gap of 0, so 44px hit areas abut', () => {
+    renderNav();
+    const row = screen.getByRole('button', { name: 'Editors' }).closest('ul')!;
+    expect(row.className).toMatch(/(?:^|\s)gap-0(?:\s|$)/);
+    for (const el of [...row.querySelectorAll('a'), screen.getByRole('button', { name: 'Editors' })]) {
+      expect(el.className).toMatch(/(?:^|\s)px-2(?:\s|$)/);
+      expect(el.className).not.toMatch(/(?:^|\s)px-[34](?:\s|$)/);
+      expect(el.className).toMatch(/(?:^|\s)after:inset-x-2(?:\s|$)/);
+    }
+    // The row is still hidden below xl, where the sheet takes over.
+    expect(row.closest('[data-slot="navigation-menu"]')!.className).toMatch(/(?:^|\s)hidden xl:flex(?:\s|$)/);
   });
 });
 

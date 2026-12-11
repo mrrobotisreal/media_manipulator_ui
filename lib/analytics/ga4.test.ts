@@ -126,6 +126,8 @@ describe('GA4 consent gating', () => {
       expect(gtagCalls().filter((c) => c[0] === 'event')).toHaveLength(0);
     } finally {
       window.sessionStorage.clear();
+      // MM232 option B: the session cookie outlives the tab's storage; a new browser session has none.
+      document.cookie = 'mm_crawler=; Max-Age=0; Path=/';
       resetMMCrawlerClientForTests();
       window.history.pushState(null, '', '/');
     }

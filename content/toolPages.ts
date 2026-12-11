@@ -4571,7 +4571,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Enlarge a small or soft photo with a Real-ESRGAN model that rebuilds fine detail instead of just stretching pixels.',
     metaTitle: 'AI Image Upscaler: 2x, 4x or 8x | Media Manipulator',
     metaDescription:
-      `Upscale a low-resolution photo 2x or 4x, or a small image 8x, with AI that restores edges and texture. Runs on our own GPU, outputs PNG. ${RETENTION_PROMISE}.`,
+      'Upscale a low-resolution photo 2x or 4x, or a small image 8x, with AI that restores edges and texture. Runs on our own GPU, outputs PNG.',
     ogTitle: 'AI Image Upscaler: Enlarge Photos 2x, 4x or 8x',
     ogDescription:
       'Enlarge small or soft photos with a Real-ESRGAN AI model that rebuilds detail instead of stretching pixels.',
@@ -4683,7 +4683,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       { label: 'Remove background from image', to: '/tools/remove-background-from-image', description: 'Cut the enlarged subject out onto transparency.' },
       { label: 'AI video restoration', to: '/tools/ai-video-restoration', description: 'The equivalent for video frames.' },
     ],
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-11',
     workedExamples: [
       {
         title: 'A 640 x 360 JPEG at 4x with realesrgan-x4plus',

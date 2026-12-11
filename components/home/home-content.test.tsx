@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { indexableToolSlugs } from '@/content/reviewAllowlist';
 import { locales } from '@/i18n/locales';
 
 vi.mock('next/link', () => ({
@@ -38,11 +38,13 @@ describe('MM85 home page (acceptance 5)', () => {
     expect(html).toContain('href="/contact"');
   });
 
-  it('links only review-allowlisted tool pages', () => {
+  it('links only indexable tool pages (the 19 and the quality-gated pages)', () => {
     const html = renderToStaticMarkup(<HomeContent locale="en-US" />);
     const slugs = [...html.matchAll(/href="\/tools\/([^"/]+)"/g)].map((m) => m[1]);
     expect(slugs.length).toBeGreaterThan(15);
-    for (const s of slugs) expect(REVIEW_INDEXED_TOOL_SLUGS as readonly string[]).toContain(s);
+    for (const s of slugs) expect(indexableToolSlugs()).toContain(s);
+    // MM195: the approved upscaler joins the popular list.
+    expect(slugs).toContain('ai-image-upscaler');
   });
 
   it.each(locales.map((l) => [l.code]))('%s renders every section with no raw keys or stray tags', (code) => {

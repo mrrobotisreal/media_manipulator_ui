@@ -46,21 +46,36 @@ describe('toolLinkRel', () => {
 describe('INDEX_MODE (growth G1)', () => {
   const slugs = [...new Set([...TOOL_PAGES.map((t) => t.slug), ...Object.keys(TOOL_ALIAS_OF), 'not-a-tool', ''])];
 
-  it("is 'strict' when G1 ships, with no quality-gated page", () => {
-    expect(INDEX_MODE).toBe('strict');
-    expect(QUALITY_GATED_INDEXABLE_SLUGS).toEqual([]);
+  // MM195 (2026-12-11): Mitch read the AI image upscaler page and approved it for search, the
+  // first quality-gated page, so the mode is 'quality-gated'. Ad eligibility is still the 19.
+  it("is 'quality-gated' since 2026-12-11, with the upscaler as its one approved page", () => {
+    expect(INDEX_MODE).toBe('quality-gated');
+    expect(QUALITY_GATED_INDEXABLE_SLUGS).toEqual(['ai-image-upscaler']);
   });
 
-  it("isIndexableToolSlug equals isReviewIndexedToolSlug for every slug in 'strict', flag off and on", () => {
+  it('isIndexableToolSlug is the 19 (or the flag) plus the quality-gated pages, for every slug, flag off and on', () => {
+    const gated = QUALITY_GATED_INDEXABLE_SLUGS as readonly string[];
     for (const flag of ['', 'true']) {
       vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', flag);
-      for (const slug of slugs) expect(isIndexableToolSlug(slug), `${slug} flag=${flag}`).toBe(isReviewIndexedToolSlug(slug));
+      for (const slug of slugs) {
+        const expected = isReviewIndexedToolSlug(slug) || (gated.includes(slug) && !(slug in TOOL_ALIAS_OF));
+        expect(isIndexableToolSlug(slug), `${slug} flag=${flag}`).toBe(expected);
+      }
     }
     vi.unstubAllEnvs();
   });
 
-  it("indexableToolSlugs() is the 19 in 'strict'", () => {
-    expect([...indexableToolSlugs()]).toEqual([...REVIEW_INDEXED_TOOL_SLUGS]);
+  it('the upscaler is indexable with the flag off, and never ad-eligible', () => {
+    vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
+    expect(isIndexableToolSlug('ai-image-upscaler')).toBe(true);
+    expect(isReviewIndexedToolSlug('ai-image-upscaler')).toBe(false);
+    expect(isAdEligibleToolSlug('ai-image-upscaler')).toBe(false);
+    expect(PENDING_ALLOWLIST as readonly string[]).not.toContain('ai-image-upscaler');
+    vi.unstubAllEnvs();
+  });
+
+  it('indexableToolSlugs() is the 19, then the quality-gated pages', () => {
+    expect([...indexableToolSlugs()]).toEqual([...REVIEW_INDEXED_TOOL_SLUGS, ...QUALITY_GATED_INDEXABLE_SLUGS]);
   });
 
   it('no slug is both pending and quality-gated, and no alias is in either list', () => {

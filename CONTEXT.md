@@ -270,7 +270,7 @@ A thin tool page for a duplicate-intent slug (`mp4-trimmer` → `video-trimmer` 
 _Avoid_: "redirect" (it is not one), "duplicate page".
 
 **Index mode (growth G1)**:
-`INDEX_MODE` in `content/reviewAllowlist.ts`. `'strict'` (the default) indexes the 19 frozen tool pages, as before G1. `'quality-gated'` also indexes `QUALITY_GATED_INDEXABLE_SLUGS`, pages the owner has read and approved, which are never ad-eligible. Every index reader (metadata, sitemap, `/tools`, home, llms.txt, prerendering) asks `isIndexableToolSlug` / `indexableToolSlugs`; the ad guard asks `isAdEligibleToolSlug`. A page moves from `PENDING_ALLOWLIST` to the quality-gated list, never both. Revert: set the mode back to `'strict'`.
+`INDEX_MODE` in `content/reviewAllowlist.ts`. `'strict'` indexes the 19 frozen tool pages, as before G1. `'quality-gated'` (the setting since 2026-12-11, when the owner approved `ai-image-upscaler`, MM195) also indexes `QUALITY_GATED_INDEXABLE_SLUGS`, pages the owner has read and approved, which are never ad-eligible. Every index reader (metadata, sitemap, `/tools`, home, llms.txt, prerendering) asks `isIndexableToolSlug` / `indexableToolSlugs`; the ad guard asks `isAdEligibleToolSlug`. A page moves from `PENDING_ALLOWLIST` to the quality-gated list, never both. Revert: set the mode back to `'strict'`.
 _Avoid_: "the allowlist" for both questions.
 
 **Review mode (`/tools`)**:
