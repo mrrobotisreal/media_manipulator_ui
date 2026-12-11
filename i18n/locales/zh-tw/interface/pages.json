@@ -3642,5 +3642,21 @@
     "missingBody": "當有 AI 應用程式要求連結你的帳號時，就會開啟此頁面。請從 AI 應用程式開始連結。",
     "failed": "發生錯誤。請再試一次。",
     "retry": "再試一次"
+  },
+  "restorationFeature": {
+    "title_other": "用你自己的片段比較 {{count}} 個 AI 修復模型",
+    "titleFallback": "用你自己的片段比較 AI 修復模型",
+    "badge": "免費",
+    "body": "從任何影片中選取最多 {{duration}}，將每個模型的結果與原片並排查看。",
+    "bodyFallback": "從任何影片中選取一小段，將每個模型的結果與原片並排查看。",
+    "cta": "比較模型",
+    "limits": {
+      "label": "修復限制",
+      "clip": "片段最長 {{duration}}",
+      "source": "來源影片最大 {{width}} × {{height}}",
+      "models_other": "可比較 {{count}} 個模型",
+      "aiJob": "每次執行使用 1 個 AI 工作",
+      "fallback": "僅限短片段，每次執行使用 1 個 AI 工作"
+    }
   }
 }
