@@ -87,6 +87,7 @@
         "editCount_other": "{{count}} 次編輯",
         "cost": "{{steps}}，會從今天的額度用掉 {{edits}}（規劃的次數已經扣過）。",
         "costUnlimited": "{{steps}}。你的編輯次數沒有上限。",
+        "costFree_other": "「開始剪輯」會執行這 {{count}} 個步驟，不再額外用掉次數（規劃的次數已經扣過）。",
         "capped_other": "你今天還剩 {{count}} 次編輯，所以剪輯會進行到第 {{n}} 步。",
         "cappedMax": "一次剪輯最多 {{max}} 個步驟，所以這次會進行到第 {{n}} 步。",
         "noneLeft": "今天的編輯次數已用完，所以無法開始剪輯。次數會在 UTC 午夜重新計算。",

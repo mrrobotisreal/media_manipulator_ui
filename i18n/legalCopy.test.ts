@@ -21,7 +21,7 @@ const load = (code: string): Pages =>
   JSON.parse(readFileSync(join(__dirname, "locales", code.toLowerCase(), "interface", "pages.json"), "utf8"));
 const flatten = (v: unknown): string => JSON.stringify(v);
 const en = load("en-US");
-/** The legal pages' current revision day (MM180 and MM208 bumped it from MM154's 2026-12-01). */
+/** The legal pages' current revision day (MM208, then MM180, bumped it from MM154's 2026-12-01). */
 const LEGAL_DAY = "2026-12-10";
 
 /**
@@ -675,9 +675,9 @@ describe("MM107 Medi legal copy", () => {
     }
     // Never claim zero retention or that the providers never store anything.
     expect(sub).not.toMatch(/zero (data )?retention|never (store|keep)s? (any|your) (data|messages)/i);
-    expect(en.privacyPolicy.sections[3].afterBullets?.at(-1)).toContain("Medi");
+    expect(en.privacyPolicy.sections[3].afterBullets?.at(-2)).toContain("Medi"); // MM208 appended the AI-apps paragraph
     expect(en.privacyPolicy.sections[7].bullets?.[7]).toContain("OpenRouter, Inc. and Anthropic");
-    expect(en.termsOfService.sections[5].afterBullets?.at(-1)).toContain("can be wrong");
+    expect(en.termsOfService.sections[5].afterBullets?.at(-2)).toContain("can be wrong");
     expect(en.legalCommon.whatChangedBody).toContain("We added Medi"); // MM154 prepends its note
   });
 
@@ -691,17 +691,17 @@ describe("MM107 Medi legal copy", () => {
       expect(sub[12].paragraphs).toHaveLength(4);
       const text = flatten(sub[12]);
       for (const k of ["OpenRouter", "Anthropic", "1024", "30", "13"]) expect(text).toContain(k);
-      expect(pages.privacyPolicy.sections[3].afterBullets?.at(-1)).toContain("Medi");
-      expect(pages.privacyPolicy.sections[7].bullets?.length).toBeGreaterThanOrEqual(13); // MM180 added Resend after Stripe (MM208 the AI-app bullet)
+      expect(pages.privacyPolicy.sections[3].afterBullets?.at(-2)).toContain("Medi"); // MM208 appended §4's AI-apps paragraph
+      expect(pages.privacyPolicy.sections[7].bullets).toHaveLength(14); // MM208 added the AI-app bullet after [7], MM180 Resend after Stripe
       expect(pages.privacyPolicy.sections[7].bullets?.[7]).toContain("Anthropic");
-      expect(pages.termsOfService.sections[5].afterBullets?.at(-1)).toContain("Medi");
+      expect(pages.termsOfService.sections[5].afterBullets?.at(-2)).toContain("Medi");
       expect(pages.legalCommon.whatChangedBody).toContain("Medi");
       expect(pages.legalCommon.whatChangedBody).toContain("1.13");
       expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
       expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);
       if (code.toLowerCase() === "en-us") return;
       expect(flatten(sub[12])).not.toBe(flatten(en.privacyPolicy.sections[0].subsections?.[12]));
-      expect(pages.termsOfService.sections[5].afterBullets?.at(-1)).not.toBe(en.termsOfService.sections[5].afterBullets?.at(-1));
+      expect(pages.termsOfService.sections[5].afterBullets?.at(-2)).not.toBe(en.termsOfService.sections[5].afterBullets?.at(-2));
     });
   }
 });
@@ -819,7 +819,7 @@ describe("MM154 reviews and feedback legal copy", () => {
       // The size range's upper bound survives; the unit is localized (MB, МБ, Мбайт, メガバイト ...).
       expect(flatten(subs[14])).toMatch(/100[\s  ]?\S/);
       const s34 = pages.privacyPolicy.sections[2].subsections?.[3];
-      expect(s34?.bullets?.length).toBeGreaterThanOrEqual(7); // MM180 (and MM208) added a bullet after [2]
+      expect(s34?.bullets).toHaveLength(8); // MM208 added the AI-apps bullet at [3], MM180 the waitlist bullet at [4]
       expect(s34?.bullets?.[2]).toContain("1.14");
       expect(s34?.bullets?.[2]).toContain("1.15");
       expect(pages.privacyPolicy.sections).toHaveLength(17);
@@ -848,10 +848,68 @@ describe("MM154 reviews and feedback legal copy", () => {
 });
 
 /**
+ * MM208 decision 11: AI apps a user connects (the connector). Privacy §1.16 is new; §3.4 gains a
+ * bullet, §3.5 names the export's connected apps, §4 and §8 name the app the user chose, and Terms
+ * §6 gains a last paragraph. The 2026-12-10 note leads and keeps the 2026-12-01 one behind it.
+ * Later 2026-12-10 tickets (MM180, MM221, MM210, MM200) extend the same note and may add after it.
+ */
+describe("MM208 connected AI apps", () => {
+  it("en-US says what the app receives, what we store and for how long, and nothing more", () => {
+    const sub = en.privacyPolicy.sections[0].subsections?.[15];
+    expect(sub?.title).toBe("1.16 AI Apps You Connect");
+    const text = flatten(sub);
+    for (const fact of [
+      "press Allow on our consent page",
+      "run tools that use your plan's daily allowance; every request also counts against your daily allowance for AI apps",
+      "Your original files are not sent",
+      "under that app's own terms and privacy policy",
+      "one-way hashes",
+      "never the content of your project or of the request, for 30 days",
+      "we delete its record 30 days later",
+      "listed in your data export (without their keys)",
+      "deleted with your account",
+    ]) expect(text).toContain(fact);
+    expect(en.termsOfService.sections[5].afterBullets?.at(-1)).toContain("cannot delete a project, start an export, or change your account or billing");
+    expect(en.legalCommon.whatChangedBody.startsWith("You can now connect an outside AI app")).toBe(true);
+  });
+
+  for (const { code } of locales) {
+    it(`${code}: §1.16, §3.4, §3.5, §4, §8, Terms §6 and the 2026-12-10 note`, () => {
+      const pages = load(code);
+      const sub = pages.privacyPolicy.sections[0].subsections?.[15];
+      expect(sub?.title).toMatch(/^1\.16 /);
+      expect(sub?.paragraphs).toHaveLength(4);
+      expect(flatten(sub)).toMatch(/30/);
+      for (const name of ["Claude", "ChatGPT", "Darkroom"]) expect(flatten(sub)).toContain(name);
+      const s34 = pages.privacyPolicy.sections[2].subsections?.[3];
+      expect(s34?.bullets?.[3]).toContain("1.16");
+      expect(pages.privacyPolicy.sections[2].subsections?.[4].paragraphs).toHaveLength(1);
+      expect(pages.privacyPolicy.sections[3].afterBullets?.at(-1)).toContain("1.16");
+      expect(pages.privacyPolicy.sections[7].bullets?.[8]).toContain("1.16");
+      expect(pages.privacyPolicy.sections[7].bullets?.[8]).toContain("Anthropic");
+      expect(pages.privacyPolicy.sections[7].bullets?.[8]).toContain("OpenAI");
+      const t6 = pages.termsOfService.sections[5].afterBullets?.at(-1) ?? "";
+      expect(t6).toContain("1.16");
+      expect(t6).toContain("16");
+      const note = pages.legalCommon.whatChangedBody;
+      for (const n of ["1.16", "3.4", "3.5", "2026-12-01"]) expect(note).toContain(n);
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-12-10");
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-12-10");
+      if (code.toLowerCase() === "en-us") return;
+      expect(flatten(sub)).not.toBe(flatten(en.privacyPolicy.sections[0].subsections?.[15]));
+      expect(s34?.bullets?.[3]).not.toBe(en.privacyPolicy.sections[2].subsections?.[3].bullets?.[3]);
+      expect(t6).not.toBe(en.termsOfService.sections[5].afterBullets?.at(-1));
+      expect(note.slice(0, 200)).not.toBe(en.legalCommon.whatChangedBody.slice(0, 200));
+    });
+  }
+});
+
+/**
  * MM180 decision 6: the app waitlist. Privacy §1.17 is new (after MM208's §1.16); §1.7 names the
  * one email you can ask for, §3.4 and §3.5 the waitlist entry, §7 consent, §8 names Resend (it
  * was missing from the processors list). Its paragraph sits in the 2026-12-10 note after MM208's,
- * before the chain to the 2026-12-01 note. The Terms are unchanged.
+ * before the chain to the 2026-12-01 note. The Terms are unchanged. Later 2026-12-10 tickets (MM221,
+ * MM210, MM200) may add after it.
  */
 describe("MM180 app waitlist", () => {
   const waitlist = (pages: Pages) =>
@@ -891,20 +949,21 @@ describe("MM180 app waitlist", () => {
       const text = flatten(sub);
       for (const k of ["Android", "iPhone", "Resend", "7", "24", "privacy@media-manipulator.com"]) expect(text).toContain(k);
       const subs = pages.privacyPolicy.sections[0].subsections ?? [];
-      expect(subs.at(-1)).toBe(sub);
+      expect(subs[16]).toBe(sub); // after MM208's 1.16
       expect(flatten(subs[6])).toContain("1.17");
       const s34 = pages.privacyPolicy.sections[2].subsections?.[3];
       expect(s34?.bullets?.filter((b) => b.includes("1.17"))).toHaveLength(1);
-      expect(s34?.bullets?.at(-1)).not.toContain("1.17");
+      expect(s34?.bullets?.[4]).toContain("1.17"); // after MM208's AI-apps bullet at [3]
       expect(pages.privacyPolicy.sections[2].subsections?.[4].paragraphs?.[0]).toContain("1.17");
       expect(pages.privacyPolicy.sections[6].bullets?.[3]).toContain("1.17");
       const bullets = pages.privacyPolicy.sections[7].bullets ?? [];
       const resend = bullets.findIndex((b) => b.includes("Resend"));
-      expect(resend).toBeGreaterThan(0);
+      expect(resend).toBe(10); // after Stripe, which MM208's AI-app bullet moved to [9]
       expect(bullets[resend - 1]).toContain("Stripe");
       for (const n of ["1.7", "1.11", "1.17"]) expect(bullets[resend]).toContain(n);
       const note = pages.legalCommon.whatChangedBody;
       expect(note).toContain("1.17");
+      expect(note.indexOf("1.16")).toBeLessThan(note.indexOf("1.17")); // MM208's paragraph leads
       expect(note.indexOf("1.17")).toBeLessThan(note.indexOf("2026-12-01"));
       expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
       expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);

@@ -16647,7 +16647,7 @@ const ptPtToolPages = {
         },
         {
           question: "Quanto me custa uma edição do copiloto?",
-          answer: "Cada mensagem que faz uma edição utiliza uma das suas edições diárias do copiloto; planear uma edição completa passo a passo utiliza algumas, e cada passo de uma montagem no Darkroom utiliza mais. O painel mostra o que um plano ou uma montagem vai utilizar antes de premir o botão. O guia, as perguntas e as anulações são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
+          answer: "Cada mensagem que faz uma edição utiliza uma das suas edições diárias do copiloto; planear uma edição completa passo a passo utiliza algumas, e executar os passos de um plano com Montar no Darkroom não custa nada a mais. O painel mostra o que um plano vai utilizar antes de premir o botão. O guia, as perguntas e as anulações são gratuitos. O número diário de cada plano está na tabela desta página e na página de preços.",
         },
         {
           question: "Que ferramentas o Medi pode configurar por mim?",
