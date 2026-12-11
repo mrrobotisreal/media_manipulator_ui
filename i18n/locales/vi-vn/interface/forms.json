@@ -492,7 +492,7 @@
         "tooltip": "Codec/định dạng chứa đầu ra. MP3 được hỗ trợ ở mọi nơi; WAV/FLAC/ALAC không mất dữ liệu; AAC hiệu quả cho phát trực tuyến; OGG, Opus, AC3 và DTS dành cho các quy trình cụ thể."
       },
       "bitrate": {
-        "label": "Bitrate (kbps)",
+        "label": "Tốc độ bit (kbps)",
         "tooltipAria": "Về bitrate âm thanh",
         "tooltip": "Kiểm soát chất lượng nén so với kích thước tệp cho các định dạng mất dữ liệu. 128 kbps đủ cho podcast, 192–256 kbps là mặc định tốt cho nhạc, và 320 kbps là chất lượng MP3 tối đa. Bỏ qua với WAV, FLAC và ALAC (không mất dữ liệu)."
       },
@@ -673,10 +673,10 @@
       "roomSize": "Kích thước phòng",
       "roomRange": "0% đến 100%",
       "wetDry": "Tỷ lệ Wet/Dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Khô ← → Ướt"
     },
     "delay": {
-      "title": "Delay & Echo",
+      "title": "Delay & tiếng vọng",
       "tooltip": "Thêm một bản sao bị trễ của tín hiệu. Echo là một lần lặp; multi-tap thêm nhiều tiếng vọng lệch nhau; ping-pong nảy qua lại giữa trái và phải. Thời gian (ms), % hồi tiếp và mức wet định hình các lần lặp.",
       "enable": "Bật Delay",
       "typeLabel": "Loại delay",

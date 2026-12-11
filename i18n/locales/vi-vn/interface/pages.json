@@ -249,7 +249,7 @@
           "Chuyển đổi giữa MP3, WAV, AAC, OGG, FLAC, ALAC, Opus, AC3",
           "Cắt đoạn, fade in/out, chuẩn hóa và khuếch đại",
           "Thiết lập EQ, độ rộng stereo, pan, cân bằng, chuyển sang mono",
-          "Reverb, delay, chorus, flanger, tremolo, vibrato",
+          "Vang (reverb), trễ (delay), chorus, flanger, tremolo, vibrato",
           "Giảm nhiễu, khử ù, khử clip, loại bỏ khoảng lặng",
           "Dịch cao độ, kéo giãn thời gian, âm thanh không gian"
         ]
@@ -1448,7 +1448,7 @@
             ],
             "bullets": [
               "các trang đã xem và thời gian bạn thực sự tương tác với chúng;",
-              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
+              "những phần nào của trang bạn xem và bạn nhấp vào đâu trên trang, chỉ dưới dạng vị trí, không bao giờ ghi lại nội dung bạn gõ;",
               "công cụ bạn đã dùng và kết quả — tệp được chọn, tải lên bắt đầu hoặc thất bại, tác vụ bắt đầu, hoàn tất hoặc thất bại, kết quả được xem trước, tải xuống bắt đầu hoặc hoàn tất;",
               "phần mở rộng tệp, kích thước tệp và loại phương tiện của tệp bạn đã xử lý;",
               "các cài đặt công cụ bạn đã chọn, được ghi dưới dạng giá trị thiết lập sẵn hoặc khoảng thay vì văn bản tự do;",
@@ -2926,7 +2926,7 @@
     },
     "darkroomTip": "Kết xuất một câu thoại trên ElevenLabs, tải xuống, rồi thả âm thanh vào khay phương tiện của Darkroom để đặt dưới bản dựng của bạn.",
     "sumrak": "Chúng cũng thuyết minh các câu chuyện trong Сумрак, ứng dụng học tiếng Nga tôi đã xây dựng. <linkSumrak>Đọc thêm trên winapps.io</linkSumrak>.",
-    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
+    "sumrakImageAlt": "Biểu tượng và logo chữ của ứng dụng Сумрак với khẩu hiệu “Learn Russian, one nightmare at a time” (“Học tiếng Nga, mỗi lần một cơn ác mộng”)",
     "home": {
       "eyebrow": "Giọng nói",
       "title": "Nghe giọng nói đằng sau Media Manipulator",
