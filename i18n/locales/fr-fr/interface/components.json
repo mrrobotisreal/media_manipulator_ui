@@ -275,7 +275,8 @@
     "processingAudio": "Traitement de l'audio…",
     "captionsReady": "Sous-titres prêts",
     "binUpdateFailed": "Impossible de mettre à jour le chutier",
-    "assetDeleteFailed": "Impossible de supprimer ce média"
+    "assetDeleteFailed": "Impossible de supprimer ce média",
+    "deriveNothingAdded": "Rien n’a été ajouté au chutier. Réessayez dans un instant."
   },
   "resultPanel": {
     "ariaLabel": "Résultat",
