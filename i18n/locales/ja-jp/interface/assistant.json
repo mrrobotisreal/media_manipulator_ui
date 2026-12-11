@@ -168,7 +168,13 @@
         "cropAspect": "{{aspect}}に切り抜きました",
         "cropReset": "切り抜きを解除しました",
         "addText": "テキストレイヤーを追加しました",
-        "updateText": "{{layer}}を変更しました"
+        "updateText": "{{layer}}を変更しました",
+        "addShape": {
+          "rect": "長方形を追加しました",
+          "ellipse": "楕円を追加しました",
+          "line": "線を追加しました"
+        },
+        "updateShape": "{{layer}}を変更しました"
       },
       "colors": {
         "red": "赤",

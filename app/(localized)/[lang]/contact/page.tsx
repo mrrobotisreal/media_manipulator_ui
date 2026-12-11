@@ -32,7 +32,7 @@ export default async function Contact({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLd path="/contact" />
+      <JsonLd path="/contact" locale={locale} />
       <ContactPage locale={locale} />
     </>
   );

@@ -9,6 +9,7 @@ import { Panel } from '@/components/darkroom/panel';
 import { TutorialByline, TutorialScreenshot } from '@/components/articles/article-byline';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 /**
  * Render a localised list item whose source value may contain inline
@@ -52,6 +53,7 @@ const VideoGettingStartedTutorial: React.FC<{ locale?: string }> = ({ locale }) 
       </aside>
       <div className="flex-1 min-w-0">
       <Panel level="1"><div className="prose prose-invert max-w-none text-muted-foreground">
+          <Breadcrumbs path="/tutorials/video/getting-started" locale={locale} />
           <p className="text-sm uppercase tracking-wide text-data font-medium">{t('tutorialVideoGettingStarted.eyebrow')}</p>
           <h1 className="text-4xl font-bold mb-3 text-card-foreground">{t('tutorialVideoGettingStarted.title')}</h1>
           <TutorialByline path="/tutorials/video/getting-started" locale={locale} />

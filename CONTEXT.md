@@ -80,10 +80,10 @@ A reference output PNG `lib/photo/fixtures/goldens/<doc>.<image>.png` made by `n
 The HSL panel action that sets saturation to -100 on every hue range except the chosen one (`greyExcept` in `lib/photo/layerOps.ts`): "everything grey except red".
 
 **Mask**:
-A layer's selection (`layer.mask`): folded components (gradient, radial, brush, luminosity, colour range, subject; add / subtract / intersect left to right), then feather (Gaussian, sigma = feather/100 x 0.05 x long side), invert, opacity. Computed on the geometry-corrected source once per distinct mask; a layer may carry the mask inline or reference a named one in `doc.masks` with `{ref}`. The math is in `lib/photo/colorMath.ts` (`renderMaskCPU`); the WebGL passes are `gl/shaders/maskGeoSource.ts`, cached by `gl/maskPlan.ts` keys.
+A layer's selection (`layer.mask`): folded components (gradient, radial, brush, luminosity, colour range, subject; add / subtract / intersect left to right), then feather (Gaussian, sigma = feather/100 x 0.05 x long side), invert, opacity. Stored in **source space** from `PhotoDoc` version 2 (MM143): parametric coordinates and brush/subject rasters are normalised to the original image, and every renderer evaluates them at the geometry source point of each output pixel (`geometrySourcePoint`), so a mask stays on the picture through rotate, straighten, flip, perspective and crop; feather sigma uses the source long side. Version 1 documents (masks in the geometry-corrected frame) still render as before and are converted once when the editor opens them (`geometryOps.upgradePhotoDoc`). Computed once per distinct mask; a layer may carry the mask inline or reference a named one in `doc.masks` with `{ref}`. The math is in `lib/photo/colorMath.ts` (`renderMaskCPU`); the WebGL passes are `gl/shaders/maskGeoSource.ts`, cached by `gl/maskPlan.ts` keys.
 
 **Geometry space**:
-The image after `doc.geometry` (rotate -> flip -> perspective -> crop, canvas grown to the rotated box). Mask coordinates, brush PNGs and heal-stroke display coordinates are all normalised to it; changing the crop re-maps parametric masks and re-samples brush PNGs (`geometryOps.applyCropRemap`).
+The image after `doc.geometry` (rotate -> flip -> perspective -> crop, canvas grown to the rotated box): the displayed frame. Tools draw and hit-test in it and store in source space (`maskOps.toolFrame`, `componentToSource` / `componentToDisplay`, heal strokes through `geometrySourcePoint`); a geometry change never touches masks (MM143). Before version 2, mask coordinates and brush PNGs were normalised to this frame and a crop re-mapped them.
 
 **Heal base**:
 The latest `doc.heals[].baseRef` (`bases/<hash>.png` on the server, `local:<id>` for a guest). Renderers start from it instead of the original; the editor swaps the preview source when the doc's current base changes, so undoing a heal reverts the pixels.
@@ -252,7 +252,7 @@ _Avoid_: calling it a transcript; the transcript is the `transcript` kind.
 ### Advertising (MM82, ADR-0016)
 
 **Ad-eligible path**:
-A page that may host an ad unit and therefore the only kind of page that loads Google's ad script: today an allowlisted `/tools/<slug>` (`content/reviewAllowlist.ts`); MM89 adds blog posts and tutorials. `isAdEligiblePath()` in `lib/adsenseConfig.ts` (after `toAdPathname()` folds the internal `/en` rewrite). With `NEXT_PUBLIC_ADSENSE_ENABLED=true` the loader (`components/ads/adsense-loader.tsx`, rendered by `LayoutBootstrap`) runs there under the Consent Mode defaults, all ad signals denied. Home, `/tools`, pricing, account, legal and every other page are never ad-eligible.
+A page that may host an ad unit and therefore the only kind of page that loads Google's ad script: today one of the 19 frozen `/tools/<slug>` pages (`REVIEW_INDEXED_TOOL_SLUGS` read through `isAdEligibleToolSlug`, `content/reviewAllowlist.ts`); MM89 adds blog posts and tutorials. Since growth G1 this is a separate answer from "may be indexed": neither `NEXT_PUBLIC_SEO_FULL_INDEX` nor a page approved for search (`QUALITY_GATED_INDEXABLE_SLUGS`) can make a page ad-eligible. `isAdEligiblePath()` in `lib/adsenseConfig.ts` (after `toAdPathname()` folds the internal `/en` rewrite). With `NEXT_PUBLIC_ADSENSE_ENABLED=true` the loader (`components/ads/adsense-loader.tsx`, rendered by `LayoutBootstrap`) runs there under the Consent Mode defaults, all ad signals denied. Home, `/tools`, pricing, account, legal and every other page are never ad-eligible.
 _Avoid_: "ad page", "monetised page".
 
 **Ad unit**:
@@ -267,6 +267,10 @@ _Avoid_: "SEO copy", "long-form pages".
 **Alias page**:
 A thin tool page for a duplicate-intent slug (`mp4-trimmer` → `video-trimmer` and 13 others, `TOOL_ALIAS_OF` in `content/toolAliases.ts`, stamped onto `ToolPageContent.aliasOf`). It keeps its URL, H1, a 120–200 word intro and its own panel (so `tool_viewed` fires with its own slug), links its primary instead of repeating the body, canonicalises to the primary, is `noindex, follow` with no hreflang or JSON-LD in every mode, and is never in `/tools`, the sitemap or llms.txt. Search on `/tools` finds the primary under the alias's name. Not a tool: counts of tools exclude aliases. `npm run audit:ads` fails a build that links one.
 _Avoid_: "redirect" (it is not one), "duplicate page".
+
+**Index mode (growth G1)**:
+`INDEX_MODE` in `content/reviewAllowlist.ts`. `'strict'` (the default) indexes the 19 frozen tool pages, as before G1. `'quality-gated'` also indexes `QUALITY_GATED_INDEXABLE_SLUGS`, pages the owner has read and approved, which are never ad-eligible. Every index reader (metadata, sitemap, `/tools`, home, llms.txt, prerendering) asks `isIndexableToolSlug` / `indexableToolSlugs`; the ad guard asks `isAdEligibleToolSlug`. A page moves from `PENDING_ALLOWLIST` to the quality-gated list, never both. Revert: set the mode back to `'strict'`.
+_Avoid_: "the allowlist" for both questions.
 
 **Review mode (`/tools`)**:
 While `NEXT_PUBLIC_SEO_FULL_INDEX` is off, `/tools` shows the copy-bar tools as full cards and every other non-alias tool in a closed, server-rendered `<details>` per category whose links carry `rel="nofollow"` (`buildCatalogTools` in `components/tools/tool-catalog-data.ts`). A search opens the lists. With the flag on, everything is a full card.

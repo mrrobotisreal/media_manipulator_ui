@@ -89,7 +89,7 @@ const ptPtToolPages = {
       ],
       whenNotToUse: 'O Motion anima arte vetorial; não edita vídeo nem fotografias. Se o seu ponto de partida é filmagem, o Darkroom é o editor indicado e a página de vídeo para GIF transforma um clipe num GIF. Também não é um vetorizador para imagens raster complexas: uma fotografia convertida em traçados fica pesada e o resultado não se anima de forma significativa. As animações que dependem de filtros, efeitos de texto ou máscaras avançadas não sobrevivem intactas a uma exportação Lottie (a caixa de diálogo lista o que foi descartado), pelo que, para esses destinos, fique pelas exportações de SVG animado, React ou JavaScript. Por fim, a saída MP4 ou WebM depende do suporte de WebCodecs do seu navegador e do seu plano, por isso consulte a tabela de planos antes de planear uma entrega em vídeo.',
       whyMediaManipulator: [
-        'Um verdadeiro editor de camadas e fotogramas-chave, com pausas, curvas personalizadas e animadores avançados, e não uma galeria de modelos.',
+        'Um verdadeiro editor de camadas e fotogramas-chave, com pausas, curvas personalizadas e animadores avançados. Os seus seis modelos são pontos de partida que edita como qualquer desenho, e não uma galeria de clipes acabados.',
         'Exportações tanto para designers como para programadores: SVG animado, Lottie, React, JavaScript ou TypeScript, Flutter e GIF a partir de um único projeto.',
         'As exportações são feitas no seu navegador, e o único código de terceiros que uma exportação usa tem licença permissiva (anime.js sob MIT; flutter_svg e webview_flutter para Flutter), com o respetivo aviso de licença mantido no ficheiro.',
       ],
@@ -101,7 +101,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Que formatos posso exportar?',
-          answer: 'SVG estático, SVG animado (CSS, ou um pequeno script incorporado quando necessário), Lottie JSON, um componente React (.tsx), um módulo JavaScript ou TypeScript, um widget Flutter (.dart) e um GIF animado. Por predefinição, o SVG animado está disponível em todos os planos, o Lottie a partir da conta gratuita, e React, JS/TS, Flutter e GIF a partir do Premium. Quais destes o seu plano inclui, e o número diário de exportações, são indicados na tabela de planos nesta página.',
+          answer: 'SVG estático, SVG animado (CSS, ou um pequeno script incorporado quando necessário), Lottie JSON, um componente React (.tsx), um módulo JavaScript ou TypeScript, um widget Flutter (.dart) e um GIF animado. O SVG estático é gratuito em todos os planos e nunca é contabilizado. Os outros formatos que cada plano inclui, e quantas exportações permite por dia, vêm diretamente dos nossos servidores: os exemplos ao vivo e a tabela de planos nesta página mostram-nos.',
         },
         {
           question: 'Quais são os limites?',
@@ -15977,7 +15977,7 @@ const ptPtToolPages = {
         'Define o ângulo a partir de uma linha que desenha: a inclinação da linha é reduzida ao intervalo (-45, 45] graus e subtraída, por isso tanto serve uma linha ao longo do horizonte como uma ao longo do aro de uma porta.',
         'Recorta automaticamente para o maior retângulo centrado com as proporções da tela rodada cujo perímetro inteiro cai dentro da imagem rodada, encontrado por uma pesquisa binária de 30 passos.',
         'Preenche os cantos vazios com transparência, com o píxel da margem prolongado ou com uma cor sólida, quando prefere manter todo o enquadramento rodado.',
-        'Mantém as máscaras alinhadas: cada máscara é guardada no espaço endireitado e recortado, e a exportação aplica a mesma geometria ao original.',
+        'Mantém as máscaras sobre a imagem: cada máscara é guardada em relação à fotografia original e desenhada através da geometria atual, por isso acompanha qualquer rotação, inversão, correção de perspetiva ou recorte, e a exportação aplica a mesma geometria ao original.',
       ],
       flowSteps: [
         {
@@ -16067,7 +16067,7 @@ const ptPtToolPages = {
         },
         {
           question: 'O que acontece a uma máscara que pintei antes de endireitar?',
-          answer: 'As máscaras vivem no enquadramento corrigido. Alterar o recorte volta a mapear todas as coordenadas das máscaras e reamostra as pinceladas no novo espaço, na mesma edição, por isso o ajuste continua sobre o mesmo conteúdo da imagem.',
+          answer: 'Fica na mesma parte da fotografia. As máscaras são guardadas em relação à imagem original e não ao enquadramento corrigido, por isso endireitar, rodar um quarto de volta, inverter, corrigir a perspetiva ou recortar mais tarde leva cada máscara e cada pincelada juntamente com a imagem, e Desfazer repõe tudo exatamente como estava.',
         },
       ],
       supportedFormats: {

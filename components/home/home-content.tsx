@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 
 import { Panel } from '@/components/darkroom/panel';
-import { REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { indexableToolSlugs } from '@/content/reviewAllowlist';
 import type { ToolPageContent } from '@/content/toolPages';
 import { getLocalizedToolPages } from '@/i18n/toolPageContent';
 import { EditorLabel } from '@/components/editor-label';
@@ -45,7 +45,7 @@ export function HomeContent({ locale, reviews }: { locale?: string; reviews?: Re
   // Content Studio and Motion are featured separately on /tools (editors, not
   // conversions), so they are excluded here.
   const localizedTools = getLocalizedToolPages(locale ?? 'en-US');
-  const popular: ToolPageContent[] = REVIEW_INDEXED_TOOL_SLUGS.filter(
+  const popular: ToolPageContent[] = indexableToolSlugs().filter(
     (slug) => slug !== 'content-studio' && slug !== 'motion' && slug !== 'aperture'
   )
     .map((slug) => localizedTools.find((tool) => tool.slug === slug))

@@ -120,6 +120,7 @@
       "rejected": "No se ha podido aplicar esa edición, así que no ha cambiado nada.",
       "turnsLeft_one": "Te queda {{count}} edición hoy",
       "turnsLeft_other": "Te quedan {{count}} ediciones hoy",
+      "turnsLeft_many": "Te quedan {{count}} ediciones hoy",
       "turnsUnlimited": "Ediciones ilimitadas",
       "preview": "Dejar que {{brand}} vea la vista previa",
       "previewOn": "{{brand}} puede ver una vista previa pequeña de tu foto.",
@@ -177,7 +178,13 @@
         "cropAspect": "He recortado a {{aspect}}",
         "cropReset": "He quitado el recorte",
         "addText": "He añadido una capa de texto",
-        "updateText": "He modificado la capa {{layer}}"
+        "updateText": "He modificado la capa {{layer}}",
+        "addShape": {
+          "rect": "He añadido un rectángulo",
+          "ellipse": "He añadido una elipse",
+          "line": "He añadido una línea"
+        },
+        "updateShape": "He modificado la capa {{layer}}"
       },
       "colors": {
         "red": "rojo",
@@ -190,7 +197,6 @@
         "magenta": "magenta",
         "custom": "el color elegido"
       },
-      "turnsLeft_many": "Te quedan {{count}} ediciones hoy",
       "studio": {
         "allClips": "todos los clips",
         "titleClip": "el título",
@@ -206,6 +212,7 @@
           "transform": "{{clip}} movido y escalado",
           "keyframes_one": "{{clip}} animado con {{count}} fotograma clave",
           "keyframes_other": "{{clip}} animado con {{count}} fotogramas clave",
+          "keyframes_many": "{{clip}} animado con {{count}} fotogramas clave",
           "title": {
             "lowerThird": "Rótulo inferior añadido en {{at}} s",
             "title": "Cartela de título añadida en {{at}} s",
@@ -224,7 +231,6 @@
           "captionWords_other": "{{count}} palabras de subtítulos enfatizadas",
           "captionWords_many": "{{count}} palabras de subtítulos enfatizadas",
           "canvas": "Formato de imagen cambiado a {{aspect}}",
-          "keyframes_many": "{{clip}} animado con {{count}} fotogramas clave",
           "rippleRange": "Cortados {{seconds}} s de {{from}} s a {{to}} s y cerrado el hueco",
           "addClip": "{{name}} añadido a {{track}} en {{at}} s",
           "addClipEnd": "{{name}} añadido al final de {{track}}"

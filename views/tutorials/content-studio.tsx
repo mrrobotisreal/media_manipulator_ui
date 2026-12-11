@@ -11,6 +11,7 @@ import { localizeHref } from '@/i18n/locales';
 import { toolLinkRel } from '@/content/reviewAllowlist';
 import { Panel } from '@/components/darkroom/panel';
 import { MagicCard } from '@/components/magicui/magic-card';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 const SHOT_BASE = 'https://pub-13a4fdf185fa488299e681e08dd9f856.r2.dev';
 const SCREENSHOTS = {
@@ -63,6 +64,7 @@ const ContentStudioTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
         </aside>
         <div className="flex-1 min-w-0">
           <Panel level="1"><div className="prose prose-invert max-w-none text-muted-foreground">
+              <Breadcrumbs path="/tutorials/content-studio" locale={locale} />
               <p className="text-sm uppercase tracking-wide text-data font-medium">{t(`${K}.eyebrow`)}</p>
               <h1 className="text-4xl font-bold mb-3 text-card-foreground">{t(`${K}.title`)}</h1>
               <TutorialByline path="/tutorials/content-studio" locale={locale} />

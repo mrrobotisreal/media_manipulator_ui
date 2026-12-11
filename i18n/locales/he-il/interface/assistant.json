@@ -178,7 +178,13 @@
         "cropAspect": "חתכתי ליחס {{aspect}}",
         "cropReset": "הסרתי את החיתוך",
         "addText": "הוספתי שכבת טקסט",
-        "updateText": "שיניתי את השכבה {{layer}}"
+        "updateText": "שיניתי את השכבה {{layer}}",
+        "addShape": {
+          "rect": "הוספתי מלבן",
+          "ellipse": "הוספתי אליפסה",
+          "line": "הוספתי קו"
+        },
+        "updateShape": "שיניתי את השכבה {{layer}}"
       },
       "colors": {
         "red": "אדום",
@@ -206,6 +212,7 @@
           "transform": "{{clip}} הוזז ושונה בגודלו",
           "keyframes_one": "{{clip}} הונפש עם פריים מפתח {{count}}",
           "keyframes_other": "{{clip}} הונפש עם {{count}} פריימי מפתח",
+          "keyframes_two": "{{clip}} הונפש עם {{count}} פריימי מפתח",
           "title": {
             "lowerThird": "נוספה כותרת תחתונה ב-{{at}} שנ׳",
             "title": "נוסף כרטיס כותרת ב-{{at}} שנ׳",
@@ -224,7 +231,6 @@
           "captionWords_other": "הודגשו {{count}} מילות כתובית",
           "captionWords_two": "הודגשו {{count}} מילות כתובית",
           "canvas": "יחס התמונה שונה ל-{{aspect}}",
-          "keyframes_two": "{{clip}} הונפש עם {{count}} פריימי מפתח",
           "rippleRange": "נחתכו {{seconds}} שנ׳ מ־{{from}} עד {{to}} שנ׳ והפער נסגר",
           "addClip": "{{name}} נוסף ל-{{track}} ב-{{at}} שנ׳",
           "addClipEnd": "{{name}} נוסף לסוף {{track}}"

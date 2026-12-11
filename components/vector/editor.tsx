@@ -61,6 +61,8 @@ import type { LottieImport } from '@/lib/vector/import/lottie';
 import { looksLikeLottie, runLottieImport } from '@/lib/vector/import/lottieImportFlow';
 import { isIrreversibleActionHidden } from '@/lib/translator/mode';
 import { blankDoc, classifyProjectId, docFileName, newLocalProjectId } from '@/lib/vector/projects';
+import { templateStarterDoc } from '@/lib/vector/templateExamples';
+import type { TemplateKind } from '@/lib/vector/templates';
 import { VectorApiError, getVectorProject } from '@/lib/vector/projectsApi';
 import { getCurrentIdToken } from '@/lib/firebase';
 import { TOOL_SHORTCUTS, type DrawToolId, type ToolId } from '@/lib/vector/tools/types';
@@ -140,6 +142,11 @@ export interface MotionEditorProps {
    * itself; a caller's callback runs as well.
    */
   onAnimatorUsed?: (animator: AnimatorId) => void;
+  /**
+   * MM196: `/motion/new?template=<kind>` (already validated by the route). Applied once, to a
+   * NEW project only (`projectId === 'new'`); ignored for a draft or an account project.
+   */
+  template?: TemplateKind | null;
 }
 
 const TOOLS: Array<{ id: ToolId; icon: React.ComponentType<{ className?: string }> }> = [
@@ -169,7 +176,7 @@ type Phase =
  * The chrome follows the locale's direction (Hebrew/Arabic mirror); the canvas
  * itself stays LTR.
  */
-export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: MotionEditorProps) {
+export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed, template = null }: MotionEditorProps) {
   const { t, dir } = useLocalization('interface');
   const localized = useLocalizedHref();
   const doc = useVectorStore((s) => s.doc);
@@ -205,7 +212,13 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
   const [reloadAsk, setReloadAsk] = React.useState(false);
   // MM49: consent-gated vector_* events (lib/vector/analytics.ts).
   const routeKind = classifyProjectId(projectId).kind;
-  const va = useVectorAnalytics({ ready: phase.kind === 'ready', source: routeKind === 'server' ? 'account' : routeKind === 'local' ? 'draft' : 'new' });
+  // MM196: a template link only ever starts a NEW project.
+  const startTemplate = routeKind === 'new' ? template : null;
+  const va = useVectorAnalytics({
+    ready: phase.kind === 'ready',
+    source: routeKind === 'server' ? 'account' : routeKind === 'local' ? 'draft' : 'new',
+    fromTemplate: !!startTemplate,
+  });
   const toolUsed = React.useCallback(
     (tool: DrawToolId) => {
       va.toolUsed(tool);
@@ -281,7 +294,13 @@ export default function MotionEditor({ projectId, onToolUsed, onAnimatorUsed }: 
       if (route.kind === 'new') {
         const id = newLocalProjectId();
         idRef.current = id;
-        useVectorStore.getState().load(id, blankDoc(), t('vector.untitled'));
+        // MM196: opened from an example on /tools/motion: the same starter document the example
+        // shows (localized text). It is written as the draft at once, so a reload of the
+        // replaced URL reopens it; the query is dropped below, so it is applied only this once.
+        const fromTemplate = startTemplate ? templateStarterDoc(startTemplate, (k, v) => String(t(k, v as Record<string, unknown>))) : null;
+        const name = fromTemplate && startTemplate ? String(t(`vector.templates.${startTemplate}`)) : t('vector.untitled');
+        useVectorStore.getState().load(id, fromTemplate ?? blankDoc(), name);
+        if (fromTemplate) void putVectorDraft({ projectId: id, name, savedAt: Date.now(), baseRevision: null, document: fromTemplate });
         // Keep the URL stable across reloads without a navigation (Next 16
         // integrates history.replaceState with the router).
         try {

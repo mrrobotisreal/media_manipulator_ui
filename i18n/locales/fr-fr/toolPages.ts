@@ -87,7 +87,7 @@ const frToolPages = {
       ],
       whenNotToUse: 'Motion anime des dessins vectoriels ; il ne monte ni vidéo ni photographies. Si votre point de départ est une séquence filmée, Darkroom est l’éditeur et la page de conversion de vidéo en GIF transforme un clip en GIF. Ce n’est pas non plus un vectoriseur pour les images matricielles complexes : une photographie tracée en chemins sera lourde et le résultat ne s’animera pas de façon significative. Les animations qui dépendent de filtres, d’effets de texte ou de masques avancés ne survivront pas intactes à un export Lottie (la boîte de dialogue liste ce qui a été écarté) ; pour ces cibles, tenez-vous aux exports SVG animé, React ou JavaScript. Enfin, la sortie MP4 ou WebM dépend de la prise en charge de WebCodecs par votre navigateur et de votre offre ; consultez donc le tableau des offres avant de prévoir un livrable vidéo.',
       whyMediaManipulator: [
-        'Un véritable éditeur à calques et images clés, avec maintiens, courbes personnalisées et animateurs avancés, pas une galerie de modèles.',
+        'Un véritable éditeur à calques et images clés, avec maintiens, courbes personnalisées et animateurs avancés. Ses six modèles sont des points de départ que vous modifiez comme n’importe quel dessin, pas une galerie de clips tout faits.',
         'Des exports pour les designers comme pour les développeurs : SVG animé, Lottie, React, JavaScript ou TypeScript, Flutter et GIF à partir d’un seul projet.',
         'Les exports sont créés dans votre navigateur, et le seul code tiers qu’un export utilise est sous licence permissive (anime.js sous MIT ; flutter_svg et webview_flutter pour Flutter), sa mention de licence étant conservée dans le fichier.',
       ],
@@ -99,7 +99,7 @@ const frToolPages = {
         },
         {
           question: 'Quels formats puis-je exporter ?',
-          answer: 'SVG statique, SVG animé (CSS, ou un petit script intégré si nécessaire), Lottie JSON, un composant React (.tsx), un module JavaScript ou TypeScript, un widget Flutter (.dart) et un GIF animé. Par défaut, le SVG animé est inclus dans toutes les offres, Lottie à partir du compte gratuit, et React, JS/TS, Flutter et GIF à partir de Premium. Les formats inclus dans votre offre et le nombre d’exports quotidiens sont indiqués dans le tableau des offres sur cette page.',
+          answer: 'SVG statique, SVG animé (CSS, ou un petit script intégré si nécessaire), Lottie JSON, un composant React (.tsx), un module JavaScript ou TypeScript, un widget Flutter (.dart) et un GIF animé. Le SVG statique est gratuit dans toutes les offres et n’est jamais décompté. Les autres formats inclus dans chaque offre, et le nombre d’exports qu’elle autorise par jour, viennent directement de nos serveurs : les exemples en direct et le tableau des offres sur cette page les affichent.',
         },
         {
           question: 'Quelles sont les limites ?',
@@ -15975,7 +15975,7 @@ const frToolPages = {
         'Règle l’angle à partir d’une ligne que vous tracez : l’inclinaison de la ligne est ramenée dans (-45, 45] degrés puis soustraite, si bien qu’une ligne tracée le long d’un horizon convient aussi bien qu’une ligne le long d’un chambranle de porte.',
         'Recadre automatiquement sur le plus grand rectangle centré, aux proportions du canevas pivoté, dont tout le périmètre tombe à l’intérieur de la source pivotée, trouvé par une recherche dichotomique en 30 étapes.',
         'Remplit les coins vides de transparence, du pixel de bord le plus proche ou d’une couleur unie si vous préférez garder tout le cadre pivoté.',
-        'Garde les masques alignés : chaque masque est stocké dans l’espace redressé et recadré, et l’export applique la même géométrie à l’original.',
+        'Garde les masques sur l’image : chaque masque est stocké par rapport à la photo d’origine et dessiné à travers la géométrie actuelle, il suit donc toute rotation, tout retournement, toute correction de perspective ou tout recadrage, et l’export applique la même géométrie à l’original.',
       ],
       flowSteps: [
         {
@@ -16065,7 +16065,7 @@ const frToolPages = {
         },
         {
           question: 'Que devient un masque peint avant le redressement ?',
-          answer: 'Les masques vivent dans le cadre corrigé. Modifier le recadrage reprojette chaque coordonnée de masque et rééchantillonne les coups de pinceau dans le nouvel espace au sein de la même retouche : le réglage reste ainsi sur le même contenu de l’image.',
+          answer: 'Il reste sur la même partie de la photo. Les masques sont stockés par rapport à l’image d’origine, et non au cadre corrigé : redresser, pivoter d’un quart de tour, retourner, corriger la perspective ou recadrer ensuite déplace chaque masque et chaque coup de pinceau avec l’image, et Annuler les remet exactement en place.',
         },
       ],
       supportedFormats: {

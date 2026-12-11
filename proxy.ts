@@ -62,6 +62,11 @@ export function isEnglishOnlyPath(path: string): boolean {
  * (`/de/signup` → `/sign-up`, the rule above). A target's own query wins: `auth=signin` opens
  * the sign-in window (`lib/auth/authParam.ts`). `/docs` changes when a public API and its
  * docs exist.
+ *
+ * MM231: short tool addresses that 404ed, each with one meaning, sent to the indexed primary
+ * page (never an alias, a noindex or a held page; `proxy.test.ts` checks that against the
+ * registry). A guess that could mean two tools (`/tools/compress`, `/tools/gif`,
+ * `/tools/transcribe`, `/tools/gif-maker`) stays a 404 rather than pick one.
  */
 export const LEGACY_PATH_REDIRECTS: Readonly<Record<string, string>> = {
   '/login': '/account?auth=signin',
@@ -74,6 +79,15 @@ export const LEGACY_PATH_REDIRECTS: Readonly<Record<string, string>> = {
   '/docs': '/tutorials',
   // MM193 decision 6.
   '/privacy': '/privacy-policy',
+  // MM231 (Grok, 2026-12-10: `/tools/extract-audio` was a 404).
+  '/tools/extract-audio': '/tools/extract-audio-from-video',
+  '/tools/video-to-audio': '/tools/extract-audio-from-video',
+  '/tools/remove-background': '/tools/remove-background-from-image',
+  '/tools/background-remover': '/tools/remove-background-from-image',
+  '/tools/trim-video': '/tools/video-trimmer',
+  '/tools/resize-image': '/tools/image-resizer',
+  '/tools/image-compressor': '/tools/compress-image',
+  '/tools/remove-exif': '/tools/remove-exif-metadata',
 };
 
 /** The 308 for a legacy `path` (locale prefix already removed), or null. */

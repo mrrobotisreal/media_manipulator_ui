@@ -6,6 +6,7 @@ import { Panel } from '@/components/darkroom/panel';
 import { localizeHref } from '@/i18n/locales';
 import { PRIVACY_EMAIL, SUPPORT_EMAIL } from '@/lib/contact';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 /**
  * MM85 `/contact`. Everything a reviewer or a visitor needs is server-rendered:
@@ -57,6 +58,7 @@ const ContactPage: React.FC<{ locale?: string }> = ({ locale }) => {
   return (
     <div className="px-4 sm:px-6" data-testid="contact-page">
       <Panel level="1" as="section" className="mx-auto my-2 max-w-5xl">
+        <Breadcrumbs path="/contact" locale={locale} />
         <h1 className="mb-3 text-4xl font-bold text-card-foreground">{t(`${K}.title`)}</h1>
         <p className="mb-8 text-lg text-muted-foreground" data-section="contact-intro">{t(`${K}.intro`)}</p>
 

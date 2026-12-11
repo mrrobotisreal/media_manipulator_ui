@@ -36,7 +36,18 @@ export const SHARED_GOLDEN_DOCS = [
   'detail-all',
 ];
 /** Golden docs whose output is geometry-resampled: comparisons exclude this many px at every output edge. */
-export const GEOMETRY_BORDER_PX: Record<string, number> = { 'geometry-rotate-crop': 2, 'geometry-perspective': 2, 'geometry-straighten-edge': 2 };
+export const GEOMETRY_BORDER_PX: Record<string, number> = {
+  'geometry-rotate-crop': 2,
+  'geometry-perspective': 2,
+  'geometry-straighten-edge': 2,
+  // MM143: masks in source space under every geometry, and the version 1 conversion golden.
+  'mask-src-rotate90': 2,
+  'mask-src-straighten': 2,
+  'mask-src-flip': 2,
+  'mask-src-perspective': 2,
+  'mask-src-crop-after-rotate': 2,
+  'mask-v1-rotate-brush': 2,
+};
 
 export function readImage(name: string): FloatImage {
   const png = PNG.sync.read(readFileSync(join(DIR, 'images', `${name}.png`)));
@@ -168,6 +179,9 @@ export function makeBrushPng(width: number, height: number, fn: (x: number, y: n
 
 const REDEYE_MASK = { components: [{ kind: 'radial', center: { x: 0.5, y: 0.5 }, rx: 0.12, ry: 0.12, feather: 0.4 }] };
 
+/** MM143: a soft painted blob in SOURCE space (32x24 over the 4:3 source), top-left quarter. */
+const SRC_BRUSH = { png: makeBrushPng(32, 24, (x, y) => Math.max(0, 1 - Math.hypot(x - 9, y - 7) / 6)), width: 32, height: 24 };
+
 /** Extra golden docs with masks/geometry (MM98); full doc bodies minus version/source. */
 export const EXTRA_FULL_DOCS: Record<string, () => Record<string, unknown>> = {
   'mask-gradient-tone': () => ({
@@ -242,6 +256,96 @@ export const EXTRA_FULL_DOCS: Record<string, () => Record<string, unknown>> = {
     layers: [{ id: 'l1', type: 'exposure', params: { ev: 0.3 }, mask: { components: [{ kind: 'radial', feather: 0.5 }] } }],
   }),
   'geometry-flip-fill-colour': () => ({ geometry: { rotate: 30, flipV: true, fill: '#336699' }, layers: [] }),
+  // MM143: version 2 documents, masks in SOURCE-image space (normalised to the 256x192 source),
+  // sampled through the geometry. Each mask sits on the same picture content whatever the geometry.
+  'mask-src-rotate90': () => ({
+    version: 2,
+    geometry: { rotate: 90 },
+    layers: [
+      {
+        id: 'face',
+        type: 'exposure',
+        params: { ev: 1 },
+        mask: { feather: 4, components: [{ kind: 'radial', center: { x: 0.3, y: 0.35 }, rx: 0.15, ry: 0.2, rotate: 20, feather: 0.4 }, { kind: 'brush', ...SRC_BRUSH }] },
+      },
+    ],
+  }),
+  'mask-src-straighten': () => ({
+    version: 2,
+    geometry: { rotate: 7, fill: 'edge', crop: { x: 0.06, y: 0.06, width: 0.88, height: 0.88 } },
+    layers: [
+      { id: 'sky', type: 'tone', params: { shadows: 50, highlights: -60 }, mask: { components: [{ kind: 'gradient', from: { x: 0.2, y: 0.1 }, to: { x: 0.6, y: 0.8 }, feather: 0.2 }] } },
+      {
+        id: 'grey',
+        type: 'hsl',
+        params: { master: { saturation: -80 } },
+        mask: { components: [{ kind: 'gradient', from: { x: 0, y: 0 }, to: { x: 1, y: 0 } }, { kind: 'radial', mode: 'subtract', center: { x: 0.7, y: 0.6 }, rx: 0.2, ry: 0.12, rotate: -35, feather: 0.5 }] },
+      },
+    ],
+  }),
+  'mask-src-flip': () => ({
+    version: 2,
+    geometry: { flipH: true, flipV: true },
+    layers: [
+      {
+        id: 'burn',
+        type: 'exposure',
+        params: { ev: -1 },
+        mask: { components: [{ kind: 'radial', center: { x: 0.25, y: 0.3 }, rx: 0.18, ry: 0.1, rotate: 30, feather: 0.6 }, { kind: 'brush', ...SRC_BRUSH }] },
+      },
+    ],
+  }),
+  'mask-src-perspective': () => ({
+    version: 2,
+    geometry: { perspective: { tl: { x: 0.08, y: 0.05 }, tr: { x: -0.05, y: 0.1 }, br: { x: 0, y: 0 }, bl: { x: 0.1, y: -0.06 } } },
+    layers: [
+      {
+        id: 'curve',
+        type: 'curves',
+        params: { master: { points: [{ x: 0, y: 0 }, { x: 0.5, y: 0.7 }, { x: 1, y: 1 }] } },
+        mask: { feather: 3, components: [{ kind: 'gradient', from: { x: 0.5, y: 0.9 }, to: { x: 0.5, y: 0.4 }, feather: 0.1 }, { kind: 'brush', ...SRC_BRUSH }] },
+      },
+    ],
+  }),
+  'mask-src-crop-after-rotate': () => ({
+    version: 2,
+    geometry: { rotate: 90, crop: { x: 0.1, y: 0.2, width: 0.6, height: 0.5 } },
+    layers: [
+      {
+        id: 'local',
+        type: 'vibranceSaturation',
+        params: { saturation: 60 },
+        mask: {
+          feather: 10,
+          components: [
+            { kind: 'radial', center: { x: 0.3, y: 0.35 }, rx: 0.25, ry: 0.3, feather: 0.3 },
+            { kind: 'brush', ...SRC_BRUSH },
+            { kind: 'luminosity', mode: 'intersect', lo: 0.2, hi: 0.9, feather: 0.1 },
+          ],
+        },
+      },
+    ],
+  }),
+  // A version 1 document (masks in the geometry-corrected frame): its goldens are the "before"
+  // picture the version 1 -> 2 conversion must reproduce (`lib/photo/maskUpgrade.test.ts`).
+  'mask-v1-rotate-brush': () => ({
+    geometry: { rotate: 90, crop: { x: 0.1, y: 0.1, width: 0.8, height: 0.8 } },
+    layers: [
+      {
+        id: 'dodge',
+        type: 'exposure',
+        params: { ev: 1.2 },
+        mask: {
+          feather: 5,
+          components: [
+            { kind: 'brush', png: makeBrushPng(24, 32, (x, y) => (Math.hypot(x - 8, y - 12) < 6 ? 1 : 0)), width: 24, height: 32 },
+            { kind: 'radial', center: { x: 0.65, y: 0.7 }, rx: 0.2, ry: 0.1, rotate: 15, feather: 0.5 },
+            { kind: 'gradient', mode: 'subtract', from: { x: 0, y: 0.9 }, to: { x: 0, y: 1 } },
+          ],
+        },
+      },
+    ],
+  }),
 };
 
 /**
@@ -318,6 +422,67 @@ export const TEXT_GOLDEN_DOCS: Record<string, () => Record<string, unknown>> = {
   }),
 };
 
+/**
+ * MM222 shape raster goldens (`shape_*`): every shape kind, fill (solid, gradient), stroke style
+ * (solid, dash, dot), arrow heads, a rotated box, a blend and a mask, and a shape under text. No
+ * shaping needed (geometry is computed from params). Tolerance class `text`, like the text goldens.
+ */
+const S = (box: Record<string, number>, params: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({ kind: 'shape', id: 'shp', box, params, ...extra });
+export const SHAPE_GOLDEN_DOCS: Record<string, () => Record<string, unknown>> = {
+  shape_rect_rounded_gradient: () => ({
+    layers: [
+      S(
+        { x: 0.5, y: 0.5, w: 0.7, h: 0.55, rotate: 0 },
+        {
+          shape: 'rect',
+          radius: 0.2,
+          fill: { color: '#ff8800', alpha: 0.9, gradient: { color: '#2040ff', alpha: 0.4, from: { x: 0, y: 0 }, to: { x: 1, y: 1 } } },
+          stroke: { color: '#ffffff', alpha: 1, width: 0.012, dash: 'solid' },
+        },
+      ),
+    ],
+  }),
+  shape_ellipse_dashed: () => ({
+    layers: [S({ x: 0.45, y: 0.55, w: 0.6, h: 0.7, rotate: 0 }, { shape: 'ellipse', fill: { color: '#30d0a0', alpha: 0.5 }, stroke: { color: '#101010', alpha: 0.9, width: 0.015, dash: 'dash' } })],
+  }),
+  shape_line_arrows: () => ({
+    layers: [
+      S({ x: 0.5, y: 0.5, w: 0.8, h: 0.5, rotate: 0 }, { shape: 'line', points: [{ x: 0, y: 1 }, { x: 1, y: 0 }], arrow: 'both', stroke: { color: '#ff2050', alpha: 0.85, width: 0.02, dash: 'solid' } }),
+      S({ x: 0.3, y: 0.3, w: 0.4, h: 0.2, rotate: 0 }, { shape: 'line', arrow: 'end', stroke: { color: '#ffffff', alpha: 1, width: 0.008, dash: 'dash' } }, { id: 'shp2' }),
+    ],
+  }),
+  shape_polygon_dotted: () => ({
+    layers: [
+      S(
+        { x: 0.5, y: 0.5, w: 0.6, h: 0.75, rotate: 0 },
+        {
+          shape: 'polygon',
+          points: [{ x: 0.5, y: 0 }, { x: 0.62, y: 0.38 }, { x: 1, y: 0.38 }, { x: 0.7, y: 0.62 }, { x: 0.8, y: 1 }, { x: 0.5, y: 0.76 }, { x: 0.2, y: 1 }, { x: 0.3, y: 0.62 }, { x: 0, y: 0.38 }, { x: 0.38, y: 0.38 }],
+          fill: { color: '#ffd020', alpha: 1 },
+          stroke: { color: '#402000', alpha: 1, width: 0.018, dash: 'dot' },
+        },
+      ),
+    ],
+  }),
+  shape_rotated_blend_mask: () => ({
+    layers: [
+      S(
+        { x: 0.55, y: 0.45, w: 0.6, h: 0.35, rotate: 32 },
+        { shape: 'rect', fill: { color: '#c03050', alpha: 1 }, stroke: null },
+        { blend: 'multiply', opacity: 0.8, mask: { components: [{ kind: 'gradient', from: { x: 0.2, y: 0.5 }, to: { x: 0.8, y: 0.5 }, feather: 0.2 }] } },
+      ),
+      S({ x: 0.4, y: 0.6, w: 0.35, h: 0.35, rotate: -15 }, { shape: 'ellipse', fill: { color: '#40c0ff', alpha: 0.7 }, stroke: null }, { id: 'shp2', blend: 'screen' }),
+    ],
+  }),
+  shape_text_overlap: () => ({
+    layers: [
+      S({ x: 0.5, y: 0.5, w: 0.86, h: 0.36, rotate: 0 }, { shape: 'rect', radius: 0.5, fill: { color: '#000000', alpha: 0.55 }, stroke: { color: '#ffcc00', alpha: 1, width: 0.006, dash: 'solid' } }),
+      T({ x: 0.5, y: 0.5, w: 0.8, h: 0.3, rotate: 0 }, { text: 'SALE', family: 'Bebas Neue', size: 0.22, fill: { color: '#ffcc00' } }, { id: 'txt' }),
+    ],
+  }),
+};
+
+/** A golden doc body (version 1 unless the body says otherwise: MM143's `mask-src-*` are version 2). */
 export function buildFullDoc(body: Record<string, unknown>, source = { width: 256, height: 192 }): PhotoDoc {
   const r = parsePhotoDoc({ version: 1, source, ...body });
   if (!r.ok) throw new Error(r.error);

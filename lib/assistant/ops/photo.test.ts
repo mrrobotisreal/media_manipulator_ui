@@ -126,14 +126,21 @@ describe('each op applies through the editor pure ops', () => {
     expect(ok(ok(blank(), [{ op: 'set_geometry', crop: { aspect: '16:9' } }]), [{ op: 'set_geometry', crop: null }]).geometry.crop).toBeNull();
   });
 
-  it('a crop with painted brush masks is refused (it needs the async re-bake in the panel)', () => {
+  it('a version 1 photo with painted brush masks: a geometry change is refused until the editor converts it (MM143)', () => {
     const r = applyPhotoOps(doc('masks-all-kinds.json'), [{ op: 'set_geometry', crop: { aspect: '1:1' } }]);
     expect(r.ok).toBe(false);
     expect(!r.ok && r.errors[0]).toMatch(/brush/);
   });
 
+  it('a version 2 photo with painted brush masks takes any geometry change; masks stay as stored (MM143)', () => {
+    const d = { ...doc('masks-all-kinds.json'), version: 2 as const };
+    const r = ok(d, [{ op: 'set_geometry', rotate: 90, crop: { aspect: '1:1' } }]);
+    expect(r.geometry.rotate).toBe(90);
+    expect(r.layers.map((l) => l.mask)).toEqual(d.layers.map((l) => l.mask));
+  });
+
   it('covers every op name', () => {
-    expect(PHOTO_OP_NAMES).toEqual(['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry', 'add_text', 'update_content']);
+    expect(PHOTO_OP_NAMES).toEqual(['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry', 'add_text', 'update_content', 'add_shape']);
   });
 });
 
@@ -291,5 +298,50 @@ describe('MM221: add_text and update_content', () => {
     expect(photoOpsProblems([{ op: 'update_content', layerId: 't' }]).length).toBeGreaterThan(0);
     expect(PHOTO_OP_NAMES).toContain('add_text');
     expect(PHOTO_OP_NAMES).not.toContain('add_image');
+  });
+});
+
+describe('MM222: add_shape and update_content on shapes', () => {
+  const env = { outputAspect: 1.5, contentLimit: 8 };
+  it('add_shape places a rectangle, an ellipse or a line at a position preset with the panel defaults', () => {
+    const d = ok(blank(), [{ op: 'add_shape', shape: 'rect', position: 'top_left', w: 0.4, h: 0.2, fill: '#FF0000', radius: 0.25, stroke: '#00FF00', strokeWidth: 0.01, dash: 'dash' }], env);
+    const l = d.layers[0];
+    expect(l.kind).toBe('shape');
+    if (l.kind !== 'shape') return;
+    expect(l.params).toMatchObject({ shape: 'rect', radius: 0.25, fill: { color: '#ff0000', alpha: 1, gradient: null }, stroke: { color: '#00ff00', width: 0.01, dash: 'dash' } });
+    expect(l.box.x - l.box.w / 2).toBeCloseTo(0.04, 9);
+    expect(l.box.y - l.box.h / 2).toBeCloseTo(0.04, 9);
+    const line = ok(blank(), [{ op: 'add_shape', shape: 'line', arrow: 'both', fill: '#ffffff' }], env).layers[0];
+    expect(line.kind === 'shape' && [line.params.fill, line.params.arrow, line.box.h]).toEqual([null, 'both', 0.15]);
+    const ell = ok(blank(), [{ op: 'add_shape', shape: 'ellipse', fillOpacity: 0.2 }], env).layers[0];
+    expect(ell.kind === 'shape' && ell.params.fill?.alpha).toBe(0.2);
+  });
+
+  it('update_content restyles a shape; text-only fields are refused on a shape and shape-only fields on text', () => {
+    const one = ok(blank(), [{ op: 'add_shape', shape: 'line' }], env);
+    const id = one.layers[0].id;
+    const d = ok(one, [{ op: 'update_content', layerId: id, stroke: '#123456', strokeWidth: 0.02, arrow: 'none', position: 'bottom', rotate: -30 }], env);
+    const l = d.layers[0];
+    expect(l.kind === 'shape' && [l.params.stroke?.color, l.params.stroke?.width, l.params.arrow, l.box.rotate]).toEqual(['#123456', 0.02, 'none', -30]);
+    const bad = applyPhotoOps(one, [{ op: 'update_content', layerId: id, text: 'x' }], env);
+    expect(bad.ok === false && bad.errors[0]).toContain('does not apply to a shape layer');
+    const text = ok(blank(), [{ op: 'add_text', text: 'Hi' }], env);
+    const bad2 = applyPhotoOps(text, [{ op: 'update_content', layerId: text.layers[0].id, stroke: '#000000' }], env);
+    expect(bad2.ok === false && bad2.errors[0]).toContain('does not apply to a text layer');
+    const rect = ok(blank(), [{ op: 'add_shape', shape: 'rect' }], env);
+    const bad3 = applyPhotoOps(rect, [{ op: 'update_content', layerId: rect.layers[0].id, arrow: 'end' }], env);
+    expect(bad3.ok === false && bad3.errors[0]).toContain('only a line has arrow heads');
+    const bad4 = applyPhotoOps(one, [{ op: 'update_layer', layerId: id, opacity: 0.2 }], env);
+    expect(bad4.ok === false && bad4.errors[0]).toContain('is a shape layer; use update_content');
+  });
+
+  it('shapes count against the same plan cap as text; polygons and unknown fields are not ops', () => {
+    let d = ok(blank(), [{ op: 'add_text', text: 'a' }], { ...env, contentLimit: 2 });
+    d = ok(d, [{ op: 'add_shape', shape: 'ellipse' }], { ...env, contentLimit: 2 });
+    const over = applyPhotoOps(d, [{ op: 'add_shape', shape: 'rect' }], { ...env, contentLimit: 2 });
+    expect(over.ok === false && over.errors[0]).toContain('text and shape layers, the most this plan allows');
+    expect(photoOpsProblems([{ op: 'add_shape', shape: 'polygon' }])[0]).toContain('is not one of');
+    expect(photoOpsProblems([{ op: 'add_shape', shape: 'rect', points: [] }])).toEqual(['ops[0].points: unknown parameter']);
+    expect(photoOpsProblems([{ op: 'add_shape', shape: 'line', strokeWidth: 0.2 }])[0]).toContain('> max');
   });
 });

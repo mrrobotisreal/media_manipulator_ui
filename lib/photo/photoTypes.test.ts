@@ -9,12 +9,13 @@ const INPUT_TO_DOC: Record<string, string> = {
   'defaults.json': 'defaults.json',
   'clamp.json': 'clamped.json',
   'text-layers.json': 'text-layers.json',
+  'shape-layers.json': 'shape-layers.json',
 };
 
 describe('PhotoDoc fixtures (shared contract with the Go sanitizer)', () => {
-  it('has the 17 valid fixtures', () => {
-    expect(docFixtures()).toHaveLength(17);
-    expect(invalidFixtures()).toHaveLength(6);
+  it('has the 19 valid fixtures', () => {
+    expect(docFixtures()).toHaveLength(19);
+    expect(invalidFixtures()).toHaveLength(7);
   });
 
   it.each(docFixtures())('%s parses and its canonical JSON equals the committed bytes', (f) => {
@@ -51,7 +52,8 @@ describe('PhotoDoc fixtures (shared contract with the Go sanitizer)', () => {
   });
 
   it('refuses unknown versions, bad ids and duplicate layer ids', () => {
-    expect(parsePhotoDoc({ version: 2, source: { width: 1, height: 1 } }).ok).toBe(false);
+    expect(parsePhotoDoc({ version: 3, source: { width: 1, height: 1 } }).ok).toBe(false);
+    expect(parsePhotoDoc({ version: 2, source: { width: 1, height: 1 } }).ok).toBe(true); // MM143: masks in source space
     expect(parsePhotoDoc({ version: 1, source: { width: 1, height: 1 }, layers: [{ id: 'a b', type: 'invert' }] }).ok).toBe(false);
     expect(
       parsePhotoDoc({ version: 1, source: { width: 1, height: 1 }, layers: [{ id: 'a', type: 'invert' }, { id: 'a', type: 'invert' }] }).ok,

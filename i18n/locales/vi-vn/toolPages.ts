@@ -94,7 +94,7 @@ const viToolPages = {
       ],
       whenNotToUse: 'Motion tạo hoạt ảnh cho đồ họa vector; nó không chỉnh sửa video hay ảnh chụp. Nếu điểm khởi đầu của bạn là cảnh quay, Darkroom là trình biên tập phù hợp và trang chuyển video sang GIF sẽ biến một clip thành GIF. Đây cũng không phải công cụ vector hóa ảnh raster phức tạp: một bức ảnh chụp được dò thành đường path sẽ rất nặng và kết quả sẽ không tạo được hoạt ảnh có ý nghĩa. Hoạt ảnh phụ thuộc vào bộ lọc, hiệu ứng văn bản hoặc mặt nạ nâng cao sẽ không còn nguyên vẹn khi xuất Lottie (hộp thoại liệt kê những gì bị bỏ), nên với những mục tiêu đó, hãy dùng bản xuất SVG động, React hoặc JavaScript. Ngoài ra, đầu ra MP4 hoặc WebM phụ thuộc vào khả năng hỗ trợ WebCodecs của trình duyệt và vào gói của bạn, nên hãy xem bảng gói trước khi lên kế hoạch cho một sản phẩm video.',
       whyMediaManipulator: [
-        'Một trình biên tập lớp và keyframe thực thụ với giữ, đường cong tùy chỉnh và bộ tạo hoạt ảnh nâng cao, không phải thư viện mẫu.',
+        'Một trình biên tập lớp và keyframe thực thụ với giữ, đường cong tùy chỉnh và bộ tạo hoạt ảnh nâng cao. Sáu mẫu của nó là điểm khởi đầu bạn chỉnh sửa như mọi bản vẽ, không phải thư viện các đoạn clip làm sẵn.',
         'Bản xuất cho cả nhà thiết kế lẫn lập trình viên: SVG động, Lottie, React, JavaScript hoặc TypeScript, Flutter và GIF từ một dự án duy nhất.',
         'Bản xuất được tạo trong trình duyệt của bạn, và mã bên thứ ba duy nhất mà bản xuất dùng đều có giấy phép thoáng (anime.js theo MIT; flutter_svg và webview_flutter cho Flutter), với thông báo giấy phép được giữ trong tệp.',
       ],
@@ -106,7 +106,7 @@ const viToolPages = {
         },
         {
           question: 'Tôi có thể xuất những định dạng nào?',
-          answer: 'SVG tĩnh, SVG động (CSS, hoặc một script nhỏ nhúng kèm khi cần), Lottie JSON, component React (.tsx), module JavaScript hoặc TypeScript, widget Flutter (.dart) và GIF động. Theo mặc định, SVG động có ở mọi gói, Lottie có từ tài khoản miễn phí trở lên, còn React, JS/TS, Flutter và GIF có từ Premium trở lên. Gói của bạn bao gồm những định dạng nào, và số lượt xuất mỗi ngày, được hiển thị trong bảng gói trên trang này.',
+          answer: 'SVG tĩnh, SVG động (CSS, hoặc một script nhỏ nhúng kèm khi cần), Lottie JSON, component React (.tsx), module JavaScript hoặc TypeScript, widget Flutter (.dart) và GIF động. SVG tĩnh miễn phí ở mọi gói và không bao giờ bị tính lượt. Mỗi gói bao gồm những định dạng nào khác, và cho phép xuất bao nhiêu lượt mỗi ngày, được lấy trực tiếp từ máy chủ của chúng tôi: các ví dụ trực tiếp và bảng gói trên trang này hiển thị điều đó.',
         },
         {
           question: 'Giới hạn là gì?',
@@ -15982,7 +15982,7 @@ const viToolPages = {
         'Đặt góc từ một đường bạn vẽ: độ nghiêng của đường được quy về khoảng (-45, 45] độ rồi trừ đi, nên vẽ dọc đường chân trời hay dọc khung cửa đều được.',
         'Tự động cắt thành hình chữ nhật lớn nhất ở chính giữa, theo tỷ lệ của khung vẽ đã xoay, có toàn bộ chu vi nằm trong ảnh nguồn đã xoay, được tìm bằng phép tìm kiếm nhị phân 30 bước.',
         'Lấp các góc trống bằng vùng trong suốt, điểm ảnh biên được kẹp lại hoặc một màu đặc khi bạn muốn giữ trọn khung hình đã xoay.',
-        'Giữ mặt nạ khớp vị trí: mọi mặt nạ được lưu trong không gian đã làm thẳng và cắt, và bản xuất kết xuất cùng hình học đó trên ảnh gốc.',
+        'Giữ mặt nạ nằm trên ảnh: mọi mặt nạ được lưu theo ảnh gốc và được vẽ qua hình học hiện tại, nên nó đi theo mọi thao tác xoay, lật, chỉnh phối cảnh hay cắt, và bản xuất kết xuất cùng hình học đó trên ảnh gốc.',
       ],
       flowSteps: [
         {
@@ -16072,7 +16072,7 @@ const viToolPages = {
         },
         {
           question: 'Mặt nạ tôi đã vẽ trước khi làm thẳng sẽ ra sao?',
-          answer: 'Mặt nạ nằm trong khung hình đã hiệu chỉnh. Khi vùng cắt thay đổi, mọi tọa độ mặt nạ được ánh xạ lại và các nét cọ được lấy mẫu lại vào không gian mới ngay trong cùng một lần chỉnh sửa, nên chỉnh sửa vẫn nằm trên đúng nội dung ảnh.',
+          answer: 'Nó vẫn nằm trên đúng phần đó của ảnh. Mặt nạ được lưu theo ảnh gốc chứ không theo khung hình đã hiệu chỉnh, nên việc làm thẳng, xoay 90 độ, lật, chỉnh phối cảnh hay cắt sau đó sẽ di chuyển mọi mặt nạ và nét cọ cùng với ảnh, và Hoàn tác đưa chúng về đúng như cũ.',
         },
       ],
       supportedFormats: {

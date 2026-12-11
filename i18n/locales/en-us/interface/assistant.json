@@ -173,7 +173,13 @@
         "cropAspect": "Cropped to {{aspect}}",
         "cropReset": "Removed the crop",
         "addText": "Added a text layer",
-        "updateText": "Changed {{layer}}"
+        "updateText": "Changed {{layer}}",
+        "addShape": {
+          "rect": "Added a rectangle",
+          "ellipse": "Added an ellipse",
+          "line": "Added a line"
+        },
+        "updateShape": "Changed {{layer}}"
       },
       "colors": {
         "red": "red",

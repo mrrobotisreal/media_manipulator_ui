@@ -639,7 +639,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
 
   // Motion (vector, MM49): every value an enum or a bucket string.
   vector_editor_opened: z.object({ source: z.enum(['new', 'draft', 'account']) }).strict(),
-  vector_project_created: z.object({ source: z.enum(['blank', 'svg_import', 'lottie_import', 'vectorize']) }).strict(),
+  vector_project_created: z.object({ source: z.enum(['blank', 'svg_import', 'lottie_import', 'template', 'vectorize']) }).strict(),
   vector_import_completed: vectorImport,
   vector_import_failed: vectorImport,
   vector_tool_used: z.object({ tool: z.enum(['rect', 'ellipse', 'line', 'pen', 'text']) }).strict(),
@@ -696,7 +696,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     .object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), bytes_bucket: z.string().optional(), content_layers: z.string().optional() })
     .strict(),
   photo_mode_changed: z.object({ mode: z.enum(['develop', 'compose']) }).strict(),
-  photo_content_layer_added: z.object({ kind: z.literal('text') }).strict(),
+  photo_content_layer_added: z.union([z.object({ kind: z.literal('text') }).strict(), z.object({ kind: z.literal('shape'), shape: z.enum(['rect', 'ellipse', 'line', 'polygon']) }).strict()]),
   photo_text_edited: z
     .object({
       family: z.string().max(80),
@@ -707,7 +707,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       has_background: z.boolean(),
     })
     .strict(),
-  photo_content_gated: z.object({ kind: z.literal('text'), limit: z.number().int(), tier }).strict(),
+  photo_content_gated: z.object({ kind: z.enum(['text', 'shape']), limit: z.number().int(), tier }).strict(),
   photo_export_failed: z.object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), reason: photoFailReason }).strict(),
   photo_export_gated: z
     .object({ reason: z.enum(['megapixels', 'batch', 'projects']), tier, upgrade_path: z.enum(['signup', 'premium', 'pro', 'none']) })

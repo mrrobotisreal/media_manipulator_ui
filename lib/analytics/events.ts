@@ -1359,8 +1359,11 @@ export interface StudioPerfSampleProps extends StudioHostProp {
 
 /** How the editor opened: /motion/new, a browser-only draft, or an account project. */
 export type VectorEditorSource = 'new' | 'draft' | 'account';
-/** What a new project's first content was. `vectorize` is reserved (no editor UI yet). */
-export type VectorCreateSource = 'blank' | 'svg_import' | 'lottie_import' | 'vectorize';
+/**
+ * What a new project's first content was. `template`: opened from an example on /tools/motion
+ * (`/motion/new?template=<kind>`, MM196). `vectorize` is reserved (no editor UI yet).
+ */
+export type VectorCreateSource = 'blank' | 'svg_import' | 'lottie_import' | 'template' | 'vectorize';
 export type VectorImportFormat = 'svg' | 'lottie' | 'motion_json';
 export type VectorDrawTool = 'rect' | 'ellipse' | 'line' | 'pen' | 'text';
 export type VectorAnimatorName = 'drawOn' | 'motionPath' | 'morph' | 'gradient' | 'maskClip' | 'blur';
@@ -1599,10 +1602,8 @@ export interface PhotoExportCompletedProps {
 export interface PhotoModeChangedProps {
   mode: 'develop' | 'compose';
 }
-/** MM221: a content layer was added (Text tool or a Medi add_text). */
-export interface PhotoContentLayerAddedProps {
-  kind: 'text';
-}
+/** MM221: a content layer was added (the Text tool or a Medi add_text applied). MM222: a shape (a shape tool or a Medi add_shape) carries its `shape`. */
+export type PhotoContentLayerAddedProps = { kind: 'text' } | { kind: 'shape'; shape: 'rect' | 'ellipse' | 'line' | 'polygon' };
 /**
  * MM221: a text layer's text or style changed, at most once per layer per 10 s. `scripts` is
  * `textScriptsProp` (closed list, comma-joined); `lines` a bucket 1|2-3|4-10|11+. Never the text.
@@ -1615,9 +1616,9 @@ export interface PhotoTextEditedProps {
   has_shadow: boolean;
   has_background: boolean;
 }
-/** MM221: the plan's content-layer cap (`photoContentLayers`) stopped an add, or the server refused with photo_content_limit. */
+/** MM221: the plan's content-layer cap (`photoContentLayers`, text and shapes together) stopped an add, or the server refused with photo_content_limit. */
 export interface PhotoContentGatedProps {
-  kind: 'text';
+  kind: 'text' | 'shape';
   limit: number;
   tier: Tier;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { JsonLdBlocks } from '@/components/seo/json-ld';
+import { breadcrumbListLd } from '@/lib/breadcrumbs';
 import { getBlogPost, blogPostMetadata, blogPostJsonLd } from '@/lib/blogPosts';
 import { loadArticle } from '@/lib/blog/article-source';
 import IntroducingSumrak from '@/views/blog/introducing-sumrak';
@@ -24,7 +25,7 @@ export default async function Page({ params }: PageParams) {
   const article = loadArticle('introducing-sumrak');
   return (
     <>
-      <JsonLdBlocks blocks={blogPostJsonLd(post)} />
+      <JsonLdBlocks blocks={[...blogPostJsonLd(post), breadcrumbListLd(post.path, locale)]} />
       <IntroducingSumrak locale={locale} article={article} />
     </>
   );

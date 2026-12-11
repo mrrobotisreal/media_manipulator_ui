@@ -6,7 +6,7 @@
  * `shaders/maskGeoSource.ts`. Unit tested; `photoRenderer.ts` executes it.
  */
 import { LUMA, COLOR_RANGE_MAX_DE, featherSigma, planGeometry, resolveLayerMask, rgbToLab, trig, type AlphaImage, type GeometryPlan } from '@/lib/photo/colorMath';
-import { isContentLayer, type AdjustmentLayer, type ContentLayer, type Geometry, type Mask, type MaskComponent, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
+import { contentDrawable, isContentLayer, type AdjustmentLayer, type ContentLayer, type Geometry, type Mask, type MaskComponent, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
 import { isGpuLayer } from './uniforms';
 
 export { LUMA };
@@ -27,17 +27,18 @@ export const geometryHash = (g: Geometry): string => hashString(JSON.stringify(g
 
 /**
  * Cache key of a mask raster: its own hash plus the geometry (the mask space
- * and the luminosity/colour-range inputs depend on it) plus the source id.
- * An adjustment's params are NOT part of it, so a slider drag never recomputes
- * a mask.
+ * and the luminosity/colour-range inputs depend on it) plus the source id, and
+ * the document version when masks are in source space (MM143: the same mask
+ * reads differently there). An adjustment's params are NOT part of it, so a
+ * slider drag never recomputes a mask.
  */
-export const maskCacheKey = (m: Mask, g: Geometry, sourceId: string): string => `${sourceId}|${geometryHash(g)}|${maskHash(m)}`;
+export const maskCacheKey = (m: Mask, g: Geometry, sourceId: string, version = 1): string => `${sourceId}|${version === 2 ? 'v2|' : ''}${geometryHash(g)}|${maskHash(m)}`;
 
 export type RenderPass =
   | { kind: 'geometry' }
   | { kind: 'mask'; key: string; mask: Mask }
   | { kind: 'adjust'; layer: AdjustmentLayer; maskKey: string | null }
-  /** MM221: a content (text) layer composited in stack order; its mask scales the layer's alpha. */
+  /** MM221: a content (text or shape) layer composited in stack order; its mask scales the layer's alpha. */
   | { kind: 'content'; layer: ContentLayer; maskKey: string | null };
 
 const isIdentity = (g: Geometry) => g.rotate === 0 && !g.flipH && !g.flipV && !g.perspective && !g.crop;
@@ -48,10 +49,10 @@ export const hasGeometry = (g: Geometry): boolean => !isIdentity(g);
  * mask used by a drawn layer (once, shared by refs), then the adjustments and
  * content layers in stack order (a content layer with no outlines yet draws nothing).
  */
-export function planPasses(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>, sourceId = 'src'): RenderPass[] {
+export function planPasses(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'> & Partial<Pick<PhotoDoc, 'version'>>, sourceId = 'src'): RenderPass[] {
   const out: RenderPass[] = [];
   if (doc.geometry && hasGeometry(doc.geometry)) out.push({ kind: 'geometry' });
-  const layers = doc.layers.filter((l): l is PhotoLayer => l.enabled && l.opacity > 0 && (isContentLayer(l) ? !!l.shaped : isGpuLayer(l.type)));
+  const layers = doc.layers.filter((l): l is PhotoLayer => l.enabled && l.opacity > 0 && (isContentLayer(l) ? contentDrawable(l) : isGpuLayer(l.type)));
   const geo = doc.geometry ?? ({ rotate: 0, flipH: false, flipV: false, perspective: null, crop: null, fill: 'transparent' } as Geometry);
   const seen = new Set<string>();
   const keys = new Map<PhotoLayer, string | null>();
@@ -61,7 +62,7 @@ export function planPasses(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>,
       keys.set(layer, null);
       continue;
     }
-    const key = maskCacheKey(m, geo, sourceId);
+    const key = maskCacheKey(m, geo, sourceId, doc.version);
     keys.set(layer, key);
     if (!seen.has(key)) {
       seen.add(key);
@@ -215,10 +216,10 @@ export type MaskView = 'off' | 'overlay' | 'alpha';
 export const nextMaskView = (v: MaskView): MaskView => (v === 'off' ? 'overlay' : v === 'overlay' ? 'alpha' : 'off');
 
 /** The mask a view shows: the selected layer's (resolved) mask key, or none. */
-export function viewedMaskKey(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>, selection: string | null, sourceId = 'src'): { key: string; mask: Mask } | null {
+export function viewedMaskKey(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'> & Partial<Pick<PhotoDoc, 'version'>>, selection: string | null, sourceId = 'src'): { key: string; mask: Mask } | null {
   const layer = doc.layers.find((l) => l.id === selection);
   if (!layer) return null;
   const m = resolveLayerMask(doc, layer);
   if (!m || m.components.length === 0) return null;
-  return { key: maskCacheKey(m, doc.geometry, sourceId), mask: m };
+  return { key: maskCacheKey(m, doc.geometry, sourceId, doc.version), mask: m };
 }

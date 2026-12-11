@@ -16,7 +16,7 @@ import { PLAN_PRICES } from '@/lib/billing/planPrices';
 import { BLOG_POSTS } from '@/lib/blogPosts';
 import { ROUTE_SEO_MAP, SITE_NAME, SITE_ORIGIN, ORG_NAME } from '@/lib/seo';
 import { PRIMARY_TOOL_PAGES as TOOL_PAGES, type ToolPageContent } from '@/content/toolPages';
-import { isReviewIndexedToolSlug } from '@/content/reviewAllowlist';
+import { isIndexableToolSlug } from '@/content/reviewAllowlist';
 import { reviewedLocales, unreviewedLocales } from '@/i18n/locales';
 import { VOICES, VOICE_DEMO_LANGUAGES } from '@/content/voices';
 import { MOTION_BRAND } from '@/lib/vector/brand';
@@ -206,7 +206,7 @@ function toolLine(tool: ToolPageContent): string {
 function toolSections(featured: boolean): string[] {
   return CATEGORY_HEADINGS.flatMap(([category, heading]) => {
     const tools = TOOL_PAGES.filter(
-      (t) => t.category === category && isReviewIndexedToolSlug(t.slug) === featured,
+      (t) => t.category === category && isIndexableToolSlug(t.slug) === featured,
     );
     if (tools.length === 0) return [];
     return [`### ${heading}`, '', ...tools.map(toolLine), ''];
@@ -324,8 +324,8 @@ export function toolToMarkdown(tool: ToolPageContent): string {
 
 /** /llms-full.txt: the index, then every tool page in full, featured tools first. */
 export function llmsFullMarkdown(): string {
-  const featured = TOOL_PAGES.filter((t) => isReviewIndexedToolSlug(t.slug));
-  const rest = TOOL_PAGES.filter((t) => !isReviewIndexedToolSlug(t.slug));
+  const featured = TOOL_PAGES.filter((t) => isIndexableToolSlug(t.slug));
+  const rest = TOOL_PAGES.filter((t) => !isIndexableToolSlug(t.slug));
   return [
     llmsIndexMarkdown(),
     `# ${SITE_NAME} tool pages in full\n`,

@@ -222,9 +222,18 @@ interface PendingConversionDetails {
  * report. `null` means "the homepage converter", the media kind comes from the selected
  * file, and the events are still fully attributed by page_type and pathname.
  */
-const FileConverterApp: React.FC = () => (
+interface FileConverterAppProps {
+  /**
+   * MM194: a server-rendered feature card shown beside the Darkroom card (AI video restoration,
+   * built from the capabilities response in the server page). Null or absent: Darkroom alone,
+   * full width, as before.
+   */
+  featureCard?: React.ReactNode;
+}
+
+const FileConverterApp: React.FC<FileConverterAppProps> = ({ featureCard }) => (
   <ToolAnalyticsProvider slug={null} viewEntryPoint="homepage">
-    <FileConverterAppInner />
+    <FileConverterAppInner featureCard={featureCard} />
   </ToolAnalyticsProvider>
 );
 
@@ -262,7 +271,7 @@ function HistoryDownloadButton({ jobId, disabled, label, preparingLabel, onDownl
   );
 }
 
-const FileConverterAppInner: React.FC = () => {
+const FileConverterAppInner: React.FC<FileConverterAppProps> = ({ featureCard }) => {
   const { t, formatFileSize, formatTime } = useLocalization(['interface', 'accessibility', 'error']);
   const localized = useLocalizedHref();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -1220,8 +1229,16 @@ const FileConverterAppInner: React.FC = () => {
         </nav>
 
         {/* Content Studio call-to-action: MM148's one focal moment (Backlight, teal Border
-            Beam, Magic Card spotlight). */}
-        <DarkroomCtaCard />
+            Beam, Magic Card spotlight). MM194: AI video restoration's quiet card sits beside
+            it (stacked on a phone, one row from lg), the same height. */}
+        {featureCard ? (
+          <div className="mt-8 mb-8 grid w-full max-w-5xl grid-cols-1 gap-6 lg:grid-cols-2" data-testid="home-feature-cards">
+            <DarkroomCtaCard className="w-full" stretch />
+            {featureCard}
+          </div>
+        ) : (
+          <DarkroomCtaCard />
+        )}
       </div>
     </>
   );

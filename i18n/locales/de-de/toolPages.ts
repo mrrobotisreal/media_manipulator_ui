@@ -96,7 +96,7 @@ const deToolPages = {
       ],
       whenNotToUse: 'Motion animiert Vektorgrafiken; es bearbeitet keine Videos oder Fotos. Wenn Ihr Ausgangspunkt Filmmaterial ist, ist Darkroom der Editor, und die Seite „Video in GIF“ wandelt einen Clip in ein GIF um. Es ist auch kein Vektorisierer für komplexe Rasterbilder: Ein in Pfade nachgezeichnetes Foto wird schwer, und das Ergebnis lässt sich nicht sinnvoll animieren. Animationen, die auf Filtern, Texteffekten oder erweiterten Masken beruhen, überstehen einen Lottie-Export nicht unbeschadet (der Dialog listet auf, was verworfen wurde), bleiben Sie für diese Ziele also bei den Exporten als animiertes SVG, React oder JavaScript. Und die Ausgabe als MP4 oder WebM hängt von der WebCodecs-Unterstützung Ihres Browsers und von Ihrem Tarif ab, prüfen Sie also die Tariftabelle, bevor Sie ein Video als Lieferformat einplanen.',
       whyMediaManipulator: [
-        'Ein echter Editor mit Ebenen und Keyframes, mit Holds, eigenen Kurven und sechs Animatoren, keine Vorlagengalerie.',
+        'Ein echter Editor mit Ebenen und Keyframes, mit Holds, eigenen Kurven und sechs Animatoren. Seine sechs Vorlagen sind Ausgangspunkte, die Sie wie jede Zeichnung bearbeiten, keine Galerie fertiger Clips.',
         'Exporte für Designer und Entwickler gleichermaßen: animiertes SVG, Lottie, React, JavaScript oder TypeScript, Flutter und GIF aus einem Projekt.',
         'Exporte werden in Ihrem Browser erstellt, und der einzige Drittanbieter-Code, den ein Export verwendet, ist permissiv lizenziert (anime.js unter MIT; flutter_svg und webview_flutter für Flutter), wobei sein Lizenzvermerk in der Datei erhalten bleibt.',
       ],
@@ -108,7 +108,7 @@ const deToolPages = {
         },
         {
           question: 'Welche Formate kann ich exportieren?',
-          answer: 'Statisches SVG, animiertes SVG (CSS oder bei Bedarf ein kleines Inline-Skript), Lottie JSON, eine React-Komponente (.tsx), ein JavaScript- oder TypeScript-Modul, ein Flutter-Widget (.dart) und ein animiertes GIF. Standardmäßig ist animiertes SVG in jedem Tarif enthalten, Lottie ab dem kostenlosen Konto und React, JS/TS, Flutter und GIF ab Premium. Welche davon Ihr Tarif enthält und wie viele Exporte täglich möglich sind, zeigt die Tariftabelle auf dieser Seite.',
+          answer: 'Statisches SVG, animiertes SVG (CSS oder bei Bedarf ein kleines Inline-Skript), Lottie JSON, eine React-Komponente (.tsx), ein JavaScript- oder TypeScript-Modul, ein Flutter-Widget (.dart) und ein animiertes GIF. Ein statisches SVG ist in jedem Tarif kostenlos und wird nie gezählt. Welche der übrigen Formate jeder Tarif enthält und wie viele Exporte er pro Tag erlaubt, kommt direkt von unseren Servern: Die Live-Beispiele und die Tariftabelle auf dieser Seite zeigen es.',
         },
         {
           question: 'Welche Limits gibt es?',
@@ -15965,7 +15965,7 @@ const deToolPages = {
         'Bestimmt den Winkel aus einer gezeichneten Linie: Die Neigung der Linie wird in (-45, 45] Grad gefaltet und abgezogen, sodass eine Linie entlang eines Horizonts ebenso funktioniert wie entlang eines Türrahmens.',
         'Schneidet automatisch auf das größte zentrierte Rechteck in den Proportionen der gedrehten Arbeitsfläche zu, dessen gesamter Umfang innerhalb der gedrehten Quelle liegt, ermittelt durch eine binäre Suche in 30 Schritten.',
         'Füllt leere Ecken mit Transparenz, dem begrenzten Randpixel oder einer Volltonfarbe, wenn Sie lieber den gesamten gedrehten Rahmen behalten möchten.',
-        'Hält Masken deckungsgleich: Jede Maske wird im begradigten, zugeschnittenen Raum gespeichert, und der Export rendert dieselbe Geometrie auf dem Original.',
+        'Hält Masken auf dem Bild: Jede Maske wird bezogen auf das Originalfoto gespeichert und durch die aktuelle Geometrie dargestellt, folgt also jeder Drehung, Spiegelung, Perspektivkorrektur und jedem Zuschnitt, und der Export rendert dieselbe Geometrie auf dem Original.',
       ],
       flowSteps: [
         {
@@ -16055,7 +16055,7 @@ const deToolPages = {
         },
         {
           question: 'Was passiert mit einer Maske, die ich vor dem Begradigen gemalt habe?',
-          answer: 'Masken liegen im korrigierten Rahmen. Eine Änderung des Zuschnitts rechnet jede Maskenkoordinate um und tastet Pinselstriche im selben Bearbeitungsschritt neu in den neuen Raum ab, sodass die Anpassung auf demselben Bildinhalt bleibt.',
+          answer: 'Sie bleibt auf demselben Bildteil. Masken werden bezogen auf das Originalbild gespeichert, nicht auf den begradigten Rahmen. Wenn Sie später begradigen, um 90 Grad drehen, spiegeln, die Perspektive korrigieren oder zuschneiden, wandern alle Masken und Pinselstriche mit dem Bild mit, und Rückgängig stellt sie exakt wieder her.',
         },
       ],
       supportedFormats: {

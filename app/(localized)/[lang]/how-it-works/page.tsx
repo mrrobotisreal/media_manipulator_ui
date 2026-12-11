@@ -16,7 +16,7 @@ export default async function HowItWorks({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLd path="/how-it-works" />
+      <JsonLd path="/how-it-works" locale={locale} />
       <HowItWorksPage locale={locale} />
     </>
   );

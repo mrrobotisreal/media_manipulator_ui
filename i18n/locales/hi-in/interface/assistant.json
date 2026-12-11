@@ -173,7 +173,13 @@
         "cropAspect": "{{aspect}} पर क्रॉप किया",
         "cropReset": "क्रॉप हटाया",
         "addText": "टेक्स्ट लेयर जोड़ी",
-        "updateText": "{{layer}} बदला"
+        "updateText": "{{layer}} बदला",
+        "addShape": {
+          "rect": "आयत जोड़ा",
+          "ellipse": "दीर्घवृत्त जोड़ा",
+          "line": "रेखा जोड़ी"
+        },
+        "updateShape": "{{layer}} बदला"
       },
       "colors": {
         "red": "लाल",
