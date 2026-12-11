@@ -7199,19 +7199,19 @@ const viToolPages = {
     },
     'ai-image-upscaler': {
       name: 'Nâng độ phân giải ảnh bằng AI',
-      h1: 'Nâng độ phân giải ảnh bằng AI: Phóng to ảnh 2x hoặc 4x trực tuyến',
+      h1: 'Nâng độ phân giải ảnh bằng AI: Phóng to ảnh 2x, 4x hoặc 8x trực tuyến',
       tagline: 'Phóng to ảnh nhỏ hoặc bị mềm bằng mô hình Real-ESRGAN tái tạo chi tiết mịn thay vì chỉ kéo giãn điểm ảnh.',
-      metaTitle: 'Nâng độ phân giải ảnh bằng AI: Phóng to ảnh 2x hoặc 4x | Media Manipulator',
-      metaDescription: 'Phóng to ảnh độ phân giải thấp 2x hoặc 4x bằng AI khôi phục đường nét và kết cấu. Chạy trên GPU của chúng tôi, xuất PNG. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
-      ogTitle: 'Nâng độ phân giải ảnh bằng AI: Phóng to ảnh 2x hoặc 4x',
+      metaTitle: 'Nâng độ phân giải ảnh bằng AI: 2x, 4x hoặc 8x | Media Manipulator',
+      metaDescription: 'Phóng to ảnh độ phân giải thấp 2x hoặc 4x, hoặc ảnh nhỏ 8x, bằng AI khôi phục đường nét và kết cấu. Chạy trên GPU của chúng tôi, xuất PNG. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+      ogTitle: 'Nâng độ phân giải ảnh bằng AI: Phóng to ảnh 2x, 4x hoặc 8x',
       ogDescription: 'Phóng to ảnh nhỏ hoặc bị mềm bằng mô hình AI Real-ESRGAN tái tạo chi tiết thay vì kéo giãn điểm ảnh.',
-      intro: 'Trang này mở bộ chuyển đổi ảnh với Nâng cấp bằng AI được khóa sẵn và đầu ra đặt là PNG. Máy chủ chạy realesrgan-ncnn-vulkan, bản dựng Vulkan của Real-ESRGAN, trên một GPU thuộc sở hữu của chúng tôi: mô hình mặc định là realesrgan-x4plus ở mức 4x, cùng realesrgan-x4plus-anime và realesr-animevideov3 dành cho tranh vẽ và khung hình hoạt hình, còn 2x là tỷ lệ thay thế. Thay vì nội suy giữa các điểm ảnh sẵn có, mạng nơ-ron dự đoán đường nét, làn da, vải vóc và tán lá trông như thế nào ở kích thước lớn hơn và vẽ thêm chi tiết đó vào. Kết quả được ghi thành PNG không mất dữ liệu, nên không có thêm nhiễu nén nào chồng lên phần chi tiết được tổng hợp.',
+      intro: 'Trang này mở bộ chuyển đổi ảnh với Nâng cấp bằng AI được khóa sẵn và đầu ra đặt là PNG. Máy chủ chạy realesrgan-ncnn-vulkan, bản dựng Vulkan của Real-ESRGAN, trên một GPU thuộc sở hữu của chúng tôi: mô hình mặc định là realesrgan-x4plus ở mức 4x, cùng realesrgan-x4plus-anime và realesr-animevideov3 dành cho tranh vẽ và khung hình hoạt hình, 2x là kích thước nhỏ hơn, và ở nơi biểu mẫu hiển thị còn có 8x dành cho ảnh nhỏ. Thay vì nội suy giữa các điểm ảnh sẵn có, mạng nơ-ron dự đoán đường nét, làn da, vải vóc và tán lá trông như thế nào ở kích thước lớn hơn và vẽ thêm chi tiết đó vào. Kết quả được giới hạn ở khoảng 67 megapixel, và biểu mẫu cho bạn biết trước khi chuyển đổi những kích thước nào ảnh của bạn có thể dùng. Kết quả được ghi thành PNG không mất dữ liệu, nên không có thêm nhiễu nén nào chồng lên phần chi tiết được tổng hợp.',
       whatItDoes: [
-        'Phóng to ảnh lên 2x hoặc 4x chiều rộng và chiều cao bằng mô hình Real-ESRGAN chạy trên GPU của chúng tôi.',
+        'Phóng to ảnh lên 2x hoặc 4x chiều rộng và chiều cao bằng mô hình Real-ESRGAN chạy trên GPU của chúng tôi, và lên 8x với ảnh khoảng 1 megapixel trở xuống ở nơi biểu mẫu hiển thị.',
         'Cho phép bạn chọn giữa một mô hình cho ảnh chụp và hai mô hình kiểu anime trong biểu mẫu; 4x và mô hình ảnh chụp được chọn sẵn.',
         'Luôn xuất PNG; API bắt buộc dùng phần mở rộng .png cho thao tác này.',
-        'Tự động chia ảnh thành các ô trên GPU để ảnh đầu vào lớn không làm cạn bộ nhớ video.',
-        'Tiêu tốn một tác vụ AI từ hạn mức tác vụ AI mỗi ngày, vốn là một bộ đếm riêng; hạn mức tác vụ thường dành cho các lượt chuyển đổi không bị ảnh hưởng.',
+        'Tự động chia ảnh thành các ô trên GPU để ảnh đầu vào lớn không làm cạn bộ nhớ video, và từ chối kết quả lớn hơn 67.108.864 điểm ảnh trước khi GPU khởi động, kèm theo kích thước lớn nhất còn vừa.',
+        'Tiêu tốn một tác vụ AI từ hạn mức tác vụ AI mỗi ngày, vốn là một bộ đếm riêng, bất kể kích thước nào; hạn mức tác vụ thường dành cho các lượt chuyển đổi không bị ảnh hưởng.',
       ],
       flowSteps: [
         {
@@ -7219,25 +7219,26 @@ const viToolPages = {
           description: 'JPG, PNG hoặc WebP. Ảnh đầu vào càng nhỏ, mô hình càng phải tự tạo ra nhiều chi tiết.',
         },
         {
-          title: 'Chọn 4x hoặc 2x và một mô hình',
-          description: 'realesrgan-x4plus cho ảnh chụp, các mô hình anime cho nét vẽ và khung hình hoạt hình.',
+          title: 'Chọn một kích thước và một mô hình',
+          description: '4x được chọn sẵn, 2x nhỏ hơn, còn 8x, ở nơi có hiển thị, dành cho ảnh nhỏ. realesrgan-x4plus cho ảnh chụp, các mô hình anime cho nét vẽ và khung hình hoạt hình.',
         },
         {
           title: 'Real-ESRGAN chạy trên GPU',
-          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png',
+          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png, chạy hai lần liên tiếp cho 8x',
         },
         {
           title: 'Tải PNG về',
-          description: 'converted.png với kích thước điểm ảnh gấp 2x hoặc 4x bản gốc.',
+          description: 'converted.png với kích thước điểm ảnh gấp 2x, 4x hoặc 8x bản gốc.',
         },
       ],
       advancedDetails: [
         'Lệnh gọi là UpscaleImage trong ai_tools.go. Nó khởi chạy realesrgan-ncnn-vulkan với -n cho mô hình, -s cho tỷ lệ, -t 0 cho kích thước ô tự động, -g cho chỉ số GPU và -f png; Vulkan ICD được cố định bằng biến môi trường để trình nạp luôn tìm thấy driver NVIDIA.',
-        'Chỉ chấp nhận tỷ lệ 2 và 4 cùng ba tên mô hình realesrgan-x4plus, realesrgan-x4plus-anime và realesr-animevideov3; mọi giá trị khác đều bị từ chối trước khi tác vụ bắt đầu.',
-        '2x chạy cùng mạng x4 ở nửa tỷ lệ. Biểu mẫu có ghi chú rằng 2x có thể trông hơi bị cắt hoặc phóng to trên một số ảnh, điều đã được quan sát trên máy chủ với một ảnh 640 x 360; API cố ý không che giấu điều này bằng cách chạy 4x rồi thu nhỏ lại.',
+        'Chỉ chấp nhận các kích thước 2, 4 và 8 cùng ba tên mô hình realesrgan-x4plus, realesrgan-x4plus-anime và realesr-animevideov3; mọi giá trị khác đều bị từ chối trước khi tác vụ bắt đầu. 8 chỉ được chấp nhận khi 8x đang bật trên máy chủ, và chỉ khi đó biểu mẫu mới hiển thị nó.',
+        'realesrgan-x4plus và realesrgan-x4plus-anime chỉ có trọng số 4x, và realesrgan-ncnn-vulkan chạy các trọng số đó dù tỷ lệ yêu cầu là bao nhiêu, nên bản 2x của chúng có thể trông hơi bị cắt hoặc bị phóng to ở một số ảnh; điều này đã được quan sát trên máy chủ với một ảnh 640 x 360. realesr-animevideov3 có trọng số 2x riêng. Biểu mẫu hiển thị lưu ý đó khi bạn chọn 2x, và API không âm thầm thay bằng 4x rồi thu nhỏ.',
+        '8x là hai lượt chạy trên GPU trong cùng một tác vụ. realesr-animevideov3 có thể làm 8x bằng 4x rồi đến 2x của chính nó. realesrgan-x4plus và realesrgan-x4plus-anime không có lượt 2x riêng, nên với chúng 8x là hai lần 4x, tạo ra ảnh 16x, sau đó được thu nhỏ một nửa xuống 8x bằng bộ lọc Lanczos trên CPU của máy chủ. Biểu mẫu cho biết cách làm của mô hình đã chọn trước khi bạn chuyển đổi.',
         'Vì nhánh AI bỏ qua ImageMagick và bước sao chép bằng exiftool, các thiết lập chất lượng, đổi kích thước, bộ lọc và siêu dữ liệu trong biểu mẫu không có tác dụng ở đây, và tệp PNG không mang EXIF từ ảnh gốc.',
-        'Số điểm ảnh tăng theo bình phương của tỷ lệ: 4x nghĩa là gấp 16 lần số điểm ảnh và 2x nghĩa là gấp 4 lần. Dữ liệu RGB chưa nén của đầu ra là chiều rộng x chiều cao x 3 byte, đây là giới hạn trên cho dung lượng tệp PNG.',
-        'Không có giới hạn phía máy chủ nào về kích thước ảnh đầu vào dành riêng cho thao tác này ngoài giới hạn dung lượng mỗi tệp của gói bạn dùng; ảnh đầu vào rất lớn chỉ đơn giản là mất nhiều thời gian hơn, từng ô một.',
+        'Số điểm ảnh tăng theo bình phương của kích thước: 2x nghĩa là gấp 4 lần số điểm ảnh, 4x gấp 16 lần và 8x gấp 64 lần. Dữ liệu RGB chưa nén của đầu ra là rộng x cao x 3 byte, và đó là giới hạn trên cho độ lớn của tệp PNG.',
+        'Kết quả được giới hạn ở 67.108.864 điểm ảnh (khoảng 67 megapixel, 8.192 x 8.192), cùng giới hạn với phục hồi ảnh bằng AI. Như vậy có thể dùng ảnh đến khoảng 1 megapixel (1.024 x 1.024) ở 8x, 4 megapixel (2.048 x 2.048) ở 4x và 16 megapixel (4.096 x 4.096) ở 2x. Biểu mẫu đọc kích thước ảnh của bạn ngay trong trình duyệt và làm mờ những kích thước không vừa; máy chủ đọc lại trước khi chạy GPU và từ chối yêu cầu vượt giới hạn kèm theo kích thước lớn nhất còn vừa, và lượt bị từ chối không tiêu tốn tác vụ AI nào.',
       ],
       whyItMatters: [
         'Ảnh kỹ thuật số cũ, tệp tải về độ phân giải thấp và ảnh web nhỏ thường cần được in hoặc hiển thị lớn hơn nhiều so với khi chụp.',
@@ -7251,7 +7252,7 @@ const viToolPages = {
         },
         {
           title: 'Cứu ảnh tải về cỡ nhỏ',
-          description: 'Phóng to ảnh sản phẩm hoặc ảnh tham khảo 400 px thành ảnh dùng được.',
+          description: 'Phóng to ảnh sản phẩm hoặc ảnh tham khảo 400 px thành ảnh dùng được; ở 8x, nơi có hiển thị, ảnh rộng 3.200 px.',
         },
         {
           title: 'Anime và minh họa',
@@ -7268,29 +7269,33 @@ const viToolPages = {
           body: 'Đầu vào: ảnh thu nhỏ JPEG phong cảnh 92 KB, 640 x 360. Thiết lập giữ nguyên như cài sẵn: 4x, mô hình ảnh chụp, đầu ra PNG. Máy chủ chạy realesrgan-ncnn-vulkan -n realesrgan-x4plus -s 4 -t 0 -f png và ghi ra converted.png ở 2560 x 1440 điểm ảnh, gấp 16 lần so với 230.400 điểm ảnh ban đầu. Đầu ra chưa nén là 2560 x 1440 x 3 = 11 MB dữ liệu RGB, và tệp PNG sẽ nhỏ hơn mức đó tùy theo lượng bầu trời và mảng màu phẳng trong ảnh, nên hãy chờ đợi vài megabyte từ một đầu vào 92 KB. Lượt xử lý GPU trên các ô được chọn tự động chỉ mất vài giây với đầu ra cỡ này; việc mã hóa PNG và tải về một tệp nhiều megabyte chiếm một phần đáng kể trong tổng thời gian.',
         },
         {
-          title: 'Ảnh 1200 x 800 ở 2x',
-          body: 'Đầu vào: ảnh JPEG chụp một người, 480 KB, 1200 x 800. Chọn 2x và giữ mô hình ảnh chụp. Đầu ra là ảnh PNG 2400 x 1600, 3,84 megapixel, gấp bốn lần mức 0,96 ban đầu. Khi chưa nén, đó là 11,5 MB dữ liệu RGB, và tệp PNG sẽ chỉ bằng một phần trong số đó. Vì 2x chạy mạng x4 ở nửa tỷ lệ, hãy kiểm tra các cạnh xem có bị cắt hoặc phóng to nhẹ như biểu mẫu cảnh báo không; nếu có, hãy chạy 4x rồi dùng công cụ đổi kích thước ảnh để thu kết quả 4800 x 3200 về 2400 x 1600, việc này tốn thêm một tác vụ.',
+          title: 'Ảnh 320 x 240 ở 8x',
+          body: 'Đầu vào: một tệp PNG 320 x 240, 76.800 điểm ảnh. Ở nơi biểu mẫu hiển thị 8x, hãy chọn nó và giữ mô hình ảnh chụp. Kết quả 8x là 2.560 x 1.920, khoảng 4,9 megapixel, thấp hơn nhiều so với giới hạn. realesrgan-x4plus không có lượt 2x riêng, nên máy chủ chạy 4x lên 1.280 x 960, rồi 4x lần nữa lên 5.120 x 3.840, và thu nhỏ một nửa bằng bộ lọc Lanczos xuống 2.560 x 1.920; biểu mẫu cho biết cách làm này trước khi bạn chuyển đổi. Cả hai lượt chạy trong cùng một tác vụ và tiêu tốn một tác vụ AI. Hãy chờ lâu hơn 4x đáng kể, vì lượt thứ hai xử lý một ảnh lớn gấp 16 lần lượt đầu. Một ảnh 1.600 x 1.200 sẽ thành khoảng 123 megapixel ở 8x, nên biểu mẫu làm mờ 8x cho ảnh đó và đề xuất 4x.',
         },
       ],
-      whenNotToUse: 'Đừng nâng độ phân giải ảnh vốn đã lớn và sắc nét: một bức ảnh 12 megapixel ở 4x sẽ thành ảnh PNG 192 megapixel, tạo ra rất chậm, nặng hàng trăm megabyte khi chưa nén và không có cải thiện nào nhìn thấy được. Đừng dựa vào công cụ này cho khuôn mặt, chữ, logo hay bất cứ thứ gì cần giữ đúng bản gốc, vì chi tiết thêm vào là được dự đoán chứ không phải được khôi phục, và chữ nhỏ có thể thành những ký tự trông hợp lý nhưng sai. Nhòe do chuyển động mạnh và ảnh lệch nét không được khắc phục bằng độ phân giải. Nếu bạn chỉ cần một kích thước điểm ảnh cụ thể từ một ảnh gốc lớn hơn, công cụ đổi kích thước thông thường nhanh hơn và rẻ hơn.',
+      whenNotToUse: 'Đừng phóng to ảnh vốn đã lớn và sắc nét: ảnh không được thêm gì thấy rõ, và kết quả được giới hạn ở khoảng 67 megapixel, nên một ảnh 12 megapixel chỉ có thể lên tối đa 2x (48 megapixel) và bị từ chối ở 4x, tức 192. Đừng dựa vào nó cho khuôn mặt, chữ, logo hay bất cứ thứ gì cần giữ đúng nguyên bản, vì chi tiết thêm vào là dự đoán chứ không phải khôi phục, và chữ nhỏ có thể biến thành những ký tự trông hợp lý nhưng sai. Nhòe chuyển động nặng và lấy nét trượt không sửa được bằng độ phân giải. Nếu bạn chỉ cần một kích thước điểm ảnh cụ thể từ một bản gốc lớn hơn, công cụ đổi kích thước thông thường nhanh và rẻ hơn.',
       whyMediaManipulator: [
         'Tệp thực thi, mô hình và cờ lệnh thật đều được nêu tên ở đây, nên bạn biết đây là Real-ESRGAN với chia ô tự động chứ không phải một chức năng "tăng cường" chung chung.',
-        'Lưu ý về 2x được nói rõ thay vì giấu đi, và thao tác được khóa sẵn nên không có menu nào phải lục tìm.',
+        'Lưu ý về 2x và cách làm ra 8x được nói rõ thay vì giấu đi, và thao tác được khóa sẵn nên không có menu nào phải lục tìm.',
         'Chạy trên phần cứng của chúng tôi; công cụ tiêu chuẩn không cần tài khoản. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ],
       privacyNote: 'Ảnh của bạn được lưu trong uploads/<jobId>/ trên máy chủ của chúng tôi và được tệp thực thi realesrgan-ncnn-vulkan đọc trực tiếp trên một GPU ngay trong cùng máy; tệp PNG được tạo ra nằm ở outputs/<jobId>/converted.png. Không có nhà cung cấp AI bên ngoài nào tham gia và ảnh của bạn không được dùng để huấn luyện bất cứ thứ gì. Như với mọi ảnh được tải lên, một bước phân tích tự động trên máy chủ của chúng tôi chạy một mô hình thị giác cục bộ trên tệp một lần và lưu bản tóm tắt của nó cùng tác vụ. Kết quả không có EXIF từ ảnh gốc, vì các thao tác AI bỏ qua bước sao chép siêu dữ liệu. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       faq: [
         {
           question: 'Công cụ nâng độ phân giải ảnh bằng AI có miễn phí không?',
-          answer: 'Có, trong phạm vi hạn mức tác vụ AI mỗi ngày. Mỗi lần nâng độ phân giải tiêu tốn một tác vụ AI: mặc định 3 lần mỗi ngày với khách và 10 lần với tài khoản miễn phí, với giới hạn mỗi tệp là 200 MB và 1 GB; 100 và 200 với Premium và Pro. Hạn mức đó tách biệt với hạn mức tác vụ thường, nên các lượt chuyển đổi của bạn không bị ảnh hưởng. Các con số hiện hành có trên /pricing.',
+          answer: 'Có, trong phạm vi hạn mức tác vụ AI mỗi ngày. Mỗi lần nâng độ phân giải tiêu tốn một tác vụ AI bất kể kích thước, từ một hạn mức tách biệt với hạn mức tác vụ thường, nên các lượt chuyển đổi của bạn không bị ảnh hưởng. Gói của bạn cho phép bao nhiêu tác vụ AI mỗi ngày và tệp lớn đến đâu được hiển thị trong biểu mẫu phía trên, còn các con số hiện hành của từng gói có trên /pricing.',
         },
         {
           question: 'Công cụ này khác gì công cụ đổi kích thước ảnh?',
-          answer: 'Công cụ đổi kích thước chạy ImageMagick, vốn nội suy các điểm ảnh sẵn có và tạo ra ảnh lớn hơn nhưng mềm hơn. Công cụ này chạy một mạng Real-ESRGAN đã được huấn luyện để tổng hợp đường nét và kết cấu ở kích thước lớn hơn. Đó là suy luận, không phải dữ liệu được khôi phục.',
+          answer: 'Công cụ đổi kích thước chạy ImageMagick, vốn nội suy các điểm ảnh sẵn có và tạo ra ảnh lớn hơn nhưng mềm hơn. Công cụ này chạy một mạng Real-ESRGAN đã được huấn luyện để tổng hợp đường nét và kết cấu ở kích thước lớn hơn. Đó là suy luận, không phải dữ liệu được khôi phục. Mỗi tác vụ chạy một mô hình; để so sánh nhiều mô hình nâng độ phân giải cạnh nhau trên cùng một ảnh, hãy dùng phục hồi ảnh bằng AI.',
         },
         {
-          question: 'Tôi nên chọn 2x hay 4x?',
-          answer: '4x là mặc định và cho đầu ra ổn định nhất. 2x chạy cùng mạng ở nửa tỷ lệ và có thể trông hơi bị cắt trên một số ảnh, nên nếu 4x lớn hơn mức bạn cần, hãy cân nhắc chạy 4x rồi thu nhỏ lại.',
+          question: 'Tôi nên chọn 2x, 4x hay 8x?',
+          answer: '4x là mặc định và cho kết quả nhất quán nhất. Với các mô hình ảnh chụp và anime, 2x chạy trọng số 4x của chúng và có thể trông hơi bị cắt ở một số ảnh, nên nếu 4x là nhiều hơn mức bạn cần, hãy cân nhắc 4x rồi đổi kích thước nhỏ lại. 8x, ở nơi biểu mẫu hiển thị, dành cho ảnh nhỏ khoảng 1 megapixel trở xuống: nó chạy hai lượt và mất nhiều thời gian hơn, và bước nhảy càng lớn thì càng nhiều chi tiết là do mô hình tạo ra.',
+        },
+        {
+          question: 'Vì sao tôi không chọn được 8x, hoặc 4x, cho ảnh của mình?',
+          answer: 'Kết quả được giới hạn ở 67.108.864 điểm ảnh, khoảng 67 megapixel. Biểu mẫu đọc kích thước ảnh của bạn và làm mờ mọi kích thước có kết quả vượt giới hạn đó, kèm theo kích thước lớn nhất còn vừa; máy chủ kiểm tra lại trước khi chạy GPU, và yêu cầu bị từ chối không tiêu tốn tác vụ AI nào. Nếu 8x hoàn toàn không có trong danh sách, nghĩa là nó chưa được bật.',
         },
         {
           question: 'Mô hình nào phù hợp với tranh vẽ?',
@@ -7298,7 +7303,7 @@ const viToolPages = {
         },
         {
           question: 'Tại sao đầu ra là PNG và lại lớn như vậy?',
-          answer: 'PNG là bắt buộc để chi tiết được tổng hợp không bị nén JPEG làm hỏng ngay. Kết quả 4x có số điểm ảnh gấp 16 lần, nên tệp rất lớn; hãy nén sang JPG hoặc WebP sau đó để chia sẻ.',
+          answer: 'PNG là bắt buộc để chi tiết được tổng hợp không bị nén JPEG làm hỏng ngay. Kết quả 4x có số điểm ảnh gấp 16 lần và kết quả 8x gấp 64 lần, nên tệp lớn; hãy nén sang JPG hoặc WebP sau đó để chia sẻ.',
         },
         {
           question: 'Công cụ có sửa được ảnh bị mờ hoặc lệch nét không?',
@@ -7311,14 +7316,14 @@ const viToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'Đầu ra là PNG. Giới hạn dung lượng và hạn mức tác vụ AI mỗi ngày tùy thuộc vào gói của bạn và được hiển thị trong biểu mẫu, không cố định trên trang này.',
+          'Đầu ra là PNG, tối đa khoảng 67 megapixel ở bất kỳ kích thước nào. Giới hạn dung lượng và hạn mức tác vụ AI mỗi ngày tùy thuộc vào gói của bạn và được hiển thị trong biểu mẫu, không cố định trên trang này.',
         ],
       },
       related: [
         {
           label: 'Phục hồi ảnh bằng AI',
           to: '/tools/ai-image-restoration',
-          description: 'Làm sạch nhiễu nén và nhiễu hạt trước hoặc sau khi phóng to.',
+          description: 'So sánh các mô hình nâng độ phân giải cạnh nhau, và làm sạch nhiễu nén và nhiễu hạt.',
         },
         {
           label: 'Đổi kích thước ảnh',
@@ -7343,7 +7348,7 @@ const viToolPages = {
       ],
       embed: {
         title: 'Nâng độ phân giải ảnh bằng AI',
-        description: 'Tải lên một bức ảnh. Nâng cấp bằng AI đã được chọn và khóa sẵn, với đầu ra đặt là PNG. Chọn 2x hoặc 4x và một mô hình (ảnh chụp hoặc anime), rồi chuyển đổi.',
+        description: 'Tải lên một bức ảnh. Nâng cấp bằng AI đã được chọn và khóa sẵn, với đầu ra đặt là PNG. Chọn một kích thước (2x, 4x, hoặc 8x cho ảnh nhỏ ở nơi có hiển thị) và một mô hình (ảnh chụp hoặc anime), rồi chuyển đổi.',
       },
     },
     'blur-faces-in-photo': {
