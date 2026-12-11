@@ -16,7 +16,7 @@ export default async function About({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLd path="/about" />
+      <JsonLd path="/about" locale={locale} />
       <AboutPage locale={locale} />
     </>
   );

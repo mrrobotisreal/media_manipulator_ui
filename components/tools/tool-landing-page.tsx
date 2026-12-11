@@ -46,6 +46,7 @@ export default function ToolLandingPage({
   afterPanelExtra,
   locale,
   titleBadge,
+  headerExtra,
 }: {
   tool: ToolPageContent;
   /** Optional custom interactive panel (e.g. the Content Studio editor). When
@@ -59,6 +60,8 @@ export default function ToolLandingPage({
   locale?: string;
   /** Optional inline node after the H1 text (e.g. Motion's "beta" chip). */
   titleBadge?: ReactNode;
+  /** MM194: optional node in the header, under the tagline (AI video restoration's limits line). */
+  headerExtra?: ReactNode;
 }) {
   const loc = locale ?? 'en-US';
   const t = getServerT('interface', loc);
@@ -89,8 +92,8 @@ export default function ToolLandingPage({
   return (
     <div className="max-w-[1400px] mx-auto my-2 px-4">
       <Panel level="1">
-          {/* Breadcrumbs */}
-          <nav aria-label={t('toolLandingPage.breadcrumbAriaLabel')} className="text-sm text-muted-foreground mb-4">
+          {/* Breadcrumbs. `data-breadcrumb` is how `npm run audit:seo` check 7 finds the trail (growth G5). */}
+          <nav aria-label={t('toolLandingPage.breadcrumbAriaLabel')} data-breadcrumb="" className="text-sm text-muted-foreground mb-4">
             <ol className="flex flex-wrap items-center gap-1">
               <li>
                 <Link href={localizeHref('/', loc)} className="hover:text-card-foreground transition-colors">
@@ -117,6 +120,7 @@ export default function ToolLandingPage({
               {titleBadge}
             </h1>
             <p className="text-lg text-muted-foreground mt-3 max-w-3xl">{tool.tagline}</p>
+            {headerExtra}
           </header>
           {/* MM179: tool first on a phone. Below `md` this wrapper is a flex column and the
               intro (with any guide after it) takes `order-1`, so the panel comes straight

@@ -11,6 +11,7 @@ import { recordLandingTouch } from './attribution';
 import { buildEventContext, resetContext, setContext } from './context';
 import type { QueuedEvent, WireContext } from './queue';
 import { buildEnvelope, hoistSharedContext } from './transport';
+import { resetMMCrawlerClientForTests } from './crawler';
 
 const CONFIG = { baseUrl: 'https://a.example', writeKey: 'wk', sdkVersion: '1.0.0', appVersion: 'dev' };
 const go = (path: string) => window.history.pushState(null, '', path);
@@ -87,6 +88,39 @@ describe('buildEnvelope', () => {
     } finally {
       clearWebdriver();
     }
+  });
+
+  // MM232: Mitch's monitoring crawler (MMCrawler user agent, or mm_crawler=1 earlier in the
+  // tab session) marks every batch crawler: 'mmcrawler'; a person's browser never sends it.
+  it('sends crawler only while the visit is the MMCrawler', () => {
+    expect(buildEnvelope(CONFIG, [event('page_view')])).not.toHaveProperty('crawler');
+    try {
+      Object.defineProperty(window.navigator, 'userAgent', {
+        configurable: true,
+        get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1 MMCrawler/1.0 (+https://www.media-manipulator.com)',
+      });
+      expect(buildEnvelope(CONFIG, [event('page_view')]).crawler).toBe('mmcrawler');
+    } finally {
+      delete (window.navigator as { userAgent?: string }).userAgent;
+    }
+    expect(buildEnvelope(CONFIG, [event('page_view')])).not.toHaveProperty('crawler');
+
+    try {
+      go('/?mm_crawler=1');
+      const first = buildEnvelope(CONFIG, [event('page_view', buildEventContext({}))]);
+      expect(first.crawler).toBe('mmcrawler');
+      // Never as a property or context field, and the query never reaches the store.
+      expect(first.events[0].properties ?? {}).not.toHaveProperty('crawler');
+      expect(first.context).not.toHaveProperty('crawler');
+      expect(JSON.stringify(first)).not.toContain('mm_crawler');
+      go('/tools/video-compressor');
+      expect(buildEnvelope(CONFIG, [event('page_view')]).crawler).toBe('mmcrawler');
+    } finally {
+      window.sessionStorage.clear();
+      resetMMCrawlerClientForTests();
+    }
+    go('/');
+    expect(buildEnvelope(CONFIG, [event('page_view')])).not.toHaveProperty('crawler');
   });
 
   it('always sends a batch context with device and referrer fields', () => {

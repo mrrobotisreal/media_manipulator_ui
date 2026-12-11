@@ -11,6 +11,7 @@ import { toolLinkRel } from '@/content/reviewAllowlist';
 import { Panel } from '@/components/darkroom/panel';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 const K = 'tutorials.tutorials.aperture.page';
 
@@ -48,6 +49,7 @@ const ApertureTutorial: React.FC<{ locale?: string }> = ({ locale }) => {
         <div className="flex-1 min-w-0">
           <Panel level="1">
             <div className="prose prose-invert max-w-none text-muted-foreground" data-testid="aperture-tutorial">
+              <Breadcrumbs path="/tutorials/aperture" locale={locale} />
               <p className="text-sm uppercase tracking-wide text-data font-medium">{t(`${K}.eyebrow`)}</p>
               <h1 className="text-4xl font-bold mb-3 text-card-foreground">{t(`${K}.title`, brand)}</h1>
               <TutorialByline path="/tutorials/aperture" locale={locale} />

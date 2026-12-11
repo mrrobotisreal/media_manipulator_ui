@@ -94,7 +94,7 @@ const viToolPages = {
       ],
       whenNotToUse: 'Motion tạo hoạt ảnh cho đồ họa vector; nó không chỉnh sửa video hay ảnh chụp. Nếu điểm khởi đầu của bạn là cảnh quay, Darkroom là trình biên tập phù hợp và trang chuyển video sang GIF sẽ biến một clip thành GIF. Đây cũng không phải công cụ vector hóa ảnh raster phức tạp: một bức ảnh chụp được dò thành đường path sẽ rất nặng và kết quả sẽ không tạo được hoạt ảnh có ý nghĩa. Hoạt ảnh phụ thuộc vào bộ lọc, hiệu ứng văn bản hoặc mặt nạ nâng cao sẽ không còn nguyên vẹn khi xuất Lottie (hộp thoại liệt kê những gì bị bỏ), nên với những mục tiêu đó, hãy dùng bản xuất SVG động, React hoặc JavaScript. Ngoài ra, đầu ra MP4 hoặc WebM phụ thuộc vào khả năng hỗ trợ WebCodecs của trình duyệt và vào gói của bạn, nên hãy xem bảng gói trước khi lên kế hoạch cho một sản phẩm video.',
       whyMediaManipulator: [
-        'Một trình biên tập lớp và keyframe thực thụ với giữ, đường cong tùy chỉnh và bộ tạo hoạt ảnh nâng cao, không phải thư viện mẫu.',
+        'Một trình biên tập lớp và keyframe thực thụ với giữ, đường cong tùy chỉnh và bộ tạo hoạt ảnh nâng cao. Sáu mẫu của nó là điểm khởi đầu bạn chỉnh sửa như mọi bản vẽ, không phải thư viện các đoạn clip làm sẵn.',
         'Bản xuất cho cả nhà thiết kế lẫn lập trình viên: SVG động, Lottie, React, JavaScript hoặc TypeScript, Flutter và GIF từ một dự án duy nhất.',
         'Bản xuất được tạo trong trình duyệt của bạn, và mã bên thứ ba duy nhất mà bản xuất dùng đều có giấy phép thoáng (anime.js theo MIT; flutter_svg và webview_flutter cho Flutter), với thông báo giấy phép được giữ trong tệp.',
       ],
@@ -106,7 +106,7 @@ const viToolPages = {
         },
         {
           question: 'Tôi có thể xuất những định dạng nào?',
-          answer: 'SVG tĩnh, SVG động (CSS, hoặc một script nhỏ nhúng kèm khi cần), Lottie JSON, component React (.tsx), module JavaScript hoặc TypeScript, widget Flutter (.dart) và GIF động. Theo mặc định, SVG động có ở mọi gói, Lottie có từ tài khoản miễn phí trở lên, còn React, JS/TS, Flutter và GIF có từ Premium trở lên. Gói của bạn bao gồm những định dạng nào, và số lượt xuất mỗi ngày, được hiển thị trong bảng gói trên trang này.',
+          answer: 'SVG tĩnh, SVG động (CSS, hoặc một script nhỏ nhúng kèm khi cần), Lottie JSON, component React (.tsx), module JavaScript hoặc TypeScript, widget Flutter (.dart) và GIF động. SVG tĩnh miễn phí ở mọi gói và không bao giờ bị tính lượt. Mỗi gói bao gồm những định dạng nào khác, và cho phép xuất bao nhiêu lượt mỗi ngày, được lấy trực tiếp từ máy chủ của chúng tôi: các ví dụ trực tiếp và bảng gói trên trang này hiển thị điều đó.',
         },
         {
           question: 'Giới hạn là gì?',

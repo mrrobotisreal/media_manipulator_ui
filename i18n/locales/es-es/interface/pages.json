@@ -3174,6 +3174,26 @@
       "error": "No se pudieron cargar tus proyectos en este momento. Aun así, puedes empezar un dibujo nuevo.",
       "edited": "Editado el {{date}}"
     },
+    "examples": {
+      "title": "Ejemplos en vivo",
+      "intro": "Estas seis animaciones son las plantillas de inicio de {{brand}}. El editor ha exportado cada una como SVG animado, y aquí se reproduce igual que lo haría en tu propia página. Abre una y se convertirá en un proyecto nuevo: cambia el texto, los colores y el ritmo, y después expórtala.",
+      "open": "Abrir en {{brand}}",
+      "lines": {
+        "lowerThird": "Un nombre y un cargo entran deslizándose junto a una barra de acento que crece de abajo arriba.",
+        "logoReveal": "Los contornos de un logotipo se dibujan solos; las formas rellenas aparecen y crecen.",
+        "titlePop": "Un titular grande aparece de golpe, se pasa un poco de tamaño y se asienta.",
+        "bulletReveal": "Tres puntos entran deslizándose, uno tras otro.",
+        "counter": "Un número sube deprisa, luego frena y se detiene en el total.",
+        "badgeBounce": "Una insignia redonda cae, rebota dos veces y se queda quieta."
+      },
+      "free": {
+        "static": "Exportar un SVG estático siempre es gratis y nunca se contabiliza.",
+        "noAccount": "Sin cuenta también puedes exportar {{formats}}, hasta {{count}} al día.",
+        "noAccountUnlimited": "Sin cuenta también puedes exportar {{formats}}, sin límite diario.",
+        "freeAccount": "Una cuenta gratuita añade {{formats}}.",
+        "table": "La tabla de planes de abajo muestra los formatos y el cupo diario de cada plan."
+      }
+    },
     "plans": {
       "title": "Formatos y cupos por plan",
       "intro": "Editar, guardar y exportar SVG estático es gratis en todos los planes. Las exportaciones animadas cuentan para un cupo diario de {{brand}}, y cada plan incluye los formatos marcados abajo. Estas cifras proceden directamente de nuestros servidores, por lo que siempre están al día.",
@@ -3642,5 +3662,23 @@
     "missingBody": "Esta página se abre cuando una app de IA pide conectarse a tu cuenta. Inicia la conexión desde la app de IA.",
     "failed": "Algo ha fallado. Inténtalo de nuevo.",
     "retry": "Reintentar"
+  },
+  "restorationFeature": {
+    "title_one": "Compara {{count}} modelo de restauración con IA en tu propio clip",
+    "title_other": "Compara {{count}} modelos de restauración con IA en tu propio clip",
+    "titleFallback": "Compara modelos de restauración con IA en tu propio clip",
+    "badge": "Gratis",
+    "body": "Elige hasta {{duration}} de cualquier vídeo y mira el resultado de cada modelo junto al original.",
+    "bodyFallback": "Elige un fragmento corto de cualquier vídeo y mira el resultado de cada modelo junto al original.",
+    "cta": "Comparar modelos",
+    "limits": {
+      "label": "Límites de la restauración",
+      "clip": "Clips de hasta {{duration}}",
+      "source": "Origen de hasta {{width}} × {{height}}",
+      "models_one": "{{count}} modelo para comparar",
+      "models_other": "{{count}} modelos para comparar",
+      "aiJob": "Un trabajo de IA por ejecución",
+      "fallback": "Solo clips cortos, un trabajo de IA por ejecución"
+    }
   }
 }

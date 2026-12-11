@@ -24,7 +24,7 @@ export default async function Page({ params }: PageParams) {
   const faq = faqPageFromEntries(items.map((item) => ({ question: item.q, answer: item.a })));
   return (
     <>
-      <JsonLd path={PATH} />
+      <JsonLd path={PATH} locale={locale} />
       {faq ? <JsonLdBlocks blocks={[faq]} /> : null}
       <AIFrameInterpolationTutorial locale={locale} />
     </>

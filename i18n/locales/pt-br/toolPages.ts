@@ -93,7 +93,7 @@ const ptBrToolPages = {
       ],
       whenNotToUse: 'O Motion anima arte vetorial; ele não edita vídeo nem fotografias. Se o seu ponto de partida é uma filmagem, o Darkroom é o editor e a página de vídeo para GIF transforma um clipe em GIF. Ele também não é um vetorizador para imagens rasterizadas complexas: uma fotografia convertida em caminhos ficará pesada e o resultado não vai animar de forma significativa. Animações que dependem de filtros, efeitos de texto ou máscaras avançadas não sobrevivem intactas a uma exportação em Lottie (a caixa de diálogo lista o que foi descartado), então para esses destinos fique com as exportações em SVG animado, React ou JavaScript. E a saída em MP4 ou WebM depende do suporte a WebCodecs do seu navegador e do seu plano, então confira a tabela de planos antes de planejar uma entrega em vídeo.',
       whyMediaManipulator: [
-        'Um editor de verdade, com camadas e keyframes, retenções, curvas personalizadas e animadores avançados, não uma galeria de modelos.',
+        'Um editor de verdade, com camadas e keyframes, retenções, curvas personalizadas e animadores avançados. Os seis modelos dele são pontos de partida que você edita como qualquer desenho, não uma galeria de clipes prontos.',
         'Exportações tanto para designers quanto para desenvolvedores: SVG animado, Lottie, React, JavaScript ou TypeScript, Flutter e GIF a partir de um mesmo projeto.',
         'As exportações são feitas no seu navegador, e o único código de terceiros que uma exportação usa tem licença permissiva (anime.js sob MIT; flutter_svg e webview_flutter para Flutter), com o aviso de licença preservado no arquivo.',
       ],
@@ -105,7 +105,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Quais formatos posso exportar?',
-          answer: 'SVG estático, SVG animado (CSS ou um pequeno script embutido quando necessário), Lottie JSON, componente React (.tsx), módulo JavaScript ou TypeScript, widget Flutter (.dart) e GIF animado. Por padrão, o SVG animado está em todos os planos, o Lottie a partir da conta gratuita, e React, JS/TS, Flutter e GIF a partir do Premium. Quais deles seu plano inclui e o número diário de exportações aparecem na tabela de planos desta página.',
+          answer: 'SVG estático, SVG animado (CSS ou um pequeno script embutido quando necessário), Lottie JSON, componente React (.tsx), módulo JavaScript ou TypeScript, widget Flutter (.dart) e GIF animado. O SVG estático é grátis em todos os planos e nunca é contado. Quais dos outros formatos cada plano inclui, e quantas exportações ele permite por dia, vem direto dos nossos servidores: os exemplos ao vivo e a tabela de planos desta página mostram isso.',
         },
         {
           question: 'Quais são os limites?',

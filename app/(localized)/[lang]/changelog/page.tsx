@@ -8,8 +8,9 @@ import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_ORIGIN } from '@/lib/seo';
 
 // Metadata is written here (like /pricing) because lib/seo.ts is not extended:
 // getSeoForPath() falls back to the noindex 404 entry for unknown paths.
-// The changelog is original content, so it is indexable (translated locales
-// only); it is listed in the sitemap only under NEXT_PUBLIC_SEO_FULL_INDEX.
+// The changelog is original content, so it is indexable (English only: its
+// translated addresses are held, content/localeIndexHold.ts); the sitemap has
+// listed it unconditionally since MM174.
 type PageParams = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {

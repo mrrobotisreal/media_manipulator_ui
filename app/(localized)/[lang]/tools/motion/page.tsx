@@ -4,7 +4,7 @@ import { buildToolMetadata } from '@/lib/metadata';
 import { ToolJsonLd } from '@/components/seo/tool-json-ld';
 import ToolLandingPage from '@/components/tools/tool-landing-page';
 import MotionLauncher from '@/components/vector/landing/recent-projects';
-import { MotionBetaChip, MotionGuide, MotionPlans } from '@/components/vector/landing/motion-landing';
+import { MotionBetaChip, MotionExamples, MotionGuide, MotionPlans } from '@/components/vector/landing/motion-landing';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 import { getLocaleDef } from '@/i18n/locales';
 import { loadPublicTiers } from '@/lib/auth/loadTiers';
@@ -18,6 +18,9 @@ import { MOTION_BRAND } from '@/lib/vector/brand';
 // table and a FAQ. MM188: the H1 carries the "Beta" chip (Motion is in beta and
 // open to everyone; there is no feature switch).
 // The plan table comes from GET /api/tiers, revalidated like /pricing.
+// MM196: six live examples (the templates, exported as animated SVG on the server) sit
+// between the launcher and the plan table, below the first screen. The page root carries
+// `.mm-motion-always`: everything here animates whatever the reduced-motion setting says.
 export const revalidate = 300;
 
 type PageParams = { params: Promise<{ lang: string }> };
@@ -38,7 +41,7 @@ export default async function MotionToolRoute({ params }: PageParams) {
   const brand = { values: { brand: MOTION_BRAND } };
 
   return (
-    <div dir={getLocaleDef(locale)?.dir ?? 'ltr'} data-testid="motion-page">
+    <div dir={getLocaleDef(locale)?.dir ?? 'ltr'} className="mm-motion-always" data-testid="motion-page">
       <ToolJsonLd tool={tool} locale={locale} />
       <ToolLandingPage
         tool={tool}
@@ -62,7 +65,12 @@ export default async function MotionToolRoute({ params }: PageParams) {
             }}
           />
         }
-        afterPanelExtra={<MotionPlans data={tiers} locale={locale} />}
+        afterPanelExtra={
+          <>
+            <MotionExamples data={tiers} locale={locale} />
+            <MotionPlans data={tiers} locale={locale} />
+          </>
+        }
       />
     </div>
   );

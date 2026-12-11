@@ -93,7 +93,7 @@ const zhCnToolPages = {
       ],
       whenNotToUse: 'Motion用于为矢量作品制作动画；它不能编辑视频或照片。如果你的起点是视频素材，Darkroom才是合适的编辑器，而视频转GIF页面可以把片段变成GIF。它也不是用于复杂位图的矢量化工具：把照片描摹成路径会非常臃肿，结果也无法做出有意义的动画。依赖滤镜、文字效果或高级蒙版的动画无法完整保留到Lottie导出中（对话框会列出被丢弃的内容），因此面向这些目标时，请使用动画SVG、React或JavaScript导出。此外，MP4或WebM输出取决于你浏览器对WebCodecs的支持以及你的套餐，因此在规划视频交付物之前，请先查看套餐表格。',
       whyMediaManipulator: [
-        '一个真正的图层与关键帧编辑器，带有保持、自定义曲线和高级动画器，而不是模板画廊。',
+        '一个真正的图层与关键帧编辑器，带有保持、自定义曲线和高级动画器。它的六个模板是你可以像编辑任何图稿一样修改的起点，而不是成品片段的画廊。',
         '同时面向设计师和开发者的导出：从一个项目导出动画SVG、Lottie、React、JavaScript或TypeScript、Flutter和GIF。',
         '导出在你的浏览器中生成，导出使用的唯一第三方代码都采用宽松许可（anime.js为MIT；Flutter使用flutter_svg和webview_flutter），其许可声明会保留在文件中。',
       ],
@@ -105,7 +105,7 @@ const zhCnToolPages = {
         },
         {
           question: '我可以导出哪些格式？',
-          answer: '静态SVG、动画SVG（CSS，或在需要时使用小型内联脚本）、Lottie JSON、React组件（.tsx）、JavaScript或TypeScript模块、Flutter组件（.dart）和动态GIF。默认情况下，动画SVG适用于所有套餐，Lottie从免费账号起可用，React、JS/TS、Flutter和GIF从Premium起可用。你的套餐包含其中哪些，以及每日导出次数，都显示在本页的套餐表格中。',
+          answer: '静态SVG、动画SVG（CSS，或在需要时使用小型内联脚本）、Lottie JSON、React组件（.tsx）、JavaScript或TypeScript模块、Flutter组件（.dart）和动态GIF。静态SVG在所有套餐中都免费，且从不计入次数。每个套餐包含其余哪些格式，以及每天允许导出多少次，都直接来自我们的服务器：本页的实时示例和套餐表格会显示这些信息。',
         },
         {
           question: '有什么限制？',

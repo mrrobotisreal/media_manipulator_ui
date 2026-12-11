@@ -40,7 +40,7 @@ Every row is set on **Preview, branch `translate/<prefix>` only**, never on Prod
 | `NEXT_PUBLIC_DEPLOY_ROLE` | Vercel, per branch | `translator`. Read at build time: redeploy after a change. |
 | `NEXT_PUBLIC_TRANSLATOR_LOCALE` | Vercel, per branch | The locale code from `i18n/locales.ts`, e.g. `de-DE`. An invalid value leaves the build hardened but unarmed, so there is no panel. |
 | `TRANSLATOR_EMAILS` | Vercel, per branch | Comma-separated allowlist. Server-only. |
-| `NEXT_PUBLIC_ADSENSE_ENABLED`, `NEXT_PUBLIC_MOCK_ADS_ENABLED`, `NEXT_PUBLIC_SEO_FULL_INDEX` | Vercel, per branch | `false`. Belt and braces: translator mode ignores them. |
+| `NEXT_PUBLIC_ADSENSE_ENABLED`, `NEXT_PUBLIC_MOCK_ADS_ENABLED` (ads), `NEXT_PUBLIC_SEO_FULL_INDEX` (indexing only; it no longer reaches ads since growth G1) | Vercel, per branch | `false`. Belt and braces: translator mode ignores them. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_ANALYTICS_WRITE_KEY` | Vercel | Left unset. Translator mode never loads analytics. |
 | `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID` | Vercel, per branch | Server-only. |
 | `GITHUB_APP_PRIVATE_KEY` | Vercel, per branch | Server-only. Base64 of the App's PEM. Mark it **Sensitive**. |

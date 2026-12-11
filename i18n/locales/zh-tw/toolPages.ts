@@ -94,7 +94,7 @@ const zhTwToolPages = {
       ],
       whenNotToUse: 'Motion 為向量作品製作動畫，不能編輯影片或相片。如果你的起點是實拍畫面，Darkroom 才是適合的編輯器，而影片轉 GIF 頁面可以把片段變成 GIF。它也不是處理複雜點陣圖的向量化工具：把相片描繪成路徑會非常笨重，結果也做不出有意義的動畫。依賴濾鏡、文字效果或進階遮罩的動畫，無法在 Lottie 匯出中完整保留（對話方塊會列出被捨棄的內容），所以針對這類目標，請使用動態 SVG、React 或 JavaScript 匯出。此外，MP4 或 WebM 輸出取決於瀏覽器的 WebCodecs 支援與你的方案，所以在規劃影片成品之前，請先查看方案表格。',
       whyMediaManipulator: [
-        '這是真正的圖層與關鍵影格編輯器，具備保持、自訂曲線與進階動畫器，而不是範本圖庫。',
+        '這是真正的圖層與關鍵影格編輯器，具備保持、自訂曲線與進階動畫器。它的六個範本是你能像編輯任何圖稿一樣修改的起點，而不是成品片段的圖庫。',
         '同時面向設計師與開發者的匯出：從同一個專案輸出動態 SVG、Lottie、React、JavaScript 或 TypeScript、Flutter 與 GIF。',
         '匯出在瀏覽器中製作，匯出所使用的唯一第三方程式碼都採用寬鬆授權（MIT 的 anime.js、Flutter 用的 flutter_svg 與 webview_flutter），其授權聲明會保留在檔案中。',
       ],
@@ -106,7 +106,7 @@ const zhTwToolPages = {
         },
         {
           question: '可以匯出哪些格式？',
-          answer: '靜態 SVG、動態 SVG（CSS，或在需要時加上一小段內嵌指令碼）、Lottie JSON、React 元件（.tsx）、JavaScript 或 TypeScript 模組、Flutter 小工具（.dart）與動態 GIF。預設情況下，動態 SVG 適用於所有方案，Lottie 從免費帳號起提供，React、JS/TS、Flutter 與 GIF 則從 Premium 起提供。你的方案包含其中哪些格式，以及每天可以匯出幾次，都列在本頁的方案表格中。',
+          answer: '靜態 SVG、動態 SVG（CSS，或在需要時加上一小段內嵌指令碼）、Lottie JSON、React 元件（.tsx）、JavaScript 或 TypeScript 模組、Flutter 小工具（.dart）與動態 GIF。靜態 SVG 在所有方案中都免費，也從不計入次數。每個方案包含其餘哪些格式，以及每天可以匯出幾次，都直接來自我們的伺服器：本頁的即時範例與方案表格會顯示這些資訊。',
         },
         {
           question: '有什麼限制？',

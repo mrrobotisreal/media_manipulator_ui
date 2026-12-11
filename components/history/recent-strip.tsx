@@ -206,7 +206,7 @@ export function RecentStrip({ toolSlug, onReopen, now = Date.now, className, sec
                   {entry.sizeBytes !== undefined ? ` · ${formatFileSize(entry.sizeBytes)}` : ''}
                 </span>
                 <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                  {opening === entry.jobId && <Loader2 aria-hidden="true" className="size-3 animate-spin motion-reduce:animate-none" />}
+                  {opening === entry.jobId && <Loader2 aria-hidden="true" className="size-3 animate-spin" />}
                   {expiresIn(entry)}
                 </span>
               </span>
