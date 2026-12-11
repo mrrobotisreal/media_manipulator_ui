@@ -2261,7 +2261,9 @@
       "studioFormats": "Darkroom 내보내기 형식",
       "studioAnimatedCaptions": "Darkroom 애니메이션 자막",
       "studioCaptionWordEdit": "단어별 자막 타이밍",
-      "studioCaptionLooksSaved": "저장된 자막 스타일"
+      "studioCaptionLooksSaved": "저장된 자막 스타일",
+      "restoreClipSeconds": "AI 동영상 복원 클립",
+      "restoreLongSeconds": "긴 동영상 복원"
     },
     "values": {
       "yes": "포함",
@@ -3686,7 +3688,9 @@
       "source": "원본 최대 {{width}} × {{height}}",
       "models_other": "비교할 모델 {{count}}개",
       "aiJob": "실행 1회당 AI 작업 1회",
-      "fallback": "짧은 클립만 가능, 실행 1회당 AI 작업 1회"
+      "fallback": "짧은 클립, AI 작업은 길이에 따라 차감",
+      "long": "유료 요금제에서 최대 {{duration}} 길이의 동영상 전체",
+      "aiJobPer": "시작된 {{unit}} 구간마다 AI 작업 1회"
     }
   }
 }
