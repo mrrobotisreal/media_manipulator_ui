@@ -182,3 +182,26 @@ describe('MM181: the Editors entry', () => {
     expect(trigger.className).toMatch(/(?:^|\s)whitespace-nowrap(?:\s|$)/);
   });
 });
+
+describe('MM225: the menu sheet has a description', () => {
+  it('opening it logs no Radix Description warning, and aria-describedby names the sr-only description', async () => {
+    const { fireEvent, waitFor } = await import('@testing-library/react');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      renderNav();
+      fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+      const sheet = await screen.findByRole('dialog', { name: 'Navigation' });
+      const id = sheet.getAttribute('aria-describedby');
+      expect(id).toBeTruthy();
+      const description = document.getElementById(id!);
+      expect(description?.textContent).toBe('Links to the main pages, the editors and your account.');
+      expect(description?.className).toMatch(/(?:^|\s)sr-only(?:\s|$)/);
+      // Radix checks in an effect after mount.
+      await waitFor(() => expect(sheet.isConnected).toBe(true));
+      const radix = warn.mock.calls.filter((args) => String(args[0]).includes('Missing `Description`'));
+      expect(radix).toEqual([]);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+});
