@@ -21,6 +21,12 @@ describe('program / define selection', () => {
     }
     expect(FRAG_SRC).toContain('#ifdef T_COPY');
   });
+  it('reads the curve and .cube LUTs exactly and interpolates in the shader, like sampleLut / sampleLut3D (MM230)', () => {
+    // Hardware filtering of these textures is not bit-exact; the error flipped posterize/threshold steps.
+    expect(FRAG_SRC).not.toMatch(/texture\(uCurves|texture\(uLut/);
+    expect(FRAG_SRC).toMatch(/texelFetch\(uCurves/);
+    expect(FRAG_SRC).toMatch(/texelFetch\(uLut/);
+  });
   it('skips disabled and transparent layers; detail layers are planned too (MM99)', () => {
     const layers = [layer('invert'), layer('exposure', {}, { enabled: false }), layer('gamma', {}, { opacity: 0 }), layer('sharpen')];
     expect(planGpuLayers(layers).map((l) => l.type)).toEqual(['invert', 'sharpen']);

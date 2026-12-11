@@ -11,11 +11,15 @@
  * `npx playwright test e2e/photo-parity.spec.ts` with a config pointing at it.
  *
  * It needs a page that exposes the renderer: open `/photo/new?parity=1`, which
- * (in dev builds only) sets `window.__photoParity = { PhotoRenderer }`.
+ * (in dev builds only, so `next dev`) sets `window.__photoParity = { PhotoRenderer }`
+ * from an effect after a dynamic import; every test waits for it.
+ * Goldens are decoded in Node (pngjs), never through a canvas: Canvas 2D stores
+ * colour premultiplied, which changes low-alpha pixels (MM230).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { PNG } from 'pngjs';
 
 const FIX = join(__dirname, '..', 'lib', 'photo', 'fixtures');
 const IMAGES = ['photo', 'chart', 'alpha'];
@@ -42,12 +46,16 @@ test.describe('Aperture preview vs goldens', () => {
     for (const image of IMAGES) {
       test(`${doc} / ${image}`, async ({ page }) => {
         await page.goto('/photo/new?parity=1');
+        // The hook is set by an effect after a dynamic import, so it lands after `load`.
+        await page.waitForFunction(() => !!(window as unknown as { __photoParity?: unknown }).__photoParity);
         const docJson = JSON.parse(readFileSync(docPath(doc), 'utf8'));
         const imageB64 = readFileSync(join(FIX, 'images', `${image}.png`)).toString('base64');
-        const goldenB64 = readFileSync(join(FIX, 'goldens', `${doc}.${image}.png`)).toString('base64');
+        // The golden's exact straight-alpha bytes, decoded here: a Canvas 2D round trip in the page stores
+        // colour premultiplied, so a pixel at alpha 1..15 comes back off by up to 77 (MM230).
+        const goldenRgbaB64 = Buffer.from(PNG.sync.read(readFileSync(join(FIX, 'goldens', `${doc}.${image}.png`))).data).toString('base64');
         const meta = MANIFEST[`${doc}.${image}`] ?? { width: 0, height: 0, borderPx: 0 };
         const stats = await page.evaluate(
-          async ({ docJson, imageB64, goldenB64, meta }) => {
+          async ({ docJson, imageB64, goldenRgbaB64, meta }) => {
             const decode = async (b64: string) => {
               const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
               const c = new OffscreenCanvas(bmp.width, bmp.height);
@@ -57,7 +65,7 @@ test.describe('Aperture preview vs goldens', () => {
             };
             const { PhotoRenderer } = (window as unknown as { __photoParity: { PhotoRenderer: new (c: HTMLCanvasElement) => { setSource(s: ImageBitmap, w: number, h: number): void; render(d: unknown): void; readPixels(): Uint8Array; float: boolean; width: number; height: number; setAlpha(id: string, img: { width: number; height: number; alpha: ArrayLike<number> }): void } } }).__photoParity;
             const src = await decode(imageB64);
-            const gold = await decode(goldenB64);
+            const gold = { data: Uint8Array.from(atob(goldenRgbaB64), (ch) => ch.charCodeAt(0)) };
             const canvas = document.createElement('canvas');
             const r = new PhotoRenderer(canvas);
             r.setSource(src.bmp, src.bmp.width, src.bmp.height);
@@ -89,7 +97,7 @@ test.describe('Aperture preview vs goldens', () => {
             const mean = diffs.reduce((s, v) => s + v, 0) / Math.max(1, diffs.length);
             return { mean, p99: diffs[Math.floor(diffs.length * 0.99)] ?? 0, max: diffs[diffs.length - 1] ?? 0, float: r.float as boolean };
           },
-          { docJson, imageB64, goldenB64, meta },
+          { docJson, imageB64, goldenRgbaB64, meta },
         );
         const extra = stats.float ? 0 : 2;
         const detail = MM99_DOCS.includes(doc);
@@ -116,9 +124,9 @@ test.describe('Aperture text layers: preview vs goldens (class text)', () => {
         const parsed = parsePhotoDoc(docJson);
         if (!parsed.ok) throw new Error(parsed.error);
         const imageB64 = readFileSync(join(FIX, 'images', `${image}.png`)).toString('base64');
-        const goldenB64 = readFileSync(join(FIX, 'goldens', `${doc}.${image}.png`)).toString('base64');
+        const gold = Array.from(PNG.sync.read(readFileSync(join(FIX, 'goldens', `${doc}.${image}.png`))).data);
         const px = await page.evaluate(
-          async ({ docJson, imageB64, goldenB64 }) => {
+          async ({ docJson, imageB64 }) => {
             const decode = async (b64: string) => {
               const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
               const c = new OffscreenCanvas(bmp.width, bmp.height);
@@ -128,13 +136,12 @@ test.describe('Aperture text layers: preview vs goldens (class text)', () => {
             };
             const { PhotoRenderer } = (window as unknown as { __photoParity: { PhotoRenderer: new (c: HTMLCanvasElement) => { setSource(s: ImageBitmap, w: number, h: number): void; render(d: unknown): void; readPixels(): Uint8Array; width: number; height: number } } }).__photoParity;
             const src = await decode(imageB64);
-            const gold = await decode(goldenB64);
             const r = new PhotoRenderer(document.createElement('canvas'));
             r.setSource(src.bmp, src.bmp.width, src.bmp.height);
             r.render(docJson);
-            return { got: Array.from(r.readPixels()), gold: gold.data, w: r.width, h: r.height };
+            return { got: Array.from(r.readPixels()), w: r.width, h: r.height };
           },
-          { docJson, imageB64, goldenB64 },
+          { docJson, imageB64 },
         );
         const inText = new Uint8Array(px.w * px.h);
         for (const l of parsed.doc.layers) {
@@ -148,15 +155,15 @@ test.describe('Aperture text layers: preview vs goldens (class text)', () => {
         let outsideMax = 0;
         for (let p = 0; p < px.w * px.h; p += 1) {
           const i = p * 4;
-          const ga = px.gold[i + 3];
+          const ga = gold[i + 3];
           const wa = px.got[i + 3];
           if (inText[p]) {
-            for (let k = 0; k < 3; k += 1) inside.push(Math.round(Math.abs((px.got[i + k] * wa) / 255 - (px.gold[i + k] * ga) / 255)));
+            for (let k = 0; k < 3; k += 1) inside.push(Math.round(Math.abs((px.got[i + k] * wa) / 255 - (gold[i + k] * ga) / 255)));
             inside.push(Math.abs(wa - ga));
           } else if (ga !== 0) {
             // Premultiplied, as inside: a colour at alpha 1/255 does not survive the GPU's premultiplied
             // round trip and is not visible (the existing docs above compare it straight).
-            for (let k = 0; k < 3; k += 1) outsideMax = Math.max(outsideMax, Math.round(Math.abs((px.got[i + k] * wa) / 255 - (px.gold[i + k] * ga) / 255)));
+            for (let k = 0; k < 3; k += 1) outsideMax = Math.max(outsideMax, Math.round(Math.abs((px.got[i + k] * wa) / 255 - (gold[i + k] * ga) / 255)));
             outsideMax = Math.max(outsideMax, Math.abs(wa - ga));
           }
         }

@@ -103,9 +103,22 @@ float rangeWeight(float h, float center, float width, float feather) {
   return 1.0 - (d - half_) / feather;
 }
 float curveSample(float v, int ch) {
-  float x = (clamp(v, 0.0, 1.0) * 255.0 + 0.5) / 256.0;
-  vec4 t = texture(uCurves, vec2(x, 0.5));
+  float p = clamp(v, 0.0, 1.0) * 255.0;
+  int i = min(254, int(floor(p)));
+  vec4 t = mix(texelFetch(uCurves, ivec2(i, 0), 0), texelFetch(uCurves, ivec2(i + 1, 0), 0), p - float(i));
   return ch == 0 ? t.r : ch == 1 ? t.g : ch == 2 ? t.b : t.a;
+}
+// Trilinear lookup into the .cube as sampleLut3D does (cell clamped to n-2, weights in float).
+vec3 lutSample(vec3 c) {
+  int n = int(uLutSize);
+  vec3 f = clamp01(c) * (uLutSize - 1.0);
+  ivec3 i0 = min(ivec3(n - 2), ivec3(floor(f)));
+  vec3 t = f - vec3(i0);
+  vec3 c00 = mix(texelFetch(uLut, i0, 0).rgb, texelFetch(uLut, i0 + ivec3(1, 0, 0), 0).rgb, t.x);
+  vec3 c10 = mix(texelFetch(uLut, i0 + ivec3(0, 1, 0), 0).rgb, texelFetch(uLut, i0 + ivec3(1, 1, 0), 0).rgb, t.x);
+  vec3 c01 = mix(texelFetch(uLut, i0 + ivec3(0, 0, 1), 0).rgb, texelFetch(uLut, i0 + ivec3(1, 0, 1), 0).rgb, t.x);
+  vec3 c11 = mix(texelFetch(uLut, i0 + ivec3(0, 1, 1), 0).rgb, texelFetch(uLut, i0 + ivec3(1, 1, 1), 0).rgb, t.x);
+  return mix(mix(c00, c10, t.y), mix(c01, c11, t.y), t.z);
 }
 float levelsCh(float v, vec4 a, vec4 b) {
   float span = max(a.y - a.x, 1e-6);
@@ -242,8 +255,7 @@ vec3 adjust(vec3 c) {
 #endif
 #ifdef T_LUT
   if (uLutSize < 2.0) return c;
-  vec3 coord = (clamp01(c) * (uLutSize - 1.0) + 0.5) / uLutSize;
-  return mix(c, texture(uLut, coord).rgb, uP[0].x);
+  return mix(c, lutSample(c), uP[0].x);
 #endif
 #ifdef T_INVERT
   return 1.0 - c;
