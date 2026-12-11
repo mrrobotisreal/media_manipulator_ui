@@ -244,7 +244,7 @@
     },
     "localAi": {
       "title": "Incluye herramientas de IA local",
-      "body": "El desenfoque facial, la eliminación de fondo, el escalado con IA, la redacción de texto/PII basada en OCR, la limpieza de voz, el aislamiento vocal y la eliminación de voz estilo karaoke se ejecutan todos en nuestro propio servidor GPU. Ningún proveedor de IA externo ve tus archivos."
+      "body": "El desenfoque facial, la eliminación de fondo, el escalado con IA, la redacción de texto/PII basada en OCR, la limpieza de voz, el aislamiento vocal y la eliminación de voz estilo karaoke se ejecutan todos en nuestro propio servidor GPU, así que ningún proveedor de IA externo ve los archivos que les das."
     },
     "notSure": {
       "title": "¿No sabes por dónde empezar?",

@@ -244,7 +244,7 @@
     },
     "localAi": {
       "title": "Includes local AI tools",
-      "body": "Face blur, background removal, AI upscale, OCR-based text/PII redaction, voice cleanup, vocal isolation, and karaoke vocal removal all run on our own GPU server. No third-party AI providers see your files."
+      "body": "Face blur, background removal, AI upscale, OCR-based text/PII redaction, voice cleanup, vocal isolation, and karaoke vocal removal all run on our own GPU server, so no third-party AI provider sees the files you give them."
     },
     "notSure": {
       "title": "Not sure where to begin?",

@@ -244,7 +244,7 @@
     },
     "localAi": {
       "title": "Enthält lokale KI-Tools",
-      "body": "Gesichtsunschärfe, Hintergrundentfernung, KI-Hochskalierung, OCR-basierte Text-/PII-Schwärzung, Sprachbereinigung, Stimmisolierung und Karaoke-Gesangsentfernung laufen alle auf unserem eigenen GPU-Server. Keine KI-Anbieter von Drittanbietern sehen Ihre Dateien."
+      "body": "Gesichtsunschärfe, Hintergrundentfernung, KI-Hochskalierung, OCR-basierte Text-/PII-Schwärzung, Sprachbereinigung, Stimmisolierung und Karaoke-Gesangsentfernung laufen alle auf unserem eigenen GPU-Server, sodass kein KI-Anbieter eines Drittunternehmens die Dateien sieht, die Sie ihnen geben."
     },
     "notSure": {
       "title": "Nicht sicher, wo Sie anfangen sollen?",

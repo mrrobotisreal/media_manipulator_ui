@@ -241,7 +241,7 @@
     },
     "localAi": {
       "title": "Có sẵn công cụ AI cục bộ",
-      "body": "Làm mờ khuôn mặt, xóa nền, nâng cấp độ phân giải bằng AI, che văn bản/thông tin cá nhân dựa trên OCR, làm sạch giọng nói, tách giọng hát và loại bỏ giọng hát cho karaoke đều chạy trên máy chủ GPU riêng của chúng tôi. Không nhà cung cấp AI bên thứ ba nào thấy tệp của bạn."
+      "body": "Làm mờ khuôn mặt, xóa nền, nâng cấp độ phân giải bằng AI, che văn bản/thông tin cá nhân dựa trên OCR, làm sạch giọng nói, tách giọng hát và loại bỏ giọng hát cho karaoke đều chạy trên máy chủ GPU riêng của chúng tôi, nên không nhà cung cấp AI bên thứ ba nào thấy những tệp bạn giao cho các công cụ này."
     },
     "notSure": {
       "title": "Chưa biết bắt đầu từ đâu?",

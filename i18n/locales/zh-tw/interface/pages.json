@@ -1,7 +1,7 @@
 {
   "about": {
     "title": "關於 Media Manipulator：免費的線上媒體轉換、編輯與 AI 工具組",
-    "intro": "Media Manipulator 是一款免費的線上媒體轉換器、編輯器、轉錄工具與中繼資料檢視器，適用於圖片、影片與音訊檔案。它由 <strong>CreaTV Ltd.</strong> 建置並營運，完全在我們自有的基礎設施上執行，包括一台專供 AI 功能使用的 GPU 伺服器，因此你的檔案絕不會離開我們掌控的系統。",
+    "intro": "Media Manipulator 是一款免費的線上媒體轉換器、編輯器、轉錄工具與中繼資料檢視器，適用於圖片、影片與音訊檔案。它由 <strong>CreaTV Ltd.</strong> 建置並營運，其工具在我們自己營運的伺服器上執行，包括一台專供 AI 工具使用的 GPU 伺服器，因此你的檔案絕不會離開我們掌控的系統。",
     "mission": {
       "title": "我們的使命",
       "p1": "我們打造 Media Manipulator，是因為大多數「免費媒體轉換」網站速度慢、強力推銷、把基本功能鎖在註冊之後、將你的檔案送給第三方 AI 供應商，或是悄悄地永久保留上傳內容。我們想要一個值得信賴的免費線上檔案轉換器：在瀏覽器中開啟、放入檔案、選擇設定、取得可用的結果。不需要帳號、不必安裝軟體、不會永久儲存你的媒體。",
@@ -65,7 +65,7 @@
       },
       "localAi": {
         "title": "在我們自己的 GPU 上執行本機 AI",
-        "body": "AI 功能（臉部模糊、背景移除、AI 放大、以 OCR 為基礎的個資遮蔽、人聲清理、人聲分離、轉錄與 AI 摘要）都在 <strong>CreaTV Ltd.</strong> 自有並營運的專用 NVIDIA GPU 伺服器上執行。我們不會將你的檔案傳送給 OpenAI、Anthropic、Google、AWS Bedrock 或任何其他第三方 AI 供應商。"
+        "body": "AI 工具（臉部模糊、背景移除、AI 放大、以 OCR 為基礎的個資遮蔽、人聲清理、人聲分離、轉錄與 AI 摘要）都在 <strong>CreaTV Ltd.</strong> 自有並營運的專用 NVIDIA GPU 伺服器上執行。你的檔案絕不會傳送給 OpenAI、Anthropic、Google、AWS Bedrock 或任何其他第三方 AI 供應商。<fn></fn>"
       },
       "realTools": {
         "title": "真正的工具，不是玩具轉換器",
@@ -128,7 +128,7 @@
       "role": "創辦人兼唯一的工程師",
       "photoAlt": "Media Manipulator 創辦人兼唯一的工程師 Mitchell Wintrow 的肖像",
       "p1": "Media Manipulator 由創辦人兼唯一的工程師 <strong>Mitchell Wintrow</strong> 打造。Mitchell 是一位資深軟體工程師，打造行動端、網頁與後端系統；他的日常工作是在 People Inc. 負責行動廣告營收。從你瀏覽器中的編輯器，到 API 以及 AI 工具背後的 GPU 伺服器，Media Manipulator 的每個部分都由他親自設計、撰寫與營運。",
-      "p2": "Media Manipulator 由位於美國科羅拉多州的 <strong>CreaTV Ltd.</strong> 營運，該公司同時也製作 CreaTV Studio。正因為是一人營運，網站才會是現在這個樣子：沒有需要照看的第三方 AI 整合，不會把檔案保存得比你選擇的更久，你的媒體處理只需要一個地方，而不是十個單一用途的轉換網站。",
+      "p2": "Media Manipulator 由位於美國科羅拉多州的 <strong>CreaTV Ltd.</strong> 營運，該公司同時也製作 CreaTV Studio。正因為是一人營運，網站才會是現在這個樣子：AI 工具執行在我們自己託管的模型上，不會把檔案保存得比你選擇的更久，你的媒體處理只需要一個地方，而不是十個單一用途的轉換網站。",
       "contact": "支援、錯誤與帳單：<supportLink>support@media-manipulator.com</supportLink>。隱私與資料請求：<privacyLink>privacy@media-manipulator.com</privacyLink>。或透過<linkContact>聯絡頁面</linkContact>留言給我們。"
     },
     "supportedFormats": {
@@ -337,7 +337,7 @@
           "examples": "影片編輯器",
           "uploaded": "你加入專案的媒體。",
           "where": "編輯和預覽在你的瀏覽器中進行；預覽副本、匯出和 AI 步驟在我們的伺服器上完成。",
-          "others": "沒有任何 AI 公司，除非你詢問 Medi（見最後一列）。媒體和專案儲存在 Amazon S3 中。",
+          "others": "沒有任何 AI 公司，除非你詢問 Medi（見最後一列）或自己連結 AI 應用程式。媒體和專案儲存在 Amazon S3 中。",
           "deleted": "訪客：24 小時後。已登入：專案及其媒體遵循你選擇的期限。"
         },
         {
@@ -359,7 +359,7 @@
         {
           "tool": "Medi",
           "examples": "助理",
-          "uploaded": "你輸入的內容和你所在的頁面；在編輯器中，還包括專案的簡短摘要，以及編輯需要時的一張小預覽圖。",
+          "uploaded": "你輸入的內容、你所在的頁面，以及你拖曳進來的檔案的技術資訊；在編輯器中，還包括專案的簡短摘要（在 Darkroom 中包括你的字幕文字），以及編輯需要時的一張小預覽圖。",
           "where": "Anthropic 的 Claude 模型，透過 OpenRouter 存取。只傳給 Anthropic，不會改用其他供應商。",
           "others": "OpenRouter 和 Anthropic。Medi 不會把你的原始檔案傳給它們。",
           "deleted": "已登入：對話遵循你選擇的期限。未登入：不儲存。我們從不儲存預覽圖。Anthropic 保留哪些內容，請見隱私權政策。"
@@ -376,7 +376,7 @@
       },
       "medi": {
         "title": "Medi 傳送什麼",
-        "body": "Medi 是唯一使用外部 AI 服務的功能。你的訊息、你所在的頁面，以及在編輯器中專案的簡短摘要和編輯需要時的一張小預覽圖，會透過 OpenRouter 傳送到 Anthropic 的 Claude 模型。我們把每個請求都設定為只傳給 Anthropic，不會改用其他供應商，並排除會收集使用者資料的供應商。Medi 不會傳送你的原始檔案。"
+        "body": "Medi 是唯一使用外部 AI 服務的功能。你的訊息、你所在的頁面、你拖曳進來的檔案的技術資訊，以及在編輯器中專案的簡短摘要（在 Darkroom 中包括你的字幕文字及其時間）和編輯需要時的一張小預覽圖，會透過 OpenRouter 傳送到 Anthropic 的 Claude 模型。我們把每個請求都設定為只傳給 Anthropic，不會改用其他供應商，並排除會收集使用者資料的供應商。Medi 不會傳送你的原始檔案、你帳號的姓名或電子郵件地址，也不會傳送你的 IP 位址。"
       },
       "policy": "完整說明請見<link>隱私權政策</link>。"
     },
@@ -2769,11 +2769,13 @@
       "eyebrow": "我們不做什麼",
       "title": "我們刻意省去的事情",
       "items": [
-        "<strong>不使用第三方 AI。</strong>你的檔案絕不會傳送給外部 AI 供應商。轉錄、背景移除、放大以及其他所有 AI 工具都執行在我們自己的 GPU 伺服器上。",
+        "<strong>你的檔案不交給第三方 AI。</strong>轉錄、背景移除、放大以及其他所有 AI 工具都執行在我們自己的 GPU 伺服器上，你的檔案絕不會傳送給外部 AI 供應商。<fn></fn>",
         "<strong>你的檔案上沒有浮水印。</strong>轉換後的圖片、影片、音訊與文件不帶標誌或標記。唯一的例外是語音工具產生的合成語音，它帶有一個聽不見的標記，用以標示其為 AI 產生。",
         "<strong>大多數工具不需要帳號。</strong>轉換、壓縮、剪輯與中繼資料移除無需註冊即可使用。免費帳號可獲得更大的每日額度、已儲存的專案，以及對檔案保留時間的控制。",
         "<strong>檔案保留時間不會超過你的選擇。</strong>訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年，並且可以隨時從你的帳號刪除任何檔案。"
-      ]
+      ],
+      "aiNoteRef": "關於 Medi 與已連結 AI 應用程式的說明",
+      "aiNote": "助理 Medi 是例外：你問它的內容會透過 OpenRouter 傳送給 Anthropic 的 Claude，只用來回答你或完成你的編輯，而且只附上所需的內容，例如專案的簡短摘要或一張小預覽圖。它絕不會帶上你的原始檔案、你帳號的姓名或電子郵件，也不會帶上你的 IP 位址，而且不會被用來訓練模型。你自己連結的 AI 應用程式會看到你開啟的 Darkroom 專案，並受該應用程式本身的條款約束。<link>你的檔案會經歷什麼</link>"
     },
     "whoMakes": {
       "eyebrow": "誰在做這個",
@@ -2798,7 +2800,7 @@
     "open": "開啟",
     "privacyAriaLabel": "隱私與檔案處理",
     "privacyTitle": "你的檔案保持私密",
-    "privacyBody": "訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。AI 功能在我們營運的 GPU 伺服器上執行，你的檔案不會與第三方 AI 供應商分享，也不需要帳號。",
+    "privacyBody": "訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。AI 工具在我們營運的 GPU 伺服器上執行，因此你的檔案不會與第三方 AI 供應商分享，也不需要帳號。",
     "learnMoreAriaLabel": "了解更多",
     "newHereTitle": "第一次來？",
     "newHereBody": "逐步教學會帶你了解圖片、影片與音訊工具，以及 Darkroom 剪輯器。",
@@ -2884,7 +2886,7 @@
     "limitationsTitle": "限制",
     "limitationsBody": "Darkroom 正在持續演進。核心編輯功能（多軌時間軸、剪輯／分割、圖層疊加、音訊混音，以及匯出為 MP4、MOV、WebM、MKV、MP3、WAV 或 Opus）現已可用。進階效果會持續新增。",
     "privacyTitle": "隱私",
-    "privacyBody": "訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。不需要帳號，檔案絕不會與第三方供應商分享。"
+    "privacyBody": "訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。不需要帳號。你的原始檔案絕不會交給任何 AI 公司；如果你詢問 Medi 或連結 AI 應用程式，它會收到你專案的摘要，以及編輯需要時的一張小預覽圖。"
   },
   "voices": {
     "eyebrow": "語音",
@@ -3596,7 +3598,7 @@
       },
       "gpu": {
         "name": "AI on our own GPUs",
-        "body": "Upscaling, restoration, transcription, background and noise removal run on servers we operate. No file you upload goes to a third-party AI provider."
+        "body": "Upscaling, restoration, transcription, background and noise removal run on servers we operate, and none of them sends your file to a third-party AI provider."
       }
     },
     "finalTitle": "Start editing tonight.",

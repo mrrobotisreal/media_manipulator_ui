@@ -1,7 +1,7 @@
 {
   "about": {
     "title": "Sobre o Media Manipulator — Conversor, editor e conjunto de ferramentas de IA multimédia online e gratuitos",
-    "intro": "O Media Manipulator é um conversor, editor, transcritor e inspetor de metadados multimédia online e gratuito para imagens, vídeos e ficheiros de áudio. É desenvolvido e operado pela <strong>CreaTV Ltd.</strong> e corre inteiramente em infraestrutura nossa, incluindo um servidor GPU dedicado para as funcionalidades de IA, pelo que os seus ficheiros nunca saem de sistemas que controlamos.",
+    "intro": "O Media Manipulator é um conversor, editor, transcritor e inspetor de metadados multimédia online e gratuito para imagens, vídeos e ficheiros de áudio. É desenvolvido e operado pela <strong>CreaTV Ltd.</strong>, e as suas ferramentas correm em servidores operados por nós, incluindo um servidor GPU dedicado às ferramentas de IA, pelo que os seus ficheiros nunca saem de sistemas que controlamos.",
     "mission": {
       "title": "A nossa missão",
       "p1": "Criámos o Media Manipulator porque a maioria dos sites de «conversor multimédia gratuito» são lentos, insistem em vendas agressivas, escondem funcionalidades básicas atrás de registos, enviam os seus ficheiros a fornecedores de IA externos ou guardam silenciosamente os carregamentos por tempo indefinido. Queríamos um conversor de ficheiros online gratuito em que pudesse confiar: abrir num navegador, largar um ficheiro, escolher uma definição, obter um resultado utilizável. Sem conta obrigatória, sem software para instalar, sem armazenamento permanente dos seus conteúdos.",
@@ -65,7 +65,7 @@
       },
       "localAi": {
         "title": "IA local na nossa própria GPU",
-        "body": "As funcionalidades de IA (desfocagem de rostos, remoção de fundo, ampliação por IA, censura de dados pessoais por OCR, limpeza de voz, isolamento de vocais, transcrição e resumos por IA) correm num servidor GPU NVIDIA dedicado que a <strong>CreaTV Ltd.</strong> possui e opera. Não enviamos os seus ficheiros à OpenAI, Anthropic, Google, AWS Bedrock nem a qualquer outro fornecedor de IA externo."
+        "body": "As ferramentas de IA (desfocagem de rostos, remoção de fundo, ampliação por IA, censura de dados pessoais por OCR, limpeza de voz, isolamento de vocais, transcrição e resumos por IA) correm num servidor GPU NVIDIA dedicado que a <strong>CreaTV Ltd.</strong> possui e opera. Os seus ficheiros nunca são enviados à OpenAI, Anthropic, Google, AWS Bedrock nem a qualquer outro fornecedor de IA externo.<fn></fn>"
       },
       "realTools": {
         "title": "Ferramentas a sério, não conversores de brincar",
@@ -128,7 +128,7 @@
       "role": "Fundador e único engenheiro",
       "photoAlt": "Retrato de Mitchell Wintrow, fundador e único engenheiro do Media Manipulator",
       "p1": "O Media Manipulator é desenvolvido por <strong>Mitchell Wintrow</strong>, o seu fundador e único engenheiro. O Mitchell é engenheiro de software sénior e cria sistemas móveis, web e de back-end; durante o dia, trabalha em receitas de publicidade móvel na People Inc. Ele próprio projeta, escreve e gere todas as partes do Media Manipulator, desde os editores no seu navegador até à API e ao servidor GPU por trás das ferramentas de IA.",
-      "p2": "O Media Manipulator é operado pela <strong>CreaTV Ltd.</strong>, sediada no Colorado, EUA, que também faz o CreaTV Studio. Ser uma operação de uma só pessoa é a razão pela qual o site funciona como funciona: sem integrações de IA de terceiros para vigiar, sem ficheiros conservados durante mais tempo do que escolher e um único sítio para o seu trabalho multimédia em vez de dez sites de conversão com uma só função.",
+      "p2": "O Media Manipulator é operado pela <strong>CreaTV Ltd.</strong>, sediada no Colorado, EUA, que também faz o CreaTV Studio. Ser uma operação de uma só pessoa é a razão pela qual o site funciona como funciona: ferramentas de IA que correm em modelos alojados por nós, sem ficheiros conservados durante mais tempo do que escolher e um único sítio para o seu trabalho multimédia em vez de dez sites de conversão com uma só função.",
       "contact": "Apoio, erros e faturação: <supportLink>support@media-manipulator.com</supportLink>. Pedidos de privacidade e de dados: <privacyLink>privacy@media-manipulator.com</privacyLink>. Ou escreva-nos através da <linkContact>página de contacto</linkContact>."
     },
     "supportedFormats": {
@@ -337,7 +337,7 @@
           "examples": "Editor de vídeo",
           "uploaded": "Os ficheiros multimédia que adiciona a um projeto.",
           "where": "A edição e a pré-visualização acontecem no seu navegador; as cópias de pré-visualização, as exportações e os passos de IA são feitos nos nossos servidores.",
-          "others": "Nenhuma empresa de IA, a menos que pergunte ao Medi (última linha). Os ficheiros multimédia e os projetos são guardados no Amazon S3.",
+          "others": "Nenhuma empresa de IA, a menos que pergunte ao Medi (última linha) ou ligue por si uma app de IA. Os ficheiros multimédia e os projetos são guardados no Amazon S3.",
           "deleted": "Visitantes: ao fim de 24 horas. Com sessão iniciada: os projetos e os respetivos ficheiros seguem o prazo que escolher."
         },
         {
@@ -359,7 +359,7 @@
         {
           "tool": "Medi",
           "examples": "O assistente",
-          "uploaded": "O que escreve e a página em que está; num editor, um breve resumo do seu projeto e, quando uma edição o exige, uma pequena imagem de pré-visualização.",
+          "uploaded": "O que escreve, a página em que está e, se largar um ficheiro, os respetivos dados técnicos; num editor, um breve resumo do seu projeto (no Darkroom com o texto das suas legendas) e, quando uma edição o exige, uma pequena imagem de pré-visualização.",
           "where": "Os modelos Claude da Anthropic, através do OpenRouter. Apenas a Anthropic, sem recurso a outros fornecedores.",
           "others": "OpenRouter e Anthropic. O Medi não lhes envia os seus ficheiros originais.",
           "deleted": "Com sessão iniciada: as conversas seguem o prazo que escolher. Sem sessão iniciada: não são guardadas. Nunca guardamos imagens de pré-visualização. O que a Anthropic guarda está descrito na Política de Privacidade."
@@ -376,7 +376,7 @@
       },
       "medi": {
         "title": "O que o Medi envia",
-        "body": "O Medi é a única funcionalidade que utiliza um serviço de IA externo. A sua mensagem, a página em que está e, num editor, um breve resumo do seu projeto e uma pequena imagem de pré-visualização quando uma edição o exige passam pelo OpenRouter até aos modelos Claude da Anthropic. Configuramos cada pedido para ir apenas para a Anthropic, sem recurso a outros fornecedores e excluindo os fornecedores que recolhem dados dos utilizadores. O Medi não envia os seus ficheiros originais."
+        "body": "O Medi é a única funcionalidade que utiliza um serviço de IA externo. A sua mensagem, a página em que está, os dados técnicos de um ficheiro que largue e, num editor, um breve resumo do seu projeto (no Darkroom com o texto e os tempos das suas legendas) e uma pequena imagem de pré-visualização quando uma edição o exige passam pelo OpenRouter até aos modelos Claude da Anthropic. Configuramos cada pedido para ir apenas para a Anthropic, sem recurso a outros fornecedores e excluindo os fornecedores que recolhem dados dos utilizadores. O Medi não envia os seus ficheiros originais, o nome ou o e-mail da sua conta nem o seu endereço IP."
       },
       "policy": "Todos os pormenores estão na <link>Política de Privacidade</link>."
     },
@@ -2769,11 +2769,13 @@
       "eyebrow": "O que não fazemos",
       "title": "O que deixamos de fora de propósito",
       "items": [
-        "<strong>Sem IA de terceiros.</strong> Os seus ficheiros nunca são enviados a um fornecedor de IA externo. A transcrição, a remoção de fundo, a ampliação e todas as outras ferramentas de IA correm no nosso próprio servidor GPU.",
+        "<strong>Sem IA de terceiros nos seus ficheiros.</strong> A transcrição, a remoção de fundo, a ampliação e todas as outras ferramentas de IA correm no nosso próprio servidor GPU, e os seus ficheiros nunca são enviados a um fornecedor de IA externo.<fn></fn>",
         "<strong>Sem marcas de água nos seus ficheiros.</strong> As imagens, os vídeos, o áudio e os documentos convertidos regressam sem logótipo nem marca. A única exceção é a fala sintética das ferramentas de voz, que leva um marcador inaudível que a identifica como gerada por IA.",
         "<strong>Sem necessidade de conta para a maioria das ferramentas.</strong> A conversão, a compressão, o corte e a remoção de metadados funcionam sem registo. Uma conta gratuita acrescenta uma quota diária maior, projetos guardados e controlo sobre o tempo de conservação dos seus ficheiros.",
         "<strong>Sem ficheiros conservados durante mais tempo do que escolher.</strong> Os ficheiros são conservados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos, e pode eliminar qualquer ficheiro mais cedo a partir da sua conta."
-      ]
+      ],
+      "aiNoteRef": "Nota sobre o Medi e as apps de IA ligadas",
+      "aiNote": "A exceção é o Medi, o assistente: o que lhe pede passa pelo OpenRouter até ao Claude, da Anthropic, apenas para lhe responder ou fazer a sua edição, só com o necessário para isso, como um breve resumo do projeto ou uma pequena pré-visualização. Nunca leva os seus ficheiros originais, o nome ou o e-mail da sua conta nem o seu endereço IP, e nada disso é usado para treinar modelos. Uma app de IA que ligue por si vê o projeto do Darkroom que tem aberto, nos termos dessa app. <link>O que acontece ao seu ficheiro</link>"
     },
     "whoMakes": {
       "eyebrow": "Quem o faz",
@@ -2798,7 +2800,7 @@
     "open": "Abrir",
     "privacyAriaLabel": "Privacidade e tratamento de ficheiros",
     "privacyTitle": "Os seus ficheiros permanecem privados",
-    "privacyBody": "Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos. As funcionalidades de IA correm num servidor GPU que operamos: os seus ficheiros não são partilhados com fornecedores de IA externos, e não é necessária conta.",
+    "privacyBody": "Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos. As ferramentas de IA correm num servidor GPU que operamos, pelo que os seus ficheiros não são partilhados com fornecedores de IA externos, e não é necessária conta.",
     "learnMoreAriaLabel": "Saber mais",
     "newHereTitle": "É novo por aqui?",
     "newHereBody": "Os tutoriais passo a passo guiam-no pelas ferramentas de imagem, vídeo e áudio e pelo editor Darkroom.",
@@ -2884,7 +2886,7 @@
     "limitationsTitle": "Limitações",
     "limitationsBody": "O Darkroom está em evolução ativa. A edição essencial (linha temporal multipista, corte/divisão, camadas, mistura de áudio e exportação em MP4, MOV, WebM, MKV, MP3, WAV ou Opus) já está disponível. Efeitos avançados continuam a ser adicionados ao longo do tempo.",
     "privacyTitle": "Privacidade",
-    "privacyBody": "Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos. Não é necessária conta e os ficheiros nunca são partilhados com fornecedores externos."
+    "privacyBody": "Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos. Não é necessária conta. Os seus ficheiros originais nunca vão para uma empresa de IA; se perguntar ao Medi ou ligar uma app de IA, esta recebe um resumo do seu projeto e, quando uma edição o exige, uma pequena pré-visualização."
   },
   "voices": {
     "eyebrow": "Vozes",
@@ -3596,7 +3598,7 @@
       },
       "gpu": {
         "name": "AI on our own GPUs",
-        "body": "Upscaling, restoration, transcription, background and noise removal run on servers we operate. No file you upload goes to a third-party AI provider."
+        "body": "Upscaling, restoration, transcription, background and noise removal run on servers we operate, and none of them sends your file to a third-party AI provider."
       }
     },
     "finalTitle": "Start editing tonight.",
