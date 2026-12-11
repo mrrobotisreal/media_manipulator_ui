@@ -225,7 +225,8 @@ The versioned, origin-validated postMessage contract between a host (CreaTV) and
 
 **Voices**:
 The feature that clones, designs and changes voices on self-hosted models (API `/api/voices/*`, MM77; design `docs/design/VOICES.md`). Three tool pages (`/tools/voice-cloning`, `/tools/voice-designer`, `/tools/voice-changer`, tasks `voice_clone` / `voice_design` / `voice_convert`), the Account **Voices** tab and the `/voices` "Make your own" cards. Code: `components/voices/*`, `lib/voices/*`, `lib/useVoices.ts`.
-_Avoid_: "ElevenLabs voices" for these (the `/voices` showcase of Mitch's two ElevenLabs clones is separate and unchanged).
+_Avoid_: "ElevenLabs voices" for these (the `/voices` showcase of Mitch's two ElevenLabs clones is separate).
+MM207: while the API reports `voices: true` in `GET /api/features` (`VOICES_ENABLED`), `/voices` leads with these three tools and puts the showcase last under "The maker's own voices" (`views/voices.tsx`, `toolsFirst`); off, it keeps the showcase first. The desktop header no longer links `/voices` (phone menu and footer do).
 
 **Saved voice**:
 A voice row in the caller's account (`mm_voices`): **cloned** from a 5 to 60 s reference recording, or **designed** from a description + seed. Needs sign-in. A **preset** voice is offered by the service to everyone and is never a row.

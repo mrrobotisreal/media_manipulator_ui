@@ -44,6 +44,14 @@ describe('footer (MM48 decision 9)', () => {
   });
 });
 
+describe('MM207: Voices stays in the footer', () => {
+  it('links the Voices page, localized', () => {
+    render(<Footer />);
+    const voices = screen.getByRole('link', { name: core.topNav.voices });
+    expect(voices.getAttribute('href')).toBe('/ru/voices');
+  });
+});
+
 describe('footer language links (MM174)', () => {
   it('renders the server-built list it is handed, inside the footer', () => {
     render(<Footer languageLinks={<nav aria-label="Language" data-testid="langs"><span lang="de-DE">Deutsch</span></nav>} />);

@@ -27,8 +27,7 @@ describe('MM194: the server read of the restoration capabilities', () => {
     expect(parseRestoreCapabilities(null)).toBeNull();
     expect(parseRestoreCapabilities({ ...body, maxClipSeconds: '12' })).toBeNull();
     expect(parseRestoreCapabilities({ ...body, models: [{ id: 'x' }] })).toBeNull();
-    const { enabled: _enabled, ...noEnabled } = body;
-    expect(parseRestoreCapabilities(noEnabled)).toBeNull();
+    expect(parseRestoreCapabilities({ ...body, enabled: undefined })).toBeNull();
   });
 
   it('GET /video-restore/capabilities with ISR; null on 503, on a network error and on a bad body', async () => {

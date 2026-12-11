@@ -2893,6 +2893,15 @@
     "title": "My voices on ElevenLabs",
     "intro": "I'm Mitchell Wintrow, the creator of Media Manipulator. I made two professional voice clones on ElevenLabs, and both are public in the ElevenLabs voice library, so anyone can use them for narration, characters, videos and games.",
     "metaDesc": "Two professional voice clones by Mitchell Wintrow, creator of Media Manipulator, public in the ElevenLabs voice library for narration, videos and games.",
+    "toolsFirst": {
+      "title": "Clone, design or change a voice",
+      "metaDesc": "Clone your voice from a short recording, design a new one from a description, or change the voice in a recording, on open models on our own servers.",
+      "intro": "Three tools for speech: make a reusable voice from a short recording of you, design a new voice from a description, or change the voice in a recording you already have. They run on open models on our own servers, and generated speech carries an inaudible watermark.",
+      "maker": {
+        "title": "The maker's own voices",
+        "intro": "I'm Mitchell Wintrow, the creator of Media Manipulator. Separately from the tools above, I made two professional voice clones on ElevenLabs, Mr. Wintrow and Obsidian. Both are public in the ElevenLabs voice library, and anyone can use them there for narration, characters, videos and games."
+      }
+    },
     "made": "Both voices are tested and verified in over 14 languages. The two scenes below play in eight of them. They were rendered on Eleven v4 with audio tags, with sound effects from ElevenLabs and original scores made in Suno.",
     "languageLabel": "Demo language",
     "languageHint": "Both scenes switch together.",
@@ -3076,7 +3085,7 @@
     },
     "notFor": {
       "title": "When not to use these tools",
-      "body": "Do not use them to imitate someone who has not agreed to it, to produce anything meant to mislead listeners about who is speaking, or as an anonymity guarantee. Expect weaker results from very noisy recordings, unusual voices and strong accents. If you need long-form studio-grade narration today, the ElevenLabs voices above, with their longer-form tools, are the better fit. The first request after a quiet period can take up to 20 seconds while the voice engine loads."
+      "body": "Do not use them to imitate someone who has not agreed to it, to produce anything meant to mislead listeners about who is speaking, or as an anonymity guarantee. Expect weaker results from very noisy recordings, unusual voices and strong accents. If you need long-form studio-grade narration today, the two ElevenLabs voices on this page, with ElevenLabs' longer-form tools, are the better fit. The first request after a quiet period can take up to 20 seconds while the voice engine loads."
     },
     "faq": {
       "title": "Voices FAQ",
