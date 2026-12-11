@@ -173,7 +173,13 @@
         "cropAspect": "Auf {{aspect}} zugeschnitten",
         "cropReset": "Zuschnitt entfernt",
         "addText": "Textebene hinzugefügt",
-        "updateText": "„{{layer}}“ geändert"
+        "updateText": "„{{layer}}“ geändert",
+        "addShape": {
+          "rect": "Ein Rechteck hinzugefügt",
+          "ellipse": "Eine Ellipse hinzugefügt",
+          "line": "Eine Linie hinzugefügt"
+        },
+        "updateShape": "„{{layer}}“ geändert"
       },
       "colors": {
         "red": "Rot",
