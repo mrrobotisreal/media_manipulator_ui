@@ -275,7 +275,8 @@
     "processingAudio": "ऑडियो प्रोसेस हो रहा है…",
     "captionsReady": "कैप्शन तैयार हैं",
     "binUpdateFailed": "मीडिया बिन अपडेट नहीं हो सका",
-    "assetDeleteFailed": "वह मीडिया डिलीट नहीं हो सका"
+    "assetDeleteFailed": "वह मीडिया डिलीट नहीं हो सका",
+    "deriveNothingAdded": "मीडिया बिन में कुछ नहीं जोड़ा गया। थोड़ी देर में फिर से कोशिश करें।"
   },
   "resultPanel": {
     "ariaLabel": "रिज़ल्ट",
