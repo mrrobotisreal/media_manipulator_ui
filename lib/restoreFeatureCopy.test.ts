@@ -125,9 +125,20 @@ describe('MM194 decision 4: the limits line', () => {
     expect(facts.find((f) => f.kind === 'source')!.text).toContain('1920');
   });
 
+  it('MM236: the long-video fact when a plan has it, and the cost per started stretch', () => {
+    const long = { offered: true, allowed: false, maxSeconds: 600, maxFrames: 18000, models: [], maxSourceWidth: 1280, maxSourceHeight: 720 };
+    const facts = restorationLimitsFacts(caps({ aiJobSeconds: 12, long }), en, 'en-US')!;
+    expect(facts.map((f) => f.kind)).toEqual(['clip', 'source', 'models', 'long', 'aiJob']);
+    expect(facts.find((f) => f.kind === 'long')!.text).toBe('Whole videos up to 10 minutes on paid plans');
+    expect(facts.find((f) => f.kind === 'aiJob')!.text).toBe('One AI job per started 12 seconds');
+    // No plan has long mode: no fact.
+    const none = restorationLimitsFacts(caps({ aiJobSeconds: 12, long: { ...long, offered: false, maxSeconds: 0 } }), en, 'en-US')!;
+    expect(none.map((f) => f.kind)).not.toContain('long');
+  });
+
   it('unknown capabilities: one number-free fact; switched off: no line', () => {
     const facts = restorationLimitsFacts(null, en, 'en-US')!;
-    expect(facts).toEqual([{ kind: 'fallback', text: 'Short clips only, one AI job per run' }]);
+    expect(facts).toEqual([{ kind: 'fallback', text: 'Short clips, AI jobs counted by length' }]);
     expect(restorationLimitsFacts(caps({ enabled: false }), en, 'en-US')).toBeNull();
   });
 });
@@ -144,6 +155,24 @@ describe('MM194 acceptance 2: no literal limit in the components', () => {
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/\/\/.*$/gm, '');
     expect(src).not.toMatch(/\b(15|10|450|1920|1080|six|6)\b/i);
+  });
+
+  // MM236: the panel and its run plan read every limit from the server too (clip lengths per
+  // plan, long-video limits, the AI-job unit, frame caps, source sizes). String literals are
+  // dropped first, so Tailwind classes (p-10, h-2) do not count; code numbers do.
+  const PANEL_FILES = [
+    'lib/restoreRunPlan.ts',
+    'components/video-restore/video-restore-panel.tsx',
+    'components/video-restore/restore-upgrade-line.tsx',
+    'components/video-restore/model-picker.tsx',
+    'components/video-restore/snippet-selector.tsx',
+  ];
+  it.each(PANEL_FILES)('%s writes no restoration limit in code', (file) => {
+    const src = readFileSync(join(ROOT, file), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/.*$/gm, '')
+      .replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g, "''");
+    expect(src).not.toMatch(/\b(15|10|30|300|450|600|900|1280|720|1920|1080|six)\b/i);
   });
 
   it('the English copy writes no number either', () => {

@@ -219,6 +219,19 @@ export const ROWS: Row[] = [
     feature: 'connector',
   },
   {
+    // MM236: AI video restoration's comparison clip, and the long-video mode (paid plans).
+    // Hidden when the API predates MM236; "Not available" where a plan has no long mode.
+    key: 'restoreClipSeconds',
+    render: (l) => formatDuration(l.restoreClipSeconds ?? 0),
+    served: (l) => typeof l.restoreClipSeconds === 'number' && l.restoreClipSeconds > 0,
+  },
+  {
+    key: 'restoreLongSeconds',
+    render: (l, t) =>
+      (l.restoreLongSeconds ?? 0) > 0 ? formatDuration(l.restoreLongSeconds ?? 0) : t('interface:pricing.values.notAvailable'),
+    served: (l) => typeof l.restoreLongSeconds === 'number',
+  },
+  {
     key: 'priorityGpu',
     render: (l, t) =>
       l.priorityGpu
@@ -257,6 +270,8 @@ export const NUMERIC_ROWS = new Set([
   'maxVideoSeconds',
   'maxOutputHeight',
   'studioProjects',
+  'restoreClipSeconds',
+  'restoreLongSeconds',
 ]);
 
 const CURRENCIES: readonly BillingCurrency[] = ['usd', 'eur'];

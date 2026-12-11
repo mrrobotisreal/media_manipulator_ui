@@ -8,7 +8,7 @@
 // revalidation must drop the numbers from one card, never fail the page. Nothing here
 // invents or defaults a value; a field that is missing or malformed makes the whole body null.
 
-import type { RestoreCapabilities, RestoreModelInfo } from '@/lib/restoreTypes';
+import type { RestoreCapabilities, RestoreLongCapabilities, RestoreModelId, RestoreModelInfo } from '@/lib/restoreTypes';
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.media-manipulator.com/api'
@@ -37,6 +37,22 @@ function parseModel(raw: unknown): RestoreModelInfo | null {
   };
 }
 
+/** MM236's `long` block; undefined when absent or malformed (an older API: no long mode). */
+function parseLong(raw: unknown): RestoreLongCapabilities | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const l = raw as Record<string, unknown>;
+  if (typeof l.offered !== 'boolean' || typeof l.allowed !== 'boolean' || !isNumber(l.maxSeconds)) return undefined;
+  return {
+    offered: l.offered,
+    allowed: l.allowed,
+    maxSeconds: l.maxSeconds,
+    maxFrames: isNumber(l.maxFrames) ? l.maxFrames : 0,
+    models: Array.isArray(l.models) ? (l.models.filter((m) => typeof m === 'string') as RestoreModelId[]) : [],
+    maxSourceWidth: isNumber(l.maxSourceWidth) ? l.maxSourceWidth : 0,
+    maxSourceHeight: isNumber(l.maxSourceHeight) ? l.maxSourceHeight : 0,
+  };
+}
+
 /** The response body, checked field by field; null when it is not the capabilities contract. */
 export function parseRestoreCapabilities(body: unknown): RestoreCapabilities | null {
   if (!body || typeof body !== 'object') return null;
@@ -56,6 +72,9 @@ export function parseRestoreCapabilities(body: unknown): RestoreCapabilities | n
     maxUploadSizeBytes: b.maxUploadSizeBytes as number,
     resultLinkTtlSeconds: b.resultLinkTtlSeconds as number,
     models: models as RestoreModelInfo[],
+    aiJobSeconds: isNumber(b.aiJobSeconds) && b.aiJobSeconds > 0 ? b.aiJobSeconds : undefined,
+    chunkFrames: isNumber(b.chunkFrames) && b.chunkFrames > 0 ? b.chunkFrames : undefined,
+    long: parseLong(b.long),
   };
 }
 

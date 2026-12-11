@@ -2261,7 +2261,9 @@
       "studioFormats": "Darkroom export formats",
       "studioAnimatedCaptions": "Darkroom animated captions",
       "studioCaptionWordEdit": "Per-word caption timing",
-      "studioCaptionLooksSaved": "Saved caption looks"
+      "studioCaptionLooksSaved": "Saved caption looks",
+      "restoreClipSeconds": "AI video restoration clip",
+      "restoreLongSeconds": "Long video restoration"
     },
     "values": {
       "yes": "Included",
@@ -3688,7 +3690,9 @@
       "models_one": "{{count}} model to compare",
       "models_other": "{{count}} models to compare",
       "aiJob": "One AI job per run",
-      "fallback": "Short clips only, one AI job per run"
+      "fallback": "Short clips, AI jobs counted by length",
+      "long": "Whole videos up to {{duration}} on paid plans",
+      "aiJobPer": "One AI job per started {{unit}}"
     }
   }
 }
