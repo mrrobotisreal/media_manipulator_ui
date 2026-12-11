@@ -201,17 +201,45 @@ describe('Voices is back in the desktop row (Mitch, 2026-12-11; MM207 had taken 
     expect(within(sheet).getByRole('group', { name: 'Editors' }).nextElementSibling).toBe(inSheet);
   });
 
-  it('eight items fit from xl: links px-2 and a list gap of 0, so 44px hit areas abut', () => {
+  it('eight items fit from xl: links px-1.75 and a list gap of 0, so 44px hit areas abut', () => {
     renderNav();
     const row = screen.getByRole('button', { name: 'Editors' }).closest('ul')!;
     expect(row.className).toMatch(/(?:^|\s)gap-0(?:\s|$)/);
     for (const el of [...row.querySelectorAll('a'), screen.getByRole('button', { name: 'Editors' })]) {
-      expect(el.className).toMatch(/(?:^|\s)px-2(?:\s|$)/);
-      expect(el.className).not.toMatch(/(?:^|\s)px-[34](?:\s|$)/);
-      expect(el.className).toMatch(/(?:^|\s)after:inset-x-2(?:\s|$)/);
+      expect(el.className).toMatch(/(?:^|\s)px-1\.75(?:\s|$)/);
+      expect(el.className).not.toMatch(/(?:^|\s)px-[234](?:\s|$)/);
+      expect(el.className).toMatch(/(?:^|\s)after:inset-x-1\.75(?:\s|$)/);
     }
     // The row is still hidden below xl, where the sheet takes over.
     expect(row.closest('[data-slot="navigation-menu"]')!.className).toMatch(/(?:^|\s)hidden xl:flex(?:\s|$)/);
+  });
+});
+
+// 2026-12-11: from 2xl the tagline beside the logo squeezed the brand onto two lines in six
+// locales (uk, ru, es, fr, pt-PT, vi). It now sits under the brand, and neither line wraps.
+describe('the home link: the brand never wraps; the 2xl tagline sits under it', () => {
+  it('the brand text is whitespace-nowrap and keeps its 480px rule', () => {
+    renderNav();
+    const home = screen.getByRole('link', { name: 'Media Manipulator home' });
+    const type = home.querySelector('span.font-semibold')!;
+    expect(type.className).toMatch(/(?:^|\s)whitespace-nowrap(?:\s|$)/);
+    expect(type.className).toMatch(/(?:^|\s)hidden(?:\s|$)/);
+    expect(type.className).toMatch(/(?:^|\s)min-\[480px\]:inline(?:\s|$)/);
+  });
+
+  it('the tagline is a nowrap line inside the brand text, shown from 2xl, with no side-by-side divider', () => {
+    renderNav();
+    const home = screen.getByRole('link', { name: 'Media Manipulator home' });
+    const type = home.querySelector('span.font-semibold')!;
+    const tagline = [...type.querySelectorAll(':scope > span')].find((s) => s.textContent === 'Convert images, videos, and audio files with ease')!;
+    expect(tagline).toBeDefined();
+    // Hidden below 2xl (tailwind-merge keeps the caller's `hidden` over the base `block`).
+    for (const c of ['hidden', '2xl:block', 'whitespace-nowrap', 'text-xs']) {
+      expect(tagline.className.split(/\s+/), c).toContain(c);
+    }
+    // The old lockup put it beside the brand behind a border; nothing else is in the link.
+    expect(home.querySelector('.border-s')).toBeNull();
+    expect(home.children).toHaveLength(1);
   });
 });
 
