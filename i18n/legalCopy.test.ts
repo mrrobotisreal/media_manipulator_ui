@@ -536,6 +536,8 @@ describe("MM100 Aperture legal copy", () => {
       "follow the retention period you choose",
       "listed in your data export",
       "kept only in your browser",
+      // MM221: text layers (and MM222's shapes) are part of the editing document.
+      "any text and shapes you add",
       "kept for 24 hours",
       "our own GPU server",
       "none of your photos is sent to a third-party service",
@@ -609,6 +611,42 @@ describe("MM103 presets copy", () => {
       for (const k of ["presetsHeading", "presetsIntro", "presetsEmpty", "presetDeleteBody", "presetDeleted", "presetRenamed", "presetCategory"]) expect(proj[k], k).toBeTruthy();
       const rows = (pages as unknown as { pricing: { rows: Record<string, string> } }).pricing.rows;
       expect(rows.photoPresets).toContain("{{brand}}");
+    });
+  }
+});
+
+// MM221: Privacy 1.12's editing-document parenthesis names the text (and MM222's shapes) you add, in
+// every locale; no Last Updated bump (MM103/MM122 precedent). Each phrase is new to that locale's paragraph.
+const MM221_TEXT_AND_SHAPES: Record<string, string> = {
+  "en-US": "any text and shapes you add",
+  "ru-RU": "текста и фигур",
+  "uk-UA": "тексту й фігур",
+  "de-DE": "Texte und Formen",
+  "fr-FR": "des textes et des formes",
+  "es-ES": "texto y forma",
+  "es-MX": "texto y forma",
+  "it-IT": "testi e forme",
+  "pt-BR": "textos e formas",
+  "pt-PT": "textos e formas",
+  "vi-VN": "chữ và hình",
+  "ja-JP": "テキストや図形",
+  "ko-KR": "텍스트와 도형",
+  "zh-CN": "文字和形状",
+  "zh-TW": "文字和形狀",
+  "ar-SA": "نصوص وأشكال",
+  "he-IL": "טקסט וצורה",
+  "hi-IN": "टेक्स्ट और आकृतियों",
+};
+
+describe("MM221 Privacy 1.12 text and shapes", () => {
+  it("covers every registered locale", () => {
+    expect(Object.keys(MM221_TEXT_AND_SHAPES).sort()).toEqual(locales.map((l) => l.code).sort());
+  });
+  for (const { code } of locales) {
+    it(`${code}: the editing document in 1.12 includes the text and shapes you add`, () => {
+      const sub = load(code).privacyPolicy.sections[0].subsections?.[11];
+      expect(sub?.title).toMatch(/^1\.12 /);
+      expect(sub?.paragraphs?.[1]).toContain(MM221_TEXT_AND_SHAPES[code]);
     });
   }
 });
