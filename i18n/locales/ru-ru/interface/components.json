@@ -279,7 +279,8 @@
     "processingAudio": "Обрабатываем аудио…",
     "captionsReady": "Субтитры готовы",
     "binUpdateFailed": "Не удалось обновить медиатеку",
-    "assetDeleteFailed": "Не удалось удалить этот медиафайл"
+    "assetDeleteFailed": "Не удалось удалить этот медиафайл",
+    "deriveNothingAdded": "Ничего не добавлено в медиатеку. Попробуйте ещё раз чуть позже."
   },
   "resultPanel": {
     "ariaLabel": "Результат",
