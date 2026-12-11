@@ -74,6 +74,15 @@ describe('mask cache keys', () => {
     expect(maskCacheKey(m, d.geometry, 's')).not.toBe(maskCacheKey(m, d.geometry, 't'));
     expect(hashString('x')).toBe(hashString('x'));
   });
+  it('the document version is part of the key (MM143: a version 2 mask reads in source space)', () => {
+    const d = doc({ geometry: { rotate: 90 }, layers: [{ id: 'a', type: 'exposure', mask: MASK }] });
+    const m = d.layers[0].mask as never;
+    expect(maskCacheKey(m, d.geometry, 's', 1)).toBe(maskCacheKey(m, d.geometry, 's'));
+    expect(maskCacheKey(m, d.geometry, 's', 2)).not.toBe(maskCacheKey(m, d.geometry, 's', 1));
+    const key = (x: PhotoDoc) => (planPasses(x).find((p) => p.kind === 'mask') as { key: string }).key;
+    expect(key({ ...d, version: 2 })).not.toBe(key({ ...d, version: 1 }));
+    expect(viewedMaskKey({ ...d, version: 2 }, 'a')?.key).toBe(key({ ...d, version: 2 }));
+  });
   it('KeyedCache recomputes only on a miss and evicts the oldest', () => {
     const evicted: number[] = [];
     const c = new KeyedCache<number>(2, (v) => evicted.push(v));

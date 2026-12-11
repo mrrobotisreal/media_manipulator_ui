@@ -10,7 +10,7 @@
  * `uniforms.ts` (unit tested); this class needs a GPU and is exercised by the
  * workstation-only Playwright parity spec.
  */
-import { featherSigma, parseLutCached, planGeometry } from '@/lib/photo/colorMath';
+import { featherSigma, maskSpacePlan, parseLutCached, planGeometry, type GeometryPlan } from '@/lib/photo/colorMath';
 import type { ContentLayer, PhotoDoc } from '@/lib/photo/photoTypes';
 import { rasterizeTextLayerCanvas } from '@/lib/photo/text/canvasRaster';
 import { FRAG_SRC, VERT_SRC } from './shaders/adjustSource';
@@ -37,7 +37,7 @@ interface Prog {
 const UNIFORMS = [
   'uSource', 'uCurves', 'uLut', 'uP', 'uN', 'uLutSize', 'uOpacity', 'uBlend', 'uFlipY', 'uMask', 'uHasMask',
   'uPrev', 'uAlpha', 'uSize', 'uMode', 'uFirst', 'uM0', 'uM1', 'uLab', 'uG0', 'uG1', 'uG2', 'uG3', 'uG4', 'uG5',
-  'uFillColor', 'uDir', 'uSigma', 'uInvert', 'uA', 'uU',
+  'uFillColor', 'uDir', 'uSigma', 'uInvert', 'uA', 'uU', 'uSpace',
 ] as const;
 
 /** A content layer's pixel region in the output and its raster's supersampling factor. */
@@ -442,11 +442,15 @@ export class PhotoRenderer {
     }
   }
 
-  /** Fold + feather + finish one mask into a cached R8 texture (mask space = the output size). */
-  private computeMask(mask: import('@/lib/photo/photoTypes').Mask, image: WebGLTexture): MaskTarget {
+  /**
+   * Fold + feather + finish one mask into a cached R8 texture at the output size. `space` (MM143,
+   * a version 2 document): the geometry plan its source-space components are sampled through.
+   */
+  private computeMask(mask: import('@/lib/photo/photoTypes').Mask, image: WebGLTexture, space: GeometryPlan | null = null): MaskTarget {
     const gl = this.gl;
     const w = this.width;
     const h = this.height;
+    const geo = space ? packGeometry(space) : null;
     const tk = `${w}x${h}`;
     if (!this.maskTmp || this.maskTmpSize !== tk) {
       if (this.maskTmp) this.maskTmp.forEach((m) => this.freeMask(m));
@@ -469,6 +473,15 @@ export class PhotoRenderer {
         this.v4(prog, 'uM0', packed.m0);
         this.v4(prog, 'uM1', packed.m1);
         if (packed.define === 'T_MCOLORRANGE') gl.uniform3fv(prog.loc.uLab, packed.lab);
+        gl.uniform1i(prog.loc.uSpace, geo ? 1 : 0);
+        if (geo) {
+          this.v4(prog, 'uG0', geo.g0);
+          this.v4(prog, 'uG1', geo.g1);
+          this.v4(prog, 'uG2', geo.g2);
+          this.v4(prog, 'uG3', geo.g3);
+          this.v4(prog, 'uG4', geo.g4);
+          this.v4(prog, 'uG5', geo.g5);
+        }
       }, { prev, alpha: alphaTex });
       prev = out.tex;
       which = 1 - which;
@@ -481,7 +494,8 @@ export class PhotoRenderer {
       prev = tmp[which].tex;
       which = 1 - which;
     }
-    const sigma = featherSigma(mask.feather, w, h);
+    // σ on the mask space's long side (the source for a version 2 mask, as renderMaskCPU).
+    const sigma = space ? featherSigma(mask.feather, space.w0, space.h0) : featherSigma(mask.feather, w, h);
     const blur = this.program('T_MBLUR', GEO_MASK_FRAG);
     // Horizontal into the idle tmp target (no invert/opacity yet), vertical into the cached result.
     const hOut = tmp[which];
@@ -508,7 +522,7 @@ export class PhotoRenderer {
    * their own hash + geometry + source) → the adjustment passes, each scaled by
    * its layer's mask → optional mask view.
    */
-  render(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>, options: RenderOptions = {}): void {
+  render(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'> & Partial<Pick<PhotoDoc, 'version'>>, options: RenderOptions = {}): void {
     const gl = this.gl;
     if (!this.sourceTex || !this.targets || this.contextLost) return;
     const passes = planPasses(doc);
@@ -522,11 +536,12 @@ export class PhotoRenderer {
       this.resizeTargets(this.texW, this.texH);
     }
     const image = input;
+    const space = maskSpacePlan(doc, this.texW, this.texH);
     const maskTex = new Map<string, WebGLTexture>();
     let which = 0;
     for (const p of passes) {
       if (p.kind === 'mask') {
-        const target = this.masks.get(p.key, () => this.computeMask(p.mask, image));
+        const target = this.masks.get(p.key, () => this.computeMask(p.mask, image, space));
         maskTex.set(p.key, target.tex);
         continue;
       }

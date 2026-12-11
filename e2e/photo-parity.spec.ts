@@ -30,6 +30,9 @@ const MM98_DOCS = ['masks-all-kinds', 'masks-named', 'geometry-rotate-crop', 'ge
 // MM99: detail ops. Convolution mean <= 1.5 / max <= 8; noise reduction (and dehaze: the preview uses a sampled
 // 99.5th percentile) mean <= 3 / max <= 12; grain exact up to the float colour buffer.
 const MM99_DOCS = ['detail-all', 'sharpen-only', 'vignette-grain', 'grain-only', 'dehaze-negative', 'clarity-texture-blur'];
+// MM143: masks in source space (version 2) under rotate, straighten, flip, perspective and crop after rotate,
+// plus the version 1 conversion source (`mask-v1-rotate-brush`, rendered as version 1). Same colour-op tolerances.
+const MM143_DOCS = ['mask-src-rotate90', 'mask-src-straighten', 'mask-src-flip', 'mask-src-perspective', 'mask-src-crop-after-rotate', 'mask-v1-rotate-brush'];
 // MM221: text layers, tolerance class `text` (mean <= 0.5, p99 <= 8, max <= 64) over the text layers'
 // bounds, on colour premultiplied by alpha and on alpha (the measure `photo_render.py --selftest` uses).
 // Outside the bounds the colour-op class applies. The preview is a third filler (Canvas 2D at 4×,
@@ -42,7 +45,7 @@ const MANIFEST = JSON.parse(readFileSync(join(FIX, 'golden-manifest.json'), 'utf
 const docPath = (doc: string) => (existsSync(join(FIX, 'docs', `${doc}.json`)) ? join(FIX, 'docs', `${doc}.json`) : join(FIX, 'golden-docs', `${doc}.json`));
 
 test.describe('Aperture preview vs goldens', () => {
-  for (const doc of [...DOCS, ...MM98_DOCS, ...MM99_DOCS]) {
+  for (const doc of [...DOCS, ...MM98_DOCS, ...MM99_DOCS, ...MM143_DOCS]) {
     for (const image of IMAGES) {
       test(`${doc} / ${image}`, async ({ page }) => {
         await page.goto('/photo/new?parity=1');
