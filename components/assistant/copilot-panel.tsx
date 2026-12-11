@@ -458,9 +458,11 @@ function BuildOffer({ steps, costPerStep, remaining, unlimited, busy, onBuild }:
         {t('assistant.copilot.build.button')}
       </button>
       <p className="text-xs text-muted-foreground" data-testid="copilot-build-cost">
-        {unlimited
-          ? t('assistant.copilot.build.costUnlimited', { steps: stepsText })
-          : t('assistant.copilot.build.cost', { steps: stepsText, edits: t('assistant.copilot.build.editCount', { count: edits }) })}
+        {costPerStep <= 0
+          ? t('assistant.copilot.build.costFree', { count: runs })
+          : unlimited
+            ? t('assistant.copilot.build.costUnlimited', { steps: stepsText })
+            : t('assistant.copilot.build.cost', { steps: stepsText, edits: t('assistant.copilot.build.editCount', { count: edits }) })}
       </p>
       {runs === 0 ? (
         <p className="text-xs text-muted-foreground" data-testid="copilot-build-none">
