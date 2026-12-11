@@ -3642,5 +3642,21 @@
     "missingBody": "Trang này mở ra khi một ứng dụng AI yêu cầu kết nối với tài khoản của bạn. Hãy bắt đầu kết nối từ ứng dụng AI.",
     "failed": "Đã xảy ra lỗi. Hãy thử lại.",
     "retry": "Thử lại"
+  },
+  "restorationFeature": {
+    "title_other": "So sánh {{count}} mô hình AI phục hồi trên clip của bạn",
+    "titleFallback": "So sánh các mô hình AI phục hồi trên clip của bạn",
+    "badge": "Miễn phí",
+    "body": "Chọn tối đa {{duration}} từ bất kỳ video nào và xem kết quả của từng mô hình bên cạnh bản gốc.",
+    "bodyFallback": "Chọn một đoạn ngắn từ bất kỳ video nào và xem kết quả của từng mô hình bên cạnh bản gốc.",
+    "cta": "So sánh mô hình",
+    "limits": {
+      "label": "Giới hạn phục hồi",
+      "clip": "Clip tối đa {{duration}}",
+      "source": "Nguồn tối đa {{width}} × {{height}}",
+      "models_other": "{{count}} mô hình để so sánh",
+      "aiJob": "Mỗi lần chạy dùng một tác vụ AI",
+      "fallback": "Chỉ clip ngắn, mỗi lần chạy dùng một tác vụ AI"
+    }
   }
 }
