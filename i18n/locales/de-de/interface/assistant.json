@@ -89,6 +89,8 @@
         "editCount_other": "{{count}} Bearbeitungen",
         "cost": "{{steps}}, {{edits}} aus Ihrem heutigen Kontingent (der Plan ist schon bezahlt).",
         "costUnlimited": "{{steps}}. Ihre Bearbeitungen sind unbegrenzt.",
+        "costFree_one": "„Bauen“ führt diesen Schritt ohne zusätzliche Kosten aus (der Plan ist schon bezahlt).",
+        "costFree_other": "„Bauen“ führt diese {{count}} Schritte ohne zusätzliche Kosten aus (der Plan ist schon bezahlt).",
         "capped_one": "Sie haben heute noch {{count}} Bearbeitung, daher läuft der Bau bis Schritt {{n}}.",
         "capped_other": "Sie haben heute noch {{count}} Bearbeitungen, daher läuft der Bau bis Schritt {{n}}.",
         "cappedMax": "Ein Bau umfasst höchstens {{max}} Schritte, daher läuft dieser bis Schritt {{n}}.",
