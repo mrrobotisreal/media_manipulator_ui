@@ -89,6 +89,8 @@
         "editCount_other": "{{count}} edits",
         "cost": "{{steps}}, {{edits}} from today’s allowance (the plan is already paid for).",
         "costUnlimited": "{{steps}}. Your edits are unlimited.",
+        "costFree_one": "Build it runs {{count}} step at no extra cost (the plan is already paid for).",
+        "costFree_other": "Build it runs these {{count}} steps at no extra cost (the plan is already paid for).",
         "capped_one": "You have {{count}} edit left today, so the build runs up to step {{n}}.",
         "capped_other": "You have {{count}} edits left today, so the build runs up to step {{n}}.",
         "cappedMax": "A build runs at most {{max}} steps, so this one runs up to step {{n}}.",

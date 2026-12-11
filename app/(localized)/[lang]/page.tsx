@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/metadata';
 import { JsonLd } from '@/components/seo/json-ld';
+import { AppWaitlistNote } from '@/components/app-waitlist/app-waitlist-note';
 import HomeContent from '@/components/home/home-content';
 import { ReviewsMarquee } from '@/components/reviews/reviews-marquee';
 import VoiceShowcaseSection from '@/components/voices/voice-showcase-section';
@@ -21,6 +22,8 @@ export default async function HomePage({ params }: PageParams) {
     <>
       <JsonLd path="/" />
       <FileConverterApp />
+      {/* MM180: the app is coming; server-rendered sentence, client form. */}
+      <AppWaitlistNote locale={locale} />
       {/* Server-rendered, so this prose is in the crawlable HTML rather than
           behind the client island above. */}
       <HomeContent locale={locale} reviews={<ReviewsMarquee locale={locale} page="home" />} />

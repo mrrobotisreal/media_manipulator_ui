@@ -267,6 +267,13 @@ export const EVENTS = {
   // email or message ever; the API keeps no row, the support mailbox is the record.
   CONTACT_SUBMITTED: 'contact_submitted',
 
+  // --- App waitlist (MM180) ---------------------------------------------------
+  // The "the app is coming" note under the home page's converter and its line in the
+  // footer. The API's mm_app_waitlist row (double opt-in) is the record; these are the
+  // funnel. Never the email address.
+  APP_WAITLIST_OPENED: 'app_waitlist_opened',
+  APP_WAITLIST_SENT: 'app_waitlist_sent',
+
   // --- Reviews: the public marquee (MM153, design REVIEWS.md §4.6, §7) ---------
   // Home, /sign-up and /pricing. Counts and the page only; never a review's text or name.
   REVIEWS_MARQUEE_VIEWED: 'reviews_marquee_viewed',
@@ -517,6 +524,10 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
 
   // Trust (MM85)
   contact_submitted: PRIORITY_NORMAL,
+
+  // App waitlist (MM180)
+  app_waitlist_opened: PRIORITY_NORMAL,
+  app_waitlist_sent: PRIORITY_HIGH,
 
   // Reviews: the public marquee (MM153)
   reviews_marquee_viewed: PRIORITY_NORMAL,
@@ -1818,6 +1829,24 @@ export interface ContactSubmittedProps {
   ok: boolean;
 }
 
+// --- App waitlist (MM180) -------------------------------------------------------
+
+/** Where the waitlist form was opened: the note under the home converter, or the footer line. */
+export type AppWaitlistPlacementProp = 'home' | 'footer';
+/** The boxes ticked when the form was sent. */
+export type AppWaitlistPlatformsProp = 'android' | 'ios' | 'android_ios';
+
+/** MM180: the visitor opened the waitlist form (pressed "Notify me"). Once per opening. */
+export interface AppWaitlistOpenedProps {
+  placement: AppWaitlistPlacementProp;
+}
+
+/** MM180: the API accepted the form (202). Never the address. */
+export interface AppWaitlistSentProps {
+  placement: AppWaitlistPlacementProp;
+  platforms: AppWaitlistPlatformsProp;
+}
+
 // --- Reviews: the public marquee (MM153) ----------------------------------------
 
 /** The page a reviews marquee is on. */
@@ -2219,6 +2248,9 @@ export interface EventPropsMap {
   voice_generated: VoiceGeneratedProps;
 
   contact_submitted: ContactSubmittedProps;
+
+  app_waitlist_opened: AppWaitlistOpenedProps;
+  app_waitlist_sent: AppWaitlistSentProps;
 
   reviews_marquee_viewed: ReviewsMarqueeViewedProps;
   reviews_marquee_paused: ReviewsMarqueePausedProps;

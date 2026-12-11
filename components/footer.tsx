@@ -11,6 +11,7 @@ import { EDITORS, editorDescriptorKey } from '@/lib/editors';
 import { EditorLabel } from '@/components/editor-label';
 import { JobsCompletedCounter } from '@/components/stats/jobs-completed-counter';
 import { SendFeedbackLink } from '@/components/feedback/send-feedback-link';
+import { AppWaitlistFooterLine } from '@/components/app-waitlist/app-waitlist-footer-line';
 
 // MM181: the four editors (lib/editors.ts) follow Tools, each as "Darkroom · Video editor".
 const NAV_LINK_KEYS: { key: string; href: string; labelKey?: string }[] = [
@@ -110,6 +111,8 @@ const Footer: React.FC<FooterProps> = ({ languageLinks }) => {
                 support@media-manipulator.com
               </a>
             </p>
+            {/* MM180: one line about the app, with the same "Notify me" form as the home note. */}
+            <AppWaitlistFooterLine />
             {languageLinks}
           </div>
 
