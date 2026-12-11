@@ -108,19 +108,34 @@ export function prefixLayerIds(doc: VectorDoc, prefix: string): VectorDoc {
   };
 }
 
+/**
+ * The document without layer names. The exporter writes a name as `data-name`; the templates'
+ * names are English labels for the editor's layer panel, and nobody reads them on the page.
+ */
+export function withoutLayerNames(doc: VectorDoc): VectorDoc {
+  return {
+    ...doc,
+    layers: mapLayers(doc.layers, (l) => {
+      if (!('name' in l) || l.name === undefined) return l;
+      const { name: _name, ...rest } = l as Layer & { name?: string };
+      return rest as Layer;
+    }),
+  };
+}
+
 /** The id prefix of one example on the page. */
 export const examplePrefix = (kind: TemplateKind) => `ex-${kind}-`;
 
 /**
  * The example's markup: the starter exported as an animated SVG (CSS keyframes, loops), ids
- * prefixed, the generator comment dropped. Null when the starter or the export fails, so the
+ * prefixed, layer names and the generator comment dropped. Null when the starter or the export fails, so the
  * page shows the card without a stage instead of failing.
  */
 export function templateExampleSvg(kind: TemplateKind, t: Translate): string | null {
   const doc = templateStarterDoc(kind, t);
   if (!doc) return null;
   try {
-    const svg = exportAnimatedSvgCss(prefixLayerIds(doc, examplePrefix(kind)));
+    const svg = exportAnimatedSvgCss(prefixLayerIds(withoutLayerNames(doc), examplePrefix(kind)));
     return svg.replace(/^<!--[^\n]*-->\n/, '').trim();
   } catch {
     return null;

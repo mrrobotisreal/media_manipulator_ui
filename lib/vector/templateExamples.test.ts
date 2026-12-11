@@ -37,7 +37,7 @@ describe('template examples (MM196)', () => {
     expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
     expect(svg).toMatch(/<style>[\s\S]*@keyframes mm-ex-/);
     expect(svg).toContain('animation-iteration-count: infinite;');
-    expect(svg).not.toMatch(/<script|<!--|prefers-reduced-motion/);
+    expect(svg).not.toMatch(/<script|<!--|prefers-reduced-motion|data-name=/);
     // Every id (and every rule) is scoped to this example.
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
     expect(ids.length).toBeGreaterThan(0);
