@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "**/__golden__/**",
     // MM121: the vendored JASSUB renderer, bundled by scripts/gen-jassub-assets.mjs.
     "public/jassub/**",
+    // MM221: the vendored harfbuzzjs shaper, copied by scripts/gen-photo-text-assets.mjs.
+    "public/harfbuzzjs/**",
   ]),
   {
     // Rule tuning for code ported from the Vite app. Deliberate, narrow choices
