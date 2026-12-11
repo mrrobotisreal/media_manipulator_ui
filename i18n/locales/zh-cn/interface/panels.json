@@ -527,7 +527,8 @@
       "generativeBadge": "生成式——不可作为证据",
       "originalCaption": "原始（已预处理）· {{w}}×{{h}}",
       "failed": "此模型失败",
-      "compareOriginal": "原始"
+      "compareOriginal": "原始",
+      "compareDescription": "原始图片与此模型的结果并排显示。"
     }
   },
   "audioWaveformPanel": {
