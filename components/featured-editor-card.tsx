@@ -58,7 +58,7 @@ export interface FeaturedEditorCardProps {
   track?: string;
   /**
    * MM194: fill the wrapper's height (a grid cell beside another card) and centre the content,
-   * so two cards in one row are the same height.
+   * so two cards in one row are the same height; the CTA moves under the body.
    */
   stretch?: boolean;
 }
@@ -69,6 +69,9 @@ const BADGE: Record<NonNullable<FeaturedEditorCardProps['badgeTone']>, string> =
   success: 'bg-success text-success-foreground',
   data: 'bg-data text-data-foreground',
 };
+
+const CTA =
+  'hidden items-center gap-1 text-sm font-medium text-data transition-transform duration-[var(--dur-base)] ease-[var(--ease-instrument)] group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 sm:inline-flex';
 
 export function FeaturedEditorCard({
   href,
@@ -136,11 +139,16 @@ export function FeaturedEditorCard({
                 </span>
               </span>
               <p className="mt-1 text-sm text-muted-foreground">{body}</p>
+              {/* MM194: in a two-card row the CTA sits under the body, so a long translated
+                  title keeps the card's full width instead of wrapping beside the CTA. */}
+              {stretch ? <span className={cn(CTA, 'mt-3')}>{cta}<ArrowRight aria-hidden="true" className="h-4 w-4" /></span> : null}
             </div>
-            <span className="hidden shrink-0 items-center gap-1 text-sm font-medium text-data transition-transform duration-[var(--dur-base)] ease-[var(--ease-instrument)] group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 sm:inline-flex">
-              {cta}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </span>
+            {stretch ? null : (
+              <span className={cn(CTA, 'shrink-0')}>
+                {cta}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </span>
+            )}
           </div>
         </Link>
       </MagicCard>
