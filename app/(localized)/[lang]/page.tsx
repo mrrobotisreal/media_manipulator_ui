@@ -20,7 +20,7 @@ export default async function HomePage({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLd path="/" />
+      <JsonLd path="/" locale={locale} />
       <FileConverterApp />
       {/* MM180: the app is coming; server-rendered sentence, client form. */}
       <AppWaitlistNote locale={locale} />

@@ -9,6 +9,7 @@ import RelatedLinks from '@/components/related-links';
 import TrackedCtaButton from '@/components/analytics/tracked-cta-button';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 const RichBullets: React.FC<{ items: string[]; className?: string }> = ({
   items,
@@ -74,6 +75,7 @@ const VideoCompressionGuide: React.FC<{ locale?: string }> = ({ locale }) => {
       <div className="flex-1 min-w-0">
       <Panel level="1">
         <article>
+        <Breadcrumbs path="/blog/video/video-compression-guide" locale={locale} />
         <div className="mb-4">
         <Link
           href={localizeHref('/blog', loc)}
