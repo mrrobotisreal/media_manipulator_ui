@@ -154,8 +154,11 @@ export function blogPostMetadata(post: BlogPost, locale: string = defaultLocale)
   };
 }
 
+/**
+ * The post's Article data. Its BreadcrumbList is added by the route from the visible trail
+ * (`breadcrumbListLd` in lib/breadcrumbs.ts, growth G5), in the page's language.
+ */
 export function blogPostJsonLd(post: BlogPost): JsonLd[] {
-  const breadcrumbs = ['Home:/', 'Blog:/blog', `${post.section}:${post.path}`];
   return [
     {
       '@context': 'https://schema.org',
@@ -172,19 +175,6 @@ export function blogPostJsonLd(post: BlogPost): JsonLd[] {
       author: articleAuthorLd,
       publisher: publisherLd,
       ...(post.originalUrl ? { isBasedOn: post.originalUrl } : {}),
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs.map((entry, index) => {
-        const [name, path] = entry.split(':');
-        return {
-          '@type': 'ListItem',
-          position: index + 1,
-          name,
-          item: url(path),
-        };
-      }),
     },
   ];
 }
@@ -225,6 +215,7 @@ export function blogIndexMetadata(locale: string = defaultLocale): Metadata {
   };
 }
 
+/** The blog index's Blog data; its BreadcrumbList comes from the visible trail (growth G5). */
 export function blogIndexJsonLd(): JsonLd[] {
   return [
     {
@@ -233,14 +224,6 @@ export function blogIndexJsonLd(): JsonLd[] {
       name: 'Media Manipulator Blog',
       url: url('/blog'),
       publisher: { '@type': 'Organization', name: ORG_NAME, url: SITE_ORIGIN },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: url('/') },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: url('/blog') },
-      ],
     },
   ];
 }

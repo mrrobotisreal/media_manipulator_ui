@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { JsonLdBlocks } from '@/components/seo/json-ld';
+import { breadcrumbListLd } from '@/lib/breadcrumbs';
 import { blogIndexMetadata, blogIndexJsonLd } from '@/lib/blogPosts';
 import BlogPage from '@/views/blog-index';
 import { resolveLangParam } from '@/lib/i18n/routeLocale';
@@ -16,7 +17,7 @@ export default async function Blog({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLdBlocks blocks={blogIndexJsonLd()} />
+      <JsonLdBlocks blocks={[...blogIndexJsonLd(), breadcrumbListLd('/blog', locale)]} />
       <BlogPage locale={locale} />
     </>
   );

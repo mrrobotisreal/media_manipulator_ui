@@ -12,6 +12,7 @@ import { formatArticleDate } from '@/components/articles/article-byline';
 import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { TutorialsNewestFrame } from '@/components/tutorials/newest-frame';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 const GOAL_ICONS: Record<TutorialGoal, React.ReactNode> = {
   files: <ImageIcon className="w-7 h-7 text-premium" />,
@@ -79,6 +80,7 @@ const TutorialsPage: React.FC<{ locale?: string }> = ({ locale }) => {
   return (
     <>
       <div className="mm-motion-always px-4 sm:px-6"><Panel level="1" className="max-w-7xl mx-auto my-2">
+          <Breadcrumbs path="/tutorials" locale={locale} />
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">{t('tutorials.title')}</h1>
           <p className="text-lg text-muted-foreground mb-4" data-section="tutorials-intro">{t('tutorials.intro')}</p>
           <p className="text-muted-foreground mb-8">{t('tutorials.intro2')}</p>

@@ -7,6 +7,7 @@ import { Panel } from '@/components/darkroom/panel';
 import { INTRODUCING_SUMRAK } from '@/content/blog/introducing-sumrak';
 import { loadArticle } from '@/lib/blog/article-source';
 import { readMinutes } from '@/lib/blog/article';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 const RELATED_LINK_KEYS = ['allTools', 'compressVideo', 'removeExif', 'homepage', 'tutorials', 'howItWorks'] as const;
 const RELATED_LINK_HREFS: Record<typeof RELATED_LINK_KEYS[number], string> = {
@@ -82,6 +83,7 @@ const BlogPage: React.FC<{ locale?: string }> = ({ locale }) => {
         </aside>
         <div className="flex-1 min-w-0">
           <Panel level="1">
+              <Breadcrumbs path="/blog" locale={locale} />
               <h1 className="text-4xl font-bold mb-8 text-card-foreground">{t('blog.title')}</h1>
               <p className="text-lg text-muted-foreground mb-8" data-section="blog-intro">{t('blog.intro')}</p>
 

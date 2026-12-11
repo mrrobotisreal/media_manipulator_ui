@@ -160,14 +160,18 @@ export const typesOf = (node) => {
 /** `https://host/x/` and `https://host/x` are one address; so are `https://host` and `https://host/`. */
 export const normUrl = (u) => u.replace(/\/+$/, '');
 
-/** The visible breadcrumb names of a page: the `<li>`s of `<nav data-breadcrumb>` that are not aria-hidden. */
+/**
+ * The visible breadcrumb names of a page: the `<li>`s of `<nav data-breadcrumb>` that are not
+ * aria-hidden. Struck-through text (`<s>`, `<del>`, `<strike>`) is not part of a name: it is shown as
+ * withdrawn (the audio guide's "The Sound of ~~Silence~~ Quality"), and its data leaves it out.
+ */
 export function breadcrumbTrail(html) {
   const nav = /<nav\b[^>]*\bdata-breadcrumb\b[^>]*>([\s\S]*?)<\/nav>/i.exec(html);
   if (!nav) return null;
   const names = [];
   for (const m of nav[1].matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/gi)) {
     if (/aria-hidden="true"/i.test(m[1])) continue;
-    const name = textOf(m[2]);
+    const name = textOf(m[2].replace(/<(s|del|strike)\b[^>]*>[\s\S]*?<\/\1>/gi, ' '));
     if (name) names.push(name);
   }
   return names;

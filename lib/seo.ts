@@ -441,10 +441,6 @@ const ROUTES: RouteSeo[] = [
           url: SITE_ORIGIN,
         },
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Blog', path: '/blog' },
-      ]),
     ],
   },
   {
@@ -486,14 +482,6 @@ const ROUTES: RouteSeo[] = [
           'FFmpeg compression',
         ],
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Blog', path: '/blog' },
-        {
-          name: 'Video Compression Guide',
-          path: '/blog/video/video-compression-guide',
-        },
-      ]),
     ],
   },
   {
@@ -536,14 +524,6 @@ const ROUTES: RouteSeo[] = [
           'remove EXIF metadata',
         ],
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Blog', path: '/blog' },
-        {
-          name: 'Image Optimization Guide',
-          path: '/blog/image/image-optimization-guide',
-        },
-      ]),
     ],
   },
   {
@@ -584,14 +564,6 @@ const ROUTES: RouteSeo[] = [
           'audio cleanup',
         ],
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Blog', path: '/blog' },
-        {
-          name: 'Audio Quality Guide',
-          path: '/blog/audio/audio-quality-guide',
-        },
-      ]),
     ],
   },
   */
@@ -615,10 +587,6 @@ const ROUTES: RouteSeo[] = [
     ],
     jsonLd: [
       organizationLd,
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'About', path: '/about' },
-      ]),
     ],
   },
   // MM85: who runs the site and how to reach them.
@@ -646,10 +614,6 @@ const ROUTES: RouteSeo[] = [
         isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_ORIGIN },
         mainEntity: organizationLd,
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Contact', path: '/contact' },
-      ]),
     ],
   },
   {
@@ -685,10 +649,6 @@ const ROUTES: RouteSeo[] = [
           url: SITE_ORIGIN,
         },
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'How it Works', path: '/how-it-works' },
-      ]),
     ],
   },
   {
@@ -719,10 +679,6 @@ const ROUTES: RouteSeo[] = [
         description:
           "Step-by-step tutorials for Media Manipulator's image, video, and audio tools.",
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-      ]),
     ],
   },
   {
@@ -761,14 +717,6 @@ const ROUTES: RouteSeo[] = [
         ],
         dependencies: 'Modern web browser',
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        {
-          name: 'Audio: Getting Started',
-          path: '/tutorials/audio/getting-started',
-        },
-      ]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -816,14 +764,6 @@ const ROUTES: RouteSeo[] = [
         ],
         dependencies: 'Modern web browser',
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        {
-          name: 'Video: Getting Started',
-          path: '/tutorials/video/getting-started',
-        },
-      ]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -872,14 +812,6 @@ const ROUTES: RouteSeo[] = [
         ],
         dependencies: 'Modern web browser',
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        {
-          name: 'Image: Getting Started',
-          path: '/tutorials/image/getting-started',
-        },
-      ]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -931,14 +863,6 @@ const ROUTES: RouteSeo[] = [
         ],
         dependencies: 'Modern web browser',
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        {
-          name: 'AI Frame Interpolation',
-          path: '/tutorials/ai-frame-interpolation',
-        },
-      ]),
       // The FAQPage is built by the page from the FAQ it renders, in its locale (MM186).
       {
         '@context': 'https://schema.org',
@@ -982,11 +906,6 @@ const ROUTES: RouteSeo[] = [
         keywords: ['darkroom video editor tutorial', 'online video editor', 'multi-track timeline', 'export mp4'],
         dependencies: 'Modern web browser',
       }),
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        { name: 'Darkroom', path: '/tutorials/content-studio' },
-      ]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -1030,11 +949,6 @@ const ROUTES: RouteSeo[] = [
           dependencies: 'Modern web browser',
         }),
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        { name: MOTION_BRAND, path: '/tutorials/motion' },
-      ]),
     ],
   },
   {
@@ -1062,11 +976,6 @@ const ROUTES: RouteSeo[] = [
           dependencies: 'Modern web browser',
         }),
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        { name: PHOTO_BRAND, path: '/tutorials/aperture' },
-      ]),
     ],
   },
   {
@@ -1094,11 +1003,6 @@ const ROUTES: RouteSeo[] = [
           dependencies: 'Modern web browser',
         }),
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tutorials', path: '/tutorials' },
-        { name: MEDI_BRAND, path: '/tutorials/medi' },
-      ]),
     ],
   },
   {
@@ -1132,10 +1036,6 @@ const ROUTES: RouteSeo[] = [
         description:
           'Single-purpose image, video, audio, AI, and metadata tools from Media Manipulator.',
       },
-      breadcrumbList([
-        { name: 'Home', path: '/' },
-        { name: 'Tools', path: '/tools' },
-      ]),
     ],
   },
   {

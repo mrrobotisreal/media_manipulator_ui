@@ -18,7 +18,7 @@ export default async function Page({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLd path={PATH} />
+      <JsonLd path={PATH} locale={locale} />
       <MotionTutorial locale={locale} />
     </>
   );

@@ -4,6 +4,8 @@
 // behavior the Vite prerender script produced.
 
 import { getSeoForPath, type JsonLd as JsonLdBlock } from '@/lib/seo';
+import { breadcrumbListLd, hasBreadcrumbTrail } from '@/lib/breadcrumbs';
+import { defaultLocale } from '@/i18n/locales';
 
 /** Render an explicit array of JSON-LD blocks as <script> tags. */
 export function JsonLdBlocks({ blocks }: { blocks: JsonLdBlock[] }) {
@@ -22,9 +24,14 @@ export function JsonLdBlocks({ blocks }: { blocks: JsonLdBlock[] }) {
   );
 }
 
-/** Render the JSON-LD blocks for a known route (from lib/seo.ts). */
-export function JsonLd({ path }: { path: string }) {
-  return <JsonLdBlocks blocks={getSeoForPath(path).jsonLd} />;
+/**
+ * Render the JSON-LD blocks for a known route (from lib/seo.ts). Growth G5: a route with a visible
+ * breadcrumb trail (lib/breadcrumbs.ts) also gets its BreadcrumbList, built from that same trail in
+ * the page's language with the locale's own addresses.
+ */
+export function JsonLd({ path, locale = defaultLocale }: { path: string; locale?: string }) {
+  const blocks = getSeoForPath(path).jsonLd;
+  return <JsonLdBlocks blocks={hasBreadcrumbTrail(path) ? [...blocks, breadcrumbListLd(path, locale)] : blocks} />;
 }
 
 export default JsonLd;
