@@ -117,6 +117,8 @@ describe('buildEnvelope', () => {
       expect(buildEnvelope(CONFIG, [event('page_view')]).crawler).toBe('mmcrawler');
     } finally {
       window.sessionStorage.clear();
+      // MM232 option B: the session cookie outlives the tab's storage; a new browser session has none.
+      document.cookie = 'mm_crawler=; Max-Age=0; Path=/';
       resetMMCrawlerClientForTests();
     }
     go('/');
