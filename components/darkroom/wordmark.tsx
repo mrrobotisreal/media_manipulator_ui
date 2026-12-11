@@ -124,6 +124,15 @@ export interface WordmarkProps extends React.ComponentProps<'span'> {
    */
   textClassName?: string;
   /**
+   * A second, smaller line under the brand text (the header's tagline). It sits inside the
+   * type span, so `textClassName` hides it with the text; `subtitleClassName` can hide it on
+   * its own (the header shows it from 2xl). Under the text rather than beside it, the
+   * lockup's width is the longer of the two lines, not their sum.
+   */
+  subtitle?: React.ReactNode;
+  /** Extra classes for the subtitle line, e.g. `hidden 2xl:block`. */
+  subtitleClassName?: string;
+  /**
    * Use the cymatic morphing mark instead of the static one: it renders as the
    * identical coral aperture and then cycles through six resonance figures every
    * 21s. First paint is byte-identical to the static mark, so this is free of
@@ -138,6 +147,8 @@ export function Wordmark({
   text = 'Media Manipulator',
   showText = true,
   textClassName,
+  subtitle,
+  subtitleClassName,
   animated = false,
   className,
   ...props
@@ -178,6 +189,18 @@ export function Wordmark({
               <span className="text-muted-foreground">{trail}</span>
             </>
           )}
+          {/* A block inside the type span: it starts a second line under the brand. The
+              type span is a flex item, so it is a block box at every width. */}
+          {subtitle ? (
+            <span
+              className={cn(
+                'mt-0.5 block whitespace-nowrap text-xs font-normal leading-4 tracking-normal text-muted-foreground',
+                subtitleClassName
+              )}
+            >
+              {subtitle}
+            </span>
+          ) : null}
         </span>
       ) : (
         <span className="sr-only">{text}</span>

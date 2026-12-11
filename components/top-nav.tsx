@@ -74,13 +74,14 @@ const NAV_LINKS: { key: string; href: string; desktop?: false; labelKey?: string
 // The desktop row's link type, colour and underline; the Editors trigger reuses it.
 // MM181: py-3 makes each link 44px tall (was 36px), and the underline moved from bottom-1 to
 // bottom-2 so it sits exactly where it did.
-// 2026-12-11 (Voices back in the row): px-2 (was px-3) and a list gap of 0 (was 4px) put
-// 16px between labels instead of 28px, which is the 92px the eighth item needs; the 44px
-// hit areas abut, as the controls' do. The underline's inset follows the padding.
+// 2026-12-11 (Voices back in the row): px-1.75 (7px; was px-3) and a list gap of 0 (was 4px)
+// put 14px between labels instead of 28px, which is the room the eighth item needs in every
+// locale (Vietnamese is the widest row); the 44px hit areas abut, as the controls' do. The
+// underline's inset follows the padding.
 const DESKTOP_LINK =
-  "relative whitespace-nowrap px-2 py-3 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] " +
+  "relative whitespace-nowrap px-1.75 py-3 text-sm transition-colors duration-[var(--dur-base)] ease-[var(--ease-instrument)] " +
   // Grows from the inline start: left in LTR, right in Arabic/Hebrew.
-  "after:absolute after:inset-x-2 after:bottom-2 after:h-0.5 ltr:after:origin-left rtl:after:origin-right after:bg-primary " +
+  "after:absolute after:inset-x-1.75 after:bottom-2 after:h-0.5 ltr:after:origin-left rtl:after:origin-right after:bg-primary " +
   "after:transition-transform after:duration-[var(--dur-base)] after:ease-[var(--ease-instrument)]";
 const DESKTOP_LINK_ACTIVE = "font-semibold text-foreground after:scale-x-100";
 const DESKTOP_LINK_IDLE = "font-medium text-muted-foreground hover:text-foreground after:scale-x-0";
@@ -150,19 +151,30 @@ const TopNav: React.FC = () => {
               the longest "Sign in" label (~120px, es/pt) 36 + 3 x 36 + 74 + 74
               + 120 + 5 x 8 + 160 = 612, both inside the 736px md leaves. Below
               md the nav sheet shows both meters. */}
-          <Wordmark size="sm" animated text={t("interface:common.brand")} textClassName="hidden min-[480px]:inline" />
-          <span className="hidden border-s border-edge ps-3 text-xs text-muted-foreground 2xl:block">
-            {t("interface:common.brandTagline")}
-          </span>
+          {/* 2026-12-11: the brand never wraps (whitespace-nowrap), and from 2xl the tagline
+              sits under it instead of beside it. Beside it (with its divider) the lockup was
+              brand + tagline wide, up to 597px in French, and in six locales the row then
+              squeezed the brand onto two lines; under it the lockup is as wide as the longer
+              line (at most 417px). */}
+          <Wordmark
+            size="sm"
+            animated
+            text={t("interface:common.brand")}
+            textClassName="hidden whitespace-nowrap min-[480px]:inline"
+            subtitle={t("interface:common.brandTagline")}
+            subtitleClassName="hidden 2xl:block"
+          />
         </Link>
 
         {/* Desktop Navigation */}
         {/* Links never wrap. From xl to 2xl the row has 1248px (the container
             stops at 1280px). Measured signed out with both allowance meters,
-            the widest case, on 2026-12-11 with eight items (Voices back): the
-            row needs 1044px in English, 1158px in German and 1214px in Russian,
-            so the desktop row starts at xl; below xl the sheet takes over, as on
-            a phone. The tagline beside the logo appears at 2xl. */}
+            the widest case, on 2026-12-11 with eight items (Voices back) and
+            7px link padding: the narrowest margin is Vietnamese, 12px spare at
+            1280 (Russian 50, Ukrainian 83, English 220), so the desktop row
+            starts at xl; below xl the sheet takes over, as on a phone. From 2xl
+            the container is 1536px and the tagline sits under the brand (the
+            narrowest margin there is Russian, 85px). */}
         <NavigationMenu viewport={false} className="hidden xl:flex">
           <NavigationMenuList className="gap-0">
             {components.filter((component) => component.desktop).map((component) => {
