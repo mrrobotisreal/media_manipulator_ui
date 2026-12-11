@@ -117,8 +117,9 @@ export function withoutLayerNames(doc: VectorDoc): VectorDoc {
     ...doc,
     layers: mapLayers(doc.layers, (l) => {
       if (!('name' in l) || l.name === undefined) return l;
-      const { name: _name, ...rest } = l as Layer & { name?: string };
-      return rest as Layer;
+      const rest: Record<string, unknown> = { ...l };
+      delete rest.name;
+      return rest as unknown as Layer;
     }),
   };
 }
