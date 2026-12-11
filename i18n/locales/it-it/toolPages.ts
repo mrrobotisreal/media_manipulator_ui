@@ -15971,7 +15971,7 @@ const itToolPages = {
         'Imposta l\'angolo da una linea che tracci: l\'inclinazione della linea viene ricondotta in (-45, 45] gradi e sottratta, così funziona sia una linea lungo l\'orizzonte sia una lungo lo stipite di una porta.',
         'Ritaglia automaticamente al rettangolo centrato più grande, con le proporzioni della tela ruotata, il cui intero perimetro cade dentro la sorgente ruotata, trovato con una ricerca binaria in 30 passi.',
         'Riempie gli angoli vuoti con la trasparenza, con il pixel di bordo più vicino o con un colore pieno, quando preferisci conservare l\'intero fotogramma ruotato.',
-        'Mantiene allineate le maschere: ogni maschera è memorizzata nello spazio raddrizzato e ritagliato, e l\'esportazione applica la stessa geometria all\'originale.',
+        'Mantiene le maschere sull\'immagine: ogni maschera è memorizzata rispetto alla foto originale e disegnata attraverso la geometria attuale, quindi segue ogni rotazione, capovolgimento, correzione prospettica o ritaglio, e l\'esportazione applica la stessa geometria all\'originale.',
       ],
       flowSteps: [
         {
@@ -16061,7 +16061,7 @@ const itToolPages = {
         },
         {
           question: 'Cosa succede a una maschera dipinta prima di raddrizzare?',
-          answer: 'Le maschere vivono nel fotogramma corretto. Cambiare il ritaglio rimappa ogni coordinata della maschera e ricampiona le pennellate nel nuovo spazio nella stessa modifica, così la regolazione resta sullo stesso contenuto dell\'immagine.',
+          answer: 'Resta sulla stessa parte della foto. Le maschere sono memorizzate rispetto all\'immagine originale, non al fotogramma corretto, quindi raddrizzare, ruotare di un quarto di giro, capovolgere, correggere la prospettiva o ritagliare in seguito sposta ogni maschera e ogni pennellata insieme all\'immagine, e Annulla le riporta esattamente com\'erano.',
         },
       ],
       supportedFormats: {

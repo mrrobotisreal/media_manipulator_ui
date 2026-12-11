@@ -290,7 +290,7 @@ const PAGES: PhotoPageBody[] = [
       'Sets the angle from a line you draw: the tilt of the line is wrapped into (-45, 45] degrees and subtracted, so a line along a horizon or a door frame both work.',
       'Auto-crops to the largest centered rectangle in the proportions of the rotated canvas whose entire perimeter lands inside the rotated source, found by a 30-step binary search.',
       'Fills empty corners with transparency, the clamped edge pixel, or a solid color when you prefer to keep the whole rotated frame.',
-      'Keeps masks aligned: every mask is stored in the straightened, cropped space, and the export renders the same geometry on the original.',
+      'Keeps masks on the picture: every mask is stored against the original photo and drawn through the current geometry, so it follows any rotation, flip, perspective or crop, and the export renders the same geometry on the original.',
     ],
     flowSteps: [
       { title: 'Drop the photo', description: 'The Geometry panel opens in front with the Straighten section and the Draw a line button.' },
@@ -328,7 +328,7 @@ const PAGES: PhotoPageBody[] = [
       { question: 'Does rotating by a small angle blur the photo?', answer: 'A single bilinear resample softens very slightly, about what a half-pixel shift does. The editor never resamples twice for straighten plus crop, and 90 and 180 degree turns are exact.' },
       { question: 'Which way is positive rotation?', answer: 'Positive angles rotate clockwise on screen. Drawing a line that slopes down to the right produces a positive correction that lifts the right side.' },
       { question: 'Can I straighten a vertical line instead of the horizon?', answer: 'Yes. Any line within 45 degrees of vertical is treated as something that should be upright, so a lamp post or door edge sets the same rotation a horizon would.' },
-      { question: 'What happens to a mask I painted before straightening?', answer: 'Masks live in the corrected frame. Changing the crop re-maps every mask coordinate and re-samples brush strokes into the new space in the same edit, so the adjustment stays on the same picture content.' },
+      { question: 'What happens to a mask I painted before straightening?', answer: 'It stays on the same part of the photo. Masks are stored against the original image, not the straightened frame, so a later straighten, quarter turn, flip, perspective fix or crop carries every mask and brush stroke along with the picture, and undo puts them back exactly.' },
     ],
     related: [
       { label: 'Fix perspective', to: '/tools/fix-perspective-photo', description: 'Converging verticals need the four-corner tool, not a rotation.' },

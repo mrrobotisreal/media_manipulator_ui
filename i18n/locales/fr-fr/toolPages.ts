@@ -15970,7 +15970,7 @@ const frToolPages = {
         'Règle l’angle à partir d’une ligne que vous tracez : l’inclinaison de la ligne est ramenée dans (-45, 45] degrés puis soustraite, si bien qu’une ligne tracée le long d’un horizon convient aussi bien qu’une ligne le long d’un chambranle de porte.',
         'Recadre automatiquement sur le plus grand rectangle centré, aux proportions du canevas pivoté, dont tout le périmètre tombe à l’intérieur de la source pivotée, trouvé par une recherche dichotomique en 30 étapes.',
         'Remplit les coins vides de transparence, du pixel de bord le plus proche ou d’une couleur unie si vous préférez garder tout le cadre pivoté.',
-        'Garde les masques alignés : chaque masque est stocké dans l’espace redressé et recadré, et l’export applique la même géométrie à l’original.',
+        'Garde les masques sur l’image : chaque masque est stocké par rapport à la photo d’origine et dessiné à travers la géométrie actuelle, il suit donc toute rotation, tout retournement, toute correction de perspective ou tout recadrage, et l’export applique la même géométrie à l’original.',
       ],
       flowSteps: [
         {
@@ -16060,7 +16060,7 @@ const frToolPages = {
         },
         {
           question: 'Que devient un masque peint avant le redressement ?',
-          answer: 'Les masques vivent dans le cadre corrigé. Modifier le recadrage reprojette chaque coordonnée de masque et rééchantillonne les coups de pinceau dans le nouvel espace au sein de la même retouche : le réglage reste ainsi sur le même contenu de l’image.',
+          answer: 'Il reste sur la même partie de la photo. Les masques sont stockés par rapport à l’image d’origine, et non au cadre corrigé : redresser, pivoter d’un quart de tour, retourner, corriger la perspective ou recadrer ensuite déplace chaque masque et chaque coup de pinceau avec l’image, et Annuler les remet exactement en place.',
         },
       ],
       supportedFormats: {

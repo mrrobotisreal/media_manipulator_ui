@@ -15976,7 +15976,7 @@ const ptBrToolPages = {
         'Define o ângulo a partir de uma linha que você desenha: a inclinação da linha é reduzida ao intervalo (-45, 45] graus e subtraída, então tanto uma linha ao longo do horizonte quanto uma ao longo do batente de uma porta funcionam.',
         'Corta automaticamente no maior retângulo centralizado, com as proporções da tela girada, cujo perímetro inteiro cai dentro da origem girada, encontrado por uma busca binária de 30 passos.',
         'Preenche os cantos vazios com transparência, com o pixel da borda repetido ou com uma cor sólida, quando você prefere manter o quadro girado inteiro.',
-        'Mantém as máscaras alinhadas: cada máscara é armazenada no espaço endireitado e cortado, e a exportação renderiza a mesma geometria sobre o original.',
+        'Mantém as máscaras sobre a imagem: cada máscara é armazenada em relação à foto original e desenhada através da geometria atual, então acompanha qualquer rotação, espelhamento, correção de perspectiva ou corte, e a exportação renderiza a mesma geometria sobre o original.',
       ],
       flowSteps: [
         {
@@ -16066,7 +16066,7 @@ const ptBrToolPages = {
         },
         {
           question: 'O que acontece com uma máscara que pintei antes de endireitar?',
-          answer: 'As máscaras ficam no quadro corrigido. Mudar o corte remapeia cada coordenada de máscara e reamostra as pinceladas no novo espaço na mesma edição, então o ajuste continua sobre o mesmo conteúdo da imagem.',
+          answer: 'Ela continua na mesma parte da foto. As máscaras são armazenadas em relação à imagem original, não ao quadro corrigido, então endireitar, girar um quarto de volta, espelhar, corrigir a perspectiva ou cortar depois leva cada máscara e cada pincelada junto com a imagem, e Desfazer devolve tudo exatamente como estava.',
         },
       ],
       supportedFormats: {

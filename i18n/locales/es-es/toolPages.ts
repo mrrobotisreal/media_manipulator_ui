@@ -15936,7 +15936,7 @@ const esToolPages = {
         'Fija el ángulo a partir de una línea que dibujas: la inclinación de la línea se lleva al intervalo (-45, 45] grados y se resta, así que sirve tanto una línea sobre un horizonte como sobre el marco de una puerta.',
         'Recorta automáticamente al mayor rectángulo centrado con las proporciones del lienzo girado cuyo perímetro entero cae dentro del original girado, hallado con una búsqueda binaria de 30 pasos.',
         'Rellena las esquinas vacías con transparencia, con el píxel del borde más próximo o con un color sólido cuando prefieres conservar todo el encuadre girado.',
-        'Mantiene las máscaras alineadas: cada máscara se guarda en el espacio enderezado y recortado, y la exportación aplica la misma geometría al original.',
+        'Mantiene las máscaras sobre la imagen: cada máscara se guarda respecto a la foto original y se dibuja a través de la geometría actual, así que sigue cualquier giro, volteo, perspectiva o recorte, y la exportación aplica la misma geometría al original.',
       ],
       flowSteps: [
         {
@@ -16026,7 +16026,7 @@ const esToolPages = {
         },
         {
           question: '¿Qué pasa con una máscara que pinté antes de enderezar?',
-          answer: 'Las máscaras viven en el encuadre corregido. Cambiar el recorte vuelve a mapear todas las coordenadas de la máscara y remuestrea los trazos de pincel en el nuevo espacio en la misma edición, así que el ajuste se queda sobre el mismo contenido de la imagen.',
+          answer: 'Se queda en la misma parte de la foto. Las máscaras se guardan respecto a la imagen original, no al encuadre corregido, así que enderezar, girar un cuarto de vuelta, voltear, corregir la perspectiva o recortar después lleva cada máscara y cada trazo de pincel junto con la imagen, y Deshacer los devuelve exactamente como estaban.',
         },
       ],
       supportedFormats: {

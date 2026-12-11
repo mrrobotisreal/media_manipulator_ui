@@ -15977,7 +15977,7 @@ const viToolPages = {
         'Đặt góc từ một đường bạn vẽ: độ nghiêng của đường được quy về khoảng (-45, 45] độ rồi trừ đi, nên vẽ dọc đường chân trời hay dọc khung cửa đều được.',
         'Tự động cắt thành hình chữ nhật lớn nhất ở chính giữa, theo tỷ lệ của khung vẽ đã xoay, có toàn bộ chu vi nằm trong ảnh nguồn đã xoay, được tìm bằng phép tìm kiếm nhị phân 30 bước.',
         'Lấp các góc trống bằng vùng trong suốt, điểm ảnh biên được kẹp lại hoặc một màu đặc khi bạn muốn giữ trọn khung hình đã xoay.',
-        'Giữ mặt nạ khớp vị trí: mọi mặt nạ được lưu trong không gian đã làm thẳng và cắt, và bản xuất kết xuất cùng hình học đó trên ảnh gốc.',
+        'Giữ mặt nạ nằm trên ảnh: mọi mặt nạ được lưu theo ảnh gốc và được vẽ qua hình học hiện tại, nên nó đi theo mọi thao tác xoay, lật, chỉnh phối cảnh hay cắt, và bản xuất kết xuất cùng hình học đó trên ảnh gốc.',
       ],
       flowSteps: [
         {
@@ -16067,7 +16067,7 @@ const viToolPages = {
         },
         {
           question: 'Mặt nạ tôi đã vẽ trước khi làm thẳng sẽ ra sao?',
-          answer: 'Mặt nạ nằm trong khung hình đã hiệu chỉnh. Khi vùng cắt thay đổi, mọi tọa độ mặt nạ được ánh xạ lại và các nét cọ được lấy mẫu lại vào không gian mới ngay trong cùng một lần chỉnh sửa, nên chỉnh sửa vẫn nằm trên đúng nội dung ảnh.',
+          answer: 'Nó vẫn nằm trên đúng phần đó của ảnh. Mặt nạ được lưu theo ảnh gốc chứ không theo khung hình đã hiệu chỉnh, nên việc làm thẳng, xoay 90 độ, lật, chỉnh phối cảnh hay cắt sau đó sẽ di chuyển mọi mặt nạ và nét cọ cùng với ảnh, và Hoàn tác đưa chúng về đúng như cũ.',
         },
       ],
       supportedFormats: {
