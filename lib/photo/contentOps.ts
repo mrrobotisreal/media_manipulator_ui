@@ -1,5 +1,6 @@
 /**
- * Pure document edits for content (text) layers (MM221, design APERTURE_CONTENT_LAYERS.md §5-§6).
+ * Pure document edits for content layers: text (MM221, design APERTURE_CONTENT_LAYERS.md §5-§6)
+ * and shapes (MM222, §7).
  * Like `layerOps.ts`: no I/O, no store; each returns a new document (or the same one).
  *
  * Shaping is injected (`Shaper`): the editor passes the browser shaper (`browserText.ts`), tests
@@ -7,7 +8,7 @@
  * loaded; otherwise `shaped` keeps its old value until `reshapeStale` runs (the save path and the
  * text panel's font load call it), so a doc is never saved with outlines that do not match.
  */
-import { contentLayerSchema, contentLayers, isContentLayer, type ContentBox, type PhotoDoc, type PhotoLayer, type ShapedText, type TextLayer, type TextParams } from '@/lib/photo/photoTypes';
+import { SHAPE_MAX_POINTS, contentLayerSchema, isContentLayer, isShapeLayer, isTextLayer, textLayers, type ContentBox, type ContentLayer, type PhotoDoc, type PhotoLayer, type ShapeKind, type ShapeLayer, type ShapeParams, type ShapedText, type TextLayer, type TextParams } from '@/lib/photo/photoTypes';
 import { shapedIsCurrent, type ShapeResult } from '@/lib/photo/text/shape';
 import { uniqueLayerId } from './layerOps';
 
@@ -67,7 +68,15 @@ export function addTextLayer(doc: PhotoDoc, init: Parameters<typeof newTextLayer
 
 const findText = (doc: PhotoDoc, id: string): TextLayer | null => {
   const l = doc.layers.find((x) => x.id === id);
-  return l && isContentLayer(l) ? l : null;
+  return isTextLayer(l) ? l : null;
+};
+const findShape = (doc: PhotoDoc, id: string): ShapeLayer | null => {
+  const l = doc.layers.find((x) => x.id === id);
+  return isShapeLayer(l) ? l : null;
+};
+const findContent = (doc: PhotoDoc, id: string): ContentLayer | null => {
+  const l = doc.layers.find((x) => x.id === id);
+  return isContentLayer(l) ? l : null;
 };
 
 /** Schema-clamp a layer with a patch, without re-validating (or copying) its stored outlines. */
@@ -103,18 +112,96 @@ export function patchTextBox(doc: PhotoDoc, id: string, patch: Partial<ContentBo
   return replace(doc, id, rewrap ? withShaped(next, aspect, shape) : next);
 }
 
-/** Lock or unlock a layer on the canvas (editor only; `lock` is absent when false). */
-export function setTextLock(doc: PhotoDoc, id: string, lock: boolean): PhotoDoc {
-  const l = findText(doc, id);
+/** Lock or unlock a content layer on the canvas (editor only; `lock` is absent when false). */
+export function setContentLock(doc: PhotoDoc, id: string, lock: boolean): PhotoDoc {
+  const l = findContent(doc, id);
   if (!l || !!l.lock === lock) return doc;
   const { lock: _drop, ...rest } = l;
   void _drop;
-  return replace(doc, id, (lock ? { ...rest, lock: true } : rest) as TextLayer);
+  return replace(doc, id, (lock ? { ...rest, lock: true } : rest) as ContentLayer);
+}
+
+/** MM221 name, kept for the text panel. */
+export const setTextLock = setContentLock;
+
+/** Move, scale or rotate any content layer's box (text keeps its outlines unless it re-wraps). */
+export function patchContentBox(doc: PhotoDoc, id: string, patch: Partial<ContentBox>, aspect: number, shape: Shaper | null): PhotoDoc {
+  return findShape(doc, id) ? patchShape(doc, id, { box: patch }) : patchTextBox(doc, id, patch, aspect, shape);
 }
 
 /** Text layers whose stored outlines do not match their params, box and the output aspect. */
 export function staleTextLayers(doc: Pick<PhotoDoc, 'layers'>, aspect: number): TextLayer[] {
-  return contentLayers(doc.layers).filter((l) => l.params.text.length > 0 && !shapedIsCurrent(l, aspect));
+  return textLayers(doc.layers).filter((l) => l.params.text.length > 0 && !shapedIsCurrent(l, aspect));
+}
+
+// ---------------------------------------------------------------------------
+// MM222: shape layers. Geometry is computed from params (`content/shapePath.ts`); nothing to shape.
+// ---------------------------------------------------------------------------
+
+/** The style a new shape starts with (the Shape panel edits it afterwards). */
+export function defaultShapeParams(shape: ShapeKind): Partial<ShapeParams> {
+  if (shape === 'line') return { shape, fill: null, stroke: { color: '#ffffff', alpha: 1, width: 0.006, dash: 'solid' }, arrow: 'end' };
+  return { shape, fill: { color: '#ffffff', alpha: 0.35, gradient: null }, stroke: { color: '#ffffff', alpha: 1, width: 0.004, dash: 'solid' } };
+}
+
+/** A new shape layer (schema defaults filled). */
+export function newShapeLayer(doc: Pick<PhotoDoc, 'layers'>, init: { params?: Partial<ShapeParams>; box?: Partial<ContentBox>; name?: string }): ShapeLayer {
+  const id = uniqueLayerId(doc, 'shape');
+  return contentLayerSchema.parse({ id, kind: 'shape', params: init.params ?? {}, box: init.box ?? {}, ...(init.name ? { name: init.name } : {}) }) as ShapeLayer;
+}
+
+/** Append a shape layer at the top of the stack; returns the new id. */
+export function addShapeLayer(doc: PhotoDoc, init: Parameters<typeof newShapeLayer>[1]): { doc: PhotoDoc; id: string } {
+  const layer = newShapeLayer(doc, init);
+  return { doc: { ...doc, layers: [...doc.layers, layer] }, id: layer.id };
+}
+
+/** Patch a shape layer's params and/or box (schema-clamped); the same doc when nothing changes or the patch is invalid. */
+export function patchShape(doc: PhotoDoc, id: string, patch: { params?: Partial<ShapeParams>; box?: Partial<ContentBox> }): PhotoDoc {
+  const l = findShape(doc, id);
+  if (!l) return doc;
+  const parsed = contentLayerSchema.safeParse({ ...l, params: { ...l.params, ...patch.params }, box: { ...l.box, ...patch.box } });
+  if (!parsed.success) return doc;
+  const next = parsed.data as ShapeLayer;
+  if (JSON.stringify(next.params) === JSON.stringify(l.params) && JSON.stringify(next.box) === JSON.stringify(l.box)) return doc;
+  return replace(doc, id, next);
+}
+
+/** Patch a shape layer's params (schema-clamped). */
+export const patchShapeParams = (doc: PhotoDoc, id: string, patch: Partial<ShapeParams>): PhotoDoc => patchShape(doc, id, { params: patch });
+
+/** Smallest box side for a drawn line or a flat polygon, as a fraction of the output's shorter side, so the box stays grabbable. */
+export const SHAPE_MIN_SIDE = 0.02;
+
+/**
+ * Points in normalised output coordinates (0..1 of W and H) → an unrotated box around them and the
+ * points box-local (0..1). A side thinner than SHAPE_MIN_SIDE is widened about its centre.
+ */
+export function boxAroundPoints(pts: readonly { x: number; y: number }[], W: number, H: number): { box: Pick<ContentBox, 'x' | 'y' | 'w' | 'h' | 'rotate'>; points: { x: number; y: number }[] } {
+  const xs = pts.map((p) => p.x);
+  const ys = pts.map((p) => p.y);
+  let x0 = Math.min(...xs);
+  let x1 = Math.max(...xs);
+  let y0 = Math.min(...ys);
+  let y1 = Math.max(...ys);
+  const minPx = SHAPE_MIN_SIDE * Math.min(W, H);
+  if ((x1 - x0) * W < minPx) {
+    const c = (x0 + x1) / 2;
+    x0 = c - minPx / W / 2;
+    x1 = c + minPx / W / 2;
+  }
+  if ((y1 - y0) * H < minPx) {
+    const c = (y0 + y1) / 2;
+    y0 = c - minPx / H / 2;
+    y1 = c + minPx / H / 2;
+  }
+  const w = x1 - x0;
+  const h = y1 - y0;
+  const r4 = (v: number) => Math.round(v * 1e4) / 1e4;
+  return {
+    box: { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w, h, rotate: 0 },
+    points: pts.slice(0, SHAPE_MAX_POINTS).map((p) => ({ x: r4((p.x - x0) / w), y: r4((p.y - y0) / h) })),
+  };
 }
 
 /** Re-shape every stale text layer with what is loaded; returns the doc and the layers still stale. */

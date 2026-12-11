@@ -12,7 +12,7 @@
  */
 import { featherSigma, parseLutCached, planGeometry } from '@/lib/photo/colorMath';
 import type { ContentLayer, PhotoDoc } from '@/lib/photo/photoTypes';
-import { rasterizeTextLayerCanvas } from '@/lib/photo/text/canvasRaster';
+import { rasterizeContentLayerCanvas } from '@/lib/photo/text/canvasRaster';
 import { FRAG_SRC, VERT_SRC } from './shaders/adjustSource';
 import { CONTENT_BLEND_INDEX, CONTENT_FRAG } from './shaders/contentSource';
 import { GEO_MASK_FRAG } from './shaders/maskGeoSource';
@@ -605,14 +605,14 @@ export class PhotoRenderer {
     });
   }
 
-  /** MM221: the layer's raster texture at the current output size (Canvas 2D Path2D, `canvasRaster.ts`). */
+  /** MM221/MM222: the content layer's raster texture at the current output size (Canvas 2D Path2D, `canvasRaster.ts`). */
   private contentTexture(layer: ContentLayer, draft: boolean): { tex: WebGLTexture; region: ContentRegion } | null {
     const gl = this.gl;
     const hit = this.contentTex.get(layer.id);
     // A full-quality raster serves a draft frame too; a draft raster is redrawn once the gesture ends.
     if (hit && hit.layer === layer && hit.w === this.width && hit.h === this.height && (draft || !hit.draft)) return hit.tex && hit.region ? { tex: hit.tex, region: hit.region } : null;
     if (hit?.tex) gl.deleteTexture(hit.tex);
-    const r = rasterizeTextLayerCanvas(layer, this.width, this.height, undefined, draft ? 1 : undefined);
+    const r = rasterizeContentLayerCanvas(layer, this.width, this.height, undefined, draft ? 1 : undefined);
     let tex: WebGLTexture | null = null;
     if (r) {
       tex = gl.createTexture() as WebGLTexture;

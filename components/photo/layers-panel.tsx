@@ -7,6 +7,7 @@ import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalList
 import { CSS } from '@dnd-kit/utilities';
 
 import { useLocalization } from '@/i18n/useLocalization';
+import { SHAPE_ICONS } from './compose/shape-panel';
 import { duplicateLayer, layerDisplayName, moveLayer, patchLayer, removeLayer } from '@/lib/photo/layerOps';
 import { usePhotoStore } from '@/lib/photo/photoStore';
 import { BLEND_MODES, CONTENT_BLEND_MODES, isContentLayer, type AdjustmentLayer, type PhotoLayer } from '@/lib/photo/photoTypes';
@@ -14,7 +15,7 @@ import { useToolStore } from '@/lib/photo/toolStore';
 import { cn } from '@/lib/utils';
 import { AdjustSlider } from './controls';
 
-export type PanelId = 'text' | 'detail' | 'presets' | 'history' | 'masks' | 'geometry' | 'heal' | 'redEye' | 'basic' | 'curves' | 'levels' | 'hsl' | 'colorBalance' | 'blackWhite' | 'channelMixer' | 'photoFilter' | 'splitTone' | 'lut' | 'effects';
+export type PanelId = 'text' | 'shape' | 'detail' | 'presets' | 'history' | 'masks' | 'geometry' | 'heal' | 'redEye' | 'basic' | 'curves' | 'levels' | 'hsl' | 'colorBalance' | 'blackWhite' | 'channelMixer' | 'photoFilter' | 'splitTone' | 'lut' | 'effects';
 
 /** The panel a layer type opens when selected. */
 export function panelForLayer(type: AdjustmentLayer['type'] | undefined): PanelId | null {
@@ -83,6 +84,9 @@ function Row({ layer, selected, onSelect, onOpenPanel, mode }: { layer: PhotoLay
   const [editing, setEditing] = React.useState(false);
   const content = isContentLayer(layer);
   const name = layerDisplayName(layer, t);
+  const shape = content && layer.kind === 'shape' ? layer.params.shape : null;
+  const KindIcon = shape ? SHAPE_ICONS[shape] : content ? Type : SlidersHorizontal;
+  const kindLabel = shape ? t('photo.compose.kindShape') : content ? t('photo.compose.kindText') : t('photo.compose.kindAdjustment');
   // MM221: the other mode's layers stay listed (the stack order is always visible) but greyed.
   const foreign = content ? mode === 'develop' : mode === 'compose';
   const mutate = usePhotoStore.getState().mutate;
@@ -109,9 +113,9 @@ function Row({ layer, selected, onSelect, onOpenPanel, mode }: { layer: PhotoLay
         >
           {layer.enabled ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
         </button>
-        <span className="text-muted-foreground" title={content ? t('photo.compose.kindText') : t('photo.compose.kindAdjustment')}>
-          {content ? <Type className="size-3.5" aria-hidden="true" /> : <SlidersHorizontal className="size-3.5" aria-hidden="true" />}
-          <span className="sr-only">{content ? t('photo.compose.kindText') : t('photo.compose.kindAdjustment')}</span>
+        <span className="text-muted-foreground" title={kindLabel}>
+          <KindIcon className="size-3.5" aria-hidden="true" />
+          <span className="sr-only">{kindLabel}</span>
         </span>
         {editing ? (
           <input
@@ -137,7 +141,7 @@ function Row({ layer, selected, onSelect, onOpenPanel, mode }: { layer: PhotoLay
             aria-label={t('photo.layers.selectLayer', { name })}
             onClick={() => {
               onSelect();
-              const panel = content ? (mode === 'compose' ? 'text' : null) : mode === 'develop' ? panelForLayer(layer.type) : null;
+              const panel = content ? (mode === 'compose' ? layer.kind : null) : mode === 'develop' ? panelForLayer(layer.type) : null;
               if (panel) onOpenPanel(panel);
             }}
             onDoubleClick={() => setEditing(true)}
