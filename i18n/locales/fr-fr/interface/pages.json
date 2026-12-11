@@ -2261,7 +2261,9 @@
       "studioFormats": "Formats d'export Darkroom",
       "studioAnimatedCaptions": "Sous-titres animés Darkroom",
       "studioCaptionWordEdit": "Minutage des sous-titres mot à mot",
-      "studioCaptionLooksSaved": "Styles de sous-titres enregistrés"
+      "studioCaptionLooksSaved": "Styles de sous-titres enregistrés",
+      "restoreClipSeconds": "Clip de restauration vidéo par IA",
+      "restoreLongSeconds": "Restauration de vidéos longues"
     },
     "values": {
       "yes": "Inclus",
@@ -3690,7 +3692,9 @@
       "models_many": "{{count}} modèles à comparer",
       "models_other": "{{count}} modèles à comparer",
       "aiJob": "Une tâche IA par exécution",
-      "fallback": "Clips courts uniquement, une tâche IA par exécution"
+      "fallback": "Clips courts, tâches IA comptées selon la durée",
+      "long": "Vidéos entières jusqu'à {{duration}} avec les formules payantes",
+      "aiJobPer": "Une tâche IA par tranche de {{unit}} entamée"
     }
   }
 }
