@@ -7194,19 +7194,19 @@ const ptPtToolPages = {
     },
     'ai-image-upscaler': {
       name: 'Ampliador de imagens com IA',
-      h1: 'Ampliador de imagens com IA: aumente fotografias 2x ou 4x online',
+      h1: 'Ampliador de imagens com IA: aumente fotografias 2x, 4x ou 8x online',
       tagline: 'Amplie uma fotografia pequena ou pouco nítida com um modelo Real-ESRGAN que reconstrói os detalhes finos em vez de apenas esticar píxeis.',
-      metaTitle: 'Ampliador de imagens com IA: amplie fotos 2x ou 4x | Media Manipulator',
-      metaDescription: 'Amplie uma fotografia de baixa resolução 2x ou 4x com IA que recupera contornos e texturas. Corre na nossa própria GPU e devolve PNG. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.',
-      ogTitle: 'Ampliador de imagens com IA: aumente fotografias 2x ou 4x',
+      metaTitle: 'Ampliador de imagens com IA: 2x, 4x ou 8x | Media Manipulator',
+      metaDescription: 'Amplie uma fotografia de baixa resolução 2x ou 4x, ou uma imagem pequena 8x, com IA que recupera contornos e texturas. Corre na nossa própria GPU e devolve PNG. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.',
+      ogTitle: 'Ampliador de imagens com IA: aumente fotografias 2x, 4x ou 8x',
       ogDescription: 'Amplie fotografias pequenas ou pouco nítidas com um modelo de IA Real-ESRGAN que reconstrói o detalhe em vez de esticar píxeis.',
-      intro: 'Esta página abre o conversor de imagens com a Ampliação por IA fixada e a saída definida para PNG. O servidor executa o realesrgan-ncnn-vulkan, a versão Vulkan do Real-ESRGAN, numa GPU que é nossa: o modelo predefinido é o realesrgan-x4plus a 4x, com o realesrgan-x4plus-anime e o realesr-animevideov3 disponíveis para desenhos e fotogramas de animação, e 2x como escala alternativa. Em vez de interpolar entre os píxeis existentes, a rede prevê o aspeto que contornos, pele, tecido e folhagem têm no tamanho maior e desenha esse detalhe. O resultado é escrito como PNG sem perdas, para que não se acumulem novos artefactos de compressão sobre o detalhe sintetizado.',
+      intro: 'Esta página abre o conversor de imagens com a Ampliação por IA fixada e a saída definida para PNG. O servidor executa o realesrgan-ncnn-vulkan, a versão Vulkan do Real-ESRGAN, numa GPU que é nossa: o modelo predefinido é o realesrgan-x4plus a 4x, com o realesrgan-x4plus-anime e o realesr-animevideov3 disponíveis para desenhos e fotogramas de animação, 2x como tamanho mais pequeno e, onde o formulário o oferecer, 8x para imagens pequenas. Em vez de interpolar entre os píxeis existentes, a rede prevê o aspeto que contornos, pele, tecido e folhagem têm no tamanho maior e desenha esse detalhe. O resultado está limitado a cerca de 67 megapíxeis, e o formulário indica-lhe antes da conversão que tamanhos a sua imagem aceita. É escrito como PNG sem perdas, para que não se acumulem novos artefactos de compressão sobre o detalhe sintetizado.',
       whatItDoes: [
-        'Amplia uma imagem para 2x ou 4x da sua largura e altura com um modelo Real-ESRGAN a correr na nossa GPU.',
+        'Amplia uma imagem para 2x ou 4x da sua largura e altura com um modelo Real-ESRGAN a correr na nossa GPU, e para 8x as imagens até cerca de 1 megapíxel, onde o formulário o oferecer.',
         'Permite escolher no formulário entre um modelo para fotografias e dois modelos de estilo anime; 4x e o modelo para fotografias vêm pré-selecionados.',
         'Produz sempre PNG; a API força a extensão .png nesta operação.',
-        'Divide a imagem automaticamente em mosaicos na GPU, para que as entradas grandes não esgotem a memória de vídeo.',
-        'Gasta uma tarefa de IA da quota diária de IA, um contador próprio; a quota normal para conversões não é tocada.',
+        'Divide a imagem automaticamente em mosaicos na GPU, para que as entradas grandes não esgotem a memória de vídeo, e recusa um resultado acima de 67 108 864 píxeis antes de a GPU arrancar, indicando o maior tamanho que cabe.',
+        'Gasta uma tarefa de IA da quota diária de IA, um contador próprio, em qualquer tamanho; a quota normal para conversões não é tocada.',
       ],
       flowSteps: [
         {
@@ -7214,25 +7214,26 @@ const ptPtToolPages = {
           description: 'JPG, PNG ou WebP. Quanto mais pequena a entrada, mais o modelo tem de inventar.',
         },
         {
-          title: 'Escolha 4x ou 2x e um modelo',
-          description: 'realesrgan-x4plus para fotografias, os modelos anime para desenhos de linhas e fotogramas de desenhos animados.',
+          title: 'Escolha um tamanho e um modelo',
+          description: 'O 4x vem pré-selecionado, o 2x é mais pequeno e o 8x, onde for oferecido, é para imagens pequenas. realesrgan-x4plus para fotografias, os modelos anime para desenhos de linhas e fotogramas de desenhos animados.',
         },
         {
           title: 'O Real-ESRGAN corre na GPU',
-          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png',
+          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png, duas vezes seguidas para o 8x',
         },
         {
           title: 'Transfira o PNG',
-          description: 'converted.png a 2x ou 4x das dimensões originais em píxeis.',
+          description: 'converted.png a 2x, 4x ou 8x das dimensões originais em píxeis.',
         },
       ],
       advancedDetails: [
         'A chamada é UpscaleImage em ai_tools.go. Lança o realesrgan-ncnn-vulkan com -n para o modelo, -s para a escala, -t 0 para o tamanho automático dos mosaicos, -g para o índice da GPU e -f png; o ICD Vulkan é fixado por variáveis de ambiente para que o carregador encontre sempre o controlador NVIDIA.',
-        'Só são aceites as escalas 2 e 4 e apenas os três nomes de modelo realesrgan-x4plus, realesrgan-x4plus-anime e realesr-animevideov3; tudo o resto é rejeitado antes de a tarefa começar.',
-        'O 2x executa a mesma rede x4 a metade da escala. O formulário inclui uma nota a avisar que o 2x pode parecer ligeiramente recortado ou ampliado em algumas imagens, o que foi observado no servidor com uma fotografia de 640 x 360; a API não esconde isto deliberadamente executando 4x e reduzindo depois.',
+        'Só são aceites os tamanhos 2, 4 e 8 e apenas os três nomes de modelo realesrgan-x4plus, realesrgan-x4plus-anime e realesr-animevideov3; tudo o resto é rejeitado antes de a tarefa começar. O 8 só é aceite enquanto o 8x estiver ligado no servidor, e só então o formulário o mostra.',
+        'O realesrgan-x4plus e o realesrgan-x4plus-anime só têm pesos de 4x, e o realesrgan-ncnn-vulkan executa esses pesos em qualquer escala pedida, por isso o 2x deles pode parecer ligeiramente cortado ou ampliado em algumas imagens; isto foi observado no servidor com uma fotografia de 640 x 360. O realesr-animevideov3 tem pesos próprios para o 2x. O formulário mostra esta ressalva quando escolhe 2x, e a API não o troca discretamente por um 4x seguido de redução.',
+        'O 8x são duas passagens na GPU numa única tarefa. O realesr-animevideov3 pode fazê-lo como 4x e depois o seu próprio 2x. O realesrgan-x4plus e o realesrgan-x4plus-anime não têm uma passagem de 2x própria, por isso para eles o 8x é duas vezes 4x, o que dá uma imagem de 16x, depois reduzida a metade para 8x com um filtro Lanczos na CPU do servidor. O formulário indica o método do modelo escolhido antes da conversão.',
         'Como o percurso de IA contorna o ImageMagick e a cópia pelo exiftool, as definições de qualidade, redimensionamento, filtro e metadados do formulário não fazem nada aqui, e o PNG não traz EXIF do original.',
-        'O número de píxeis cresce com o quadrado da escala: 4x significa 16 vezes mais píxeis e 2x significa 4 vezes. O RGB não comprimido da saída é largura x altura x 3 bytes, o que limita o tamanho que o PNG pode ter.',
-        'Não existe nenhum limite no servidor para as dimensões de entrada específico desta operação, além do limite de tamanho por ficheiro do seu plano; as entradas muito grandes simplesmente demoram mais, mosaico a mosaico.',
+        'O número de píxeis cresce com o quadrado do tamanho: 2x significa 4 vezes mais píxeis, 4x 16 vezes e 8x 64 vezes. O RGB não comprimido da saída é largura x altura x 3 bytes, o que limita o tamanho que o PNG pode ter.',
+        'O resultado está limitado a 67 108 864 píxeis (cerca de 67 megapíxeis, 8 192 x 8 192), o mesmo limite do restauro de imagem com IA. Isso permite até cerca de 1 megapíxel (1 024 x 1 024) a 8x, 4 megapíxeis (2 048 x 2 048) a 4x e 16 megapíxeis (4 096 x 4 096) a 2x. O formulário lê o tamanho da sua imagem no navegador e desativa os tamanhos que não caberiam; o servidor volta a lê-lo antes de usar a GPU e recusa um pedido acima do limite indicando o maior tamanho que cabe, e a recusa não gasta nenhuma tarefa de IA.',
       ],
       whyItMatters: [
         'Fotografias digitais antigas, transferências de baixa resolução e imagens pequenas da web precisam muitas vezes de ser impressas ou mostradas muito maiores do que foram captadas.',
@@ -7246,7 +7247,7 @@ const ptPtToolPages = {
         },
         {
           title: 'Salvar transferências pequenas',
-          description: 'Amplie uma imagem de produto ou de referência de 400 px para algo utilizável.',
+          description: 'Amplie uma imagem de produto ou de referência de 400 px para algo utilizável; a 8x, onde for oferecido, fica com 3 200 px de largura.',
         },
         {
           title: 'Anime e ilustração',
@@ -7263,29 +7264,33 @@ const ptPtToolPages = {
           body: 'Entrada: uma miniatura JPEG de 92 KB e 640 x 360 de uma paisagem. Definições deixadas na predefinição: 4x, modelo para fotografias, saída PNG. O servidor executa realesrgan-ncnn-vulkan -n realesrgan-x4plus -s 4 -t 0 -f png e escreve converted.png com 2560 x 1440 píxeis, 16 vezes os 230 400 píxeis originais. A saída não comprimida é 2560 x 1440 x 3 = 11 MB de RGB, e o PNG fica abaixo disso consoante a quantidade de céu e de cor uniforme que contenha, por isso conte com vários megabytes a partir de uma entrada de 92 KB. A passagem da GPU pelos mosaicos escolhidos automaticamente é uma questão de segundos para uma saída deste tamanho; a codificação do PNG e a transferência de um ficheiro com vários megabytes ocupam uma parte notória do total.',
         },
         {
-          title: 'Uma fotografia de 1200 x 800 a 2x',
-          body: 'Entrada: um JPEG de 480 KB e 1200 x 800 de uma pessoa. Escolha 2x e mantenha o modelo para fotografias. A saída é um PNG de 2400 x 1600, 3,84 megapíxeis, quatro vezes os 0,96 originais. Sem compressão são 11,5 MB de RGB, e o PNG será uma fração disso. Como o 2x executa a rede x4 a metade da escala, inspecione os contornos à procura do ligeiro recorte ou ampliação de que o formulário avisa; se aparecer, execute 4x e reduza o resultado de 4800 x 3200 para 2400 x 1600 com o redimensionador de imagens, o que custa mais uma operação.',
+          title: 'Uma imagem de 320 x 240 a 8x',
+          body: 'Entrada: um PNG de 320 x 240, com 76 800 píxeis. Onde o formulário oferecer o 8x, escolha-o e mantenha o modelo de fotografia. O resultado a 8x tem 2 560 x 1 920, cerca de 4,9 megapíxeis, bem dentro do limite. O realesrgan-x4plus não tem uma passagem de 2x própria, por isso o servidor executa-o a 4x até 1 280 x 960, de novo a 4x até 5 120 x 3 840, e reduz a metade com um filtro Lanczos até 2 560 x 1 920; o formulário indica este método antes da conversão. As duas passagens correm numa única tarefa e gastam uma tarefa de IA. Conte com bastante mais tempo do que a 4x, porque a segunda passagem trabalha numa imagem 16 vezes maior do que a primeira. Uma fotografia de 1 600 x 1 200 daria cerca de 123 megapíxeis a 8x, por isso o formulário desativa o 8x para ela e oferece o 4x.',
         },
       ],
-      whenNotToUse: 'Não amplie uma imagem que já é grande e nítida: uma fotografia de 12 megapíxeis a 4x torna-se um PNG de 192 megapíxeis, lento de produzir, com centenas de megabytes sem compressão e sem nenhum ganho visível. Não conte com ela para rostos, texto, logótipos ou qualquer coisa em que o original exato tenha de ser preservado, porque o detalhe acrescentado é previsto, não recuperado, e o texto pequeno pode sair como letras plausíveis mas erradas. A desfocagem de movimento acentuada e a focagem falhada não se corrigem com resolução. Se só precisa de um tamanho específico em píxeis a partir de um original maior, o redimensionador simples é mais rápido e mais barato.',
+      whenNotToUse: 'Não amplie uma imagem que já é grande e nítida: não ganha nada visível, e o resultado está limitado a cerca de 67 megapíxeis, por isso uma fotografia de 12 megapíxeis pode ir no máximo a 2x (48 megapíxeis) e é recusada a 4x, que daria 192. Não confie nele para rostos, texto, logótipos ou qualquer coisa em que o original exato tenha de ser preservado, porque o detalhe acrescentado é previsto, não recuperado, e o texto pequeno pode sair com letras plausíveis mas erradas. Um arrastamento forte e uma focagem falhada não se corrigem com resolução. Se só precisa de um tamanho específico em píxeis a partir de um original maior, o redimensionamento simples é mais rápido e mais barato.',
       whyMediaManipulator: [
         'O binário, os modelos e as opções reais são nomeados aqui, para que saiba que se trata do Real-ESRGAN com mosaicos automáticos e não de um «melhorar» genérico.',
-        'A ressalva do 2x é declarada em vez de escondida, e a operação está fixada, por isso não há nenhum menu em que tenha de procurar.',
+        'A ressalva do 2x e a forma como o 8x é feito são declaradas em vez de escondidas, e a operação está fixada, por isso não há nenhum menu em que tenha de procurar.',
         'Corre em hardware que é nosso; a ferramenta padrão não precisa de conta. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.',
       ],
       privacyNote: 'A sua imagem é armazenada em uploads/<jobId>/ no nosso servidor e lida diretamente pelo binário realesrgan-ncnn-vulkan numa GPU da mesma máquina; o PNG que produz vai para outputs/<jobId>/converted.png. Não está envolvido nenhum fornecedor de IA externo e a sua imagem não é usada para treinar nada. Como em todos os carregamentos de imagens, um passo de análise automatizada no nosso servidor executa uma vez um modelo de visão local sobre o ficheiro e guarda o respetivo resumo com a tarefa. O resultado não tem EXIF do original, porque as operações de IA saltam a cópia dos metadados. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.',
       faq: [
         {
           question: 'O ampliador por IA é gratuito?',
-          answer: 'Sim, dentro da quota diária de IA. Cada ampliação gasta uma tarefa de IA: por predefinição, 3 por dia para visitantes e 10 com uma conta gratuita, com limites por ficheiro de 200 MB e 1 GB; 100 e 200 nos planos Premium e Pro. Essa quota é separada da quota normal, por isso as suas conversões não são afetadas. Os números atuais estão em /pricing.',
+          answer: 'Sim, dentro da quota diária de IA. Cada ampliação gasta uma tarefa de IA em qualquer tamanho, de uma quota separada da quota normal, por isso as suas conversões não são afetadas. Quantas tarefas de IA por dia e que tamanho de ficheiro o seu plano permite aparecem no formulário acima, e os números atuais de todos os planos estão em /pricing.',
         },
         {
           question: 'Em que difere do redimensionador de imagens?',
-          answer: 'O redimensionador executa o ImageMagick, que interpola os píxeis existentes e produz uma imagem maior mas menos nítida. Esta ferramenta executa uma rede Real-ESRGAN treinada que sintetiza contornos e textura no tamanho maior. É uma inferência, não dados recuperados.',
+          answer: 'O redimensionador executa o ImageMagick, que interpola os píxeis existentes e produz uma imagem maior mas menos nítida. Esta ferramenta executa uma rede Real-ESRGAN treinada que sintetiza contornos e textura no tamanho maior. É uma inferência, não dados recuperados. Executa um modelo por tarefa; para comparar vários modelos de ampliação lado a lado na mesma imagem, use o restauro de imagem com IA.',
         },
         {
-          question: 'Devo escolher 2x ou 4x?',
-          answer: 'O 4x é a predefinição e dá o resultado mais consistente. O 2x executa a mesma rede a metade da escala e pode parecer ligeiramente recortado em algumas imagens, por isso, se 4x for mais do que precisa, considere fazer 4x seguido de uma redução.',
+          question: 'Devo escolher 2x, 4x ou 8x?',
+          answer: 'O 4x é a predefinição e dá a saída mais consistente. Nos modelos de fotografia e anime, o 2x executa os pesos de 4x deles e pode parecer ligeiramente cortado em algumas imagens; por isso, se o 4x for mais do que precisa, considere o 4x seguido de uma redução. O 8x, onde o formulário o oferecer, é para imagens pequenas até cerca de 1 megapíxel: faz duas passagens e demora mais, e quanto maior o salto, maior a parte do detalhe que é inventada.',
+        },
+        {
+          question: 'Porque não consigo escolher 8x, ou 4x, para a minha imagem?',
+          answer: 'O resultado está limitado a 67 108 864 píxeis, cerca de 67 megapíxeis. O formulário lê o tamanho da sua imagem e desativa qualquer tamanho cujo resultado passasse esse limite, indicando o maior que cabe; o servidor volta a verificar antes de usar a GPU, e um pedido recusado não gasta nenhuma tarefa de IA. Se o 8x nem aparece na lista, ainda não foi ligado.',
         },
         {
           question: 'Que modelo é o certo para desenhos?',
@@ -7293,7 +7298,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Porque é a saída em PNG e tão grande?',
-          answer: 'O PNG é forçado para que o detalhe sintetizado não seja imediatamente danificado pela compressão JPEG. Um resultado a 4x tem 16 vezes mais píxeis, por isso o ficheiro é grande; comprima-o depois para JPG ou WebP para partilhar.',
+          answer: 'O PNG é forçado para que o detalhe sintetizado não seja imediatamente danificado pela compressão JPEG. Um resultado a 4x tem 16 vezes mais píxeis e um a 8x 64 vezes, por isso o ficheiro é grande; comprima-o depois para JPG ou WebP para partilhar.',
         },
         {
           question: 'Consegue corrigir uma fotografia desfocada ou fora de foco?',
@@ -7306,14 +7311,14 @@ const ptPtToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'A saída é PNG. Os limites de tamanho e a quota diária de IA dependem do seu plano e são mostrados no formulário, não fixados nesta página.',
+          'A saída é PNG, com no máximo cerca de 67 megapíxeis em qualquer tamanho. Os limites de tamanho de ficheiro e a quota diária de IA dependem do seu plano e são mostrados no formulário, não fixados nesta página.',
         ],
       },
       related: [
         {
           label: 'Restauro de imagem com IA',
           to: '/tools/ai-image-restoration',
-          description: 'Limpe a compressão e o ruído antes ou depois de ampliar.',
+          description: 'Compare modelos de ampliação lado a lado e limpe a compressão e o ruído.',
         },
         {
           label: 'Redimensionar imagem',
@@ -7338,7 +7343,7 @@ const ptPtToolPages = {
       ],
       embed: {
         title: 'Ampliar uma imagem com IA',
-        description: 'Carregue uma fotografia. A Ampliação por IA já está selecionada e fixada, com a saída definida para PNG. Escolha 2x ou 4x e um modelo (fotografia ou anime) e depois converta.',
+        description: 'Carregue uma fotografia. A Ampliação por IA já está selecionada e fixada, com a saída definida para PNG. Escolha um tamanho (2x, 4x, ou 8x para imagens pequenas onde for oferecido) e um modelo (fotografia ou anime) e depois converta.',
       },
     },
     'blur-faces-in-photo': {

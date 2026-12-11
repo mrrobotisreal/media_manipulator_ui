@@ -83,7 +83,8 @@ export const imageConversionSchema = z.object({
     ]).optional(),
     // MM218: the colour a JPG cutout is flattened onto; the API ignores it for PNG and WebP.
     backgroundFill: z.enum(['white', 'black']).optional(),
-    upscaleScale: z.union([z.literal(2), z.literal(4)]).optional(),
+    // MM195: 8 is accepted by the API only while AI_UPSCALE_8X_ENABLED is on; the form offers it then.
+    upscaleScale: z.union([z.literal(2), z.literal(4), z.literal(8)]).optional(),
     upscaleModel: z.enum(['realesrgan-x4plus', 'realesrgan-x4plus-anime', 'realesr-animevideov3']).optional(),
     textDetect: z.enum(['pii', 'all-text']).optional(),
     textRedaction: z.enum(['blackbox', 'blur', 'pixelate']).optional(),

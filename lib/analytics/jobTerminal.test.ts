@@ -10,6 +10,7 @@ vi.mock('./activationEvents', () => ({ activationEvents: { jobCompleted: h.activ
 
 import { markJobSpeakers, markJobStarted, resetJobTimingsForTests } from './jobTimings';
 import { reportJobTerminal, resetJobTerminalForTests, resultFormatOf } from './jobTerminal';
+import { noteJobScale } from './jobScale';
 import { noteJobStems, resetJobStemsForTests } from './jobStems';
 
 beforeEach(() => {
@@ -73,6 +74,17 @@ describe('reportJobTerminal', () => {
     expect(h.track.mock.calls[1][1]).toMatchObject({ job_id: 's2', stems: 2 });
     reportJobTerminal({ id: 'plain', status: 'completed' });
     expect(h.track.mock.calls[2][1]).not.toHaveProperty('stems');
+  });
+
+  it('MM195: an AI upscale carries its size on job_completed and job_failed', () => {
+    noteJobScale('u1', { ai: { operation: 'ai_upscale', upscaleScale: 8 } });
+    noteJobScale('u2', { ai: { operation: 'ai_upscale', upscaleScale: 2 } });
+    reportJobTerminal({ id: 'u1', status: 'completed', resultFileName: 'converted.png' });
+    reportJobTerminal({ id: 'u2', status: 'failed', currentStage: 'Upscale' });
+    expect(h.track.mock.calls[0][1]).toMatchObject({ job_id: 'u1', scale: 8, output_format: 'png' });
+    expect(h.track.mock.calls[1][1]).toMatchObject({ job_id: 'u2', scale: 2, reason: 'processing_failed' });
+    reportJobTerminal({ id: 'plain2', status: 'completed' });
+    expect(h.track.mock.calls[2][1]).not.toHaveProperty('scale');
   });
 
   it('a stage that is not a short identifier falls back to processing', () => {

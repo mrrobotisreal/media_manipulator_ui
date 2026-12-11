@@ -23,6 +23,18 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  // MM195: AI upscaler result limit (AI_UPSCALE_MAX_OUTPUT_PIXELS) at every size; 8x behind AI_UPSCALE_8X_ENABLED (off).
+  {
+    id: '2026-12-11-ai-upscaler-limit-and-8x',
+    date: '2026-12-11',
+    title: 'AI image upscaler: a limit on the size of the result, and 8x for small images',
+    body: 'The AI image upscaler now limits the result to 67,108,864 pixels, about 67 megapixels, the same limit as AI image restoration. This changes what large photos can do: a 12-megapixel photo at 4x would have been 192 megapixels and is now refused, while 2x (48 megapixels) still works. The form reads your image\'s size in the browser and greys out any size that would pass the limit, saying which size fits; the server checks again before the GPU runs, and a refused request spends no AI job. The upscaler can also make 8x for small images up to about 1 megapixel. It runs two passes in one job and spends one AI job, and the form shows how the model you picked makes it: realesr-animevideov3 runs 4x and then its own 2x, while the photo and anime models, which have no 2x of their own, run 4x twice and halve the result with a Lanczos filter. 8x appears in the form once it is switched on. Links to the page can carry the size, including 8.',
+    tags: ['new', 'improved'],
+    links: [
+      { label: 'AI image upscaler', href: '/tools/ai-image-upscaler' },
+      { label: 'AI image restoration', href: '/tools/ai-image-restoration' },
+    ],
+  },
   // MM210: Medi builds an edit in Darkroom (add_clip from the bin, Build it, undo the whole build).
   {
     id: '2026-12-10-medi-builds-an-edit',
