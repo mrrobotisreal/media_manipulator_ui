@@ -8,7 +8,9 @@ import { BLOG_POSTS } from '@/lib/blogPosts';
 import { PRIMARY_TOOL_PAGES as TOOL_PAGES } from '@/content/toolPages';
 import {
   PENDING_ALLOWLIST,
+  QUALITY_GATED_INDEXABLE_SLUGS,
   REVIEW_INDEXED_TOOL_SLUGS,
+  isIndexableToolSlug,
   isReviewIndexedToolSlug,
 } from '@/content/reviewAllowlist';
 import { LOCALE_INDEX_HOLD_PATHS } from '@/content/localeIndexHold';
@@ -87,7 +89,9 @@ const MM175_REVIEWED: ReadonlyArray<readonly [string, string]> = [
   ['/alternatives/clideo', '2026-12-10'],
   ['/alternatives/freeconvert', '2026-12-10'],
 ];
-const LISTED = [...BEFORE_MM174, ...MM174_ADDED, ...MM175_REVIEWED];
+/** MM195: the first quality-gated tool page (growth G1), approved by Mitch on 2026-12-11. */
+const MM195_APPROVED: ReadonlyArray<readonly [string, string]> = [['/tools/ai-image-upscaler', '2026-12-11']];
+const LISTED = [...BEFORE_MM174, ...MM174_ADDED, ...MM175_REVIEWED, ...MM195_APPROVED];
 
 const nonEnglishReviewed = reviewedLocales.filter((l) => l.code !== 'en-US');
 const prefixOf = (url: string) => new URL(url).pathname.split('/')[1];
@@ -100,12 +104,12 @@ const dayOf = (d: unknown) => (d as Date).toISOString().slice(0, 10);
 afterEach(() => vi.unstubAllEnvs());
 
 describe('MM174: one <loc> per indexable address (flag off, the default)', () => {
-  it('English: the 43 earlier addresses plus /blog, /changelog and the 5 reviewed comparison pages, each listed once', () => {
+  it('English: the 43 earlier addresses plus /blog, /changelog, the 5 reviewed comparison pages and the approved upscaler, each listed once', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
     const english = englishUrls();
     const expected = LISTED.map(([p]) => abs(p));
     expect([...english].sort()).toEqual([...expected].sort());
-    expect(english).toHaveLength(50);
+    expect(english).toHaveLength(51);
     expect(new Set(urls()).size).toBe(urls().length);
   });
 
@@ -191,7 +195,7 @@ describe('MM174: one <loc> per indexable address (flag off, the default)', () =>
     }
   });
 
-  it('dates unchanged: the 43 earlier addresses keep their lastModified; /blog is its newest post; /changelog its newest entry; a comparison page its review day', () => {
+  it('dates unchanged: the 43 earlier addresses keep their lastModified; /blog is its newest post; /changelog its newest entry; a comparison page and the upscaler their review day', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
     const byUrl = new Map(sitemap().map((e) => [e.url, dayOf(e.lastModified)]));
     for (const [p, d] of LISTED) expect(byUrl.get(abs(p)), p).toBe(d);
@@ -202,13 +206,22 @@ describe('MM174: one <loc> per indexable address (flag off, the default)', () =>
     }
   });
 
-  it('only the allowlist is indexable; PENDING_ALLOWLIST stays noindex and unlisted', () => {
+  it('only the allowlist and the quality-gated pages are indexable; PENDING_ALLOWLIST stays noindex and unlisted', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
     for (const s of REVIEW_INDEXED_TOOL_SLUGS) expect(isReviewIndexedToolSlug(s)).toBe(true);
     for (const s of PENDING_ALLOWLIST) {
-      expect(isReviewIndexedToolSlug(s)).toBe(false);
+      expect(isIndexableToolSlug(s)).toBe(false);
       expect(urls().some((u) => u.endsWith(`/tools/${s}`)), s).toBe(false);
     }
+    // MM195: listed in English and in every reviewed locale whose override covers the body (all four).
+    for (const s of QUALITY_GATED_INDEXABLE_SLUGS) {
+      expect(isIndexableToolSlug(s)).toBe(true);
+      for (const code of fullyCoveredLocaleCodes(s)) {
+        const prefix = locales.find((l) => l.code === code)!.prefix;
+        expect(urls(), `${code} ${s}`).toContain(code === 'en-US' ? abs(`/tools/${s}`) : abs(`/${prefix}/tools/${s}`));
+      }
+    }
+    expect(fullyCoveredLocaleCodes('ai-image-upscaler')).toEqual(['en-US', 'uk-UA', 'ru-RU', 'de-DE']);
     expect(isReviewIndexedToolSlug('compress-audio')).toBe(false);
   });
 

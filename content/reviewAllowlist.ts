@@ -18,9 +18,13 @@ import { isToolAliasSlug } from '@/content/toolAliases';
 import { PHOTO_ADJUSTMENT_SLUGS } from '@/content/photo/slugs';
 import { stripLocalePrefix } from '@/i18n/locales';
 
-/** One-line revert. 'strict' reproduces the behaviour before G1 exactly. */
+/**
+ * One-line revert. 'strict' reproduces the behaviour before G1 exactly.
+ * 'quality-gated' since 2026-12-11, when Mitch read and approved the first page for search
+ * (ai-image-upscaler, in QUALITY_GATED_INDEXABLE_SLUGS below).
+ */
 export type IndexMode = 'strict' | 'quality-gated';
-export const INDEX_MODE: IndexMode = 'strict' as IndexMode;
+export const INDEX_MODE: IndexMode = 'quality-gated' as IndexMode;
 
 /**
  * FROZEN. The 19 tool pages that may show ads. Ad eligibility reads this list
@@ -53,16 +57,16 @@ export const REVIEW_INDEXED_TOOL_SLUGS = [
 ] as const;
 
 /**
- * PENDING_ALLOWLIST (MM28 -> MM34). These seven pages exist, are fully written
- * in all six locales, and are deliberately NOT in REVIEW_INDEXED_TOOL_SLUGS, so
- * they stay noindex,nofollow and out of the sitemap and /tools grid. MM34 flips
- * them into the allowlist after the AdSense content pass. Do not add them here
- * before then. Honoured at runtime only under NEXT_PUBLIC_SEO_FULL_INDEX
- * (MM34): with the flag on, isReviewIndexedToolSlug accepts these too (and
- * every other tool page).
+ * PENDING_ALLOWLIST (MM28 -> MM34). These pages exist, are fully written in all
+ * six locales, and are deliberately NOT in REVIEW_INDEXED_TOOL_SLUGS, so they
+ * stay noindex,nofollow and out of the sitemap and /tools grid until Mitch has
+ * read them. A page he approves moves to QUALITY_GATED_INDEXABLE_SLUGS (growth
+ * G1), never to the frozen ad list. Honoured at runtime only under
+ * NEXT_PUBLIC_SEO_FULL_INDEX (MM34): with the flag on, isReviewIndexedToolSlug
+ * accepts these too (and every other tool page). ai-image-upscaler left this
+ * list on 2026-12-11 (MM195).
  */
 export const PENDING_ALLOWLIST = [
-  'ai-image-upscaler',
   'blur-faces-in-photo',
   'redact-text-in-image',
   'remove-object-from-photo',
@@ -75,10 +79,13 @@ export type ReviewIndexedToolSlug = (typeof REVIEW_INDEXED_TOOL_SLUGS)[number];
 
 /**
  * Pages the owner has read and approved for search that are NOT ad-eligible.
- * Read only when INDEX_MODE is 'quality-gated'. Empty when G1 ships. A slug
+ * Read only when INDEX_MODE is 'quality-gated'. Empty when G1 shipped. A slug
  * moves here from PENDING_ALLOWLIST (never listed twice); see spec §2.2.
  */
-export const QUALITY_GATED_INDEXABLE_SLUGS = [] as const satisfies readonly string[];
+export const QUALITY_GATED_INDEXABLE_SLUGS = [
+  // MM195: Mitch read the page and approved it for search on 2026-12-11.
+  'ai-image-upscaler',
+] as const satisfies readonly string[];
 
 /**
  * Flag off (default): true only for the 19 allowlisted slugs. Flag on: true for

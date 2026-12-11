@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import en from '@/i18n/locales/en-us/interface/forms.json';
 import { TOOL_PAGES, type EmbedPreset } from '@/content/toolPages';
-import { PENDING_ALLOWLIST, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { PENDING_ALLOWLIST, QUALITY_GATED_INDEXABLE_SLUGS, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
 import { getAllRouteSeo } from '@/lib/seo';
 import sitemap from '@/app/sitemap';
@@ -142,14 +142,20 @@ describe('MM28 JSON-LD', () => {
   });
 });
 
+// MM195 (2026-12-11): Mitch approved the upscaler for search; it left the pending list for the
+// quality-gated one (indexed, never ad-eligible). The other six still wait for his read.
+const APPROVED = ['ai-image-upscaler'];
+
 describe('MM28 indexing', () => {
-  it('seven slugs are not in the review allowlist', () => {
-    for (const s of PENDING_ALLOWLIST) expect((REVIEW_INDEXED_TOOL_SLUGS as readonly string[]).includes(s)).toBe(false);
-    expect([...PENDING_ALLOWLIST].sort()).toEqual(Object.keys(SLUG_TO_OP).sort());
+  it('none of the seven is in the ad allowlist; six are pending, the upscaler is quality-gated', () => {
+    for (const [s] of rows) expect((REVIEW_INDEXED_TOOL_SLUGS as readonly string[]).includes(s)).toBe(false);
+    expect([...PENDING_ALLOWLIST].sort()).toEqual(Object.keys(SLUG_TO_OP).filter((s) => !APPROVED.includes(s)).sort());
+    expect([...QUALITY_GATED_INDEXABLE_SLUGS]).toEqual(APPROVED);
   });
-  it('sitemap excludes the seven', () => {
-    const urls = sitemap().map((e) => e.url).join('\n');
-    for (const [slug] of rows) expect(urls).not.toContain(`/tools/${slug}`);
+  it('sitemap excludes the six pending pages and lists the upscaler', () => {
+    const urls = sitemap().map((e) => e.url);
+    for (const slug of PENDING_ALLOWLIST) expect(urls.join('\n')).not.toContain(`/tools/${slug}`);
+    expect(urls).toContain('https://www.media-manipulator.com/tools/ai-image-upscaler');
   });
 });
 
