@@ -1558,7 +1558,7 @@ const deToolPages = {
         {
           label: 'KI-Videorestaurierung',
           to: '/tools/ai-video-restoration',
-          description: 'Die Restaurierung arbeitet mit Ausschnitten von 15 Sekunden oder weniger; trimmen Sie zuerst.',
+          description: 'Die Restaurierung arbeitet mit kurzen Ausschnitten; trimmen Sie zuerst.',
         },
         {
           label: 'Darkroom',
@@ -2174,14 +2174,15 @@ const deToolPages = {
       metaDescription: "Kostenlose KI-Videorestaurierung. Ein kurzer Clip läuft durch Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT und VRT auf unserer GPU; Sie laden jedes Ergebnis.",
       ogTitle: "Alte Videos online mit KI restaurieren",
       ogDescription: 'Wählen Sie einen Ausschnitt aus Ihrem Video, wählen Sie Restaurierungsmodelle und laden Sie ein Paket mit jeder verbesserten Version plus dem Original zum A/B-Vergleich herunter.',
-      intro: 'Videorestaurierungsmodelle widersprechen einander. Ein GAN-Upscaler wie Real-ESRGAN liefert knackige Einzelbilder, die in Bewegung flimmern können; ein Video-Transformer wie VRT hält die Sequenz stabil, kann aber Details weichzeichnen. Der einzige ehrliche Weg zur Auswahl ist, dasselbe Material durch alle laufen zu lassen und hinzusehen. Diese Seite tut genau das mit einem Ausschnitt von bis zu 15 Sekunden: Sie extrahiert die Bilder, lässt Ihre Auswahl aus sechs Modellen auf unserer eigenen GPU laufen, fügt jedes Ergebnis mit der Bildrate der Quelle und dem Originalton wieder zu einem MP4 zusammen und verpackt alles, einschließlich des unveränderten Ausschnitts, in ein Archiv zum direkten Vergleich. Jede Zahl unten stammt aus der Pipeline, wie sie heute läuft.',
+      intro: 'Videorestaurierungsmodelle widersprechen einander. Ein GAN-Upscaler wie Real-ESRGAN liefert knackige Einzelbilder, die in Bewegung flimmern können; ein Video-Transformer wie VRT hält die Sequenz stabil, kann aber Details weichzeichnen. Der einzige ehrliche Weg zur Auswahl ist, dasselbe Material durch alle laufen zu lassen und hinzusehen. Diese Seite tut genau das mit einem kurzen Ausschnitt: Sie extrahiert die Bilder, lässt Ihre Auswahl aus sechs Modellen auf unserer eigenen GPU laufen, fügt jedes Ergebnis mit der Bildrate der Quelle und dem Originalton wieder zu einem MP4 zusammen und verpackt alles, einschließlich des unveränderten Ausschnitts, in ein Archiv zum direkten Vergleich. Wenn Sie wissen, welches Modell zu Ihrem Material passt, lässt der Modus „Langes Video“ in kostenpflichtigen Tarifen genau dieses eine Modell über Minuten desselben Videos laufen. Die Clip-Länge für Ihren Tarif steht in der Zeile mit den Grenzen oben auf dieser Seite.',
       whatItDoes: [
-        'Trimmt den gewählten Ausschnitt (0,5 bis 15 Sekunden, höchstens 450 Bilder bei Ihrer Bildrate) bildgenau mit seinem Ton.',
+        'Trimmt den gewählten Ausschnitt, von einer halben Sekunde bis zur Clip-Länge Ihres Tarifs (die Bildgrenze wird gegen Ihre tatsächliche Bildrate geprüft), bildgenau mit seinem Ton.',
         'Führt eine beliebige Kombination aus Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT und VRT aus; die ersten drei verbessern Bild für Bild, die letzten drei restaurieren die Sequenz als Ganzes.',
         'Wählt 4x für Quellen bis 540p und 2x darüber, da jedes Modell sein natives 4x-Netz ausführt und das 2x-Ergebnis beim Zusammenfügen eine Lanczos-Verkleinerung ist.',
         'Fügt jedes Ergebnis mit libx264 bei CRF 16 mit dem exakten Bildratenbruch der Quelle zusammen und hängt den Ton wieder an.',
         'Verpackt original/clip.mp4, einen Ordner pro Modell, optional verbesserte PNG-Bilder für die bildweisen Modelle, manifest.json und README.txt in ein tar.gz.',
         'Macht weiter, wenn ein Modell fehlschlägt: Sein Ordner erhält FAILED.txt, das Manifest hält den Grund fest, und jedes andere Ergebnis wird trotzdem geliefert.',
+        'Lässt im Modus „Langes Video“ (kostenpflichtige Tarife) ein Modell, Real-ESRGAN oder BasicVSR++, in Teilen über Minuten eines Videos laufen und fügt die Teile und den Ton danach wieder zu einem MP4 zusammen.',
       ],
       flowSteps: [
         {
@@ -2189,12 +2190,12 @@ const deToolPages = {
           description: 'Bis zu 1920 x 1080; lange Quellen sind in Ordnung, weil nur der Ausschnitt verarbeitet wird.',
         },
         {
-          title: 'Ausschnitt wählen',
-          description: 'Ziehen Sie die Griffe, um bis zu 15 Sekunden zu wählen; 10 Sekunden oder weniger werden empfohlen, und die Auswahl warnt darüber.',
+          title: '„Modelle vergleichen“ oder „Langes Video“ wählen, dann einen Abschnitt auswählen',
+          description: '„Modelle vergleichen“ lässt mehrere Modelle über einen kurzen Clip laufen; „Langes Video“ (kostenpflichtige Tarife) lässt ein Modell über einen viel längeren Abschnitt laufen. Die Griffe stoppen an der Grenze Ihres Tarifs, und ein kürzerer Ausschnitt vergleicht genauso gut.',
         },
         {
-          title: 'Modelle wählen und entscheiden, ob Bilder enthalten sein sollen',
-          description: 'Beliebige der sechs; die Auswahl zeigt eine Zeitschätzung pro Modell aus den vom Server veröffentlichten Sekunden-pro-Bild-Werten.',
+          title: 'Modelle wählen und die Kosten prüfen',
+          description: 'Beliebige der sechs (eines bei „Langes Video“); die Auswahl zeigt eine Zeitschätzung aus den vom Server veröffentlichten Sekunden-pro-Bild-Werten, und die Zeile unter dem Start-Button sagt, wie viele KI-Aufträge der Lauf verbraucht und wie viele Ihnen heute bleiben.',
         },
         {
           title: 'Die Phasen verfolgen',
@@ -2206,13 +2207,14 @@ const deToolPages = {
         },
       ],
       advancedDetails: [
-        'Der Referenzclip wird mit ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac geschnitten, dann werden die Bilder mit -vsync 0 in nummerierte PNGs extrahiert; überschreitet die Anzahl 450, werden die überzähligen Bilder verworfen.',
+        'Der Referenzclip wird mit ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac geschnitten, dann werden die Bilder mit -vsync 0 in nummerierte PNGs extrahiert; überschreitet die Anzahl die Bildgrenze, werden die überzähligen Bilder verworfen.',
         'Real-ESRGAN läuft als realesrgan-ncnn-vulkan mit dem Modell realesrgan-x4plus, Skalierung 4 und Kacheln von 256 px. SwinIR verwendet die Gewichte 003_realSR_BSRGAN SwinIR-L x4 GAN und HAT verwendet Real_HAT_GAN_SRx4, beide mit gekachelter Inferenz (Kacheln von 320 px, 32 px Überlappung), damit 1080p-Bilder in den Speicher passen.',
         'BasicVSR++ führt den REDS4-c64n7-Generator über mmagic in Fenstern von 16 Bildern aus; RVRT (001_RVRT_videosr_bi_REDS_30frames) und VRT (001_VRT_videosr_bi_REDS_6frames) laufen über ihre KAIR-Testskripte mit zeitlichen Kacheln von 30 und 12 Bildern und räumlichen Kacheln von 128 x 128.',
         'Das Zusammenfügen ist einheitlich: ffmpeg -framerate FPS_FRACTION -i frames/%06d.png [-i clip.mp4 -map 0:v -map 1:a -c:a aac] [-vf scale=iw/2:ih/2:flags=lanczos] -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -movflags +faststart -shortest. Der Bildratenbruch, zum Beispiel 30000/1001, wird wörtlich von ffprobe übernommen, damit der Ton synchron bleibt.',
         'Die Modelle laufen in fester Reihenfolge, Real-ESRGAN, BasicVSR++, SwinIR, RVRT, HAT, VRT, unter einer GPU-Scheduler-Zuteilung mit VRAM-Budgets von jeweils 3, 11, 9, 12, 10 und 14 GB, ein Restaurierungsauftrag gleichzeitig serverweit und ein Timeout von 75 Minuten pro Modell.',
         'Die veröffentlichten Schätzungen pro Bild, die die Auswahl mit Ihrer Bildanzahl multipliziert, sind 0,8 s (Real-ESRGAN), 1,0 s (BasicVSR++), 3,0 s (RVRT), 3,5 s (SwinIR), 5,0 s (HAT) und 7,0 s (VRT); sie sind serverseitige Standardwerte, die sich ändern können, keine Messungen Ihres Clips.',
         'Explizites 4x wird für Quellen über 1080p abgelehnt, weil die Ausgabe 4K überschreiten würde; der Auto-Modus wählt 2x für 541p bis 1080p und 4x bei 540p oder darunter. Enthaltene Bilder sind auch auf dem 2x-Pfad die nativen 4x-PNGs, eine 1080p-Quelle ergibt also Bilder mit 7680 x 4320.',
+        'Ein Lauf, der länger als ein Teil ist, wird mit einem Keyframe an jeder Teilgrenze geschnitten, mit dem Segment-Muxer verlustfrei geteilt (-c copy) und Teil für Teil verarbeitet: Die Bilder jedes Teils werden extrahiert, unter einer eigenen GPU-Lease und einem eigenen Timeout durch das Modell geschickt, kodiert und vor dem nächsten Teil gelöscht; danach werden die Teile mit dem Concat-Demuxer verbunden und der Ton des Clips hinzugefügt. Verbesserte PNG-Bilder werden nur bei einem Lauf aus einem Teil behalten. Läufe im Modus „Langes Video“ haben eine eigene Warteschlange und halten den Start eines Vergleichs daher nie auf.',
       ],
       whyItMatters: [
         'Kein einzelnes Restaurierungsmodell gewinnt bei jedem Material, und Standbildvergleiche verbergen das Flimmern, das erst die Wiedergabe zeigt.',
@@ -2229,8 +2231,8 @@ const deToolPages = {
           description: 'Testen Sie 4x an Material in 360p und 480p und beurteilen Sie die Ausgabe der 4K-Klasse auf Ihrem eigenen Monitor.',
         },
         {
-          title: 'Modellauswahl vor einem langen Rendering',
-          description: 'Wählen Sie das Modell für einen stundenlangen Auftrag anhand eines repräsentativen 10-Sekunden-Tests.',
+          title: 'Modellauswahl vor einem langen Lauf',
+          description: 'Wählen Sie das Modell anhand eines kurzen Vergleichs und restaurieren Sie dann im Modus „Langes Video“ Minuten desselben Videos damit.',
         },
         {
           title: 'Komprimierte Downloads',
@@ -2248,14 +2250,14 @@ const deToolPages = {
         },
         {
           title: 'Ein 10 Sekunden langer 1080p-Clip mit Skalierung auto und Real-ESRGAN und BasicVSR++',
-          body: 'Eingabe: ein MP4 mit 1920 x 1080, 30 fps und 90 MB, die größte Quellauflösung, die das Tool akzeptiert. Einstellungen: ein Ausschnitt von 10 Sekunden, Real-ESRGAN und BasicVSR++, Bilder ausgeschlossen, Skalierung auto. Die Extraktion ergibt 300 Bilder, innerhalb der Grenze von 450 (bei 60 fps würde dieselbe Grenze den Ausschnitt auf 7,5 Sekunden beschränken). Über 540p wählt auto 2x, jedes Modell führt also trotzdem sein natives 4x-Netz aus und erzeugt Bilder mit 7680 x 4320, und das Zusammenfügen wendet scale=iw/2:ih/2:flags=lanczos an, um MP4s mit 3840 x 2160 bei CRF 16 zu liefern. Die veröffentlichten Schätzungen ergeben etwa 4 Minuten für Real-ESRGAN (0,8 s x 300) und 5 Minuten für BasicVSR++ (1,0 s x 300), der Auftrag ist also deutlich vor dem Timeout von 75 Minuten pro Modell fertig, und das Archiv enthält zwei 4K-MP4s, den Originalclip, manifest.json und README.txt.',
+          body: 'Eingabe: ein MP4 mit 1920 x 1080, 30 fps und 90 MB, die größte Quellauflösung, die das Tool akzeptiert. Einstellungen: ein Ausschnitt von 10 Sekunden, Real-ESRGAN und BasicVSR++, Bilder ausgeschlossen, Skalierung auto. Die Extraktion ergibt 300 Bilder, innerhalb der Bildgrenze (eine Quelle mit 60 fps bekäme die Hälfte der Sekunden). Über 540p wählt auto 2x, jedes Modell führt also trotzdem sein natives 4x-Netz aus und erzeugt Bilder mit 7680 x 4320, und das Zusammenfügen wendet scale=iw/2:ih/2:flags=lanczos an, um MP4s mit 3840 x 2160 bei CRF 16 zu liefern. Die veröffentlichten Schätzungen ergeben etwa 4 Minuten für Real-ESRGAN (0,8 s x 300) und 5 Minuten für BasicVSR++ (1,0 s x 300), der Auftrag ist also deutlich vor dem Timeout von 75 Minuten pro Modell fertig, und das Archiv enthält zwei 4K-MP4s, den Originalclip, manifest.json und README.txt.',
         },
       ],
-      whenNotToUse: 'Verwenden Sie diese Seite nicht, um einen ganzen Film zu restaurieren; sie ist ein Vergleichswerkzeug, begrenzt auf 15 Sekunden und 450 Bilder, und schon dafür kann das Archiv Gigabyte groß sein. Erwarten Sie nicht, dass sie erfindet, was nie aufgenommen wurde: Starke Bewegungsunschärfe, extreme Kompressionsblöcke und sehr dunkles Material werden besser, aber nicht makellos. Quellen über 1920 x 1080 werden abgelehnt, weil die Restaurierung auf niedrig aufgelöstes Material zielt und 2x von 1080p bereits 4K ist. Wenn Ihr Clip nur eine kleinere Datei, einen Formatwechsel oder einen Schnitt braucht, erledigen das Kompressor, Konverter und Trimmer in Sekunden ohne GPU.',
+      whenNotToUse: 'Verwenden Sie diese Seite nicht, um einen ganzen Film zu restaurieren; Vergleiche sind kurze Clips und „Langes Video“ umfasst Minuten, nicht Stunden, und schon ein kurzes Archiv kann Gigabyte groß sein. Erwarten Sie nicht, dass sie erfindet, was nie aufgenommen wurde: Starke Bewegungsunschärfe, extreme Kompressionsblöcke und sehr dunkles Material werden besser, aber nicht makellos. Quellen über 1920 x 1080 werden abgelehnt, weil die Restaurierung auf niedrig aufgelöstes Material zielt und 2x von 1080p bereits 4K ist. Wenn Ihr Clip nur eine kleinere Datei, einen Formatwechsel oder einen Schnitt braucht, erledigen das Kompressor, Konverter und Trimmer in Sekunden ohne GPU.',
       whyMediaManipulator: [
         'Sechs Modelle auf Forschungsniveau hinter einem Upload, mit Gewichten, Kachelgrößen und Stitch-Befehl auf dieser Seite benannt, statt hinter einem Markennamen versteckt.',
         'Alles läuft auf unserer eigenen GPU; Ihr Material geht nie an einen externen KI-Anbieter, und nichts wird zum Trainieren verwendet.',
-        'Eine Restaurierung verbraucht einen KI-Auftrag Ihres täglichen KI-Kontingents, standardmäßig 3 pro Tag ohne Konto und 10 mit einem kostenlosen Konto, und ist auf 2 Starts pro Stunde und Sitzung begrenzt; ein fehlgeschlagener Auftrag wird zurückerstattet. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
+        'Eine Restaurierung verbraucht KI-Aufträge Ihres täglichen KI-Kontingents nach Länge: einen je angefangenen Abschnitt des Clips (die Abschnittslänge steht in der Zeile mit den Grenzen, und die Kosten werden vor dem Start angezeigt). Starts sind auf 2 pro Stunde und Sitzung begrenzt, und ein fehlgeschlagener Auftrag gibt jeden KI-Auftrag zurück. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       ],
       privacyNote: 'Ihr Upload geht vom Browser in unseren Speicher-Bucket und wird auf unseren eigenen GPU-Server heruntergeladen, wo FFmpeg den Ausschnitt schneidet und die sechs Modelle als lokale Prozesse laufen; kein externer KI-Anbieter ist beteiligt, und nichts wird zum Trainieren verwendet. Nur der gewählte Ausschnitt wird in Bilder dekodiert; der Rest der Quelle wird nie verarbeitet. Das Quellobjekt, die Arbeitsbilder, die für den Vergleichs-Viewer aufbewahrten MP4s pro Modell und das Ergebnisarchiv sind alle im Aufbewahrungsregister eingetragen und werden gelöscht, wenn die Frist endet, und der Archivlink läuft nach 6 Stunden ab. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre. Restaurierungsaufträge führen nicht die automatisierte Inhaltsanalyse aus, die Standardkonvertierungen erhalten.',
       faq: [
@@ -2264,8 +2266,8 @@ const deToolPages = {
           answer: 'Das hängt vom Material ab, und genau deshalb gibt es dieses Tool. GAN-Upscaler wie Real-ESRGAN und HAT erzeugen knackige Bilder, die in Bewegung flimmern können; Sequenzmodelle wie BasicVSR++, RVRT und VRT nutzen Nachbarbilder für Stabilität und können weicher wirken. Lassen Sie Ihren eigenen Ausschnitt durch sie laufen und beurteilen Sie ihn in Bewegung.',
         },
         {
-          question: 'Warum ist der Clip auf 15 Sekunden und 450 Bilder begrenzt?',
-          answer: 'Restaurierung ist pro Bild teuer: Die veröffentlichte Schätzung allein für VRT beträgt 7 Sekunden pro Bild bei 4x. Die Bildgrenze wird gegen Ihre tatsächliche Bildrate geprüft, eine 60-fps-Quelle ist also auf 7,5 Sekunden begrenzt. Ein kurzer Ausschnitt reicht, um die Qualität vor einer längeren Restaurierung anderswo zu beurteilen.',
+          question: 'Warum ist der Vergleichsclip kurz, und kann ich ein ganzes Video restaurieren?',
+          answer: 'Restaurierung ist pro Bild teuer: Die veröffentlichte Schätzung allein für VRT beträgt 7 Sekunden pro Bild bei 4x, und ein Vergleich lässt bis zu sechs Modelle nacheinander laufen. Die Bildgrenze wird gegen Ihre tatsächliche Bildrate geprüft, eine Quelle mit 60 fps bekommt also die Hälfte der Sekunden einer mit 30 fps. Um Minuten eines Videos zu restaurieren, nutzen Sie in einem kostenpflichtigen Tarif den Modus „Langes Video“: ein Modell, Real-ESRGAN oder BasicVSR++, über den ganzen Abschnitt. Die Preisseite nennt die Längen für jeden Tarif.',
         },
         {
           question: 'Wie funktioniert die Wahl zwischen 2x und 4x?',
@@ -2288,14 +2290,14 @@ const deToolPages = {
           answer: 'Bilder mal die Schätzung pro Modell, summiert über die gewählten Modelle, da sie nacheinander laufen: 0,8, 1,0, 3,0, 3,5, 5,0 und 7,0 Sekunden pro Bild für Real-ESRGAN, BasicVSR++, RVRT, SwinIR, HAT und VRT. Ein Clip mit 300 Bildern durch alle sechs dauert grob 100 Minuten; durch Real-ESRGAN allein etwa 4.',
         },
         {
-          question: 'Wie viele Restaurierungen kann ich ausführen, und kostet es einen KI-Auftrag?',
-          answer: 'Das Starten einer Restaurierung verbraucht einen KI-Auftrag: standardmäßig 3 pro Tag ohne Konto, 10 mit einem kostenlosen Konto, 100 bei Premium und 200 bei Pro, plus ein Limit von 2 Starts pro Stunde und Sitzung. Ein Auftrag, der komplett fehlschlägt, wird zurückerstattet. Die aktuellen Zahlen stehen auf der Preisseite.',
+          question: 'Wie viele KI-Aufträge kostet eine Restaurierung?',
+          answer: 'Einen KI-Auftrag je angefangenen Abschnitt des Clips, unabhängig von der Zahl der Modelle; die Abschnittslänge steht in der Zeile mit den Grenzen, und die genauen Kosten werden vor dem Start unter dem Start-Button angezeigt. Ein Lauf, der mehr KI-Aufträge braucht, als Ihnen heute bleiben, startet nicht, und es wird nichts gezählt. Ein Auftrag, der komplett fehlschlägt, gibt jeden KI-Auftrag zurück. Außerdem sind Starts auf 2 pro Stunde und Sitzung begrenzt. Die Preisseite nennt die täglichen KI-Aufträge jedes Tarifs.',
         },
       ],
       supportedFormats: {
         maxFileNotes: [
-          'Ausschnitte sind auf 15 Sekunden oder 450 Bilder begrenzt (je nachdem, was bei der Bildrate Ihres Videos kleiner ist); 10 Sekunden oder weniger werden empfohlen.',
-          'Die Quellauflösung ist auf 1920×1080 begrenzt: Die Restaurierung zielt auf niedrig aufgelöstes Material, und die 4x-Ausgabe von 1080p ist bereits 4K+.',
+          'Clips sind durch die Länge Ihres Tarifs und die passende Bildgrenze bei der tatsächlichen Bildrate Ihres Videos begrenzt; die Zeile mit den Grenzen oben auf der Seite zeigt Ihre.',
+          'Die Quellauflösung ist bei Vergleichen auf 1920×1080 und bei „Langes Video“ auf 1280×720 begrenzt: Die Restaurierung zielt auf niedrig aufgelöstes Material, und die 4x-Ausgabe von 1080p ist bereits 4K+.',
         ],
         processingNotes: [
           'Die Modelle laufen vom schnellsten zum langsamsten (Real-ESRGAN zuerst, VRT zuletzt), damit früh Teilergebnisse vorliegen.',

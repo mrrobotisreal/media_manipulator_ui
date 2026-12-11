@@ -2261,7 +2261,9 @@
       "studioFormats": "Darkroom-Exportformate",
       "studioAnimatedCaptions": "Animierte Untertitel in Darkroom",
       "studioCaptionWordEdit": "Wortgenaues Untertitel-Timing",
-      "studioCaptionLooksSaved": "Gespeicherte Untertitelstile"
+      "studioCaptionLooksSaved": "Gespeicherte Untertitelstile",
+      "restoreClipSeconds": "Clip für KI-Videorestaurierung",
+      "restoreLongSeconds": "Restaurierung langer Videos"
     },
     "values": {
       "yes": "Enthalten",
@@ -3688,7 +3690,9 @@
       "models_one": "{{count}} Modell zum Vergleichen",
       "models_other": "{{count}} Modelle zum Vergleichen",
       "aiJob": "Ein KI-Auftrag pro Durchlauf",
-      "fallback": "Nur kurze Clips, ein KI-Auftrag pro Durchlauf"
+      "fallback": "Kurze Clips, KI-Aufträge nach Länge",
+      "long": "Ganze Videos bis zu {{duration}} in kostenpflichtigen Tarifen",
+      "aiJobPer": "Ein KI-Auftrag je angefangene {{unit}}"
     }
   }
 }
