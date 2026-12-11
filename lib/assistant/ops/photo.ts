@@ -21,10 +21,13 @@
  * MM221: `add_text` and `update_content` edit text layers (design APERTURE_CONTENT_LAYERS.md
  * §12.4). The model never writes glyph outlines (`shaped`): the editor shapes the text in the
  * browser before the doc is saved. There is no `add_image` (Medi cannot upload).
+ *
+ * MM222: `add_shape` adds a rectangle, an ellipse or a line (with arrow heads) at a position
+ * preset; `update_content` also moves, recolours and restyles shapes. Polygons are drawn by hand.
  */
 import { z } from 'zod/v4';
 
-import { BLEND_MODES, CONTENT_BLEND_MODES, LAYER_PARAMS, LAYER_TYPES, PHOTO_TEXT_FAMILIES, TEXT_MAX_CHARS, TEXT_MAX_LINES, maskComponentSchema, type LayerType } from '@/lib/photo/photoTypes';
+import { BLEND_MODES, CONTENT_BLEND_MODES, LAYER_PARAMS, LAYER_TYPES, PHOTO_TEXT_FAMILIES, SHAPE_ARROWS, SHAPE_DASHES, SHAPE_MAX_STROKE, TEXT_MAX_CHARS, TEXT_MAX_LINES, maskComponentSchema, type LayerType } from '@/lib/photo/photoTypes';
 import { TEXT_POSITIONS, type TextPosition } from '@/lib/photo/contentOps';
 import { BUILTIN_PRESETS } from '@/lib/photo/presets';
 
@@ -136,6 +139,11 @@ const addText = z
     name: layerName.optional(),
   })
   .describe('Add a text layer (Compose mode). size is a fraction of the photo height (default 0.06); position defaults to center; the editor lays the text out.');
+// MM222: shape layers. Sizes are fractions of the photo (w of its width, h of its height); the stroke width is a fraction of its height.
+const shapeKind = named('shape_kind', z.enum(['rect', 'ellipse', 'line']));
+const shapeArrow = named('shape_arrow', z.enum(SHAPE_ARROWS));
+const shapeStrokeWidth = named('shape_stroke_width', z.number().min(0.001).max(SHAPE_MAX_STROKE));
+const shapeSide = named('shape_side', z.number().min(0.01).max(1));
 const updateContent = z
   .strictObject({
     op: z.literal('update_content'), reason: reasonField,
@@ -150,13 +158,41 @@ const updateContent = z
     outline: z.boolean().optional(),
     shadow: z.boolean().optional(),
     background: z.boolean().optional(),
+    stroke: hexColor.optional(),
+    strokeWidth: shapeStrokeWidth.optional(),
+    arrow: shapeArrow.optional(),
     opacity: unit.optional(),
     blend: contentBlend.optional(),
     enabled: z.boolean().optional(),
     name: layerName.optional(),
   })
   .refine((o) => Object.keys(o).some((k) => k !== 'op' && k !== 'reason' && k !== 'layerId'), { message: 'update_content needs at least one field' })
-  .describe('Change a text layer from the digest (text, font, size, colour, position preset, rotation, outline/shadow/background on or off).');
+  .describe(
+    'Change a text or shape layer from the digest. Text: text, font, size, colour (fill), outline/shadow/background on or off. Shape: fill colour, stroke colour and width, arrow (lines). Both: position preset, rotation, opacity, blend, visibility, name.',
+  );
+
+const addShape = z
+  .strictObject({
+    op: z.literal('add_shape'), reason: reasonField,
+    shape: shapeKind,
+    position: textPosition.optional(),
+    w: shapeSide.optional(),
+    h: shapeSide.optional(),
+    fill: hexColor.optional(),
+    fillOpacity: unit.optional(),
+    stroke: hexColor.optional(),
+    strokeWidth: shapeStrokeWidth.optional(),
+    dash: named('shape_dash', z.enum(SHAPE_DASHES)).optional(),
+    radius: z.number().min(0).max(0.5).optional(),
+    arrow: shapeArrow.optional(),
+    rotate: z.number().min(-180).max(180).optional(),
+    opacity: unit.optional(),
+    blend: contentBlend.optional(),
+    name: layerName.optional(),
+  })
+  .describe(
+    'Add a shape layer (Compose mode): rect (radius 0..0.5 rounds its corners), ellipse, or line (from the box\'s top-left to bottom-right corner; arrow none|end|both, default end). w and h are fractions of the photo (default 0.3 × 0.2; a line 0.3 × 0.15); position defaults to center. fill is the inside colour (rect/ellipse; omit for an outline only), stroke the outline/line colour (default white).',
+  );
 const moveLayer = z.strictObject({ op: z.literal('move_layer'), reason: reasonField, layerId, toIndex: z.number().int().min(0).max(63) }).describe('Move a layer; 0 is the bottom.');
 
 const greyRange = z.union([z.enum(GREY_EXCEPT_NAMES as [GreyExceptName, ...GreyExceptName[]]), z.strictObject({ hue: z.number().min(0).max(360), width: z.number().min(10).max(120).optional() })]);
@@ -210,6 +246,7 @@ export const photoOpSchema = z.discriminatedUnion('op', [
   setGeometry as unknown as z.ZodObject,
   addText,
   updateContent as unknown as z.ZodObject,
+  addShape,
 ] as unknown as [z.ZodObject, z.ZodObject, ...z.ZodObject[]]);
 
 /** The `ops` array of one `apply_edits` call. */
@@ -227,7 +264,29 @@ export type PhotoOp =
   | { op: 'auto_tone'; reason?: string }
   | { op: 'set_geometry'; reason?: string; rotate?: number; straighten?: number; flipH?: boolean; flipV?: boolean; crop?: { aspect: CropAspect } | { rect: { x: number; y: number; width: number; height: number } } | null }
   | ({ op: 'add_text'; reason?: string; text: string; name?: string } & PhotoTextFields)
-  | ({ op: 'update_content'; reason?: string; layerId: string; text?: string; rotate?: number; opacity?: number; blend?: (typeof CONTENT_BLEND_MODES)[number]; enabled?: boolean; name?: string } & PhotoTextFields);
+  | ({ op: 'update_content'; reason?: string; layerId: string; text?: string; rotate?: number; opacity?: number; blend?: (typeof CONTENT_BLEND_MODES)[number]; enabled?: boolean; name?: string; stroke?: string; strokeWidth?: number; arrow?: (typeof SHAPE_ARROWS)[number] } & PhotoTextFields)
+  | PhotoAddShapeOp;
+
+/** MM222: `add_shape`. */
+export interface PhotoAddShapeOp {
+  op: 'add_shape';
+  reason?: string;
+  shape: 'rect' | 'ellipse' | 'line';
+  position?: TextPosition;
+  w?: number;
+  h?: number;
+  fill?: string;
+  fillOpacity?: number;
+  stroke?: string;
+  strokeWidth?: number;
+  dash?: (typeof SHAPE_DASHES)[number];
+  radius?: number;
+  arrow?: (typeof SHAPE_ARROWS)[number];
+  rotate?: number;
+  opacity?: number;
+  blend?: (typeof CONTENT_BLEND_MODES)[number];
+  name?: string;
+}
 
 /** MM221: the text fields `add_text` and `update_content` share. */
 export interface PhotoTextFields {
@@ -241,7 +300,7 @@ export interface PhotoTextFields {
   background?: boolean;
 }
 
-export const PHOTO_OP_NAMES = ['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry', 'add_text', 'update_content'] as const;
+export const PHOTO_OP_NAMES = ['add_layer', 'update_layer', 'remove_layer', 'move_layer', 'grey_except', 'set_mask', 'apply_preset', 'auto_tone', 'set_geometry', 'add_text', 'update_content', 'add_shape'] as const;
 
 /** The strict params schema of one layer type (apply-time check of an update's patch). */
 export const photoParamsSchema = (type: LayerType): z.ZodType => PARAMS[type];

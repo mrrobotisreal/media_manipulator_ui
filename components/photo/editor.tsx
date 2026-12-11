@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Move, Redo2, Type, Undo2 } from 'lucide-react';
+import { Move, Redo2, Shapes, Type, Undo2 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { toast } from 'sonner';
 
@@ -37,12 +37,13 @@ import {
 } from '@/lib/photo/projectsApi';
 import { keepMine, loadTheirs, saveDoc } from '@/lib/photo/saveFlow';
 import { contentLayers, isContentLayer, newPhotoDoc, type TextParams } from '@/lib/photo/photoTypes';
-import { addTextLayer, reshapeStale, staleTextLayers } from '@/lib/photo/contentOps';
+import { addShapeLayer, addTextLayer, defaultShapeParams, reshapeStale, staleTextLayers } from '@/lib/photo/contentOps';
 import { geometryOutputSize } from '@/lib/photo/colorMath';
 import { textEditedProps } from '@/lib/photo/analytics';
 import { ensureFaces, loadTextEngines, shapeLayerParams } from '@/lib/photo/text/browserText';
-import { ComposeProvider, type ComposeContextValue } from './compose/compose-context';
+import { ComposeProvider, type ComposeContextValue, type DrawnShape } from './compose/compose-context';
 import { ComposeOverlay } from './compose/compose-overlay';
+import { ShapePanel } from './compose/shape-panel';
 import { TextPanel } from './compose/text-panel';
 import { usePhotoStore } from '@/lib/photo/photoStore';
 import { getBaseURL } from '@/lib/utils';
@@ -62,7 +63,7 @@ import { type PhotoPanelId } from '@/lib/photo/panelIds';
 import { appendPreset, parsePresetLayers, presetById } from '@/lib/photo/presets';
 import { setLocalBase } from '@/lib/photo/localProject';
 import { clearMaskAssets, registerSubjectMask } from '@/lib/photo/maskAssets';
-import { useToolStore } from '@/lib/photo/toolStore';
+import { isShapeTool, useToolStore, type ComposeTool } from '@/lib/photo/toolStore';
 import { BRUSH_SIZE_MAX, BRUSH_SIZE_MIN } from '@/lib/photo/brushEngine';
 import { setHealStrokes } from './heal-session';
 import { sourceThumb } from './source-thumb';
@@ -90,7 +91,7 @@ import { HistogramPlot } from './histogram-plot';
 import { useSignedIn } from './use-signed-in';
 import { MEDI_BRAND, MEDI_MARK_SRC } from '@/lib/assistant/brand';
 import { getAssistantCapabilities } from '@/lib/assistant/api';
-import { createPhotoAdapter } from '@/lib/assistant/adapters/photo';
+import { createPhotoAdapter, type PhotoContentAdded } from '@/lib/assistant/adapters/photo';
 import { captureJpeg } from '@/lib/assistant/frame';
 import { withAssistantShard } from '@/lib/i18n/ensureShard';
 import { photoAssistantTrack } from '@/lib/photo/analytics';
@@ -115,7 +116,7 @@ interface MediEditorRefs {
   localized: (href: string) => string;
   /** MM221 */
   textEnv?: () => { outputAspect: number; contentLimit: number | null };
-  onTextOps?: () => void;
+  onTextOps?: (added: PhotoContentAdded[]) => void;
 }
 
 /** The mounted editor's live state (one editor per page, like `usePhotoStore`); set by an effect. */
@@ -150,7 +151,7 @@ function createEditorPhotoAdapter(get: () => MediEditorRefs) {
       if (slug) window.open(get().localized(`/tools/${slug}`), '_blank', 'noopener');
     },
     textEnv: () => get().textEnv?.() ?? { outputAspect: 1, contentLimit: null },
-    onTextOps: () => get().onTextOps?.(),
+    onTextOps: (added) => get().onTextOps?.(added),
   });
 }
 
@@ -332,7 +333,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
         void loadTextEngines()
           .catch(() => undefined)
           .finally(() => setFontsLoading(false));
-      } else setPanel((p) => (p === 'text' ? 'basic' : p));
+      } else setPanel((p) => (p === 'text' || p === 'shape' ? 'basic' : p));
     },
     [pa],
   );
@@ -423,6 +424,30 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
     [tierName, tiers, pa, t, outAspect, refreshText],
   );
 
+  // MM222: a shape drawn on the canvas (or placed by a click) lands selected, with the Move tool back on.
+  const addShape = React.useCallback(
+    (drawn: DrawnShape): boolean => {
+      const st = usePhotoStore.getState();
+      if (!st.doc) return false;
+      const used = contentLayers(st.doc.layers).length;
+      const gate = resolveContentGate(tierName, used, tiers);
+      if (!gate.allowed) {
+        setContentGated(true);
+        pa.track(EVENTS.PHOTO_CONTENT_GATED, { kind: 'shape', limit: gate.limit ?? used, tier: tierName });
+        return false;
+      }
+      setContentGated(false);
+      const params = { ...defaultShapeParams(drawn.shape), ...(drawn.points ? { points: drawn.points } : {}), ...(drawn.shape === 'line' ? { arrow: useToolStore.getState().lineArrow } : {}) };
+      const r = addShapeLayer(st.doc, { params, box: { ...drawn.box, rotate: 0 } });
+      st.mutate('Add shape', () => r.doc, r.id);
+      pa.track(EVENTS.PHOTO_CONTENT_LAYER_ADDED, { kind: 'shape', shape: drawn.shape });
+      useToolStore.getState().setComposeTool('move');
+      setPanel('shape');
+      return true;
+    },
+    [tierName, tiers, pa],
+  );
+
   const composeValue = React.useMemo<ComposeContextValue>(
     () => ({
       outW: outSize.width,
@@ -431,12 +456,13 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       fontsLoading,
       refresh: refreshText,
       addText,
+      addShape,
       contentLimit: contentGate.limit,
       gated: contentGated,
       upgrade: contentGated ? <PhotoUpgradeCta cta={contentCta} placement="aperture_text" ctaId={`aperture_text_${contentCta}`} tier={tierName} track={pa} /> : null,
       onTextEdited,
     }),
-    [outSize.width, outSize.height, fontsLoading, refreshText, addText, contentGate.limit, contentGated, contentCta, tierName, pa, onTextEdited],
+    [outSize.width, outSize.height, fontsLoading, refreshText, addText, addShape, contentGate.limit, contentGated, contentCta, tierName, pa, onTextEdited],
   );
 
   // ---- opening ------------------------------------------------------------
@@ -829,7 +855,8 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       if (out.error?.code === 'photo_content_limit') {
         setContentGated(true);
         const limit = typeof out.error.body?.limit === 'number' ? out.error.body.limit : contentLayers(s.doc.layers).length;
-        pa.track(EVENTS.PHOTO_CONTENT_GATED, { kind: 'text', limit, tier: tierName });
+        // The kind of the topmost content layer (the most recent add, as a rule).
+        pa.track(EVENTS.PHOTO_CONTENT_GATED, { kind: contentLayers(s.doc.layers).at(-1)?.kind ?? 'text', limit, tier: tierName });
       }
     }
     return false;
@@ -977,8 +1004,8 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const [seenSel, setSeenSel] = React.useState<string | null>(null);
   if (selection !== seenSel) {
     setSeenSel(selection);
-    if (selKind === 'text') {
-      if (mode === 'compose') setPanel('text');
+    if (selKind === 'text' || selKind === 'shape') {
+      if (mode === 'compose') setPanel(selKind);
     } else {
       const p = selType ? panelForLayer(selType) : null;
       if (p && mode === 'develop') setPanel(p);
@@ -1074,13 +1101,14 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
       t: (key, vars) => String(t(key, vars as Record<string, unknown>)),
       localized,
       textEnv: () => ({ outputAspect: outAspect, contentLimit: contentGate.limit }),
-      onTextOps: () => {
+      onTextOps: (added) => {
         // Medi's text lands unshaped: show it in Compose and shape it (report the switch as a mode change).
         setMode('compose');
         refreshText();
+        for (const a of added) pa.track(EVENTS.PHOTO_CONTENT_LAYER_ADDED, a);
       },
     };
-  }, [session, histogram, assistantCaps, t, localized, outAspect, contentGate.limit, setMode, refreshText]);
+  }, [session, histogram, assistantCaps, t, localized, outAspect, contentGate.limit, setMode, refreshText, pa]);
 
   // ---- Medi "Show me" (MM114): select the layer, open its panel, flash the control ------------
   React.useEffect(() => {
@@ -1182,9 +1210,11 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
         return <LayersPanel onOpenPanel={openPanel} mode={mode} />;
       case 'text':
         return <TextPanel />;
+      case 'shape':
+        return <ShapePanel />;
     }
   })();
-  const tabs: (PanelId | 'layers')[] = mode === 'compose' ? ['text', 'layers'] : [...PANELS, 'layers'];
+  const tabs: (PanelId | 'layers')[] = mode === 'compose' ? ['text', 'shape', 'layers'] : [...PANELS, 'layers'];
 
   return (
     <PhotoSessionProvider value={session}>
@@ -1224,6 +1254,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
           <div role="toolbar" aria-label={t('photo.compose.toolsLabel')} className="flex shrink-0 gap-0.5" data-testid="compose-tools">
             <ComposeToolButton tool="move" label={t('photo.compose.tool.move')} icon={<Move className="size-4" aria-hidden="true" />} />
             <ComposeToolButton tool="text" label={t('photo.compose.tool.text')} icon={<Type className="size-4" aria-hidden="true" />} />
+            <ShapeToolButton label={t('photo.compose.tool.shape')} onPick={() => setPanel('shape')} />
           </div>
         ) : null}
         {reduced ? (
@@ -1403,7 +1434,32 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   );
 }
 
-/** One of Compose mode's two canvas tools (Move, Text). */
+/** MM222: the toolbar's shape button: picks the last-used shape tool (Rectangle at first) and opens the Shape panel, where the four tools are. */
+function ShapeToolButton({ label, onPick }: { label: string; onPick: () => void }) {
+  const tool = useToolStore((s) => s.composeTool);
+  // The last shape tool used (state adjusted during render, not a ref read in render).
+  const [last, setLast] = React.useState<ComposeTool>('rect');
+  if (isShapeTool(tool) && tool !== last) setLast(tool);
+  const active = isShapeTool(tool);
+  return (
+    <Button
+      size="icon"
+      variant={active ? 'secondary' : 'ghost'}
+      aria-pressed={active}
+      aria-label={label}
+      title={label}
+      data-testid="compose-tool-shape"
+      onClick={() => {
+        useToolStore.getState().setComposeTool(active ? 'move' : last);
+        onPick();
+      }}
+    >
+      <Shapes className="size-4" aria-hidden="true" />
+    </Button>
+  );
+}
+
+/** One of Compose mode's canvas tools (Move, Text). */
 function ComposeToolButton({ tool, label, icon }: { tool: 'move' | 'text'; label: string; icon: React.ReactNode }) {
   const active = useToolStore((s) => s.composeTool) === tool;
   return (

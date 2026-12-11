@@ -178,7 +178,13 @@
         "cropAspect": "Ho ritagliato in formato {{aspect}}",
         "cropReset": "Ho rimosso il ritaglio",
         "addText": "Ho aggiunto uno strato di testo",
-        "updateText": "Ho modificato {{layer}}"
+        "updateText": "Ho modificato {{layer}}",
+        "addShape": {
+          "rect": "Ho aggiunto un rettangolo",
+          "ellipse": "Ho aggiunto un'ellisse",
+          "line": "Ho aggiunto una linea"
+        },
+        "updateShape": "Ho modificato {{layer}}"
       },
       "colors": {
         "red": "il rosso",
@@ -206,6 +212,7 @@
           "transform": "{{clip}} spostata e ridimensionata",
           "keyframes_one": "{{clip}} animata con {{count}} fotogramma chiave",
           "keyframes_other": "{{clip}} animata con {{count}} fotogrammi chiave",
+          "keyframes_many": "{{clip}} animata con {{count}} fotogrammi chiave",
           "title": {
             "lowerThird": "Sottopancia aggiunto a {{at}} s",
             "title": "Cartello del titolo aggiunto a {{at}} s",
@@ -224,7 +231,6 @@
           "captionWords_other": "{{count}} parole dei sottotitoli enfatizzate",
           "captionWords_many": "{{count}} parole dei sottotitoli enfatizzate",
           "canvas": "Formato dell’immagine cambiato in {{aspect}}",
-          "keyframes_many": "{{clip}} animata con {{count}} fotogrammi chiave",
           "rippleRange": "Tagliati {{seconds}} s da {{from}} s a {{to}} s e chiuso lo spazio",
           "addClip": "{{name}} aggiunto a {{track}} a {{at}} s",
           "addClipEnd": "{{name}} aggiunto alla fine di {{track}}"

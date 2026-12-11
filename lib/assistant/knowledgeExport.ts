@@ -63,7 +63,7 @@ import { EASING_PRESETS, TRACK_PROPERTY_PATTERN, layerSchema as vectorLayerSchem
 import { VECTOR_EXPORT_FORMATS } from '@/lib/vector/exportsApi';
 import { TOOL_IDS, TOOL_SHORTCUTS } from '@/lib/vector/tools/types';
 import { TEMPLATE_KINDS } from '@/lib/vector/templates';
-import { BLEND_MODES, CONTENT_BLEND_MODES, LAYER_PARAMS, PHOTO_TEXT_FAMILIES, TEXT_MAX_CHARS, TEXT_MAX_LINES, geometrySchema, maskComponentSchema, maskSchema, textParamsSchema, type LayerType } from '@/lib/photo/photoTypes';
+import { BLEND_MODES, CONTENT_BLEND_MODES, LAYER_PARAMS, PHOTO_TEXT_FAMILIES, SHAPE_ARROWS, SHAPE_DASHES, SHAPE_MAX_POINTS, SHAPE_MAX_STROKE, TEXT_MAX_CHARS, TEXT_MAX_LINES, geometrySchema, maskComponentSchema, maskSchema, textParamsSchema, type LayerType } from '@/lib/photo/photoTypes';
 import { TEXT_POSITIONS } from '@/lib/photo/contentOps';
 import { PHOTO_SCRIPT_PRIORITY } from '@/lib/photo/text/fontManifest.generated';
 import { BUILTIN_PRESETS } from '@/lib/photo/presets';
@@ -1076,7 +1076,7 @@ function photoDocs(): Array<[string, string]> {
       `Fonts (exact names; bold only where the font has a bold file): ${PHOTO_TEXT_FAMILIES.map((f) => `${f.family}${f.bold ? '' : ' (no bold)'}`).join(', ')}. Characters a font lacks are drawn from the fallback for their script (${PHOTO_SCRIPT_PRIORITY.map((x) => `${x.script} ${x.family}`).join(', ')}). No italic.`,
       `A text layer also has opacity 0–1, blend ${CONTENT_BLEND_MODES.join(', ')}, enabled, an optional name, an optional mask (the same masks as adjustment layers, fading the text) and lock (locked text cannot be picked on the photo).`,
       'Stack order matters: an adjustment layer above a text layer grades the text too; one below it does not touch the text. In the Layers panel, text layers show a T icon; the other mode\'s layers are dimmed but stay in the list.',
-      'Plans: the number of text layers per photo depends on the plan (the Text panel shows how many are used of how many are allowed); at the limit the editor offers the upgrade. Never quote a number: the plan page has it.',
+      'Plans: the number of text and shape layers per photo (counted together) depends on the plan (the Text and Shapes panels show how many are used of how many are allowed); at the limit the editor offers the upgrade. Never quote a number: the plan page has it.',
       `Batch: ${composeLabel('batchNote')}`,
       '### Medi ops for text',
       `- \`add_text\`: text (required), family, bold, size (0.005–0.5 of the height, default 0.06), fill (#RRGGBB), position (${TEXT_POSITIONS.join(', ')}; default center; corner and side positions sit 4 % in from the edges and align the text to that edge), outline, shadow, background (true adds the default style), name.`,
@@ -1087,8 +1087,27 @@ function photoDocs(): Array<[string, string]> {
       `- A logo, an icon, a diagram, any result that must stay vector (SVG), or text on a path: ${MOTION_BRAND}; ${PHOTO_BRAND} exports pixels.`,
       `- A layout of many pictures (a collage, a poster with many elements), or editing a Photoshop file's text and saving it back as a PSD: nothing on the site does this; say so plainly.`,
       `- One to a few lines of text on a developed photo, a caption, a date, a watermark, a title for a thumbnail, as a still picture: ${PHOTO_BRAND} Compose mode.`,
-      `The phone app cannot edit projects with text layers yet; it asks the user to open them on the web.`,
+      `The phone app cannot edit projects with text or shape layers yet; it asks the user to open them on the web.`,
     ], ['text', 'add text', 'text on photo', 'caption', 'title', 'watermark', 'date stamp', 'quote', 'meme', 'thumbnail text', 'font', 'fonts', 'outline', 'stroke', 'drop shadow', 'text background', 'compose', 'compose mode', 'move text', 'rotate text', 'arabic', 'hebrew', 'chinese', 'korean', 'hindi', 'animated text', 'logo', 'svg', 'collage', 'psd text']),
+  );
+
+  // MM222: shape layers (design APERTURE_CONTENT_LAYERS.md §7).
+  const shapeKind = (k: string) => composeLabel(`shapeKind.${k}`);
+  docs.push(
+    editorDoc('photo', 'compose-shapes', `${PHOTO_BRAND} Compose mode: shapes (rectangles, ellipses, lines and arrows, polygons)`, `Compose mode also draws shape layers on the photo: a box behind a caption, a highlight ellipse, an arrow pointing at something, a frame. They sit in the same layer stack as text and adjustments.`, [
+      `Tools (the ${composeLabel('tool.shape').split(':')[0]} button in the Compose toolbar opens the ${str(photo, 'panels.shape')} panel with all four): ${shapeKind('rect')} and ${shapeKind('ellipse')}: drag from corner to corner (Shift keeps a square or a circle). ${shapeKind('line')}: drag from start to end (Shift snaps to 15°). ${shapeKind('polygon')}: click each point; click the first point, double-click or press Enter to close; Escape cancels. A click without a drag places a default-sized shape. The ${composeLabel('tool.move')} tool then moves, resizes and rotates the shape's box like a text box.`,
+      `Units: the box is in fractions of the photo like text; the outline width is a fraction of the photo height (0..${SHAPE_MAX_STROKE}); a rectangle's corner rounding is a fraction of its shorter side (0..0.5, 0.5 = a pill or a circle's ends).`,
+      `### Shape settings`,
+      `- ${shapeKind('rect')}: ${composeLabel('radius')}; fill; outline. ${shapeKind('ellipse')}: fill; outline. ${shapeKind('polygon')}: up to ${SHAPE_MAX_POINTS} points; fill; outline.`,
+      `- ${shapeKind('line')}: color, width, ${composeLabel('arrow').toLowerCase()} (${SHAPE_ARROWS.map((a) => composeLabel(`arrowOption.${a}`)).join(', ')}); the arrow heads grow with the line width. No fill.`,
+      `- Fill: none, a colour with opacity, or a two-colour gradient (${composeLabel('fillTypeOption.gradient')}): each end has its own colour and opacity, and two round handles on the photo set its direction.`,
+      `- Outline (or the line itself): colour, opacity, width, ${composeLabel('dash').toLowerCase()} ${SHAPE_DASHES.map((d) => composeLabel(`dashOption.${d}`)).join(', ')}; corners and ends are round.`,
+      `- Like text: opacity, blend ${CONTENT_BLEND_MODES.join(', ')}, a mask, lock, a name. No shadow, no pattern fills, no curves drawn by hand (a pen tool is ${MOTION_BRAND}'s), no combining shapes.`,
+      '### Medi ops for shapes',
+      `- \`add_shape\`: shape (rect, ellipse or line), position (${TEXT_POSITIONS.join(', ')}; default center), w and h (fractions of the photo, default 0.3 × 0.2; a line 0.3 × 0.15), fill (#RRGGBB; rect and ellipse; omitted keeps a light translucent default) and fillOpacity, stroke (#RRGGBB, default white) and strokeWidth (0.001..${SHAPE_MAX_STROKE} of the height), dash (${SHAPE_DASHES.join(', ')}), radius (rect, 0..0.5), arrow (line: none, end, both; default end), rotate, opacity, blend, name. A line runs from the box's top-left to its bottom-right corner; rotate it or set w/h to aim it.`,
+      '- `update_content` on a shape layer: fill, stroke, strokeWidth, arrow (lines only), position, rotate, opacity, blend, enabled, name. Text fields (text, family, size, …) are refused on a shape. Polygons are drawn by the user; Medi cannot add one.',
+      `Recipes: a dark translucent box behind a caption: add_shape rect radius 0.2, fill #000000, fillOpacity 0.5, then add_text on top (later ops land above). A circle around a face: add_shape ellipse, fillOpacity 0, stroke #ffcc00, strokeWidth 0.006. An arrow pointing down-right at something: add_shape line, arrow end, positioned so its end sits near the target.`,
+    ], ['shape', 'shapes', 'rectangle', 'box', 'rounded rectangle', 'pill', 'ellipse', 'circle', 'highlight', 'line', 'arrow', 'pointer', 'polygon', 'star', 'frame', 'border', 'outline', 'dashed', 'dotted', 'gradient', 'box behind text', 'callout', 'annotate']),
   );
 
   const presetName = (id: string) => str(photo, `presets.name.${id}`) || id;

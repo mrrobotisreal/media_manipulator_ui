@@ -14,9 +14,10 @@ import { Button } from '@/components/ui/button';
 import { useLocalization } from '@/i18n/useLocalization';
 import { patchTextBox, patchTextParams, setTextLock } from '@/lib/photo/contentOps';
 import { usePhotoStore } from '@/lib/photo/photoStore';
-import { PHOTO_TEXT_FAMILIES, TEXT_MAX_CHARS, contentLayers, isContentLayer, type TextLayer, type TextParams } from '@/lib/photo/photoTypes';
+import { PHOTO_TEXT_FAMILIES, TEXT_MAX_CHARS, contentLayers, isTextLayer, type TextLayer, type TextParams } from '@/lib/photo/photoTypes';
 import { shapedIsCurrent } from '@/lib/photo/text/shape';
 import { AdjustSlider, PanelSection, ToggleChip } from '../controls';
+import { Choice, ColorRow, ContentLimitLines, Toggle } from './compose-controls';
 import { useCompose } from './compose-context';
 
 const pct = (v: number) => Math.round(v * 1000) / 10;
@@ -28,7 +29,7 @@ export function TextPanel() {
   const selection = usePhotoStore((s) => s.selection);
   const layer = usePhotoStore((s) => {
     const l = s.doc?.layers.find((x) => x.id === s.selection);
-    return l && isContentLayer(l) ? l : null;
+    return isTextLayer(l) ? l : null;
   });
   const count = usePhotoStore((s) => (s.doc ? contentLayers(s.doc.layers).length : 0));
   const mutate = usePhotoStore.getState().mutate;
@@ -37,7 +38,7 @@ export function TextPanel() {
     if (!layer) return;
     mutate(label, (d) => patchTextParams(d, layer.id, patch, aspect, compose.shape));
     const next = usePhotoStore.getState().doc?.layers.find((l) => l.id === layer.id);
-    if (next && isContentLayer(next)) compose.onTextEdited(next.id, next.params);
+    if (isTextLayer(next)) compose.onTextEdited(next.id, next.params);
     compose.refresh();
   };
 
@@ -47,16 +48,7 @@ export function TextPanel() {
         <Plus className="size-4" aria-hidden="true" />
         {t('photo.compose.addText')}
       </Button>
-      {compose.contentLimit !== null ? (
-        <p className="text-xs text-muted-foreground" data-testid="compose-limit">
-          {t('photo.compose.limit', { used: count, limit: compose.contentLimit })}
-        </p>
-      ) : null}
-      {compose.gated ? (
-        <p role="status" className="text-xs" data-testid="compose-gated">
-          {t('photo.compose.limitReached', { count: compose.contentLimit ?? count })} {compose.upgrade}
-        </p>
-      ) : null}
+      <ContentLimitLines count={count} />
     </div>
   );
 
@@ -188,42 +180,5 @@ function TextArea({ layer, onCommit, label, placeholder }: { layer: TextLayer; o
       }}
       onBlur={end}
     />
-  );
-}
-
-function Choice<T extends string>({ label, value, options, name, onChange }: { label: string; value: T; options: readonly T[]; name: (o: T) => string; onChange: (v: T) => void }) {
-  return (
-    <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground" role="group" aria-label={label}>
-      <span>{label}</span>
-      <div className="flex gap-1">
-        {options.map((o) => (
-          <ToggleChip key={o} pressed={value === o} onClick={() => onChange(o)} className="min-h-7 px-2">
-            {name(o)}
-          </ToggleChip>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Toggle({ label, on, onToggle }: { label: string; on: boolean; onToggle: () => void }) {
-  return (
-    <label className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-      {label}
-      <input type="checkbox" checked={on} onChange={onToggle} className="size-4 accent-primary" />
-    </label>
-  );
-}
-
-function ColorRow({ label, color, alpha, onColor, onAlpha, gesture }: { label: string; color: string; alpha: number; onColor: (c: string) => void; onAlpha: (a: number) => void; gesture: string }) {
-  const { t } = useLocalization('interface');
-  return (
-    <div className="space-y-1">
-      <label className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-        {label}
-        <input type="color" aria-label={label} value={color} className="h-7 w-10 rounded border border-edge bg-transparent" onChange={(e) => onColor(e.target.value.toLowerCase())} />
-      </label>
-      <AdjustSlider label={t('photo.compose.opacity')} value={Math.round(alpha * 100)} min={0} max={100} step={1} defaultValue={100} unit="%" gestureLabel={`${gesture}Alpha`} onChange={(v) => onAlpha(v / 100)} />
-    </div>
   );
 }

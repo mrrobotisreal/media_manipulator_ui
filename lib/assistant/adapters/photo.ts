@@ -7,7 +7,7 @@
  * "Medi: <summary>" and one Undo restores the previous document byte for byte. The undo token
  * only acts while that edit is still the latest step, so it can never undo the user's own work.
  */
-import { LAYER_TYPES, isContentLayer, textParamsSchema, type LayerType, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
+import { LAYER_TYPES, isContentLayer, shapeParamsSchema, textParamsSchema, type ContentLayer, type LayerType, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
 import type { PhotoState } from '@/lib/photo/photoStore';
 import { metricsFromHistogram } from '@/lib/assistant/metrics';
 import type { Histogram } from '@/lib/photo/gl/histogram';
@@ -39,7 +39,7 @@ export function describePhotoOp(op: PhotoOp, before: PhotoDoc, t: Translate): st
   const typeName = (type: string) => ((LAYER_TYPES as readonly string[]).includes(type) ? t(`photo.layers.type.${type}`) : type);
   const layerName = (id: string) => {
     const l = before.layers.find((x) => x.id === id);
-    return l ? l.name || (isContentLayer(l) ? t('photo.compose.layerText') : typeName(l.type)) : id;
+    return l ? l.name || (isContentLayer(l) ? contentLabel(l, t) : typeName(l.type)) : id;
   };
   const out: string[] = [];
   {
@@ -73,8 +73,13 @@ export function describePhotoOp(op: PhotoOp, before: PhotoDoc, t: Translate): st
       case 'add_text':
         out.push(t('assistant.copilot.change.addText'));
         break;
-      case 'update_content':
-        out.push(t('assistant.copilot.change.updateText', { layer: layerName(op.layerId) }));
+      case 'update_content': {
+        const l = before.layers.find((x) => x.id === op.layerId);
+        out.push(t(isContentLayer(l) && l.kind === 'shape' ? 'assistant.copilot.change.updateShape' : 'assistant.copilot.change.updateText', { layer: layerName(op.layerId) }));
+        break;
+      }
+      case 'add_shape':
+        out.push(t(`assistant.copilot.change.addShape.${op.shape}`));
         break;
       case 'set_geometry':
         if (op.rotate) out.push(t('assistant.copilot.change.rotate', { degrees: op.rotate }));
@@ -95,7 +100,9 @@ export function photoChangeLines(ops: PhotoOp[], before: PhotoDoc, t: Translate)
   return perOpLines(ops, (op) => describePhotoOp(op, before, t));
 }
 
-const layerLabel = (l: PhotoLayer, t: Translate) => l.name || (isContentLayer(l) ? t('photo.compose.layerText') : (LAYER_TYPES as readonly string[]).includes(l.type) ? t(`photo.layers.type.${l.type}`) : l.type);
+/** A content layer's generic label: "Text", or the shape's kind (MM222). */
+const contentLabel = (l: ContentLayer, t: Translate) => (l.kind === 'shape' ? t(`photo.compose.shapeKind.${l.params.shape}`) : t('photo.compose.layerText'));
+const layerLabel = (l: PhotoLayer, t: Translate) => l.name || (isContentLayer(l) ? contentLabel(l, t) : (LAYER_TYPES as readonly string[]).includes(l.type) ? t(`photo.layers.type.${l.type}`) : l.type);
 
 /** `before → after` values of one op, read off the documents either side of it (MM114 diff card). */
 export function photoValueChanges(prev: PhotoDoc, next: PhotoDoc, t: Translate) {
@@ -103,9 +110,10 @@ export function photoValueChanges(prev: PhotoDoc, next: PhotoDoc, t: Translate) 
   for (const layer of next.layers) {
     const old = prev.layers.find((l) => l.id === layer.id);
     const content = isContentLayer(layer);
-    const base = old ?? ({ ...layer, params: content ? textParamsSchema.parse({}) : defaultParams(layer.type as LayerType), opacity: 1, blend: 'normal', enabled: true } as typeof layer);
+    const fresh = content ? (layer.kind === 'shape' ? shapeParamsSchema.parse({ shape: layer.params.shape }) : textParamsSchema.parse({})) : defaultParams(layer.type as LayerType);
+    const base = old ?? ({ ...layer, params: fresh, opacity: 1, blend: 'normal', enabled: true } as typeof layer);
     const name = layerLabel(layer, t);
-    // MM221: a text layer's own fields and its box (never the outlines).
+    // MM221: a content layer's own fields and its box (never the outlines).
     const pick = (l: typeof layer) => ({ ...(l.params as Record<string, unknown>), ...(isContentLayer(l) ? { box: l.box } : {}), opacity: l.opacity, blend: l.blend, enabled: l.enabled });
     const labelKey = (path: string) => (content ? `photo.compose.param.${path.split('.')[0]}` : `photo.params.${layer.type}.${path}`);
     for (const c of leafChanges(pick(base), pick(layer), t, (path) => `${name}: ${labelOr((k) => t(k), labelKey(path), path)}`)) out.push(c);
@@ -149,15 +157,24 @@ export function photoRevealTarget(op: PhotoOp, doc: PhotoDoc): { panel: string |
     case 'set_geometry':
       return { panel: 'geometry', keys: ['photo:geometry'] };
     case 'add_text': {
-      const mine = [...doc.layers].reverse().find(isContentLayer);
+      const mine = [...doc.layers].reverse().find((l) => isContentLayer(l) && l.kind === 'text');
       return { panel: 'text', layerId: mine?.id, keys: ['photo:text'] };
+    }
+    case 'add_shape': {
+      const mine = [...doc.layers].reverse().find((l) => isContentLayer(l) && l.kind === 'shape');
+      return { panel: 'shape', layerId: mine?.id, keys: ['photo:shape'] };
     }
     case 'update_content': {
       const l = layerOf(op.layerId);
-      return l ? { panel: 'text', layerId: l.id, keys: ['photo:text'] } : null;
+      if (!l) return null;
+      const shape = isContentLayer(l) && l.kind === 'shape';
+      return { panel: shape ? 'shape' : 'text', layerId: l.id, keys: [shape ? 'photo:shape' : 'photo:text'] };
     }
   }
 }
+
+/** MM222: a content layer a Medi op added. */
+export type PhotoContentAdded = { kind: 'text' } | { kind: 'shape'; shape: 'rect' | 'ellipse' | 'line' };
 
 export interface PhotoAdapterDeps {
   store: UseBoundStore<StoreApi<PhotoState>>;
@@ -173,8 +190,11 @@ export interface PhotoAdapterDeps {
   onOpenTool: (params: Record<string, unknown>) => void;
   /** MM221: the output aspect text is laid out for, and the plan's text-layer cap (null = none known). */
   textEnv?: () => { outputAspect: number; contentLimit: number | null };
-  /** MM221: a text op landed; the editor switches to Compose and shapes the new text. */
-  onTextOps?: () => void;
+  /**
+   * MM221: a text (MM222: or shape) op landed; the editor switches to Compose and shapes any new
+   * text. `added` lists the content layers the ops added (for `photo_content_layer_added`).
+   */
+  onTextOps?: (added: PhotoContentAdded[]) => void;
 }
 
 interface TokenState {
@@ -224,7 +244,9 @@ export function createPhotoAdapter(deps: PhotoAdapterDeps): CopilotAdapter {
       }
       const select = res.touched.length ? res.touched[res.touched.length - 1] : undefined;
       deps.store.getState().mutate(mediLabel(summary), () => res.doc, select);
-      if (list.some((o) => o.op === 'add_text' || o.op === 'update_content')) deps.onTextOps?.();
+      if (list.some((o) => o.op === 'add_text' || o.op === 'update_content' || o.op === 'add_shape')) {
+        deps.onTextOps?.(list.flatMap((o): PhotoContentAdded[] => (o.op === 'add_text' ? [{ kind: 'text' }] : o.op === 'add_shape' ? [{ kind: 'shape', shape: o.shape }] : [])));
+      }
       const after = deps.store.getState();
       tokenSeq += 1;
       const token: CopilotEditToken = { id: tokenSeq };

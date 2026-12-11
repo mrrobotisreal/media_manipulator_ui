@@ -86,3 +86,50 @@ export function dragBox(box0: ContentBox, handle: BoxHandle, start: Pt, now: Pt,
   const c = fromBoxLocal(box0, { x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, W, H);
   return { ...box0, x: c.x, y: c.y, w: (x1 - x0) / W, h: (y1 - y0) / H };
 }
+
+/**
+ * MM222: snap the segment a→b (normalised) to the nearest 15° in output pixels, keeping its
+ * length (Shift while drawing a line or a polygon edge).
+ */
+export function snapAngle(a: Pt, b: Pt, W: number, H: number): Pt {
+  const dx = (b.x - a.x) * W;
+  const dy = (b.y - a.y) * H;
+  const len = Math.sqrt(dx * dx + dy * dy);
+  if (!(len > 0)) return b;
+  const ang = (Math.round((Math.atan2(dy, dx) * 180) / Math.PI / 15) * 15 * Math.PI) / 180;
+  return { x: a.x + (Math.cos(ang) * len) / W, y: a.y + (Math.sin(ang) * len) / H };
+}
+
+/** MM222: the far corner of a drag from `a` to `b` (normalised) as a square in output pixels (Shift: squares and circles). */
+export function squareCorner(a: Pt, b: Pt, W: number, H: number): Pt {
+  const dx = (b.x - a.x) * W;
+  const dy = (b.y - a.y) * H;
+  const side = Math.max(Math.abs(dx), Math.abs(dy));
+  return { x: a.x + ((dx < 0 ? -1 : 1) * side) / W, y: a.y + ((dy < 0 ? -1 : 1) * side) / H };
+}
+
+/** MM222: distance in output pixels from `p` to the segment a→b (all normalised). */
+export function segmentDistancePx(p: Pt, a: Pt, b: Pt, W: number, H: number): number {
+  const ax = a.x * W;
+  const ay = a.y * H;
+  const vx = b.x * W - ax;
+  const vy = b.y * H - ay;
+  const px = p.x * W - ax;
+  const py = p.y * H - ay;
+  const l2 = vx * vx + vy * vy;
+  const t = l2 > 0 ? Math.max(0, Math.min(1, (px * vx + py * vy) / l2)) : 0;
+  const dx = px - t * vx;
+  const dy = py - t * vy;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+/** MM222: a box-local point (0..1 of the box, before rotation) as a normalised output point. */
+export function boxPoint(box: ContentBox, p: Pt, W: number, H: number): Pt {
+  return fromBoxLocal(box, { x: (p.x - 0.5) * box.w * W, y: (p.y - 0.5) * box.h * H }, W, H);
+}
+
+/** MM222: a normalised output point as a box-local point (0..1 of the box). */
+export function toBoxPoint(box: ContentBox, p: Pt, W: number, H: number): Pt {
+  const l = toBoxLocal(box, p, W, H);
+  return { x: l.x / (box.w * W) + 0.5, y: l.y / (box.h * H) + 0.5 };
+}
