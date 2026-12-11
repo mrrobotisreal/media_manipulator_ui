@@ -3174,6 +3174,26 @@
       "error": "Impossibile caricare i tuoi progetti al momento. Puoi comunque iniziare un nuovo disegno.",
       "edited": "Modificato il {{date}}"
     },
+    "examples": {
+      "title": "Esempi dal vivo",
+      "intro": "Queste sei animazioni sono i modelli di partenza di {{brand}}. L’editor le ha esportate ciascuna come SVG animato, e qui si riproducono come farebbero sulla tua pagina. Aprine una e diventa un nuovo progetto: cambia testo, colori e tempi, poi esportala.",
+      "open": "Apri in {{brand}}",
+      "lines": {
+        "lowerThird": "Un nome e un ruolo scorrono accanto a una barra d’accento che cresce dal basso.",
+        "logoReveal": "I contorni di un logo si disegnano da soli; le forme piene compaiono in dissolvenza e crescono.",
+        "titlePop": "Un grande titolo spunta, supera un po’ la sua misura e si assesta.",
+        "bulletReveal": "Tre punti scorrono dentro, uno dopo l’altro.",
+        "counter": "Un numero sale in fretta, poi rallenta e si ferma sul totale.",
+        "badgeBounce": "Un badge rotondo cade, rimbalza due volte e si ferma."
+      },
+      "free": {
+        "static": "Esportare un SVG statico è sempre gratuito e non viene mai conteggiato.",
+        "noAccount": "Senza account puoi esportare anche {{formats}}, fino a {{count}} al giorno.",
+        "noAccountUnlimited": "Senza account puoi esportare anche {{formats}}, senza limite giornaliero.",
+        "freeAccount": "Un account gratuito aggiunge {{formats}}.",
+        "table": "La tabella dei piani qui sotto mostra i formati e la quota giornaliera di ogni piano."
+      }
+    },
     "plans": {
       "title": "Formati e quote per piano",
       "intro": "Modifica, salvataggio ed esportazione in SVG statico sono gratuiti su ogni piano. Le esportazioni animate contano in una quota giornaliera {{brand}}, e ogni piano include i formati spuntati qui sotto. Questi numeri arrivano direttamente dai nostri server, quindi sono sempre aggiornati.",
