@@ -527,7 +527,8 @@
       "generativeBadge": "sinh — không phải bằng chứng",
       "originalCaption": "Bản gốc (đã chuẩn bị) · {{w}}×{{h}}",
       "failed": "Mô hình này thất bại",
-      "compareOriginal": "Bản gốc"
+      "compareOriginal": "Bản gốc",
+      "compareDescription": "Hình ảnh gốc bên cạnh kết quả của mô hình này."
     }
   },
   "audioWaveformPanel": {

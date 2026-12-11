@@ -527,7 +527,8 @@
       "generativeBadge": "생성형 — 증거 아님",
       "originalCaption": "원본 (준비됨) · {{w}}×{{h}}",
       "failed": "이 모델은 실패했습니다",
-      "compareOriginal": "원본"
+      "compareOriginal": "원본",
+      "compareDescription": "원본 이미지와 이 모델의 결과를 나란히 보여 줍니다."
     }
   },
   "audioWaveformPanel": {

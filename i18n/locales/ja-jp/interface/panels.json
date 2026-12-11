@@ -527,7 +527,8 @@
       "generativeBadge": "生成的 — 証拠にはなりません",
       "originalCaption": "オリジナル（前処理済み） · {{w}}×{{h}}",
       "failed": "このモデルは失敗しました",
-      "compareOriginal": "オリジナル"
+      "compareOriginal": "オリジナル",
+      "compareDescription": "元の画像とこのモデルの結果を並べて表示します。"
     }
   },
   "audioWaveformPanel": {

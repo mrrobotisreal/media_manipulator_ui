@@ -73,7 +73,11 @@ export default function ProjectEditDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent
+        className="sm:max-w-lg"
+        // The description below renders for the full form only; the rename form has none.
+        {...(scope === 'full' ? {} : { 'aria-describedby': undefined })}
+      >
         <DialogHeader>
           <DialogTitle>{scope === 'name' ? 'Rename project' : 'Edit project'}</DialogTitle>
           {scope === 'full' && (

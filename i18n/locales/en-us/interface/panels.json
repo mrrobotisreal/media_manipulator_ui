@@ -528,7 +528,8 @@
       "generativeBadge": "generative — not evidence",
       "originalCaption": "Original (prepared) · {{w}}×{{h}}",
       "failed": "This model failed",
-      "compareOriginal": "Original"
+      "compareOriginal": "Original",
+      "compareDescription": "The original image beside this model's result."
     }
   },
   "audioWaveformPanel": {

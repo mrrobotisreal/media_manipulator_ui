@@ -13,6 +13,7 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -206,6 +207,9 @@ const TopNav: React.FC = () => {
             <SheetContent side="bottom" className="mm-motion-always h-auto max-h-[80dvh]">
               <SheetHeader>
                 <SheetTitle>{t("interface:topNav.navigationLabel")}</SheetTitle>
+                {/* MM225: the dialog's aria-describedby needs a target (Radix warns without one);
+                    for a screen reader only, so the sheet looks the same. */}
+                <SheetDescription className="sr-only">{t("accessibility:topNav.menuDescription")}</SheetDescription>
               </SheetHeader>
               <div className="grid gap-4 py-4 overflow-y-auto max-h-[60dvh]">
                 {components.map((component) => {
