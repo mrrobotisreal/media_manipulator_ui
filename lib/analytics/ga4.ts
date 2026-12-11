@@ -29,6 +29,7 @@ import type { AnalyticsClient } from './client';
 import { EVENTS, type EventName } from './events';
 import type { QueuedEvent } from './queue';
 import { isHeatmapPreview } from '@/lib/heatmapPreview';
+import { isMMCrawlerClient } from './crawler';
 
 export const GA_MEASUREMENT_ID: string =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-6J910CMHRY';
@@ -173,6 +174,8 @@ export function initGA4Bridge(client: AnalyticsClient): () => void {
     const ga4Name = FORWARDED[name];
     if (!ga4Name) return;
     if (!analyticsGranted()) return;
+    // MM232: the cross-check must agree with first party, which counts no crawler visits.
+    if (isMMCrawlerClient()) return;
     const gtag = gtagFn();
     if (!gtag || !document.getElementById(GA4_SCRIPT_ID)) return;
     try {

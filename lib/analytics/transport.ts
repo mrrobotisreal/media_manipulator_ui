@@ -28,6 +28,7 @@
  */
 
 import { buildBatchContext } from './context';
+import { isMMCrawlerClient, MM_CRAWLER_SOURCE } from './crawler';
 import { isSelfExcluded } from './identity';
 import { toWireEvent, type QueuedEvent, type WireContext } from './queue';
 
@@ -79,6 +80,13 @@ export interface BatchEnvelope {
    * visitor numbers. Sent only when true; a person's browser never sends it.
    */
   automated?: true;
+  /**
+   * MM232: this visit is Mitch's own monitoring crawler (`isMMCrawlerClient()`: an
+   * MMCrawler user agent, or `mm_crawler=1` earlier in this tab session). The server stores
+   * the batch is_bot with bot_source 'mmcrawler', so it stays out of the real-user numbers
+   * and shows in the admin's crawler segment. Sent only while true.
+   */
+  crawler?: typeof MM_CRAWLER_SOURCE;
   events: Record<string, unknown>[];
 }
 
@@ -169,6 +177,7 @@ export function buildEnvelope(
   if (Object.keys(context).length > 0) envelope.context = context;
   if (isSelfExcluded()) envelope.self_excluded = true;
   if (isAutomatedBrowser()) envelope.automated = true;
+  if (isMMCrawlerClient()) envelope.crawler = MM_CRAWLER_SOURCE;
   return envelope;
 }
 

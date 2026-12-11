@@ -6,6 +6,7 @@ import type { AnalyticsClient } from './client';
 import { EVENTS, type EventName } from './events';
 import type { QueuedEvent } from './queue';
 import { GA4_SCRIPT_ID, initGA4Bridge } from './ga4';
+import { resetMMCrawlerClientForTests } from './crawler';
 
 type Listener = (name: EventName, event: QueuedEvent) => void;
 
@@ -109,6 +110,27 @@ describe('GA4 consent gating', () => {
     emit(EVENTS.PAGE_VIEW);
     emit(EVENTS.JOB_COMPLETED);
     expect(gtagCalls().filter((c) => c[0] === 'event')).toHaveLength(before);
+  });
+
+  // MM232: the cross-check must agree with first party, which counts no crawler visits.
+  it('forwards nothing to Google for the MMCrawler', () => {
+    const { client, emit } = fakeClient();
+    initGA4Bridge(client);
+    setAnalytics('granted');
+    try {
+      window.history.pushState(null, '', '/?mm_crawler=1');
+      emit(EVENTS.PAGE_VIEW);
+      window.history.pushState(null, '', '/tools/video-compressor');
+      emit(EVENTS.PAGE_VIEW);
+      emit(EVENTS.JOB_COMPLETED);
+      expect(gtagCalls().filter((c) => c[0] === 'event')).toHaveLength(0);
+    } finally {
+      window.sessionStorage.clear();
+      resetMMCrawlerClientForTests();
+      window.history.pushState(null, '', '/');
+    }
+    emit(EVENTS.PAGE_VIEW);
+    expect(gtagCalls().filter((c) => c[0] === 'event')).toHaveLength(1);
   });
 
   it('maps unset to denied in Consent Mode', () => {
