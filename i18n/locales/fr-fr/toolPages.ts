@@ -7217,7 +7217,7 @@ const frToolPages = {
         },
         {
           title: 'Real-ESRGAN s’exécute sur le GPU',
-          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png, deux fois de suite pour le 8x',
+          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png ; pour le 2x des modèles photo et anime, -s 4 puis une division par deux ; deux fois de suite pour le 8x',
         },
         {
           title: 'Télécharger le PNG',
@@ -7227,7 +7227,7 @@ const frToolPages = {
       advancedDetails: [
         'L’appel est UpscaleImage dans ai_tools.go. Il lance realesrgan-ncnn-vulkan avec -n pour le modèle, -s pour l’échelle, -t 0 pour la taille de tuile automatique, -g pour l’index du GPU et -f png ; l’ICD Vulkan est fixé par des variables d’environnement pour que le chargeur trouve toujours le pilote NVIDIA.',
         'Seules les tailles 2, 4 et 8 et seuls les trois noms de modèle realesrgan-x4plus, realesrgan-x4plus-anime et realesr-animevideov3 sont acceptés ; tout le reste est rejeté avant le démarrage de la tâche. 8 n’est accepté que tant que le 8x est activé sur le serveur, et le formulaire ne l’affiche qu’alors.',
-        'realesrgan-x4plus et realesrgan-x4plus-anime ne fournissent que des poids 4x, et realesrgan-ncnn-vulkan exécute ces poids quelle que soit l’échelle demandée, si bien que leur 2x peut paraître légèrement recadré ou zoomé sur certaines images ; cela a été observé sur le serveur avec une photo de 640 x 360. realesr-animevideov3 a ses propres poids pour le 2x. Le formulaire affiche cette réserve quand le 2x est choisi, et l’API ne le remplace pas discrètement par un 4x suivi d’une réduction.',
+        'realesrgan-x4plus et realesrgan-x4plus-anime ne fournissent que des poids 4x, et realesrgan-ncnn-vulkan tronque ce réseau 4x quand on lui demande -s 2, ce qui recadre ou zoome l’image. Pour ces deux modèles, le 2x est donc produit par un 4x ensuite divisé par deux avec un filtre de Lanczos sur le processeur du serveur, dans la même tâche : le résultat fait exactement deux fois la largeur et la hauteur de l’original et conserve l’image entière. realesr-animevideov3 a ses propres poids pour le 2x et les exécute directement.',
         'Le 8x, ce sont deux passes GPU dans une seule tâche. realesr-animevideov3 peut le produire en 4x puis avec son propre 2x. realesrgan-x4plus et realesrgan-x4plus-anime n’ont pas de passe 2x à eux, donc pour eux le 8x, c’est deux fois 4x, ce qui donne une image 16x, ensuite réduite de moitié à 8x avec un filtre Lanczos sur le CPU du serveur. Le formulaire nomme la méthode du modèle choisi avant la conversion.',
         'Comme le chemin IA contourne ImageMagick et la copie exiftool, les réglages de qualité, de redimensionnement, de filtre et de métadonnées du formulaire n’ont aucun effet ici, et le PNG ne porte aucune donnée EXIF de l’original.',
         'Le nombre de pixels croît avec le carré de la taille : 2x signifie 4 fois plus de pixels, 4x 16 fois et 8x 64 fois. Le RGB non compressé de la sortie fait largeur x hauteur x 3 octets, ce qui borne la taille possible du PNG.',
@@ -7269,7 +7269,7 @@ const frToolPages = {
       whenNotToUse: 'N’agrandissez pas une image déjà grande et nette : elle n’y gagne rien de visible, et le résultat est limité à environ 67 mégapixels, si bien qu’une photo de 12 mégapixels peut aller au plus en 2x (48 mégapixels) et est refusée en 4x, qui donnerait 192. Ne vous y fiez pas pour les visages, le texte, les logos ou tout ce dont l’original exact doit être préservé, car les détails ajoutés sont prédits, pas récupérés, et un petit texte peut ressortir en lettres plausibles mais fausses. Un flou de bougé important et une mise au point manquée ne se corrigent pas par la résolution. Si vous avez seulement besoin d’une taille précise en pixels à partir d’un original plus grand, le simple redimensionnement est plus rapide et moins coûteux.',
       whyMediaManipulator: [
         'Le vrai binaire, les modèles et les options sont nommés ici, vous savez donc qu’il s’agit de Real-ESRGAN avec découpage automatique en tuiles, et non d’une « amélioration » générique.',
-        'La réserve sur le 2x et la façon dont le 8x est produit sont énoncées plutôt que cachées, et l’opération est verrouillée : aucun menu à parcourir.',
+        'La façon dont le 2x et le 8x sont produits est énoncée plutôt que cachée, et l’opération est verrouillée : aucun menu à parcourir.',
         'Fonctionne sur du matériel qui nous appartient ; l’outil standard ne nécessite aucun compte. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
       ],
       privacyNote: 'Votre image est stockée sous uploads/<jobId>/ sur notre serveur et lue directement par le binaire realesrgan-ncnn-vulkan sur un GPU de la même machine ; le PNG qu’il produit va dans outputs/<jobId>/converted.png. Aucun fournisseur d’IA extérieur n’intervient et votre image ne sert à entraîner quoi que ce soit. Comme pour tout envoi d’image, une étape d’analyse automatisée sur notre serveur passe une fois un modèle de vision local sur le fichier et enregistre son résumé avec la tâche. Le résultat ne porte aucune donnée EXIF de l’original, car les opérations IA sautent la copie des métadonnées. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.',
@@ -7284,7 +7284,7 @@ const frToolPages = {
         },
         {
           question: 'Dois-je choisir 2x, 4x ou 8x ?',
-          answer: 'Le 4x est la valeur par défaut et donne la sortie la plus régulière. Avec les modèles photo et anime, le 2x exécute leurs poids 4x et peut paraître légèrement recadré sur certaines images ; si le 4x est plus que nécessaire, envisagez donc un 4x suivi d’une réduction. Le 8x, là où le formulaire le propose, sert aux petites images d’environ 1 mégapixel au plus : il fait deux passes et prend plus de temps, et plus le saut est grand, plus une part des détails est inventée.',
+          answer: 'Le 4x est la valeur par défaut. Le 2x est deux fois plus petit et conserve l’image entière : avec les modèles photo et anime, il exécute un 4x et divise le résultat par deux, alors choisissez-le dès que le 4x serait plus grand que nécessaire. Le 8x, là où le formulaire le propose, sert aux petites images d’environ 1 mégapixel au plus : il fait deux passes et prend plus de temps, et plus le saut est grand, plus une part des détails est inventée.',
         },
         {
           question: 'Pourquoi ne puis-je pas choisir 8x, ou 4x, pour mon image ?',
