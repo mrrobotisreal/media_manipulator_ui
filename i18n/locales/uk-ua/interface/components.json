@@ -279,7 +279,8 @@
     "processingAudio": "Обробляємо аудіо…",
     "captionsReady": "Субтитри готові",
     "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "assetDeleteFailed": "Couldn't delete that media",
+    "deriveNothingAdded": "До медіатеки нічого не додано. Спробуйте ще раз трохи згодом."
   },
   "resultPanel": {
     "ariaLabel": "Result",
