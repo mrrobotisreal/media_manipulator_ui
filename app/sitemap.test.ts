@@ -35,8 +35,8 @@ const BEFORE_MM174: ReadonlyArray<readonly [string, string]> = [
   ['/about', '2026-10-28'],
   ['/how-it-works', '2026-11-08'],
   ['/tutorials', '2026-11-08'],
-  ['/privacy-policy', '2026-12-01'],
-  ['/terms-of-service', '2026-12-01'],
+  ['/privacy-policy', '2026-12-10'], // the 2026-12-10 legal wave moved both legal pages
+  ['/terms-of-service', '2026-12-10'],
   ['/tools', '2026-10-29'],
   ['/pricing', '2026-10-26'],
   ['/voices', '2026-11-08'],
