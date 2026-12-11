@@ -844,7 +844,7 @@
           },
           "plan": {
             "title": "Planificar mi edición",
-            "body": "Para un cambio mayor, «Planificar mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. En Darkroom, el plan tiene en su lugar un botón «Montarlo»: ejecuta los pasos uno tras otro, vuelve a leer tu proyecto entre ellos y se detiene en el primer paso que no se puede hacer. Cada paso es su propio paso de deshacer, y «Deshacer todo el montaje» deja el proyecto como estaba antes del primero. Un plan usa varias de tus ediciones diarias y cada paso de un montaje usa más; el panel te muestra ambas cosas antes de que pulses nada. {{brand}} solo monta con los archivos de tu depósito de medios, así que nunca se inventa imágenes ni música."
+            "body": "Para un cambio mayor, «Planificar mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. En Darkroom, el plan tiene en su lugar un botón «Montarlo»: ejecuta los pasos uno tras otro, vuelve a leer tu proyecto entre ellos y se detiene en el primer paso que no se puede hacer. Cada paso es su propio paso de deshacer, y «Deshacer todo el montaje» deja el proyecto como estaba antes del primero. Un plan usa varias de tus ediciones diarias, y el panel te dice cuántas antes de que lo pulses; ejecutar sus pasos con «Montarlo» no cuesta nada más. {{brand}} solo monta con los archivos de tu depósito de medios, así que nunca se inventa imágenes ni música."
           },
           "undo": {
             "title": "Deshacer",

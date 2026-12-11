@@ -844,7 +844,7 @@
           },
           "plan": {
             "title": "Planear a minha edição",
-            "body": "Para uma alteração maior, Planear a minha edição faz com que o {{brand}} escreva primeiro toda a edição em passos. Pode fazer um único passo, ou todos. No Darkroom, o plano tem antes um botão Montar: executa os passos um a seguir ao outro, volta a ler o seu projeto entre eles e para no primeiro passo que não é possível fazer. Cada passo é um passo de anulação próprio, e Anular a montagem inteira deixa o projeto como estava antes do primeiro. Um plano utiliza várias das suas edições diárias e cada passo de uma montagem utiliza mais; o painel mostra ambas as coisas antes de premir qualquer botão. O {{brand}} só monta com os ficheiros do seu painel de multimédia, por isso nunca inventa imagens nem música."
+            "body": "Para uma alteração maior, Planear a minha edição faz com que o {{brand}} escreva primeiro toda a edição em passos. Pode fazer um único passo, ou todos. No Darkroom, o plano tem antes um botão Montar: executa os passos um a seguir ao outro, volta a ler o seu projeto entre eles e para no primeiro passo que não é possível fazer. Cada passo é um passo de anulação próprio, e Anular a montagem inteira deixa o projeto como estava antes do primeiro. Um plano utiliza várias das suas edições diárias, e o painel indica quantas antes de premir o botão; executar os seus passos com Montar não custa nada a mais. O {{brand}} só monta com os ficheiros do seu painel de multimédia, por isso nunca inventa imagens nem música."
           },
           "undo": {
             "title": "Anular",

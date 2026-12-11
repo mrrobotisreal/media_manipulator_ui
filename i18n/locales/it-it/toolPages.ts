@@ -16646,7 +16646,7 @@ const itToolPages = {
         },
         {
           question: "Quanto mi costa una modifica del copilota?",
-          answer: "Ogni messaggio che produce una modifica usa una delle tue modifiche giornaliere del copilota; pianificare un'intera modifica passo dopo passo ne usa alcune, e ogni passaggio di un montaggio in Darkroom ne usa altre. Il pannello mostra quanto userà un piano o un montaggio prima che tu prema. La guida, le domande e gli annullamenti sono gratuiti. Il numero giornaliero di ogni piano è nella tabella di questa pagina e nella pagina dei prezzi.",
+          answer: "Ogni messaggio che produce una modifica usa una delle tue modifiche giornaliere del copilota; pianificare un'intera modifica passo dopo passo ne usa alcune, ed eseguire i passaggi di un piano con Montalo in Darkroom non costa nulla in più. Il pannello mostra quanto userà un piano prima che tu prema. La guida, le domande e gli annullamenti sono gratuiti. Il numero giornaliero di ogni piano è nella tabella di questa pagina e nella pagina dei prezzi.",
         },
         {
           question: "Quali strumenti può configurare Medi per me?",

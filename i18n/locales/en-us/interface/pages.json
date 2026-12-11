@@ -844,7 +844,7 @@
           },
           "plan": {
             "title": "Plan my edit",
-            "body": "For a larger change, Plan my edit has {{brand}} write the whole edit as steps first. You can do a single step, or all of them. In Darkroom the plan has a Build it button instead: it runs the steps one after another, re-reading your project between them, and stops at the first step that can't be done. Each step is its own undo step, and Undo the whole build puts the project back as it was before the first. A plan uses several of your daily edits and each step of a build uses more; the panel shows both before you press anything. {{brand}} builds only from the files in your bin, so it never invents footage or music."
+            "body": "For a larger change, Plan my edit has {{brand}} write the whole edit as steps first. You can do a single step, or all of them. In Darkroom the plan has a Build it button instead: it runs the steps one after another, re-reading your project between them, and stops at the first step that can't be done. Each step is its own undo step, and Undo the whole build puts the project back as it was before the first. A plan uses several of your daily edits, and the panel tells you how many before you press it; running its steps with Build it costs nothing extra. {{brand}} builds only from the files in your bin, so it never invents footage or music."
           },
           "undo": {
             "title": "Undo",
