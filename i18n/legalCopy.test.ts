@@ -1060,3 +1060,46 @@ describe("MM210 what Medi receives: captions' text and a dropped file's technica
     });
   }
 });
+
+/**
+ * MM200 decision 9: "Label speakers" computes a short-lived voice signature per voice on our own GPU
+ * server. One sentence in Privacy §4, right after the open-models paragraph (afterBullets[2], so [1]
+ * stays the models list and Medi's exception stays behind it), and one paragraph in the
+ * 2026-12-10 note, which keeps the 2026-12-01 note behind it. The wording is the one Mitch approved.
+ */
+describe("MM200 speaker labels legal copy", () => {
+  const EN_SENTENCE =
+    "If you tick Label speakers when transcribing, our own GPU server works out a short-lived voice signature for each voice in that recording, only to tell the voices apart in that one job: the signatures are kept in memory while the job runs, are never saved, sent anywhere or used to recognise anyone, and are gone when the job ends.";
+
+  it("en-US has the approved sentence at §4 afterBullets[2] and the note paragraph", () => {
+    const s4 = en.privacyPolicy.sections[3];
+    expect(s4.title).toBe("4. AI Processing");
+    expect(s4.afterBullets?.[1]).toContain("Whisper for transcription");
+    expect(s4.afterBullets?.[2]).toBe(EN_SENTENCE);
+    expect(en.legalCommon.whatChangedBody).toContain(
+      "Section 4 now says that ticking Label speakers when you transcribe makes our own GPU server work out short-lived voice signatures to tell the voices apart in that job, and that they are never saved.",
+    );
+  });
+
+  for (const { code } of locales) {
+    it(`${code}: the §4 voice-signature sentence names the form's label, and the note mentions it`, () => {
+      const pages = load(code);
+      const forms = JSON.parse(readFileSync(join(__dirname, "locales", code.toLowerCase(), "interface", "forms.json"), "utf8"));
+      const label: string = forms.transcribeForm.speakersLabel;
+      const ab = pages.privacyPolicy.sections[3].afterBullets ?? [];
+      expect(ab[1]).toContain("Whisper");
+      expect(ab[2]).toContain(label);
+      expect(ab[2]).toContain("GPU");
+      expect(ab.filter((p) => p.includes(label))).toHaveLength(1);
+      expect(ab.some((p) => p.includes("Medi"))).toBe(true);
+      const note = pages.legalCommon.whatChangedBody;
+      expect(note).toContain(label);
+      expect(note).toMatch(/2026-12-01/);
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);
+      if (code.toLowerCase() === "en-us") return;
+      expect(ab[2]).not.toBe(EN_SENTENCE);
+      expect(note).not.toContain("Label speakers");
+    });
+  }
+});
