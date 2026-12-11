@@ -699,6 +699,8 @@ export interface JobStartedProps extends CompressTargetProps {
   stems?: 2 | 4 | 6;
   /** MM200: transcription only, whether speaker labels were asked for. */
   speakers?: 'on' | 'off';
+  /** MM195: an AI image upscale's size (2, 4 or 8). */
+  scale?: 2 | 4 | 8;
 }
 
 export interface JobCompletedProps extends CompressTargetProps {
@@ -713,6 +715,8 @@ export interface JobCompletedProps extends CompressTargetProps {
   stems?: 2 | 4 | 6;
   /** MM200: transcription only, repeated from job_started. */
   speakers?: 'on' | 'off';
+  /** MM195: an AI image upscale repeats the size it started with. */
+  scale?: 2 | 4 | 8;
 }
 
 export interface JobFailedProps extends CompressTargetProps {
@@ -724,6 +728,8 @@ export interface JobFailedProps extends CompressTargetProps {
   stems?: 2 | 4 | 6;
   /** MM200: transcription only, repeated from job_started. */
   speakers?: 'on' | 'off';
+  /** MM195: an AI image upscale repeats the size it started with. */
+  scale?: 2 | 4 | 8;
 }
 
 export interface ResultPreviewedProps {

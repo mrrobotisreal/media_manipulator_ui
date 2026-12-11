@@ -26,6 +26,7 @@ import { analytics } from './client';
 import { EVENTS, normalizeMediaKind, type JobCompletedProps, type TrackOptions } from './events';
 import { takeJobTiming } from './jobTimings';
 import { takeJobStems } from './jobStems';
+import { takeJobScale } from './jobScale';
 
 /** The fields of a polled job snapshot this module reads (both pollers' shapes satisfy it). */
 export interface JobTerminalSnapshot {
@@ -85,6 +86,8 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
     const timing = takeJobTiming(job.id);
     // MM201: a stem split's count, repeated on its terminal event.
     const stems = takeJobStems(job.id);
+    // MM195: an AI upscale's size, repeated on its terminal event.
+    const scale = takeJobScale(job.id);
     const durationMs = timing ? Date.now() - timing.startedAt : undefined;
     // The tool and media kind the job was STARTED under (markJobStarted) win over the page's
     // current context: a visitor who navigated to another tool mid-job must not have this
@@ -105,6 +108,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
         queue_wait_ms: typeof job.queueWaitMs === 'number' ? job.queueWaitMs : undefined,
         ...timing?.compress,
         ...stems,
+        ...scale,
         ...(timing?.speakers ? { speakers: timing.speakers } : {}),
       };
       analytics.track(EVENTS.JOB_COMPLETED, props, trackOptions);
@@ -119,6 +123,7 @@ export function reportJobTerminal(job: JobTerminalSnapshot, options?: TrackOptio
           stage: stageOf(job.currentStage),
           ...timing?.compress,
           ...stems,
+          ...scale,
           ...(timing?.speakers ? { speakers: timing.speakers } : {}),
         },
         trackOptions,

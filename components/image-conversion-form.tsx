@@ -32,6 +32,15 @@ import {
   type ImagePresetId,
 } from "@/lib/compressPresets";
 import { EVENTS, normalizeMediaKind, safeFileExtension, useToolAnalytics } from "@/lib/analytics";
+import { useUpscaleFeatures } from "@/lib/features/useUpscaleFeatures";
+import { useImagePixelSize } from "@/lib/useImagePixelSize";
+import {
+  effectiveUpscaleScale,
+  largestFittingScale,
+  offeredUpscaleScales,
+  upscaleFits,
+  type UpscaleScale,
+} from "@/lib/image/upscale";
 import type { CompressTargetProps } from "@/lib/analytics/events";
 
 type FaceSelectionMode = 'all' | 'only_selected' | 'all_except_selected';
@@ -188,6 +197,7 @@ const ImageConversionForm: React.FC<{
   const replaceLocationData = useWatch({ control, name: 'gpsOptions.replaceLocationData' });
   const aiOperation = useWatch({ control, name: 'ai.operation' });
   const aiUpscaleScale = useWatch({ control, name: 'ai.upscaleScale' });
+  const aiUpscaleModel = useWatch({ control, name: 'ai.upscaleModel' });
   const selectedFormat = useWatch({ control, name: 'format' });
   const previousAIOperation = useRef<string | undefined>(undefined);
   // MM218: the JPG cutout's fill lives here (it is not a registered field), seeded from a Medi prefill.
@@ -217,6 +227,30 @@ const ImageConversionForm: React.FC<{
     ? IMAGE_SIZE_PRESETS.map((p) => ({ id: p.id, value: p.bytes / KB, label: formatDecimalSize(p.bytes, formatNumber, t) }))
     : [];
   const underImageTarget = imageTargetActive && file ? alreadyUnderTarget(file.size, targetSizeBytes!) : false;
+  // MM195: the upscaler offers 8x only while the server has it on, and greys out any size whose
+  // result would pass the server's limit for the chosen image (read here, in the browser).
+  const isUpscale = aiOperation === 'ai_upscale';
+  const upscale = useUpscaleFeatures(isUpscale);
+  const imageSize = useImagePixelSize(imageUrl, isUpscale);
+  const upscaleOffered = offeredUpscaleScales(upscale.eightOn);
+  // The visitor's choice stays in the form; what runs is the largest offered size at or under it
+  // that fits (a linked 8 while 8x is off runs at 4, a 4 on a very large photo at 2).
+  const upscaleScale = effectiveUpscaleScale(aiUpscaleScale, imageSize, upscale.maxPixels, upscale.eightOn);
+  const upscaleLargest = largestFittingScale(imageSize, upscale.maxPixels, upscale.eightOn);
+  const upscaleBlocked = isUpscale && upscaleScale === null;
+  const upscaleLimitShown = isUpscale && imageSize !== null && upscale.maxPixels !== null && upscaleLargest !== upscaleOffered[upscaleOffered.length - 1];
+  const upscaleSizeArgs = imageSize && upscale.maxPixels
+    ? {
+        width: formatNumber(imageSize.width),
+        height: formatNumber(imageSize.height),
+        // Whole megapixels, as the API's own message counts them (67 at the default).
+        limit: formatNumber(Math.floor(upscale.maxPixels / 1_000_000)),
+        largest: upscaleLargest ?? 0,
+      }
+    : null;
+  // The side of the largest square 8x takes (1024 at the default limit of 67,108,864 pixels).
+  const eightSide = upscale.maxPixels ? Math.floor(Math.sqrt(upscale.maxPixels / 64)) : null;
+  const eightMethod = upscaleScale === 8 ? upscale.methods[String(aiUpscaleModel ?? 'realesrgan-x4plus')] : undefined;
 
   useEffect(() => {
     // Keep ai.enabled in sync with the operation selection so the API can rely
@@ -331,6 +365,12 @@ const ImageConversionForm: React.FC<{
       ai.faceSelection = selection;
     } else if (ai) {
       delete ai.faceSelection;
+    }
+
+    // MM195: the size that runs is the one the form shows selected (see effectiveUpscaleScale).
+    if (ai && ai.operation === 'ai_upscale') {
+      if (upscaleScale === null) return;
+      ai.upscaleScale = upscaleScale;
     }
 
     // MM218: the fill only means something for a JPG cutout; PNG and WebP keep transparency.
@@ -782,22 +822,28 @@ const ImageConversionForm: React.FC<{
           {aiOperation === 'ai_upscale' && (
             <>
               <div className="grid grid-cols-2 gap-4">
+                {/* A Controller keeps ai.upscaleScale registered (shouldUnregister drops what is not),
+                    so a linked size reaches the form. It holds the visitor's choice; the group
+                    shows the size that will run. */}
                 <Controller
                   name="ai.upscaleScale"
                   control={control}
-                  render={({ field: { onChange, value, ...field } }) => (
-                    <label className="block">
+                  render={({ field }) => (
+                    <div>
                       <span className="block text-sm font-medium mb-1 text-card-foreground">{t('interface:imageForm.ai.upscale.scaleLabel')}</span>
-                      <select
-                        {...field}
-                        value={String(value ?? 4)}
-                        onChange={(event) => onChange(Number(event.target.value))}
-                        className="w-full p-2 border border-input rounded-lg bg-input text-card-foreground focus:ring-2 focus:ring-ring"
-                      >
-                        <option value="4">{t('interface:imageForm.ai.upscale.scale4x')}</option>
-                        <option value="2">{t('interface:imageForm.ai.upscale.scale2x')}</option>
-                      </select>
-                    </label>
+                      <Segmented<`${UpscaleScale}`>
+                        name="upscale-scale"
+                        label={t('interface:imageForm.ai.upscale.scaleLabel')}
+                        value={`${upscaleScale ?? field.value ?? 4}` as `${UpscaleScale}`}
+                        onValueChange={(v) => field.onChange(Number(v) as UpscaleScale)}
+                        options={upscaleOffered.map((s) => ({
+                          value: `${s}` as `${UpscaleScale}`,
+                          label: t(`interface:imageForm.ai.upscale.scale${s}x`),
+                          disabled: !upscaleFits(imageSize, s, upscale.maxPixels),
+                        }))}
+                        className="min-h-10"
+                      />
+                    </div>
                   )}
                 />
                 <Controller
@@ -815,7 +861,35 @@ const ImageConversionForm: React.FC<{
                   )}
                 />
               </div>
-              {aiUpscaleScale === 2 && (
+              {upscaleLimitShown && upscaleSizeArgs && (
+                <p
+                  data-testid="upscale-limit-note"
+                  aria-live="polite"
+                  className="flex gap-2 text-xs leading-relaxed text-card-foreground animate-in fade-in-0 slide-in-from-top-1 duration-200"
+                >
+                  <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                  <span>
+                    {upscaleLargest === null
+                      ? t('interface:imageForm.ai.upscale.limitNoneNote', upscaleSizeArgs)
+                      : t('interface:imageForm.ai.upscale.limitNote', upscaleSizeArgs)}
+                  </span>
+                </p>
+              )}
+              {upscaleScale === 8 && (
+                <div data-testid="upscale-eight-note" className="space-y-1 animate-in fade-in-0 slide-in-from-top-1 duration-200">
+                  {eightSide !== null && (
+                    <p className="text-xs text-muted-foreground">
+                      {t('interface:imageForm.ai.upscale.eightNote', { side: formatNumber(eightSide) })}
+                    </p>
+                  )}
+                  {eightMethod && (
+                    <p data-testid="upscale-eight-method" className="text-xs text-muted-foreground">
+                      {t(`interface:imageForm.ai.upscale.method.${eightMethod}`)}
+                    </p>
+                  )}
+                </div>
+              )}
+              {upscaleScale === 2 && (
                 <p className="text-xs text-muted-foreground">
                   {t('interface:imageForm.ai.upscale.experimentalNote')}
                 </p>
@@ -1094,7 +1168,7 @@ const ImageConversionForm: React.FC<{
         )}
         <button
           type="submit"
-          disabled={isLoading}
+          disabled={isLoading || upscaleBlocked}
           className="w-full bg-primary text-primary-foreground py-3 px-6 rounded-lg hover:bg-[var(--accent-primary-hover)] disabled:bg-surface-3 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
         >
           {isLoading ? (

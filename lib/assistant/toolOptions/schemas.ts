@@ -120,7 +120,17 @@ function imageSpec(p: OptionsSpecInput): OptionsSpec {
     });
   }
   if (ai === 'face_privacy') Object.assign(shape, { faceMode: pick(['blur', 'pixelate', 'blackbox'] as const, { label: 'Face effect', default: 'blur' }) });
-  if (ai === 'ai_upscale') Object.assign(shape, { upscaleScale: field(z.union([z.literal(2), z.literal(4)]), { label: 'Upscale factor', description: '2 or 4 times larger.', default: 4 }) });
+  // MM195: the link carries 8 too; the form runs it only while the server has 8x on and the
+  // result fits the limit, else it falls back to the largest size that does.
+  if (ai === 'ai_upscale') {
+    Object.assign(shape, {
+      upscaleScale: field(z.union([z.literal(2), z.literal(4), z.literal(8)]), {
+        label: 'Upscale factor',
+        description: '2, 4 or 8 times larger; 8 only when the server has it on and for small images (about 1 megapixel).',
+        default: 4,
+      }),
+    });
+  }
   if (ai === 'redact_text') {
     Object.assign(shape, {
       textDetect: pick(['pii', 'all-text'] as const, { label: 'What to hide', description: 'pii = personal details only; all-text = every piece of text.', default: 'pii' }),

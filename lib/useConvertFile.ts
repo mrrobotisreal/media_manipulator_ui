@@ -7,6 +7,7 @@ import type { ConversionFormData } from '@/schemas/types';
 import { useLocalization } from '@/i18n/useLocalization';
 import { authedFetch } from '@/lib/auth/authedFetch';
 import { noteJobStems, stemsPropOf } from '@/lib/analytics/jobStems';
+import { noteJobScale, scalePropOf } from '@/lib/analytics/jobScale';
 import { getBaseURL, getFileType } from '@/lib/utils';
 import {
   analytics,
@@ -61,6 +62,48 @@ export async function targetRefusal(response: Response): Promise<TargetTooSmallE
   }
 }
 
+/**
+ * MM195: the API refused an AI upscale before a job existed (HTTP 422, reason `upscale_too_large`)
+ * because the result would pass AI_UPSCALE_MAX_OUTPUT_PIXELS. Nothing was spent. The body names
+ * the image's size, the size asked for, the limit and the largest size that fits (0 when none).
+ */
+export class UpscaleTooLargeError extends Error {
+  readonly reason = 'upscale_too_large';
+  constructor(
+    readonly width: number,
+    readonly height: number,
+    readonly scale: number,
+    readonly maxPixels: number,
+    readonly largestScale: number,
+    readonly status: number,
+    serverMessage: string,
+  ) {
+    super(serverMessage);
+    this.name = 'UpscaleTooLargeError';
+  }
+}
+
+/** Reads a refusal body; an `upscale_too_large` one becomes an UpscaleTooLargeError, else null. */
+export async function upscaleRefusal(response: Response): Promise<UpscaleTooLargeError | null> {
+  if (response.status !== 422) return null;
+  try {
+    const body = (await response.clone().json()) as Record<string, unknown>;
+    if (body?.reason !== 'upscale_too_large') return null;
+    const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+    return new UpscaleTooLargeError(
+      n(body.width),
+      n(body.height),
+      n(body.scale),
+      n(body.maxPixels),
+      n(body.largestScale),
+      response.status,
+      typeof body.error === 'string' ? body.error : 'The upscaled image would be too large.',
+    );
+  } catch {
+    return null;
+  }
+}
+
 type UploadPhase = 'idle' | 'requesting-url' | 'uploading-to-s3' | 'finalizing' | 'processing';
 
 interface VideoUploadTarget {
@@ -81,7 +124,7 @@ const uploadFile = async (file: File, options: ConversionFormData): Promise<{ jo
   });
 
   if (!response.ok) {
-    throw (await targetRefusal(response)) ?? new Error(`Upload failed: ${response.statusText}`);
+    throw (await targetRefusal(response)) ?? (await upscaleRefusal(response)) ?? new Error(`Upload failed: ${response.statusText}`);
   }
 
   return response.json();
@@ -188,7 +231,7 @@ const useConvertFile = (
   /** Called after the hook's own reporting; MM185's compressor shows a too-small target in place. */
   onError?: (error: Error) => void,
 ): UseConvertFileReturns => {
-  const { t } = useLocalization('interface');
+  const { t, formatNumber } = useLocalization('interface');
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadPhase, setUploadPhase] = useState<UploadPhase>('idle');
 
@@ -225,6 +268,7 @@ const useConvertFile = (
       // passing null made peekJobToolSlug useless for the highest-volume tool on the site.
       markJobStarted(data.jobId, getToolSlug(), mediaKind, variables.compress);
       noteJobStems(data.jobId, variables.options);
+      noteJobScale(data.jobId, variables.options);
       analytics.track(
         EVENTS.JOB_STARTED,
         {
@@ -234,6 +278,8 @@ const useConvertFile = (
           ...variables.compress,
           // MM201: a stem split's count; nothing for every other job.
           ...stemsPropOf(variables.options),
+          // MM195: an AI upscale's size; nothing for every other job.
+          ...scalePropOf(variables.options),
         },
         { job_id: data.jobId, media_kind: mediaKind },
       );
@@ -245,12 +291,15 @@ const useConvertFile = (
       // Two events, deliberately. upload_failed is the funnel-stage signal (priority 0 —
       // a lost conversion); client_error is the engineering signal, deduped and capped.
       const tooSmall = error instanceof TargetTooSmallError ? error : null;
+      const tooLarge = error instanceof UpscaleTooLargeError ? error : null;
+      const refusal = tooSmall ?? tooLarge;
       analytics.track(
         EVENTS.UPLOAD_FAILED,
         {
           // MM185: a target below the video's smallest possible size is a refusal, not a fault.
-          reason: tooSmall ? tooSmall.reason : error.message || 'unknown',
-          ...(tooSmall ? { status: tooSmall.status } : {}),
+          // MM195: so is an upscale whose result would pass the server's limit.
+          reason: refusal ? refusal.reason : error.message || 'unknown',
+          ...(refusal ? { status: refusal.status } : {}),
           size_bytes: variables.file.size,
           transport: getFileType(variables.file) === 'video' ? 'presigned_put' : 'post',
         },
@@ -259,6 +308,22 @@ const useConvertFile = (
       onError?.(error);
       // The panel explains a too-small target in place (with the smallest size); no toast, no error report.
       if (tooSmall) return;
+      // MM195: say why in the visitor's language, with the size that fits; not a fault to report.
+      if (tooLarge) {
+        const args = {
+          scale: tooLarge.scale,
+          width: formatNumber(tooLarge.width),
+          height: formatNumber(tooLarge.height),
+          limit: formatNumber(Math.floor(tooLarge.maxPixels / 1_000_000)),
+          largest: tooLarge.largestScale,
+        };
+        toast.error(t('error:toasts.upscaleTooLarge', args), {
+          description: tooLarge.largestScale > 0
+            ? t('error:toasts.upscaleTooLargeFits', args)
+            : t('error:toasts.upscaleTooLargeNone', args),
+        });
+        return;
+      }
       reportError(analytics, error, { stage: 'conversion_upload' });
       toast.error(t('error:toasts.conversionStartFailed'), {
         description: error.message || t('error:toasts.unexpectedFallback'),
