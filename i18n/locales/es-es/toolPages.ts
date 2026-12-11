@@ -466,7 +466,7 @@ const esToolPages = {
         },
         {
           question: '¿Es gratis? ¿Cuántas fotos puedo limpiar?',
-          answer: 'Sí. Cada limpieza es una subida a través del conversor estándar, así que cuenta para el cupo diario de operaciones: por defecto, 5 al día sin cuenta y hasta 200 MB por archivo, 30 al día con una cuenta gratuita y archivos de hasta 1 GB, 300 con Premium y 700 con Pro. Un trabajo que falla devuelve su unidad. Las cifras actuales están en la página de precios.',
+          answer: 'Sí. Cada limpieza es una subida a través del conversor estándar, así que cuenta como un trabajo estándar. Sin cuenta puedes limpiar fotos hasta un cupo diario; una cuenta gratuita amplía ese cupo y el archivo más grande que puedes enviar, y Premium y Pro amplían ambos de nuevo. Un trabajo que falla devuelve su unidad. La página de precios muestra las cifras de cada plan, leídas en directo de nuestros servidores.',
         },
       ],
       related: [
@@ -739,7 +739,7 @@ const esToolPages = {
       faq: [
         {
           question: '¿Redimensionar cuesta algo?',
-          answer: 'Ni cuenta ni pago para la herramienta estándar. Cada redimensionado es una operación diaria: 5 al día para visitantes y 30 para una cuenta gratuita por defecto, con un límite por archivo de 200 MB y 1 GB respectivamente. Premium y Pro elevan las cifras a 300 y 700. Consulta /pricing para ver los números vigentes hoy.',
+          answer: 'Ni cuenta ni pago para la herramienta estándar. Cada redimensionado es un trabajo estándar. Un visitante tiene un cupo diario y un límite de tamaño por archivo; una cuenta gratuita amplía ambos, y Premium y Pro los amplían de nuevo. Consulta /pricing para ver las cifras vigentes hoy.',
         },
         {
           question: '¿Cómo conservo la relación de aspecto?',
@@ -1036,7 +1036,7 @@ const esToolPages = {
       faq: [
         {
           question: '¿Convertir una imagen a PDF es gratis?',
-          answer: 'Sí para la herramienta estándar. Cada conversión gasta una operación diaria: 5 al día como visitante con un límite por archivo de 200 MB, 30 al día y 1 GB con una cuenta gratuita, y 300 o 700 en Premium o Pro, todo por defecto y detallado en /pricing.',
+          answer: 'Sí para la herramienta estándar. Cada conversión gasta un trabajo estándar de un cupo diario que crece con tu plan, de visitante a cuenta gratuita, Premium y Pro, y el límite de tamaño de archivo crece con él. /pricing recoge las cifras.',
         },
         {
           question: '¿La foto se vuelve a comprimir dentro del PDF?',
@@ -1185,7 +1185,7 @@ const esToolPages = {
       faq: [
         {
           question: '¿Convertir PDF a JPG es gratis?',
-          answer: 'Sí para la herramienta estándar. Un PDF, tenga las páginas que tenga, es una operación diaria: 5 al día como visitante con un límite por archivo de 200 MB, 30 al día y 1 GB con una cuenta gratuita, 300 en Premium y 700 en Pro, todo por defecto y detallado en /pricing.',
+          answer: 'Sí para la herramienta estándar. Un PDF, tenga las páginas que tenga, es un trabajo estándar. Cuántos puedes hacer al día y lo grande que puede ser cada PDF aumentan de visitante a cuenta gratuita, Premium y Pro; /pricing muestra las cifras actuales.',
         },
         {
           question: '¿Cuántas imágenes obtendré?',
@@ -1297,7 +1297,7 @@ const esToolPages = {
         '«Eliminar la pista de audio» añade -an. Si no, el audio lo recodifica el codificador AAC nativo de FFmpeg con su tasa de bits por defecto (no se pasa -b:a; para estéreo suele rondar los 128 kbps), que es una fracción pequeña del archivo en cualquier nivel.',
         'La compresión se basa en el CRF, así que el tamaño de salida depende del contenido: unas diapositivas estáticas se comprimen mucho más que el confeti o el agua. El servidor valida que el CRF esté entre 0 y 51 y que el nivel de compresión sea uno de los tres nombres antes de empezar a codificar.',
         'Un tamaño objetivo es una codificación en dos pasadas. La pasada 1 analiza el vídeo sin audio y escribe un archivo de estadísticas; la pasada 2 codifica con la tasa de bits media calculada (-b:v con -pass 2 para libx264 y libvpx-vp9, x265-params pass=2 para libx265). El presupuesto es el objetivo menos un 4% por la deriva del control de tasa y la sobrecarga del contenedor, menos el audio, que baja de 128 a 32 kbps a medida que el objetivo se reduce. Un tamaño objetivo no se puede combinar con un CRF ni con una tasa de bits.',
-        'El planificador calcula cuántos bits recibiría cada píxel de cada fotograma y baja el lado corto a 1080, 720 o 480 cuando son muy pocos (0,05 bits por píxel para H.264, 0,035 para H.265 y VP9); nunca amplía. Si el archivo codificado aún supera el objetivo, se repite una vez con una tasa de bits reducida en proporción al exceso; si también lo supera, el archivo se borra y el trabajo falla, y el trabajo fallido devuelve su operación diaria.',
+        'El planificador calcula cuántos bits recibiría cada píxel de cada fotograma y baja el lado corto a 1080, 720 o 480 cuando son muy pocos (0,05 bits por píxel para H.264, 0,035 para H.265 y VP9); nunca amplía. Si el archivo codificado aún supera el objetivo, se repite una vez con una tasa de bits reducida en proporción al exceso; si también lo supera, el archivo se borra y el trabajo falla, y un trabajo fallido no se cuenta entre tus trabajos estándar.',
         'Antes de codificar, el servidor analiza el archivo subido. Cuando el objetivo está por debajo de lo que permite la duración del vídeo (al menos 100 kbps de imagen más el audio mínimo y la sobrecarga del contenedor), la solicitud se rechaza al instante con el tamaño más pequeño que funcionaría, para que subas el objetivo o recortes el vídeo.',
         'La subida también se pone en cola para el análisis automático de contenido que recibe toda conversión estándar: se muestrean fotogramas que describe un modelo de visión local, y el audio se transcribe en nuestro propio hardware. El resultado del análisis se guarda con el trabajo y no se comparte.',
       ],
@@ -1391,7 +1391,7 @@ const esToolPages = {
         },
         {
           question: '¿Comprimir un vídeo es gratis? ¿Qué límites tiene?',
-          answer: 'Por defecto, un visitante tiene 5 operaciones al día con archivos de hasta 200 MB y 5 minutos de vídeo, y una salida de hasta 1080p; una cuenta gratuita lo amplía a 30 al día, 1 GB y 20 minutos. Una compresión que falla se reembolsa. Las cifras actuales están en la página de precios.',
+          answer: 'Sí. Cada compresión es un trabajo estándar. Sin cuenta tienes un cupo diario con límites de tamaño de archivo, duración del vídeo y resolución de salida; una cuenta gratuita amplía los cuatro, y Premium y Pro los amplían de nuevo. Una compresión que falla se reembolsa. La página de precios muestra las cifras actuales de cada plan.',
         },
       ],
       related: [
@@ -1689,7 +1689,7 @@ const esToolPages = {
         },
         {
           question: '¿Extraer audio es gratis y cuánto puede durar el vídeo que subo?',
-          answer: 'Sí. De forma predeterminada, un visitante puede ejecutar 5 operaciones al día con archivos de hasta 200 MB y 5 minutos; una cuenta gratuita permite 30 al día, 1 GB y 20 minutos; Premium admite 5 GB y 2 horas. Los límites actuales se indican en la página de precios.',
+          answer: 'Sí. Cada extracción es un trabajo estándar. Tu plan fija cuántos puedes hacer al día y lo grande y largo que puede ser cada vídeo; una cuenta gratuita amplía los tres respecto a un visitante, y Premium y Pro los amplían de nuevo. Los límites actuales están en la página de precios.',
         },
       ],
       supportedFormats: {
@@ -3795,8 +3795,8 @@ const esToolPages = {
           answer: 'El vídeo y el audio de más de 100 MB solo se suben cuando lo pides, así que nunca envías un archivo grande por accidente.',
         },
         {
-          question: '¿Cuenta para mis conversiones diarias?',
-          answer: 'No. La inspección es gratuita y no consume ninguna operación.',
+          question: '¿Cuenta para mis trabajos estándar?',
+          answer: 'No. La inspección es gratuita y no consume ningún trabajo estándar.',
         },
         {
           question: '¿Los datos se envían a terceros?',

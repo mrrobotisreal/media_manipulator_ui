@@ -277,8 +277,8 @@ const frToolPages = {
           answer: 'Les vidéos et fichiers audio de plus de 100 Mo ne sont importés que lorsque vous le demandez, pour que vous n’envoyiez jamais un gros fichier par accident.',
         },
         {
-          question: 'Est-ce décompté de mes conversions quotidiennes ?',
-          answer: 'Non. L’inspection est gratuite et ne consomme pas d’opération.',
+          question: 'Est-ce décompté de mes tâches standard ?',
+          answer: 'Non. L’inspection est gratuite et ne consomme pas de tâche standard.',
         },
         {
           question: 'Les données sont-elles envoyées à un tiers ?',
@@ -4968,7 +4968,7 @@ const frToolPages = {
         },
         {
           question: 'Est-ce gratuit, et combien de photos puis-je nettoyer ?',
-          answer: 'Oui. Chaque suppression est un téléversement via le convertisseur standard, et compte donc sur le quota quotidien d’opérations : par défaut 5 par jour sans compte et jusqu’à 200 Mo par fichier, 30 par jour avec un compte gratuit et des fichiers jusqu’à 1 Go, 300 avec Premium et 700 avec Pro. Une tâche qui échoue rend son unité. Les chiffres en vigueur sont sur la page des tarifs.',
+          answer: 'Oui. Chaque suppression est un téléversement via le convertisseur standard, et compte donc pour une tâche standard. Sans compte, vous pouvez nettoyer des photos dans la limite d’un quota quotidien ; un compte gratuit relève ce quota et la taille maximale de fichier que vous pouvez envoyer, et Premium et Pro relèvent encore les deux. Une tâche qui échoue rend son unité. La page des tarifs indique les chiffres de chaque offre, lus en direct sur nos serveurs.',
         },
       ],
       related: [
@@ -5241,7 +5241,7 @@ const frToolPages = {
       faq: [
         {
           question: 'Le redimensionnement coûte-t-il quelque chose ?',
-          answer: 'Ni compte ni paiement pour l’outil standard. Chaque redimensionnement compte pour une opération quotidienne : 5 par jour pour les visiteurs et 30 pour un compte gratuit par défaut, avec un plafond par fichier de 200 Mo et 1 Go respectivement. Premium et Pro portent ces nombres à 300 et 700. Consultez /pricing pour les chiffres en vigueur aujourd’hui.',
+          answer: 'Ni compte ni paiement pour l’outil standard. Chaque redimensionnement est une tâche standard. Un visiteur dispose d’un quota quotidien et d’un plafond de taille par fichier ; un compte gratuit relève les deux, et Premium et Pro les relèvent encore. Consultez /pricing pour les chiffres en vigueur aujourd’hui.',
         },
         {
           question: 'Comment conserver les proportions ?',
@@ -5538,7 +5538,7 @@ const frToolPages = {
       faq: [
         {
           question: 'La conversion d’image en PDF est-elle gratuite ?',
-          answer: 'Oui pour l’outil standard. Chaque conversion consomme une opération quotidienne : 5 par jour en tant que visiteur avec un plafond de 200 Mo par fichier, 30 par jour et 1 Go avec un compte gratuit, et 300 ou 700 avec Premium ou Pro, le tout par défaut et indiqué sur /pricing.',
+          answer: 'Oui pour l’outil standard. Chaque conversion consomme une tâche standard d’un quota quotidien qui augmente avec votre offre, du visiteur au compte gratuit, puis à Premium et Pro, et le plafond de taille de fichier augmente avec lui. /pricing indique les chiffres.',
         },
         {
           question: 'La photo est-elle recompressée dans le PDF ?',
@@ -5687,7 +5687,7 @@ const frToolPages = {
       faq: [
         {
           question: 'La conversion de PDF en JPG est-elle gratuite ?',
-          answer: 'Oui pour l’outil standard. Un PDF, quel que soit son nombre de pages, compte pour une opération quotidienne : 5 par jour en tant que visiteur avec un plafond de 200 Mo par fichier, 30 par jour et 1 Go avec un compte gratuit, 300 avec Premium et 700 avec Pro, le tout par défaut et indiqué sur /pricing.',
+          answer: 'Oui pour l’outil standard. Un PDF, quel que soit son nombre de pages, est une tâche standard. Le nombre de tâches que vous pouvez lancer par jour et la taille maximale de chaque PDF augmentent du visiteur au compte gratuit, puis à Premium et Pro ; /pricing affiche les chiffres actuels.',
         },
         {
           question: 'Combien d’images vais-je obtenir ?',
@@ -5799,7 +5799,7 @@ const frToolPages = {
         'Supprimer la piste audio ajoute -an. Sinon, l’audio est réencodé par l’encodeur AAC natif de FFmpeg à son débit par défaut (aucun -b:a n’est passé ; pour la stéréo, c’est typiquement environ 128 kbps), ce qui représente une petite fraction du fichier à n’importe quel niveau.',
         'La compression est pilotée par le CRF, donc la taille de sortie dépend du contenu : des diapositives statiques se compressent bien plus fort que des confettis ou de l’eau. Le serveur valide le CRF entre 0 et 51 et le niveau de compression parmi les trois noms avant tout encodage.',
         'Une taille cible est un encodage en deux passes. La passe 1 analyse la vidéo sans l’audio et écrit un fichier de statistiques ; la passe 2 encode au débit moyen calculé (-b:v avec -pass 2 pour libx264 et libvpx-vp9, x265-params pass=2 pour libx265). Le budget est la cible moins 4 % pour la dérive du contrôle de débit et le surcoût du conteneur, moins l’audio, qui descend de 128 à 32 kbit/s à mesure que la cible diminue. Une taille cible ne peut pas être combinée avec un CRF ou un débit.',
-        'Le planificateur calcule combien de bits recevrait chaque pixel de chaque image et ramène le petit côté à 1080, 720 ou 480 quand c’est trop peu (0,05 bit par pixel pour H.264, 0,035 pour H.265 et VP9) ; il n’agrandit jamais. Si le fichier encodé dépasse encore la cible, l’encodage est relancé une fois avec un débit réduit en proportion du dépassement ; s’il dépasse encore, le fichier est supprimé et la tâche échoue, et la tâche échouée rend son opération du jour.',
+        'Le planificateur calcule combien de bits recevrait chaque pixel de chaque image et ramène le petit côté à 1080, 720 ou 480 quand c’est trop peu (0,05 bit par pixel pour H.264, 0,035 pour H.265 et VP9) ; il n’agrandit jamais. Si le fichier encodé dépasse encore la cible, l’encodage est relancé une fois avec un débit réduit en proportion du dépassement ; s’il dépasse encore, le fichier est supprimé et la tâche échoue, et une tâche échouée n’est pas décomptée de vos tâches standard.',
         'Avant tout encodage, le serveur analyse le fichier envoyé. Quand la cible est inférieure à ce que permet la durée de la vidéo (au moins 100 kbit/s d’image plus l’audio le plus faible et le surcoût du conteneur), la demande est refusée tout de suite avec la plus petite taille possible, pour que vous puissiez relever la cible ou couper la vidéo.',
         'Le téléversement est aussi mis en file pour l’analyse automatisée de contenu que reçoit chaque conversion standard : des images sont échantillonnées et décrites par un modèle de vision local, et l’audio est transcrit sur notre propre matériel. Le résultat de l’analyse est stocké avec la tâche, pas partagé.',
       ],
@@ -5893,7 +5893,7 @@ const frToolPages = {
         },
         {
           question: 'Compresser une vidéo est-il gratuit, et quelles sont les limites ?',
-          answer: 'Par défaut, un visiteur dispose de 5 opérations par jour avec des fichiers jusqu’à 200 Mo et 5 minutes de vidéo, sortie jusqu’en 1080p ; un compte gratuit porte cela à 30 par jour, 1 Go et 20 minutes. Une compression qui échoue est remboursée. Les chiffres en vigueur sont sur la page des tarifs.',
+          answer: 'Oui. Chaque compression est une tâche standard. Sans compte, vous disposez d’un quota quotidien avec des plafonds de taille de fichier, de durée de vidéo et de résolution de sortie ; un compte gratuit relève les quatre, et Premium et Pro les relèvent encore. Une compression qui échoue est remboursée. La page des tarifs affiche les chiffres actuels de chaque offre.',
         },
       ],
       related: [
@@ -6191,7 +6191,7 @@ const frToolPages = {
         },
         {
           question: 'L’extraction audio est-elle gratuite, et quelle durée de vidéo puis-je importer ?',
-          answer: 'Oui. Par défaut, un visiteur peut lancer 5 opérations par jour sur des fichiers jusqu’à 200 Mo et 5 minutes ; un compte gratuit permet 30 opérations par jour, 1 Go et 20 minutes ; Premium accepte 5 Go et 2 heures. Les limites en vigueur sont indiquées sur la page des tarifs.',
+          answer: 'Oui. Chaque extraction est une tâche standard. Votre offre fixe combien vous pouvez en lancer par jour, ainsi que la taille et la durée maximales de chaque vidéo ; un compte gratuit relève les trois par rapport à un visiteur, et Premium et Pro les relèvent encore. La page des tarifs indique les limites actuelles.',
         },
       ],
       supportedFormats: {

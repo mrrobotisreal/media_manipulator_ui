@@ -815,7 +815,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Is it free, and how many photos can I strip?',
         answer:
-          'Yes. Each strip is one upload through the standard converter, so it counts against the daily operations allowance: by default 5 a day without an account and up to 200 MB per file, 30 a day with a free account and files up to 1 GB, 300 with Premium and 700 with Pro. A job that fails gives its unit back. The live numbers are on the pricing page.',
+          'Yes. Each strip is one upload through the standard converter, so it counts as one everyday job. You can strip photos without an account up to a daily allowance; a free account raises that allowance and the largest file you can send, and Premium and Pro raise both again. A job that fails gives its unit back. The pricing page lists each plan\'s numbers, read live from our servers.',
       },
     ],
     related: [
@@ -916,7 +916,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'Remove the audio track adds -an. Otherwise the audio is re-encoded by the FFmpeg native AAC encoder at its default bitrate (no -b:a is passed; for stereo that is typically about 128 kbps), which is a small fraction of the file at any level.',
       'Compression is CRF-driven, so the output size follows the content: static slides compress far harder than confetti or water. The server validates CRF to 0 to 51 and the compression level to one of the three names before any encoding starts.',
       'A target size is a two-pass encode. Pass 1 analyses the video with the audio off and writes a stats file; pass 2 encodes at the planned average bitrate (-b:v with -pass 2 for libx264 and libvpx-vp9, x265-params pass=2 for libx265). The budget is the target less 4% for rate-control drift and the container overhead, minus the audio, which steps down from 128 to 32 kbps as the target shrinks. A target size cannot be combined with a CRF or a bitrate.',
-      'The planner works out how many bits each pixel of each frame would get and steps the short side down to 1080, 720 or 480 when that is too few (0.05 bits per pixel for H.264, 0.035 for H.265 and VP9); it never scales up. If the encoded file is still over the target it runs once more at a bitrate scaled by the overshoot; if that is over too, the file is deleted and the job fails, and the failed job gives its daily operation back.',
+      'The planner works out how many bits each pixel of each frame would get and steps the short side down to 1080, 720 or 480 when that is too few (0.05 bits per pixel for H.264, 0.035 for H.265 and VP9); it never scales up. If the encoded file is still over the target it runs once more at a bitrate scaled by the overshoot; if that is over too, the file is deleted and the job fails, and a failed job is not counted against your everyday jobs.',
       'Before any encoding the server probes the upload. When the target is below what the video\'s length allows (at least 100 kbps of picture plus the smallest audio and the container overhead), the request is refused at once with the smallest size that would work, so you can raise the target or trim the video.',
       'The upload is also queued for the automated content analysis that every standard conversion receives: frames are sampled and described by a local vision model, and audio is transcribed on our own hardware. The analysis result is stored with the job, not shared.',
     ],
@@ -979,7 +979,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Is compressing a video free, and what are the limits?',
         answer:
-          'By default a guest gets 5 operations a day with files up to 200 MB and 5 minutes of video, output up to 1080p; a free account raises that to 30 a day, 1 GB and 20 minutes. A compression that fails is refunded. The current numbers are on the pricing page.',
+          'Yes. Each compression is one everyday job. Without an account you get a daily allowance with caps on file size, video length and output resolution; a free account raises all four, and Premium and Pro raise them again. A compression that fails is refunded. The pricing page shows the current numbers for every plan.',
       },
     ],
     related: [
@@ -2519,7 +2519,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Does resizing cost anything?',
         answer:
-          'No account and no payment for the standard tool. Each resize is one daily operation: 5 per day for guests and 30 for a free account by default, with a 200 MB and 1 GB per-file cap respectively. Premium and Pro raise the counts to 300 and 700. See /pricing for the numbers in force today.',
+          'No account and no payment for the standard tool. Each resize is one everyday job. A guest has a daily allowance and a per-file size cap; a free account raises both, and Premium and Pro raise them again. See /pricing for the numbers in force today.',
       },
       {
         question: 'How do I keep the aspect ratio?',
@@ -2938,7 +2938,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Is the image to PDF conversion free?',
         answer:
-          'Yes for the standard tool. Each conversion spends one daily operation: 5 a day as a guest with a 200 MB file cap, 30 a day and 1 GB with a free account, and 300 or 700 on Premium or Pro, all by default and listed on /pricing.',
+          'Yes for the standard tool. Each conversion spends one everyday job from a daily allowance that grows with your plan, from guest to free account to Premium and Pro, and the file size cap grows with it. /pricing lists the numbers.',
       },
       {
         question: 'Is the photo re-compressed inside the PDF?',
@@ -3287,7 +3287,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Is PDF to JPG conversion free?',
         answer:
-          'Yes for the standard tool. One PDF, however many pages, is one daily operation: 5 per day as a guest with a 200 MB per-file cap, 30 per day and 1 GB with a free account, 300 on Premium and 700 on Pro, all by default and shown on /pricing.',
+          'Yes for the standard tool. One PDF, however many pages, is one everyday job. How many you can run a day, and how large each PDF may be, rise from guest to free account to Premium and Pro; /pricing shows the current numbers.',
       },
       {
         question: 'How many images will I get?',
@@ -7965,7 +7965,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Is extracting audio free, and how long a video can I upload?',
         answer:
-          'Yes. By default a guest can run 5 operations a day on files up to 200 MB and 5 minutes; a free account allows 30 a day, 1 GB and 20 minutes; Premium takes 5 GB and 2 hours. Current limits are listed on the pricing page.',
+          'Yes. Each extraction is one everyday job. Your plan sets how many you can run a day and how large and how long each video may be; a free account raises all three over a guest, and Premium and Pro raise them again. The pricing page lists the current limits.',
       },
     ],
     related: [

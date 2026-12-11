@@ -278,8 +278,8 @@ const itToolPages = {
           answer: 'Video e audio oltre 100 MB vengono caricati solo quando lo chiedi, così non invii mai un file grande per sbaglio.',
         },
         {
-          question: 'Conta nelle mie conversioni giornaliere?',
-          answer: 'No. L\'ispezione è gratuita e non consuma un\'operazione.',
+          question: 'Conta nei miei lavori standard?',
+          answer: 'No. L\'ispezione è gratuita e non consuma un lavoro standard.',
         },
         {
           question: 'I dati vengono inviati a terzi?',
@@ -4969,7 +4969,7 @@ const itToolPages = {
         },
         {
           question: 'È gratuito, e quante foto posso ripulire?',
-          answer: 'Sì. Ogni rimozione è un caricamento attraverso il convertitore standard, quindi conta nella quota giornaliera di operazioni: per impostazione predefinita 5 al giorno senza account e fino a 200 MB per file, 30 al giorno con un account gratuito e file fino a 1 GB, 300 con Premium e 700 con Pro. Un lavoro che fallisce restituisce la sua unità. I numeri aggiornati sono nella pagina dei prezzi.',
+          answer: 'Sì. Ogni rimozione è un caricamento attraverso il convertitore standard, quindi conta come un lavoro standard. Senza account puoi ripulire foto fino a una quota giornaliera; un account gratuito alza quella quota e il file più grande che puoi inviare, e Premium e Pro alzano di nuovo entrambi. Un lavoro che fallisce restituisce la sua unità. La pagina dei prezzi riporta i numeri di ogni piano, letti in tempo reale dai nostri server.',
         },
       ],
       related: [
@@ -5242,7 +5242,7 @@ const itToolPages = {
       faq: [
         {
           question: 'Ridimensionare costa qualcosa?',
-          answer: 'Nessun account e nessun pagamento per lo strumento standard. Ogni ridimensionamento è un\'operazione giornaliera: 5 al giorno per gli ospiti e 30 per un account gratuito per impostazione predefinita, con un limite per file rispettivamente di 200 MB e 1 GB. Premium e Pro portano i conteggi a 300 e 700. Vedi /pricing per i numeri in vigore oggi.',
+          answer: 'Nessun account e nessun pagamento per lo strumento standard. Ogni ridimensionamento è un lavoro standard. Un ospite ha una quota giornaliera e un limite di dimensione per file; un account gratuito alza entrambi, e Premium e Pro li alzano ancora. Vedi /pricing per i numeri in vigore oggi.',
         },
         {
           question: 'Come mantengo le proporzioni?',
@@ -5539,7 +5539,7 @@ const itToolPages = {
       faq: [
         {
           question: 'La conversione da immagine a PDF è gratuita?',
-          answer: 'Sì per lo strumento standard. Ogni conversione consuma un\'operazione giornaliera: 5 al giorno come ospite con un limite di 200 MB per file, 30 al giorno e 1 GB con un account gratuito, e 300 o 700 con Premium o Pro, tutti valori predefiniti ed elencati su /pricing.',
+          answer: 'Sì per lo strumento standard. Ogni conversione spende un lavoro standard da una quota giornaliera che cresce con il tuo piano, da ospite ad account gratuito, a Premium e Pro, e il limite di dimensione del file cresce con essa. /pricing riporta i numeri.',
         },
         {
           question: 'La foto viene ricompressa dentro il PDF?',
@@ -5688,7 +5688,7 @@ const itToolPages = {
       faq: [
         {
           question: 'La conversione da PDF a JPG è gratuita?',
-          answer: 'Sì per lo strumento standard. Un PDF, qualunque sia il numero di pagine, è un\'operazione giornaliera: 5 al giorno come ospite con un limite di 200 MB per file, 30 al giorno e 1 GB con un account gratuito, 300 con Premium e 700 con Pro, tutti valori predefiniti e mostrati su /pricing.',
+          answer: 'Sì per lo strumento standard. Un PDF, qualunque sia il numero di pagine, è un lavoro standard. Quanti puoi eseguirne al giorno e quanto può essere grande ogni PDF crescono da ospite ad account gratuito, a Premium e Pro; /pricing mostra i numeri attuali.',
         },
         {
           question: 'Quante immagini otterrò?',
@@ -5800,7 +5800,7 @@ const itToolPages = {
         'Rimuovi la traccia audio aggiunge -an. Altrimenti l\'audio viene ricodificato dall\'encoder AAC nativo di FFmpeg al suo bitrate predefinito (non viene passato -b:a; per lo stereo è tipicamente circa 128 kbps), che è una piccola frazione del file a qualsiasi livello.',
         'La compressione è guidata dal CRF, quindi la dimensione di output segue il contenuto: le diapositive statiche si comprimono molto più dei coriandoli o dell\'acqua. Il server convalida il CRF tra 0 e 51 e il livello di compressione a uno dei tre nomi prima che inizi qualsiasi codifica.',
         'Una dimensione obiettivo è una codifica in due passate. La passata 1 analizza il video senza audio e scrive un file di statistiche; la passata 2 codifica al bitrate medio calcolato (-b:v con -pass 2 per libx264 e libvpx-vp9, x265-params pass=2 per libx265). Il budget è l\'obiettivo meno il 4% per la deriva del controllo di bitrate e l\'overhead del contenitore, meno l\'audio, che scende da 128 a 32 kbps man mano che l\'obiettivo si riduce. Una dimensione obiettivo non si può combinare con un CRF o un bitrate.',
-        'Il pianificatore calcola quanti bit riceverebbe ogni pixel di ogni fotogramma e abbassa il lato corto a 1080, 720 o 480 quando sono troppo pochi (0,05 bit per pixel per H.264, 0,035 per H.265 e VP9); non ingrandisce mai. Se il file codificato supera ancora l\'obiettivo, la codifica viene ripetuta una volta con un bitrate ridotto in proporzione allo sforamento; se supera anche quella, il file viene eliminato e il job fallisce, e il job fallito restituisce la sua operazione giornaliera.',
+        'Il pianificatore calcola quanti bit riceverebbe ogni pixel di ogni fotogramma e abbassa il lato corto a 1080, 720 o 480 quando sono troppo pochi (0,05 bit per pixel per H.264, 0,035 per H.265 e VP9); non ingrandisce mai. Se il file codificato supera ancora l\'obiettivo, la codifica viene ripetuta una volta con un bitrate ridotto in proporzione allo sforamento; se supera anche quella, il file viene eliminato e il job fallisce, e un job fallito non viene conteggiato nei tuoi lavori standard.',
         'Prima di qualsiasi codifica il server analizza il caricamento. Quando l\'obiettivo è sotto ciò che la durata del video consente (almeno 100 kbps di immagine più l\'audio minimo e l\'overhead del contenitore), la richiesta viene rifiutata subito con la dimensione più piccola che funzionerebbe, così puoi alzare l\'obiettivo o tagliare il video.',
         'Il caricamento viene anche messo in coda per l\'analisi automatica dei contenuti che ogni conversione standard riceve: i fotogrammi vengono campionati e descritti da un modello di visione locale e l\'audio viene trascritto sul nostro hardware. Il risultato dell\'analisi viene conservato con il lavoro, non condiviso.',
       ],
@@ -5894,7 +5894,7 @@ const itToolPages = {
         },
         {
           question: 'Comprimere un video è gratuito, e quali sono i limiti?',
-          answer: 'Per impostazione predefinita un ospite ha 5 operazioni al giorno con file fino a 200 MB e 5 minuti di video, output fino a 1080p; un account gratuito porta il limite a 30 al giorno, 1 GB e 20 minuti. Una compressione che fallisce viene rimborsata. I numeri attuali sono nella pagina dei prezzi.',
+          answer: 'Sì. Ogni compressione è un lavoro standard. Senza account hai una quota giornaliera con limiti su dimensione del file, durata del video e risoluzione di uscita; un account gratuito alza tutti e quattro, e Premium e Pro li alzano ancora. Una compressione che fallisce viene rimborsata. La pagina dei prezzi mostra i numeri attuali di ogni piano.',
         },
       ],
       related: [
@@ -6192,7 +6192,7 @@ const itToolPages = {
         },
         {
           question: 'Estrarre l\'audio è gratis, e quanto può essere lungo il video che carico?',
-          answer: 'Sì. Per impostazione predefinita un ospite può eseguire 5 operazioni al giorno su file fino a 200 MB e 5 minuti; un account gratuito consente 30 al giorno, 1 GB e 20 minuti; Premium arriva a 5 GB e 2 ore. I limiti attuali sono elencati nella pagina dei prezzi.',
+          answer: 'Sì. Ogni estrazione è un lavoro standard. Il tuo piano stabilisce quante puoi eseguirne al giorno e quanto può essere grande e lungo ogni video; un account gratuito alza tutti e tre i limiti rispetto a un ospite, e Premium e Pro li alzano ancora. La pagina dei prezzi riporta i limiti attuali.',
         },
       ],
       supportedFormats: {

@@ -457,7 +457,7 @@ const deToolPages = {
         },
         {
           question: 'Ist es kostenlos, und wie viele Fotos kann ich bereinigen?',
-          answer: 'Ja. Jedes Bereinigen ist ein Upload über den Standardkonverter und zählt daher zum täglichen Vorgangskontingent: standardmäßig 5 pro Tag ohne Konto und bis zu 200 MB pro Datei, 30 pro Tag mit einem kostenlosen Konto und Dateien bis 1 GB, 300 mit Premium und 700 mit Pro. Ein fehlgeschlagener Auftrag gibt seine Einheit zurück. Die aktuellen Zahlen stehen auf der Preisseite.',
+          answer: 'Ja. Jedes Bereinigen ist ein Upload über den Standardkonverter und zählt daher als ein Standardauftrag. Ohne Konto können Sie Fotos bis zu einem Tageskontingent bereinigen; ein kostenloses Konto erhöht dieses Kontingent und die größte Datei, die Sie senden können, und Premium und Pro erhöhen beides noch einmal. Ein fehlgeschlagener Auftrag gibt seine Einheit zurück. Die Preisseite nennt die Zahlen jedes Tarifs, live von unseren Servern gelesen.',
         },
       ],
       related: [
@@ -730,7 +730,7 @@ const deToolPages = {
       faq: [
         {
           question: 'Kostet das Ändern der Größe etwas?',
-          answer: 'Kein Konto und keine Zahlung für das Standardtool. Jede Größenänderung ist ein täglicher Vorgang: standardmäßig 5 pro Tag für Gäste und 30 für ein kostenloses Konto, mit einer Grenze von 200 MB bzw. 1 GB pro Datei. Premium und Pro erhöhen die Zahlen auf 300 und 700. Siehe /pricing für die heute geltenden Zahlen.',
+          answer: 'Kein Konto und keine Zahlung für das Standardtool. Jede Größenänderung ist ein Standardauftrag. Ein Gast hat ein Tageskontingent und eine Größengrenze pro Datei; ein kostenloses Konto erhöht beides, und Premium und Pro erhöhen es noch einmal. Siehe /pricing für die heute geltenden Zahlen.',
         },
         {
           question: 'Wie behalte ich das Seitenverhältnis?',
@@ -1027,7 +1027,7 @@ const deToolPages = {
       faq: [
         {
           question: 'Ist die Umwandlung von Bild in PDF kostenlos?',
-          answer: 'Ja, für das Standardtool. Jede Konvertierung verbraucht einen täglichen Vorgang: 5 pro Tag als Gast mit einer Dateigrenze von 200 MB, 30 pro Tag und 1 GB mit einem kostenlosen Konto und 300 oder 700 bei Premium oder Pro, alles standardmäßig und auf /pricing aufgeführt.',
+          answer: 'Ja, für das Standardtool. Jede Konvertierung verbraucht einen Standardauftrag aus einem Tageskontingent, das mit Ihrem Tarif wächst, vom Gast über das kostenlose Konto bis zu Premium und Pro, und die Grenze für die Dateigröße wächst mit. /pricing nennt die Zahlen.',
         },
         {
           question: 'Wird das Foto im PDF erneut komprimiert?',
@@ -1176,7 +1176,7 @@ const deToolPages = {
       faq: [
         {
           question: 'Ist die Umwandlung von PDF in JPG kostenlos?',
-          answer: 'Ja, für das Standardtool. Ein PDF, egal mit wie vielen Seiten, ist ein täglicher Vorgang: 5 pro Tag als Gast mit einer Grenze von 200 MB pro Datei, 30 pro Tag und 1 GB mit einem kostenlosen Konto, 300 bei Premium und 700 bei Pro, alles standardmäßig und auf /pricing angezeigt.',
+          answer: 'Ja, für das Standardtool. Ein PDF, egal mit wie vielen Seiten, ist ein Standardauftrag. Wie viele Sie pro Tag ausführen können und wie groß jedes PDF sein darf, steigt vom Gast über das kostenlose Konto bis zu Premium und Pro; /pricing zeigt die aktuellen Zahlen.',
         },
         {
           question: 'Wie viele Bilder erhalte ich?',
@@ -1288,7 +1288,7 @@ const deToolPages = {
         '„Tonspur entfernen“ fügt -an hinzu. Andernfalls wird das Audio vom nativen AAC-Encoder von FFmpeg mit seiner Standard-Bitrate neu kodiert (es wird kein -b:a übergeben; für Stereo sind das typischerweise etwa 128 kbps), was bei jeder Stufe nur ein kleiner Bruchteil der Datei ist.',
         'Die Kompression ist CRF-gesteuert, die Ausgabegröße folgt also dem Inhalt: Statische Folien komprimieren weit stärker als Konfetti oder Wasser. Der Server prüft den CRF auf 0 bis 51 und die Kompressionsstufe auf einen der drei Namen, bevor eine Kodierung beginnt.',
         'Eine Zielgröße ist eine Kodierung in zwei Durchgängen. Durchgang 1 analysiert das Video ohne Audio und schreibt eine Statistikdatei; Durchgang 2 kodiert mit der geplanten mittleren Bitrate (-b:v mit -pass 2 für libx264 und libvpx-vp9, x265-params pass=2 für libx265). Das Budget ist das Ziel abzüglich 4 % für Schwankungen der Ratensteuerung und des Container-Overheads, minus das Audio, das mit kleiner werdendem Ziel von 128 auf 32 kbps sinkt. Eine Zielgröße lässt sich nicht mit einem CRF oder einer Bitrate kombinieren.',
-        'Der Planer berechnet, wie viele Bits jedes Pixel jedes Bildes bekäme, und senkt die kurze Seite auf 1080, 720 oder 480, wenn das zu wenig ist (0,05 Bit pro Pixel für H.264, 0,035 für H.265 und VP9); er skaliert nie hoch. Liegt die kodierte Datei noch über dem Ziel, läuft ein weiterer Durchgang mit einer um die Überschreitung skalierten Bitrate; liegt auch dieser darüber, wird die Datei gelöscht und der Auftrag schlägt fehl, und der fehlgeschlagene Auftrag gibt seinen Tagesvorgang zurück.',
+        'Der Planer berechnet, wie viele Bits jedes Pixel jedes Bildes bekäme, und senkt die kurze Seite auf 1080, 720 oder 480, wenn das zu wenig ist (0,05 Bit pro Pixel für H.264, 0,035 für H.265 und VP9); er skaliert nie hoch. Liegt die kodierte Datei noch über dem Ziel, läuft ein weiterer Durchgang mit einer um die Überschreitung skalierten Bitrate; liegt auch dieser darüber, wird die Datei gelöscht und der Auftrag schlägt fehl, und ein fehlgeschlagener Auftrag wird nicht auf Ihre Standardaufträge angerechnet.',
         'Vor jeder Kodierung prüft der Server den Upload. Liegt das Ziel unter dem, was die Länge des Videos zulässt (mindestens 100 kbps Bild plus das kleinste Audio und der Container-Overhead), wird die Anfrage sofort mit der kleinsten Größe abgelehnt, die funktionieren würde, damit Sie das Ziel erhöhen oder das Video kürzen können.',
         'Der Upload wird außerdem für die automatisierte Inhaltsanalyse eingereiht, die jede Standardkonvertierung erhält: Bilder werden abgetastet und von einem lokalen Bildmodell beschrieben, und das Audio wird auf unserer eigenen Hardware transkribiert. Das Analyseergebnis wird beim Auftrag gespeichert, nicht weitergegeben.',
       ],
@@ -1382,7 +1382,7 @@ const deToolPages = {
         },
         {
           question: 'Ist das Komprimieren eines Videos kostenlos, und welche Limits gibt es?',
-          answer: 'Standardmäßig erhält ein Gast 5 Vorgänge pro Tag mit Dateien bis 200 MB und 5 Minuten Video, Ausgabe bis 1080p; ein kostenloses Konto erhöht das auf 30 pro Tag, 1 GB und 20 Minuten. Eine fehlgeschlagene Kompression wird zurückerstattet. Die aktuellen Zahlen stehen auf der Preisseite.',
+          answer: 'Ja. Jede Kompression ist ein Standardauftrag. Ohne Konto erhalten Sie ein Tageskontingent mit Grenzen für Dateigröße, Videolänge und Ausgabeauflösung; ein kostenloses Konto erhöht alle vier, und Premium und Pro erhöhen sie noch einmal. Eine fehlgeschlagene Kompression wird zurückerstattet. Die Preisseite zeigt die aktuellen Zahlen für jeden Tarif.',
         },
       ],
       related: [
@@ -1680,7 +1680,7 @@ const deToolPages = {
         },
         {
           question: 'Ist das Extrahieren von Audio kostenlos, und wie lang darf ein hochgeladenes Video sein?',
-          answer: 'Ja. Standardmäßig kann ein Gast 5 Vorgänge pro Tag mit Dateien bis 200 MB und 5 Minuten ausführen; ein kostenloses Konto erlaubt 30 pro Tag, 1 GB und 20 Minuten; Premium nimmt 5 GB und 2 Stunden. Die aktuellen Limits stehen auf der Preisseite.',
+          answer: 'Ja. Jede Extraktion ist ein Standardauftrag. Ihr Tarif bestimmt, wie viele Sie pro Tag ausführen können und wie groß und wie lang jedes Video sein darf; ein kostenloses Konto erhöht alle drei Werte gegenüber einem Gast, und Premium und Pro erhöhen sie noch einmal. Die Preisseite nennt die aktuellen Limits.',
         },
       ],
       supportedFormats: {
@@ -3819,8 +3819,8 @@ const deToolPages = {
           answer: 'Video und Audio über 100 MB werden nur hochgeladen, wenn Sie es anfordern, damit Sie nie versehentlich eine große Datei senden.',
         },
         {
-          question: 'Zählt das gegen meine täglichen Konvertierungen?',
-          answer: 'Nein. Die Prüfung ist kostenlos und verbraucht keinen Vorgang.',
+          question: 'Zählt das zu meinen Standardaufträgen?',
+          answer: 'Nein. Die Prüfung ist kostenlos und verbraucht keinen Standardauftrag.',
         },
         {
           question: 'Werden die Daten an einen Dritten gesendet?',
