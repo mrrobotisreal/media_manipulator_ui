@@ -679,7 +679,7 @@
       "roomSize": "Размер помещения",
       "roomRange": "от 0% до 100%",
       "wetDry": "Микс Wet/Dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Сухой ← → Мокрый"
     },
     "delay": {
       "title": "Задержка и эхо",
