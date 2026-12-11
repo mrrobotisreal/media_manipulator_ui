@@ -530,7 +530,8 @@
       "generativeBadge": "גנרטיבי — לא ראיה",
       "originalCaption": "מקור (מוכן) · {{w}}×{{h}}",
       "failed": "המודל הזה נכשל",
-      "compareOriginal": "מקור"
+      "compareOriginal": "מקור",
+      "compareDescription": "התמונה המקורית לצד התוצאה של המודל הזה."
     }
   },
   "audioWaveformPanel": {
