@@ -77,6 +77,9 @@ const FIRST_LOAD = [
   'components/featured-editor-card.tsx',
   'components/tools/tool-catalog.tsx',
   'components/tools/catalog-count.tsx',
+  // MM194: AI video restoration's card (home + /tools) and its page's limits line.
+  'components/restoration/restoration-feature-card.tsx',
+  'components/restoration/restoration-limits-line.tsx',
   // MM153: the reviews marquee on all three pages (server HTML + one small island).
   'components/magicui/marquee.tsx',
   'components/reviews/review-card.tsx',
@@ -165,6 +168,15 @@ describe('MM155: /tools loads motion only after idle', () => {
     expect(staticImports(page)).toContain('@/components/featured-editor-card');
     expect(page.match(/variant="focal"/g)?.length).toBe(1);
     expect(page.match(/variant="quiet"/g)?.length).toBe(3);
+  });
+
+  it('MM194: the restoration card (home + /tools) is quiet too, so Darkroom stays each page’s one focal card', () => {
+    const card = read('components/restoration/restoration-feature-card.tsx');
+    expect(staticImports(card)).toContain('@/components/featured-editor-card');
+    expect(card).toMatch(/variant="quiet"/);
+    expect(card).not.toMatch(/variant="focal"/);
+    expect(read('app/(localized)/[lang]/tools/page.tsx')).toMatch(/<RestorationFeatureCard/);
+    expect(read('app/(localized)/[lang]/page.tsx')).toMatch(/<RestorationFeatureCard/);
   });
 
   it('the result-count NumberTicker is a next/dynamic chunk fetched behind the idle gate', () => {

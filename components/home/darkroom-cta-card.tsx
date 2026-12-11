@@ -18,7 +18,15 @@ import { editorDescriptorKey } from '@/lib/editors';
  *
  * MM181: the title says what Darkroom is, "Darkroom · Video editor", from lib/editors.ts.
  */
-export function DarkroomCtaCard() {
+export function DarkroomCtaCard({
+  className = 'mt-8 mb-8 w-full max-w-5xl',
+  stretch = false,
+}: {
+  /** Spacing and width. MM194: inside the home feature row the row owns the spacing. */
+  className?: string;
+  /** MM194: fill the row's height beside the restoration card. */
+  stretch?: boolean;
+} = {}) {
   const { t } = useLocalization(['interface']);
   const localized = useLocalizedHref();
 
@@ -28,7 +36,8 @@ export function DarkroomCtaCard() {
       testId="home-darkroom-card"
       section="home-darkroom"
       track="home.darkroom:open"
-      className="mt-8 mb-8 w-full max-w-5xl"
+      className={className}
+      stretch={stretch}
       href={localized('/tools/content-studio')}
       icon={<Clapperboard aria-hidden="true" className="h-7 w-7 text-data" />}
       title={

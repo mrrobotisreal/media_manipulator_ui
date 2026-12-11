@@ -3662,5 +3662,21 @@
     "missingBody": "当有 AI 应用请求连接你的账号时，会打开此页面。请从 AI 应用发起连接。",
     "failed": "出了点问题。请重试。",
     "retry": "重试"
+  },
+  "restorationFeature": {
+    "title_other": "用你自己的片段比较{{count}}个AI修复模型",
+    "titleFallback": "用你自己的片段比较AI修复模型",
+    "badge": "免费",
+    "body": "从任意视频中选取最多{{duration}}，将每个模型的结果与原片并排查看。",
+    "bodyFallback": "从任意视频中选取一小段，将每个模型的结果与原片并排查看。",
+    "cta": "比较模型",
+    "limits": {
+      "label": "修复限制",
+      "clip": "片段最长{{duration}}",
+      "source": "源视频最大{{width}} × {{height}}",
+      "models_other": "可比较{{count}}个模型",
+      "aiJob": "每次运行消耗1个AI任务",
+      "fallback": "仅限短片段，每次运行消耗1个AI任务"
+    }
   }
 }

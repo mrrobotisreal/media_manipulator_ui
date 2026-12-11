@@ -48,6 +48,9 @@ const UNGATED = [
   'components/tools/tool-catalog.tsx',
   'components/tools/catalog-count.tsx',
   'app/(localized)/[lang]/tools/page.tsx',
+  // MM194: the restoration card and limits line.
+  'components/restoration/restoration-feature-card.tsx',
+  'components/restoration/restoration-limits-line.tsx',
   // MM153: the reviews marquee.
   'components/magicui/marquee.tsx',
   'components/reviews/review-card.tsx',

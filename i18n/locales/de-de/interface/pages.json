@@ -3662,5 +3662,23 @@
     "missingBody": "Diese Seite öffnet sich, wenn eine KI-App sich mit Ihrem Konto verbinden möchte. Starten Sie die Verbindung in der KI-App.",
     "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
     "retry": "Erneut versuchen"
+  },
+  "restorationFeature": {
+    "title_one": "Vergleichen Sie {{count}} KI-Restaurierungsmodell an Ihrem eigenen Clip",
+    "title_other": "Vergleichen Sie {{count}} KI-Restaurierungsmodelle an Ihrem eigenen Clip",
+    "titleFallback": "Vergleichen Sie KI-Restaurierungsmodelle an Ihrem eigenen Clip",
+    "badge": "Kostenlos",
+    "body": "Wählen Sie bis zu {{duration}} aus einem beliebigen Video und sehen Sie das Ergebnis jedes Modells neben dem Original.",
+    "bodyFallback": "Wählen Sie einen kurzen Ausschnitt aus einem beliebigen Video und sehen Sie das Ergebnis jedes Modells neben dem Original.",
+    "cta": "Modelle vergleichen",
+    "limits": {
+      "label": "Grenzen der Restaurierung",
+      "clip": "Clips bis {{duration}}",
+      "source": "Quelle bis {{width}} × {{height}}",
+      "models_one": "{{count}} Modell zum Vergleichen",
+      "models_other": "{{count}} Modelle zum Vergleichen",
+      "aiJob": "Ein KI-Auftrag pro Durchlauf",
+      "fallback": "Nur kurze Clips, ein KI-Auftrag pro Durchlauf"
+    }
   }
 }

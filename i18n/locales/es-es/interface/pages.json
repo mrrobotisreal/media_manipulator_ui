@@ -3662,5 +3662,23 @@
     "missingBody": "Esta página se abre cuando una app de IA pide conectarse a tu cuenta. Inicia la conexión desde la app de IA.",
     "failed": "Algo ha fallado. Inténtalo de nuevo.",
     "retry": "Reintentar"
+  },
+  "restorationFeature": {
+    "title_one": "Compara {{count}} modelo de restauración con IA en tu propio clip",
+    "title_other": "Compara {{count}} modelos de restauración con IA en tu propio clip",
+    "titleFallback": "Compara modelos de restauración con IA en tu propio clip",
+    "badge": "Gratis",
+    "body": "Elige hasta {{duration}} de cualquier vídeo y mira el resultado de cada modelo junto al original.",
+    "bodyFallback": "Elige un fragmento corto de cualquier vídeo y mira el resultado de cada modelo junto al original.",
+    "cta": "Comparar modelos",
+    "limits": {
+      "label": "Límites de la restauración",
+      "clip": "Clips de hasta {{duration}}",
+      "source": "Origen de hasta {{width}} × {{height}}",
+      "models_one": "{{count}} modelo para comparar",
+      "models_other": "{{count}} modelos para comparar",
+      "aiJob": "Un trabajo de IA por ejecución",
+      "fallback": "Solo clips cortos, un trabajo de IA por ejecución"
+    }
   }
 }
