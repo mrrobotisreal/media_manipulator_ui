@@ -10,6 +10,7 @@ import { readMinutes, type ParsedArticle } from '@/lib/blog/article';
 import { getServerT } from '@/lib/i18n/server';
 import { FOUNDER_NAME } from '@/lib/seo';
 import { localizeHref } from '@/i18n/locales';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 const BACK_LINK =
   'inline-flex items-center gap-2 text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary font-medium text-sm transition-colors';
@@ -35,6 +36,7 @@ const IntroducingSumrak: React.FC<{ locale?: string; article: ParsedArticle }> =
         <div className="flex-1 min-w-0">
           <Panel level="1">
             <article>
+              <Breadcrumbs path="/blog/introducing-sumrak" locale={locale} />
               <div className="mb-4">
                 <Link href={localizeHref('/blog', loc)} data-track="blog.nav:back" className={BACK_LINK}>
                   {t('blog.post.backToBlog')}

@@ -16,7 +16,7 @@ export default async function TermsOfService({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLd path="/terms-of-service" />
+      <JsonLd path="/terms-of-service" locale={locale} />
       <TermsOfServicePage locale={locale} />
     </>
   );
