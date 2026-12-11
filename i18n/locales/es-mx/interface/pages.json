@@ -844,7 +844,7 @@
           },
           "plan": {
             "title": "Planear mi edición",
-            "body": "Para un cambio más grande, «Planear mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. En Darkroom, el plan tiene en su lugar un botón «Armarlo»: ejecuta los pasos uno tras otro, vuelve a leer tu proyecto entre ellos y se detiene en el primer paso que no se puede hacer. Cada paso es su propio paso de deshacer, y «Deshacer todo el armado» deja el proyecto como estaba antes del primero. Un plan usa varias de tus ediciones diarias y cada paso de un armado usa más; el panel te muestra ambas cosas antes de que presiones nada. {{brand}} solo arma con los archivos de tu depósito de medios, así que nunca inventa video ni música."
+            "body": "Para un cambio más grande, «Planear mi edición» hace que {{brand}} escriba primero toda la edición como una serie de pasos. Puedes hacer un solo paso o todos. En Darkroom, el plan tiene en su lugar un botón «Armarlo»: ejecuta los pasos uno tras otro, vuelve a leer tu proyecto entre ellos y se detiene en el primer paso que no se puede hacer. Cada paso es su propio paso de deshacer, y «Deshacer todo el armado» deja el proyecto como estaba antes del primero. Un plan usa varias de tus ediciones diarias, y el panel te dice cuántas antes de que lo presiones; ejecutar sus pasos con «Armarlo» no cuesta nada más. {{brand}} solo arma con los archivos de tu depósito de medios, así que nunca inventa video ni música."
           },
           "undo": {
             "title": "Deshacer",
