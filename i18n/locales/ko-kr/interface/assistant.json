@@ -81,6 +81,29 @@
       "doAll": "모든 단계 실행",
       "doStepMessage": "{{n}}단계 실행: {{step}}",
       "doAllMessage": "계획의 모든 단계를 실행해 주세요.",
+      "build": {
+        "button": "만들기",
+        "stepCount_other": "{{count}}단계",
+        "editCount_other": "편집 {{count}}회",
+        "cost": "{{steps}}, 오늘 남은 횟수에서 {{edits}}를 써요(계획 비용은 이미 냈어요).",
+        "costUnlimited": "{{steps}}. 편집 횟수가 무제한이에요.",
+        "capped_other": "오늘 남은 편집이 {{count}}회라서 {{n}}단계까지만 만들어요.",
+        "cappedMax": "한 번에 최대 {{max}}단계까지 만들 수 있어서 이번에는 {{n}}단계까지 만들어요.",
+        "noneLeft": "오늘 남은 편집이 없어서 만들기를 시작할 수 없어요. UTC 자정에 다시 채워져요.",
+        "running": "만드는 중: {{total}}단계 중 {{n}}단계…",
+        "waiting": "{{total}}단계 중 {{n}}단계가 적용을 기다리고 있어요.",
+        "completed": "다 만들었어요. 단계마다 따로 실행 취소하거나 전체를 한 번에 되돌릴 수 있어요.",
+        "cappedDone": "계획의 나머지는 위에 그대로 있어요. 편집 횟수가 다시 생기면 각 단계의 이 단계 실행을 눌러 주세요.",
+        "failed": "{{total}}단계 중 {{n}}단계를 실행할 수 없어서 거기서 멈췄어요.",
+        "stopped": "{{total}}단계 중 {{n}}단계에서 멈췄어요.",
+        "discarded": "{{total}}단계 중 {{n}}단계를 취소해서 거기서 멈췄어요.",
+        "limit": "{{total}}단계 중 {{n}}단계에서 오늘의 편집 횟수를 다 써서 멈췄어요.",
+        "error": "{{total}}단계 중 {{n}}단계에서 문제가 생겨서 멈췄어요.",
+        "kept": "그 앞의 단계는 남아 있어요. 하나씩 또는 한 번에 모두 실행 취소할 수 있어요.",
+        "undoAll": "만든 내용 전체 실행 취소",
+        "undoneAll": "만든 내용을 모두 되돌렸어요. 프로젝트가 1단계 전 상태로 돌아갔어요.",
+        "nextExport": "다음: 내보내기"
+      },
       "applied": "{{brand}}: {{summary}}",
       "undo": "실행 취소",
       "undone": "실행 취소했어요.",
@@ -113,7 +136,8 @@
           "cinematic": "시네마틱 색보정",
           "lowerThird": "하단 자막 바 추가",
           "pauses": "쉬는 구간 줄이기",
-          "voice": "목소리를 또렷하게"
+          "voice": "목소리를 또렷하게",
+          "buildCut": "짧은 컷 만들기"
         },
         "vector": {
           "lowerThird": "슬라이드로 들어오는 하단 자막",
@@ -141,7 +165,9 @@
         "flip": "사진을 뒤집었어요",
         "crop": "사진을 잘랐어요",
         "cropAspect": "{{aspect}} 비율로 잘랐어요",
-        "cropReset": "자르기를 해제했어요"
+        "cropReset": "자르기를 해제했어요",
+        "addText": "텍스트 레이어를 추가했어요",
+        "updateText": "{{layer}} 레이어를 변경했어요"
       },
       "colors": {
         "red": "빨강",
@@ -184,7 +210,9 @@
           "captionStyle": "자막 스타일을 바꿨어요",
           "captionWords_other": "자막 단어 {{count}}개를 강조했어요",
           "canvas": "화면 비율을 {{aspect}}(으)로 바꿨어요",
-          "rippleRange": "{{from}}초부터 {{to}}초까지 {{seconds}}초를 잘라 내고 빈틈을 메웠어요"
+          "rippleRange": "{{from}}초부터 {{to}}초까지 {{seconds}}초를 잘라 내고 빈틈을 메웠어요",
+          "addClip": "{{name}}을(를) {{track}}의 {{at}}초에 추가했어요",
+          "addClipEnd": "{{name}}을(를) {{track}} 끝에 추가했어요"
         },
         "field": {
           "opacity": "불투명도",
@@ -273,7 +301,9 @@
         "px": "px",
         "s": "초",
         "semitones": "반음",
-        "x": "배"
+        "x": "배",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "자막 형식",
@@ -318,8 +348,11 @@
         "trimStart": "자르기 시작",
         "trimEnd": "자르기 끝",
         "stemFormat": "출력 형식",
+        "vocalMode": "모드",
+        "stems": "스템",
         "upscaleScale": "업스케일 배율",
         "faceMode": "얼굴 효과",
+        "backgroundFill": "JPG 배경",
         "textDetect": "가릴 대상",
         "textRedaction": "가리기 방식",
         "startTime": "시작",
@@ -353,7 +386,13 @@
         "textSize": "텍스트 크기",
         "textColor": "텍스트 색상",
         "textGravity": "텍스트 위치",
-        "depth": "깊이"
+        "depth": "깊이",
+        "speakers": "화자 라벨 붙이기",
+        "speakerCount": "화자 수",
+        "wordTimings": "단어별 타이밍 (JSON)",
+        "targetMB": "목표 크기",
+        "targetKB": "목표 크기",
+        "preset": "크기 프리셋"
       },
       "values": {
         "Center": "가운데",
@@ -424,7 +463,15 @@
         "treble_boost": "고음 강조",
         "video": "동영상",
         "vintage": "빈티지",
-        "vocal": "보컬"
+        "vocal": "보컬",
+        "white": "흰색",
+        "black": "검은색",
+        "remove": "보컬 제거",
+        "isolate": "보컬 분리",
+        "split": "스템으로 분리",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "이메일"
       }
     }
   }

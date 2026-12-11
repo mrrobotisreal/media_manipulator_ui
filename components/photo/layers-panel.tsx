@@ -1,23 +1,23 @@
 'use client';
 
 import * as React from 'react';
-import { ChevronDown, ChevronRight, Copy, Eye, EyeOff, GripVertical, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronRight, Copy, Eye, EyeOff, GripVertical, SlidersHorizontal, Trash2, Type } from 'lucide-react';
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
 import { useLocalization } from '@/i18n/useLocalization';
-import { duplicateLayer, moveLayer, patchLayer, removeLayer } from '@/lib/photo/layerOps';
+import { duplicateLayer, layerDisplayName, moveLayer, patchLayer, removeLayer } from '@/lib/photo/layerOps';
 import { usePhotoStore } from '@/lib/photo/photoStore';
-import { BLEND_MODES, type AdjustmentLayer } from '@/lib/photo/photoTypes';
+import { BLEND_MODES, CONTENT_BLEND_MODES, isContentLayer, type AdjustmentLayer, type PhotoLayer } from '@/lib/photo/photoTypes';
 import { useToolStore } from '@/lib/photo/toolStore';
 import { cn } from '@/lib/utils';
 import { AdjustSlider } from './controls';
 
-export type PanelId = 'detail' | 'presets' | 'history' | 'masks' | 'geometry' | 'heal' | 'redEye' | 'basic' | 'curves' | 'levels' | 'hsl' | 'colorBalance' | 'blackWhite' | 'channelMixer' | 'photoFilter' | 'splitTone' | 'lut' | 'effects';
+export type PanelId = 'text' | 'detail' | 'presets' | 'history' | 'masks' | 'geometry' | 'heal' | 'redEye' | 'basic' | 'curves' | 'levels' | 'hsl' | 'colorBalance' | 'blackWhite' | 'channelMixer' | 'photoFilter' | 'splitTone' | 'lut' | 'effects';
 
 /** The panel a layer type opens when selected. */
-export function panelForLayer(type: AdjustmentLayer['type']): PanelId | null {
+export function panelForLayer(type: AdjustmentLayer['type'] | undefined): PanelId | null {
   switch (type) {
     case 'exposure':
     case 'brightnessContrast':
@@ -77,19 +77,23 @@ function GroupHeader({ name, ids, open, onToggle }: { name: string; ids: string[
   );
 }
 
-function Row({ layer, selected, onSelect, onOpenPanel }: { layer: AdjustmentLayer; selected: boolean; onSelect: () => void; onOpenPanel: (p: PanelId) => void }) {
+function Row({ layer, selected, onSelect, onOpenPanel, mode }: { layer: PhotoLayer; selected: boolean; onSelect: () => void; onOpenPanel: (p: PanelId) => void; mode: 'develop' | 'compose' }) {
   const { t } = useLocalization('interface');
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: layer.id });
   const [editing, setEditing] = React.useState(false);
-  const name = layer.name || t(`photo.layers.type.${layer.type}`);
+  const content = isContentLayer(layer);
+  const name = layerDisplayName(layer, t);
+  // MM221: the other mode's layers stay listed (the stack order is always visible) but greyed.
+  const foreign = content ? mode === 'develop' : mode === 'compose';
   const mutate = usePhotoStore.getState().mutate;
 
   return (
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={cn('space-y-2 rounded-md border px-2 py-2', selected ? 'border-primary bg-primary/10' : 'border-edge bg-surface-2', isDragging && 'opacity-60')}
+      className={cn('space-y-2 rounded-md border px-2 py-2', selected ? 'border-primary bg-primary/10' : 'border-edge bg-surface-2', isDragging && 'opacity-60', foreign && !selected && 'opacity-55')}
       data-testid={`layer-row-${layer.id}`}
+      data-kind={content ? layer.kind : 'adjustment'}
       data-reveal={`photo:layer.${layer.id}`}
     >
       <div className="flex items-center gap-1.5">
@@ -105,6 +109,10 @@ function Row({ layer, selected, onSelect, onOpenPanel }: { layer: AdjustmentLaye
         >
           {layer.enabled ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
         </button>
+        <span className="text-muted-foreground" title={content ? t('photo.compose.kindText') : t('photo.compose.kindAdjustment')}>
+          {content ? <Type className="size-3.5" aria-hidden="true" /> : <SlidersHorizontal className="size-3.5" aria-hidden="true" />}
+          <span className="sr-only">{content ? t('photo.compose.kindText') : t('photo.compose.kindAdjustment')}</span>
+        </span>
         {editing ? (
           <input
             autoFocus
@@ -129,7 +137,7 @@ function Row({ layer, selected, onSelect, onOpenPanel }: { layer: AdjustmentLaye
             aria-label={t('photo.layers.selectLayer', { name })}
             onClick={() => {
               onSelect();
-              const panel = panelForLayer(layer.type);
+              const panel = content ? (mode === 'compose' ? 'text' : null) : mode === 'develop' ? panelForLayer(layer.type) : null;
               if (panel) onOpenPanel(panel);
             }}
             onDoubleClick={() => setEditing(true)}
@@ -160,9 +168,9 @@ function Row({ layer, selected, onSelect, onOpenPanel }: { layer: AdjustmentLaye
             <select
               className="rounded border border-edge bg-surface-2 px-1 py-0.5 text-foreground"
               value={layer.blend}
-              onChange={(e) => mutate('Blend mode', (d) => patchLayer(d, layer.id, { blend: e.target.value as AdjustmentLayer['blend'] }))}
+              onChange={(e) => mutate('Blend mode', (d) => patchLayer(d, layer.id, { blend: e.target.value as PhotoLayer['blend'] }))}
             >
-              {BLEND_MODES.map((m) => (
+              {(content ? CONTENT_BLEND_MODES : BLEND_MODES).map((m) => (
                 <option key={m} value={m}>
                   {t(`photo.layers.blendMode.${m}`)}
                 </option>
@@ -186,7 +194,7 @@ function Row({ layer, selected, onSelect, onOpenPanel }: { layer: AdjustmentLaye
   );
 }
 
-export function LayersPanel({ onOpenPanel }: { onOpenPanel: (p: PanelId) => void }) {
+export function LayersPanel({ onOpenPanel, mode = 'develop' }: { onOpenPanel: (p: PanelId) => void; mode?: 'develop' | 'compose' }) {
   const { t } = useLocalization('interface');
   const layers = usePhotoStore((s) => s.doc?.layers ?? []);
   const selection = usePhotoStore((s) => s.selection);
@@ -196,7 +204,7 @@ export function LayersPanel({ onOpenPanel }: { onOpenPanel: (p: PanelId) => void
   // MM99: consecutive layers with the same `group` are shown under one collapsible header.
   const [collapsed, setCollapsed] = React.useState<Set<string>>(() => new Set());
   const items = React.useMemo(() => {
-    const out: ({ kind: 'header'; group: string; ids: string[] } | { kind: 'layer'; layer: AdjustmentLayer })[] = [];
+    const out: ({ kind: 'header'; group: string; ids: string[] } | { kind: 'layer'; layer: PhotoLayer })[] = [];
     let key = '';
     display.forEach((l, i) => {
       const prev = display[i - 1];
@@ -211,7 +219,7 @@ export function LayersPanel({ onOpenPanel }: { onOpenPanel: (p: PanelId) => void
     });
     return out;
   }, [display, collapsed]);
-  const visibleIds = items.filter((x): x is { kind: 'layer'; layer: AdjustmentLayer } => x.kind === 'layer').map((x) => x.layer.id);
+  const visibleIds = items.filter((x): x is { kind: 'layer'; layer: PhotoLayer } => x.kind === 'layer').map((x) => x.layer.id);
 
   const onDragEnd = (e: DragEndEvent) => {
     if (!e.over || e.active.id === e.over.id) return;
@@ -245,7 +253,7 @@ export function LayersPanel({ onOpenPanel }: { onOpenPanel: (p: PanelId) => void
                   }
                 />
               ) : (
-                <Row key={it.layer.id} layer={it.layer} selected={selection === it.layer.id} onSelect={() => usePhotoStore.getState().setSelection(it.layer.id)} onOpenPanel={onOpenPanel} />
+                <Row key={it.layer.id} layer={it.layer} selected={selection === it.layer.id} onSelect={() => usePhotoStore.getState().setSelection(it.layer.id)} onOpenPanel={onOpenPanel} mode={mode} />
               ),
             )}
           </ul>

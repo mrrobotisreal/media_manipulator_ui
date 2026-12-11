@@ -35,7 +35,11 @@ export type CatalogCategory = Exclude<ToolPageContent['category'], 'contentStudi
 
 export const CATALOG_CATEGORY_ORDER: CatalogCategory[] = ['image', 'photo', 'video', 'audio', 'ai', 'metadata'];
 
-/** MM100: the Aperture landing is featured beside Darkroom and Motion, never in the grid. */
+/**
+ * MM100: the Aperture landing is featured beside Darkroom and Motion, never in the grid. MM189:
+ * Medi is the fourth featured card; it stays out of the grid too, and a search finds it through
+ * `toCatalogEditor` instead.
+ */
 export const CATALOG_FEATURED_EDITOR_SLUGS: readonly string[] = ['aperture', 'medi'];
 export const CATALOG_GROUP_ORDER: CatalogGroup[] = ['edit', 'convert', 'ai', 'privacy', 'editor'];
 
@@ -99,6 +103,22 @@ export function toCatalogTool(
       .join(' ')
       .toLowerCase(),
   };
+}
+
+/**
+ * MM189: a featured editor the catalog's search can find (Medi). Never in the grid, the count or
+ * the tabs: it shows above the results only while a search matches it, so a visitor who types its
+ * name (or its descriptor, "AI copilot") still reaches its page.
+ */
+export interface CatalogEditor extends CatalogTool {
+  /** MM181's localized "what it is" (`interface:editors.descriptor.<id>`), shown beside the name. */
+  descriptor: string;
+}
+
+/** Project a featured editor's page for the search; its descriptor joins the haystack. */
+export function toCatalogEditor(tool: ToolPageContent, descriptor: string): CatalogEditor {
+  const base = toCatalogTool(tool, false);
+  return { ...base, descriptor, search: `${base.search} ${descriptor.toLowerCase()}` };
 }
 
 /**

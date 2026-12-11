@@ -23,7 +23,8 @@ import type { Tier } from '@/lib/auth/accountApi';
 import { getConsentDetails } from '@/lib/consent';
 import { applyConsent, readStoredConsent } from '@/lib/consent/state';
 import { PHOTO_ADJUSTMENT_SLUGS } from '@/content/photo/slugs';
-import type { PhotoDoc } from '@/lib/photo/photoTypes';
+import { contentLayers, type PhotoDoc, type TextParams } from '@/lib/photo/photoTypes';
+import { textScriptsProp } from '@/lib/photo/text/scripts';
 
 type PhotoEventName =
   | typeof EVENTS.UPGRADE_CTA_CLICKED
@@ -40,12 +41,17 @@ type PhotoEventName =
   | typeof EVENTS.PHOTO_PRESET_APPLIED
   | typeof EVENTS.PHOTO_PRESET_SAVED
   | typeof EVENTS.PHOTO_PRESETS_MIGRATED
+  | typeof EVENTS.PHOTO_PSD_OPENED
   | typeof EVENTS.PHOTO_COMPARE_USED
   | typeof EVENTS.PHOTO_PROJECT_SAVED
   | typeof EVENTS.PHOTO_EXPORT_STARTED
   | typeof EVENTS.PHOTO_EXPORT_COMPLETED
   | typeof EVENTS.PHOTO_EXPORT_FAILED
-  | typeof EVENTS.PHOTO_EXPORT_GATED;
+  | typeof EVENTS.PHOTO_EXPORT_GATED
+  | typeof EVENTS.PHOTO_MODE_CHANGED
+  | typeof EVENTS.PHOTO_CONTENT_LAYER_ADDED
+  | typeof EVENTS.PHOTO_TEXT_EDITED
+  | typeof EVENTS.PHOTO_CONTENT_GATED;
 
 /** The sink the editor emits through; tests inject a recorder. */
 export interface PhotoTracker {
@@ -205,6 +211,22 @@ export function trackPhotoJobStarted(jobId: string, format: string): void {
 const docBytes = (doc: PhotoDoc): number => JSON.stringify(doc).length;
 
 /** Named masks plus inline layer masks (a `ref` layer mask points at a named one). */
+/** MM221: the content-layer count bucket `photo_export_completed` carries. */
+export const contentLayersProp = (doc: PhotoDoc | null | undefined): string => countBucket(doc ? contentLayers(doc.layers).length : 0);
+
+/** MM221: `photo_text_edited` props of a text layer (never the text). */
+export function textEditedProps(params: TextParams): PropsFor<typeof EVENTS.PHOTO_TEXT_EDITED> {
+  const n = params.text.split('\n').length;
+  return {
+    family: params.family,
+    scripts: textScriptsProp(params.text) || 'other',
+    lines: n <= 1 ? '1' : n <= 3 ? '2-3' : n <= 10 ? '4-10' : '11+',
+    has_outline: !!params.outline,
+    has_shadow: !!params.shadow,
+    has_background: !!params.background,
+  };
+}
+
 export function maskCount(doc: PhotoDoc): number {
   const inline = doc.layers.filter((l) => l.mask && !('ref' in l.mask)).length;
   return inline + Object.keys(doc.masks ?? {}).length;

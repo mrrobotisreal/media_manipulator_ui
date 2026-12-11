@@ -1,6 +1,6 @@
 'use client';
 
-import { Loader2 } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Trans } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -14,8 +14,25 @@ import useDetectFaces, { type FaceDetectionResponse } from "@/lib/useDetectFaces
 import type { ConversionFormData } from "@/schemas/types";
 import { mergeDefaults, imageFormDefaults } from "@/lib/assistant/toolOptions/prefill";
 import type { ImageFormPresets } from "@/components/embedded-tool-panel";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocalization } from "@/i18n/useLocalization";
+import { Segmented } from "@/components/darkroom/segmented";
+import { CUTOUT_FILLS, CUTOUT_FORMATS } from "@/lib/assistant/toolOptions/fields";
+import { CompressTargetField } from "@/components/compress-target-field";
+import {
+  IMAGE_SIZE_PRESETS,
+  IMAGE_TARGET_BOUNDS,
+  IMAGE_TARGET_FORMATS,
+  KB,
+  alreadyUnderTarget,
+  compressTags,
+  formatDecimalSize,
+  imagePresetForBytes,
+  targetBytesFrom,
+  type ImagePresetId,
+} from "@/lib/compressPresets";
+import { EVENTS, normalizeMediaKind, safeFileExtension, useToolAnalytics } from "@/lib/analytics";
+import type { CompressTargetProps } from "@/lib/analytics/events";
 
 type FaceSelectionMode = 'all' | 'only_selected' | 'all_except_selected';
 
@@ -68,14 +85,16 @@ const pruneEmptyValues = (value: unknown): unknown => {
 
 // Form components for each file type
 const ImageConversionForm: React.FC<{
-  onSubmit: (data: ConversionFormData) => void;
+  /** `compress` tags a compress-image job for analytics (MM185). */
+  onSubmit: (data: ConversionFormData, compress?: CompressTargetProps) => void;
   isLoading: boolean;
   imageUrl?: string;
   file?: File;
   /** Tool-page preset/lock configuration (embedded SEO landing pages). */
   presets?: ImageFormPresets;
 }> = ({ onSubmit, isLoading, imageUrl, file, presets }) => {
-  const { t } = useLocalization(['interface', 'error', 'accessibility']);
+  const { t, formatNumber } = useLocalization(['interface', 'error', 'accessibility']);
+  const { track } = useToolAnalytics();
   const lockedFormat = presets?.lockedOutputFormat;
   const lockedAIOperation = Boolean(presets?.lockedAIImageOperation);
   const initialFormat = lockedFormat ?? presets?.defaultOutputFormat ?? 'jpg';
@@ -98,7 +117,7 @@ const ImageConversionForm: React.FC<{
     isPending: isDetectingFaces,
   } = useDetectFaces();
 
-  const { control, handleSubmit, setValue, clearErrors, unregister, formState: { errors } } = useForm({
+  const { control, handleSubmit, setValue, getValues, clearErrors, unregister, formState: { errors } } = useForm({
     resolver: zodResolver(imageConversionSchema),
     shouldUnregister: true,
     defaultValues: mergeDefaults({
@@ -170,20 +189,53 @@ const ImageConversionForm: React.FC<{
   const aiOperation = useWatch({ control, name: 'ai.operation' });
   const aiUpscaleScale = useWatch({ control, name: 'ai.upscaleScale' });
   const selectedFormat = useWatch({ control, name: 'format' });
+  const previousAIOperation = useRef<string | undefined>(undefined);
+  // MM218: the JPG cutout's fill lives here (it is not a registered field), seeded from a Medi prefill.
+  const [backgroundFill, setBackgroundFill] = useState<(typeof CUTOUT_FILLS)[number]>(
+    presets?.options?.backgroundFill === 'black' ? 'black' : 'white',
+  );
+  // MM218: the background remover saves PNG, WebP (both transparent) or JPG on white or black.
+  const isCutout = aiOperation === 'remove_background';
+  const cutoutFormats = isCutout && !lockedFormat
+    ? (presets?.allowedOutputFormats?.length ? presets.allowedOutputFormats : CUTOUT_FORMATS)
+    : presets?.allowedOutputFormats;
   // PDF, SVG (vectorize), and ICO outputs ignore AI, text overlay, and metadata
   // editing, so hide those sections when one is selected to keep the form focused.
   const showImageEditing =
     selectedFormat !== 'pdf' && selectedFormat !== 'svg' && selectedFormat !== 'ico';
+  // MM185: the compress-image page aims at a size in KB (JPG and WebP), instead of the quality number.
+  const targetSizeBytes = useWatch({ control, name: 'targetSizeBytes' }) as number | undefined;
+  const targetKB: number | '' = typeof targetSizeBytes === 'number' ? targetSizeBytes / KB : '';
+  const targetFormatOk = (IMAGE_TARGET_FORMATS as readonly string[]).includes(selectedFormat);
+  const imageTargetActive = Boolean(presets?.targetSize) && targetFormatOk && typeof targetSizeBytes === 'number';
+  const activeImagePreset = imagePresetForBytes(targetSizeBytes)?.id ?? null;
+  const setTargetKB = (value: number | '') => {
+    const bytes = targetBytesFrom(value, KB, IMAGE_TARGET_BOUNDS);
+    setValue('targetSizeBytes', bytes ?? undefined, { shouldValidate: true });
+  };
+  const imageChips = presets?.targetSize
+    ? IMAGE_SIZE_PRESETS.map((p) => ({ id: p.id, value: p.bytes / KB, label: formatDecimalSize(p.bytes, formatNumber, t) }))
+    : [];
+  const underImageTarget = imageTargetActive && file ? alreadyUnderTarget(file.size, targetSizeBytes!) : false;
 
   useEffect(() => {
     // Keep ai.enabled in sync with the operation selection so the API can rely
     // on a single boolean to route the job.
     const active = aiOperation && aiOperation !== 'none';
     setValue('ai.enabled', !!active);
-    if (active && (aiOperation === 'remove_background' || aiOperation === 'ai_upscale')) {
-      // These ops require/prefer PNG output.
+    if (active && aiOperation === 'ai_upscale') {
+      // AI Upscale always writes PNG.
       setValue('format', 'png');
     }
+    if (active && aiOperation === 'remove_background') {
+      // MM218: the cutout is PNG, WebP or JPG. Choosing the operation starts on PNG (transparent);
+      // a page that opens on it keeps the cutout format it was given (a Medi prefill), else PNG.
+      const current = getValues('format');
+      const previous = previousAIOperation.current;
+      const switchedTo = previous !== undefined && previous !== aiOperation;
+      if (switchedTo || !(CUTOUT_FORMATS as readonly string[]).includes(current)) setValue('format', 'png');
+    }
+    previousAIOperation.current = aiOperation;
     if (aiOperation !== 'face_privacy') {
       // Drop any in-flight face selection if the user switches to another op
       // so we don't accidentally send a stale session to /upload. Use
@@ -203,7 +255,7 @@ const ImageConversionForm: React.FC<{
       setRemoveObjectRects((prev) => (prev.length === 0 ? prev : []));
       setRemoveObjectError((prev) => (prev === null ? prev : null));
     }
-  }, [aiOperation, setValue, resetDetectFaces]);
+  }, [aiOperation, setValue, getValues, resetDetectFaces]);
 
   useEffect(() => {
     // The detect session is bound to the exact bytes of the chosen file. If
@@ -281,6 +333,13 @@ const ImageConversionForm: React.FC<{
       delete ai.faceSelection;
     }
 
+    // MM218: the fill only means something for a JPG cutout; PNG and WebP keep transparency.
+    if (ai && ai.operation === 'remove_background' && formData.format === 'jpg') {
+      ai.backgroundFill = backgroundFill;
+    } else if (ai) {
+      delete ai.backgroundFill;
+    }
+
     // remove_object: require at least one rectangle and ship the normalized
     // coordinates only (drop the UI-only id field so the backend payload is
     // clean).
@@ -297,8 +356,27 @@ const ImageConversionForm: React.FC<{
       delete ai.removeObjectMask;
     }
 
+    // MM185: a target replaces the quality number; it only goes with JPG and WebP, and a file
+    // already at or under it is stopped here with a note.
+    let compress: CompressTargetProps | undefined;
+    if (presets?.targetSize) {
+      const target = typeof formData.targetSizeBytes === 'number' && targetFormatOk ? formData.targetSizeBytes : undefined;
+      if (target === undefined) delete formData.targetSizeBytes;
+      if (target !== undefined && file && alreadyUnderTarget(file.size, target)) {
+        track(
+          EVENTS.FILE_REJECTED,
+          { reason: 'already_under_target', file_extension: safeFileExtension(file.name), size_bytes: file.size, limit_bytes: target },
+          { media_kind: normalizeMediaKind('image') },
+        );
+        return;
+      }
+      compress = compressTags(target, target !== undefined ? (imagePresetForBytes(target)?.id ?? null) : null);
+    } else {
+      delete formData.targetSizeBytes;
+    }
+
     console.log('Image form submitted with data:', formData);
-    onSubmit(formData as ConversionFormData);
+    onSubmit(formData as ConversionFormData, compress);
   };
 
   const onErrorHandler = (errors: Record<string, { message?: string }>) => {
@@ -393,9 +471,73 @@ const ImageConversionForm: React.FC<{
           onCropClick={imageUrl ? handleCropClick : undefined}
           cropStatus={getCropStatus()}
           lockedFormat={lockedFormat}
+          allowedFormats={cutoutFormats}
+          formatAddon={isCutout && selectedFormat === 'jpg' ? (
+            <div
+              data-testid="cutout-jpg-note"
+              className="mt-2 space-y-2 rounded-md border border-edge bg-surface-2 p-3 animate-in fade-in-0 slide-in-from-top-1 duration-200"
+            >
+              <p id="cutout-jpg-warning" className="flex gap-2 text-xs leading-relaxed text-card-foreground">
+                <AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <span>{t('interface:imageForm.ai.background.jpgWarning')}</span>
+              </p>
+              <Segmented
+                name="cutout-background-fill"
+                label={t('interface:imageForm.ai.background.fillLabel')}
+                value={backgroundFill}
+                onValueChange={setBackgroundFill}
+                options={CUTOUT_FILLS.map((fill) => ({
+                  value: fill,
+                  label: (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className={`size-3 rounded-full ring-1 ring-edge-strong ${fill === 'white' ? 'bg-white' : 'bg-black'}`}
+                      />
+                      {t(`interface:imageForm.ai.background.fill.${fill}`)}
+                    </>
+                  ),
+                }))}
+              />
+            </div>
+          ) : undefined}
           emphasizeResize={presets?.emphasizeResize}
           emphasis={presets?.effect === 'crop' || presets?.effect === 'filter' ? presets.effect : undefined}
+          qualityDisabled={imageTargetActive}
         />
+
+        {presets?.targetSize && (
+          <div className="rounded-lg border border-edge p-4" data-testid="image-target">
+            <CompressTargetField<ImagePresetId>
+              testId="image-target-field"
+              label={t('interface:compressTarget.image.label')}
+              unitLabel={t('interface:units.kilobytes')}
+              value={targetKB}
+              onValueChange={setTargetKB}
+              min={IMAGE_TARGET_BOUNDS.min / KB}
+              max={IMAGE_TARGET_BOUNDS.max / KB}
+              step={1}
+              chips={imageChips}
+              activeChip={activeImagePreset}
+              onChipSelect={(id) => setTargetKB(IMAGE_SIZE_PRESETS.find((p) => p.id === id)!.bytes / KB)}
+              chipsLabel={t('interface:compressTarget.image.chipsLabel')}
+              hintTone={!targetFormatOk && typeof targetSizeBytes === 'number' ? 'warning' : underImageTarget ? 'warning' : 'muted'}
+              hint={
+                !targetFormatOk ? (
+                  <span data-testid="image-target-format">{t('interface:compressTarget.image.formatOnly')}</span>
+                ) : underImageTarget && file ? (
+                  <span data-testid="target-already-under">
+                    {t('interface:compressTarget.image.alreadyUnder', { size: formatDecimalSize(file.size, formatNumber, t), target: formatDecimalSize(targetSizeBytes!, formatNumber, t) })}
+                  </span>
+                ) : typeof targetSizeBytes === 'number' ? (
+                  t('interface:compressTarget.image.hint', { target: formatDecimalSize(targetSizeBytes, formatNumber, t) })
+                ) : (
+                  t('interface:compressTarget.image.empty')
+                )
+              }
+            />
+          </div>
+        )}
 
         {selectedFormat === 'svg' && (
           <div className="border border-edge rounded-lg p-4 space-y-4">
@@ -633,7 +775,7 @@ const ImageConversionForm: React.FC<{
                   </label>
                 )}
               />
-              <p className="text-xs text-muted-foreground">{t('interface:imageForm.ai.background.pngNote')}</p>
+              <p className="text-xs text-muted-foreground">{t('interface:imageForm.ai.background.formatNote')}</p>
             </>
           )}
 
@@ -771,7 +913,7 @@ const ImageConversionForm: React.FC<{
 
           {aiOperation && aiOperation !== 'none' && (
             <p className="text-xs text-muted-foreground">
-              {t('interface:imageForm.ai.aiActiveNote')}
+              {t(isCutout ? 'interface:imageForm.ai.aiActiveNoteCutout' : 'interface:imageForm.ai.aiActiveNote')}
             </p>
           )}
         </div>

@@ -81,6 +81,35 @@
       "doAll": "Faire toutes les étapes",
       "doStepMessage": "Faites l'étape {{n}} : {{step}}",
       "doAllMessage": "Faites toutes les étapes du plan.",
+      "build": {
+        "button": "Monter",
+        "stepCount_one": "{{count}} étape",
+        "stepCount_many": "{{count}} étapes",
+        "stepCount_other": "{{count}} étapes",
+        "editCount_one": "{{count}} modification",
+        "editCount_many": "{{count}} modifications",
+        "editCount_other": "{{count}} modifications",
+        "cost": "{{steps}}, {{edits}} prises sur votre quota du jour (le plan est déjà payé).",
+        "costUnlimited": "{{steps}}. Vos modifications sont illimitées.",
+        "capped_one": "Il vous reste {{count}} modification aujourd’hui, le montage s’arrêtera donc à l’étape {{n}}.",
+        "capped_many": "Il vous reste {{count}} modifications aujourd’hui, le montage s’arrêtera donc à l’étape {{n}}.",
+        "capped_other": "Il vous reste {{count}} modifications aujourd’hui, le montage s’arrêtera donc à l’étape {{n}}.",
+        "cappedMax": "Un montage compte au plus {{max}} étapes, celui-ci s’arrêtera donc à l’étape {{n}}.",
+        "noneLeft": "Il ne vous reste plus de modifications aujourd’hui, le montage ne peut donc pas démarrer. Elles reviennent à minuit UTC.",
+        "running": "Montage en cours : étape {{n}} sur {{total}}…",
+        "waiting": "L’étape {{n}} sur {{total}} attend que vous appuyiez sur Appliquer.",
+        "completed": "Le montage est terminé. Annulez une étape à la fois, ou tout le montage d’un coup.",
+        "cappedDone": "Le reste du plan est toujours au-dessus : appuyez sur « Faire cette étape » pour chacune quand vous aurez de nouveau des modifications.",
+        "failed": "L’étape {{n}} sur {{total}} n’a pas pu être effectuée, le montage s’est donc arrêté là.",
+        "stopped": "Le montage s’est arrêté à l’étape {{n}} sur {{total}}.",
+        "discarded": "Vous avez ignoré l’étape {{n}} sur {{total}}, le montage s’est donc arrêté là.",
+        "limit": "Les modifications du jour se sont épuisées à l’étape {{n}} sur {{total}}, le montage s’est donc arrêté.",
+        "error": "Un problème est survenu à l’étape {{n}} sur {{total}}, le montage s’est donc arrêté.",
+        "kept": "Les étapes précédentes sont conservées. Annulez-les une par une, ou toutes à la fois.",
+        "undoAll": "Annuler tout le montage",
+        "undoneAll": "Tout le montage est annulé : le projet est revenu à son état d’avant l’étape 1.",
+        "nextExport": "Ensuite : exporter"
+      },
       "applied": "{{brand}}: {{summary}}",
       "undo": "Annuler",
       "undone": "Annulé.",
@@ -115,7 +144,8 @@
           "cinematic": "Étalonnage cinéma",
           "lowerThird": "Ajouter un bandeau",
           "pauses": "Resserrer les pauses",
-          "voice": "Rendre la voix plus claire"
+          "voice": "Rendre la voix plus claire",
+          "buildCut": "Faire un court montage"
         },
         "vector": {
           "lowerThird": "Un bandeau titre qui glisse",
@@ -143,7 +173,9 @@
         "flip": "Photo retournée",
         "crop": "Photo recadrée",
         "cropAspect": "Photo recadrée au format {{aspect}}",
-        "cropReset": "Recadrage supprimé"
+        "cropReset": "Recadrage supprimé",
+        "addText": "Calque de texte ajouté",
+        "updateText": "Calque {{layer}} modifié"
       },
       "colors": {
         "red": "le rouge",
@@ -190,7 +222,9 @@
           "captionWords_many": "{{count}} mots de sous-titres accentués",
           "canvas": "Format de l’image changé en {{aspect}}",
           "keyframes_many": "{{clip}} animé avec {{count}} images clés",
-          "rippleRange": "{{seconds}} s coupées de {{from}} s à {{to}} s, et l’espace refermé"
+          "rippleRange": "{{seconds}} s coupées de {{from}} s à {{to}} s, et l’espace refermé",
+          "addClip": "{{name}} ajouté sur {{track}} à {{at}} s",
+          "addClipEnd": "{{name}} ajouté à la fin de {{track}}"
         },
         "field": {
           "opacity": "Opacité",
@@ -281,7 +315,9 @@
         "px": "px",
         "s": "s",
         "semitones": "demi-tons",
-        "x": "x"
+        "x": "x",
+        "MB": "Mo",
+        "KB": "Ko"
       },
       "fields": {
         "format": "Format de la transcription",
@@ -326,8 +362,11 @@
         "trimStart": "Début du découpage",
         "trimEnd": "Fin du découpage",
         "stemFormat": "Format de sortie",
+        "vocalMode": "Mode vocal",
+        "stems": "Nombre de stems",
         "upscaleScale": "Facteur d’agrandissement",
         "faceMode": "Effet sur les visages",
+        "backgroundFill": "Fond du JPG",
         "textDetect": "Éléments à masquer",
         "textRedaction": "Style de masquage",
         "startTime": "Début",
@@ -361,7 +400,13 @@
         "textSize": "Taille du texte",
         "textColor": "Couleur du texte",
         "textGravity": "Position du texte",
-        "depth": "Profondeur"
+        "depth": "Profondeur",
+        "speakers": "Identifier les locuteurs",
+        "speakerCount": "Nombre de locuteurs",
+        "wordTimings": "Minutage par mot (JSON)",
+        "targetMB": "Taille cible",
+        "targetKB": "Taille cible",
+        "preset": "Taille prédéfinie"
       },
       "values": {
         "Center": "Centre",
@@ -432,7 +477,15 @@
         "treble_boost": "Renforcement des aigus",
         "video": "Vidéo",
         "vintage": "Vintage",
-        "vocal": "Voix"
+        "vocal": "Voix",
+        "white": "Blanc",
+        "black": "Noir",
+        "remove": "Supprimer les voix",
+        "isolate": "Isoler les voix",
+        "split": "Séparer en stems",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "E-mail"
       }
     }
   }

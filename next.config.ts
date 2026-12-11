@@ -114,6 +114,17 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
+        // MM221: Aperture text fonts and the staged harfbuzzjs shaper. Fonts are content-addressed
+        // (<sha256-16>.ttf, scripts/gen-photo-fonts.mjs) and the shaper sits in a per-version folder
+        // (scripts/gen-photo-text-assets.mjs), so both are immutable.
+        source: '/fonts/photo/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/harfbuzzjs/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         // The self-destroying cleanup worker (public/sw.js) must never be
         // served from a cache, so the browser's update check always re-fetches
         // it and replaces the stale Vite/Workbox worker left in returning

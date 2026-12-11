@@ -254,6 +254,7 @@ export function studioRevealTarget(op: StudioOp, project: StudioProject): Studio
 }
 
 interface TokenState {
+  before: StudioProject;
   after: StudioProject;
   depth: number;
 }
@@ -278,9 +279,30 @@ export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
     const s = deps.store.getState();
     return s.project === st.after && s.past.length === st.depth && s.gestureDepth === 0 ? st : null;
   };
+  // MM210: a build's edits are still the newest history entries, back to back, when walking the
+  // stack down from the open document meets each edit's result in turn and then its first
+  // `before` (references, not depths, so a history at its cap still qualifies).
+  const chain = (toks: CopilotEditToken[]): boolean => {
+    const s = deps.store.getState();
+    if (!toks.length || s.gestureDepth !== 0 || !s.project || s.past.length < toks.length) return false;
+    for (let j = 0; j < toks.length; j++) {
+      const st = tokens.get(toks[toks.length - 1 - j].id);
+      const at = j === 0 ? s.project : s.past[s.past.length - j];
+      if (!st || at !== st.after) return false;
+    }
+    return s.past[s.past.length - toks.length] === tokens.get(toks[0].id)?.before;
+  };
   return {
     surface: 'studio',
     frameOnMessage: true,
+    builds: true,
+    canUndoChain: chain,
+    undoChain(toks) {
+      if (!chain(toks)) return false;
+      for (let i = 0; i < toks.length; i++) deps.store.getState().undo();
+      for (const tok of toks) tokens.delete(tok.id);
+      return true;
+    },
     isVisual: (ops) => Array.isArray(ops) && ops.some((o) => STUDIO_VISUAL_OPS.has((o as { op?: string })?.op ?? '')),
     digest() {
       return studioStateDigest(deps.store.getState());
@@ -308,7 +330,7 @@ export function createStudioAdapter(deps: StudioAdapterDeps): CopilotAdapter {
       }
       tokenSeq += 1;
       const token: CopilotEditToken = { id: tokenSeq };
-      tokens.set(token.id, { after: after.project as StudioProject, depth: after.past.length });
+      tokens.set(token.id, { before, after: after.project as StudioProject, depth: after.past.length });
       const list = ops as StudioOp[];
       return { ok: true, token, opCount: list.length, opKinds: Array.from(new Set(list.map((o) => o.op))), changes: describeStudioOps(list, before, deps.t, s.assets), lines: studioChangeLines(list, before, deps.t, s.assets) };
     },

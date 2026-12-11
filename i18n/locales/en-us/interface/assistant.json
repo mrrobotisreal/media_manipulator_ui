@@ -81,6 +81,32 @@
       "doAll": "Do all steps",
       "doStepMessage": "Do step {{n}}: {{step}}",
       "doAllMessage": "Do all the steps of the plan.",
+      "build": {
+        "button": "Build it",
+        "stepCount_one": "{{count}} step",
+        "stepCount_other": "{{count}} steps",
+        "editCount_one": "{{count}} edit",
+        "editCount_other": "{{count}} edits",
+        "cost": "{{steps}}, {{edits}} from today’s allowance (the plan is already paid for).",
+        "costUnlimited": "{{steps}}. Your edits are unlimited.",
+        "capped_one": "You have {{count}} edit left today, so the build runs up to step {{n}}.",
+        "capped_other": "You have {{count}} edits left today, so the build runs up to step {{n}}.",
+        "cappedMax": "A build runs at most {{max}} steps, so this one runs up to step {{n}}.",
+        "noneLeft": "No edits left today, so the build can’t start. They come back at midnight UTC.",
+        "running": "Building: step {{n}} of {{total}}…",
+        "waiting": "Step {{n}} of {{total}} is waiting for Apply.",
+        "completed": "The build is done. Undo any step on its own, or the whole build at once.",
+        "cappedDone": "The rest of the plan is still above: press “Do this step” on each when you have edits again.",
+        "failed": "Step {{n}} of {{total}} could not be done, so the build stopped there.",
+        "stopped": "The build stopped at step {{n}} of {{total}}.",
+        "discarded": "You discarded step {{n}} of {{total}}, so the build stopped there.",
+        "limit": "Today’s edits ran out at step {{n}} of {{total}}, so the build stopped there.",
+        "error": "Something went wrong at step {{n}} of {{total}}, so the build stopped there.",
+        "kept": "The steps before it are kept. Undo them one by one, or all at once.",
+        "undoAll": "Undo the whole build",
+        "undoneAll": "The whole build is undone: the project is back to how it was before step 1.",
+        "nextExport": "Next: export"
+      },
       "applied": "{{brand}}: {{summary}}",
       "undo": "Undo",
       "undone": "Undone.",
@@ -114,7 +140,8 @@
           "cinematic": "Cinematic grade",
           "lowerThird": "Add a lower-third",
           "pauses": "Tighten the pauses",
-          "voice": "Make the voice clearer"
+          "voice": "Make the voice clearer",
+          "buildCut": "Build a short cut"
         },
         "vector": {
           "lowerThird": "Lower-third that slides in",
@@ -142,7 +169,9 @@
         "flip": "Flipped the photo",
         "crop": "Cropped the photo",
         "cropAspect": "Cropped to {{aspect}}",
-        "cropReset": "Removed the crop"
+        "cropReset": "Removed the crop",
+        "addText": "Added a text layer",
+        "updateText": "Changed {{layer}}"
       },
       "colors": {
         "red": "red",
@@ -279,7 +308,9 @@
         "px": "px",
         "s": "s",
         "semitones": "semitones",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Transcript format",
@@ -324,8 +355,11 @@
         "trimStart": "Trim start",
         "trimEnd": "Trim end",
         "stemFormat": "Output format",
+        "vocalMode": "Mode",
+        "stems": "Stems",
         "upscaleScale": "Upscale factor",
         "faceMode": "Face effect",
+        "backgroundFill": "JPG background",
         "textDetect": "What to hide",
         "textRedaction": "Redaction style",
         "startTime": "Start",
@@ -359,7 +393,13 @@
         "textSize": "Text size",
         "textColor": "Text colour",
         "textGravity": "Text position",
-        "depth": "Depth"
+        "depth": "Depth",
+        "speakers": "Label speakers",
+        "speakerCount": "Number of speakers",
+        "wordTimings": "Word timings (JSON)",
+        "targetMB": "Target size",
+        "targetKB": "Target size",
+        "preset": "Size preset"
       },
       "values": {
         "Center": "Center",
@@ -430,7 +470,15 @@
         "treble_boost": "Treble boost",
         "video": "Video",
         "vintage": "Vintage",
-        "vocal": "Vocal"
+        "vocal": "Vocal",
+        "white": "White",
+        "black": "Black",
+        "remove": "Remove vocals",
+        "isolate": "Isolate vocals",
+        "split": "Split into stems",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Email"
       }
     }
   }

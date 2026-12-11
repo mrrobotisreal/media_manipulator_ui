@@ -495,14 +495,15 @@ const deToolPages = {
     'compress-image': {
       name: 'Bild komprimieren',
       h1: 'Bild online kostenlos komprimieren',
-      tagline: 'Verkleinern Sie JPG-, PNG- und WebP-Dateien für schnellere Websites, kleinere Uploads und einfacheres Teilen.',
-      metaTitle: "Bild komprimieren online kostenlos | Media Manipulator",
-      metaDescription: "Kostenloser Online-Bildkompressor. Verkleinern Sie JPG-, PNG- und WebP-Dateien bei guter Qualität. Ohne Anmeldung.",
-      ogTitle: "Bild komprimieren online kostenlos",
-      ogDescription: 'Verkleinern Sie JPG-, PNG- und WebP-Dateien bei guter Qualität. Kostenlos, schnell, ohne Anmeldung.',
-      intro: 'Ein Bild zu komprimieren bedeutet, es neu zu kodieren, sodass dasselbe Bild weniger Bytes belegt. Diese Seite öffnet den Bildkonverter mit dem Qualitätsfeld bereits auf 80 gesetzt und dem Ausgabeformat passend zu Ihrem Upload, sodass ein JPG ein JPG bleibt und ein WebP ein WebP. Auf unserem Server ist der Auftrag ein einziger ImageMagick-Befehl: Die Datei wird anhand ihres EXIF-Rotations-Flags automatisch ausgerichtet und dann mit -quality 80 geschrieben, oder mit der Zahl zwischen 1 und 100, die Sie eingeben. Bei JPG und WebP entscheidet diese Zahl über die Dateigröße. Bei PNG wird sie ignoriert, weil PNG verlustfrei ist, der eigentliche Hebel für ein PNG-Foto ist also der Wechsel der Ausgabe zu JPG oder WebP.',
+      tagline: 'Verkleinern Sie JPG-, PNG- und WebP-Dateien nach Qualität oder auf eine Größe in KB, die Sie festlegen, für schnellere Websites und Upload-Formulare mit Limit.',
+      metaTitle: 'Bild komprimieren online auf Größe in KB | Media Manipulator',
+      metaDescription: 'Kostenloser Online-Bildkompressor. Verkleinern Sie JPG, PNG und WebP nach Qualität oder auf eine Zielgröße wie 100 KB für JPG oder WebP. Ohne Anmeldung.',
+      ogTitle: 'Bild komprimieren online auf Größe in KB',
+      ogDescription: 'Verkleinern Sie JPG-, PNG- und WebP-Dateien bei guter Qualität oder auf eine Größe wie 50, 100 oder 200 KB. Kostenlos, schnell, ohne Anmeldung.',
+      intro: 'Ein Bild zu komprimieren bedeutet, es neu zu kodieren, sodass dasselbe Bild weniger Bytes belegt. Diese Seite öffnet den Bildkonverter mit dem Qualitätsfeld bereits auf 80 gesetzt und dem Ausgabeformat passend zu Ihrem Upload, sodass ein JPG ein JPG bleibt und ein WebP ein WebP. Auf unserem Server ist der Auftrag ein einziger ImageMagick-Befehl: Die Datei wird anhand ihres EXIF-Rotations-Flags automatisch ausgerichtet und dann mit -quality 80 geschrieben, oder mit der Zahl zwischen 1 und 100, die Sie eingeben. Bei JPG und WebP entscheidet diese Zahl über die Dateigröße. Bei PNG wird sie ignoriert, weil PNG verlustfrei ist, der eigentliche Hebel für ein PNG-Foto ist also der Wechsel der Ausgabe zu JPG oder WebP. Gibt Ihnen ein Formular oder Portal ein festes Limit vor, tragen Sie es stattdessen ins Feld für die Zielgröße ein: Bei JPG oder WebP probiert der Server Qualitätsstufen, bis die Datei passt, und verkleinert die Pixelmaße nur, wenn selbst die niedrigste Qualität noch zu groß ist.',
       whatItDoes: [
         'Kodiert JPG- und WebP-Ausgabe mit der von Ihnen gewählten Qualität neu; das Formular beginnt bei 80.',
+        'Komprimiert ein JPG oder WebP stattdessen auf eine Zielgröße in KB: Der Server durchsucht die Qualität von 92 bis 20 und senkt bei Bedarf die Abmessungen, in höchstens sieben Kodierungen, und liefert nie eine Datei über dem Ziel.',
         'Behält das Eingabeformat, sofern Sie es nicht ändern; der Wechsel eines PNG-Fotos zu WebP oder JPG ist die Quelle der großen Einsparungen bei PNG.',
         'Kann im selben Durchgang die Pixelmaße verkleinern: Eine in die Größenfelder eingegebene Breite oder Höhe wird vor der Qualitätseinstellung angewendet, sodass sich beide Einsparungen addieren.',
         'Kopiert die ursprünglichen EXIF-, IPTC- und XMP-Tags zurück auf die komprimierte Datei, sofern Sie den Metadatenmodus nicht auf „Entfernen“ setzen.',
@@ -514,8 +515,8 @@ const deToolPages = {
           description: 'Alles bis zur Dateigrößengrenze Ihres Tarifs, die für Gäste standardmäßig 200 MB beträgt.',
         },
         {
-          title: 'Qualitätszahl wählen',
-          description: '80 ist voreingestellt. 60 bis 75 komprimiert stärker; 90 und mehr behält fast alles.',
+          title: 'Qualitätszahl oder Größe wählen',
+          description: '80 ist voreingestellt. 60 bis 75 komprimiert stärker; oder geben Sie eine Größe in KB ein bzw. wählen Sie 50 KB, 100 KB, 200 KB oder 1 MB.',
         },
         {
           title: 'ImageMagick kodiert neu',
@@ -532,6 +533,8 @@ const deToolPages = {
         'PNG-Ausgabe erhält nie ein Argument -quality, daher ändert eine niedrigere Zahl bei einem PNG-zu-PNG-Auftrag nichts. Der Konverter führt weder pngquant noch eine Palettenreduktion aus; um ein PNG kleiner zu machen, ändern Sie sein Format.',
         'Im Standard-Metadatenmodus führt der Server exiftool -TagsFromFile <original> -all:all -unsafe auf dem Ergebnis aus, sodass Kamera-, Objektiv-, Datums- und GPS-Tags die Kompression überstehen. Die Wahl von „Entfernen“ führt stattdessen exiftool -all= auf der Ausgabe aus.',
         'Eine Größenänderung, falls Sie eine festlegen, erfolgt vor der Anwendung der Qualität. Eine Breite allein behält das Seitenverhältnis; Breite plus Höhe erzwingt genau diesen Rahmen, auch wenn das Verhältnis abweicht.',
+        'Eine Zielgröße führt denselben Befehl mehrmals mit verschiedenen Einstellungen aus: zuerst Qualität 92, dann Qualität 20; passt 20, findet eine binäre Suche dazwischen die höchste passende Qualität, und passt sie nicht, werden die Abmessungen mit -resize bei Qualität 20 verkleinert, bis eine Größe passt. Es werden höchstens sieben Kodierungen erstellt, und die beste unter dem Ziel (größte Abmessungen, dann höchste Qualität) wird behalten.',
+        'Zielgrößen sind dezimal: 100 KB sind 100.000 Byte, was auch unter dem Limit eines Formulars liegt, das 102.400 meint. Nur JPG und WebP nehmen ein Ziel an; eine PNG-Ausgabe wird mit dem Hinweis abgelehnt, JPG oder WebP zu wählen, weil ein verlustfreies PNG keine Qualität zum Abwägen hat.',
         'Filter, eine Tönung und eine Textüberlagerung sind im selben Formular verfügbar: Ein Filter wird direkt nach der Größenänderung angewendet, Tönung und Textüberlagerung werden zuletzt hinzugefügt, nach der Qualitätseinstellung.',
       ],
       whyItMatters: [
@@ -550,7 +553,7 @@ const deToolPages = {
         },
         {
           title: 'Bewerbungsportale',
-          description: 'Halten Sie ein 2-MB-Limit für Porträt- oder Dokumentfotos ohne sichtbaren Verlust ein.',
+          description: 'Halten Sie ein Limit von 50 KB, 100 KB oder 2 MB für Porträt- oder Dokumentfotos ein, indem Sie es als Zielgröße eintragen.',
         },
         {
           title: 'Arbeitskopien',
@@ -570,6 +573,7 @@ const deToolPages = {
       whenNotToUse: 'Verwenden Sie keine verlustbehaftete Kompression bei einem Bild, das Sie noch stark bearbeiten wollen, bei einem PNG, dessen Transparenz Sie als PNG behalten müssen (der Wechsel zu JPG entfernt den Alphakanal), oder bei Screenshots mit kleiner Schrift, bei denen eine Qualität deutlich unter 85 die Buchstaben verschmieren lässt. Wenn die Datei nur wegen ihrer Pixelmaße groß ist, ist der Bildgrößen-Änderer der bessere erste Schritt; wenn es Ihnen um Datenschutz statt Größe geht, entfernt der EXIF-Entferner Tags, ohne die Pixel anzutasten. Und ein JPG, das bereits mit Qualität 70 gespeichert wurde, wird bei 80 nicht viel kleiner; jedes erneute Speichern fügt Verlust hinzu, ohne entsprechenden Gewinn.',
       whyMediaManipulator: [
         'Der ausgeführte Befehl steht auf dieser Seite, einschließlich der Tatsache, dass PNG die Qualitätszahl ignoriert, sodass Sie nicht raten müssen, warum eine Datei nicht kleiner wurde.',
+        'Eine Zielgröße in KB ist eine Obergrenze, keine Schätzung: Der Server behält nur ein Ergebnis bei dieser Größe oder darunter und stoppt eine Datei, die schon klein genug ist, bevor sie hochgeladen wird.',
         'Qualität, Größenänderung, Format und Metadaten-Steuerung liegen in einem Formular und einem Upload, und es wird kein Wasserzeichen hinzugefügt.',
         'Nichts zu installieren und kein Konto für das Standardtool nötig. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       ],
@@ -596,8 +600,8 @@ const deToolPages = {
           answer: 'Nicht, solange Sie keine Breite oder Höhe eingeben. Sind beide Felder leer, bleiben die Pixelmaße unverändert, und nur die Kodierung ändert sich.',
         },
         {
-          question: 'Kann ich mehrere Bilder auf einmal komprimieren?',
-          answer: 'Jeder Upload ist ein Auftrag mit einer Ausgabedatei. Führen Sie das Tool einmal pro Bild aus; jeder Auftrag zählt als ein Vorgang gegen das Tageskontingent.',
+          question: 'Wie komprimiere ich ein Bild auf 100 KB oder 50 KB?',
+          answer: 'Tragen Sie die Größe ins Feld für die Zielgröße ein oder wählen Sie den Chip 50 KB, 100 KB, 200 KB oder 1 MB, und behalten Sie JPG oder WebP als Ausgabe. Der Server probiert zuerst Qualitätsstufen und dann kleinere Abmessungen, höchstens sieben Versuche, und liefert das beste Bild bei dieser Größe oder darunter. Eine Datei, die schon darunter liegt, wird vor dem Upload gestoppt. Jedes Bild ist ein Auftrag.',
         },
         {
           question: 'Ist WebP bei gleicher Qualität immer kleiner als JPG?',
@@ -638,7 +642,7 @@ const deToolPages = {
       ],
       embed: {
         title: 'Ein Bild komprimieren',
-        description: 'Laden Sie ein Bild hoch und senken Sie den Qualitätsregler, um die Datei zu verkleinern. Das Ausgabeformat bleibt standardmäßig gleich, oder wechseln Sie zu WebP für die kleinste Größe. Eine Qualität um 75–85 ist ein guter Kompromiss.',
+        description: 'Laden Sie ein Bild hoch und senken Sie die Qualitätszahl, um die Datei zu verkleinern, oder geben Sie eine Zielgröße in KB ein (oder wählen Sie 50 KB, 100 KB, 200 KB oder 1 MB) für ein JPG oder WebP. Wechseln Sie zu WebP für die kleinste Größe; eine Qualität um 75–85 ist ein guter Kompromiss.',
       },
     },
     'image-resizer': {
@@ -793,15 +797,15 @@ const deToolPages = {
     'remove-background-from-image': {
       name: 'Hintergrund aus Bild entfernen',
       h1: 'Hintergrund aus Bild online kostenlos entfernen',
-      tagline: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie einen sauberen, transparenten PNG-Ausschnitt herunter.',
+      tagline: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie einen sauberen Ausschnitt herunter: transparentes PNG oder WebP oder JPG auf Weiß oder Schwarz.',
       metaTitle: "Hintergrund entfernen: Bild freistellen | Media Manipulator",
-      metaDescription: "Kostenloser Hintergrundentferner. Entfernen Sie den Hintergrund eines Fotos automatisch und laden Sie ein transparentes PNG. Läuft auf unserer eigenen GPU.",
+      metaDescription: 'Kostenloser Hintergrundentferner. Entfernen Sie den Hintergrund eines Fotos und laden Sie PNG oder WebP mit Transparenz oder JPG auf Weiß. Eigene GPU.',
       ogTitle: "Hintergrund entfernen: Bild freistellen",
-      ogDescription: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie einen transparenten PNG-Ausschnitt herunter. Kostenlos, ohne Anmeldung.',
-      intro: 'Diese Seite öffnet den Bildkonverter mit der KI-Operation fest auf „Hintergrund entfernen“ und der Ausgabe fest auf PNG. Beim Konvertieren übergibt der Server Ihre Datei an rembg, ein Open-Source-Segmentierungstool, das auf einer GPU in unserem Besitz läuft: Standardmäßig lädt es das Modell BiRefNet General, bestimmt, welche Pixel zum Motiv gehören, und schreibt ein PNG, dessen Alphakanal überall sonst transparent ist. Sechs weitere Modelle sind im Formular wählbar (ein leichteres BiRefNet, eine Porträtvariante, ISNet und drei U2Net-Builds) für Fälle, in denen das allgemeine Modell Haare, Glas oder eine Person vor unruhigem Hintergrund falsch einschätzt.',
+      ogDescription: 'Entfernen Sie automatisch den Hintergrund aus jedem Foto und laden Sie den Ausschnitt als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz herunter. Kostenlos, ohne Anmeldung.',
+      intro: 'Diese Seite öffnet den Bildkonverter mit der KI-Operation fest auf „Hintergrund entfernen“ und der Ausgabe auf PNG, WebP oder JPG. Beim Konvertieren übergibt der Server Ihre Datei an rembg, ein Open-Source-Segmentierungstool, das auf einer GPU in unserem Besitz läuft: Standardmäßig lädt es das Modell BiRefNet General, bestimmt, welche Pixel zum Motiv gehören, und schreibt ein PNG, dessen Alphakanal überall sonst transparent ist. Sechs weitere Modelle sind im Formular wählbar (ein leichteres BiRefNet, eine Porträtvariante, ISNet und drei U2Net-Builds) für Fälle, in denen das allgemeine Modell Haare, Glas oder eine Person vor unruhigem Hintergrund falsch einschätzt.',
       whatItDoes: [
         'Führt rembg mit dem gewählten Modell aus (BiRefNet General, sofern Sie es nicht ändern) und liefert das Motiv auf transparentem Hintergrund.',
-        'Schreibt immer PNG, weil Transparenz einen Alphakanal braucht und die API für diese Operation die Endung .png erzwingt.',
+        'Speichert PNG (Standard) oder WebP mit transparentem Hintergrund oder JPG mit weiß oder schwarz gefülltem Hintergrund, weil JPG keinen Alphakanal hat.',
         'Behält die vollen Pixelmaße Ihres Uploads; der Ausschnitt wird weder skaliert noch zugeschnitten.',
         'Läuft auf unserer eigenen GPU über ONNX Runtime mit CUDA; kein Bild wird an einen externen KI-Dienst gesendet.',
         'Zählt als ein Standardauftrag, dieselbe Einheit wie eine einfache Formatkonvertierung, nicht als KI-Auftrag.',
@@ -820,15 +824,15 @@ const deToolPages = {
           description: 'rembg i -m <model> input output.png läuft mit geladener CUDA-ONNX-Runtime-Umgebung.',
         },
         {
-          title: 'Transparentes PNG herunterladen',
-          description: 'Das Ergebnis ist converted.png im Ausgabeordner des Auftrags.',
+          title: 'Ausschnitt herunterladen',
+          description: 'Das Ergebnis ist converted.png, .webp oder .jpg im Ausgabeordner des Auftrags, im gewählten Format.',
         },
       ],
       advancedDetails: [
         'Der Aufruf ist RemoveBackground in ai_tools.go: Eine Bash-Shell lädt das ONNX-Runtime-CUDA-Umgebungsskript, setzt U2NET_HOME auf das Modellverzeichnis des Servers und führt rembg i -m <model> <input> <output> aus. Die Modellgewichte sind auf dem Server zwischengespeichert, daher kann der erste Auftrag nach einem Neustart etwas länger dauern, während sie geladen werden.',
         'Zulässige Modellnamen sind birefnet-general, birefnet-general-lite, isnet-general-use, u2net, u2netp, u2net_human_seg und birefnet-portrait; jeder andere Wert wird vor dem Start des Auftrags abgelehnt. Ein leerer Wert wird zu birefnet-general.',
-        'Der KI-Pfad ersetzt die ImageMagick-Pipeline vollständig, daher haben Qualitätszahl, Filter, Tönung, Textüberlagerung und Metadatenoptionen im Formular bei dieser Operation keine Wirkung; die Ausgabe ist das, was rembg schreibt.',
-        'Da der normale exiftool-Kopierschritt bei KI-Operationen nicht läuft, trägt das PNG kein EXIF des Originals. Wenn Sie die Tags auf dem Ausschnitt brauchen, kann der Metadaten-Editor sie in einem zweiten Auftrag hinzufügen.',
+        'Der KI-Pfad ersetzt die ImageMagick-Pipeline, daher haben Filter, Tönung, Textüberlagerung und Metadatenoptionen im Formular bei dieser Operation keine Wirkung. Ein PNG ist genau das, was rembg schreibt. Für WebP und JPG läuft nach rembg ein ImageMagick-Schritt, der die Qualitätszahl verwendet: WebP behält den Alphakanal bei dieser Qualität, und JPG wird mit -background white oder black, -alpha remove und -alpha off auf die Farbe reduziert, bevor es kodiert wird.',
+        'Da der normale exiftool-Kopierschritt bei KI-Operationen nicht läuft, trägt der Ausschnitt kein EXIF des Originals. Wenn Sie die Tags darauf brauchen, kann der Metadaten-Editor sie in einem zweiten Auftrag hinzufügen.',
         'Die Ausgabegröße folgt dem Motiv: Vollständig transparente Bereiche komprimieren in PNG auf fast nichts, ein kleines Produkt auf großer Fläche ergibt also eine kleine Datei, während ein formatfüllendes Motiv eine Datei nahe an einem verlustfreien PNG des Originals ergibt.',
       ],
       whyItMatters: [
@@ -864,13 +868,13 @@ const deToolPages = {
           body: 'Eingabe: ein WebP-Selfie mit 640 KB und 1080 x 1080 vor einem Bücherregal. Stellen Sie das Modell auf BiRefNet Portrait um, das auf Personen und Haare abgestimmt ist. Die Ausgabe ist ein PNG mit 1080 x 1080, in dem die Person deckend und die Regale vollständig transparent sind. Bei 1,17 Megapixeln ist der Modelldurchlauf schnell; der größte Teil der Gesamtzeit entfällt auf den Upload und das Schreiben des PNG. Da der KI-Pfad das Kopieren der Metadaten überspringt, hat das PNG kein EXIF, was bei einem Profilbild meist erwünscht ist.',
         },
       ],
-      whenNotToUse: 'Lassen Sie dieses Tool aus, wenn das Motiv kein einzelnes klar abgegrenztes Objekt ist: Eine Menschenmenge, eine Landschaft, ein Muster oder ein Innenraum ohne offensichtlichen Vordergrund gibt dem Modell nichts zu trennen, und die Maske wird willkürlich. Es ist auch das falsche Tool, wenn Sie hinter einem Motiv eine weiche Unschärfe statt Transparenz möchten, wenn Sie das Ergebnis als JPG brauchen (JPG kann keinen Alphakanal speichern, Sie müssten es also anschließend auf eine Farbe reduzieren) und wenn die Eingabe ein Screenshot oder eine Strichzeichnung ist, wo ISNet oder eine manuelle Auswahl in einem Editor besser funktioniert als ein auf Fotos trainiertes Modell.',
+      whenNotToUse: 'Lassen Sie dieses Tool aus, wenn das Motiv kein einzelnes klar abgegrenztes Objekt ist: Eine Menschenmenge, eine Landschaft, ein Muster oder ein Innenraum ohne offensichtlichen Vordergrund gibt dem Modell nichts zu trennen, und die Maske wird willkürlich. Es ist auch das falsche Tool, wenn Sie hinter einem Motiv eine weiche Unschärfe statt Transparenz möchten, wenn der neue Hintergrund eine andere Farbe als Weiß oder Schwarz oder ein Bild sein soll (laden Sie ein PNG herunter und montieren Sie es in einem Editor) und wenn die Eingabe ein Screenshot oder eine Strichzeichnung ist, wo ISNet oder eine manuelle Auswahl in einem Editor besser funktioniert als ein auf Fotos trainiertes Modell.',
       whyMediaManipulator: [
         'Sieben echte Segmentierungsmodelle sind namentlich wählbar, sodass Sie vom allgemeinen Modell zu einem Porträt- oder U2Net-Build wechseln können, wenn eine Kante falsch herauskommt.',
-        'Die Ausgabe ist ein einfaches transparentes PNG in voller Auflösung ohne Wasserzeichen und ohne erzwungene Verkleinerung.',
+        'Die Ausgabe ist ein einfacher Ausschnitt in voller Auflösung ohne Wasserzeichen und ohne erzwungene Verkleinerung, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.',
         'Das Modell läuft auf Hardware, die wir betreiben, und das Standardtool braucht kein Konto. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       ],
-      privacyNote: 'Ihr Foto wird nach uploads/<jobId>/ auf unserem Server geschrieben und von rembg gelesen, das auf einer GPU in derselben Maschine läuft; der Ausschnitt geht nach outputs/<jobId>/converted.png. Für die Segmentierung wird keine externe API aufgerufen, und nichts aus Ihrem Bild wird zum Trainieren verwendet. Wie jeder Bild-Upload wird die Datei außerdem einmal von einem automatisierten Analyseschritt mit einem auf unserem Server gehosteten Bildmodell untersucht, und diese Zusammenfassung wird beim Auftrag gespeichert. Das PNG trägt kein EXIF des Originals, weil der Metadaten-Kopierschritt bei KI-Operationen nicht läuft. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
+      privacyNote: 'Ihr Foto wird nach uploads/<jobId>/ auf unserem Server geschrieben und von rembg gelesen, das auf einer GPU in derselben Maschine läuft; der Ausschnitt geht nach outputs/<jobId>/, als converted.png, .webp oder .jpg. Für die Segmentierung wird keine externe API aufgerufen, und nichts aus Ihrem Bild wird zum Trainieren verwendet. Wie jeder Bild-Upload wird die Datei außerdem einmal von einem automatisierten Analyseschritt mit einem auf unserem Server gehosteten Bildmodell untersucht, und diese Zusammenfassung wird beim Auftrag gespeichert. Der Ausschnitt trägt kein EXIF des Originals, weil der Metadaten-Kopierschritt bei KI-Operationen nicht läuft. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       faq: [
         {
           question: 'Ist das Entfernen des Hintergrunds kostenlos?',
@@ -881,12 +885,12 @@ const deToolPages = {
           answer: 'Behalten Sie BiRefNet General für Objekte, Produkte und die meisten Fotos. Wählen Sie BiRefNet Portrait oder U2Net Human Segmentation für Personen und BiRefNet General Lite oder U2Net Lite, wenn Sie einen schnelleren Durchlauf bei einem großen Bild möchten.',
         },
         {
-          question: 'Warum ist die Ausgabe immer PNG?',
-          answer: 'Die API erzwingt für diese Operation die Endung .png, weil der Ausschnitt einen Alphakanal braucht; JPG hat keinen und würde den Hintergrund schwarz oder weiß zeigen. Konvertieren Sie anschließend in ein anderes Format, wenn Sie das Bild auf eine Farbe reduziert haben.',
+          question: 'Welches Format soll ich herunterladen?',
+          answer: 'PNG, der Standard, behält die Transparenz verlustfrei und öffnet sich überall. WebP behält die Transparenz ebenfalls und ist meist deutlich kleiner, was zu einer Webseite passt. JPG hat gar keine Transparenz, daher wird der entfernte Hintergrund weiß oder schwarz, je nachdem, was Sie neben dem Format wählen; nehmen Sie es, wenn das Bild ohnehin auf dieser Farbe steht.',
         },
         {
           question: 'Kann ich statt Transparenz einen weißen Hintergrund bekommen?',
-          answer: 'Nicht direkt mit diesem Tool. Legen Sie das PNG in einem beliebigen Editor oder in Darkroom über eine weiße Ebene; die transparenten Pixel nehmen die Farbe darunter an.',
+          answer: 'Ja. Wählen Sie JPG als Format und behalten Sie Weiß (oder wählen Sie Schwarz) in der Hintergrundauswahl darunter; der entfernte Hintergrund wird mit dieser Farbe gefüllt. Für jede andere Farbe laden Sie ein PNG herunter und legen es in einem Editor oder in Darkroom über eine Ebene in dieser Farbe.',
         },
         {
           question: 'Funktioniert es bei Haaren, Fell und Glas?',
@@ -898,12 +902,12 @@ const deToolPages = {
         },
         {
           question: 'Behält der Ausschnitt meine EXIF-Daten?',
-          answer: 'Nein. KI-Operationen umgehen das exiftool-Kopieren, das der normale Konverter ausführt, daher hat das PNG keine Kamera-, Datums- oder GPS-Tags.',
+          answer: 'Nein. KI-Operationen umgehen das exiftool-Kopieren, das der normale Konverter ausführt, daher hat der Ausschnitt keine Kamera-, Datums- oder GPS-Tags, egal welches Format Sie wählen.',
         },
       ],
       supportedFormats: {
         processingNotes: [
-          'Die Ausgabe ist immer ein transparentes PNG. Das Entfernen des Hintergrunds läuft auf unserem lokalen GPU-Server, nicht über eine Drittanbieter-API.',
+          'PNG und WebP behalten den transparenten Hintergrund; JPG hat keine Transparenz, daher wird der Hintergrund weiß oder schwarz, wie Sie wählen. Das Entfernen des Hintergrunds läuft auf unserem lokalen GPU-Server, nicht über eine Drittanbieter-API.',
         ],
       },
       related: [
@@ -935,7 +939,7 @@ const deToolPages = {
       ],
       embed: {
         title: 'Hintergrund aus einem Bild entfernen',
-        description: 'Laden Sie ein Foto hoch. Dieses Tool ist auf den KI-Hintergrundentferner voreingestellt und gibt ein transparentes PNG aus. Einfach hochladen und konvertieren: Das Motiv bleibt erhalten, der Hintergrund wird entfernt.',
+        description: 'Laden Sie ein Foto hoch. Dieses Tool ist auf den KI-Hintergrundentferner voreingestellt. Behalten Sie PNG oder wählen Sie WebP für einen transparenten Ausschnitt, oder JPG, um das Motiv auf Weiß oder Schwarz zu setzen.',
       },
     },
     'image-to-pdf': {
@@ -1240,17 +1244,18 @@ const deToolPages = {
     'compress-video': {
       name: 'Video komprimieren',
       h1: 'Video online komprimieren, ohne die Qualität zu ruinieren',
-      tagline: 'Verkleinern Sie MP4-, WebM-, MOV-, MKV- und AVI-Dateien für Web, E-Mail, soziale Medien und Cloud-Uploads.',
-      metaTitle: "Video komprimieren online: Größe reduzieren",
-      metaDescription: "Kostenloser Online-Videokompressor. Verkleinern Sie MP4, WebM, MOV, MKV und AVI bei guter Qualität. Wählen Sie eine Stufe und laden Sie herunter.",
-      ogTitle: "Video komprimieren online: Größe reduzieren",
-      ogDescription: 'Verkleinern Sie MP4-, WebM-, MOV- und AVI-Videodateien für das Web, ohne sichtbar an Qualität zu verlieren.',
-      intro: 'Eine Videodatei ist wegen ihrer Bitrate groß: wie viele Bits der Encoder pro Sekunde Material ausgegeben hat. Telefone und Bildschirmrekorder geben großzügig aus, weshalb ein kurzer 1080p-Clip Dutzende oder Hunderte Megabyte erreichen kann. Diese Seite öffnet statt des vollständigen Konverters einen Kompressor mit drei Reglern: eine Kompressionsstufe, einen Ausgabecontainer sowie optional Auflösung und Codec. Auf unserem Server ist der Auftrag ein einziger FFmpeg-Befehl, der das Bild mit einer von der Stufe bestimmten Einstellung für konstante Qualität (CRF) neu kodiert, das Audio zu AAC oder Opus neu kodiert und das Ergebnis mit dem Index am Dateianfang schreibt, sodass es abspielt, bevor es vollständig heruntergeladen ist.',
+      tagline: 'Verkleinern Sie MP4-, WebM-, MOV-, MKV- und AVI-Dateien nach Qualität oder auf eine Größe in MB, die Sie festlegen, für Discord, WhatsApp, E-Mail und das Web.',
+      metaTitle: 'Video komprimieren online: auf Zielgröße in MB',
+      metaDescription: 'Kostenloser Online-Videokompressor. Verkleinern Sie MP4, WebM, MOV, MKV und AVI nach Qualität oder auf eine Zielgröße in MB für Discord, WhatsApp, E-Mail.',
+      ogTitle: 'Video komprimieren online: auf Zielgröße in MB',
+      ogDescription: 'Verkleinern Sie MP4-, WebM-, MOV- und AVI-Videodateien nach Qualität oder auf eine Größe in MB, die zu Discord, WhatsApp oder einer E-Mail passt.',
+      intro: 'Eine Videodatei ist wegen ihrer Bitrate groß: wie viele Bits der Encoder pro Sekunde Material ausgegeben hat. Telefone und Bildschirmrekorder geben großzügig aus, weshalb ein kurzer 1080p-Clip Dutzende oder Hunderte Megabyte erreichen kann. Diese Seite öffnet statt des vollständigen Konverters einen kompakten Kompressor mit zwei Wegen. Nach Qualität wählen Sie eine Kompressionsstufe, und FFmpeg kodiert das Bild mit einer konstanten Qualitätseinstellung (CRF) neu, die Größe folgt also dem Inhalt. Nach Zielgröße geben Sie ein, wie viel die Datei höchstens wiegen darf, oder wählen den Chip Discord, WhatsApp oder E-Mail, und FFmpeg kodiert in zwei Durchgängen mit einer Bitrate, die aus der Länge des Videos geplant wird, sodass das Ergebnis bei dieser Zahl oder darunter landet. In beiden Fällen wird das Audio zu AAC oder Opus neu kodiert, und ein MP4 wird mit dem Index am Dateianfang geschrieben, damit es abspielt, bevor es vollständig heruntergeladen ist.',
       whatItDoes: [
         'Kodiert das Video mit einer festen Qualitätsstufe statt einer festen Bitrate neu: „Kleinste Datei“ ist CRF 31, „Ausgewogen“ ist CRF 26 und „Hohe Qualität“ ist CRF 22.',
         'Gibt MP4 aus (standardmäßig H.264 oder H.265/HEVC, wenn Sie es wählen) oder WebM (VP9 mit Opus-Audio).',
         'Skaliert das Bild optional im selben Durchgang auf 1080p, 720p oder 480p herunter und behält dabei das Seitenverhältnis.',
         'Entfernt optional die Tonspur vollständig für die kleinstmögliche Datei.',
+        'Komprimiert stattdessen auf eine Zielgröße: Geben Sie eine Größe in MB ein oder wählen Sie eine Vorgabe, und eine Kodierung in zwei Durchgängen landet bei dieser Größe oder darunter; reicht die Größe für das Original nicht, wird die Auflösung auf 1080p, 720p oder 480p gesenkt. Das Ergebnis ist nie größer als das Ziel.',
         'Akzeptiert Uploads in MP4, MOV, M4V, WebM, MKV, AVI, FLV, WMV, MPEG und MPG; die vollständige Konverterseite behandelt ProRes und andere Schnittformate.',
       ],
       flowSteps: [
@@ -1259,8 +1264,8 @@ const deToolPages = {
           description: 'Der Browser legt die Datei direkt in unserem Speicher-Bucket ab und bittet dann die API, den Auftrag zu starten.',
         },
         {
-          title: 'Stufe wählen',
-          description: '„Ausgewogen“ ist vorausgewählt. „Kleinste Datei“ tauscht sichtbare Details gegen Größe; „Hohe Qualität“ behält mehr davon.',
+          title: 'Qualität oder Zielgröße wählen',
+          description: '„Ausgewogen“ ist vorausgewählt. Für ein festes Limit wechseln Sie zu Zielgröße und geben die MB ein oder wählen Discord, WhatsApp oder E-Mail.',
         },
         {
           title: 'Optional Format, Auflösung oder Codec ändern',
@@ -1268,7 +1273,7 @@ const deToolPages = {
         },
         {
           title: 'FFmpeg kodiert neu',
-          description: 'libx264, libx265 oder libvpx-vp9 mit dem CRF Ihrer Stufe, plus AAC- oder Opus-Audio und faststart für MP4.',
+          description: 'libx264, libx265 oder libvpx-vp9 mit dem CRF Ihrer Stufe oder, für ein Ziel, in zwei Durchgängen mit geplanter Bitrate, plus AAC- oder Opus-Audio.',
         },
         {
           title: 'Kleinere Datei herunterladen',
@@ -1282,6 +1287,9 @@ const deToolPages = {
         'Eine Auflösungswahl wird zu scale=-1:1080, scale=-1:720 oder scale=-1:480: Höhe fest, Breite aus dem Seitenverhältnis der Quelle berechnet. Die Höhe wird wie angegeben angewendet, die Wahl von 1080p für eine 720p-Quelle skaliert sie also hoch und macht die Datei größer, nicht kleiner; wählen Sie eine Höhe gleich oder unter der Quelle.',
         '„Tonspur entfernen“ fügt -an hinzu. Andernfalls wird das Audio vom nativen AAC-Encoder von FFmpeg mit seiner Standard-Bitrate neu kodiert (es wird kein -b:a übergeben; für Stereo sind das typischerweise etwa 128 kbps), was bei jeder Stufe nur ein kleiner Bruchteil der Datei ist.',
         'Die Kompression ist CRF-gesteuert, die Ausgabegröße folgt also dem Inhalt: Statische Folien komprimieren weit stärker als Konfetti oder Wasser. Der Server prüft den CRF auf 0 bis 51 und die Kompressionsstufe auf einen der drei Namen, bevor eine Kodierung beginnt.',
+        'Eine Zielgröße ist eine Kodierung in zwei Durchgängen. Durchgang 1 analysiert das Video ohne Audio und schreibt eine Statistikdatei; Durchgang 2 kodiert mit der geplanten mittleren Bitrate (-b:v mit -pass 2 für libx264 und libvpx-vp9, x265-params pass=2 für libx265). Das Budget ist das Ziel abzüglich 4 % für Schwankungen der Ratensteuerung und des Container-Overheads, minus das Audio, das mit kleiner werdendem Ziel von 128 auf 32 kbps sinkt. Eine Zielgröße lässt sich nicht mit einem CRF oder einer Bitrate kombinieren.',
+        'Der Planer berechnet, wie viele Bits jedes Pixel jedes Bildes bekäme, und senkt die kurze Seite auf 1080, 720 oder 480, wenn das zu wenig ist (0,05 Bit pro Pixel für H.264, 0,035 für H.265 und VP9); er skaliert nie hoch. Liegt die kodierte Datei noch über dem Ziel, läuft ein weiterer Durchgang mit einer um die Überschreitung skalierten Bitrate; liegt auch dieser darüber, wird die Datei gelöscht und der Auftrag schlägt fehl, und der fehlgeschlagene Auftrag gibt seinen Tagesvorgang zurück.',
+        'Vor jeder Kodierung prüft der Server den Upload. Liegt das Ziel unter dem, was die Länge des Videos zulässt (mindestens 100 kbps Bild plus das kleinste Audio und der Container-Overhead), wird die Anfrage sofort mit der kleinsten Größe abgelehnt, die funktionieren würde, damit Sie das Ziel erhöhen oder das Video kürzen können.',
         'Der Upload wird außerdem für die automatisierte Inhaltsanalyse eingereiht, die jede Standardkonvertierung erhält: Bilder werden abgetastet und von einem lokalen Bildmodell beschrieben, und das Audio wird auf unserer eigenen Hardware transkribiert. Das Analyseergebnis wird beim Auftrag gespeichert, nicht weitergegeben.',
       ],
       whyItMatters: [
@@ -1292,7 +1300,7 @@ const deToolPages = {
       useCases: [
         {
           title: 'E-Mail und Chat',
-          description: 'Bringen Sie eine 1 Minute lange Handyaufnahme ohne separaten Freigabelink unter ein Limit von 25 MB oder 100 MB.',
+          description: 'Bringen Sie eine 1 Minute lange Handyaufnahme mit dem passenden Chip unter ein Limit von 20, 25 oder 64 MB, ohne separaten Freigabelink.',
         },
         {
           title: 'Website-Hero- und Hintergrundschleifen',
@@ -1318,8 +1326,26 @@ const deToolPages = {
         },
       ],
       whenNotToUse: 'Komprimieren Sie keine Datei, die Sie noch schneiden oder farblich graden wollen; jede Neukodierung verliert Details, und ein Editor will stattdessen das Original oder eine ProRes-Zwischenkopie aus dem vollständigen Konverter. Verwenden Sie es nicht, um einen Clip auf einem bestimmten Gerät abspielbar zu machen, wenn das Problem der Container ist und nicht die Größe; der Videokonverter ändert Formate, ohne die Qualität zu senken. Wenn Ihr einziges Ziel ist, einen Abschnitt herauszuschneiden, kopiert der Trimmer die Streams ohne Neukodierung und ist sowohl schneller als auch verlustfrei. Und wenn die Datei groß ist, weil sie lang ist, hilft Kompression weniger, als Sie hoffen; eine 20-minütige Aufzeichnung bei CRF 26 ist immer noch eine 20-minütige Aufzeichnung.',
+      sizePresets: [
+        {
+          id: 'discord',
+          heading: 'Ein Video für Discord komprimieren (20 MB)',
+          body: 'Discords eigene Entwicklerreferenz setzt das Standard-Upload-Limit für alle Nutzer auf 20 MiB, daher zielt der Chip Discord auf 20 MB, knapp darunter. Ein einminütiger 1080p-Clip kommt bei dieser Größe mit 720p und etwa 2,4 Mbps Bild heraus, was im Chatfenster sauber wirkt. Erlaubt Ihr Konto oder Server mehr, geben Sie diese Zahl ein.',
+        },
+        {
+          id: 'whatsapp',
+          heading: 'Ein Video für WhatsApp komprimieren (64 MB)',
+          body: 'Das Hilfecenter von WhatsApp nennt 64 MB als Standardlimit für Videos bei langsamerer Verbindung und 100 MB bei schnellerer, daher nutzt der Chip WhatsApp 64 MB, das Limit, das jeder Absender einhält. Ein dreiminütiger 1080p-Clip passt mit 720p, und eine Datei, die schon passt, gibt WhatsApp weniger Grund, sie unterwegs erneut zu verkleinern.',
+        },
+        {
+          id: 'email',
+          heading: 'Ein Video für E-Mail komprimieren (25 MB)',
+          body: 'Gmail erlaubt bei einem privaten Konto 25 MB Anhänge und macht aus allem Größeren einen Google-Drive-Link. Andere Mail-Dienste setzen eigene Grenzen; geben Sie deren Wert ein, wenn er niedriger ist. Der Chip E-Mail zielt auf 25 MB, was etwa zwei Minuten 1080p-Handyvideo mit 720p fasst. Hat die Nachricht weitere Anhänge, geben Sie eine kleinere Größe ein, um Platz für sie zu lassen.',
+        },
+      ],
       whyMediaManipulator: [
         'Der CRF hinter jeder Stufe steht auf dieser Seite, sodass Sie vorhersagen können, was „Kleinste Datei“ mit detailreichem Material macht, bevor Sie darauf warten.',
+        'Eine Zielgröße ist ein Versprechen, keine Schätzung: Das Ergebnis ist nie größer als die Zahl, die Sie festlegen, und eine Größe, die das Video nicht erreichen kann, wird abgelehnt, bevor Sie warten, zusammen mit der kleinsten, die funktioniert.',
         'H.265 in MP4 erhält das hvc1-Tag, das Apple-Player verlangen und das viele Online-Kompressoren vergessen.',
         'Die Kodierung läuft mit FFmpeg auf unseren eigenen Servern; nichts wird an einen externen Verarbeitungsdienst übergeben, und es wird kein Wasserzeichen hinzugefügt.',
         'Eine Kompression zählt als ein Vorgang Ihres Tageskontingents: standardmäßig 5 pro Tag ohne Konto, 30 mit einem kostenlosen Konto. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
@@ -1336,23 +1362,27 @@ const deToolPages = {
         },
         {
           question: 'Wie viel kleiner wird die Datei?',
-          answer: 'Das hängt von der Quell-Bitrate und vom Inhalt ab. Ein Handy-Clip mit 12 Mbps hat viel Spielraum und schrumpft bei CRF 26 drastisch; eine Datei, die bereits mit moderater Bitrate kodiert war, schrumpft wenig, weil CRF ausgibt, was das Bild braucht. Auf 720p zu gehen und das Audio zu entfernen hilft immer.',
+          answer: 'Das hängt von der Quell-Bitrate und vom Inhalt ab. Ein Handy-Clip mit 12 Mbps hat viel Spielraum und schrumpft bei CRF 26 drastisch; eine Datei, die bereits mit moderater Bitrate kodiert war, schrumpft wenig, weil CRF ausgibt, was das Bild braucht. Auf 720p zu gehen und das Audio zu entfernen hilft immer. Brauchen Sie eine bestimmte Zahl, nutzen Sie stattdessen Zielgröße, und das Ergebnis liegt bei dieser Zahl oder darunter.',
         },
         {
-          question: 'Fügt der Kompressor ein Wasserzeichen hinzu oder ändert er die Bildrate?',
-          answer: 'Nein. Bildrate, Dauer und Seitenverhältnis bleiben erhalten, und nichts wird ins Bild gezeichnet. Nur Codec, CRF, die optionale Höhe und das optionale Entfernen des Audios ändern sich.',
+          question: 'Wie komprimiere ich ein Video für Discord?',
+          answer: 'Stellen Sie den Kompressor auf Zielgröße und wählen Sie den Chip Discord, der auf 20 MB zielt, knapp unter Discords Standard-Upload-Limit für alle. Der Server kodiert in zwei Durchgängen, sodass die Datei bei dieser Größe oder darunter landet, behält die Bildrate und senkt die Auflösung nur, wenn der Clip für die Größe in seiner Originalauflösung zu lang ist.',
+        },
+        {
+          question: 'Wie groß darf ein Video für WhatsApp höchstens sein?',
+          answer: 'Das Hilfecenter von WhatsApp nennt 64 MB bei 480p für langsamere Verbindungen und 100 MB bei 720p für schnellere. Der Chip WhatsApp nutzt 64 MB, sodass das Video in beiden Fällen durchgeht. Eine Datei zu senden, die schon passt, gibt WhatsApp weniger Grund, sie unterwegs erneut zu verkleinern.',
+        },
+        {
+          question: 'Wie mache ich ein Video klein genug für eine E-Mail?',
+          answer: 'Wählen Sie den Chip E-Mail (25 MB, das Anhangslimit von Gmail für private Konten) oder geben Sie das Limit Ihres Anbieters in MB ein. Eine Datei über dem Limit würde als Cloud-Link statt als Anhang gesendet; ein zweiminütiges 1080p-Handyvideo passt in 25 MB, sobald es auf 720p gebracht ist.',
+        },
+        {
+          question: 'Warum heißt es, das Kleinstmögliche seien etwa N MB?',
+          answer: 'Jede Sekunde Video braucht eine Mindestzahl an Bits, um etwas Ansehbares zu zeigen, daher passt ein langes Video nicht in ein winziges Ziel. Der Server prüft das vor der Kodierung und nennt Ihnen die kleinste Größe, die funktionieren würde. Erhöhen Sie das Ziel darauf oder kürzen Sie das Video zuerst: die halbe Länge braucht etwa die halbe Größe.',
         },
         {
           question: 'Ist das Komprimieren eines Videos kostenlos, und welche Limits gibt es?',
           answer: 'Standardmäßig erhält ein Gast 5 Vorgänge pro Tag mit Dateien bis 200 MB und 5 Minuten Video, Ausgabe bis 1080p; ein kostenloses Konto erhöht das auf 30 pro Tag, 1 GB und 20 Minuten. Eine fehlgeschlagene Kompression wird zurückerstattet. Die aktuellen Zahlen stehen auf der Preisseite.',
-        },
-        {
-          question: 'Warum ist die Ausgabe nicht kleiner als das Original?',
-          answer: 'Die Quelle war wahrscheinlich bereits effizient komprimiert oder hat für ihre Auflösung eine niedrige Bitrate. CRF kann nicht unter das gehen, was das Bild braucht, ohne eine niedrigere Stufe. Probieren Sie „Kleinste Datei“, senken Sie die Auflösung oder wechseln Sie zu H.265.',
-        },
-        {
-          question: 'Kann ich ein Video ohne Audio komprimieren oder das Original-Audio unangetastet lassen?',
-          answer: 'Eine stumme Quelle bleibt stumm. Audio in einer beibehaltenen Spur wird von dieser Seite immer zu AAC (MP4) oder Opus (WebM) neu kodiert; im vollständigen Videokonverter legen Sie eine explizite Audio-Bitrate fest.',
         },
       ],
       related: [
@@ -1389,7 +1419,7 @@ const deToolPages = {
       ],
       embed: {
         title: 'Ein Video komprimieren',
-        description: 'Laden Sie ein Video hoch und wählen Sie eine kleinere Qualitätsvorgabe oder eine niedrigere Bitrate. Behalten Sie denselben Codec für das schnellste Ergebnis, oder wechseln Sie zu WebM/H.265 für kleinere Dateien auf modernen Geräten. Die gleiche Auflösung beizubehalten ergibt das natürlichste Ergebnis.',
+        description: 'Laden Sie ein Video hoch und komprimieren Sie es nach Qualität (eine Stufe) oder auf eine Zielgröße in MB, eingegeben oder über den Chip Discord, WhatsApp oder E-Mail gesetzt. Behalten Sie H.264 für die breiteste Wiedergabe, oder wechseln Sie zu WebM/H.265 für kleinere Dateien auf modernen Geräten.',
       },
     },
     'video-trimmer': {
@@ -1871,7 +1901,7 @@ const deToolPages = {
         'Der genaue Extraktionsbefehl ist ffmpeg -vn -acodec pcm_s16le -ar 16000 -ac 1, eine Stereospur mit 48 kHz wird also auf Mono zusammengelegt und neu abgetastet, bevor Whisper sie sieht. Diese Zwischendatei kostet 32 KB pro Sekunde (etwa 1,9 MB pro Minute) Speicherplatz, während der Auftrag läuft, und wird danach entfernt.',
         'whisper-ctranslate2 wird mit --model medium --device cuda --compute_type float16 --vad_filter True und --output_format json gestartet; die API liest dieses JSON und erzeugt Ihr gewähltes Format selbst. Das Modell ist eine Servereinstellung (WHISPER_CT2_MODEL), medium ist also der Standard, kein Versprechen.',
         'VTT-Ausgabe beginnt mit dem WEBVTT-Header und nummeriert jeden Cue; Zeitstempel sind HH:MM:SS.mmm. SRT ist dieselbe Cue-Liste mit Kommas als Millisekundentrenner. Ein Segment, dessen Ende gleich seinem Start ist, erhält eine halbe Sekunde, damit Player es trotzdem anzeigen.',
-        'JSON-Ausgabe enthält language, hasAudio, hasSpeech, transcript, durationSeconds und ein Array segments aus {id, start, end, text} mit auf die Millisekunde gerundeten Zeiten. Es gibt in dieser Ausgabe keine Zeiten pro Wort und keine Konfidenzwerte.',
+        'JSON-Ausgabe enthält language, hasAudio, hasSpeech, transcript, durationSeconds und ein Array segments aus {id, start, end, text} mit auf die Millisekunde gerundeten Zeiten. Kreuzen Sie „Wortzeiten (JSON)“ an, dann erhält jedes Segment zusätzlich ein Array words aus {word, start, end, probability}; mit Sprecherkennzeichnung nennen jedes Segment und jedes Wort auch ihren Sprecher. Ein Segment hat keinen eigenen Konfidenzwert.',
         'Standardmäßig läuft nur ein Whisper-Prozess gleichzeitig (WHISPER_GPU_CONCURRENCY=1), und der GPU-Scheduler prüft vor dem Start den freien VRAM; das Modell medium in float16 braucht etwa 3,5 GB plus 512 MB Reserve. Ist die Karte belegt, wartet Ihr Auftrag in der Warteschlange, statt fehlzuschlagen.',
         'Mit eingeschaltetem VAD-Filter kann eine Datei, die nur Musik oder sehr leise Sprache enthält, mit „Audio was detected but no recognizable speech was found.“ zurückkommen. Diese Meldung wird in die Transkriptdatei geschrieben, sodass der Download nie leer ist.',
       ],
@@ -1908,7 +1938,7 @@ const deToolPages = {
           body: 'Ein MP3 mit 192 kbps sind 24 KB pro Sekunde, 1.080 Sekunden ergeben also etwa 26 MB. Reine Audiodateien unterliegen demselben Längenlimit wie Video, 18 Minuten brauchen also ein kostenloses Konto (Grenze 20 Minuten) statt einer Gastsitzung (5 Minuten). Es gibt kein Video zu überspringen, aber die Datei wird trotzdem zuerst in Mono-PCM mit 16 kHz umgewandelt (etwa 35 MB auf der Festplatte, danach entfernt). Die Sprache wird aus dem Audio erkannt und als zweibuchstabiger Code ins JSON geschrieben, und jedes Segment trägt seine eigene Start- und Endzeit. Das JSON ist größer als die TXT derselben Aufnahme, weil jedes Segment in ein eigenes Objekt gehüllt ist, bleibt aber deutlich unter einem Megabyte.',
         },
       ],
-      whenNotToUse: 'Verwenden Sie dies nicht, wenn Sie Zeiten pro Wort, Sprecherkennzeichnungen oder Konfidenzwerte brauchen: Die Ausgabe hat nichts davon, nur Zeitstempel auf Segmentebene. Es ist auch das falsche Tool für eine Datei, deren Audio Musik ohne Sprache ist, da der Sprachaktivitätsfilter sie überspringt und Sie statt Liedtexten eine kurze Meldung erhalten. Wenn Sie die Datei nur anhören möchten oder Untertitel in eine andere Sprache übersetzt haben wollen, suchen Sie einen anderen Schritt. Und wenn die Aufnahme länger ist, als Ihr Tarif erlaubt (standardmäßig 5 Minuten als Gast, 20 Minuten mit einem kostenlosen Konto), trimmen Sie sie zuerst oder melden Sie sich an.',
+      whenNotToUse: 'Verwenden Sie dies nicht, wenn Sie die echten Namen der Personen an den Zeilen brauchen: Sprecherkennzeichnungen sagen, wo das Formular sie anbietet, Speaker 1, Speaker 2 und so weiter, und sie zu benennen ist Ihre Sache. Es ist auch das falsche Tool für eine Datei, deren Audio Musik ohne Sprache ist, da der Sprachaktivitätsfilter sie überspringt und Sie statt Liedtexten eine kurze Meldung erhalten. Wenn Sie die Datei nur anhören möchten oder Untertitel in eine andere Sprache übersetzt haben wollen, suchen Sie einen anderen Schritt. Und wenn die Aufnahme länger ist, als Ihr Tarif erlaubt (standardmäßig 5 Minuten als Gast, 20 Minuten mit einem kostenlosen Konto), trimmen Sie sie zuerst oder melden Sie sich an.',
       whyMediaManipulator: [
         'Sie wählen VTT, SRT, TXT oder JSON vor dem Upload, es gibt also keinen zweiten Konvertierungsschritt, nachdem das Transkript existiert.',
         'Whisper läuft auf unserer eigenen GPU mit dem Modell-Cache im Offline-Modus; kein externer Sprachdienst erhält das Audio.',
@@ -1922,7 +1952,11 @@ const deToolPages = {
         },
         {
           question: 'Enthält das JSON-Transkript Konfidenzwerte oder Zeiten pro Wort?',
-          answer: 'Nein. Jedes Segment hat eine id, eine Start- und Endzeit in Sekunden (auf die Millisekunde gerundet) und seinen Text. Die Datei hält auch die erkannte Sprache, die Dauer und ob Sprache gefunden wurde fest, aber es gibt keine Zeiten pro Wort und keine Wahrscheinlichkeiten.',
+          answer: 'Wortzeiten ja: Wählen Sie JSON und kreuzen Sie „Wortzeiten (JSON)“ an, dann listet jedes Segment seine Wörter auf, jedes mit Start- und Endzeit in Sekunden und der Wahrscheinlichkeit, die das Modell diesem Wort gegeben hat. Ohne diese Option hat jedes Segment eine id, eine Start- und Endzeit (auf die Millisekunde gerundet) und seinen Text. Die Datei hält auch die erkannte Sprache, die Dauer und ob Sprache gefunden wurde fest; ein Segment hat keinen eigenen Konfidenzwert.',
+        },
+        {
+          question: 'Kann ich Sprecherkennzeichnungen erhalten?',
+          answer: 'Wenn das Formular „Sprecher kennzeichnen“ zeigt, kreuzen Sie es an, und jede Zeile wird mit Speaker 1, Speaker 2 und so weiter benannt, in der Reihenfolge, in der die Stimmen zuerst sprechen: ein Stimmen-Tag an jedem VTT-Cue, der Name bei jedem Sprecherwechsel in SRT und TXT und ein Feld speaker an jedem JSON-Segment. Sie können die Anzahl der Sprecher von 2 bis 8 festlegen oder auf „Automatisch“ lassen. Die Namen bleiben in der Datei englisch, und echte Namen an ihre Stelle zu setzen, ist Ihre Sache. Wenn Sie die Option nicht sehen, ist sie noch nicht eingeschaltet.',
         },
         {
           question: 'Wie lang darf eine Datei sein, die ich transkribiere?',
@@ -3549,13 +3583,14 @@ const deToolPages = {
       metaDescription: 'Entfernen Sie Gesang mit KI aus einem Song und laden Sie das Instrumental im Format Ihrer Datei oder als FLAC oder WAV herunter. Karaoke- und Übungsspuren, auf unserer eigenen GPU. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       ogTitle: 'Gesang aus einem Song für Karaoke entfernen',
       ogDescription: 'Entfernen Sie den Gesang mit KI aus einem Song und laden Sie das Instrumental als MP3, FLAC oder WAV herunter.',
-      intro: 'Karaoke-Abende, Gesangsübung und Cover-Aufnahmen brauchen alle die Band ohne den Sänger. Diese Seite lässt den Song durch Demucs (das Modell htdemucs) auf unserer GPU im Zwei-Stem-Modus laufen, der den Mix in „Gesang“ und „alles andere“ aufteilt, und liefert den Stem „alles andere“ zurück. Das Instrumental kommt standardmäßig im Format Ihrer Datei zurück, ein MP3 mit 320 kbps bleibt also ein MP3 mit 320 kbps, statt zu einem WAV anzuschwellen; FLAC und WAV stehen bereit, wenn Sie eine verlustfreie Datei zum Bearbeiten möchten.',
+      intro: 'Karaoke-Abende, Gesangsübung und Cover-Aufnahmen brauchen alle die Band ohne den Sänger. Diese Seite lässt den Song durch Demucs (das Modell htdemucs) auf unserer GPU im Zwei-Stem-Modus laufen, der den Mix in „Gesang“ und „alles andere“ aufteilt, und liefert den Stem „alles andere“ zurück. Das Instrumental kommt standardmäßig im Format Ihrer Datei zurück, ein MP3 mit 320 kbps bleibt also ein MP3 mit 320 kbps, statt zu einem WAV anzuschwellen; FLAC und WAV stehen bereit, wenn Sie eine verlustfreie Datei zum Bearbeiten möchten. Wählen Sie stattdessen „In Stems aufteilen“, um jeden Teil des Songs aus einem Lauf in einer ZIP zu erhalten: zwei Stems (Gesang und Instrumental), vier (Gesang, Drums, Bass und Sonstiges) oder sechs mit Gitarre und Klavier, wo das Formular sie anbietet.',
       whatItDoes: [
         'Führt Demucs htdemucs mit --two-stems=vocals aus, sodass das Modell nur zwei Teile schätzt: den Leadgesang und die Begleitung.',
         'Behält den Stem no_vocals und verwirft den Gesangs-Stem; das Ergebnis ist eine Stereodatei ohne Gesang.',
         'Löst „Wie Eingabe“ beim Upload zu einem konkreten Format auf: MP3 bleibt MP3, AAC/M4A bleibt AAC/M4A, OGG und Opus bleiben, wie sie sind, und WAV-, FLAC-, AIFF- oder ALAC-Eingaben kommen als FLAC zurück.',
         'Schreibt MP3- und AAC-Stems mit 320 kbps statt der 192 kbps der anderen Audio-Tools, damit die Kodierung keinen hörbaren Verlust zur Trennung hinzufügt.',
         'Zeigt vor dem Start für jede Formatwahl eine geschätzte Ausgabegröße, basierend auf der Länge Ihrer Datei.',
+        'Führt bei „In Stems aufteilen“ einen Demucs-Lauf für die gewählte Anzahl aus und liefert alle Stems in einer nach Ihrem Song benannten ZIP, jeden nach derselben Formatregel; das Ergebnis listet die Stems mit einem Player für jeden.',
       ],
       flowSteps: [
         {
@@ -3563,16 +3598,16 @@ const deToolPages = {
           description: 'Ein Track, den Sie besitzen oder zu dessen Nutzung Sie lizenziert sind, als MP3, WAV, FLAC, M4A, AAC, OGG oder Opus.',
         },
         {
-          title: '„Gesang entfernen“ ist voreingestellt',
-          description: 'Die Operation ist fest; „Ausgabeformat“ steht standardmäßig auf „Wie Eingabe“, mit MP3, FLAC und WAV als Alternativen.',
+          title: 'Wählen, was Sie behalten',
+          description: '„Gesang entfernen“ ist ausgewählt; wechseln Sie zu „Gesang isolieren“ oder „In Stems aufteilen“ und wählen Sie die Anzahl der Stems. „Ausgabeformat“ steht standardmäßig auf „Wie Eingabe“, mit MP3, FLAC und WAV als Alternativen.',
         },
         {
           title: 'Demucs trennt den Mix',
-          description: 'Das Modell arbeitet den Song in 7-Sekunden-Abschnitten auf unserer GPU ab und schreibt vocals.wav und no_vocals.wav.',
+          description: 'Das Modell arbeitet den Song in 7-Sekunden-Abschnitten auf unserer GPU ab und schreibt vocals.wav und no_vocals.wav, bei einer Aufteilung eine Datei pro Stem.',
         },
         {
           title: 'Kodieren und herunterladen',
-          description: 'Der Stem no_vocals wird im aufgelösten Format kodiert und zum Download angeboten.',
+          description: 'Der gewünschte Stem wird im aufgelösten Format kodiert und zum Download angeboten; eine Aufteilung kodiert jeden Stem und packt sie in eine ZIP.',
         },
       ],
       advancedDetails: [
@@ -3582,6 +3617,8 @@ const deToolPages = {
         'Die Regel gibt es wegen eines echten Auftrags: Ein 87-minütiges MP3 mit 68 MB kam einmal als WAV mit 880 MB zurück. PCM fügt keine Treue hinzu, die eine verlustbehaftete Quelle nie hatte, der Standard vergrößert verlustbehaftetes Audio also nie mehr zu WAV; die explizite Wahl von WAV wird weiterhin berücksichtigt.',
         'Die Trennung ist nie perfekt. Hallfahnen des Gesangs, Begleitharmonien und alles, was das Modell als „stimmähnlich“ hört (manche Synth-Leads, Pfeifen), können ins Instrumental durchsickern, und dichte Mixe trennen sich schlechter als moderne, gut gestaffelte Produktionen.',
         'Das Formular warnt, wenn eine WAV-Wahl über 500 MB läge, da WAV mit 44,1 kHz Stereo und 16 Bit 176.400 Bytes pro Sekunde sind, etwa 10,6 MB pro Minute.',
+        '„In Stems aufteilen“ mit 2 ist derselbe Zwei-Stem-Lauf, bei dem beide Hälften behalten werden; 4 führt htdemucs ohne --two-stems aus und behält Gesang, Drums, Bass und Sonstiges; 6 führt das Sechs-Quellen-Modell htdemucs_6s aus, das Gitarre und Klavier hinzufügt. Bei jeder Anzahl ist es ein Lauf und ein KI-Auftrag.',
+        'Drums, Bass und die übrigen Stems sind die Schätzung des Modells für jeden Teil aus dem fertigen Mix, nicht die Mehrspuraufnahme, auf der der Song entstand; rechnen Sie also mit etwas Übersprechen: eine Hi-Hat in Sonstiges, ein tiefer Synth im Bass. Sonstiges enthält alles, was übrig bleibt, etwa Keys, Streicher und Effekte. Bei sechs Stems ist die Gitarre brauchbar und das Klavier der schwächste Stem, mit dem meisten Übersprechen und den meisten Artefakten; die Entwickler des Modells nennen das Sechs-Quellen-Modell selbst experimentell.',
       ],
       whyItMatters: [
         'Offizielle Instrumentalversionen existieren für die meisten Songs nicht, und lizenzierte Begleitspuren sind oft neu eingespielt statt das Originalarrangement.',
@@ -3605,6 +3642,10 @@ const deToolPages = {
           title: 'Hintergrundmusik für Video',
           description: 'Ziehen Sie ein gesangsfreies Musikbett aus Musik, zu deren Nutzung Sie lizenziert sind, für ein Darkroom-Projekt.',
         },
+        {
+          title: 'Mit einem stummgeschalteten Part mitspielen',
+          description: 'Teilen Sie den Song in vier Stems und lassen Sie Drums oder Bass in Ihrem Audio-Editor weg, um diesen Part selbst zu spielen.',
+        },
       ],
       workedExamples: [
         {
@@ -3616,13 +3657,13 @@ const deToolPages = {
           body: 'Ein Stereo-WAV mit 44,1 kHz und 16 Bit sind 176.400 Bytes pro Sekunde, 290 Sekunden sind also etwa 51 MB, noch innerhalb der Gastgrenze von 5 Minuten. Da die Eingabe verlustfrei ist, löst „Wie Eingabe“ zu FLAC auf: Das Formular schätzt das FLAC auf grob 55 Prozent der PCM-Größe, etwa 28 MB, und die tatsächliche Zahl hängt von der Musik ab. Die Wahl von WAV liefert den Stem stattdessen als 16-Bit-PCM mit etwa 51 MB, so groß wie die Eingabe; die Wahl von MP3 ergibt etwa 11,6 MB bei 320 kbps. Alle drei stammen aus demselben no_vocals-Stem, nur der Encoder unterscheidet sich.',
         },
       ],
-      whenNotToUse: 'Führen Sie dies nicht bei Musik aus, die Sie nicht besitzen oder für die Sie keine Lizenz haben; Sie sind dafür verantwortlich, wie das Ergebnis verwendet wird. Es ist auch das falsche Tool, wenn Sie den Sänger statt der Band möchten (das ist die Operation „Gesang isolieren“ im selben Formular), wenn Sie eine Vier-Wege-Trennung in Drums, Bass und andere Instrumente brauchen (diese Seite erzeugt nur Gesang und Begleitung) oder wenn die Aufnahme Sprache statt Gesang ist, was die Seiten „Stimme säubern“ und „Hintergrundgeräusche entfernen“ besser behandeln. Sehr alte Monoaufnahmen und Live-Bootlegs, bei denen der Gesang in jedes Mikrofon einstreut, trennen sich schlecht, rechnen Sie dort also mit hörbaren Geistern.',
+      whenNotToUse: 'Führen Sie dies nicht bei Musik aus, die Sie nicht besitzen oder für die Sie keine Lizenz haben; Sie sind dafür verantwortlich, wie das Ergebnis verwendet wird. Es ist das falsche Tool, wenn die Aufnahme Sprache statt Gesang ist, was die Seiten „Stimme säubern“ und „Hintergrundgeräusche entfernen“ besser behandeln, und wenn Sie die Original-Mehrspuraufnahme brauchen: Getrennte Stems sind Schätzungen aus dem fertigen Mix, nie die Spuren, auf denen der Song aufgenommen wurde. Sehr alte Monoaufnahmen und Live-Bootlegs, bei denen der Gesang in jedes Mikrofon einstreut, trennen sich schlecht, rechnen Sie dort also mit hörbaren Geistern.',
       whyMediaManipulator: [
         'Die Trennung läuft auf einer GPU, die wir betreiben, mit dem Demucs-Modell htdemucs; Ihre Musik wird nicht an einen externen Stem-Dienst gesendet.',
         'Die Ausgabe folgt standardmäßig Ihrer Datei, mit dem kodierten MP3- oder AAC-Stem bei 320 kbps, und FLAC oder WAV sind einen Klick entfernt.',
         'Die Größenschätzung für jedes Format wird vor dem Start angezeigt, sodass ein übergroßes WAV eine Entscheidung ist, keine Überraschung.',
       ],
-      privacyNote: 'Ihr Song wird in seinem Auftragsordner gespeichert und an Demucs auf unserer eigenen GPU übergeben, das die Gesangs- und Begleitungs-Stems in ein Arbeitsverzeichnis schreibt; nur die Begleitung wird in Ihren Download kodiert, und das Arbeitsverzeichnis (einschließlich des verworfenen Gesangs-Stems) wird gelöscht, wenn der Auftrag endet. Das kodierte Instrumental bleibt beim Auftrag. Audio-Uploads durchlaufen außerdem einen automatisierten Analyseschritt auf unserem Server, der die Datei mit Whisper für eine interne Prüfung transkribiert, die beim Auftrag bleibt. Kein externer KI-Anbieter ist beteiligt. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
+      privacyNote: 'Ihr Song wird in seinem Auftragsordner gespeichert und an Demucs auf unserer eigenen GPU übergeben, das seine Stems in ein Arbeitsverzeichnis schreibt; „Gesang entfernen“ kodiert nur die Begleitung in Ihren Download, „In Stems aufteilen“ kodiert jeden Stem in eine ZIP, und das Arbeitsverzeichnis (einschließlich aller Stems, die Sie nicht angefordert haben) wird gelöscht, wenn der Auftrag endet. Das kodierte Ergebnis bleibt beim Auftrag. Audio-Uploads durchlaufen außerdem einen automatisierten Analyseschritt auf unserem Server, der die Datei mit Whisper für eine interne Prüfung transkribiert, die beim Auftrag bleibt. Kein externer KI-Anbieter ist beteiligt. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       faq: [
         {
           question: 'Ist jede Spur des Sängers weg?',
@@ -3638,7 +3679,11 @@ const deToolPages = {
         },
         {
           question: 'Kann ich statt der Begleitung nur den Gesang bekommen?',
-          answer: 'Ja, wählen Sie „Gesang isolieren“ im Operationsmenü des Audiokonverters; es behält den Stem vocals.wav aus demselben Zwei-Stem-Demucs-Lauf und verwirft die Begleitung.',
+          answer: 'Ja: Wählen Sie oben im Formular „Gesang isolieren“. Es behält den Stem vocals.wav aus demselben Zwei-Stem-Demucs-Lauf und verwirft die Begleitung. Um beide Hälften aus einem Lauf zu behalten, wählen Sie „In Stems aufteilen“ mit 2.',
+        },
+        {
+          question: 'Kann ich Drums, Bass und andere Instrumente als einzelne Dateien bekommen?',
+          answer: 'Ja: Wählen Sie „In Stems aufteilen“ und 4. Sie erhalten Gesang, Drums, Bass und Sonstiges in einer ZIP, und jeder Stem lässt sich im Ergebnis vor dem Download abspielen. Es sind aus dem Mix getrennte Schätzungen, nicht die Originalspuren aus dem Studio, daher ist etwas Übersprechen zwischen ihnen normal. Wo das Formular 6 anbietet, kommen auch Gitarre und Klavier aus Sonstiges heraus; die Gitarre ist brauchbar, das Klavier der schwächste Stem.',
         },
         {
           question: 'Kann ich statt einer Audiodatei ein Musikvideo hochladen?',
@@ -3646,7 +3691,7 @@ const deToolPages = {
         },
         {
           question: 'Wie viele Songs pro Tag kann ich kostenlos trennen?',
-          answer: 'Jeder Song ist ein KI-Auftrag: standardmäßig 3 pro Tag ohne Konto, 10 mit einem kostenlosen Konto, 100 bei Premium und 200 bei Pro. Das KI-Kontingent wird separat gezählt, das Trennen von Songs lässt Ihr Standardkontingent also unangetastet. Songs sind für Gäste auf 5 Minuten und für kostenlose Konten auf 20 Minuten begrenzt, mit 2 Stunden bei bezahlten Tarifen; /pricing hat die aktuelle Tabelle.',
+          answer: 'Jeder Song ist ein KI-Auftrag, und eine Aufteilung ist ebenfalls ein Auftrag, ob sie zwei Stems liefert oder sechs. Das KI-Kontingent wird separat gezählt, das Trennen von Songs lässt Ihr Standardkontingent also unangetastet. Wie viele Aufträge pro Tag Sie haben und wie lang ein hochgeladener Song sein darf, hängt von Ihrem Tarif ab: Das Formular zeigt beides live, und /pricing hat die aktuelle Tabelle.',
         },
         {
           question: 'Ist es legal, auf diese Weise eine Karaoke-Version zu erstellen?',
@@ -3655,7 +3700,7 @@ const deToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'Das Entfernen von Gesang nutzt das KI-Kontingent; dieses und die Längenlimits hängen von Ihrem Tarif ab und werden live im Formular angezeigt.',
+          'Gesang entfernen, Gesang isolieren und Stem-Trennungen nutzen das KI-Kontingent, wobei eine Aufteilung unabhängig von der Anzahl der Stems als ein Auftrag zählt; das Kontingent und die Längenlimits hängen von Ihrem Tarif ab und werden live im Formular angezeigt.',
         ],
       },
       related: [
@@ -3687,7 +3732,7 @@ const deToolPages = {
       ],
       embed: {
         title: 'Gesang aus einem Song entfernen',
-        description: 'Laden Sie einen Song hoch. „Gesang entfernen“ ist bereits gewählt, und das Instrumental kommt im Format Ihrer Datei zurück (MP3 bleibt MP3); wählen Sie unter „Ausgabeformat“ FLAC oder WAV für verlustfrei. Klicken Sie auf Konvertieren.',
+        description: 'Laden Sie einen Song hoch und wählen Sie, was Sie behalten: „Gesang entfernen“ (das Instrumental), „Gesang isolieren“ (den Gesang) oder „In Stems aufteilen“ (jeden Teil in einer ZIP). Ergebnisse kommen im Format Ihrer Datei zurück (MP3 bleibt MP3); wählen Sie unter „Ausgabeformat“ FLAC oder WAV für verlustfrei. Klicken Sie auf Konvertieren.',
       },
     },
     // 2026-10-28 catalog expansion: name + tagline for the /tools catalog cards (model-written, needs native review).
@@ -6527,7 +6572,7 @@ const deToolPages = {
         },
         {
           question: 'Kann ich Sprecherkennzeichnungen erhalten?',
-          answer: 'Noch nicht. Jedes Segment in der JSON-Ausgabe hat eine Start- und eine Endzeit.',
+          answer: 'Ja, sobald das Formular „Sprecher kennzeichnen“ zeigt: Kreuzen Sie es an, und jede Zeile wird in jedem Format mit Speaker 1, Speaker 2 und so weiter benannt, in der Reihenfolge, in der die Stimmen zuerst sprechen. Steht die Option nicht im Formular, ist sie noch nicht eingeschaltet. „Wortzeiten (JSON)“ fügt jedes Wort mit seiner eigenen Start- und Endzeit hinzu.',
         },
         {
           question: 'Zählt das gegen mein Kontingent?',
@@ -16511,7 +16556,7 @@ const deToolPages = {
         "Beantwortet Fragen zur Website anhand ihrer eigenen Hilfeseiten, sodass eine Frage wie „Welches Tool verkleinert ein Video für eine E-Mail?“ ein konkretes Tool und eine Einstellung als Antwort erhält statt einer allgemeinen Floskel. Medi spricht nur über Media Manipulator und lehnt alles andere höflich ab.",
         "Lässt Sie mit der Büroklammer eine Datei im Guide ablegen. Medi liest die technischen Angaben der Datei aus, etwa Typ, Größe, Dauer, Auflösung und Codecs, und empfiehlt darauf gestützt ein Tool und seine Einstellungen.",
         "Bereitet Aufträge für ein einzelnes Tool vor. Sagen Sie, was Sie möchten, oder legen Sie eine Datei ab und sagen Sie einfach „Mach es“, und Medi zeigt eine Bestätigungskarte mit den Einstellungen in Ihrer Sprache, der Länge der Warteschlange und dem Tageskontingent, das der Auftrag verbrauchen würde. Medi startet nie selbst etwas; allein die Schaltfläche auf der Karte tut das.",
-        "Bearbeitet in Aperture, Darkroom und Motion nach Bitten wie „Mach es düsterer“, „Straff die Pausen“ oder „Lass den Titel von links hereingleiten“. Die Bearbeitung landet als ein einziger Rückgängig-Schritt, mit einer kurzen Begründung für jede Änderung.",
+        "Bearbeitet in Aperture, Darkroom und Motion nach Bitten wie „Mach es düsterer“, „Straff die Pausen“ oder „Lass den Titel von links hereingleiten“. Die Bearbeitung landet als ein einziger Rückgängig-Schritt, mit einer kurzen Begründung für jede Änderung. In Darkroom kann es außerdem aus den Dateien in Ihrer Medienablage einen kurzen Schnitt bauen: „Bearbeitung planen“ schreibt die Schritte auf, „Bauen“ führt sie einzeln aus, und „Ganzen Bau rückgängig machen“ nimmt sie alle zurück.",
         "Prüft die eigene Arbeit mit Zahlen. Nach einer Bearbeitung kann Medi die Vorschau messen, zum Beispiel die Helligkeit und wie viel des Bildes zu reinem Schwarz oder Weiß abgeschnitten ist, oder die Lautheit des Tons, und bis zu drei Runden nachjustieren, wobei jedes Mal der Messwert genannt wird, der sich verändert hat.",
       ],
       flowSteps: [
@@ -16590,7 +16635,7 @@ const deToolPages = {
         },
         {
           question: "Was kostet mich eine Copilot-Bearbeitung?",
-          answer: "Jede Nachricht, die eine Bearbeitung vornimmt, verbraucht eine Ihrer täglichen Copilot-Bearbeitungen; eine ganze Bearbeitung Schritt für Schritt zu planen, verbraucht ein paar. Der Guide, Fragen und Rückgängigmachen sind kostenlos. Die Tageszahl für jeden Tarif steht in der Tabelle auf dieser Seite und auf der Preisseite.",
+          answer: "Jede Nachricht, die eine Bearbeitung vornimmt, verbraucht eine Ihrer täglichen Copilot-Bearbeitungen; eine ganze Bearbeitung Schritt für Schritt zu planen, verbraucht ein paar, und jeder Schritt eines Baus in Darkroom weitere. Das Panel zeigt, was ein Plan oder ein Bau verbraucht, bevor Sie klicken. Der Guide, Fragen und Rückgängigmachen sind kostenlos. Die Tageszahl für jeden Tarif steht in der Tabelle auf dieser Seite und auf der Preisseite.",
         },
         {
           question: "Welche Tools kann Medi für mich einrichten?",
@@ -16641,6 +16686,156 @@ const deToolPages = {
           description: "Drei kurze Abläufe: ein Tool finden, einen Auftrag ausführen und mit einer Begründung bearbeiten, die Sie nachlesen können.",
         },
       ],
+    },
+    // MM203: the recorder page (model-written by Opus 5.5; native review pending).
+    recorder: {
+      "name": "Bildschirm-, Kamera- und Audiorecorder",
+      "h1": "Bildschirm, Kamera oder Mikrofon im Browser aufnehmen",
+      "tagline": "Nehmen Sie einen Bildschirm, ein Fenster oder einen Tab, Ihre Webcam oder nur Ihre Stimme auf, spielen Sie das Ergebnis ab und springen Sie darin, dann laden Sie es herunter oder senden es direkt an Darkroom, den Trimmer, den Kompressor oder eine Transkription.",
+      "metaTitle": "Bildschirm online aufnehmen, Webcam- und Sprachrecorder | Media Manipulator",
+      "metaDescription": "Nehmen Sie Bildschirm, Webcam oder Mikrofon im Browser auf, ohne Upload. Springen Sie im Ergebnis, laden Sie es herunter oder öffnen Sie es im Videoeditor, Trimmer oder Transkribierer.",
+      "intro": "Dieser Recorder nimmt Ihren Bildschirm, Ihre Kamera oder Ihr Mikrofon mit der eigenen Aufnahmefunktion des Browsers auf. Die Datei entsteht also auf Ihrem Computer, und während der Aufnahme wird nichts hochgeladen. Im Bildschirmmodus können Sie Ihr Mikrofon hinzufügen und in Chrome und Edge auch den Ton des geteilten Tabs. Wenn Sie stoppen, wird die Datei aufbereitet, damit Player ihre Länge kennen und zu jeder Stelle springen können, und Sie können sie ansehen, bevor Sie entscheiden, was damit geschieht. Laden Sie sie herunter oder geben Sie sie an Darkroom zum Schneiden, an den Trimmer zum Kürzen der Enden, an den Kompressor zum Verkleinern oder an eine Transkription, um den gesprochenen Text zu erhalten. Nur dieser letzte Schritt lädt etwas hoch, und zwar über das gewählte Tool genau so, als hätten Sie die Datei selbst ausgewählt.",
+      "whatItDoes": [
+        "Nimmt einen ganzen Bildschirm, ein Fenster oder einen Browser-Tab auf, ausgewählt im eigenen Freigabedialog des Browsers, auf Wunsch mit Ihrem Mikrofon.",
+        "Nimmt in Chrome und Edge den Ton des geteilten Tabs auf und beim Teilen eines ganzen Bildschirms unter Windows und ChromeOS den Ton des ganzen Computers, mit dem Mikrofon zu einer Spur gemischt.",
+        "Nimmt Ihre Webcam mit oder ohne Mikrofon auf oder nur das Mikrofon für eine Sprachnotiz, ein Interview oder ein Voiceover.",
+        "Zeigt eine laufende Uhr neben dem Zeitlimit, einen Live-Mikrofonpegel und in der letzten Minute einen Countdown, bevor die Aufnahme von selbst endet.",
+        "Schreibt den Container der fertigen Datei neu (ohne Bild oder Ton anzutasten), damit sie eine angegebene Länge und Sprungmarken hat, und spielt sie mit einer Zeitleiste ab.",
+        "Legt während der Aufnahme jede Sekunde im Speicher des Browsers ab; stürzt die Seite ab oder schließt sich der Tab, bietet der nächste Besuch das bereits Aufgenommene an."
+      ],
+      "flowSteps": [
+        {
+          "title": "Wählen, was aufgenommen wird",
+          "description": "Bildschirm, Kamera oder Mikrofon. Bildschirm und Kamera können das Mikrofon hinzufügen; Bildschirm auch den Ton des Tabs, wo der Browser es erlaubt."
+        },
+        {
+          "title": "Auf „Aufnehmen“ drücken",
+          "description": "Erst jetzt fragt der Browser nach der Erlaubnis. Für den Bildschirm öffnet er seinen Freigabedialog, in dem Sie Bildschirm, Fenster oder Tab wählen."
+        },
+        {
+          "title": "Aufnehmen und stoppen",
+          "description": "Stoppen Sie auf der Seite oder über die Leiste „Freigabe beenden“ des Browsers. Kurz vor dem Limit erscheint ein Countdown, und am Limit endet die Aufnahme von selbst."
+        },
+        {
+          "title": "Prüfen",
+          "description": "Die Datei erhält eine Länge und Sprungmarken und wird dann auf der Seite abgespielt, damit Sie zu jedem Moment springen können."
+        },
+        {
+          "title": "Behalten oder weitergeben",
+          "description": "Laden Sie sie herunter oder öffnen Sie sie in Darkroom, im Trimmer, im Kompressor oder in einer Transkription, mit der Datei bereits ausgewählt."
+        }
+      ],
+      "advancedDetails": [
+        "Der MediaRecorder des Browsers schreibt die Datei in Stücken von einer Sekunde. Chrome, Edge, Firefox und Safari ab 18.4 schreiben WebM (Video VP8 oder VP9, Ton Opus); ältere Safari-Versionen schreiben MP4 (Video H.264, Ton AAC). Video ist auf 2,5 Mbit/s begrenzt und Ton auf 128 kbit/s, sodass eine 1080p-Bildschirmaufnahme je nach Bewegung zwischen wenigen und etwa zwanzig Megabyte pro Minute belegt.",
+        "Die laufende Datei eines Recorders hat keine Länge im Header und keinen Index, wo jede Sekunde beginnt, deshalb zeigen Player keine Dauer an und können nicht springen. Wenn Sie stoppen, kopiert die Open-Source-Bibliothek Mediabunny jedes Paket in einen neuen WebM- oder MP4-Container, der die Länge angibt und den Index enthält (WebM-Cues und SeekHead oder eine MP4-Sample-Tabelle). Nichts wird dekodiert oder neu kodiert, Bild und Ton bleiben also bitgenau gleich; auf einem aktuellen Laptop brauchte eine 79-MB-Datei in unserem Test weniger als eine Viertelsekunde.",
+        "Bildschirm- und Kameraaufnahmen enden nach 30 Minuten, Mikrofonaufnahmen nach 60 Minuten. Wir haben den Speicherbedarf des Browsers bei diesen Raten gemessen und die Grenzen so gewählt, dass ein Laptop mit 8 GB Arbeitsspeicher entspannt bleibt, auch in Browsern, die die ganze Aufnahme bis zum Stopp im Speicher halten.",
+        "Jedes Sekundenstück wird beim Eintreffen auch im IndexedDB-Speicher des Browsers abgelegt (in unserem Test etwa 1 ms pro Schreibvorgang, höchstens 18 ms). Die Kopie wird gelöscht, sobald die fertige Aufnahme auf der Seite liegt. Nach einem Absturz wird sie beim nächsten Besuch des Recorders angeboten, als lückenlose Folge von Stücken ab dem Anfang, und nach sieben Tagen vergessen.",
+        "Beim Senden an ein anderes Tool wird die Datei in einem eigenen Browser-Speicher für genau dieses Tool abgelegt und dessen Seite geöffnet, die sie genau einmal übernimmt. Eine Übergabe, die nicht innerhalb von zehn Minuten abgeholt wird, verfällt. Das Tool lädt die Datei dann über seinen normalen Upload hoch, mit seinen eigenen Grenzen für Größe und Länge."
+      ],
+      "whyItMatters": [
+        "Die meisten Bearbeitungen beginnen mit einer Aufnahme, und ein Recorder, der eine Installation oder ein Konto verlangt, ist ein Schritt mehr zwischen Ihnen und dem Schnitt. Hier ist die Aufnahme einen Klick von dem Tool entfernt, das sie fertigstellt.",
+        "Eine Browseraufnahme ohne Länge und Sprungmarken wirkt in vielen Playern und Editoren defekt. Wird der Container vor dem Download repariert, verhält sich die Datei wie jedes andere Video.",
+        "Von der Aufnahme verlässt nichts Ihren Computer, bis Sie sie senden; das zählt, wenn auf dem Bildschirm E-Mails, Dokumente oder Kundenarbeit zu sehen sind."
+      ],
+      "useCases": [
+        {
+          "title": "Software-Anleitungen",
+          "description": "Nehmen Sie ein Fenster mit Ihrer Erklärung auf, kürzen Sie den Fehlstart und komprimieren Sie das Ergebnis für ein Ticket oder einen Chat."
+        },
+        {
+          "title": "Clips vor der Kamera",
+          "description": "Nehmen Sie sich mit der Webcam auf und stellen Sie den Clip in Darkroom mit Untertiteln und Musik fertig."
+        },
+        {
+          "title": "Interviews und Sprachnotizen",
+          "description": "Nehmen Sie bis zu einer Stunde mit dem Mikrofon auf und senden Sie die Datei an die Audio-Transkription für eine Textfassung."
+        },
+        {
+          "title": "Fehlerberichte",
+          "description": "Halten Sie den Tab fest, in dem etwas schiefgeht, mit seinem Ton, und laden Sie eine Datei herunter, in der die Entwicklerin oder der Entwickler springen kann."
+        }
+      ],
+      "workedExamples": [
+        {
+          "title": "Eine zehnminütige Folienpräsentation mit Erklärung",
+          "body": "Bildschirmmodus, ein Browser-Tab in 1920 x 1080 geteilt, Mikrofon an. Die Folien wechseln alle paar Sekunden, daher ergibt das WebM etwa 3 bis 5 MB pro Minute, insgesamt rund 30 bis 50 MB. Das Stoppen dauert etwa eine Sekunde, während der Container neu geschrieben wird; die Wiedergabe zeigt 10:00 und springt sofort. Kürzen öffnet dann den Trimmer mit der Datei ausgewählt, und sein verlustfreier Schnitt erhält die Qualität."
+        },
+        {
+          "title": "Ein 45-minütiges Interview am Mikrofon",
+          "body": "Der Mikrofonmodus nimmt Opus mit 128 kbit/s auf, fast 1 MB pro Minute, 45 Minuten sind also etwa 43 MB. Der Countdown erscheint nicht (das Limit liegt bei 60 Minuten). Transkribieren öffnet die Audio-Transkription mit der Datei ausgewählt; Upload und Transkription folgen dann den üblichen Regeln dieses Tools."
+        }
+      ],
+      "whenNotToUse": "Verwenden Sie ihn nicht für Aufnahmen, die länger als das Limit sind (30 Minuten Bildschirm oder Kamera, 60 Minuten Ton): Teilen Sie die Sitzung in mehrere Aufnahmen oder nehmen Sie einen Desktop-Recorder wie OBS Studio, der direkt auf die Festplatte schreibt. Auf einem Handy wird Webseiten die Bildschirmaufnahme meist gar nicht angeboten; nutzen Sie die eingebaute Bildschirmaufnahme des Handys und laden Sie die Datei in das passende Tool hoch. Außerdem zeichnet er nicht auf dem Bildschirm, setzt Ihre Kamera nicht in eine Ecke der Bildschirmaufnahme und hebt den Mauszeiger nicht hervor.",
+      "whyMediaManipulator": [
+        "Die Aufnahme entsteht und bleibt in Ihrem Browser; nichts erreicht unsere Server, bis Sie sie weitergeben.",
+        "Aufnehmen verbraucht nichts von einem Tageskontingent; nur das Tool, an das Sie die Datei senden, zählt seine eigene Arbeit.",
+        "Die Datei erhält vor dem Download Sprungmarken, ohne neu kodiert zu werden, Sie behalten also die Qualität, die der Browser aufgenommen hat.",
+        "Ein Klick bringt die Aufnahme bereits ausgewählt in Darkroom, den Trimmer, den Kompressor oder eine Transkription."
+      ],
+      "privacyNote": "Eine Aufnahme entsteht und bleibt in Ihrem Browser, und nichts davon erreicht unsere Server, bis Sie sie an Darkroom, den Trimmer, den Kompressor oder eine Transkription senden; ab dann wird sie wie jeder andere Upload in dieses Tool behandelt, und die Analyse enthält nie die Datei, ihren Namen, einen Fenstertitel oder einen Gerätenamen. Die Arbeit läuft auf unseren eigenen Servern, nicht bei einem Transkodierungsdienst Dritter. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre. Ihre Quelldatei bleibt unangetastet, und das Ergebnis ist eine neue Datei.",
+      "faq": [
+        {
+          "question": "Wird während der Aufnahme etwas hochgeladen?",
+          "answer": "Nein. Der Browser nimmt in den Arbeitsspeicher und in seinen eigenen Speicher auf Ihrem Computer auf. Eine Datei wird nur hochgeladen, wenn Sie eine der Senden-Schaltflächen drücken, und dann nur in das gewählte Tool. Laden Sie sie nur herunter, wird gar nichts gesendet."
+        },
+        {
+          "question": "Kann ich den Ton des Computers oder eines Tabs aufnehmen?",
+          "answer": "In Chrome und Edge ja: Setzen Sie im Freigabedialog des Browsers das Häkchen für den Tab-Ton. Beim Teilen eines ganzen Bildschirms unter Windows und ChromeOS können sie auch den Systemton teilen. Firefox und Safari bieten das Webseiten nicht an, dort können Sie nur das Mikrofon hinzufügen."
+        },
+        {
+          "question": "Warum gibt es auf meinem Handy keinen Bildschirmmodus?",
+          "answer": "Android-Browser lassen Webseiten den Bildschirm nicht aufnehmen, und die Seite bietet nur Modi an, die der Browser wirklich unterstützt. Kamera und Mikrofon funktionieren weiterhin. Für eine Bildschirmaufnahme am Handy nutzen Sie dessen eingebauten Recorder und laden die Datei in das passende Tool hoch."
+        },
+        {
+          "question": "Welches Format hat die Datei?",
+          "answer": "WebM in Chrome, Edge, Firefox und Safari ab 18.4, mit Video in VP8 oder VP9 und Ton in Opus; MP4 mit H.264 und AAC in älteren Safari-Versionen. Darkroom, der Trimmer, der Kompressor und die Transkriptionen nehmen beides an. Brauchen Sie MP4 aus einer WebM-Aufnahme, senden Sie sie an Komprimieren oder öffnen Sie sie in Darkroom und exportieren Sie MP4."
+        },
+        {
+          "question": "Wie lang darf eine Aufnahme sein?",
+          "answer": "Dreißig Minuten für Bildschirm und Kamera, sechzig für das Mikrofon. Die Seite zeigt das Limit vor dem Start, zählt in der letzten Minute herunter und stoppt am Limit von selbst, wobei alles bis dahin Aufgenommene erhalten bleibt."
+        },
+        {
+          "question": "Was passiert, wenn der Tab während der Aufnahme abstürzt?",
+          "answer": "Jede Sekunde wird beim Aufnehmen im Browser gesichert. Öffnen Sie den Recorder erneut im selben Browser, dann bietet er die unterbrochene Aufnahme an, so aufbereitet, dass sie abspielt und springen kann. Wählen Sie „Behalten“, um sie zurückzuholen, oder „Verwerfen“, um sie zu vergessen. Sie wird sieben Tage lang angeboten."
+        },
+        {
+          "question": "Warum wird erst beim Drücken auf „Aufnehmen“ nach der Erlaubnis gefragt?",
+          "answer": "Damit das Öffnen der Seite niemals eine Kamera oder ein Mikrofon einschaltet. Lehnen Sie ab oder blockiert das System den Browser, erklärt die Seite, wie Sie es in Ihrem Browser erlauben, einschließlich der macOS-Einstellung Bildschirm- & Systemaudioaufnahme."
+        }
+      ],
+      "related": [
+        {
+          "label": "Darkroom",
+          "to": "/tools/content-studio",
+          "description": "Bearbeiten Sie die Aufnahme auf einer Zeitleiste mit Untertiteln, Titeln und Musik."
+        },
+        {
+          "label": "Video-Trimmer",
+          "to": "/tools/video-trimmer",
+          "description": "Schneiden Sie Anfang und Ende einer Bildschirm- oder Kameraaufnahme ohne Neukodierung ab."
+        },
+        {
+          "label": "Video komprimieren",
+          "to": "/tools/compress-video",
+          "description": "Machen Sie eine lange Aufnahme klein genug zum Versenden."
+        },
+        {
+          "label": "Video transkribieren",
+          "to": "/tools/transcribe-video",
+          "description": "Machen Sie aus dem Gesprochenen einer Aufnahme Untertitel oder Text."
+        },
+        {
+          "label": "Audio aus Video extrahieren",
+          "to": "/tools/extract-audio-from-video",
+          "description": "Behalten Sie von einer Bildschirmaufnahme nur die Erklärung als Audiodatei."
+        }
+      ],
+      "embed": {
+        "title": "Aufnehmen",
+        "description": "Wählen Sie Bildschirm, Kamera oder Mikrofon, drücken Sie „Aufnehmen“ und erlauben Sie, was der Browser fragt. Nach dem Stoppen spielen Sie die Aufnahme ab, laden sie herunter oder senden sie an ein anderes Tool."
+      },
+      "ogTitle": "Bildschirm, Kamera oder Mikrofon aufnehmen",
+      "ogDescription": "Ein Recorder, der im Browser läuft: Bildschirm mit Mikrofon und Tab-Ton, Webcam oder nur die Stimme. Die Datei bleibt auf Ihrem Computer, bis Sie entscheiden, was damit geschieht."
     },
   },
 } as const;

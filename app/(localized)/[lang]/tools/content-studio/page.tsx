@@ -65,6 +65,10 @@ function StudioGuide({ locale }: { locale: string }) {
           <p>{t('contentStudioGuide.editByTextBody')}</p>
         </div>
         <div>
+          <h3 className="font-medium text-card-foreground">{t('contentStudioGuide.aiAppTitle')}</h3>
+          <p>{t('contentStudioGuide.aiAppBody')}</p>
+        </div>
+        <div>
           <h3 className="font-medium text-card-foreground">{t('contentStudioGuide.exportTitle')}</h3>
           <p>{t('contentStudioGuide.exportBody')}</p>
         </div>

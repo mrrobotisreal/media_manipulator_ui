@@ -24,7 +24,7 @@ import { vectorBytesBucket, vectorMsBucket } from '@/lib/analytics/buckets';
 import { EVENTS } from '@/lib/analytics/events';
 import type { TiersResponse } from '@/lib/auth/accountApi';
 import { defaultBatchDeps } from '@/lib/photo/batch';
-import { PHOTO_DEFAULT_SLUG, exportStartedProps, failReason, photoTierProp, photoTracker, setPhotoBatchContext, trackPhotoJobStarted, type PhotoTracker } from '@/lib/photo/analytics';
+import { PHOTO_DEFAULT_SLUG, contentLayersProp, exportStartedProps, failReason, photoTierProp, photoTracker, setPhotoBatchContext, trackPhotoJobStarted, type PhotoTracker } from '@/lib/photo/analytics';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { ReviewToolContext } from '@/lib/reviews/toolContext';
 import { useReviewPageGuard } from '@/lib/reviews/pageGuard';
@@ -160,7 +160,7 @@ export function ExportDialog(props: ExportDialogProps) {
     const base = { format, megapixels_bucket: exportStartedProps({ format, megapixels: effectiveMp, doc }).megapixels_bucket, ms: vectorMsBucket(Date.now() - t0.current) };
     if (done) {
       reported.current = job.id;
-      track.track(EVENTS.PHOTO_EXPORT_COMPLETED, { ...base, ...(typeof live?.resultSizeBytes === 'number' ? { bytes_bucket: vectorBytesBucket(live.resultSizeBytes) } : {}) });
+      track.track(EVENTS.PHOTO_EXPORT_COMPLETED, { ...base, ...(typeof live?.resultSizeBytes === 'number' ? { bytes_bucket: vectorBytesBucket(live.resultSizeBytes) } : {}), content_layers: contentLayersProp(doc) });
       flushKept('exported', 'photo'); // MM113: Medi edits that survived to an export
     } else if (failed) {
       reported.current = job.id;
@@ -186,7 +186,7 @@ export function ExportDialog(props: ExportDialogProps) {
   const onBatchFinished = (r: BatchFinish) => {
     const base = { format, megapixels_bucket: exportStartedProps({ format, megapixels: effectiveMp, doc }).megapixels_bucket, ms: vectorMsBucket(r.ms) };
     if (r.done > 0) {
-      track.track(EVENTS.PHOTO_EXPORT_COMPLETED, base);
+      track.track(EVENTS.PHOTO_EXPORT_COMPLETED, { ...base, content_layers: contentLayersProp(doc) });
       flushKept('exported', 'photo');
     }
     else track.track(EVENTS.PHOTO_EXPORT_FAILED, { ...base, reason: r.error === 'photo_batch_limit' ? 'limit' : r.error === 'sign_in_required' ? 'locked' : 'render' });
@@ -323,6 +323,7 @@ export function ExportDialog(props: ExportDialogProps) {
               photoBatch={capabilities?.photoBatch ?? 0}
               signedIn={signedIn}
               renderReady={renderReady}
+              psd={capabilities?.psd === true}
               onGated={onBatchWall}
               onFinished={onBatchFinished}
               onStart={() => setPhotoBatchContext({ format, megapixels: effectiveMp, doc })}

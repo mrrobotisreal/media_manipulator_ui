@@ -4,6 +4,7 @@
     "badge": "Neu",
     "tagline": "Bearbeiten, überlagern und mischen Sie Video und Audio auf einer Multitrack-Timeline und exportieren Sie dann, direkt in Ihrem Browser.",
     "backToTools": "Zurück zu den Tools",
+    "recordingWaiting": "Ihre Aufnahme ({{name}}) ist bereit. Erstellen Sie ein Projekt oder öffnen Sie ein aktuelles, dann wird sie zu den Medien dieses Projekts hinzugefügt.",
     "slots": {
       "mediaBin": {
         "title": "Medien"
@@ -113,7 +114,11 @@
       "rebuildAll": "Neu erstellen",
       "rebuildAllTitle": "Alte Vorschauen neu erstellen?",
       "rebuildAllBody": "Darkroom erstellt die Vorschau von {{count}} Clip(s) aus den Originaldateien neu, jeweils einige gleichzeitig. Du kannst weiter schneiden; jeder Clip wechselt zu seiner neuen Vorschau, sobald sie fertig ist. Schnitt und Export bleiben unverändert.",
-      "rebuildAllConfirm": "Vorschauen neu erstellen"
+      "rebuildAllConfirm": "Vorschauen neu erstellen",
+      "record": "Aufnehmen",
+      "recordScreen": "Bildschirm aufnehmen",
+      "recordCamera": "Kamera aufnehmen",
+      "recordMicrophone": "Voiceover aufnehmen (Mikrofon)"
     },
     "preview": {
       "empty": "Fügen Sie einen Clip hinzu, um Ihren Schnitt in der Vorschau anzuzeigen",
@@ -829,6 +834,89 @@
       "punchy-social": "Knallig für Social",
       "moody": "Düster",
       "golden-hour": "Goldene Stunde"
+    },
+    "connector": {
+      "button": "KI-App",
+      "title": "Verbundene KI-App",
+      "body": "Eine verbundene KI-App kann dieses Projekt lesen und Änderungen vornehmen, um die Sie sie bitten. Jede Änderung ist ein Schritt, den Sie rückgängig machen können.",
+      "linked": "Verknüpft. Ihre verbundene KI-App arbeitet mit diesem Tab.",
+      "linking": "Dieser Tab wird verknüpft…",
+      "retrying": "Verbindung verloren. Neuer Versuch in {{seconds}} s.",
+      "replaced": "Ein anderer Tab hat dieses Projekt übernommen. KI-Apps arbeiten jetzt mit diesem Tab.",
+      "off": "Der Connector ist ausgeschaltet.",
+      "linkThisTab": "Stattdessen diesen Tab verknüpfen",
+      "manage": "Verbundene Apps verwalten",
+      "statusLinked": "verknüpft",
+      "statusNotLinked": "nicht verknüpft",
+      "historyLabel": "{{app}}: {{step}}",
+      "stoppedShort": "Gestoppt. KI-Apps können nicht mit diesem Tab arbeiten.",
+      "apps": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "other": "KI-App"
+      },
+      "tools": {
+        "get_project": "Projekt gelesen",
+        "get_transcript": "Transkript gelesen",
+        "propose_plan": "Plan gezeigt",
+        "split": "Clips geteilt",
+        "trim": "Clips getrimmt",
+        "move_clip": "Clips verschoben",
+        "delete_clip": "Clips gelöscht",
+        "cut_range": "Zeitbereich herausgeschnitten",
+        "grade": "Farbkorrektur",
+        "apply_look": "Look angewendet",
+        "set_transition": "Übergänge gesetzt",
+        "set_transform": "Clips positioniert und skaliert",
+        "set_keyframes": "Clips animiert",
+        "set_canvas": "Bildformat geändert",
+        "add_title": "Titel hinzugefügt",
+        "set_caption_style": "Untertitel gestaltet",
+        "set_caption_words": "Untertitelwörter hervorgehoben",
+        "set_speed": "Tempo geändert",
+        "freeze_frame": "Standbild hinzugefügt",
+        "audio_preset": "Audio-Preset angewendet",
+        "set_volume": "Lautstärke eingestellt",
+        "set_ducking": "Musik unter die Stimme abgesenkt",
+        "add_marker": "Marker hinzugefügt",
+        "add_clip": "Medien in die Zeitleiste gelegt",
+        "other": "Projekt bearbeitet"
+      },
+      "banner": {
+        "region": "Aktivität der KI-App",
+        "active": "{{app}} bearbeitet dieses Projekt",
+        "activeUnnamed": "Eine KI-App bearbeitet dieses Projekt",
+        "reconnecting": "Die Verbindung zu diesem Tab ist abgebrochen. Neu verbinden…",
+        "showActivity": "Was sie getan hat ({{n}})",
+        "activityLabel": "Was die KI-App in dieser Sitzung getan hat",
+        "undo": "Ihre letzte Änderung rückgängig machen",
+        "undoNone": "Funktioniert, solange die Änderung der KI-App der letzte Schritt ist",
+        "stop": "Stopp",
+        "stopHint": "Den Zugriff von KI-Apps auf diesen Tab sofort beenden",
+        "stopping": "Wird gestoppt…",
+        "stopped": "Sie haben Stopp gedrückt. KI-Apps können nicht mit diesem Tab arbeiten, bis Sie es wieder erlauben.",
+        "resume": "KI-Apps hier wieder arbeiten lassen",
+        "planDefault": "Vorgeschlagener Plan",
+        "planDismiss": "Plan ausblenden",
+        "refused": "Abgelehnt",
+        "failed": "Nicht zugestellt"
+      },
+      "connect": {
+        "button": "KI-App verbinden",
+        "beta": "Beta",
+        "title": "KI-App verbinden",
+        "body": "Lassen Sie Claude oder ChatGPT am Projekt arbeiten, das in Darkroom geöffnet ist. Die App liest das Projekt und nimmt die Änderungen vor, um die Sie bitten; jede Änderung ist ein Schritt, den Sie rückgängig machen können. Ihre Originaldateien werden nicht gesendet.",
+        "addressLabel": "Adresse des Connectors",
+        "copy": "Kopieren",
+        "copied": "Kopiert",
+        "stepCopy": "Kopieren Sie die Adresse des Connectors.",
+        "stepAdd": "Fügen Sie sie in Ihrer KI-App hinzu:",
+        "stepClaude": "Claude: Customize → Connectors → Add → Add custom connector, dann die Adresse einfügen.",
+        "stepChatgpt": "ChatGPT: Plugins → + → Add custom MCP server, dann die Adresse einfügen.",
+        "stepSignIn": "Melden Sie sich mit Ihrem Media-Manipulator-Konto an, wenn die App danach fragt, und wählen Sie, was sie tun darf.",
+        "stepOpen": "Lassen Sie das Projekt in Darkroom geöffnet und bitten Sie die App um eine Änderung.",
+        "limits": "Aufrufe zählen gegen ein Tageskontingent, das auf der Preisseite steht. Eine verbundene App kann kein Projekt löschen, keinen Export starten und weder Ihr Konto noch die Abrechnung ändern."
+      }
     }
   },
   "toolPage": {

@@ -212,6 +212,26 @@ describe('three-column pricing (MM40 decision 1)', () => {
     expect(out).not.toContain('>700<');
   });
 
+  it('MM209: the AI app connector row shows only while features.connector is on, from the served numbers', () => {
+    const withConnector = tiersFixture();
+    const calls: Record<string, number> = { anonymous: 0, free: 11, premium: 222, pro: -1 };
+    for (const entry of withConnector.tiers) (entry.limits as TierLimits).connectorCallsPerDay = calls[entry.tier];
+    const cell = (out: string, tier: string) => out.match(new RegExp(`data-tier="${tier}" data-row="connectorCallsPerDay"><span[^>]*>([^<]*)<`))?.[1];
+
+    // Operators only (MCP_PUBLIC off), or an API that did not answer /features: no row.
+    for (const features of [undefined, { connector: false }]) {
+      expect(renderToStaticMarkup(<PricingView data={withConnector} features={features} />)).not.toContain('data-row="connectorCallsPerDay"');
+    }
+    const on = renderToStaticMarkup(<PricingView data={withConnector} features={{ connector: true }} />);
+    expect(on).toContain('AI app connector calls per day (beta)');
+    expect(cell(on, 'anonymous')).toBe('Sign in to use');
+    expect(cell(on, 'free')).toBe('11');
+    expect(cell(on, 'premium')).toBe('222');
+    expect(cell(on, 'pro')).toBe('Unlimited');
+    // An API from before MM208 serves no field: no row even with the switch on.
+    expect(renderToStaticMarkup(<PricingView data={tiersFixture()} features={{ connector: true }} />)).not.toContain('data-row="connectorCallsPerDay"');
+  });
+
   it('an API without Motion fields or a Pro row degrades: no Motion rows, no Pro column', () => {
     const out = renderToStaticMarkup(<PricingView data={data} />);
     expect(out).not.toContain('data-row="vectorExportsPerDay"');

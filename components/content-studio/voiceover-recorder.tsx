@@ -12,6 +12,30 @@ import { editSummary, studioHost } from '@/lib/studio/telemetry';
 import { nextVoiceoverName } from '@/lib/studio/mediaBin';
 import { formatElapsed, voiceoverContentType, voiceoverExtension } from '@/lib/studio/voiceover';
 import { useAudioRecorder, type RecordedTake } from '@/components/audio-recorder';
+import { finalizeRecording } from '@/lib/recorder/finalize';
+import type { RecorderFinalize } from '@/lib/recorder/types';
+
+/** A finished voiceover take, for the Record menu's analytics (MM203). */
+export interface VoiceoverTakeInfo {
+  file: File;
+  durationSec: number;
+  container: 'webm' | 'mp4';
+  finalize: RecorderFinalize;
+}
+
+export interface VoiceoverRecorderProps {
+  projectId: string;
+  /**
+   * MM203: the idle control. Darkroom's media bin passes its "Record" menu, whose Microphone
+   * item calls `start` (still inside the click, so the permission prompt is allowed). Without
+   * it the plain microphone button is shown.
+   */
+  renderIdle?: (start: () => void) => React.ReactNode;
+  /** Recording actually began (permission granted). */
+  onTakeStarted?: () => void;
+  /** A take was recorded and is about to be uploaded. */
+  onTake?: (info: VoiceoverTakeInfo) => void;
+}
 
 /** Resolve when the asset's ingest finished (store flips to ready) or reject on failure/timeout. */
 function waitForAssetReady(assetId: string, timeoutMs = 120_000): Promise<void> {
@@ -45,19 +69,28 @@ function waitForAssetReady(assetId: string, timeoutMs = 120_000): Promise<void> 
  * audio track with room (creating one when needed). The placement is a normal
  * undoable document edit; the asset itself is bin (server) state.
  */
-const VoiceoverRecorder: React.FC<{ projectId: string }> = ({ projectId }) => {
+const VoiceoverRecorder: React.FC<VoiceoverRecorderProps> = ({ projectId, renderIdle, onTakeStarted, onTake }) => {
   const { t } = useLocalization('interface');
   const { uploadAsync } = useUploadStudioAsset(projectId);
   const playheadRef = React.useRef(0);
+  const onTakeRef = React.useRef(onTake);
+  const onStartedRef = React.useRef(onTakeStarted);
+  React.useEffect(() => {
+    onTakeRef.current = onTake;
+    onStartedRef.current = onTakeStarted;
+  });
 
   // MM78: the MediaRecorder I/O lives in the shared hook (components/audio-recorder.tsx);
   // this component keeps the Darkroom part: naming, upload, placement and the toasts.
   const onRecorded = React.useCallback(
-    async ({ blob }: RecordedTake) => {
+    async ({ blob, durationMs }: RecordedTake) => {
       const baseName = nextVoiceoverName(Object.values(useStudioStore.getState().assets).map((e) => e.asset));
-      const file = new File([blob], `${baseName}.${voiceoverExtension(blob.type)}`, {
-        type: voiceoverContentType(blob.type),
+      // MM203: the same container rewrite as the recorder page, so the take states its length.
+      const done = await finalizeRecording(blob, { audioOnly: true });
+      const file = new File([done.blob], `${baseName}.${voiceoverExtension(done.blob.type || blob.type)}`, {
+        type: voiceoverContentType(done.blob.type || blob.type),
       });
+      onTakeRef.current?.({ file, durationSec: done.durationSec ?? durationMs / 1000, container: done.container, finalize: done.finalize });
       analytics.track(
         EVENTS.STUDIO_MEDIA_IMPORTED,
         { kind: 'audio', sizeBucket: fileSizeBucket(file.size), batchBucket: '1', host: studioHost() },
@@ -90,8 +123,11 @@ const VoiceoverRecorder: React.FC<{ projectId: string }> = ({ projectId }) => {
     // The clip lands where the playhead was when recording began.
     onStart: () => {
       playheadRef.current = useStudioStore.getState().playhead;
+      onStartedRef.current?.();
     },
   });
+
+  if (!recording && renderIdle) return <>{renderIdle(() => void start())}</>;
 
   if (!recording) {
     return (

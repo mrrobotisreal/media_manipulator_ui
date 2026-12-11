@@ -43,7 +43,7 @@ describe('licence guard', () => {
 
 describe('licences data (content/licenses.ts)', () => {
   it('every entry matches the exact pin in package.json, and animejs is listed as embedded in exports', () => {
-    for (const l of LICENSES.filter((l) => l.kind !== 'font')) expect(pkg.dependencies[l.name], l.name).toBe(l.version);
+    for (const l of LICENSES.filter((l) => !l.kind)) expect(pkg.dependencies[l.name], l.name).toBe(l.version);
     const anime = LICENSES.find((l) => l.name === 'animejs')!;
     expect(anime).toMatchObject({ license: 'MIT', embeddedInExports: true });
     const text = readFileSync(join(ROOT, 'node_modules', 'animejs', 'LICENSE.md'), 'utf8');
@@ -69,7 +69,7 @@ describe('licences data (content/licenses.ts)', () => {
   });
 
   it('MM47: every exact pin in content/licenses.ts is also exact in package.json (no ranges)', () => {
-    for (const l of LICENSES.filter((l) => l.kind !== 'font')) expect(pkg.dependencies[l.name], l.name).toMatch(/^\d+\.\d+\.\d+$/);
+    for (const l of LICENSES.filter((l) => !l.kind)) expect(pkg.dependencies[l.name], l.name).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
   it('MM47: no third-party GIF encoder (the in-house encoder replaces gifenc / modern-gif)', () => {

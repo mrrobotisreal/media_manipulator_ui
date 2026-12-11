@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { summarizeSize } from './sizeSummary';
+import { summarizeSize, summarizeTarget } from './sizeSummary';
 
 describe('summarizeSize (MM182)', () => {
   it('a compress task leads with the saving', () => {
@@ -39,5 +39,18 @@ describe('summarizeSize (MM182)', () => {
     expect(summarizeSize({ before: 1_000 })).toBeNull();
     expect(summarizeSize({ before: 1_000, after: 0 })).toBeNull();
     expect(summarizeSize({ before: 1_000, after: Number.NaN })).toBeNull();
+  });
+});
+
+describe('summarizeTarget (MM185: "Target 10 MB, result 9.6 MB")', () => {
+  it('a target and a result give the line, met when the result is at or under it', () => {
+    expect(summarizeTarget({ target: 10_000_000, after: 9_600_000 })).toEqual({ target: 10_000_000, after: 9_600_000, met: true });
+    expect(summarizeTarget({ target: 10_000_000, after: 10_000_000 })).toMatchObject({ met: true });
+    expect(summarizeTarget({ target: 10_000_000, after: 10_000_001 })).toMatchObject({ met: false });
+  });
+  it('no target (a quality job) or no result size shows nothing', () => {
+    expect(summarizeTarget({ after: 9_600_000 })).toBeNull();
+    expect(summarizeTarget({ target: 10_000_000 })).toBeNull();
+    expect(summarizeTarget({ target: 0, after: 5 })).toBeNull();
   });
 });

@@ -71,6 +71,7 @@ import { TranscriptPanel } from './transcript-panel';
 import { speedDialog } from '@/lib/studio/speedDialog';
 import ClipWaveform from './clip-waveform';
 import { useUndoGesture } from './useUndoGesture';
+import { useConnectorActivity } from '@/lib/connector/activity';
 import { CaptionControls, CaptionLaneContent, CAPTION_LANE_HEIGHT } from './caption-lane';
 import type { StudioClip, StudioMediaKind, StudioTrack, StudioTransitionType } from '@/lib/studioTypes';
 
@@ -986,7 +987,7 @@ const TrackRowImpl: React.FC<TrackRowProps> = (props) => {
       ref={setNodeRef}
       data-track-id={props.track.id}
       data-locked={props.track.locked || undefined}
-      className={`relative border-b border-border ${props.track.muted ? 'opacity-60' : ''} ${props.track.hidden ? 'opacity-40' : ''} ${props.shaking ? 'cs-lock-shake' : ''} ${
+      className={`relative border-b border-border ${props.track.muted ? 'opacity-60' : ''} ${props.track.hidden ? 'opacity-40' : ''} ${props.shaking ? 'mm-motion-always cs-lock-shake' : ''} ${
         isOver && compatible ? 'bg-primary/10 ring-1 ring-inset ring-primary/60' : ''
       } ${isOver && incompatible ? 'bg-destructive/10 ring-1 ring-inset ring-destructive/50' : ''}`}
       style={{
@@ -1077,6 +1078,9 @@ const ClipBlockImpl: React.FC<ClipBlockProps> = ({
   // asset. Render them as an offline chip instead of crashing or looking empty.
   const assetsLoaded = useStudioStore((s) => s.assetsLoaded);
   const offline = isClipOffline(clip, assets, assetsLoaded);
+  // MM209: a connected AI app's call just changed this clip (a brief teal flash, no moving cursor).
+  const agentTouched = useConnectorActivity((s) => s.highlighted.includes(clip.id));
+  const agentTouchKey = useConnectorActivity((s) => s.highlightSeq);
   // Dragging only exists in the Selection tool, and never on a locked lane
   // (the store would reject the move anyway; this keeps the cursor honest).
   const locked = !!track.locked;
@@ -1317,7 +1321,9 @@ const ClipBlockImpl: React.FC<ClipBlockProps> = ({
       style={{ left, width }}
       title={offline ? t('contentStudio.mediaBin.offline') : label}
       data-offline={offline || undefined}
+      data-agent-touched={agentTouched || undefined}
     >
+      {agentTouched ? <span key={agentTouchKey} aria-hidden className="mm-motion-always cs-agent-touch pointer-events-none absolute inset-0 z-10 rounded-md" /> : null}
       {offline && (
         <div className="absolute inset-0 flex items-center gap-1 px-1.5 pointer-events-none">
           <AlertTriangle className="h-3 w-3 shrink-0 text-destructive" aria-hidden />

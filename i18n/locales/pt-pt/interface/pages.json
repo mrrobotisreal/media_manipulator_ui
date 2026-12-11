@@ -262,7 +262,7 @@
         "title": "Ferramentas de imagem com IA",
         "items": [
           "<strong>Desfocar / pixelizar / caixa preta em rostos</strong>: deteção automática de rostos com três estilos de privacidade.",
-          "<strong>Remover fundo</strong>: produz um PNG transparente com os modelos BiRefNet, ISNet ou U2Net.",
+          "<strong>Remover fundo</strong>: recorta o motivo com os modelos BiRefNet, ISNet ou U2Net, como PNG ou WebP transparente, ou como JPG sobre branco ou preto.",
           "<strong>Ampliação por IA</strong>: Real-ESRGAN 2x ou 4x com modelos ajustados a fotografia ou anime.",
           "<strong>Censurar texto / dados pessoais</strong>: censura baseada em OCR com estilos de caixa preta, desfocagem ou pixelização.",
           "<strong>Remover objeto</strong>: desenhe retângulos sobre objetos indesejados e o preenchimento LaMa (simple-lama-inpainting) reconstrói o fundo."
@@ -288,30 +288,97 @@
       ],
       "outro": "Um resumo e uma revisão de segurança de conteúdos são executados automaticamente assim que a transcrição estiver pronta, para que possa percorrer gravações longas rapidamente."
     },
-    "privacy": {
-      "title": "Privacidade e desempenho",
-      "security": {
-        "title": "Segurança e privacidade",
-        "items": [
-          "Todos os carregamentos usam encriptação HTTPS",
-          "A decisão de quanto tempo os ficheiros são guardados é sua (24 horas para visitantes)",
-          "As ferramentas de IA do conversor correm nos nossos próprios servidores, pelo que nenhum fornecedor de IA externo vê os seus ficheiros (o Medi, o assistente, é a única exceção)",
-          "Análise automática de segurança de conteúdos para material abusivo ou ilegal"
-        ],
-        "linkPrefix": "Consulte a nossa",
-        "linkText": "Política de Privacidade",
-        "linkSuffix": "para todos os detalhes"
+    "yourFiles": {
+      "title": "O que acontece ao seu ficheiro",
+      "intro": "Cada carregamento chega até nós através de uma ligação HTTPS encriptada, e os carregamentos podem ser verificados pela nossa análise automática de segurança de conteúdos. O que acontece a seguir depende da ferramenta: alguns editores fazem quase todo o trabalho no seu navegador, e só o Medi, o assistente, utiliza um serviço de IA externo.",
+      "caption": "Para cada tipo de ferramenta: o que é carregado, onde o trabalho é feito, quem mais recebe algo e quando é eliminado.",
+      "columns": {
+        "tool": "Ferramenta",
+        "uploaded": "O que é carregado",
+        "where": "Onde o trabalho é feito",
+        "others": "Quem mais recebe algo",
+        "deleted": "Quando é eliminado"
       },
-      "quality": {
-        "title": "Qualidade e desempenho",
-        "items": [
-          "O FFmpeg e o ImageMagick alimentam as cadeias de processamento normais",
-          "A exportação de GIF animado encadeia o FFmpeg com o gifsicle para ficheiros pequenos e com paleta otimizada",
-          "As tarefas de IA correm numa GPU NVIDIA dedicada",
-          "Progresso em tempo real transmitido para o seu navegador",
-          "Histórico de conversões da sessão para poder rever resultados recentes"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Ferramentas de conversão",
+          "examples": "Imagem, vídeo, áudio, PDF e metadados",
+          "uploaded": "O ficheiro que escolher.",
+          "where": "Os nossos próprios servidores, com ferramentas como FFmpeg e ImageMagick.",
+          "others": "Nenhuma empresa de IA. Os vídeos são guardados no Amazon S3, operado pela Amazon Web Services.",
+          "deleted": "Visitantes: ao fim de 24 horas. Com sessão iniciada: ao fim do prazo que escolher. O visualizador de metadados elimina a sua cópia assim que o relatório fica pronto."
+        },
+        {
+          "tool": "Ferramentas de IA",
+          "examples": "Remoção de fundo, ampliação, desfocagem de rostos, remoção de objetos, voz, ruído e restauro",
+          "uploaded": "O ficheiro que escolher.",
+          "where": "O nosso próprio servidor com GPU, com modelos abertos que alojamos nós mesmos, como Real-ESRGAN, rembg, LaMa e Demucs.",
+          "others": "Nenhuma empresa de IA. Os vídeos são guardados no Amazon S3.",
+          "deleted": "Visitantes: ao fim de 24 horas. Com sessão iniciada: ao fim do prazo que escolher."
+        },
+        {
+          "tool": "Transcrição e resumos",
+          "examples": "Incluindo a tradução de legendas",
+          "uploaded": "O ficheiro de vídeo ou áudio.",
+          "where": "O nosso próprio servidor com GPU. O Whisper escreve a transcrição; o resumo, a verificação de segurança e a tradução de legendas utilizam modelos de linguagem que executamos com o Ollama.",
+          "others": "Nenhuma empresa de IA recebe o ficheiro, a transcrição ou o resumo. Os vídeos são guardados no Amazon S3.",
+          "deleted": "As transcrições e os resumos são resultados como os outros. Visitantes: ao fim de 24 horas. Com sessão iniciada: ao fim do prazo que escolher."
+        },
+        {
+          "tool": "Ferramentas de voz",
+          "examples": "Clonagem de voz, criador de voz e modificador de voz",
+          "uploaded": "A sua gravação e o texto que pretende que seja dito.",
+          "where": "O nosso próprio servidor com GPU, com Chatterbox e Qwen3-TTS.",
+          "others": "Nenhuma empresa de IA, e a sua voz nunca é utilizada para treinar um modelo. As vozes guardadas ficam no Amazon S3.",
+          "deleted": "Gravações e voz gerada: como qualquer outro ficheiro. Uma voz guardada segue o prazo que escolher, e eliminá-la remove de imediato a respetiva gravação."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Editor de vídeo",
+          "uploaded": "Os ficheiros multimédia que adiciona a um projeto.",
+          "where": "A edição e a pré-visualização acontecem no seu navegador; as cópias de pré-visualização, as exportações e os passos de IA são feitos nos nossos servidores.",
+          "others": "Nenhuma empresa de IA, a menos que pergunte ao Medi (última linha). Os ficheiros multimédia e os projetos são guardados no Amazon S3.",
+          "deleted": "Visitantes: ao fim de 24 horas. Com sessão iniciada: os projetos e os respetivos ficheiros seguem o prazo que escolher."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Editor de fotografias",
+          "uploaded": "A fotografia, apenas quando exporta, seleciona um objeto ou corrige zonas com IA, aplica as suas edições a mais fotografias ou guarda um projeto na sua conta.",
+          "where": "Os ajustes e a pré-visualização acontecem no seu navegador; as exportações, nos nossos servidores, e a seleção de objetos e a correção, no nosso próprio servidor com GPU.",
+          "others": "Nenhuma outra empresa recebe as suas fotografias, a menos que pergunte ao Medi (última linha).",
+          "deleted": "Sem conta, a fotografia fica no seu navegador, e o carregamento para uma exportação ou um passo de IA é guardado durante 24 horas. Com sessão iniciada: as exportações e os projetos guardados seguem o prazo que escolher."
+        },
+        {
+          "tool": "Motion",
+          "examples": "Editor de animação SVG",
+          "uploaded": "Nada, a menos que guarde um projeto na sua conta.",
+          "where": "No seu navegador, incluindo as exportações. O nosso servidor apenas conta cada exportação (formato, altura de saída, taxa de fotogramas e duração) para aplicar o limite diário.",
+          "others": "Ninguém, a menos que pergunte ao Medi (última linha). Um projeto guardado fica nos nossos servidores e no Amazon S3.",
+          "deleted": "Sem conta, os projetos ficam no seu navegador. Os projetos guardados seguem o prazo que escolher."
+        },
+        {
+          "tool": "Medi",
+          "examples": "O assistente",
+          "uploaded": "O que escreve e a página em que está; num editor, um breve resumo do seu projeto e, quando uma edição o exige, uma pequena imagem de pré-visualização.",
+          "where": "Os modelos Claude da Anthropic, através do OpenRouter. Apenas a Anthropic, sem recurso a outros fornecedores.",
+          "others": "OpenRouter e Anthropic. O Medi não lhes envia os seus ficheiros originais.",
+          "deleted": "Com sessão iniciada: as conversas seguem o prazo que escolher. Sem sessão iniciada: não são guardadas. Nunca guardamos imagens de pré-visualização. O que a Anthropic guarda está descrito na Política de Privacidade."
+        }
+      ],
+      "providers": "Os nossos fornecedores de alojamento e de rede transportam cada carregamento até aos nossos servidores.",
+      "gpu": {
+        "title": "O nosso próprio servidor com GPU",
+        "body": "As ferramentas multimédia correm em servidores que gerimos nós mesmos, incluindo um servidor com GPU para o trabalho de IA, com modelos abertos que alojamos nós mesmos: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS e modelos de linguagem servidos pelo Ollama. Nas ferramentas multimédia, nenhum fornecedor de IA externo recebe o seu ficheiro, e nunca utilizamos os seus ficheiros para treinar um modelo. O Medi é a única exceção do site, e a respetiva linha acima diz exatamente o que envia."
+      },
+      "deletion": {
+        "title": "Quando os ficheiros são eliminados",
+        "body": "Sem conta, os ficheiros são eliminados 24 horas depois de serem criados. Com sessão iniciada, escolhe qualquer prazo entre 24 horas e 2 anos, igual em todos os planos, e pode eliminar um ficheiro, todos os seus ficheiros ou a sua conta mais cedo. Uma limpeza automática remove os ficheiros expirados pouco depois do fim do prazo. Não guardamos cópias de segurança de ficheiros multimédia, pelo que um ficheiro eliminado não pode ser recuperado. A única exceção é o material que a lei nos obriga a guardar ou a denunciar, como conteúdo suspeito de ser ilegal."
+      },
+      "medi": {
+        "title": "O que o Medi envia",
+        "body": "O Medi é a única funcionalidade que utiliza um serviço de IA externo. A sua mensagem, a página em que está e, num editor, um breve resumo do seu projeto e uma pequena imagem de pré-visualização quando uma edição o exige passam pelo OpenRouter até aos modelos Claude da Anthropic. Configuramos cada pedido para ir apenas para a Anthropic, sem recurso a outros fornecedores e excluindo os fornecedores que recolhem dados dos utilizadores. O Medi não envia os seus ficheiros originais."
+      },
+      "policy": "Todos os pormenores estão na <link>Política de Privacidade</link>."
     },
     "next": {
       "title": "E agora?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "O que corre no seu navegador e o que corre nos nossos servidores",
-      "intro": "Nem tudo é uma tarefa no servidor. Esta divisão é importante para a privacidade e para a velocidade.",
-      "items": [
-        "Ferramentas de conversão (imagem, vídeo, áudio, PDF, metadados): o ficheiro é carregado e processado nos nossos servidores, seguindo os sete passos acima.",
-        "Aperture: a pré-visualização em tempo real e os ajustes correm no seu navegador. Uma fotografia é carregada quando exporta, seleciona um motivo com IA, corrige manchas ou aplica as suas edições a um lote, ou quando guarda um projeto na sua conta.",
-        "Motion: os projetos e as exportações são feitos no seu navegador. O servidor limita-se a contabilizar uma exportação sujeita a contagem antes de o seu navegador a executar, para aplicar a quota diária, e só armazena um projeto se o guardar na sua conta.",
-        "Darkroom: a edição e a pré-visualização acontecem no seu navegador; as exportações são descontadas da quota diária de exportações do seu plano, e os projetos que guarda na sua conta seguem o seu período de retenção.",
-        "Ferramentas de voz: as gravações e o texto são processados no nosso próprio servidor GPU, e as vozes guardadas ficam na sua conta até as eliminar."
-      ]
-    },
     "failures": {
       "title": "Quando algo corre mal",
       "intro": "A maioria dos problemas enquadra-se num de quatro grupos, e cada um tem um desfecho previsível.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "Onde entra o {{brand}}",
-      "body": "O {{brand}}, o assistente, é a única funcionalidade que utiliza um serviço de IA externo: a sua mensagem, a página em que se encontra e, num editor, um breve resumo do seu projeto passam pela OpenRouter até aos modelos Claude da Anthropic, ao passo que os ficheiros multimédia originais não. O {{brand}} limita-se a preparar. Quando prepara uma tarefa de conversão, a tarefa entra no percurso acima no passo 1, como um cartão de confirmação, e nada começa até premir o botão. A Política de Privacidade, secção 1.13, descreve exatamente o que o {{brand}} envia e guarda."
+      "body": "O {{brand}}, o assistente, é a única funcionalidade que utiliza um serviço de IA externo: a sua mensagem, a página em que se encontra e, num editor, um breve resumo do seu projeto passam pela OpenRouter até aos modelos Claude da Anthropic, ao passo que os ficheiros multimédia originais não. O {{brand}} limita-se a preparar. Quando prepara uma tarefa de conversão, a tarefa entra no percurso acima no passo 1, como um cartão de confirmação, e nada começa até premir o botão. A Política de Privacidade, secção 1.13, descreve exatamente o que o {{brand}} envia e guarda.",
+      "yourFilesLink": "O que cada ferramenta envia, linha a linha"
     },
     "faq": {
       "title": "Perguntas sobre como funciona",
@@ -486,6 +543,18 @@
             "title": "5. Pré-visualizar a edição",
             "body": "Use os controlos de transporte por baixo da pré-visualização para reproduzir/pausar, avançar um fotograma de cada vez ou saltar para o início/fim. Arraste na régua da linha temporal para percorrer; arraste até à extremidade e a linha temporal desloca-se automaticamente para que alcance qualquer ponto. Durante a reprodução, a vista acompanha automaticamente o cursor de reprodução."
           },
+          "captions": {
+            "title": "Legendas",
+            "body": "Clique em «Gerar» na faixa de legendas para transcrever o seu áudio em legendas sincronizadas palavra a palavra (uma tarefa de IA). Selecione uma legenda para editar o texto e o tempo e, depois, escolha um dos doze estilos ou defina o tipo de letra, as cores, o contorno e a animação: preenchimento karaoke, destaque, pop, ressalto, palavra a palavra, destaque em caixa, desvanecimento, máquina de escrever ou brilho. Com o Premium ou o Pro pode arrastar os limites entre as palavras para as ressincronizar, clicar numa palavra para a enfatizar, usar «Ressincronizar pelo áudio» para voltar ao tempo transcrito e guardar os seus próprios estilos na sua conta (o Premium guarda 10, o Pro sem limite). O estilo e a animação ficam gravados no vídeo; os ficheiros SRT e VTT contêm apenas texto."
+          },
+          "editByText": {
+            "title": "Editar pelo texto",
+            "body": "Quando tiver legendas com o tempo de cada palavra, prima Transcrição na barra de ferramentas da linha temporal. As suas palavras aparecem como texto, uma linha por legenda, e a palavra dita acende-se durante a reprodução. Clique numa palavra para ir até ela, Shift+clique noutra para selecionar tudo o que está entre as duas, e prima Delete ou Backspace para cortar esse troço de todas as faixas; os clipes, legendas e marcadores seguintes avançam, e um único Anular repõe tudo. As pausas com mais de meio segundo aparecem como etiquetas do tipo «pausa, 1,4 s», que pode cortar como palavras. Remover silêncios lista cada pausa mais longa do que a duração definida (de 0,3 a 3 segundos, 0,8 por predefinição), mantém 0,15 segundos de respiração de cada lado, mostra o tempo poupado e corta num só passo as que deixar marcadas; verifique a lista antes, porque música sem fala também parece uma pausa. Se mover ou aparar clipes de outra forma, o painel avisa que a transcrição está desatualizada e pede-lhe que gere novamente as legendas antes de cortar. A correção do texto de uma palavra continua a fazer-se na faixa de legendas."
+          },
+          "aiApp": {
+            "title": "Deixe uma app de IA editar (beta)",
+            "body": "O conector de apps de IA do Darkroom permite que o Claude ou o ChatGPT façam alterações no projeto que tem aberto. Está em beta e ainda não está disponível para todas as contas. Quando a sua conta o puder usar, carregue em «Ligar uma app de IA» na barra de ferramentas, copie o endereço, adicione-o na app (no Claude: Customize, Connectors, Add custom connector; no ChatGPT: Plugins, Add custom MCP server), inicie sessão com a sua conta Media Manipulator e escolha o que a app pode fazer. Depois mantenha o projeto aberto e peça uma alteração à app, por exemplo «corta a pausa longa depois da introdução» ou «adiciona um título no início». A app pode mostrar primeiro o plano em passos numerados. Cada alteração é um passo no histórico de anulação do Darkroom, com o nome da app, e os clips alterados acendem-se por instantes na linha temporal. A faixa por baixo da barra de ferramentas lista o que a app fez e oferece «Anular a última alteração dela» e «Parar», que termina de imediato o acesso das apps de IA ao separador. As exportações, as legendas e os outros trabalhos ficam consigo: a app diz-lhe em que botão carregar."
+          },
           "export": {
             "title": "6. Exportar",
             "body": "Clique em «Exportar», escolha um nome de ficheiro, um formato e a qualidade, e o Darkroom renderiza toda a sua linha temporal no servidor (a compor as pistas de vídeo, a misturar o áudio e a aplicar os seus efeitos) e dá-lhe depois uma ligação de transferência. O MP4 em H.264 reproduz em todo o lado; a lista de formatos também oferece H.265, MOV, MKV e ficheiros só de áudio, e indica que plano desbloqueia cada um. A renderização acontece numa GPU, por isso os projetos maiores terminam rapidamente."
@@ -506,14 +575,6 @@
             "studioDesc": "Abra o editor multipista.",
             "video": "Primeiros passos com vídeo",
             "videoDesc": "Converta, comprima e corte ficheiros de vídeo."
-          },
-          "captions": {
-            "title": "Legendas",
-            "body": "Clique em «Gerar» na faixa de legendas para transcrever o seu áudio em legendas sincronizadas palavra a palavra (uma tarefa de IA). Selecione uma legenda para editar o texto e o tempo e, depois, escolha um dos doze estilos ou defina o tipo de letra, as cores, o contorno e a animação: preenchimento karaoke, destaque, pop, ressalto, palavra a palavra, destaque em caixa, desvanecimento, máquina de escrever ou brilho. Com o Premium ou o Pro pode arrastar os limites entre as palavras para as ressincronizar, clicar numa palavra para a enfatizar, usar «Ressincronizar pelo áudio» para voltar ao tempo transcrito e guardar os seus próprios estilos na sua conta (o Premium guarda 10, o Pro sem limite). O estilo e a animação ficam gravados no vídeo; os ficheiros SRT e VTT contêm apenas texto."
-          },
-          "editByText": {
-            "title": "Editar pelo texto",
-            "body": "Quando tiver legendas com o tempo de cada palavra, prima Transcrição na barra de ferramentas da linha temporal. As suas palavras aparecem como texto, uma linha por legenda, e a palavra dita acende-se durante a reprodução. Clique numa palavra para ir até ela, Shift+clique noutra para selecionar tudo o que está entre as duas, e prima Delete ou Backspace para cortar esse troço de todas as faixas; os clipes, legendas e marcadores seguintes avançam, e um único Anular repõe tudo. As pausas com mais de meio segundo aparecem como etiquetas do tipo «pausa, 1,4 s», que pode cortar como palavras. Remover silêncios lista cada pausa mais longa do que a duração definida (de 0,3 a 3 segundos, 0,8 por predefinição), mantém 0,15 segundos de respiração de cada lado, mostra o tempo poupado e corta num só passo as que deixar marcadas; verifique a lista antes, porque música sem fala também parece uma pausa. Se mover ou aparar clipes de outra forma, o painel avisa que a transcrição está desatualizada e pede-lhe que gere novamente as legendas antes de cortar. A correção do texto de uma palavra continua a fazer-se na faixa de legendas."
           }
         }
       },
@@ -752,7 +813,7 @@
             "body": "Dentro do Aperture, do Darkroom ou do Motion, prima Ctrl+J e descreva o que pretende. Cada editor tem sugestões iniciais para experimentar.",
             "steps": [
               "No Aperture, experimente corrigir a iluminação, dar-lhe um ambiente sombrio, manter só o vermelho ou look de película vintage.",
-              "No Darkroom, experimente correção de cor cinematográfica, adicionar um oráculo, encurtar as pausas ou tornar a voz mais nítida.",
+              "No Darkroom, experimente correção de cor cinematográfica, adicionar um oráculo, encurtar as pausas, tornar a voz mais nítida ou montar um vídeo curto com os ficheiros do seu painel de multimédia.",
               "No Motion, experimente um oráculo que entra a deslizar, revelar o meu logótipo ou animar a entrada deste texto.",
               "Leia a lista de alterações que aparece e depois mantenha-a, ajuste-a com uma nova mensagem ou anule-a."
             ],
@@ -783,7 +844,7 @@
           },
           "plan": {
             "title": "Planear a minha edição",
-            "body": "Para uma alteração maior, Planear a minha edição faz com que o {{brand}} escreva primeiro toda a edição em passos. Pode fazer um único passo, ou todos. Um plano utiliza várias das suas edições diárias, e o painel indica quantas antes de premir o botão."
+            "body": "Para uma alteração maior, Planear a minha edição faz com que o {{brand}} escreva primeiro toda a edição em passos. Pode fazer um único passo, ou todos. No Darkroom, o plano tem antes um botão Montar: executa os passos um a seguir ao outro, volta a ler o seu projeto entre eles e para no primeiro passo que não é possível fazer. Cada passo é um passo de anulação próprio, e Anular a montagem inteira deixa o projeto como estava antes do primeiro. Um plano utiliza várias das suas edições diárias e cada passo de uma montagem utiliza mais; o painel mostra ambas as coisas antes de premir qualquer botão. O {{brand}} só monta com os ficheiros do seu painel de multimédia, por isso nunca inventa imagens nem música."
           },
           "undo": {
             "title": "Anular",
@@ -2170,6 +2231,7 @@
       "photoPresets": "Predefinições do {{brand}} guardadas",
       "assistantGuide": "Guia do site {{medi}}",
       "assistantTurns": "Edições do copiloto {{medi}} por dia",
+      "connectorCallsPerDay": "Chamadas ao conector de apps de IA por dia (beta)",
       "studioFormats": "Formatos de exportação do Darkroom",
       "studioAnimatedCaptions": "Legendas animadas do Darkroom",
       "studioCaptionWordEdit": "Sincronização de legendas palavra a palavra",
@@ -2290,6 +2352,7 @@
         "ai_voice_cleanup": "Limpeza de voz",
         "ai_isolate_vocals": "Isolamento de vocais",
         "ai_remove_vocals": "Remoção de vocais",
+        "ai_split_stems": "Separação em faixas",
         "video_summary": "Resumo de vídeo"
       },
       "deletesOn": "Eliminado a {{date}}",
@@ -2618,6 +2681,30 @@
         "premium": "Premium",
         "pro": "Pro"
       }
+    },
+    "connectedApps": {
+      "title": "Apps ligadas",
+      "intro": "Apps de IA a que permitiu trabalhar com os seus projetos do Darkroom. Desligar uma termina o acesso dela de imediato.",
+      "loading": "A carregar as suas apps ligadas…",
+      "loadFailed": "Não foi possível carregar as suas apps ligadas. Recarregue a página para tentar novamente.",
+      "empty": "Nenhuma app ligada.",
+      "connected": "Ligada a {{date}}",
+      "lastUsed": "Última utilização a {{date}}",
+      "neverUsed": "Ainda não utilizada",
+      "returnsTo": "Regressa a {{host}}",
+      "permissionsLabel": "Pode",
+      "permissions": {
+        "darkroom:read": "Ver os seus projetos do Darkroom",
+        "darkroom:edit": "Editar o projeto aberto",
+        "tools:run": "Executar ferramentas"
+      },
+      "disconnect": "Desligar",
+      "disconnectTitle": "Desligar {{app}}?",
+      "disconnectBody": "{{app}} perde o acesso à sua conta de imediato. Para voltar a utilizá-la, ligue-a novamente a partir da app.",
+      "disconnectConfirm": "Desligar",
+      "cancel": "Cancelar",
+      "disconnected": "{{app}} foi desligada.",
+      "disconnectFailed": "Não foi possível desligar {{app}}. Tente novamente."
     }
   },
   "homeContent": {
@@ -2712,7 +2799,8 @@
     "moreTools": "{{category}}: mais {{count}}",
     "alsoLine": "Também: {{names}}.",
     "photoEditor": "Editor de fotografias",
-    "apertureTutorial": "Tutorial do {{brand}}"
+    "apertureTutorial": "Tutorial do {{brand}}",
+    "mediTutorial": "Tutorial do {{brand}}"
   },
   "toolLandingPage": {
     "breadcrumbAriaLabel": "Navegação estrutural",
@@ -2742,7 +2830,9 @@
     "aliasHeading": "Guia completo, exemplos e perguntas frequentes",
     "aliasLink": "Leia o guia completo de {{name}}",
     "workedExamplesHeading": "Exemplos práticos",
-    "whenNotToUseHeading": "Quando não utilizar esta ferramenta"
+    "whenNotToUseHeading": "Quando não utilizar esta ferramenta",
+    "sizePresetsHeading": "Comprimir para um tamanho",
+    "sizePresetUse": "Usar este tamanho"
   },
   "contentStudioGuide": {
     "summaryTitle": "Como funciona o Darkroom — guia rápido",
@@ -2762,6 +2852,8 @@
     "timelineBody": "A linha temporal é exata ao fotograma: o cursor de reprodução e as extremidades dos clipes ajustam-se à taxa de fotogramas do projeto. As pistas compõem-se por ordem de empilhamento, pelo que um clipe numa pista superior é renderizado por cima dos que estão por baixo. É assim que títulos, logótipos e sobreposições de imagem na imagem ficam por cima do seu vídeo base.",
     "editByTextTitle": "Editar pelo texto",
     "editByTextBody": "Abra Transcrição na barra de ferramentas da linha temporal para ver as legendas como texto. Clique numa palavra para ir até ela, selecione um troço com Shift+clique e prima Delete: as palavras são cortadas de todas as faixas de uma só vez e o resto junta-se, com as legendas e os marcadores a acompanhar o corte. As pausas aparecem como etiquetas que se cortam da mesma forma, e Remover silêncios lista cada pausa mais longa do que a duração escolhida (0,8 s para começar), mantém uma breve respiração de cada lado e corta num só passo as que deixar marcadas. Funciona com legendas que têm o tempo de cada palavra; se mover ou aparar clipes noutro sítio, o painel pede-lhe que gere novamente as legendas antes de cortar.",
+    "aiAppTitle": "Apps de IA (beta)",
+    "aiAppBody": "O Darkroom tem um conector que permite a uma app de IA, como o Claude ou o ChatGPT, trabalhar no projeto que tem aberto. Está em beta e ainda não está disponível para todas as contas; quando a sua o puder usar, a barra de ferramentas mostra «Ligar uma app de IA» com o endereço a colar na app. A app pode ler o projeto e as legendas, e cortar, aparar, corrigir a cor, adicionar títulos, estilizar legendas, mudar a velocidade, ajustar o som, adicionar marcadores e colocar na linha temporal multimédia da sua biblioteca. Cada alteração é um passo que pode anular. Enquanto trabalha, uma faixa por baixo da barra de ferramentas mostra o nome da app, lista o que fez e oferece «Anular a última alteração dela» e «Parar», que termina de imediato o acesso dela ao separador. Não pode eliminar um projeto, iniciar uma exportação ou outro trabalho, nem alterar a sua conta ou faturação, e os seus ficheiros originais não são enviados.",
     "exportTitle": "Exportação",
     "exportBody": "A exportação renderiza toda a sequência (todas as pistas, cortes e sobreposições) no servidor. Qualquer pessoa pode exportar em MP4 com vídeo H.264 e áudio AAC, ou só áudio em MP3 e WAV. Uma conta gratuita acrescenta MP4 em H.265 (HEVC), com cerca de metade do tamanho para a mesma qualidade. O Premium e o Pro acrescentam MOV (para Final Cut e iMovie), WebM com VP9 e Opus (pensado para sites), MKV, áudio Opus e ficheiros .opus, faixas de legendas incorporadas que quem vê liga e desliga (texto simples: o estilo e a animação só se mantêm se forem gravados no vídeo), além de definições avançadas: a sua própria combinação de contentor e codecs, o débito de áudio e o mono. As exportações WebM podem aguardar um momento na fila por um codificador. O Pro acrescenta AV1 (os ficheiros mais leves em alta qualidade; dispositivos mais antigos podem não o reproduzir), ProRes 422 MOV para entregar o projeto ao Final Cut, Premiere ou Resolve (criado a partir de uma linha temporal de 8 bits; ficheiros muito grandes, por isso a caixa de diálogo mostra o tamanho estimado) e FLAC sem perdas e WAV de 24 bits para masters de música.",
     "limitationsTitle": "Limitações",
@@ -3018,7 +3110,7 @@
     "metaTitle": "Licenças de código aberto | Media Manipulator",
     "metaDesc": "O código de código aberto que o Media Manipulator executa no seu navegador ou escreve nas suas exportações, com cada licença e onde encontrar o respetivo código-fonte.",
     "title": "Licenças de código aberto",
-    "intro": "O Media Manipulator utiliza estas bibliotecas de código aberto no seu navegador. Parte do seu código é também escrita nos ficheiros que exporta. Cada uma é utilizada ao abrigo da sua própria licença, apresentada abaixo com o respetivo aviso de direitos de autor e uma ligação para o código-fonte.",
+    "intro": "O Media Manipulator utiliza estas bibliotecas de código aberto no seu navegador e, quando uma entrada o indica, um modelo de IA de licença aberta no seu próprio servidor. Parte do código das bibliotecas é também escrita nos ficheiros que exporta. Cada uma é utilizada ao abrigo da sua própria licença, apresentada abaixo com o respetivo aviso de direitos de autor e uma ligação para o código-fonte.",
     "note": "As descrições das bibliotecas são escritas em inglês.",
     "version": "Versão",
     "license": "Licença",
@@ -3027,7 +3119,8 @@
     "licenseText": "Texto da licença",
     "usedFor": "Utilizada para",
     "embedded": "O seu aviso de licença é escrito no ficheiro exportado.",
-    "unmodified": "Utilizada sem modificações. O seu código-fonte está disponível na ligação acima."
+    "unmodified": "Utilizada sem modificações. O seu código-fonte está disponível na ligação acima.",
+    "serverSide": "Este modelo é executado no nosso próprio servidor, nunca no seu navegador, e é utilizado sem modificações."
   },
   "motionPage": {
     "beta": "Beta",
@@ -3484,5 +3577,43 @@
     "finalTitle": "Start editing tonight.",
     "finalBody": "Cancel any time, with a 14-day refund on your first payment.",
     "faqLink": "Questions? Read how it works"
+  },
+  "connect": {
+    "metaTitle": "Ligar uma app de IA",
+    "eyebrow": "Ligar uma app de IA",
+    "title": "Permitir que {{app}} utilize a sua conta?",
+    "intro": "{{app}} está a pedir para trabalhar com os seus projetos do Darkroom. Só atua quando lhe pede, com as permissões abaixo.",
+    "loading": "A verificar o pedido…",
+    "signedOutTitle": "Inicie sessão para continuar",
+    "signedOutBody": "Uma app de IA está a pedir para se ligar à sua conta do Media Manipulator. Inicie sessão para ver o que pede e decidir.",
+    "signIn": "Iniciar sessão",
+    "permissionsTitle": "{{app}} poderá",
+    "permissions": {
+      "darkroom:read": "Ver os seus projetos do Darkroom: nomes, clipes, faixas, títulos e legendas.",
+      "darkroom:edit": "Editar o projeto que tem aberto no Darkroom. Cada alteração é um passo que pode anular.",
+      "tools:run": "Executar ferramentas que contam para o limite diário do seu plano."
+    },
+    "cannotTitle": "Nunca poderá",
+    "cannot": "Eliminar um projeto, iniciar uma exportação ou alterar a sua conta ou faturação.",
+    "appLabel": "Aplicação",
+    "returnLabel": "Leva-o de volta para",
+    "unknownApp": "Esta app não é o Claude nem o ChatGPT. Só a permita se souber quem a criou.",
+    "loopbackWarning": "Esta app é executada no seu próprio computador ({{host}}). Só a permita se tiver sido o utilizador a iniciar a ligação agora mesmo.",
+    "dataNote": "Quando pede a {{app}} para trabalhar num projeto, recebe os detalhes desse projeto e os resultados das ferramentas que executa. A partir daí, aplicam-se os termos e a política de privacidade dessa app.",
+    "privacyLink": "Como tratamos isto",
+    "disconnectNote": "Pode desligá-la a qualquer momento em Conta, no separador Privacidade e dados.",
+    "allow": "Permitir",
+    "deny": "Recusar",
+    "allowing": "A ligar…",
+    "denying": "A cancelar…",
+    "redirecting": "A levá-lo de volta para {{app}}…",
+    "goneTitle": "Este pedido terminou",
+    "goneBody": "Já foi respondido ou expirou ao fim de 30 minutos. Inicie novamente a ligação a partir da app de IA.",
+    "offTitle": "Ainda não é possível ligar apps de IA",
+    "offBody": "Esta conta ainda não pode ligar apps de IA.",
+    "missingTitle": "Nenhum pedido para mostrar",
+    "missingBody": "Esta página abre quando uma app de IA pede para se ligar à sua conta. Inicie a ligação a partir da app de IA.",
+    "failed": "Ocorreu um erro. Tente novamente.",
+    "retry": "Tentar novamente"
   }
 }

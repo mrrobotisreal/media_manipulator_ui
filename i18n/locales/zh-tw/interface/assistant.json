@@ -81,6 +81,29 @@
       "doAll": "執行所有步驟",
       "doStepMessage": "執行步驟 {{n}}：{{step}}",
       "doAllMessage": "執行計畫中的所有步驟。",
+      "build": {
+        "button": "開始剪輯",
+        "stepCount_other": "{{count}} 個步驟",
+        "editCount_other": "{{count}} 次編輯",
+        "cost": "{{steps}}，會從今天的額度用掉 {{edits}}（規劃的次數已經扣過）。",
+        "costUnlimited": "{{steps}}。你的編輯次數沒有上限。",
+        "capped_other": "你今天還剩 {{count}} 次編輯，所以剪輯會進行到第 {{n}} 步。",
+        "cappedMax": "一次剪輯最多 {{max}} 個步驟，所以這次會進行到第 {{n}} 步。",
+        "noneLeft": "今天的編輯次數已用完，所以無法開始剪輯。次數會在 UTC 午夜重新計算。",
+        "running": "剪輯中：第 {{n}} 步，共 {{total}} 步…",
+        "waiting": "第 {{n}} 步（共 {{total}} 步）正在等你按下「套用」。",
+        "completed": "剪輯完成。你可以單獨復原任何一步，也可以一次復原整個剪輯。",
+        "cappedDone": "規劃中其餘的步驟仍在上方：等你有編輯次數時，在每一步按下「執行這個步驟」。",
+        "failed": "第 {{n}} 步（共 {{total}} 步）無法完成，所以剪輯在那裡停下了。",
+        "stopped": "剪輯停在第 {{n}} 步（共 {{total}} 步）。",
+        "discarded": "你捨棄了第 {{n}} 步（共 {{total}} 步），所以剪輯在那裡停下了。",
+        "limit": "在第 {{n}} 步（共 {{total}} 步）時今天的編輯次數用完了，所以剪輯停下了。",
+        "error": "第 {{n}} 步（共 {{total}} 步）出了問題，所以剪輯停下了。",
+        "kept": "之前的步驟都會保留。你可以逐一復原，也可以一次全部復原。",
+        "undoAll": "復原整個剪輯",
+        "undoneAll": "整個剪輯已復原：專案已回到第 1 步之前的狀態。",
+        "nextExport": "下一步：匯出"
+      },
       "applied": "{{brand}}：{{summary}}",
       "undo": "復原",
       "undone": "已復原。",
@@ -113,7 +136,8 @@
           "cinematic": "電影感調色",
           "lowerThird": "加入下三分之一字幕條",
           "pauses": "縮短停頓",
-          "voice": "讓人聲更清楚"
+          "voice": "讓人聲更清楚",
+          "buildCut": "剪一支短片"
         },
         "vector": {
           "lowerThird": "滑入的下方字幕條",
@@ -141,7 +165,9 @@
         "flip": "已翻轉照片",
         "crop": "已裁切照片",
         "cropAspect": "已裁切為 {{aspect}}",
-        "cropReset": "已移除裁切"
+        "cropReset": "已移除裁切",
+        "addText": "已新增文字圖層",
+        "updateText": "已修改{{layer}}"
       },
       "colors": {
         "red": "紅色",
@@ -184,7 +210,9 @@
           "captionStyle": "已修改字幕樣式",
           "captionWords_other": "已強調 {{count}} 個字幕字詞",
           "canvas": "已將畫面比例改為 {{aspect}}",
-          "rippleRange": "已剪掉從 {{from}} 秒到 {{to}} 秒的 {{seconds}} 秒，並補上空隙"
+          "rippleRange": "已剪掉從 {{from}} 秒到 {{to}} 秒的 {{seconds}} 秒，並補上空隙",
+          "addClip": "已將 {{name}} 加入 {{track}} 的 {{at}} 秒處",
+          "addClipEnd": "已將 {{name}} 加入 {{track}} 的結尾"
         },
         "field": {
           "opacity": "不透明度",
@@ -273,7 +301,9 @@
         "px": "px",
         "s": "秒",
         "semitones": "半音",
-        "x": "倍"
+        "x": "倍",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "逐字稿格式",
@@ -318,8 +348,11 @@
         "trimStart": "修剪開頭",
         "trimEnd": "修剪結尾",
         "stemFormat": "輸出格式",
+        "vocalMode": "模式",
+        "stems": "分軌",
         "upscaleScale": "放大倍率",
         "faceMode": "臉部效果",
+        "backgroundFill": "JPG 背景",
         "textDetect": "要隱藏的內容",
         "textRedaction": "遮蔽樣式",
         "startTime": "開始",
@@ -353,7 +386,13 @@
         "textSize": "文字大小",
         "textColor": "文字顏色",
         "textGravity": "文字位置",
-        "depth": "深度"
+        "depth": "深度",
+        "speakers": "標示說話者",
+        "speakerCount": "說話者人數",
+        "wordTimings": "逐字時間（JSON）",
+        "targetMB": "目標大小",
+        "targetKB": "目標大小",
+        "preset": "預設大小"
       },
       "values": {
         "Center": "置中",
@@ -424,7 +463,15 @@
         "treble_boost": "高音增強",
         "video": "影片",
         "vintage": "復古",
-        "vocal": "人聲"
+        "vocal": "人聲",
+        "white": "白色",
+        "black": "黑色",
+        "remove": "移除人聲",
+        "isolate": "分離人聲",
+        "split": "拆成分軌",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "電子郵件"
       }
     }
   }

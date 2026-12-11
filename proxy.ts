@@ -72,6 +72,8 @@ export const LEGACY_PATH_REDIRECTS: Readonly<Record<string, string>> = {
   '/register': '/sign-up',
   '/faq': '/pricing#faq',
   '/docs': '/tutorials',
+  // MM193 decision 6.
+  '/privacy': '/privacy-policy',
 };
 
 /** The 308 for a legacy `path` (locale prefix already removed), or null. */

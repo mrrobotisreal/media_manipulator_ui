@@ -39,6 +39,10 @@ export type OptionsSchema = z.ZodObject<OptionShape>;
 export const strict = (shape: OptionShape): OptionsSchema => z.strictObject(shape) as OptionsSchema;
 
 export const IMAGE_FORMATS = ['jpg', 'png', 'webp', 'gif', 'avif', 'pdf', 'svg', 'ico'] as const;
+/** MM218: what the background remover can save (PNG and WebP keep transparency; JPG is flattened). */
+export const CUTOUT_FORMATS = ['png', 'webp', 'jpg'] as const;
+/** MM218: the colour a JPG cutout is flattened onto (the API's `ai.backgroundFill`). */
+export const CUTOUT_FILLS = ['white', 'black'] as const;
 export const VIDEO_FORMATS = ['mp4', 'webm', 'avi', 'mov', 'mkv', 'flv', 'wmv', 'prores', 'dnxhd', 'gif'] as const;
 export const AUDIO_FORMATS = ['mp3', 'wav', 'aac', 'ogg', 'flac', 'alac', 'opus', 'ac3', 'dts'] as const;
 export const EXTRACT_AUDIO_FORMATS = ['mp3', 'wav', 'm4a', 'aac', 'flac', 'ogg'] as const;

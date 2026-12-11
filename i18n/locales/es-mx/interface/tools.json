@@ -4,6 +4,7 @@
     "badge": "Nuevo",
     "tagline": "Edita, superpón y mezcla video y audio en una línea de tiempo multipista y, después, exporta, directamente en tu navegador.",
     "backToTools": "Volver a herramientas",
+    "recordingWaiting": "Tu grabación ({{name}}) está lista. Crea un proyecto o abre uno reciente y se añadirá a los medios de ese proyecto.",
     "slots": {
       "mediaBin": {
         "title": "Multimedia"
@@ -113,7 +114,11 @@
       "rebuildAll": "Regenerar",
       "rebuildAllTitle": "¿Regenerar las vistas previas antiguas?",
       "rebuildAllBody": "Darkroom vuelve a codificar la vista previa de {{count}} clip(s) a partir de los archivos originales, unos pocos a la vez. Puedes seguir editando; cada clip pasa a su nueva vista previa cuando está lista. La edición y la exportación no cambian.",
-      "rebuildAllConfirm": "Regenerar vistas previas"
+      "rebuildAllConfirm": "Regenerar vistas previas",
+      "record": "Grabar",
+      "recordScreen": "Grabar pantalla",
+      "recordCamera": "Grabar cámara",
+      "recordMicrophone": "Grabar locución (micrófono)"
     },
     "preview": {
       "empty": "Agrega un clip para previsualizar tu edición",
@@ -829,6 +834,89 @@
       "punchy-social": "Llamativo para redes",
       "moody": "Melancólico",
       "golden-hour": "Hora dorada"
+    },
+    "connector": {
+      "button": "App de IA",
+      "title": "App de IA conectada",
+      "body": "Una app de IA conectada puede leer este proyecto y hacer los cambios que le pidas. Cada cambio es un paso que puedes deshacer.",
+      "linked": "Enlazada. Tu app de IA conectada trabaja en esta pestaña.",
+      "linking": "Enlazando esta pestaña…",
+      "retrying": "Se perdió la conexión. Reintento en {{seconds}} s.",
+      "replaced": "Otra pestaña tomó este proyecto. Las apps de IA trabajan ahora en esa pestaña.",
+      "off": "El conector está desactivado.",
+      "linkThisTab": "Enlazar esta pestaña",
+      "manage": "Administrar apps conectadas",
+      "statusLinked": "enlazada",
+      "statusNotLinked": "sin enlazar",
+      "historyLabel": "{{app}}: {{step}}",
+      "stoppedShort": "Detenido. Las apps de IA no pueden trabajar en esta pestaña.",
+      "apps": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "other": "App de IA"
+      },
+      "tools": {
+        "get_project": "Leer el proyecto",
+        "get_transcript": "Leer la transcripción",
+        "propose_plan": "Mostrar un plan",
+        "split": "Dividir clips",
+        "trim": "Recortar clips",
+        "move_clip": "Mover clips",
+        "delete_clip": "Eliminar clips",
+        "cut_range": "Cortar un tramo de tiempo",
+        "grade": "Corregir el color",
+        "apply_look": "Aplicar un look",
+        "set_transition": "Poner transiciones",
+        "set_transform": "Colocar y escalar clips",
+        "set_keyframes": "Animar clips",
+        "set_canvas": "Cambiar el formato del encuadre",
+        "add_title": "Agregar un título",
+        "set_caption_style": "Dar estilo a los subtítulos",
+        "set_caption_words": "Resaltar palabras de los subtítulos",
+        "set_speed": "Cambiar la velocidad",
+        "freeze_frame": "Agregar un cuadro congelado",
+        "audio_preset": "Aplicar un ajuste de audio",
+        "set_volume": "Ajustar el volumen",
+        "set_ducking": "Bajar la música bajo la voz",
+        "add_marker": "Agregar marcadores",
+        "add_clip": "Poner contenido en la línea de tiempo",
+        "other": "Editar el proyecto"
+      },
+      "banner": {
+        "region": "Actividad de la app de IA",
+        "active": "{{app}} está editando este proyecto",
+        "activeUnnamed": "Una app de IA está editando este proyecto",
+        "reconnecting": "Se perdió el enlace con esta pestaña. Reconectando…",
+        "showActivity": "Lo que hizo ({{n}})",
+        "activityLabel": "Lo que hizo la app de IA en esta sesión",
+        "undo": "Deshacer su último cambio",
+        "undoNone": "Funciona mientras el cambio de la app de IA sea el último paso",
+        "stop": "Detener",
+        "stopHint": "Terminar ya el acceso de las apps de IA a esta pestaña",
+        "stopping": "Deteniendo…",
+        "stopped": "Presionaste Detener. Las apps de IA no pueden trabajar en esta pestaña hasta que se lo permitas.",
+        "resume": "Dejar que las apps de IA vuelvan a trabajar aquí",
+        "planDefault": "Plan propuesto",
+        "planDismiss": "Ocultar el plan",
+        "refused": "Rechazado",
+        "failed": "No entregado"
+      },
+      "connect": {
+        "button": "Conectar una app de IA",
+        "beta": "Beta",
+        "title": "Conectar una app de IA",
+        "body": "Deja que Claude o ChatGPT trabajen en el proyecto abierto en Darkroom. La app lee el proyecto, hace los cambios que le pidas y cada cambio es un paso que puedes deshacer. Tus archivos originales no se envían.",
+        "addressLabel": "Dirección del conector",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "stepCopy": "Copia la dirección del conector.",
+        "stepAdd": "Agrégala en tu app de IA:",
+        "stepClaude": "Claude: Customize → Connectors → Add → Add custom connector y pega la dirección.",
+        "stepChatgpt": "ChatGPT: Plugins → + → Add custom MCP server y pega la dirección.",
+        "stepSignIn": "Inicia sesión con tu cuenta de Media Manipulator cuando la app lo pida y elige lo que puede hacer.",
+        "stepOpen": "Mantén el proyecto abierto en Darkroom y pide un cambio a la app.",
+        "limits": "Las llamadas cuentan para un límite diario que aparece en la página de precios. Una app conectada no puede eliminar un proyecto, iniciar una exportación ni cambiar tu cuenta o la facturación."
+      }
     }
   },
   "toolPage": {

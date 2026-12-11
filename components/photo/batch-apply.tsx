@@ -18,7 +18,8 @@ import {
   type BatchRow,
 } from '@/lib/photo/batch';
 import { onBatchStarted } from '@/lib/photo/seams';
-import type { PhotoDoc } from '@/lib/photo/photoTypes';
+import { photoAccept } from '@/lib/photo/psd';
+import { isContentLayer, type PhotoDoc } from '@/lib/photo/photoTypes';
 
 /** How a batch run ended (MM101): rows that produced a file, failed rows, wall-clock ms, and the refusal code when the batch itself was refused. */
 export interface BatchFinish {
@@ -35,6 +36,8 @@ export interface BatchApplyProps {
   photoBatch: number;
   signedIn: boolean;
   renderReady: boolean;
+  /** MM220: `capabilities.psd`; each Photoshop file becomes a flattened photo. */
+  psd?: boolean;
   /** MM101 seam: the user hit the limit / sign-in wall. */
   onGated?: (reason: 'sign_in' | 'limit') => void;
   /** MM101: a run is about to start (the dialog records the format and size the seam reports). */
@@ -50,7 +53,7 @@ export interface BatchApplyProps {
 const percent = (r: BatchRow) => Math.round((r.progress ?? 0) * 100);
 
 /** "Apply to more photos" (design §5.5 / §6.2, MM99 decision 6). */
-export function BatchApply({ doc, options, photoBatch, signedIn, renderReady, onGated, onStart, onFinished, upgrade, deps }: BatchApplyProps) {
+export function BatchApply({ doc, options, photoBatch, signedIn, renderReady, psd = false, onGated, onStart, onFinished, upgrade, deps }: BatchApplyProps) {
   const { t } = useLocalization('interface');
   const d = React.useMemo(() => deps ?? defaultBatchDeps(), [deps]);
   const input = React.useRef<HTMLInputElement>(null);
@@ -125,6 +128,7 @@ export function BatchApply({ doc, options, photoBatch, signedIn, renderReady, on
     <section className="space-y-2 rounded-md border border-edge p-3" aria-label={t('photo.batch.title')} data-testid="batch-apply">
       <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('photo.batch.title')}</h3>
       <p className="text-xs text-muted-foreground">{t('photo.batch.body')}</p>
+      {doc.layers.some(isContentLayer) ? <p className="text-xs text-muted-foreground" data-testid="batch-text-note">{t('photo.compose.batchNote')}</p> : null}
       {blocked === 'sign_in' && !wall ? <p className="text-xs" data-testid="batch-signin">{t('photo.batch.signIn')} {upgrade}</p> : null}
       {wall === 'sign_in' ? <p role="status" className="text-xs" data-testid="batch-signin">{t('photo.batch.signIn')} {upgrade}</p> : null}
       {wall === 'limit' ? (
@@ -137,7 +141,7 @@ export function BatchApply({ doc, options, photoBatch, signedIn, renderReady, on
         ref={input}
         type="file"
         multiple
-        accept="image/*,.heic,.heif,.tif,.tiff"
+        accept={photoAccept(psd)}
         className="sr-only"
         data-testid="batch-input"
         aria-label={t('photo.batch.choose')}
