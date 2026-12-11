@@ -844,7 +844,7 @@
           },
           "plan": {
             "title": "Planejar minha edição",
-            "body": "Para uma mudança maior, Planejar minha edição faz o {{brand}} escrever a edição inteira em etapas primeiro. Você pode fazer uma única etapa ou todas. No Darkroom, o plano tem um botão Montar no lugar disso: ele executa as etapas uma depois da outra, lê o seu projeto de novo entre elas e para na primeira etapa que não pode ser feita. Cada etapa é a sua própria etapa de desfazer, e Desfazer a montagem inteira deixa o projeto como era antes da primeira. Um plano usa várias das suas edições diárias e cada etapa de uma montagem usa mais; o painel mostra as duas coisas antes de você apertar qualquer botão. O {{brand}} só monta com os arquivos da sua biblioteca de mídia, então nunca inventa imagens nem música."
+            "body": "Para uma mudança maior, Planejar minha edição faz o {{brand}} escrever a edição inteira em etapas primeiro. Você pode fazer uma única etapa ou todas. No Darkroom, o plano tem um botão Montar no lugar disso: ele executa as etapas uma depois da outra, lê o seu projeto de novo entre elas e para na primeira etapa que não pode ser feita. Cada etapa é a sua própria etapa de desfazer, e Desfazer a montagem inteira deixa o projeto como era antes da primeira. Um plano usa várias das suas edições diárias, e o painel diz quantas antes de você apertar o botão; executar as etapas dele com Montar não custa nada a mais. O {{brand}} só monta com os arquivos da sua biblioteca de mídia, então nunca inventa imagens nem música."
           },
           "undo": {
             "title": "Desfazer",
