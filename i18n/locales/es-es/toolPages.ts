@@ -16611,7 +16611,7 @@ const esToolPages = {
         },
         {
           question: "¿Cuánto me cuesta una edición del copiloto?",
-          answer: "Cada mensaje que hace una edición consume una de tus ediciones diarias del copiloto; planificar una edición completa paso a paso consume unas pocas, y cada paso de un montaje en Darkroom consume más. El panel muestra lo que usará un plan o un montaje antes de que lo pulses. La guía, las preguntas y deshacer son gratis. La cifra diaria de cada plan aparece en la tabla de esta página y en la página de precios.",
+          answer: "Cada mensaje que hace una edición consume una de tus ediciones diarias del copiloto; planificar una edición completa paso a paso consume unas pocas, y ejecutar los pasos de un plan con «Montarlo» en Darkroom no cuesta nada más. El panel muestra lo que usará un plan antes de que lo pulses. La guía, las preguntas y deshacer son gratis. La cifra diaria de cada plan aparece en la tabla de esta página y en la página de precios.",
         },
         {
           question: "¿Qué herramientas puede configurar Medi por mí?",

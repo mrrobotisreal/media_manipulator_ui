@@ -87,6 +87,7 @@
         "editCount_other": "{{count}} 次编辑",
         "cost": "{{steps}}，将从今天的额度中消耗 {{edits}}（规划的次数已经扣过）。",
         "costUnlimited": "{{steps}}。你的编辑次数不限。",
+        "costFree_other": "“开始剪辑”会执行这 {{count}} 个步骤，不再额外消耗次数（规划的次数已经扣过）。",
         "capped_other": "你今天还剩 {{count}} 次编辑，所以剪辑会进行到第 {{n}} 步。",
         "cappedMax": "一次剪辑最多 {{max}} 个步骤，所以这次会进行到第 {{n}} 步。",
         "noneLeft": "今天的编辑次数已用完，所以无法开始剪辑。次数将在UTC午夜恢复。",

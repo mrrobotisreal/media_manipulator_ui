@@ -16635,7 +16635,7 @@ const deToolPages = {
         },
         {
           question: "Was kostet mich eine Copilot-Bearbeitung?",
-          answer: "Jede Nachricht, die eine Bearbeitung vornimmt, verbraucht eine Ihrer täglichen Copilot-Bearbeitungen; eine ganze Bearbeitung Schritt für Schritt zu planen, verbraucht ein paar, und jeder Schritt eines Baus in Darkroom weitere. Das Panel zeigt, was ein Plan oder ein Bau verbraucht, bevor Sie klicken. Der Guide, Fragen und Rückgängigmachen sind kostenlos. Die Tageszahl für jeden Tarif steht in der Tabelle auf dieser Seite und auf der Preisseite.",
+          answer: "Jede Nachricht, die eine Bearbeitung vornimmt, verbraucht eine Ihrer täglichen Copilot-Bearbeitungen; eine ganze Bearbeitung Schritt für Schritt zu planen, verbraucht ein paar, und die Schritte eines Plans in Darkroom mit „Bauen“ auszuführen, kostet nichts zusätzlich. Das Panel zeigt, was ein Plan verbraucht, bevor Sie klicken. Der Guide, Fragen und Rückgängigmachen sind kostenlos. Die Tageszahl für jeden Tarif steht in der Tabelle auf dieser Seite und auf der Preisseite.",
         },
         {
           question: "Welche Tools kann Medi für mich einrichten?",

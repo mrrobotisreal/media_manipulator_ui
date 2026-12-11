@@ -16652,7 +16652,7 @@ const viToolPages = {
         },
         {
           question: "Một chỉnh sửa bằng copilot tốn của tôi bao nhiêu?",
-          answer: "Mỗi tin nhắn tạo ra một chỉnh sửa dùng một lượt chỉnh sửa bằng copilot hằng ngày của bạn; lập kế hoạch cho cả một chỉnh sửa theo từng bước sẽ dùng vài lượt, và mỗi bước dựng trong Darkroom dùng thêm. Bảng cho biết một kế hoạch hoặc một lần dựng sẽ dùng bao nhiêu trước khi bạn nhấn nút. Trợ lý hướng dẫn, việc đặt câu hỏi và hoàn tác đều miễn phí. Số lượt hằng ngày của từng gói có trong bảng trên trang này và trên trang bảng giá.",
+          answer: "Mỗi tin nhắn tạo ra một chỉnh sửa dùng một lượt chỉnh sửa bằng copilot hằng ngày của bạn; lập kế hoạch cho cả một chỉnh sửa theo từng bước sẽ dùng vài lượt, còn chạy các bước của kế hoạch bằng Dựng trong Darkroom không tốn thêm lượt nào. Bảng cho biết một kế hoạch sẽ dùng bao nhiêu trước khi bạn nhấn nút. Trợ lý hướng dẫn, việc đặt câu hỏi và hoàn tác đều miễn phí. Số lượt hằng ngày của từng gói có trong bảng trên trang này và trên trang bảng giá.",
         },
         {
           question: "Medi có thể thiết lập sẵn những công cụ nào cho tôi?",

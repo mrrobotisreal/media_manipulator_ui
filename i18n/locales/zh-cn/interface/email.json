@@ -41,6 +41,17 @@
       "subject": "你的账号已删除",
       "body": "根据你的要求，你的Media Manipulator账号及其中保存的文件已被删除。所有有效订阅均已取消。",
       "contact": "如果这不是你本人的请求，请回复此邮件告知我们。"
+    },
+    "appWaitlistConfirm": {
+      "subject": "确认你用于 Media Manipulator 应用通知的电子邮件地址",
+      "intro": "你请我们在 Media Manipulator 应用推出 {{platforms}} 版本时通知你。请确认这是你的电子邮件地址：",
+      "platformAndroid": "Android",
+      "platformIos": "iPhone",
+      "platformBoth": "Android 和 iPhone",
+      "cta": "确认我的邮箱",
+      "promise": "应用在你选择的每种手机上可用时，我们会给你发一封邮件，然后删除你的地址。没有新闻通讯，也不会发其他邮件。",
+      "ignore": "不是你本人申请的？忽略这封邮件即可：无人确认的地址会在 7 天内删除。",
+      "unsubscribe": "将我的地址从名单中移除"
     }
   }
 }
