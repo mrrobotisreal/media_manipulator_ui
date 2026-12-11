@@ -1,7 +1,7 @@
 {
   "about": {
     "title": "关于Media Manipulator——免费在线媒体转换、编辑与AI工具包",
-    "intro": "Media Manipulator是一款免费的在线媒体转换器、编辑器、转录工具和元数据检查器，适用于图片、视频和音频文件。它由<strong>CreaTV Ltd.</strong>构建并运营，完全运行在我们自有的基础设施上——包括一台用于AI功能的专用GPU服务器——因此你的文件绝不会离开我们控制的系统。",
+    "intro": "Media Manipulator是一款免费的在线媒体转换器、编辑器、转录工具和元数据检查器，适用于图片、视频和音频文件。它由<strong>CreaTV Ltd.</strong>构建并运营，其工具运行在我们自己运营的服务器上，包括一台用于AI工具的专用GPU服务器，因此你的文件绝不会离开我们控制的系统。",
     "mission": {
       "title": "我们的使命",
       "p1": "我们创建Media Manipulator，是因为大多数“免费媒体转换器”网站速度慢、强行推销、把基础功能锁在注册门槛后面、把你的文件发送给第三方AI服务商，或者悄悄地无限期保留上传内容。我们想要一个值得信赖的免费在线文件转换器：在浏览器中打开，拖入文件，选择设置，得到可用的结果。无需账号，无需安装软件，不永久存储你的媒体。",
@@ -65,7 +65,7 @@
       },
       "localAi": {
         "title": "在我们自有GPU上运行的本地AI",
-        "body": "AI功能——人脸模糊、背景移除、AI超分辨率、基于OCR的个人信息涂抹、人声清理、人声分离、转录和AI摘要——运行在<strong>CreaTV Ltd.</strong>自有并运营的专用NVIDIA GPU服务器上。我们不会将你的文件发送给OpenAI、Anthropic、Google、AWS Bedrock或任何其他第三方AI服务商。"
+        "body": "AI工具——人脸模糊、背景移除、AI超分辨率、基于OCR的个人信息涂抹、人声清理、人声分离、转录和AI摘要——运行在<strong>CreaTV Ltd.</strong>自有并运营的专用NVIDIA GPU服务器上。你的文件绝不会被发送给OpenAI、Anthropic、Google、AWS Bedrock或任何其他第三方AI服务商。<fn></fn>"
       },
       "realTools": {
         "title": "真正的工具，而非玩具转换器",
@@ -128,7 +128,7 @@
       "role": "创始人兼唯一的工程师",
       "photoAlt": "Media Manipulator创始人兼唯一的工程师Mitchell Wintrow的肖像",
       "p1": "Media Manipulator由其创始人兼唯一的工程师<strong>Mitchell Wintrow</strong>构建。Mitchell是一名资深软件工程师，构建移动端、网页和后端系统；他的日常工作是在People Inc.负责移动广告收入。从你浏览器中的编辑器，到API以及AI工具背后的GPU服务器，Media Manipulator的每个部分都由他亲自设计、编写和运营。",
-      "p2": "Media Manipulator由位于美国科罗拉多州的<strong>CreaTV Ltd.</strong>运营，该公司同时也制作CreaTV Studio。正因为是一人运营，网站才是现在这个样子：没有需要照看的第三方AI集成，不会把文件保存得比你选择的更久，你的媒体处理只需一个地方，而不是十个单一用途的转换网站。",
+      "p2": "Media Manipulator由位于美国科罗拉多州的<strong>CreaTV Ltd.</strong>运营，该公司同时也制作CreaTV Studio。正因为是一人运营，网站才是现在这个样子：AI工具运行在我们自己托管的模型上，不会把文件保存得比你选择的更久，你的媒体处理只需一个地方，而不是十个单一用途的转换网站。",
       "contact": "支持、错误和账单：<supportLink>support@media-manipulator.com</supportLink>。隐私和数据请求：<privacyLink>privacy@media-manipulator.com</privacyLink>。或通过<linkContact>联系页面</linkContact>给我们留言。"
     },
     "supportedFormats": {
@@ -337,7 +337,7 @@
           "examples": "视频编辑器",
           "uploaded": "你添加到项目中的媒体。",
           "where": "编辑和预览在你的浏览器中进行；预览副本、导出和 AI 步骤在我们的服务器上完成。",
-          "others": "没有任何 AI 公司，除非你询问 Medi（见最后一行）。媒体和项目存储在 Amazon S3 中。",
+          "others": "没有任何 AI 公司，除非你询问 Medi（见最后一行）或自己连接 AI 应用。媒体和项目存储在 Amazon S3 中。",
           "deleted": "访客：24 小时后。已登录：项目及其媒体遵循你选择的期限。"
         },
         {
@@ -359,7 +359,7 @@
         {
           "tool": "Medi",
           "examples": "助手",
-          "uploaded": "你输入的内容和你所在的页面；在编辑器中，还包括项目的简短摘要，以及编辑需要时的一张小预览图。",
+          "uploaded": "你输入的内容、你所在的页面，以及你拖入的文件的技术信息；在编辑器中，还包括项目的简短摘要（在 Darkroom 中包括你的字幕文本），以及编辑需要时的一张小预览图。",
           "where": "Anthropic 的 Claude 模型，通过 OpenRouter 访问。只发往 Anthropic，不会切换到其他服务商。",
           "others": "OpenRouter 和 Anthropic。Medi 不会把你的原始文件发给它们。",
           "deleted": "已登录：对话遵循你选择的期限。未登录：不保存。我们从不保存预览图。Anthropic 保留哪些内容，请见隐私政策。"
@@ -376,7 +376,7 @@
       },
       "medi": {
         "title": "Medi 发送什么",
-        "body": "Medi 是唯一使用外部 AI 服务的功能。你的消息、你所在的页面，以及在编辑器中项目的简短摘要和编辑需要时的一张小预览图，会通过 OpenRouter 发送到 Anthropic 的 Claude 模型。我们把每个请求都设置为只发往 Anthropic，不会切换到其他服务商，并排除会收集用户数据的服务商。Medi 不会发送你的原始文件。"
+        "body": "Medi 是唯一使用外部 AI 服务的功能。你的消息、你所在的页面、你拖入的文件的技术信息，以及在编辑器中项目的简短摘要（在 Darkroom 中包括你的字幕文本及其时间）和编辑需要时的一张小预览图，会通过 OpenRouter 发送到 Anthropic 的 Claude 模型。我们把每个请求都设置为只发往 Anthropic，不会切换到其他服务商，并排除会收集用户数据的服务商。Medi 不会发送你的原始文件、你账号的姓名或电子邮件地址，也不会发送你的 IP 地址。"
       },
       "policy": "完整说明请见<link>隐私政策</link>。"
     },
@@ -2769,11 +2769,13 @@
       "eyebrow": "我们不做什么",
       "title": "我们有意省去的事情",
       "items": [
-        "<strong>不使用第三方AI。</strong>你的文件绝不会发送给外部AI提供商。转写、背景去除、放大以及其他所有AI工具都运行在我们自己的GPU服务器上。",
+        "<strong>你的文件不交给第三方AI。</strong>转写、背景去除、放大以及其他所有AI工具都运行在我们自己的GPU服务器上，你的文件绝不会发送给外部AI提供商。<fn></fn>",
         "<strong>你的文件上没有水印。</strong>转换后的图片、视频、音频和文档不带徽标或标记。唯一的例外是语音工具生成的合成语音，它带有一个听不见的标记，用于标明其为AI生成。",
         "<strong>大多数工具无需账号。</strong>转换、压缩、裁剪和元数据删除无需注册即可使用。免费账号可获得更大的每日额度、已保存的项目，以及对文件保留时长的控制。",
         "<strong>文件保留时间不会超过你的选择。</strong>访客的文件保留24小时；注册免费账号后，你可以选择24小时至2年，并且可以随时从你的账号中删除任何文件。"
-      ]
+      ],
+      "aiNoteRef": "关于Medi和已连接AI应用的说明",
+      "aiNote": "助手Medi是例外：你问它的内容会通过OpenRouter发送给Anthropic的Claude，只用于回答你或完成你的编辑，并且只附带所需的内容，例如项目的简短摘要或一张小预览图。它绝不会带上你的原始文件、你账号的姓名或邮箱，也不会带上你的IP地址，并且不会被用于训练模型。你自己连接的AI应用会看到你打开的Darkroom项目，并受该应用自身条款约束。<link>你的文件会经历什么</link>"
     },
     "whoMakes": {
       "eyebrow": "谁在做这个",
@@ -2798,7 +2800,7 @@
     "open": "打开",
     "privacyAriaLabel": "隐私与文件处理",
     "privacyTitle": "你的文件保持私密",
-    "privacyBody": "访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。AI功能在我们运营的GPU服务器上运行——你的文件不会与第三方AI服务商共享，也无需账号。",
+    "privacyBody": "访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。AI工具在我们运营的GPU服务器上运行，因此你的文件不会与第三方AI服务商共享，也无需账号。",
     "learnMoreAriaLabel": "了解更多",
     "newHereTitle": "第一次来？",
     "newHereBody": "分步教程会带你了解图片、视频和音频工具以及Darkroom编辑器。",
@@ -2884,7 +2886,7 @@
     "limitationsTitle": "限制",
     "limitationsBody": "Darkroom在持续演进。核心编辑功能——多轨时间线、裁剪/分割、图层叠放、音频混合，以及导出为 MP4、MOV、WebM、MKV、MP3、WAV 或 Opus——现已可用。高级效果会随时间不断添加。",
     "privacyTitle": "隐私",
-    "privacyBody": "访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。无需账号，文件绝不会与第三方服务商共享。"
+    "privacyBody": "访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。无需账号。你的原始文件绝不会交给任何AI公司；如果你询问Medi或连接AI应用，它会收到你项目的摘要，以及编辑需要时的一张小预览图。"
   },
   "voices": {
     "eyebrow": "声音",
