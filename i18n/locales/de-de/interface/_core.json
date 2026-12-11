@@ -147,11 +147,11 @@
     "hero": {
       "title": "Kostenloser Online-Mediakonverter, -Editor, -Transkriptionsdienst und Metadaten-Tool",
       "subtitle": "Konvertieren, komprimieren, bearbeiten, transkribieren, zusammenfassen, Metadaten prüfen und Bild-, Video- und Audiodateien direkt im Browser bereinigen.",
-      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateTemplate": "Konvertieren, komprimieren, bearbeiten, transkribieren, zusammenfassen, Metadaten prüfen und {{media}} direkt im Browser bereinigen.",
       "rotateWords": [
-        "image",
-        "video",
-        "audio"
+        "Bilder",
+        "Videos",
+        "Audiodateien"
       ],
       "popularLabel": "Beliebte Tools",
       "allTools": "Alle Tools",

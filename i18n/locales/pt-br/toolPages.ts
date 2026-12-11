@@ -283,8 +283,8 @@ const ptBrToolPages = {
           answer: 'Vídeo e áudio acima de 100 MB só são enviados quando você pede, para que você nunca envie um arquivo grande por acidente.',
         },
         {
-          question: 'Isso conta nas minhas conversões diárias?',
-          answer: 'Não. A inspeção é gratuita e não gasta uma operação.',
+          question: 'Isso conta nos meus trabalhos comuns?',
+          answer: 'Não. A inspeção é gratuita e não gasta um trabalho comum.',
         },
         {
           question: 'Os dados são enviados a terceiros?',
@@ -4974,7 +4974,7 @@ const ptBrToolPages = {
         },
         {
           question: 'É gratuito, e quantas fotos posso limpar?',
-          answer: 'Sim. Cada remoção é um envio pelo conversor padrão, então conta na cota diária de operações: por padrão, 5 por dia sem conta e até 200 MB por arquivo, 30 por dia com uma conta gratuita e arquivos de até 1 GB, 300 com o Premium e 700 com o Pro. Um trabalho que falha devolve sua unidade. Os números atuais estão na página de preços.',
+          answer: 'Sim. Cada remoção é um envio pelo conversor padrão, então conta como um trabalho comum. Sem conta você pode limpar fotos até uma cota diária; uma conta gratuita aumenta essa cota e o maior arquivo que você pode enviar, e o Premium e o Pro aumentam os dois de novo. Um trabalho que falha devolve sua unidade. A página de preços mostra os números de cada plano, lidos ao vivo dos nossos servidores.',
         },
       ],
       related: [
@@ -5247,7 +5247,7 @@ const ptBrToolPages = {
       faq: [
         {
           question: 'Redimensionar custa alguma coisa?',
-          answer: 'Sem conta e sem pagamento para a ferramenta padrão. Cada redimensionamento é uma operação diária: 5 por dia para visitantes e 30 para uma conta gratuita por padrão, com limite por arquivo de 200 MB e 1 GB, respectivamente. Premium e Pro elevam as contagens para 300 e 700. Veja /pricing para os números em vigor hoje.',
+          answer: 'Sem conta e sem pagamento para a ferramenta padrão. Cada redimensionamento é um trabalho comum. Um visitante tem uma cota diária e um limite de tamanho por arquivo; uma conta gratuita aumenta os dois, e o Premium e o Pro aumentam de novo. Veja /pricing para os números em vigor hoje.',
         },
         {
           question: 'Como mantenho a proporção?',
@@ -5544,7 +5544,7 @@ const ptBrToolPages = {
       faq: [
         {
           question: 'A conversão de imagem em PDF é gratuita?',
-          answer: 'Sim, na ferramenta padrão. Cada conversão gasta uma operação diária: 5 por dia como visitante, com limite de 200 MB por arquivo; 30 por dia e 1 GB com uma conta gratuita; e 300 ou 700 no Premium ou no Pro, tudo por padrão e listado em /pricing.',
+          answer: 'Sim, na ferramenta padrão. Cada conversão gasta um trabalho comum de uma cota diária que cresce com o seu plano, de visitante para conta gratuita, Premium e Pro, e o limite de tamanho de arquivo cresce junto. /pricing lista os números.',
         },
         {
           question: 'A foto é recomprimida dentro do PDF?',
@@ -5693,7 +5693,7 @@ const ptBrToolPages = {
       faq: [
         {
           question: 'A conversão de PDF em JPG é gratuita?',
-          answer: 'Sim, na ferramenta padrão. Um PDF, não importa quantas páginas, é uma operação diária: 5 por dia como visitante, com limite de 200 MB por arquivo; 30 por dia e 1 GB com uma conta gratuita; 300 no Premium e 700 no Pro, tudo por padrão e exibido em /pricing.',
+          answer: 'Sim, na ferramenta padrão. Um PDF, não importa quantas páginas, é um trabalho comum. Quantos você pode rodar por dia e o tamanho máximo de cada PDF aumentam de visitante para conta gratuita, Premium e Pro; /pricing mostra os números atuais.',
         },
         {
           question: 'Quantas imagens vou receber?',
@@ -5805,7 +5805,7 @@ const ptBrToolPages = {
         'Remover a faixa de áudio adiciona -an. Caso contrário, o áudio é recodificado pelo codificador AAC nativo do FFmpeg na taxa de bits padrão (nenhum -b:a é passado; para estéreo, normalmente cerca de 128 kbps), que é uma fração pequena do arquivo em qualquer nível.',
         'A compressão é guiada por CRF, então o tamanho da saída segue o conteúdo: slides estáticos comprimem muito mais do que confete ou água. O servidor valida o CRF entre 0 e 51 e o nível de compactação como um dos três nomes antes de qualquer codificação começar.',
         'Um tamanho-alvo é uma codificação em duas passagens. A passagem 1 analisa o vídeo sem o áudio e grava um arquivo de estatísticas; a passagem 2 codifica com a taxa de bits média calculada (-b:v com -pass 2 para libx264 e libvpx-vp9, x265-params pass=2 para libx265). O orçamento é o alvo menos 4% para a variação do controle de taxa e a sobrecarga do contêiner, menos o áudio, que desce de 128 para 32 kbps conforme o alvo diminui. Um tamanho-alvo não pode ser combinado com um CRF ou uma taxa de bits.',
-        'O planejador calcula quantos bits cada pixel de cada quadro receberia e reduz o lado menor para 1080, 720 ou 480 quando são poucos demais (0,05 bit por pixel para H.264, 0,035 para H.265 e VP9); ele nunca amplia. Se o arquivo codificado ainda passar do alvo, a codificação roda mais uma vez com a taxa de bits reduzida na proporção do excesso; se ainda passar, o arquivo é apagado e o trabalho falha, e o trabalho com falha devolve sua operação diária.',
+        'O planejador calcula quantos bits cada pixel de cada quadro receberia e reduz o lado menor para 1080, 720 ou 480 quando são poucos demais (0,05 bit por pixel para H.264, 0,035 para H.265 e VP9); ele nunca amplia. Se o arquivo codificado ainda passar do alvo, a codificação roda mais uma vez com a taxa de bits reduzida na proporção do excesso; se ainda passar, o arquivo é apagado e o trabalho falha, e um trabalho com falha não conta nos seus trabalhos comuns.',
         'Antes de qualquer codificação, o servidor analisa o envio. Quando o alvo está abaixo do que a duração do vídeo permite (pelo menos 100 kbps de imagem mais o menor áudio e a sobrecarga do contêiner), o pedido é recusado na hora com o menor tamanho que funcionaria, para você aumentar o alvo ou cortar o vídeo.',
         'O envio também entra na fila da análise de conteúdo automatizada que toda conversão padrão recebe: quadros são amostrados e descritos por um modelo de visão local, e o áudio é transcrito no nosso próprio hardware. O resultado da análise é armazenado com o trabalho, não compartilhado.',
       ],
@@ -5899,7 +5899,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Comprimir um vídeo é gratuito, e quais são os limites?',
-          answer: 'Por padrão, um visitante tem 5 operações por dia com arquivos de até 200 MB e 5 minutos de vídeo, com saída de até 1080p; uma conta gratuita aumenta isso para 30 por dia, 1 GB e 20 minutos. Uma compressão que falha é reembolsada. Os números atuais estão na página de preços.',
+          answer: 'Sim. Cada compressão é um trabalho comum. Sem conta você tem uma cota diária com limites de tamanho de arquivo, duração do vídeo e resolução de saída; uma conta gratuita aumenta os quatro, e o Premium e o Pro aumentam de novo. Uma compressão que falha é reembolsada. A página de preços mostra os números atuais de cada plano.',
         },
       ],
       related: [
@@ -6197,7 +6197,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Extrair áudio é grátis, e qual é a duração máxima do vídeo que posso enviar?',
-          answer: 'Sim. Por padrão, um visitante pode rodar 5 operações por dia em arquivos de até 200 MB e 5 minutos; uma conta gratuita permite 30 por dia, 1 GB e 20 minutos; o Premium aceita 5 GB e 2 horas. Os limites atuais estão listados na página de preços.',
+          answer: 'Sim. Cada extração é um trabalho comum. Seu plano define quantas você pode rodar por dia e o tamanho e a duração máximos de cada vídeo; uma conta gratuita aumenta os três em relação a um visitante, e o Premium e o Pro aumentam de novo. Os limites atuais estão na página de preços.',
         },
       ],
       supportedFormats: {

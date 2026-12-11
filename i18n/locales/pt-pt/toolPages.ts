@@ -279,8 +279,8 @@ const ptPtToolPages = {
           answer: 'O vídeo e o áudio com mais de 100 MB só são carregados quando o pedir, para que nunca envie um ficheiro grande por acidente.',
         },
         {
-          question: 'Isto conta para as minhas conversões diárias?',
-          answer: 'Não. A inspeção é gratuita e não gasta uma operação.',
+          question: 'Isto conta para as minhas tarefas normais?',
+          answer: 'Não. A inspeção é gratuita e não gasta uma tarefa normal.',
         },
         {
           question: 'Os dados são enviados para terceiros?',
@@ -4970,7 +4970,7 @@ const ptPtToolPages = {
         },
         {
           question: 'É gratuito, e quantas fotografias posso limpar?',
-          answer: 'Sim. Cada remoção é um carregamento através do conversor normal, pelo que conta para a quota diária de operações: por predefinição, 5 por dia sem conta e até 200 MB por ficheiro, 30 por dia com uma conta gratuita e ficheiros até 1 GB, 300 com o Premium e 700 com o Pro. Uma tarefa que falhe devolve a sua unidade. Os números atuais estão na página de preços.',
+          answer: 'Sim. Cada remoção é um carregamento através do conversor normal, pelo que conta como uma tarefa normal. Sem conta, pode limpar fotografias até uma quota diária; uma conta gratuita aumenta essa quota e o maior ficheiro que pode enviar, e o Premium e o Pro aumentam ambos novamente. Uma tarefa que falhe devolve a sua unidade. A página de preços indica os números de cada plano, lidos em direto dos nossos servidores.',
         },
       ],
       related: [
@@ -5243,7 +5243,7 @@ const ptPtToolPages = {
       faq: [
         {
           question: 'Redimensionar custa alguma coisa?',
-          answer: 'Nem conta nem pagamento para a ferramenta padrão. Cada redimensionamento é uma operação diária: 5 por dia para visitantes e 30 para uma conta gratuita por predefinição, com um limite por ficheiro de 200 MB e 1 GB, respetivamente. O Premium e o Pro elevam as contagens para 300 e 700. Consulte /pricing para os números em vigor hoje.',
+          answer: 'Nem conta nem pagamento para a ferramenta padrão. Cada redimensionamento é uma tarefa normal. Um visitante tem uma quota diária e um limite de tamanho por ficheiro; uma conta gratuita aumenta ambos, e o Premium e o Pro aumentam-nos novamente. Consulte /pricing para ver os números em vigor hoje.',
         },
         {
           question: 'Como mantenho a proporção?',
@@ -5540,7 +5540,7 @@ const ptPtToolPages = {
       faq: [
         {
           question: 'A conversão de imagem em PDF é gratuita?',
-          answer: 'Sim, na ferramenta padrão. Cada conversão gasta uma operação diária: 5 por dia como visitante, com um limite de 200 MB por ficheiro, 30 por dia e 1 GB com uma conta gratuita, e 300 ou 700 nos planos Premium ou Pro, tudo por predefinição e indicado em /pricing.',
+          answer: 'Sim, na ferramenta padrão. Cada conversão gasta uma tarefa normal de uma quota diária que cresce com o seu plano, de visitante a conta gratuita, Premium e Pro, e o limite de tamanho de ficheiro cresce com ela. /pricing indica os números.',
         },
         {
           question: 'A fotografia é recomprimida dentro do PDF?',
@@ -5689,7 +5689,7 @@ const ptPtToolPages = {
       faq: [
         {
           question: 'A conversão de PDF em JPG é gratuita?',
-          answer: 'Sim, na ferramenta padrão. Um PDF, independentemente do número de páginas, é uma operação diária: 5 por dia como visitante, com um limite de 200 MB por ficheiro, 30 por dia e 1 GB com uma conta gratuita, 300 no Premium e 700 no Pro, tudo por predefinição e indicado em /pricing.',
+          answer: 'Sim, na ferramenta padrão. Um PDF, independentemente do número de páginas, é uma tarefa normal. Quantas pode executar por dia e o tamanho máximo de cada PDF aumentam de visitante a conta gratuita, Premium e Pro; /pricing mostra os números atuais.',
         },
         {
           question: 'Quantas imagens vou receber?',
@@ -5801,7 +5801,7 @@ const ptPtToolPages = {
         '«Remover a faixa de áudio» acrescenta -an. Caso contrário, o áudio é recodificado pelo codificador AAC nativo do FFmpeg com a taxa de bits predefinida (não é passado nenhum -b:a; em estéreo, isso dá normalmente cerca de 128 kbps), que é uma pequena fração do ficheiro em qualquer nível.',
         'A compressão é orientada por CRF, pelo que o tamanho de saída acompanha o conteúdo: diapositivos estáticos comprimem muito mais do que confetes ou água. O servidor valida o CRF entre 0 e 51 e o nível de compressão como um dos três nomes antes de qualquer codificação começar.',
         'Um tamanho-alvo é uma codificação em duas passagens. A passagem 1 analisa o vídeo sem o áudio e grava um ficheiro de estatísticas; a passagem 2 codifica com a taxa de bits média calculada (-b:v com -pass 2 para libx264 e libvpx-vp9, x265-params pass=2 para libx265). O orçamento é o alvo menos 4% para a variação do controlo de taxa e a sobrecarga do contentor, menos o áudio, que desce de 128 para 32 kbps conforme o alvo diminui. Um tamanho-alvo não pode ser combinado com um CRF ou uma taxa de bits.',
-        'O planeador calcula quantos bits cada pixel de cada fotograma receberia e reduz o lado menor para 1080, 720 ou 480 quando são poucos demais (0,05 bit por pixel para H.264, 0,035 para H.265 e VP9); nunca amplia. Se o ficheiro codificado ainda passar do alvo, a codificação corre mais uma vez com a taxa de bits reduzida na proporção do excesso; se ainda passar, o ficheiro é apagado e a tarefa falha, e a tarefa com falha devolve a sua operação diária.',
+        'O planeador calcula quantos bits cada pixel de cada fotograma receberia e reduz o lado menor para 1080, 720 ou 480 quando são poucos demais (0,05 bit por pixel para H.264, 0,035 para H.265 e VP9); nunca amplia. Se o ficheiro codificado ainda passar do alvo, a codificação corre mais uma vez com a taxa de bits reduzida na proporção do excesso; se ainda passar, o ficheiro é apagado e a tarefa falha, e uma tarefa com falha não conta para as suas tarefas normais.',
         'Antes de qualquer codificação, o servidor analisa o carregamento. Quando o alvo está abaixo do que a duração do vídeo permite (pelo menos 100 kbps de imagem mais o menor áudio e a sobrecarga do contentor), o pedido é recusado de imediato com o menor tamanho que funcionaria, para poder aumentar o alvo ou cortar o vídeo.',
         'O ficheiro carregado é também colocado na fila da análise automática de conteúdo que todas as conversões normais recebem: são amostrados fotogramas e descritos por um modelo de visão local, e o áudio é transcrito no nosso próprio hardware. O resultado da análise é guardado com a tarefa e não é partilhado.',
       ],
@@ -5895,7 +5895,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Comprimir um vídeo é gratuito, e quais são os limites?',
-          answer: 'Por predefinição, um visitante tem 5 operações por dia, com ficheiros até 200 MB e 5 minutos de vídeo, e saída até 1080p; uma conta gratuita aumenta isso para 30 por dia, 1 GB e 20 minutos. Uma compressão que falhe é reembolsada. Os números atuais estão na página de preços.',
+          answer: 'Sim. Cada compressão é uma tarefa normal. Sem conta, tem uma quota diária com limites de tamanho de ficheiro, duração do vídeo e resolução de saída; uma conta gratuita aumenta os quatro, e o Premium e o Pro aumentam-nos novamente. Uma compressão que falhe é reembolsada. A página de preços mostra os números atuais de cada plano.',
         },
       ],
       related: [
@@ -6193,7 +6193,7 @@ const ptPtToolPages = {
         },
         {
           question: 'Extrair áudio é grátis, e que duração de vídeo posso carregar?',
-          answer: 'Sim. Por predefinição, um visitante pode executar 5 operações por dia em ficheiros até 200 MB e 5 minutos; uma conta gratuita permite 30 por dia, 1 GB e 20 minutos; o Premium aceita 5 GB e 2 horas. Os limites atuais estão listados na página de preços.',
+          answer: 'Sim. Cada extração é uma tarefa normal. O seu plano define quantas pode executar por dia e o tamanho e a duração máximos de cada vídeo; uma conta gratuita aumenta os três face a um visitante, e o Premium e o Pro aumentam-nos novamente. Os limites atuais estão na página de preços.',
         },
       ],
       supportedFormats: {

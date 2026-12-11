@@ -284,7 +284,7 @@ const viToolPages = {
           answer: 'Video và âm thanh trên 100 MB chỉ được tải lên khi bạn yêu cầu, nên bạn không bao giờ gửi nhầm một tệp lớn.',
         },
         {
-          question: 'Việc này có bị tính vào số lần chuyển đổi hằng ngày của tôi không?',
+          question: 'Việc này có bị tính vào tác vụ thường của tôi không?',
           answer: 'Không. Việc kiểm tra hoàn toàn miễn phí và không tiêu tốn tác vụ thường nào.',
         },
         {
@@ -4975,7 +4975,7 @@ const viToolPages = {
         },
         {
           question: 'Công cụ này có miễn phí không, và tôi có thể xóa siêu dữ liệu cho bao nhiêu ảnh?',
-          answer: 'Có. Mỗi lần xóa là một lượt tải lên qua trình chuyển đổi tiêu chuẩn, nên được tính vào hạn mức tác vụ thường hằng ngày: mặc định 5 lượt mỗi ngày khi không có tài khoản với tệp tối đa 200 MB, 30 lượt mỗi ngày với tài khoản miễn phí và tệp tối đa 1 GB, 300 lượt với Premium và 700 lượt với Pro. Tác vụ thất bại được hoàn lại lượt. Các con số hiện hành có trên trang giá.',
+          answer: 'Có. Mỗi lần xóa là một lượt tải lên qua trình chuyển đổi tiêu chuẩn, nên được tính là một tác vụ thường. Không cần tài khoản, bạn vẫn có thể xóa siêu dữ liệu cho ảnh trong một hạn mức hằng ngày; tài khoản miễn phí nâng hạn mức đó và kích thước tệp lớn nhất bạn có thể gửi, còn Premium và Pro nâng cả hai thêm lần nữa. Tác vụ thất bại được hoàn lại lượt của nó. Trang giá liệt kê các con số của từng gói, được đọc trực tiếp từ máy chủ của chúng tôi.',
         },
       ],
       related: [
@@ -5248,7 +5248,7 @@ const viToolPages = {
       faq: [
         {
           question: 'Đổi kích thước có tốn phí không?',
-          answer: 'Không cần tài khoản và không phải trả phí với công cụ tiêu chuẩn. Mỗi lần đổi kích thước là một tác vụ thường trong ngày: mặc định 5 tác vụ mỗi ngày với khách và 30 với tài khoản miễn phí, với giới hạn mỗi tệp lần lượt là 200 MB và 1 GB. Premium và Pro nâng số lượng lên 300 và 700. Xem /pricing để biết các con số đang áp dụng hiện nay.',
+          answer: 'Không cần tài khoản và không phải trả phí với công cụ tiêu chuẩn. Mỗi lần đổi kích thước là một tác vụ thường. Khách có một hạn mức hằng ngày và giới hạn kích thước mỗi tệp; tài khoản miễn phí nâng cả hai, còn Premium và Pro nâng thêm lần nữa. Xem /pricing để biết các con số đang áp dụng hôm nay.',
         },
         {
           question: 'Làm sao để giữ tỷ lệ khung hình?',
@@ -5545,7 +5545,7 @@ const viToolPages = {
       faq: [
         {
           question: 'Chuyển ảnh sang PDF có miễn phí không?',
-          answer: 'Có, với công cụ tiêu chuẩn. Mỗi lần chuyển đổi dùng một tác vụ thường trong ngày: 5 tác vụ mỗi ngày với khách, giới hạn tệp 200 MB; 30 tác vụ mỗi ngày và 1 GB với tài khoản miễn phí; và 300 hoặc 700 với Premium hoặc Pro, tất cả đều là mức mặc định và được liệt kê trên /pricing.',
+          answer: 'Có, với công cụ tiêu chuẩn. Mỗi lần chuyển đổi dùng một tác vụ thường từ hạn mức hằng ngày tăng theo gói của bạn, từ khách lên tài khoản miễn phí, rồi Premium và Pro, và giới hạn kích thước tệp cũng tăng theo. /pricing liệt kê các con số.',
         },
         {
           question: 'Ảnh có bị nén lại bên trong PDF không?',
@@ -5694,7 +5694,7 @@ const viToolPages = {
       faq: [
         {
           question: 'Chuyển PDF sang JPG có miễn phí không?',
-          answer: 'Có, với công cụ tiêu chuẩn. Một tệp PDF, dù có bao nhiêu trang, được tính là một tác vụ thường trong ngày: 5 tác vụ mỗi ngày với khách, giới hạn 200 MB mỗi tệp; 30 tác vụ mỗi ngày và 1 GB với tài khoản miễn phí; 300 với Premium và 700 với Pro, tất cả đều là mức mặc định và được hiển thị trên /pricing.',
+          answer: 'Có, với công cụ tiêu chuẩn. Một tệp PDF, dù có bao nhiêu trang, được tính là một tác vụ thường. Số tác vụ bạn có thể chạy mỗi ngày và kích thước tối đa của mỗi PDF tăng dần từ khách lên tài khoản miễn phí, rồi Premium và Pro; /pricing hiển thị các con số hiện hành.',
         },
         {
           question: 'Tôi sẽ nhận được bao nhiêu ảnh?',
@@ -5806,7 +5806,7 @@ const viToolPages = {
         'Tùy chọn bỏ track âm thanh thêm -an. Nếu không, âm thanh được mã hóa lại bằng bộ mã hóa AAC gốc của FFmpeg ở bitrate mặc định (không truyền -b:a; với stereo thường khoảng 128 kbps), chỉ chiếm một phần nhỏ của tệp ở mọi mức nén.',
         'Việc nén dựa trên CRF, nên kích thước đầu ra phụ thuộc vào nội dung: slide tĩnh nén được mạnh hơn nhiều so với cảnh pháo giấy hay mặt nước. Máy chủ kiểm tra CRF nằm trong khoảng 0 đến 51 và mức nén là một trong ba tên hợp lệ trước khi bắt đầu mã hóa.',
         'Dung lượng mục tiêu là mã hóa hai lượt. Lượt 1 phân tích video khi tắt âm thanh và ghi một tệp thống kê; lượt 2 mã hóa ở bitrate trung bình đã tính (-b:v với -pass 2 cho libx264 và libvpx-vp9, x265-params pass=2 cho libx265). Ngân sách là mục tiêu trừ 4% cho độ lệch của bộ điều khiển bitrate và phần phụ của container, rồi trừ âm thanh, vốn giảm từ 128 xuống 32 kbps khi mục tiêu nhỏ lại. Không thể kết hợp dung lượng mục tiêu với CRF hay bitrate.',
-        'Bộ lập kế hoạch tính xem mỗi điểm ảnh của mỗi khung hình sẽ nhận bao nhiêu bit, và hạ cạnh ngắn xuống 1080, 720 hoặc 480 khi quá ít (0,05 bit mỗi điểm ảnh cho H.264, 0,035 cho H.265 và VP9); nó không bao giờ phóng to. Nếu tệp đã mã hóa vẫn vượt mục tiêu, nó chạy thêm một lần với bitrate giảm theo phần vượt; nếu vẫn vượt, tệp bị xóa và tác vụ thất bại, và tác vụ thất bại trả lại lượt thao tác trong ngày của nó.',
+        'Bộ lập kế hoạch tính xem mỗi điểm ảnh của mỗi khung hình sẽ nhận bao nhiêu bit, và hạ cạnh ngắn xuống 1080, 720 hoặc 480 khi quá ít (0,05 bit mỗi điểm ảnh cho H.264, 0,035 cho H.265 và VP9); nó không bao giờ phóng to. Nếu tệp đã mã hóa vẫn vượt mục tiêu, nó chạy thêm một lần với bitrate giảm theo phần vượt; nếu vẫn vượt, tệp bị xóa và tác vụ thất bại, và tác vụ thất bại không bị tính vào tác vụ thường của bạn.',
         'Trước khi mã hóa, máy chủ kiểm tra tệp tải lên. Khi mục tiêu thấp hơn mức độ dài video cho phép (ít nhất 100 kbps cho hình ảnh cộng âm thanh nhỏ nhất và phần phụ của container), yêu cầu bị từ chối ngay cùng dung lượng nhỏ nhất có thể dùng, để bạn tăng mục tiêu hoặc cắt bớt video.',
         'Tệp tải lên cũng được đưa vào hàng đợi phân tích nội dung tự động mà mọi lượt chuyển đổi tiêu chuẩn đều trải qua: các khung hình được lấy mẫu và mô tả bằng một mô hình thị giác cục bộ, và âm thanh được chép lời trên phần cứng của chính chúng tôi. Kết quả phân tích được lưu cùng tác vụ, không được chia sẻ.',
       ],
@@ -5900,7 +5900,7 @@ const viToolPages = {
         },
         {
           question: 'Nén video có miễn phí không, và giới hạn là gì?',
-          answer: 'Mặc định, khách có 5 tác vụ thường mỗi ngày với tệp tối đa 200 MB và 5 phút video, đầu ra tối đa 1080p; tài khoản miễn phí nâng lên 30 lượt mỗi ngày, 1 GB và 20 phút. Lượt nén thất bại được hoàn lại. Các con số hiện hành có trên trang giá.',
+          answer: 'Có. Mỗi lần nén là một tác vụ thường. Không có tài khoản, bạn có một hạn mức hằng ngày cùng giới hạn về kích thước tệp, độ dài video và độ phân giải đầu ra; tài khoản miễn phí nâng cả bốn, còn Premium và Pro nâng thêm lần nữa. Lượt nén thất bại được hoàn lại. Trang giá hiển thị các con số hiện hành cho từng gói.',
         },
       ],
       related: [
@@ -6198,7 +6198,7 @@ const viToolPages = {
         },
         {
           question: 'Tách âm thanh có miễn phí không, và tôi có thể tải lên video dài bao nhiêu?',
-          answer: 'Có. Theo mặc định, khách có thể chạy 5 tác vụ thường mỗi ngày với tệp tối đa 200 MB và 5 phút; tài khoản miễn phí cho phép 30 tác vụ mỗi ngày, 1 GB và 20 phút; Premium nhận tệp đến 5 GB và 2 giờ. Giới hạn hiện hành được liệt kê trên trang giá.',
+          answer: 'Có. Mỗi lần tách là một tác vụ thường. Gói của bạn quyết định số tác vụ bạn có thể chạy mỗi ngày và kích thước, độ dài tối đa của mỗi video; tài khoản miễn phí nâng cả ba so với khách, còn Premium và Pro nâng thêm lần nữa. Giới hạn hiện hành được liệt kê trên trang giá.',
         },
       ],
       supportedFormats: {

@@ -1448,7 +1448,7 @@
             ],
             "bullets": [
               "aufgerufene Seiten und wie lange Sie aktiv mit ihnen beschäftigt waren;",
-              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
+              "Außerdem erfassen wir, welche Bereiche einer Seite Sie ansehen und wo auf der Seite Sie klicken, nur als Positionen, nie, was Sie eintippen.",
               "welches Werkzeug Sie genutzt haben und mit welchem Ergebnis — Datei ausgewählt, Upload gestartet oder fehlgeschlagen, Auftrag gestartet, abgeschlossen oder fehlgeschlagen, Ergebnis in Vorschau angesehen, Download gestartet oder abgeschlossen;",
               "die Dateiendung, Dateigröße und Medienart der von Ihnen verarbeiteten Datei;",
               "die von dir gewählten Tool-Einstellungen, erfasst als voreingestellte Werte oder Bereiche und nicht als Freitext;",
@@ -2926,7 +2926,7 @@
     },
     "darkroomTip": "Erzeuge eine Zeile auf ElevenLabs, lade sie herunter und zieh das Audio in die Medienablage von Darkroom, um es unter deinen Schnitt zu legen.",
     "sumrak": "Sie lesen auch die Geschichten in Сумрак, der Russisch-Lern-App, die ich gebaut habe. <linkSumrak>Mehr dazu auf winapps.io</linkSumrak>.",
-    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
+    "sumrakImageAlt": "App-Symbol und Schriftzug von Сумрак mit dem Slogan „Learn Russian, one nightmare at a time“ (Russisch lernen, ein Albtraum nach dem anderen)",
     "home": {
       "eyebrow": "Stimmen",
       "title": "Die Stimme hinter Media Manipulator",

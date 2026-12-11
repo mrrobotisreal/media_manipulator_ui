@@ -597,7 +597,7 @@ export const CATALOG_TOOL_PAGES: ToolPageContent[] = [
       { question: 'Does inspecting a file change it?', answer: 'No. The file is read, reported on, and deleted after analysis. Nothing is written back.' },
       { question: 'Can I remove what the inspector finds?', answer: 'Yes. Use the Remove EXIF metadata tool for images; it strips everything and shows a before-and-after diff.' },
       { question: 'Why does a large video need a click?', answer: 'Video and audio over 100 MB are only uploaded when you ask, so you never send a large file by accident.' },
-      { question: 'Does this count against my daily conversions?', answer: 'No. Inspection is free of charge and does not spend an operation.' },
+      { question: 'Does this count against my everyday jobs?', answer: 'No. Inspection is free of charge and does not spend an everyday job.' },
       { question: 'Is the data sent to a third party?', answer: 'No. ExifTool and ffprobe run on our own servers, and the file is deleted afterwards.' },
     ],
     related: [

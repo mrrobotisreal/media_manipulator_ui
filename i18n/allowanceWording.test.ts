@@ -13,6 +13,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { TOOL_PAGES } from '@/content/toolPages';
+
 const EN = join(__dirname, 'locales', 'en-us');
 
 /** The phrasings that call the daily allowance "conversions" or "operations". */
@@ -66,6 +68,36 @@ describe('MM177: one word for the daily allowance (English)', () => {
       .filter(([, text]) => RETIRED.some((re) => re.test(text)))
       .map(([key, text]) => `${key}: ${text}`);
     expect(offenders).toEqual([]);
+  });
+
+  // MM217: the tool pages' prose (content/toolPages.ts and the catalog pages it spreads in),
+  // which Medi also reads. Every string of every page is walked, so a new FAQ answer is covered
+  // the day it is added.
+  it('no tool page names the allowance "conversions" or "operations"', () => {
+    const offenders = TOOL_PAGES.flatMap((page) =>
+      strings(page, [page.slug])
+        .filter(([, text]) => RETIRED.some((re) => re.test(text)))
+        .map(([key, text]) => `${key}: ${text}`),
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  // MM217 decision 4: the three "is it free?" answers name the allowance in words and point to
+  // /pricing, which reads every plan's numbers from GET /api/tiers; they carry no plan number.
+  it.each([
+    ['remove-exif-metadata', 'Is it free, and how many photos can I strip?'],
+    ['compress-video', 'Is compressing a video free, and what are the limits?'],
+    ['extract-audio-from-video', 'Is extracting audio free, and how long a video can I upload?'],
+    ['image-resizer', 'Does resizing cost anything?'],
+    ['image-to-pdf', 'Is the image to PDF conversion free?'],
+    ['pdf-to-jpg', 'Is PDF to JPG conversion free?'],
+  ])('%s: the allowance answer says "everyday job" and carries no plan number', (slug, question) => {
+    const page = TOOL_PAGES.find((p) => p.slug === slug);
+    const faq = page?.faq.find((f) => f.question === question);
+    expect(faq, `${slug}: ${question}`).toBeDefined();
+    expect(faq!.answer).toMatch(/everyday job/);
+    expect(faq!.answer).not.toMatch(/\d/);
+    expect(faq!.answer).toMatch(/pricing/);
   });
 
   it('the everyday chip, the plan lists and the nav meter use the same words as /pricing', () => {
