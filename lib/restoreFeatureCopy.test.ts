@@ -88,7 +88,7 @@ describe('MM194: the feature card copy', () => {
   );
 
   it.each([
-    ['ru-RU', 1],
+    ['ru-RU', 21],
     ['ru-RU', 3],
     ['ru-RU', 5],
     ['ar-SA', 2],
