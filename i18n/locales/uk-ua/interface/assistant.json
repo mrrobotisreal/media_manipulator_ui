@@ -183,7 +183,13 @@
         "cropAspect": "Кадровано до {{aspect}}",
         "cropReset": "Кадрування скасовано",
         "addText": "Додано текстовий шар",
-        "updateText": "Змінено шар «{{layer}}»"
+        "updateText": "Змінено шар «{{layer}}»",
+        "addShape": {
+          "rect": "Додано прямокутник",
+          "ellipse": "Додано еліпс",
+          "line": "Додано лінію"
+        },
+        "updateShape": "Змінено шар «{{layer}}»"
       },
       "colors": {
         "red": "червоного",
@@ -211,6 +217,8 @@
           "transform": "Кліп {{clip}} переміщено й масштабовано",
           "keyframes_one": "Кліп {{clip}} анімовано: {{count}} ключовий кадр",
           "keyframes_other": "Кліп {{clip}} анімовано: {{count}} ключового кадру",
+          "keyframes_few": "Кліп {{clip}} анімовано: {{count}} ключові кадри",
+          "keyframes_many": "Кліп {{clip}} анімовано: {{count}} ключових кадрів",
           "title": {
             "lowerThird": "Додано нижню плашку на {{at}} с",
             "title": "Додано титр на {{at}} с",
@@ -230,8 +238,6 @@
           "captionWords_few": "Виділено {{count}} слова в субтитрах",
           "captionWords_many": "Виділено {{count}} слів у субтитрах",
           "canvas": "Формат кадру змінено на {{aspect}}",
-          "keyframes_few": "Кліп {{clip}} анімовано: {{count}} ключові кадри",
-          "keyframes_many": "Кліп {{clip}} анімовано: {{count}} ключових кадрів",
           "rippleRange": "Вирізано {{seconds}} с, з {{from}} по {{to}} с, проміжок закрито",
           "addClip": "{{name}} додано на {{track}} на {{at}} с",
           "addClipEnd": "{{name}} додано в кінець {{track}}"
