@@ -183,7 +183,13 @@
         "cropAspect": "Кадрировано в {{aspect}}",
         "cropReset": "Кадрирование сброшено",
         "addText": "Добавлен текстовый слой",
-        "updateText": "Изменён слой «{{layer}}»"
+        "updateText": "Изменён слой «{{layer}}»",
+        "addShape": {
+          "rect": "Добавлен прямоугольник",
+          "ellipse": "Добавлен эллипс",
+          "line": "Добавлена линия"
+        },
+        "updateShape": "Изменён слой «{{layer}}»"
       },
       "colors": {
         "red": "красного",
@@ -211,6 +217,8 @@
           "transform": "Клип {{clip}} перемещён и масштабирован",
           "keyframes_one": "Клип {{clip}} анимирован: {{count}} ключевой кадр",
           "keyframes_other": "Клип {{clip}} анимирован: {{count}} ключевого кадра",
+          "keyframes_few": "Клип {{clip}} анимирован: {{count}} ключевых кадра",
+          "keyframes_many": "Клип {{clip}} анимирован: {{count}} ключевых кадров",
           "title": {
             "lowerThird": "Добавлена нижняя плашка на {{at}} с",
             "title": "Добавлен титр на {{at}} с",
@@ -230,8 +238,6 @@
           "captionWords_few": "Выделено {{count}} слова в субтитрах",
           "captionWords_many": "Выделено {{count}} слов в субтитрах",
           "canvas": "Формат кадра изменён на {{aspect}}",
-          "keyframes_few": "Клип {{clip}} анимирован: {{count}} ключевых кадра",
-          "keyframes_many": "Клип {{clip}} анимирован: {{count}} ключевых кадров",
           "rippleRange": "Вырезано {{seconds}} с, с {{from}} по {{to}} с, промежуток закрыт",
           "addClip": "{{name}} добавлен на {{track}} на {{at}} с",
           "addClipEnd": "{{name}} добавлен в конец {{track}}"
