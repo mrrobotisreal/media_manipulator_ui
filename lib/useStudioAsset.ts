@@ -260,7 +260,9 @@ export type StudioDeriveOperation = 'voice_clean' | 'split_vocals' | 'split_inst
  * useDeriveStudioAsset runs an AI transform (DeepFilterNet voice cleanup or
  * Demucs stem split) on an existing audio asset and registers the resulting new
  * asset in the store with status 'processing'; the media bin then watches its
- * ingest job to readiness. (MM-only; the Darkroom backend has no derive route.)
+ * ingest job to readiness. If the job fails the API deletes the asset (MM227) and
+ * the bin drops the entry with a toast. (MM-only; the Darkroom backend has no
+ * derive route.)
  */
 export function useDeriveStudioAsset() {
   const upsertAsset = useStudioStore((s) => s.upsertAsset);
@@ -285,7 +287,8 @@ export function useDeriveStudioAsset() {
       }
     },
     onSuccess: (result) => {
-      upsertAsset({ asset: result.asset, status: 'processing', jobId: result.jobId, uploadProgress: 100 });
+      // MM227: marked as a derive so a failed job drops the entry (the API deletes the asset).
+      upsertAsset({ asset: result.asset, status: 'processing', jobId: result.jobId, uploadProgress: 100, origin: 'derive' });
     },
   });
 

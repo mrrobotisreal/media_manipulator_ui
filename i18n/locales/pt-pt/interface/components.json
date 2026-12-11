@@ -275,7 +275,8 @@
     "processingAudio": "A processar áudio…",
     "captionsReady": "Legendas prontas",
     "binUpdateFailed": "Não foi possível atualizar o painel de multimédia",
-    "assetDeleteFailed": "Não foi possível eliminar esse ficheiro multimédia"
+    "assetDeleteFailed": "Não foi possível eliminar esse ficheiro multimédia",
+    "deriveNothingAdded": "Nada foi adicionado ao painel de multimédia. Tente novamente daqui a pouco."
   },
   "resultPanel": {
     "ariaLabel": "Resultado",

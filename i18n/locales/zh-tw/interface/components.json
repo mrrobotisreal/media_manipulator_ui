@@ -273,7 +273,8 @@
     "processingAudio": "正在處理音訊…",
     "captionsReady": "字幕已就緒",
     "binUpdateFailed": "無法更新媒體庫",
-    "assetDeleteFailed": "無法刪除該媒體"
+    "assetDeleteFailed": "無法刪除該媒體",
+    "deriveNothingAdded": "媒體庫中未新增任何內容。請稍後再試。"
   },
   "resultPanel": {
     "ariaLabel": "結果",

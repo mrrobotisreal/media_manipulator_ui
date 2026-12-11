@@ -275,7 +275,8 @@
     "processingAudio": "Procesando audio…",
     "captionsReady": "Subtítulos listos",
     "binUpdateFailed": "No se ha podido actualizar la bandeja multimedia",
-    "assetDeleteFailed": "No se ha podido eliminar ese archivo multimedia"
+    "assetDeleteFailed": "No se ha podido eliminar ese archivo multimedia",
+    "deriveNothingAdded": "No se ha añadido nada a la bandeja multimedia. Vuelve a intentarlo en un momento."
   },
   "resultPanel": {
     "ariaLabel": "Resultado",

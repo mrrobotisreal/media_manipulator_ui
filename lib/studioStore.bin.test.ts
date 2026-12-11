@@ -6,7 +6,7 @@ vi.mock('@/lib/studio/studioBackend', () => ({
   },
 }));
 
-import { useStudioStore } from '@/lib/studioStore';
+import { loadedAssetStatus, STALE_PROXYLESS_MS, useStudioStore } from '@/lib/studioStore';
 import type { StudioAsset, StudioClip, StudioProject, StudioTrack } from '@/lib/studioTypes';
 
 const store = () => useStudioStore.getState();
@@ -126,5 +126,32 @@ describe('voiceover placement', () => {
     store().placeAssetAtPlayhead('vo', 2);
     expect(store().project!.tracks.filter((t) => t.kind === 'audio')).toHaveLength(2);
     expect(store().project!.tracks.find((t) => t.id === 'a2')!.clips).toHaveLength(1);
+  });
+});
+
+describe('loaded assets with no preview (MM227)', () => {
+  const day = 24 * 60 * 60 * 1000;
+  const iso = (msAgo: number) => new Date(Date.now() - msAgo).toISOString();
+
+  it('setAssets: an asset with no proxy older than a day is failed, a fresh one is processing', () => {
+    store().setAssets([
+      asset('stale', { mediaKind: 'audio', originalFileName: 'Song — music', createdAt: iso(day + 60_000) }),
+      asset('fresh', { mediaKind: 'audio', createdAt: iso(60_000) }),
+      asset('ready', { s3KeyProxy: 'ready_proxy.mp4', createdAt: iso(30 * day) }),
+      asset('lut', { mediaKind: 'lut', createdAt: iso(30 * day) }),
+    ]);
+    expect(store().assets.stale.status).toBe('failed');
+    expect(store().assets.fresh.status).toBe('processing');
+    expect(store().assets.ready.status).toBe('ready');
+    expect(store().assets.lut.status).toBe('ready');
+  });
+
+  it('loadedAssetStatus treats an unreadable createdAt as still processing', () => {
+    expect(loadedAssetStatus(asset('x', { createdAt: 'not a date' }))).toBe('processing');
+    expect(loadedAssetStatus(asset('y', { createdAt: new Date(0).toISOString() }))).toBe('processing');
+    const t0 = Date.parse('2026-12-10T00:00:00Z');
+    const a = asset('z', { createdAt: '2026-12-10T00:00:00Z' });
+    expect(loadedAssetStatus(a, t0 + STALE_PROXYLESS_MS)).toBe('processing');
+    expect(loadedAssetStatus(a, t0 + STALE_PROXYLESS_MS + 1)).toBe('failed');
   });
 });
