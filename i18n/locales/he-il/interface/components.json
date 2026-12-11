@@ -279,7 +279,8 @@
     "processingAudio": "מעבדים אודיו…",
     "captionsReady": "הכתוביות מוכנות",
     "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "assetDeleteFailed": "Couldn't delete that media",
+    "deriveNothingAdded": "לא נוסף דבר למדיה. נסו שוב בעוד רגע."
   },
   "resultPanel": {
     "ariaLabel": "Result",
