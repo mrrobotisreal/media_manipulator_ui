@@ -178,7 +178,13 @@
         "cropAspect": "Photo recadrée au format {{aspect}}",
         "cropReset": "Recadrage supprimé",
         "addText": "Calque de texte ajouté",
-        "updateText": "Calque {{layer}} modifié"
+        "updateText": "Calque {{layer}} modifié",
+        "addShape": {
+          "rect": "Rectangle ajouté",
+          "ellipse": "Ellipse ajoutée",
+          "line": "Ligne ajoutée"
+        },
+        "updateShape": "Calque {{layer}} modifié"
       },
       "colors": {
         "red": "le rouge",
@@ -206,6 +212,7 @@
           "transform": "{{clip}} déplacé et redimensionné",
           "keyframes_one": "{{clip}} animé avec {{count}} image clé",
           "keyframes_other": "{{clip}} animé avec {{count}} images clés",
+          "keyframes_many": "{{clip}} animé avec {{count}} images clés",
           "title": {
             "lowerThird": "Bandeau ajouté à {{at}} s",
             "title": "Carton titre ajouté à {{at}} s",
@@ -224,7 +231,6 @@
           "captionWords_other": "{{count}} mots de sous-titres accentués",
           "captionWords_many": "{{count}} mots de sous-titres accentués",
           "canvas": "Format de l’image changé en {{aspect}}",
-          "keyframes_many": "{{clip}} animé avec {{count}} images clés",
           "rippleRange": "{{seconds}} s coupées de {{from}} s à {{to}} s, et l’espace refermé",
           "addClip": "{{name}} ajouté sur {{track}} à {{at}} s",
           "addClipEnd": "{{name}} ajouté à la fin de {{track}}"

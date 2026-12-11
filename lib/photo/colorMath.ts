@@ -18,7 +18,8 @@ import { colorBalanceMidtoneWeight, colorBalanceMidtones, eqAdjust, vibranceAdju
 import { parseCubeLut, type ParsedLut } from '@/lib/studio/lutParser';
 import type { AdjustmentLayer, ContentLayer, CurvePoint, Geometry, HslRange, LayerOf, LevelsChannel, Mask, MaskComponent, PhotoDoc, PhotoLayer } from '@/lib/photo/photoTypes';
 import { HSL_RANGE_IDS, defaultHslRanges, isContentLayer, isMaskRef } from '@/lib/photo/photoTypes';
-import { compositeContentPixel, rasterizeTextLayer } from '@/lib/photo/text/raster';
+import { rasterizeContentLayer } from '@/lib/photo/content/contentRaster';
+import { compositeContentPixel } from '@/lib/photo/text/raster';
 
 export type { RGB };
 
@@ -1435,7 +1436,7 @@ export function renderDocCPU(
   while (k < steps.length) {
     const st = steps[k];
     if (st.kind === 'content') {
-      const ras = rasterizeTextLayer(st.layer, w, h);
+      const ras = rasterizeContentLayer(st.layer, w, h);
       if (ras) {
         if (!alpha) {
           alpha = new Float64Array(px);

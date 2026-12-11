@@ -168,7 +168,13 @@
         "cropAspect": "Đã cắt theo tỷ lệ {{aspect}}",
         "cropReset": "Đã bỏ vùng cắt",
         "addText": "Đã thêm lớp chữ",
-        "updateText": "Đã thay đổi {{layer}}"
+        "updateText": "Đã thay đổi {{layer}}",
+        "addShape": {
+          "rect": "Đã thêm hình chữ nhật",
+          "ellipse": "Đã thêm hình elip",
+          "line": "Đã thêm đường thẳng"
+        },
+        "updateShape": "Đã thay đổi {{layer}}"
       },
       "colors": {
         "red": "màu đỏ",

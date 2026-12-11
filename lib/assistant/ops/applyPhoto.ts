@@ -17,10 +17,10 @@ import { autoCropRect, geometryOutputSize } from '@/lib/photo/colorMath';
 import { aspectValue, fitAspectRect, normalizeCrop, type AspectPreset } from '@/lib/photo/toolMath';
 import { defaultHslRanges, isMaskRef, LAYER_PARAMS, parsePhotoDoc, PHOTO_MAX_LAYERS, type AdjustmentLayer, type HslRange, type Mask, type PhotoDoc } from '@/lib/photo/photoTypes';
 import type { Histogram } from '@/lib/photo/gl/histogram';
-import { addTextLayer, alignFor, patchTextBox, patchTextParams, positionBox } from '@/lib/photo/contentOps';
-import { contentLayers, isContentLayer, PHOTO_MAX_CONTENT_LAYERS, PHOTO_TEXT_FAMILIES, type TextLayer, type TextParams } from '@/lib/photo/photoTypes';
+import { addShapeLayer, addTextLayer, alignFor, defaultShapeParams, patchShape, patchTextBox, patchTextParams, positionBox } from '@/lib/photo/contentOps';
+import { contentLayers, isContentLayer, PHOTO_MAX_CONTENT_LAYERS, PHOTO_TEXT_FAMILIES, type ContentLayer, type ShapeLayer, type ShapeParams, type TextLayer, type TextParams } from '@/lib/photo/photoTypes';
 
-import { GREY_EXCEPT_HUES, photoOpsProblems, photoParamsSchema, type GreyExceptName, type PhotoMaskSpec, type PhotoOp } from './photo';
+import { GREY_EXCEPT_HUES, photoOpsProblems, photoParamsSchema, type GreyExceptName, type PhotoAddShapeOp, type PhotoMaskSpec, type PhotoOp } from './photo';
 
 export interface PhotoApplyEnv {
   /** The proxy's histogram (auto_tone needs it). */
@@ -50,6 +50,36 @@ function textPatch(op: Extract<PhotoOp, { op: 'add_text' | 'update_content' }>, 
   if (op.shadow !== undefined) p.shadow = op.shadow ? cur?.shadow ?? { color: '#000000', alpha: 0.6, dx: 0.004, dy: 0.004, blur: 0.004 } : null;
   if (op.background !== undefined) p.background = op.background ? cur?.background ?? { color: '#000000', alpha: 0.6, padding: 0.02, radius: 0.2, mode: 'block' } : null;
   if (op.position !== undefined) p.align = alignFor(op.position);
+  return p;
+}
+
+/** MM222: fields of `update_content` that only a text layer has, and those only a shape has. */
+const TEXT_ONLY = ['text', 'family', 'bold', 'size', 'outline', 'shadow', 'background'] as const;
+const SHAPE_ONLY = ['stroke', 'strokeWidth', 'arrow'] as const;
+
+/** MM222: the ShapeParams of an add_shape op, over the Shape tool's defaults. */
+function shapeParamsOf(op: PhotoAddShapeOp): Partial<ShapeParams> {
+  const base = defaultShapeParams(op.shape);
+  const p: Partial<ShapeParams> = { ...base };
+  if (op.shape !== 'line' && (op.fill !== undefined || op.fillOpacity !== undefined)) p.fill = { color: (op.fill ?? base.fill?.color ?? '#ffffff').toLowerCase(), alpha: op.fillOpacity ?? (op.fill !== undefined ? 1 : base.fill?.alpha ?? 1), gradient: null };
+  if (op.stroke !== undefined || op.strokeWidth !== undefined || op.dash !== undefined) {
+    const st = base.stroke ?? { color: '#ffffff', alpha: 1, width: 0.004, dash: 'solid' as const };
+    p.stroke = { ...st, ...(op.stroke !== undefined ? { color: op.stroke.toLowerCase() } : {}), ...(op.strokeWidth !== undefined ? { width: op.strokeWidth } : {}), ...(op.dash !== undefined ? { dash: op.dash } : {}) };
+  }
+  if (op.shape === 'rect' && op.radius !== undefined) p.radius = op.radius;
+  if (op.shape === 'line' && op.arrow !== undefined) p.arrow = op.arrow;
+  return p;
+}
+
+/** MM222: the ShapeParams patch of an update_content op on a shape. */
+function shapePatch(op: Extract<PhotoOp, { op: 'update_content' }>, cur: ShapeParams): Partial<ShapeParams> {
+  const p: Partial<ShapeParams> = {};
+  if (op.fill !== undefined) p.fill = { color: op.fill.toLowerCase(), alpha: cur.fill?.alpha ?? 1, gradient: cur.fill?.gradient ?? null };
+  if (op.stroke !== undefined || op.strokeWidth !== undefined) {
+    const st = cur.stroke ?? { color: '#ffffff', alpha: 1, width: 0.004, dash: 'solid' as const };
+    p.stroke = { ...st, ...(op.stroke !== undefined ? { color: op.stroke.toLowerCase() } : {}), ...(op.strokeWidth !== undefined ? { width: op.strokeWidth } : {}) };
+  }
+  if (op.arrow !== undefined) p.arrow = op.arrow;
   return p;
 }
 
@@ -185,7 +215,7 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
     }
     case 'update_layer': {
       need(doc, op.layerId, at);
-      if (isContentLayer(doc.layers.find((l) => l.id === op.layerId))) throw new OpError('validation', `${at}.layerId: ${op.layerId} is a text layer; use update_content`);
+      { const c = doc.layers.find((l) => l.id === op.layerId); if (isContentLayer(c)) throw new OpError('validation', `${at}.layerId: ${op.layerId} is a ${c.kind} layer; use update_content`); }
       const cur = doc.layers.find((l) => l.id === op.layerId) as AdjustmentLayer;
       let d = doc;
       if (op.params) {
@@ -260,7 +290,7 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
       if (doc.layers.length >= PHOTO_MAX_LAYERS) throw new OpError('validation', `${at}: the photo already has ${PHOTO_MAX_LAYERS} layers`);
       const used = contentLayers(doc.layers).length;
       const cap = Math.min(PHOTO_MAX_CONTENT_LAYERS, env.contentLimit ?? PHOTO_MAX_CONTENT_LAYERS);
-      if (used >= cap) throw new OpError('validation', `${at}: the photo already has ${used} text layers, the most this plan allows`);
+      if (used >= cap) throw new OpError('validation', `${at}: the photo already has ${used} text and shape layers, the most this plan allows`);
       const aspect = env.outputAspect ?? 1;
       const params = textPatch(op, null);
       const added = addTextLayer(doc, { params, ...(op.name ? { name: op.name } : {}) }, aspect, null);
@@ -271,22 +301,45 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
       touched.push(added.id);
       return patchTextBox(added.doc, added.id, { ...pos, h }, aspect, null);
     }
+    case 'add_shape': {
+      if (doc.layers.length >= PHOTO_MAX_LAYERS) throw new OpError('validation', `${at}: the photo already has ${PHOTO_MAX_LAYERS} layers`);
+      const used = contentLayers(doc.layers).length;
+      const cap = Math.min(PHOTO_MAX_CONTENT_LAYERS, env.contentLimit ?? PHOTO_MAX_CONTENT_LAYERS);
+      if (used >= cap) throw new OpError('validation', `${at}: the photo already has ${used} text and shape layers, the most this plan allows`);
+      const w = op.w ?? 0.3;
+      const h = op.h ?? (op.shape === 'line' ? 0.15 : 0.2);
+      const pos = positionBox(op.position ?? 'center', w, h);
+      const added = addShapeLayer(doc, { params: shapeParamsOf(op), box: { ...pos, w, h, rotate: op.rotate ?? 0 }, ...(op.name ? { name: op.name } : {}) });
+      const patch: Partial<Pick<ShapeLayer, 'opacity' | 'blend'>> = {};
+      if (op.opacity !== undefined) patch.opacity = op.opacity;
+      if (op.blend !== undefined) patch.blend = op.blend;
+      touched.push(added.id);
+      return Object.keys(patch).length ? { ...added.doc, layers: added.doc.layers.map((l) => (l.id === added.id ? ({ ...l, ...patch } as ShapeLayer) : l)) } : added.doc;
+    }
     case 'update_content': {
       need(doc, op.layerId, at);
       const cur = doc.layers.find((l) => l.id === op.layerId);
       if (!cur || !isContentLayer(cur)) throw new OpError('validation', `${at}.layerId: ${op.layerId} is an adjustment layer; use update_layer`);
+      const wrong = (cur.kind === 'shape' ? TEXT_ONLY : SHAPE_ONLY).filter((k) => (op as unknown as Record<string, unknown>)[k] !== undefined);
+      if (wrong.length) throw new OpError('validation', `${at}: ${wrong.join(', ')} ${wrong.length === 1 ? 'does' : 'do'} not apply to a ${cur.kind} layer`);
+      if (cur.kind === 'shape' && op.arrow !== undefined && cur.params.shape !== 'line') throw new OpError('validation', `${at}.arrow: only a line has arrow heads`);
       const aspect = env.outputAspect ?? 1;
-      let d = patchTextParams(doc, op.layerId, textPatch(op, cur.params), aspect, null);
-      const box: Partial<TextLayer['box']> = {};
+      const box: Partial<ContentLayer['box']> = {};
       if (op.position !== undefined) Object.assign(box, positionBox(op.position, cur.box.w, cur.box.h));
       if (op.rotate !== undefined) box.rotate = op.rotate;
-      if (Object.keys(box).length) d = patchTextBox(d, op.layerId, box, aspect, null);
+      let d: PhotoDoc;
+      if (cur.kind === 'shape') {
+        d = patchShape(doc, op.layerId, { params: shapePatch(op, cur.params), box });
+      } else {
+        d = patchTextParams(doc, op.layerId, textPatch(op, cur.params), aspect, null);
+        if (Object.keys(box).length) d = patchTextBox(d, op.layerId, box, aspect, null);
+      }
       const patch: Partial<Pick<TextLayer, 'opacity' | 'blend' | 'enabled' | 'name'>> = {};
       if (op.opacity !== undefined) patch.opacity = op.opacity;
       if (op.blend !== undefined) patch.blend = op.blend;
       if (op.enabled !== undefined) patch.enabled = op.enabled;
       if (op.name !== undefined) patch.name = op.name;
-      if (Object.keys(patch).length) d = { ...d, layers: d.layers.map((l) => (l.id === op.layerId ? ({ ...l, ...patch } as TextLayer) : l)) };
+      if (Object.keys(patch).length) d = { ...d, layers: d.layers.map((l) => (l.id === op.layerId ? ({ ...l, ...patch } as ContentLayer) : l)) };
       touched.push(op.layerId);
       return d;
     }

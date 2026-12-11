@@ -7,7 +7,8 @@
  * Same draw list as the CPU filler and the server (`layerDrawList`, `layerRegion`): only edge
  * anti-aliasing differs, which the `text` tolerance class holds on the goldens.
  */
-import type { TextLayer } from '@/lib/photo/photoTypes';
+import { shapeDrawList, shapeRegion, type ShapeDrawList } from '@/lib/photo/content/contentRaster';
+import type { ContentLayer, ShapeLayer, TextLayer } from '@/lib/photo/photoTypes';
 import { applyAffine, type Affine, type PathCmd } from './glyphPath';
 import { layerDrawList, layerRegion, type DrawItem, type TextDrawList } from './raster';
 
@@ -60,7 +61,7 @@ export function tracePath(sink: PathSink, items: readonly DrawItem[], rx: number
 
 type Ctx = Pick<
   CanvasRenderingContext2D,
-  'fill' | 'stroke' | 'drawImage' | 'save' | 'restore' | 'clearRect' | 'fillStyle' | 'strokeStyle' | 'globalAlpha' | 'lineWidth' | 'lineJoin' | 'lineCap' | 'shadowBlur' | 'shadowColor' | 'shadowOffsetX' | 'shadowOffsetY'
+  'fill' | 'stroke' | 'drawImage' | 'save' | 'restore' | 'clearRect' | 'fillStyle' | 'strokeStyle' | 'globalAlpha' | 'lineWidth' | 'lineJoin' | 'lineCap' | 'shadowBlur' | 'shadowColor' | 'shadowOffsetX' | 'shadowOffsetY' | 'createLinearGradient'
 >;
 type AnyCanvas = HTMLCanvasElement | OffscreenCanvas;
 
@@ -206,4 +207,71 @@ export function rasterizeTextLayerCanvas(layer: TextLayer, W: number, H: number,
   if (!ctx) return null;
   drawTextLayer(ctx, layer, list, region, env, s);
   return { ...region, s, canvas };
+}
+
+/**
+ * MM222: draw a shape layer (`contentRaster.ts` draw list) onto a region-sized (× `s`) context:
+ * the fill (solid or a two-stop linear gradient), then the stroke centrelines and marks (arrow
+ * heads, dots) drawn opaque into a scratch canvas and laid on once at the stroke's alpha, so the
+ * two unite as the reference's `1 - (1 - a)(1 - b)` instead of doubling where they overlap.
+ */
+export function drawShapeLayer(ctx: Ctx, layer: ShapeLayer, list: ShapeDrawList, region: { x0: number; y0: number; w: number; h: number }, env: CanvasEnv, s = 1): void {
+  const p = layer.params;
+  const path = (items: DrawItem[]) => {
+    const pp = env.makePath();
+    tracePath(pp, items, region.x0, region.y0, 0, 0, s);
+    return pp;
+  };
+  ctx.clearRect(0, 0, region.w * s, region.h * s);
+  if (p.fill && list.fill.length) {
+    if (p.fill.gradient && list.gradient) {
+      const g = list.gradient;
+      const grad = ctx.createLinearGradient((g.x0 - region.x0) * s, (g.y0 - region.y0) * s, (g.x1 - region.x0) * s, (g.y1 - region.y0) * s);
+      grad.addColorStop(0, rgba(p.fill.color, p.fill.alpha));
+      grad.addColorStop(1, rgba(p.fill.gradient.color, p.fill.gradient.alpha));
+      ctx.fillStyle = grad;
+    } else {
+      ctx.fillStyle = rgba(p.fill.color, p.fill.alpha);
+    }
+    ctx.fill(path(list.fill), 'nonzero');
+  }
+  if (!p.stroke || (!list.stroke.length && !list.marks.length)) return;
+  const tmp = env.makeCanvas(region.w * s, region.h * s);
+  const t = tmp.getContext('2d', CTX_OPTS) as unknown as Ctx | null;
+  if (!t) return;
+  const solid = rgba(p.stroke.color, 1);
+  if (list.stroke.length && list.strokeR > 0) {
+    t.strokeStyle = solid;
+    t.lineWidth = 2 * list.strokeR * s;
+    t.lineJoin = 'round';
+    t.lineCap = 'round';
+    t.stroke(path(list.stroke));
+  }
+  if (list.marks.length) {
+    t.fillStyle = solid;
+    t.fill(path(list.marks), 'nonzero');
+  }
+  ctx.save();
+  ctx.globalAlpha = p.stroke.alpha;
+  ctx.drawImage(tmp as CanvasImageSource, 0, 0);
+  ctx.restore();
+}
+
+/** MM222: `rasterizeTextLayerCanvas` for a shape layer. */
+export function rasterizeShapeLayerCanvas(layer: ShapeLayer, W: number, H: number, env: CanvasEnv = browserCanvasEnv, maxS = SUPERSAMPLE): { x0: number; y0: number; w: number; h: number; s: number; canvas: AnyCanvas } | null {
+  const list = shapeDrawList(layer, W, H);
+  if (!list) return null;
+  const region = shapeRegion(list, W, H);
+  if (!region) return null;
+  const s = Math.min(maxS, supersampleFor(region.w, region.h));
+  const canvas = env.makeCanvas(region.w * s, region.h * s);
+  const ctx = canvas.getContext('2d', CTX_OPTS) as unknown as Ctx | null;
+  if (!ctx) return null;
+  drawShapeLayer(ctx, layer, list, region, env, s);
+  return { ...region, s, canvas };
+}
+
+/** Any content layer's preview raster. */
+export function rasterizeContentLayerCanvas(layer: ContentLayer, W: number, H: number, env: CanvasEnv = browserCanvasEnv, maxS = SUPERSAMPLE) {
+  return layer.kind === 'shape' ? rasterizeShapeLayerCanvas(layer, W, H, env, maxS) : rasterizeTextLayerCanvas(layer, W, H, env, maxS);
 }
