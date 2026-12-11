@@ -87,6 +87,7 @@
         "editCount_other": "{{count}} lượt chỉnh sửa",
         "cost": "{{steps}}, dùng {{edits}} trong hạn mức hôm nay (kế hoạch đã được tính rồi).",
         "costUnlimited": "{{steps}}. Lượt chỉnh sửa của bạn không giới hạn.",
+        "costFree_other": "Dựng chạy {{count}} bước này mà không tốn thêm lượt nào (kế hoạch đã được tính rồi).",
         "capped_other": "Hôm nay bạn còn {{count}} lượt chỉnh sửa, nên quá trình dựng chạy đến bước {{n}}.",
         "cappedMax": "Mỗi lần dựng chạy tối đa {{max}} bước, nên lần này chạy đến bước {{n}}.",
         "noneLeft": "Hôm nay bạn đã hết lượt chỉnh sửa nên chưa thể bắt đầu dựng. Lượt sẽ được làm mới vào nửa đêm theo giờ UTC.",

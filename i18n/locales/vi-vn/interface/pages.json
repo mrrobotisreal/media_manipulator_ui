@@ -844,7 +844,7 @@
           },
           "plan": {
             "title": "Lên kế hoạch chỉnh sửa",
-            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Trong Darkroom, kế hoạch có nút Dựng thay vào đó: nút này chạy lần lượt từng bước, đọc lại dự án của bạn giữa các bước và dừng ở bước đầu tiên không thể thực hiện. Mỗi bước là một bước hoàn tác riêng, và Hoàn tác toàn bộ bản dựng đưa dự án về như trước bước đầu tiên. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn và mỗi bước dựng dùng thêm; bảng hiển thị cả hai trước khi bạn nhấn bất cứ nút nào. {{brand}} chỉ dựng từ các tệp trong khay phương tiện của bạn, nên không bao giờ tự bịa ra cảnh quay hay nhạc."
+            "body": "Với một thay đổi lớn hơn, Lên kế hoạch chỉnh sửa giúp {{brand}} viết toàn bộ chỉnh sửa thành các bước trước. Bạn có thể thực hiện một bước, hoặc tất cả các bước. Trong Darkroom, kế hoạch có nút Dựng thay vào đó: nút này chạy lần lượt từng bước, đọc lại dự án của bạn giữa các bước và dừng ở bước đầu tiên không thể thực hiện. Mỗi bước là một bước hoàn tác riêng, và Hoàn tác toàn bộ bản dựng đưa dự án về như trước bước đầu tiên. Một kế hoạch dùng nhiều lượt chỉnh sửa hằng ngày của bạn, và bảng cho bạn biết bao nhiêu lượt trước khi bạn nhấn nút; chạy các bước của nó bằng Dựng không tốn thêm lượt nào. {{brand}} chỉ dựng từ các tệp trong khay phương tiện của bạn, nên không bao giờ tự bịa ra cảnh quay hay nhạc."
           },
           "undo": {
             "title": "Hoàn tác",
