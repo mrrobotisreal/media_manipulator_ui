@@ -4565,13 +4565,13 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
   {
     slug: 'ai-image-upscaler',
     name: 'AI Image Upscaler',
-    h1: 'AI Image Upscaler: Enlarge Photos 2x or 4x Online',
+    h1: 'AI Image Upscaler: Enlarge Photos 2x, 4x or 8x Online',
     tagline:
       'Enlarge a small or soft photo with a Real-ESRGAN model that rebuilds fine detail instead of just stretching pixels.',
-    metaTitle: 'AI Image Upscaler: Enlarge Photos 2x or 4x | Media Manipulator',
+    metaTitle: 'AI Image Upscaler: 2x, 4x or 8x | Media Manipulator',
     metaDescription:
-      `Upscale a low-resolution photo 2x or 4x with AI that restores edges and texture. Runs on our own GPU, outputs PNG. ${RETENTION_PROMISE}.`,
-    ogTitle: 'AI Image Upscaler: Enlarge Photos 2x or 4x',
+      `Upscale a low-resolution photo 2x or 4x, or a small image 8x, with AI that restores edges and texture. Runs on our own GPU, outputs PNG. ${RETENTION_PROMISE}.`,
+    ogTitle: 'AI Image Upscaler: Enlarge Photos 2x, 4x or 8x',
     ogDescription:
       'Enlarge small or soft photos with a Real-ESRGAN AI model that rebuilds detail instead of stretching pixels.',
     category: 'ai',
@@ -4583,30 +4583,31 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       defaultOutputFormat: 'png',
       title: 'Upscale an image with AI',
       description:
-        'Upload a photo. AI Upscale is already selected and locked, with the output set to PNG. Pick 2x or 4x and a model (photo or anime), then convert.',
+        'Upload a photo. AI Upscale is already selected and locked, with the output set to PNG. Pick a size (2x, 4x, or 8x for small images where it is offered) and a model (photo or anime), then convert.',
     },
     intro:
-      'This page opens the image converter with AI Upscale locked in and the output set to PNG. The server runs realesrgan-ncnn-vulkan, the Vulkan build of Real-ESRGAN, on a GPU we own: the default model is realesrgan-x4plus at 4x, with realesrgan-x4plus-anime and realesr-animevideov3 available for drawings and animation frames, and 2x as an alternative scale. Rather than interpolating between your existing pixels, the network predicts what edges, skin, fabric and foliage look like at the larger size and draws that detail in. The result is written as a lossless PNG so no new compression artifacts are stacked on top of the synthesized detail.',
+      'This page opens the image converter with AI Upscale locked in and the output set to PNG. The server runs realesrgan-ncnn-vulkan, the Vulkan build of Real-ESRGAN, on a GPU we own: the default model is realesrgan-x4plus at 4x, with realesrgan-x4plus-anime and realesr-animevideov3 available for drawings and animation frames, 2x as a smaller size and, where the form offers it, 8x for small images. Rather than interpolating between your existing pixels, the network predicts what edges, skin, fabric and foliage look like at the larger size and draws that detail in. The result is limited to about 67 megapixels, and the form tells you before you convert which sizes your image can take. It is written as a lossless PNG so no new compression artifacts are stacked on top of the synthesized detail.',
     whatItDoes: [
-      'Enlarges an image to 2x or 4x its width and height with a Real-ESRGAN model running on our GPU.',
+      'Enlarges an image to 2x or 4x its width and height with a Real-ESRGAN model running on our GPU, and to 8x for images up to about 1 megapixel where the form offers it.',
       'Lets you choose between a photo model and two anime-style models in the form; 4x and the photo model are preselected.',
       'Always outputs PNG; the API forces the .png extension for this operation.',
-      'Tiles the image automatically on the GPU so large inputs do not run out of video memory.',
-      'Spends one AI job from the daily AI allowance, a counter of its own; the everyday allowance for conversions is not touched.',
+      'Tiles the image automatically on the GPU so large inputs do not run out of video memory, and refuses a result over 67,108,864 pixels before the GPU starts, naming the largest size that fits.',
+      'Spends one AI job from the daily AI allowance, a counter of its own, whatever the size; the everyday allowance for conversions is not touched.',
     ],
     flowSteps: [
       { title: 'Upload a small or soft image', description: 'JPG, PNG or WebP. The smaller the input, the more the model has to invent.' },
-      { title: 'Pick 4x or 2x and a model', description: 'realesrgan-x4plus for photos, the anime models for line art and cartoon frames.' },
-      { title: 'Real-ESRGAN runs on the GPU', description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png' },
-      { title: 'Download the PNG', description: 'converted.png at 2x or 4x the original pixel dimensions.' },
+      { title: 'Pick a size and a model', description: '4x is preselected, 2x is smaller and 8x, where offered, is for small images. realesrgan-x4plus for photos, the anime models for line art and cartoon frames.' },
+      { title: 'Real-ESRGAN runs on the GPU', description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png, twice in a row for 8x' },
+      { title: 'Download the PNG', description: 'converted.png at 2x, 4x or 8x the original pixel dimensions.' },
     ],
     advancedDetails: [
       'The call is UpscaleImage in ai_tools.go. It launches realesrgan-ncnn-vulkan with -n for the model, -s for the scale, -t 0 for automatic tile size, -g for the GPU index and -f png; the Vulkan ICD is pinned by environment variables so the loader always finds the NVIDIA driver.',
-      'Only scales 2 and 4 and only the three model names realesrgan-x4plus, realesrgan-x4plus-anime and realesr-animevideov3 are accepted; anything else is rejected before the job starts.',
-      '2x runs the same x4 network at half scale. The form carries a note that 2x can look slightly cropped or zoomed on some images, which was observed on the server with a 640 x 360 photo; the API deliberately does not hide this by running 4x and downscaling.',
+      'Only sizes 2, 4 and 8 and only the three model names realesrgan-x4plus, realesrgan-x4plus-anime and realesr-animevideov3 are accepted; anything else is rejected before the job starts. 8 is accepted only while the server has 8x switched on, and the form shows it only then.',
+      'realesrgan-x4plus and realesrgan-x4plus-anime ship with 4x weights only, and realesrgan-ncnn-vulkan runs those weights whatever scale it is asked for, so their 2x can look slightly cropped or zoomed on some images; it was seen on the server with a 640 x 360 photo. realesr-animevideov3 has weights of its own for 2x. The form says so beside 2x, and the API does not quietly swap in 4x and a resize.',
+      '8x is two GPU passes in one job. realesr-animevideov3 can make it as 4x and then its own 2x. realesrgan-x4plus and realesrgan-x4plus-anime have no 2x pass of their own, so for them 8x is 4x twice, which makes a 16x image, then halved to 8x with a Lanczos filter on the server CPU. The form names the method for the model you pick before you convert.',
       'Because the AI path bypasses ImageMagick and the exiftool copy, the quality, resize, filter and metadata settings in the form do nothing here, and the PNG carries no EXIF from the original.',
-      'Pixel count grows with the square of the scale: 4x means 16 times as many pixels and 2x means 4 times. The uncompressed RGB of the output is width x height x 3 bytes, which bounds how large the PNG can be.',
-      'There is no server-side cap on input dimensions specific to this operation beyond the per-file size limit for your plan; very large inputs simply take longer, tile by tile.',
+      'Pixel count grows with the square of the size: 2x means 4 times as many pixels, 4x means 16 times and 8x means 64 times. The uncompressed RGB of the output is width x height x 3 bytes, which bounds how large the PNG can be.',
+      'The result is limited to 67,108,864 pixels (about 67 megapixels, 8,192 x 8,192), the same limit as AI image restoration. That allows up to about 1 megapixel (1,024 x 1,024) at 8x, 4 megapixels (2,048 x 2,048) at 4x and 16 megapixels (4,096 x 4,096) at 2x. The form reads your image\'s size in the browser and greys out the sizes that would not fit; the server reads it again before the GPU runs and refuses a request over the limit with the largest size that fits, and the refusal spends no AI job.',
     ],
     whyItMatters: [
       'Old digital photos, low-resolution downloads and small web images often need to be printed or shown far larger than they were captured.',
@@ -4615,13 +4616,13 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     ],
     useCases: [
       { title: 'Printing old photos', description: 'Take a 1-megapixel photo from an early camera to a size that prints well.' },
-      { title: 'Rescuing small downloads', description: 'Enlarge a 400 px product or reference image to something usable.' },
+      { title: 'Rescuing small downloads', description: 'Enlarge a 400 px product or reference image to something usable; at 8x, where offered, it comes out 3,200 px wide.' },
       { title: 'Anime and illustration', description: 'Scale up line art with realesrgan-x4plus-anime without muddy edges.' },
       { title: 'Game and video frames', description: 'Use realesr-animevideov3 on captured animation frames.' },
     ],
     whyMediaManipulator: [
       'The real binary, models and flags are named here, so you know it is Real-ESRGAN with automatic tiling and not a generic "enhance".',
-      'The 2x caveat is stated instead of hidden, and the operation is locked so there is no menu to hunt through.',
+      'The 2x caveat and how 8x is made are stated instead of hidden, and the operation is locked so there is no menu to hunt through.',
       `Runs on hardware we own; the standard tool needs no account. ${RETENTION_PROMISE}.`,
     ],
     privacyNote: `Your image is stored under uploads/<jobId>/ on our server and read directly by the realesrgan-ncnn-vulkan binary on a GPU in the same machine; the PNG it produces goes to outputs/<jobId>/converted.png. No outside AI provider is involved and your image is not used to train anything. As with every image upload, an automated analysis step on our server runs a local vision model over the file once and stores its summary with the job. The result has no EXIF from the original, because AI operations skip the metadata copy. ${RETENTION_PROMISE}.`,
@@ -4629,24 +4630,29 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       supportedInputFormats: ['jpg', 'jpeg', 'png', 'webp'],
       supportedOutputFormats: ['png'],
       processingNotes: [
-        'Output is PNG. Size limits and the daily AI allowance depend on your plan and are shown in the form, not fixed on this page.',
+        'Output is PNG, at most about 67 megapixels at any size. File-size limits and the daily AI allowance depend on your plan and are shown in the form, not fixed on this page.',
       ],
     },
     faq: [
       {
         question: 'Is the AI upscaler free to use?',
         answer:
-          'Yes, within the daily AI allowance. Each upscale spends one AI job: by default 3 per day for guests and 10 with a free account, with 200 MB and 1 GB per-file caps; 100 and 200 on Premium and Pro. That allowance is separate from the everyday one, so your conversions are unaffected. The live numbers are on /pricing.',
+          'Yes, within the daily AI allowance. Each upscale spends one AI job whatever the size, from an allowance separate from the everyday one, so your conversions are unaffected. How many AI jobs a day and how large a file your plan allows are shown in the form above, and every plan\'s live numbers are on /pricing.',
       },
       {
         question: 'How is this different from the image resizer?',
         answer:
-          'The resizer runs ImageMagick, which interpolates existing pixels and makes a larger but softer image. This tool runs a trained Real-ESRGAN network that synthesizes edges and texture at the larger size. It is an inference, not recovered data.',
+          'The resizer runs ImageMagick, which interpolates existing pixels and makes a larger but softer image. This tool runs a trained Real-ESRGAN network that synthesizes edges and texture at the larger size. It is an inference, not recovered data. It runs one model per job; to compare several upscaling models on the same image side by side, use AI image restoration.',
       },
       {
-        question: 'Should I pick 2x or 4x?',
+        question: 'Should I pick 2x, 4x or 8x?',
         answer:
-          '4x is the default and gives the most consistent output. 2x runs the same network at half scale and can look slightly cropped on some images, so if 4x is more than you need, consider 4x followed by a resize down.',
+          '4x is the default and gives the most consistent output. With the photo and anime models, 2x runs their 4x weights and can look slightly cropped on some images, so if 4x is more than you need, consider 4x followed by a resize down. 8x, where the form offers it, is for small images up to about 1 megapixel: it takes two passes and longer, and the bigger the jump, the more of the detail is invented.',
+      },
+      {
+        question: 'Why can I not choose 8x, or 4x, for my image?',
+        answer:
+          'The result is limited to 67,108,864 pixels, about 67 megapixels. The form reads your image\'s size and greys out any size whose result would pass that, with the largest size that fits; the server checks again before the GPU runs, and a refused request spends no AI job. If 8x is not in the list at all, it is not switched on yet.',
       },
       {
         question: 'Which model is right for drawings?',
@@ -4656,7 +4662,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Why is the output PNG and so large?',
         answer:
-          'PNG is forced so the synthesized detail is not immediately damaged by JPEG compression. A 4x result has 16 times the pixels, so the file is large; compress it to JPG or WebP afterward for sharing.',
+          'PNG is forced so the synthesized detail is not immediately damaged by JPEG compression. A 4x result has 16 times the pixels and an 8x result 64 times, so the file is large; compress it to JPG or WebP afterward for sharing.',
       },
       {
         question: 'Can it fix a blurry or out-of-focus photo?',
@@ -4670,7 +4676,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       },
     ],
     related: [
-      { label: 'AI image restoration', to: '/tools/ai-image-restoration', description: 'Clean compression and noise before or after enlarging.' },
+      { label: 'AI image restoration', to: '/tools/ai-image-restoration', description: 'Compare upscaling models side by side, and clean compression and noise.' },
       { label: 'Image resizer', to: '/tools/image-resizer', description: 'Bring a 4x result down to the exact size you need.' },
       { label: 'Compress image', to: '/tools/compress-image', description: 'Turn the large PNG into a shareable JPG or WebP.' },
       { label: 'Remove background from image', to: '/tools/remove-background-from-image', description: 'Cut the enlarged subject out onto transparency.' },
@@ -4684,13 +4690,13 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
           'Input: a 92 KB, 640 x 360 JPEG thumbnail of a landscape. Settings left at the preset: 4x, photo model, PNG output. The server runs realesrgan-ncnn-vulkan -n realesrgan-x4plus -s 4 -t 0 -f png and writes converted.png at 2560 x 1440 pixels, 16 times the original 230,400 pixels. The uncompressed output is 2560 x 1440 x 3 = 11 MB of RGB, and the PNG lands below that depending on how much sky and flat colour it contains, so expect several megabytes from a 92 KB input. The GPU pass over the automatically chosen tiles is a matter of seconds for an output of this size; the PNG encode and download of a multi-megabyte file take a noticeable share of the total.',
       },
       {
-        title: 'A 1200 x 800 photo at 2x',
+        title: 'A 320 x 240 picture at 8x',
         body:
-          'Input: a 480 KB, 1200 x 800 JPEG of a person. Choose 2x and keep the photo model. The output is a 2400 x 1600 PNG, 3.84 megapixels, four times the original 0.96. Uncompressed that is 11.5 MB of RGB, and the PNG will be some fraction of it. Because 2x runs the x4 network at half scale, inspect the edges for the slight crop or zoom the form warns about; if it appears, run 4x instead and resize the 4800 x 3200 result down to 2400 x 1600 with the image resizer, which costs one more operation.',
+          'Input: a 320 x 240 PNG, 76,800 pixels. Where the form offers 8x, choose it and keep the photo model. The 8x result is 2,560 x 1,920, about 4.9 megapixels, well inside the limit. realesrgan-x4plus has no 2x pass of its own, so the server runs it at 4x to 1,280 x 960, again at 4x to 5,120 x 3,840, and halves that with a Lanczos filter to 2,560 x 1,920; the form names this method before you convert. Both passes run in one job and spend one AI job. Expect it to take clearly longer than 4x, because the second pass works on an image 16 times the size of the first. A 1,600 x 1,200 photo would be about 123 megapixels at 8x, so the form greys 8x out for it and offers 4x.',
       },
     ],
     whenNotToUse:
-      'Do not upscale an image that is already large and sharp: a 12-megapixel photo at 4x becomes a 192-megapixel PNG that is slow to produce, hundreds of megabytes uncompressed, and gains nothing visible. Do not rely on it for faces, text, logos or anything where the exact original must be preserved, because the added detail is predicted, not recovered, and small text can come out as plausible but wrong letters. Heavy motion blur and missed focus are not fixed by resolution. If you only need a specific pixel size from a larger original, the plain resizer is faster and cheaper.',
+      'Do not upscale an image that is already large and sharp: it gains nothing visible, and the result is limited to about 67 megapixels, so a 12-megapixel photo can go to 2x at most (48 megapixels) and is refused at 4x, which would be 192. Do not rely on it for faces, text, logos or anything where the exact original must be preserved, because the added detail is predicted, not recovered, and small text can come out as plausible but wrong letters. Heavy motion blur and missed focus are not fixed by resolution. If you only need a specific pixel size from a larger original, the plain resizer is faster and cheaper.',
     primaryKeyword: 'ai image upscaler',
     secondaryKeywords: [
       'upscale image online',
@@ -4698,6 +4704,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       'increase image resolution',
       'real-esrgan online',
       'make small image bigger',
+      'upscale image 8x',
     ],
   },
   {
