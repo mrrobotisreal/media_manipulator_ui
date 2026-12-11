@@ -6070,7 +6070,7 @@ const itToolPages = {
         {
           label: 'Restauro video con IA',
           to: '/tools/ai-video-restoration',
-          description: 'Il restauro lavora su spezzoni di 15 secondi o meno; taglia prima.',
+          description: 'Il restauro lavora su spezzoni brevi; taglia prima.',
         },
         {
           label: 'Darkroom',
@@ -6686,14 +6686,15 @@ const itToolPages = {
       metaDescription: 'Strumento gratuito di restauro video con IA. Passa una breve clip attraverso i modelli di super-risoluzione Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT e VRT sulla nostra GPU e scarica tutti i risultati in un unico pacchetto.',
       ogTitle: 'Restauro video con IA: confronta Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT e VRT',
       ogDescription: 'Scegli uno spezzone del tuo video, seleziona i modelli di restauro e scarica un unico pacchetto con ogni versione migliorata più l\'originale per il confronto A/B.',
-      intro: 'I modelli di restauro video non sono d\'accordo tra loro. Un upscaler GAN come Real-ESRGAN produce singoli fotogrammi nitidi che possono sfarfallare in movimento; un transformer video come VRT mantiene stabile la sequenza ma può ammorbidire i dettagli. L\'unico modo onesto per scegliere è passare lo stesso filmato attraverso tutti e guardare. Questa pagina fa esattamente questo su uno spezzone di al massimo 15 secondi: estrae i fotogrammi, esegue i sei modelli che scegli sulla nostra GPU, ricompone ogni risultato in un MP4 al frame rate della sorgente con l\'audio originale e impacchetta tutto, compreso lo spezzone intatto, in un unico archivio per il confronto affiancato. Ogni numero qui sotto viene dalla pipeline così come gira oggi.',
+      intro: 'I modelli di restauro video non sono d\'accordo tra loro. Un upscaler GAN come Real-ESRGAN produce singoli fotogrammi nitidi che possono sfarfallare in movimento; un transformer video come VRT mantiene stabile la sequenza ma può ammorbidire i dettagli. L\'unico modo onesto per scegliere è passare lo stesso filmato attraverso tutti e guardare. Questa pagina fa esattamente questo su uno spezzone breve: estrae i fotogrammi, esegue i sei modelli che scegli sulla nostra GPU, ricompone ogni risultato in un MP4 al frame rate della sorgente con l\'audio originale e impacchetta tutto, compreso lo spezzone intatto, in un unico archivio per il confronto affiancato. Quando sai quale modello si adatta al tuo filmato, la modalità Video lungo dei piani a pagamento fa girare quel solo modello su minuti dello stesso video. La durata delle clip del tuo piano è indicata nella riga dei limiti in cima a questa pagina.',
       whatItDoes: [
-        'Taglia lo spezzone che selezioni (da 0.5 a 15 secondi, al massimo 450 fotogrammi al tuo frame rate) con precisione al fotogramma, insieme al suo audio.',
+        'Taglia lo spezzone che selezioni, da mezzo secondo fino alla durata delle clip del tuo piano (il tetto di fotogrammi viene verificato rispetto al tuo frame rate reale), con precisione al fotogramma, insieme al suo audio.',
         'Esegue qualsiasi combinazione di Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT e VRT; i primi tre migliorano fotogramma per fotogramma, gli ultimi tre restaurano la sequenza nel suo insieme.',
         'Sceglie 4x per le sorgenti fino a 540p e 2x oltre, perché ogni modello esegue la sua rete nativa 4x e il risultato 2x è una riduzione Lanczos al momento della ricomposizione.',
         'Ricompone ogni risultato con libx264 a CRF 16 all\'esatta frazione di frame rate della sorgente e riallega l\'audio.',
         'Impacchetta original/clip.mp4, una cartella per modello, i fotogrammi PNG migliorati facoltativi per i modelli fotogramma per fotogramma, manifest.json e README.txt in un unico tar.gz.',
         'Prosegue quando un modello fallisce: la sua cartella riceve un FAILED.txt, il manifest registra il motivo e ogni altro risultato viene comunque consegnato.',
+        'In modalità Video lungo (piani a pagamento), fa girare un solo modello, Real-ESRGAN o BasicVSR++, su minuti di un video, a parti, poi ricompone le parti e l\'audio in un unico MP4.',
       ],
       flowSteps: [
         {
@@ -6701,12 +6702,12 @@ const itToolPages = {
           description: 'Fino a 1920 x 1080; le sorgenti lunghe vanno bene perché viene elaborato solo lo spezzone.',
         },
         {
-          title: 'Seleziona uno spezzone',
-          description: 'Trascina le maniglie per scegliere fino a 15 secondi; si consigliano 10 secondi o meno e il selettore ti avvisa oltre quella soglia.',
+          title: 'Scegli Confronta i modelli o Video lungo, poi seleziona un tratto',
+          description: 'Confronta i modelli fa passare una clip breve in più modelli; Video lungo (piani a pagamento) fa girare un solo modello su un tratto molto più lungo. Le maniglie si fermano al limite del tuo piano, e uno spezzone più breve si confronta altrettanto bene.',
         },
         {
-          title: 'Scegli i modelli e se includere i fotogrammi',
-          description: 'Uno qualsiasi dei sei; il selettore mostra una stima dei tempi per modello, calcolata dai secondi per fotogramma pubblicati dal server.',
+          title: 'Scegli i modelli e controlla il costo',
+          description: 'Uno qualsiasi dei sei (uno solo in Video lungo); il selettore mostra una stima dei tempi calcolata dai secondi per fotogramma pubblicati dal server, e la riga sotto il pulsante di avvio indica quanti lavori IA consuma l\'esecuzione e quanti te ne restano oggi.',
         },
         {
           title: 'Segui le fasi',
@@ -6718,13 +6719,14 @@ const itToolPages = {
         },
       ],
       advancedDetails: [
-        'La clip di riferimento viene tagliata con ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac, poi i fotogrammi vengono estratti con -vsync 0 in PNG numerati; se il conteggio supera 450, i fotogrammi in eccesso vengono scartati.',
+        'La clip di riferimento viene tagliata con ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac, poi i fotogrammi vengono estratti con -vsync 0 in PNG numerati; se il conteggio supera il tetto di fotogrammi, quelli in eccesso vengono scartati.',
         'Real-ESRGAN esegue realesrgan-ncnn-vulkan con il modello realesrgan-x4plus, scala 4 e tile da 256 px. SwinIR usa i pesi GAN 003_realSR_BSRGAN SwinIR-L x4 e HAT usa Real_HAT_GAN_SRx4, entrambi con inferenza a tile (tile da 320 px, sovrapposizione di 32 px) così i fotogrammi 1080p entrano in memoria.',
         'BasicVSR++ esegue il generatore REDS4 c64n7 tramite mmagic in finestre di 16 fotogrammi; RVRT (001_RVRT_videosr_bi_REDS_30frames) e VRT (001_VRT_videosr_bi_REDS_6frames) girano tramite i rispettivi script di test KAIR con tile temporali di 30 e 12 fotogrammi e tile spaziali di 128 x 128.',
         'La ricomposizione è uniforme: ffmpeg -framerate FPS_FRACTION -i frames/%06d.png [-i clip.mp4 -map 0:v -map 1:a -c:a aac] [-vf scale=iw/2:ih/2:flags=lanczos] -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -movflags +faststart -shortest. La frazione di frame rate, ad esempio 30000/1001, è presa alla lettera da ffprobe, così l\'audio resta sincronizzato.',
         'I modelli girano in un ordine fisso, Real-ESRGAN, BasicVSR++, SwinIR, RVRT, HAT, VRT, sotto un lease dello scheduler GPU con budget di VRAM rispettivamente di 3, 11, 9, 12, 10 e 14 GB, un solo lavoro di restauro alla volta su tutto il server e un timeout di 75 minuti per modello.',
         'Le stime per fotogramma pubblicate che il selettore moltiplica per il tuo numero di fotogrammi sono 0.8 s (Real-ESRGAN), 1.0 s (BasicVSR++), 3.0 s (RVRT), 3.5 s (SwinIR), 5.0 s (HAT) e 7.0 s (VRT); sono valori predefiniti lato server che possono cambiare, non misurazioni della tua clip.',
         'Il 4x esplicito viene rifiutato per le sorgenti più alte di 1080p perché l\'output supererebbe il 4K; la modalità auto sceglie 2x da 541p a 1080p e 4x fino a 540p. I fotogrammi inclusi sono i PNG nativi 4x anche sul percorso 2x, quindi una sorgente 1080p produce fotogrammi da 7680 x 4320.',
+        'Un\'esecuzione più lunga di una parte viene tagliata con un fotogramma chiave a ogni confine di parte, divisa senza perdite con il muxer segment (-c copy) ed elaborata parte per parte: i fotogrammi di ogni parte vengono estratti, passati nel modello con un proprio lease GPU e un proprio timeout, codificati ed eliminati prima della parte successiva; poi le parti vengono unite con il demuxer concat e si aggiunge l\'audio della clip. I PNG migliorati vengono conservati solo per un\'esecuzione in una sola parte. Le esecuzioni in Video lungo hanno una coda propria, quindi non ritardano mai l\'avvio di un confronto.',
       ],
       whyItMatters: [
         'Nessun modello di restauro vince su tutti i filmati, e i confronti su fotogrammi fissi nascondono lo sfarfallio che solo la riproduzione rivela.',
@@ -6741,8 +6743,8 @@ const itToolPages = {
           description: 'Prova il 4x su materiale a 360p e 480p e giudica l\'output di classe 4K sul tuo monitor.',
         },
         {
-          title: 'Scelta del modello prima di un render lungo',
-          description: 'Scegli il modello per un lavoro di ore a partire da un test rappresentativo di 10 secondi.',
+          title: 'Scelta del modello prima di un\'esecuzione lunga',
+          description: 'Scegli il modello con un breve confronto, poi restaura con quello minuti dello stesso video in modalità Video lungo.',
         },
         {
           title: 'Download compressi',
@@ -6760,14 +6762,14 @@ const itToolPages = {
         },
         {
           title: 'Una clip 1080p di 10 secondi a scala auto con Real-ESRGAN e BasicVSR++',
-          body: 'Ingresso: un MP4 a 1920 x 1080 e 30 fps da 90 MB, la risoluzione massima accettata dallo strumento. Impostazioni: uno spezzone di 10 secondi, Real-ESRGAN e BasicVSR++, fotogrammi esclusi, scala auto. L\'estrazione produce 300 fotogrammi, entro il tetto di 450 (a 60 fps lo stesso tetto limiterebbe lo spezzone a 7.5 secondi). Oltre i 540p auto sceglie 2x, quindi ogni modello esegue comunque la sua rete nativa 4x, producendo fotogrammi da 7680 x 4320, e la ricomposizione applica scale=iw/2:ih/2:flags=lanczos per consegnare MP4 a 3840 x 2160 e CRF 16. Le stime pubblicate danno circa 4 minuti per Real-ESRGAN (0.8 s x 300) e 5 minuti per BasicVSR++ (1.0 s x 300), quindi il lavoro termina ben entro il timeout di 75 minuti per modello e l\'archivio contiene due MP4 in 4K, la clip originale, manifest.json e README.txt.',
+          body: 'Ingresso: un MP4 a 1920 x 1080 e 30 fps da 90 MB, la risoluzione massima accettata dallo strumento. Impostazioni: uno spezzone di 10 secondi, Real-ESRGAN e BasicVSR++, fotogrammi esclusi, scala auto. L\'estrazione produce 300 fotogrammi, entro il tetto di fotogrammi (una sorgente a 60 fps avrebbe la metà dei secondi). Oltre i 540p auto sceglie 2x, quindi ogni modello esegue comunque la sua rete nativa 4x, producendo fotogrammi da 7680 x 4320, e la ricomposizione applica scale=iw/2:ih/2:flags=lanczos per consegnare MP4 a 3840 x 2160 e CRF 16. Le stime pubblicate danno circa 4 minuti per Real-ESRGAN (0.8 s x 300) e 5 minuti per BasicVSR++ (1.0 s x 300), quindi il lavoro termina ben entro il timeout di 75 minuti per modello e l\'archivio contiene due MP4 in 4K, la clip originale, manifest.json e README.txt.',
         },
       ],
-      whenNotToUse: 'Non usare questa pagina per restaurare un intero film; è uno strumento di confronto limitato a 15 secondi e 450 fotogrammi, e già per quello l\'archivio può pesare gigabyte. Non aspettarti che inventi ciò che non è mai stato registrato: forte sfocatura di movimento, blocchi da compressione estrema e riprese molto scure migliorano ma non diventano perfette. Le sorgenti oltre 1920 x 1080 vengono rifiutate, perché il restauro è pensato per materiale a bassa risoluzione e il 2x di 1080p è già 4K. Se la tua clip ha bisogno solo di un file più piccolo, di un cambio di formato o di un taglio, il compressore, il convertitore e lo strumento di taglio lo fanno in pochi secondi senza GPU.',
+      whenNotToUse: 'Non usare questa pagina per restaurare un intero film; i confronti sono clip brevi e la modalità Video lungo copre minuti, non ore, e anche un archivio breve può pesare gigabyte. Non aspettarti che inventi ciò che non è mai stato registrato: forte sfocatura di movimento, blocchi da compressione estrema e riprese molto scure migliorano ma non diventano perfette. Le sorgenti oltre 1920 x 1080 vengono rifiutate, perché il restauro è pensato per materiale a bassa risoluzione e il 2x di 1080p è già 4K. Se la tua clip ha bisogno solo di un file più piccolo, di un cambio di formato o di un taglio, il compressore, il convertitore e lo strumento di taglio lo fanno in pochi secondi senza GPU.',
       whyMediaManipulator: [
         'Sei modelli di livello scientifico dietro un unico caricamento, con pesi, dimensioni dei tile e comando di ricomposizione dichiarati in questa pagina anziché nascosti dietro un marchio.',
         'Tutto gira sulla nostra GPU; il tuo filmato non va mai a un fornitore di IA di terze parti e nulla viene usato per l\'addestramento.',
-        'Un restauro consuma un lavoro IA dalla tua quota giornaliera di IA, che per impostazione predefinita è di 3 al giorno senza account e 10 con un account gratuito, ed è limitato a 2 avvii l\'ora per sessione; un lavoro fallito viene rimborsato. I file vengono conservati 24 ore per gli ospiti; con un account gratuito scegli da 24 ore a 2 anni.',
+        'Un restauro consuma lavori IA dalla tua quota giornaliera di IA in base alla durata: uno per ogni tratto iniziato della clip (la durata del tratto è indicata nella riga dei limiti e il costo compare prima dell\'avvio). Gli avvii sono limitati a 2 l\'ora per sessione, e un lavoro fallito restituisce tutti i suoi lavori IA. I file vengono conservati 24 ore per gli ospiti; con un account gratuito scegli da 24 ore a 2 anni.',
       ],
       privacyNote: 'Il tuo caricamento passa dal browser al nostro bucket di archiviazione e viene scaricato sul nostro server GPU, dove FFmpeg taglia lo spezzone e i sei modelli girano come processi locali; nessun fornitore esterno di IA è coinvolto e nulla viene usato per l\'addestramento. Solo lo spezzone selezionato viene decodificato in fotogrammi; il resto della sorgente non viene mai elaborato. L\'oggetto di origine, i fotogrammi di lavoro, gli MP4 per modello conservati per il visualizzatore di confronto e l\'archivio dei risultati sono tutti registrati nel registro di conservazione e vengono eliminati alla fine del periodo, e il link dell\'archivio scade dopo 6 ore. I file vengono conservati 24 ore per gli ospiti; con un account gratuito scegli da 24 ore a 2 anni. I lavori di restauro non passano per l\'analisi automatica dei contenuti che ricevono le conversioni standard.',
       faq: [
@@ -6776,8 +6778,8 @@ const itToolPages = {
           answer: 'Dipende dal filmato, ed è per questo che esiste questo strumento. Gli upscaler GAN come Real-ESRGAN e HAT producono fotogrammi nitidi che possono sfarfallare in movimento; i modelli di sequenza come BasicVSR++, RVRT e VRT usano i fotogrammi vicini per la stabilità e possono risultare più morbidi. Passa il tuo spezzone attraverso tutti e giudica in movimento.',
         },
         {
-          question: 'Perché la clip è limitata a 15 secondi e 450 fotogrammi?',
-          answer: 'Il restauro è costoso per ogni fotogramma: la stima pubblicata per il solo VRT è di 7 secondi a fotogramma a 4x. Il tetto di fotogrammi viene verificato rispetto al tuo frame rate reale, quindi una sorgente a 60 fps è limitata a 7.5 secondi. Uno spezzone breve basta per giudicare la qualità prima di un restauro più lungo altrove.',
+          question: 'Perché la clip di confronto è breve, e posso restaurare un video intero?',
+          answer: 'Il restauro è costoso per ogni fotogramma: la stima pubblicata per il solo VRT è di 7 secondi a fotogramma a 4x, e un confronto esegue fino a sei modelli uno dopo l\'altro. Il tetto di fotogrammi viene verificato rispetto al tuo frame rate reale, quindi una sorgente a 60 fps ha la metà dei secondi di una a 30 fps. Per restaurare minuti di un video, usa la modalità Video lungo con un piano a pagamento: un solo modello, Real-ESRGAN o BasicVSR++, su tutto il tratto. La pagina dei prezzi indica le durate di ogni piano.',
         },
         {
           question: 'Come funziona la scelta tra 2x e 4x?',
@@ -6800,14 +6802,14 @@ const itToolPages = {
           answer: 'I fotogrammi per la stima di ciascun modello, sommati sui modelli scelti, visto che girano uno dopo l\'altro: 0.8, 1.0, 3.0, 3.5, 5.0 e 7.0 secondi per fotogramma per Real-ESRGAN, BasicVSR++, RVRT, SwinIR, HAT e VRT. Una clip da 300 fotogrammi attraverso tutti e sei richiede circa 100 minuti; con il solo Real-ESRGAN circa 4.',
         },
         {
-          question: 'Quanti restauri posso eseguire, e costano un lavoro IA?',
-          answer: 'Avviare un restauro consuma un lavoro IA: per impostazione predefinita 3 al giorno senza account, 10 con un account gratuito, 100 con Premium e 200 con Pro, più un limite di 2 avvii l\'ora per sessione. Un lavoro che fallisce del tutto viene rimborsato. Consulta la pagina dei prezzi per i numeri aggiornati.',
+          question: 'Quanti lavori IA costa un restauro?',
+          answer: 'Un lavoro IA per ogni tratto iniziato della clip, qualunque sia il numero di modelli; la durata del tratto è indicata nella riga dei limiti e il costo esatto compare sotto il pulsante di avvio prima di partire. Un\'esecuzione che richiede più lavori IA di quanti te ne restano oggi non parte, e non viene conteggiato nulla. Un lavoro che fallisce del tutto restituisce tutti i suoi lavori IA. Gli avvii sono inoltre limitati a 2 l\'ora per sessione. La pagina dei prezzi indica i lavori IA giornalieri di ogni piano.',
         },
       ],
       supportedFormats: {
         maxFileNotes: [
-          'Gli spezzoni sono limitati a 15 secondi o 450 fotogrammi (il valore più basso al frame rate del tuo video); si consigliano 10 secondi o meno.',
-          'La risoluzione della sorgente è limitata a 1920×1080: il restauro è pensato per filmati a bassa risoluzione, e l\'output 4x di 1080p è già oltre il 4K.',
+          'Gli spezzoni sono limitati dalla durata del tuo piano e dal tetto di fotogrammi corrispondente al frame rate reale del tuo video; la riga dei limiti in cima alla pagina mostra i tuoi.',
+          'La risoluzione della sorgente è limitata a 1920×1080 per i confronti e a 1280×720 in Video lungo: il restauro è pensato per filmati a bassa risoluzione, e l\'output 4x di 1080p è già oltre il 4K.',
         ],
         processingNotes: [
           'I modelli girano dal più veloce al più lento (Real-ESRGAN per primo, VRT per ultimo), così i risultati parziali sono disponibili presto.',
