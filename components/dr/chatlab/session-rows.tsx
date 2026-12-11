@@ -139,7 +139,7 @@ export default function SessionRows({ sessions, hrefFor, activeId, onNavigate, d
 
       {/* Rename dialog */}
       <Dialog open={!!renaming} onOpenChange={(o) => !o && setRenaming(null)}>
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent className="sm:max-w-sm" aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle>Rename chat</DialogTitle>
           </DialogHeader>
