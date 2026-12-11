@@ -675,7 +675,7 @@
       "roomSize": "Tamanho da sala",
       "roomRange": "0% a 100%",
       "wetDry": "Mistura wet/dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Seco ← → Molhado"
     },
     "delay": {
       "title": "Delay e eco",

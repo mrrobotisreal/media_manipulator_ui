@@ -249,7 +249,7 @@
           "Converta entre MP3, WAV, AAC, OGG, FLAC, ALAC, Opus, AC3",
           "Corte, fade in/out, normalize e amplifique",
           "Predefinições de equalização, largura estéreo, pan, balanço, conversão para mono",
-          "Reverb, delay, chorus, flanger, tremolo, vibrato",
+          "Reverb, delay, chorus, flanger, trêmolo, vibrato",
           "Redução de ruído, remoção de zumbido, declip, remoção de silêncio",
           "Mudança de tom, alongamento temporal, áudio espacial"
         ]
@@ -1448,7 +1448,7 @@
             ],
             "bullets": [
               "páginas visualizadas e por quanto tempo você esteve ativamente envolvido com elas;",
-              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
+              "quais partes de uma página você olha e onde clica nela, apenas como posições, nunca o que você digita;",
               "qual ferramenta você usou e o resultado: arquivo selecionado, envio iniciado ou com falha, trabalho iniciado, concluído ou com falha, resultado pré-visualizado, download iniciado ou concluído;",
               "a extensão, o tamanho e o tipo de mídia do arquivo que você processou;",
               "as configurações de ferramenta que você escolheu, registradas como valores predefinidos ou faixas, e não como texto livre;",
@@ -2926,7 +2926,7 @@
     },
     "darkroomTip": "Renderize uma fala no ElevenLabs, baixe e solte o áudio na biblioteca de mídia do Darkroom para colocá-lo sob a sua edição.",
     "sumrak": "Elas também narram as histórias do Сумрак, o aplicativo para aprender russo que eu criei. <linkSumrak>Leia sobre ele no winapps.io</linkSumrak>.",
-    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
+    "sumrakImageAlt": "Ícone e logotipo do aplicativo Сумрак com o slogan “Learn Russian, one nightmare at a time” (“Aprenda russo, um pesadelo de cada vez”)",
     "home": {
       "eyebrow": "Vozes",
       "title": "Ouça a voz por trás do Media Manipulator",
