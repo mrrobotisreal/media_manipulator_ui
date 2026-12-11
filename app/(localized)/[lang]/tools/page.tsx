@@ -19,6 +19,9 @@ import { SITE_NAME } from '@/lib/seo';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { getSeoOverride } from '@/lib/seoOverrides';
 import { EDITORS, editorDescriptorKey } from '@/lib/editors';
+import { RESTORATION_HREF, RestorationFeatureCard } from '@/components/restoration/restoration-feature-card';
+import { loadRestoreCapabilities } from '@/lib/loadRestoreCapabilities';
+import { restorationCardCopy } from '@/lib/restoreFeatureCopy';
 
 // MM189: Medi's entry in MM181's list of editors (its address, mark and descriptor key).
 const MEDI_EDITOR = EDITORS.find((editor) => editor.id === 'assistant')!;
@@ -73,6 +76,9 @@ export default async function ToolsIndexPage({ params }: PageParams) {
   const aperture = localizedPages.find((tool) => tool.slug === 'aperture');
   // MM189: Medi, the AI copilot, is the fourth featured card (it was in no list on this page).
   const medi = localizedPages.find((tool) => tool.slug === 'medi');
+  // MM194: AI video restoration is the fifth featured card, its numbers from the capabilities
+  // response (ISR); no card while the server has restoration switched off.
+  const restoration = restorationCardCopy(await loadRestoreCapabilities(), t, locale);
   const catalogTools = buildCatalogTools(localizedPages, {
     featuredSlugs: new Set<string>(REVIEW_INDEXED_TOOL_SLUGS),
     listedSlugs: new Set<string>(REVIEW_CATALOG_SLUGS),
@@ -199,6 +205,19 @@ export default async function ToolsIndexPage({ params }: PageParams) {
                 badge={t(editorDescriptorKey(MEDI_EDITOR.id))}
                 body={medi.tagline}
                 cta={t('toolsIndex.open')}
+              />
+            )}
+
+            {/* Featured: AI video restoration (MM194 decision 3). Quiet like the three cards above;
+                a tool, not an editor, so it also keeps its card in the AI tools grid. */}
+            {restoration && (
+              <RestorationFeatureCard
+                copy={restoration}
+                href={localizeHref(RESTORATION_HREF, locale)}
+                track="tools.featured:video-restoration"
+                section="tools-featured-video-restoration"
+                linkTestId="tools-featured-video-restoration"
+                className="mb-8"
               />
             )}
 

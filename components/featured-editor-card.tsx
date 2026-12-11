@@ -56,6 +56,11 @@ export interface FeaturedEditorCardProps {
   section?: string;
   /** MM170: `data-track` on the link (heatmap label / ui_interaction name). */
   track?: string;
+  /**
+   * MM194: fill the wrapper's height (a grid cell beside another card) and centre the content,
+   * so two cards in one row are the same height.
+   */
+  stretch?: boolean;
 }
 
 // text-success-foreground, not text-foreground: #ECEFF4 on #4ADE80 measures 1.51:1. Every
@@ -79,12 +84,13 @@ export function FeaturedEditorCard({
   linkTestId,
   section,
   track,
+  stretch = false,
 }: FeaturedEditorCardProps) {
   const idle = useAfterIdle();
   const focal = variant === 'focal';
 
   return (
-    <div className={cn('group/dr relative isolate', className)} data-testid={testId} data-section={section}>
+    <div className={cn('group/dr relative isolate', stretch && 'h-full', className)} data-testid={testId} data-section={section}>
       {focal ? (
         <Backlight
           blur={22}
@@ -104,6 +110,7 @@ export function FeaturedEditorCard({
           data-track={track}
           className={cn(
             'group block rounded-lg border border-edge bg-surface-1 p-4 shadow-[inset_0_1px_0_var(--edge-highlight)] sm:p-6',
+            stretch && 'flex h-full flex-col justify-center',
             focal
               ? 'transition-shadow duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:shadow-[var(--glow-data)] focus-visible:shadow-[var(--glow-data)]'
               : 'transition-[border-color] duration-[var(--dur-base)] ease-[var(--ease-instrument)] hover:border-data focus-visible:border-data',

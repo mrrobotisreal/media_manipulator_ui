@@ -3642,5 +3642,23 @@
     "missingBody": "This page opens when an AI app asks to connect to your account. Start the connection from the AI app.",
     "failed": "Something went wrong. Try again.",
     "retry": "Try again"
+  },
+  "restorationFeature": {
+    "title_one": "Compare {{count}} AI restoration model on your own clip",
+    "title_other": "Compare {{count}} AI restoration models on your own clip",
+    "titleFallback": "Compare AI restoration models on your own clip",
+    "badge": "Free",
+    "body": "Pick up to {{duration}} of any video and watch each model's result next to the original.",
+    "bodyFallback": "Pick a short snippet of any video and watch each model's result next to the original.",
+    "cta": "Compare models",
+    "limits": {
+      "label": "Restoration limits",
+      "clip": "Clips up to {{duration}}",
+      "source": "Source up to {{width}} × {{height}}",
+      "models_one": "{{count}} model to compare",
+      "models_other": "{{count}} models to compare",
+      "aiJob": "One AI job per run",
+      "fallback": "Short clips only, one AI job per run"
+    }
   }
 }
