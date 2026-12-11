@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useStudioStore } from '@/lib/studioStore';
+import { loadedAssetStatus, useStudioStore } from '@/lib/studioStore';
 import { useStudioBackend } from '@/lib/studio/studioBackendProvider';
 
 /**
@@ -22,7 +22,7 @@ export function useStudioProjectAssetsRefresh(projectId: string): () => Promise<
       const store = useStudioStore.getState();
       for (const a of assets) {
         if (store.assets[a.id]) continue;
-        store.upsertAsset({ asset: a, status: a.s3KeyProxy ? 'ready' : 'processing', uploadProgress: 100 });
+        store.upsertAsset({ asset: a, status: loadedAssetStatus(a), uploadProgress: 100 });
       }
     } catch {
       // The editor's own assets query picks it up on the next load.

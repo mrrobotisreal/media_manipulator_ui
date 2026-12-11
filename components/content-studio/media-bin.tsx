@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
+import { toast } from 'sonner';
 import {
   Film,
   ImageIcon,
@@ -1149,7 +1150,9 @@ const MediaTile: React.FC<{
           {actions}
         </>
       )}
-      {status === 'processing' && entry.jobId ? <IngestWatcher assetId={asset.id} jobId={entry.jobId} /> : null}
+      {status === 'processing' && entry.jobId ? (
+        <IngestWatcher assetId={asset.id} jobId={entry.jobId} derived={entry.origin === 'derive'} />
+      ) : null}
     </div>
   );
 };
@@ -1180,12 +1183,24 @@ const LutTile: React.FC<{ entry: StudioAssetEntry; manage: boolean; onDelete: ()
 };
 
 // IngestWatcher subscribes to the asset's ingest job and flips the store status
-// when the proxy is ready (or the job fails). Renders nothing.
-const IngestWatcher: React.FC<{ assetId: string; jobId: string }> = ({ assetId, jobId }) => {
+// when the proxy is ready (or the job fails). Renders nothing. MM227: a failed AI
+// derive leaves nothing behind: the API deletes the asset it created, so the entry
+// leaves the bin and a toast says nothing was added (the job's error text is server
+// English, so it stays out of the toast). A failed upload ingest keeps "Failed".
+const IngestWatcher: React.FC<{ assetId: string; jobId: string; derived?: boolean }> = ({ assetId, jobId, derived }) => {
   const setAssetStatus = useStudioStore((s) => s.setAssetStatus);
+  const removeAssetEntries = useStudioStore((s) => s.removeAssetEntries);
+  const { t } = useLocalization('interface');
   useStudioJobProgress(jobId, {
     onComplete: () => setAssetStatus(assetId, 'ready'),
-    onError: (msg) => setAssetStatus(assetId, 'failed', msg),
+    onError: (msg) => {
+      if (!derived) {
+        setAssetStatus(assetId, 'failed', msg);
+        return;
+      }
+      removeAssetEntries([assetId]);
+      toast.error(t('error:toasts.audioProcessingFailed'), { description: t('toasts.deriveNothingAdded') });
+    },
   });
   return null;
 };

@@ -275,7 +275,8 @@
     "processingAudio": "Processing audio…",
     "captionsReady": "Captions ready",
     "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "assetDeleteFailed": "Couldn't delete that media",
+    "deriveNothingAdded": "Nothing was added to the media bin. Try again in a moment."
   },
   "resultPanel": {
     "ariaLabel": "Result",
