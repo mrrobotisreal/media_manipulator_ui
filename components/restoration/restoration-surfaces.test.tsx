@@ -171,7 +171,7 @@ describe('MM194 decision 4: the limits in one line at the top of the tool page',
   it('the request failed: one sentence with no number; switched off: no line', async () => {
     reply = 'throw';
     const line = limitsLine(await restorePage());
-    expect(text(line)).toContain('Short clips only, one AI job per run');
+    expect(text(line)).toContain('Short clips, AI jobs counted by length');
     expect(text(line)).not.toMatch(/\d/);
     reply = { status: 200, body: { ...CAPS, enabled: false } };
     expect(await restorePage()).not.toContain('data-testid="restoration-limits"');

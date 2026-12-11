@@ -2261,7 +2261,9 @@
       "studioFormats": "פורמטי ייצוא של Darkroom",
       "studioAnimatedCaptions": "כתוביות מונפשות ב-Darkroom",
       "studioCaptionWordEdit": "תזמון כתוביות לפי מילה",
-      "studioCaptionLooksSaved": "סגנונות כתוביות שמורים"
+      "studioCaptionLooksSaved": "סגנונות כתוביות שמורים",
+      "restoreClipSeconds": "קליפ לשחזור וידאו ב־AI",
+      "restoreLongSeconds": "שחזור סרטונים ארוכים"
     },
     "values": {
       "yes": "כלול",
@@ -3690,7 +3692,9 @@
       "models_two": "{{count}} מודלים להשוואה",
       "models_other": "{{count}} מודלים להשוואה",
       "aiJob": "משימת AI אחת לכל הרצה",
-      "fallback": "קליפים קצרים בלבד, משימת AI אחת לכל הרצה"
+      "fallback": "קליפים קצרים, משימות AI לפי אורך",
+      "long": "סרטונים שלמים של עד {{duration}} בתוכניות בתשלום",
+      "aiJobPer": "משימת AI אחת לכל {{unit}} שהתחילו"
     }
   }
 }

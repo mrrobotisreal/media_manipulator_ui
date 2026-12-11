@@ -198,6 +198,28 @@ describe('three-column pricing (MM40 decision 1)', () => {
     expect(out).toContain('data-row="opsPerDay"');
   });
 
+  it('MM236: the two restoration rows are the served lengths; a plan without long mode says so', () => {
+    const withRestore = tiersFixture();
+    const served: Record<string, [number, number]> = { anonymous: [12, 0], free: [24, 0], premium: [24, 180], pro: [24, 420] };
+    for (const entry of withRestore.tiers) {
+      const [clip, long] = served[entry.tier];
+      Object.assign(entry.limits, { restoreClipSeconds: clip, restoreLongSeconds: long });
+    }
+    const out = renderToStaticMarkup(<PricingView data={withRestore} />);
+    const cell = (tier: string, row: string) => out.match(new RegExp(`data-tier="${tier}" data-row="${row}"><span[^>]*>([^<]*)<`))?.[1];
+    expect(cell('anonymous', 'restoreClipSeconds')).toBe('12 sec');
+    expect(cell('free', 'restoreClipSeconds')).toBe('24 sec');
+    expect(cell('free', 'restoreLongSeconds')).toBe('Not available');
+    expect(cell('premium', 'restoreLongSeconds')).toBe('3 min');
+    expect(cell('pro', 'restoreLongSeconds')).toBe('7 min');
+    expect(out).toContain('AI video restoration clip');
+    expect(out).toContain('Long video restoration');
+    // An API before MM236: no restoration rows.
+    const old = renderToStaticMarkup(<PricingView data={tiersFixture()} />);
+    expect(old).not.toContain('data-row="restoreClipSeconds"');
+    expect(old).not.toContain('data-row="restoreLongSeconds"');
+  });
+
   it('a changed table changes the page: nothing is a literal', () => {
     const retuned = tiersFixture();
     const pro = retuned.tiers.find((x) => x.tier === 'pro')!.limits;

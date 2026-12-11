@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLocalization } from '@/i18n/useLocalization';
+import { formatRestoreDuration } from '@/lib/restoreRunPlan';
 
 export interface SnippetSelection {
   start: number;
@@ -18,12 +19,17 @@ interface SnippetSelectorProps {
   onSelectionChange: (selection: SnippetSelection) => void;
   /** Sum of estSecondsPerFrame across the currently selected models. */
   estSecondsPerFrameTotal: number;
+  /**
+   * The frame rate the server's frame cap assumes (RESTORE_MAX_FRAMES / RESTORE_MAX_CLIP_SECONDS,
+   * MM236). We can't cheaply measure the real fps in the browser, so the readout assumes this
+   * and says so; the server re-validates with the probed fps.
+   */
+  assumedFps: number;
+  /** MM236: the video's size and length once its metadata loads (the long-mode source check). */
+  onMediaInfo?: (info: { width: number; height: number; duration: number }) => void;
   disabled?: boolean;
 }
 
-// We can't cheaply measure the real fps in the browser, so the readout
-// assumes 30fps and says so. The server re-validates with the probed fps.
-const ASSUMED_FPS = 30;
 const MIN_WINDOW_SECONDS = 0.5;
 
 const formatClock = (seconds: number): string => {
@@ -52,11 +58,6 @@ const parseClock = (raw: string): number | null => {
   return seconds;
 };
 
-const formatEstimate = (totalSeconds: number): string => {
-  if (totalSeconds < 90) return `~${Math.max(1, Math.round(totalSeconds))} sec`;
-  if (totalSeconds < 90 * 60) return `~${Math.round(totalSeconds / 60)} min`;
-  return `~${(totalSeconds / 3600).toFixed(1)} hr`;
-};
 
 type DragMode = 'start' | 'end' | 'window';
 
@@ -74,9 +75,12 @@ const SnippetSelector: React.FC<SnippetSelectorProps> = ({
   selection,
   onSelectionChange,
   estSecondsPerFrameTotal,
+  assumedFps,
+  onMediaInfo,
   disabled = false,
 }) => {
-  const { t } = useLocalization('interface');
+  const { t, language } = useLocalization('interface');
+  const locale = language?.code ?? 'en-US';
   const videoRef = useRef<HTMLVideoElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ mode: DragMode; grabOffset: number } | null>(null);
@@ -114,6 +118,7 @@ const SnippetSelector: React.FC<SnippetSelectorProps> = ({
     const media = videoRef.current;
     if (!media || !Number.isFinite(media.duration)) return;
     setDuration(media.duration);
+    onMediaInfo?.({ width: media.videoWidth, height: media.videoHeight, duration: media.duration });
     if (!initializedRef.current) {
       initializedRef.current = true;
       const end = Math.min(media.duration, recommendedClipSeconds);
@@ -236,7 +241,7 @@ const SnippetSelector: React.FC<SnippetSelectorProps> = ({
   };
 
   const windowSeconds = Math.max(0, selection.end - selection.start);
-  const estFrames = Math.round(windowSeconds * ASSUMED_FPS);
+  const estFrames = Math.round(windowSeconds * assumedFps);
   const estProcessSeconds = estFrames * Math.max(0, estSecondsPerFrameTotal);
   const overRecommended = windowSeconds > recommendedClipSeconds + 0.001;
   const overFrameBudget = estFrames > maxFrames;
@@ -313,7 +318,7 @@ const SnippetSelector: React.FC<SnippetSelectorProps> = ({
           type="button"
           onClick={handlePlayPause}
           disabled={disabled || duration <= 0}
-          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-primary-foreground hover:bg-[var(--accent-primary-hover)] disabled:bg-surface-3 disabled:cursor-not-allowed transition-colors motion-reduce:transition-none"
+          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-primary-foreground hover:bg-[var(--accent-primary-hover)] disabled:bg-surface-3 disabled:cursor-not-allowed transition-colors"
           aria-label={isPlaying ? t('videoRestore.selector.pause') : t('videoRestore.selector.playSelection')}
         >
           {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -363,8 +368,8 @@ const SnippetSelector: React.FC<SnippetSelectorProps> = ({
       <p className="text-sm text-muted-foreground">
         <span className="font-medium text-foreground">{windowSeconds.toFixed(1)}s</span>{' '}
         {t('videoRestore.selector.selected')} · ~{estFrames} {t('videoRestore.selector.frames')}
-        {estProcessSeconds > 0 && <> · {formatEstimate(estProcessSeconds)} {t('videoRestore.selector.estimate')}</>}{' '}
-        <span className="text-xs">({t('videoRestore.selector.fpsAssumption')})</span>
+        {estProcessSeconds > 0 && <> · ~{formatRestoreDuration(estProcessSeconds, locale)} {t('videoRestore.selector.estimate')}</>}{' '}
+        <span className="text-xs">({t('videoRestore.selector.fpsAssumption', { fps: assumedFps })})</span>
       </p>
 
       {overRecommended && (
@@ -374,7 +379,7 @@ const SnippetSelector: React.FC<SnippetSelectorProps> = ({
       )}
       {overFrameBudget && (
         <p className="text-sm rounded-md border border-premium/50 bg-premium/10 text-premium dark:text-premium px-3 py-2">
-          {t('videoRestore.selector.overFrameBudget', { maxFrames })}
+          {t('videoRestore.selector.overFrameBudget', { maxFrames, fps: assumedFps })}
         </p>
       )}
     </div>

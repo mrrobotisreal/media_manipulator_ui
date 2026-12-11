@@ -28,8 +28,27 @@ export interface RestoreModelInfo {
   estSecondsPerFrame: number;
 }
 
+/**
+ * MM236: the long-video mode (one model over a longer stretch, on plans that include it).
+ * `offered` is false when no public plan has it (the switch is hidden); `allowed` is whether
+ * THIS caller's plan has it (otherwise the switch is shown locked with its upgrade line).
+ * When not allowed, `maxSeconds` is the best public plan's limit, for that line.
+ */
+export interface RestoreLongCapabilities {
+  offered: boolean;
+  allowed: boolean;
+  maxSeconds: number;
+  maxFrames: number;
+  models: RestoreModelId[];
+  maxSourceWidth: number;
+  maxSourceHeight: number;
+}
+
+export type RestoreMode = 'compare' | 'long';
+
 export interface RestoreCapabilities {
   enabled: boolean;
+  /** The comparison clip limit for the caller's plan (MM236; one deployment value before). */
   maxClipSeconds: number;
   recommendedClipSeconds: number;
   maxFrames: number;
@@ -38,6 +57,12 @@ export interface RestoreCapabilities {
   maxUploadSizeBytes: number;
   resultLinkTtlSeconds: number;
   models: RestoreModelInfo[];
+  /** MM236: one AI job per started stretch of this many seconds. Absent on older APIs (= one job a run). */
+  aiJobSeconds?: number;
+  /** MM236: frames per part; enhanced frames are only kept for a one-part run. Absent on older APIs. */
+  chunkFrames?: number;
+  /** MM236: absent on older APIs (no long mode). */
+  long?: RestoreLongCapabilities;
 }
 
 export interface RestoreStartRequest {
@@ -51,6 +76,8 @@ export interface RestoreStartRequest {
   scale: number;
   includeFrames: boolean;
   sessionId?: string;
+  /** MM236: absent = compare. */
+  mode?: RestoreMode;
 }
 
 export interface RestoreStartResponse {

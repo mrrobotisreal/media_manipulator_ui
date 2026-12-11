@@ -2261,7 +2261,9 @@
       "studioFormats": "Форматы экспорта Darkroom",
       "studioAnimatedCaptions": "Анимированные субтитры Darkroom",
       "studioCaptionWordEdit": "Пословное время субтитров",
-      "studioCaptionLooksSaved": "Сохранённые стили субтитров"
+      "studioCaptionLooksSaved": "Сохранённые стили субтитров",
+      "restoreClipSeconds": "Клип для ИИ-реставрации видео",
+      "restoreLongSeconds": "Реставрация длинных видео"
     },
     "values": {
       "yes": "Включено",
@@ -3692,7 +3694,9 @@
       "models_many": "{{count}} моделей для сравнения",
       "models_other": "{{count}} модели для сравнения",
       "aiJob": "Одна ИИ-задача за запуск",
-      "fallback": "Только короткие клипы, одна ИИ-задача за запуск"
+      "fallback": "Короткие клипы, ИИ-задачи по длине",
+      "long": "Целые видео до {{duration}} на платных тарифах",
+      "aiJobPer": "Одна ИИ-задача за каждый начатый отрезок — {{unit}}"
     }
   }
 }

@@ -2261,7 +2261,9 @@
       "studioFormats": "تنسيقات تصدير Darkroom",
       "studioAnimatedCaptions": "ترجمات Darkroom المتحركة",
       "studioCaptionWordEdit": "توقيت الترجمة لكل كلمة",
-      "studioCaptionLooksSaved": "أنماط الترجمة المحفوظة"
+      "studioCaptionLooksSaved": "أنماط الترجمة المحفوظة",
+      "restoreClipSeconds": "مقطع ترميم الفيديو بالذكاء الاصطناعي",
+      "restoreLongSeconds": "ترميم الفيديوهات الطويلة"
     },
     "values": {
       "yes": "مضمّن",
@@ -3696,7 +3698,9 @@
       "models_many": "{{count}} نموذجًا للمقارنة",
       "models_other": "{{count}} نموذج للمقارنة",
       "aiJob": "مهمة ذكاء اصطناعي واحدة لكل تشغيل",
-      "fallback": "مقاطع قصيرة فقط، مهمة ذكاء اصطناعي واحدة لكل تشغيل"
+      "fallback": "مقاطع قصيرة، ومهام الذكاء الاصطناعي بحسب المدة",
+      "long": "فيديوهات كاملة حتى {{duration}} في الباقات المدفوعة",
+      "aiJobPer": "مهمة ذكاء اصطناعي واحدة لكل {{unit}} أو جزء منها"
     }
   }
 }

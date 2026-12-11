@@ -57,7 +57,7 @@ const BEFORE_MM174: ReadonlyArray<readonly [string, string]> = [
   ['/tools/convert-video-to-animated-gif', '2026-10-29'],
   ['/tools/transcribe-video', '2026-10-29'],
   ['/tools/transcode-to-hls', '2026-10-29'],
-  ['/tools/ai-video-restoration', '2026-10-29'],
+  ['/tools/ai-video-restoration', '2026-12-11'], // MM236: the page now describes the long-video mode and plan limits
   ['/tools/ai-image-restoration', '2026-10-29'],
   ['/tools/ai-document-scan', '2026-10-29'],
   ['/blog/introducing-sumrak', '2026-12-04'],

@@ -2261,7 +2261,9 @@
       "studioFormats": "Darkroom 匯出格式",
       "studioAnimatedCaptions": "Darkroom 動畫字幕",
       "studioCaptionWordEdit": "逐字字幕計時",
-      "studioCaptionLooksSaved": "已儲存的字幕樣式"
+      "studioCaptionLooksSaved": "已儲存的字幕樣式",
+      "restoreClipSeconds": "AI 影片修復片段",
+      "restoreLongSeconds": "長影片修復"
     },
     "values": {
       "yes": "包含",
@@ -3686,7 +3688,9 @@
       "source": "來源影片最大 {{width}} × {{height}}",
       "models_other": "可比較 {{count}} 個模型",
       "aiJob": "每次執行使用 1 個 AI 工作",
-      "fallback": "僅限短片段，每次執行使用 1 個 AI 工作"
+      "fallback": "短片段，AI 工作依長度計算",
+      "long": "付費方案可修復最長 {{duration}} 的完整影片",
+      "aiJobPer": "每開始一段 {{unit}} 使用 1 個 AI 工作"
     }
   }
 }

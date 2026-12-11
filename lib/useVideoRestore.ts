@@ -5,7 +5,7 @@ import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useLocalization } from '@/i18n/useLocalization';
 import { getBaseURL } from '@/lib/utils';
-import { authedFetch } from '@/lib/auth/authedFetch';
+import { authedFetch, QuotaExceededError } from '@/lib/auth/authedFetch';
 import {
   analytics,
   EVENTS,
@@ -15,7 +15,7 @@ import {
   trackUploadStarted,
 } from '@/lib/analytics';
 import type { TranscodeUploadTarget } from './transcodeTypes';
-import type { RestoreModelId, RestoreStartResponse, RestoreUploadPhase } from './restoreTypes';
+import type { RestoreMode, RestoreModelId, RestoreStartResponse, RestoreUploadPhase } from './restoreTypes';
 
 export interface VideoRestoreInput {
   file: File;
@@ -25,6 +25,8 @@ export interface VideoRestoreInput {
   /** 0 = auto, or explicit 2 / 4. */
   scale: number;
   includeFrames: boolean;
+  /** MM236: compare (default) or long (one model, plans that include it). */
+  mode?: RestoreMode;
 }
 
 interface UseVideoRestoreReturns {
@@ -127,6 +129,7 @@ const useVideoRestore = (onSuccess: (result: RestoreStartResponse) => void): Use
           scale: input.scale,
           includeFrames: input.includeFrames,
           sessionId,
+          mode: input.mode ?? 'compare',
         }),
       });
       if (!startResponse.ok) {
@@ -144,11 +147,14 @@ const useVideoRestore = (onSuccess: (result: RestoreStartResponse) => void): Use
         EVENTS.JOB_STARTED,
         {
           job_id: data.jobId,
+          // MM236: a `long` token marks the long-video mode (recipe: scale, model count,
+          // frames, size bucket, then `long` when in long mode).
           options_hash: [
             `x${variables.scale}`,
             `${variables.models.length}m`,
             variables.includeFrames ? 'frames' : '',
             sizeBucket(variables.file.size),
+            variables.mode === 'long' ? 'long' : '',
           ]
             .filter(Boolean)
             .join('-'),
@@ -162,6 +168,9 @@ const useVideoRestore = (onSuccess: (result: RestoreStartResponse) => void): Use
     },
     onError: (error, variables) => {
       setUploadPhase('idle');
+      // MM236: a 429 (not enough AI jobs left for this length) was already published by
+      // authedFetch and opens the quota-exceeded surface; it is not an upload failure.
+      if (error instanceof QuotaExceededError) return;
       console.error('Video restore start failed:', error);
       analytics.track(
         EVENTS.UPLOAD_FAILED,

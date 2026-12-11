@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useLocalization } from '@/i18n/useLocalization';
+import { formatRestoreDuration } from '@/lib/restoreRunPlan';
 import type { RestoreModelId, RestoreModelInfo } from '@/lib/restoreTypes';
 
 interface ModelPickerProps {
@@ -12,15 +13,16 @@ interface ModelPickerProps {
   onIncludeFramesChange: (value: boolean) => void;
   /** Estimated frame count of the current selection (for per-model ETAs). */
   estFrames: number;
+  /**
+   * MM236 long-video mode: exactly one model, from `allowedIds` (the server's
+   * RESTORE_LONG_MODELS); no "select all", and no enhanced frames.
+   */
+  single?: boolean;
+  allowedIds?: readonly RestoreModelId[];
+  /** MM236: a run longer than one part keeps no frames; this says so under the checkbox. */
+  framesNote?: string;
   disabled?: boolean;
 }
-
-const formatEstimate = (totalSeconds: number): string => {
-  if (totalSeconds <= 0) return '';
-  if (totalSeconds < 90) return `~${Math.max(1, Math.round(totalSeconds))} sec`;
-  if (totalSeconds < 90 * 60) return `~${Math.round(totalSeconds / 60)} min`;
-  return `~${(totalSeconds / 3600).toFixed(1)} hr`;
-};
 
 // ModelPicker renders the two model groups as checkbox cards. Group A
 // (frame-by-frame enhancers) results include enhanced frames + video; Group B
@@ -33,15 +35,26 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
   includeFrames,
   onIncludeFramesChange,
   estFrames,
+  single = false,
+  allowedIds,
+  framesNote,
   disabled = false,
 }) => {
-  const { t } = useLocalization('interface');
+  const { t, language } = useLocalization('interface');
+  const locale = language?.code ?? 'en-US';
+  const formatEstimate = (totalSeconds: number): string =>
+    totalSeconds > 0 ? `~${formatRestoreDuration(totalSeconds, locale)}` : '';
 
-  const available = models.filter((m) => m.available);
-  const frameModels = models.filter((m) => m.group === 'frame');
-  const videoModels = models.filter((m) => m.group === 'video');
+  const shown = single && allowedIds ? models.filter((m) => allowedIds.includes(m.id)) : models;
+  const available = shown.filter((m) => m.available);
+  const frameModels = shown.filter((m) => m.group === 'frame');
+  const videoModels = shown.filter((m) => m.group === 'video');
 
   const toggle = (id: RestoreModelId) => {
+    if (single) {
+      onSelectedChange([id]);
+      return;
+    }
     if (selected.includes(id)) {
       onSelectedChange(selected.filter((s) => s !== id));
     } else {
@@ -49,7 +62,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
     }
   };
 
-  const totalEstSeconds = models
+  const totalEstSeconds = shown
     .filter((m) => selected.includes(m.id))
     .reduce((sum, m) => sum + m.estSecondsPerFrame * estFrames, 0);
 
@@ -61,7 +74,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
       <label
         key={model.id}
         title={!model.available && model.reason ? model.reason : undefined}
-        className={`flex items-start gap-3 rounded-lg border p-3 transition-colors motion-reduce:transition-none ${
+        className={`flex items-start gap-3 rounded-lg border p-3 transition-colors ${
           cardDisabled
             ? 'border-border bg-muted/40 opacity-60 cursor-not-allowed'
             : checked
@@ -70,7 +83,8 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
         }`}
       >
         <input
-          type="checkbox"
+          type={single ? 'radio' : 'checkbox'}
+          name={single ? 'restore-long-model' : undefined}
           className="mt-1 h-4 w-4 accent-primary"
           checked={checked}
           disabled={cardDisabled}
@@ -101,7 +115,7 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">{t('videoRestore.picker.title')}</h3>
-        <div className="flex gap-2 text-xs">
+        {!single && <div className="flex gap-2 text-xs">
           <button
             type="button"
             className="text-primary hover:underline disabled:opacity-50 disabled:no-underline"
@@ -119,23 +133,35 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
           >
             {t('videoRestore.picker.selectNone')}
           </button>
-        </div>
+        </div>}
       </div>
+      {single && <p className="text-xs text-muted-foreground">{t('videoRestore.mode.oneModel')}</p>}
 
-      <fieldset className="space-y-2">
-        <legend className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
-          {t('videoRestore.picker.frameGroup')}
-        </legend>
-        <div className="grid gap-2 sm:grid-cols-3">{frameModels.map(renderCard)}</div>
-      </fieldset>
+      {single ? (
+        <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t('videoRestore.picker.title')}>
+          {shown.map(renderCard)}
+        </div>
+      ) : (
+        <>
+          <fieldset className="space-y-2">
+            <legend className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+              {t('videoRestore.picker.frameGroup')}
+            </legend>
+            <div className="grid gap-2 sm:grid-cols-3">{frameModels.map(renderCard)}</div>
+          </fieldset>
 
-      <fieldset className="space-y-2">
-        <legend className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
-          {t('videoRestore.picker.videoGroup')}
-        </legend>
-        <div className="grid gap-2 sm:grid-cols-3">{videoModels.map(renderCard)}</div>
-      </fieldset>
+          <fieldset className="space-y-2">
+            <legend className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+              {t('videoRestore.picker.videoGroup')}
+            </legend>
+            <div className="grid gap-2 sm:grid-cols-3">{videoModels.map(renderCard)}</div>
+          </fieldset>
+        </>
+      )}
 
+      {single ? (
+        <p className="text-xs text-muted-foreground">{t('videoRestore.mode.framesNotIncluded')}</p>
+      ) : (
       <label className={`flex items-start gap-3 rounded-lg border border-border p-3 ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}>
         <input
           type="checkbox"
@@ -151,11 +177,12 @@ const ModelPicker: React.FC<ModelPickerProps> = ({
           </span>
           {includeFrames && (
             <span className="block text-xs text-premium dark:text-premium mt-1">
-              {t('videoRestore.picker.includeFramesWarning')}
+              {framesNote ?? t('videoRestore.picker.includeFramesWarning')}
             </span>
           )}
         </span>
       </label>
+      )}
 
       <p className="text-sm text-muted-foreground">
         {selected.length === 0

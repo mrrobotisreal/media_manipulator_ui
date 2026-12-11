@@ -125,6 +125,11 @@ export interface TierLimits {
   captionLooksSaved?: number;
   /** Raster export caps; a 0 field means no cap on that axis. */
   vectorVideo?: { maxHeight: number; maxFps: number; maxSeconds: number };
+  // AI video restoration (MM236). Optional: absent on APIs before MM236.
+  /** The longest comparison clip, in seconds. */
+  restoreClipSeconds?: number;
+  /** The long-video mode's limit in seconds; 0 = the plan has no long mode. */
+  restoreLongSeconds?: number;
 }
 
 /** The countable metrics, matching internal/models' Metric* constants. */
@@ -216,6 +221,8 @@ export interface QuotaExceeded {
    * a Premium or Pro caller itself (lib/billing/plans.ts).
    */
   upgradePath: 'signup' | 'premium';
+  /** MM236: a start that costs several units (AI video restoration) says how many it needed. */
+  needed?: number;
 }
 
 /** Response headers the quota middleware sets on every gated request. */

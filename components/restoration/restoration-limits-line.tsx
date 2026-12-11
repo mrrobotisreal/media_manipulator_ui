@@ -1,4 +1,4 @@
-import { Clock, Coins, Layers, Monitor, type LucideIcon } from 'lucide-react';
+import { Clapperboard, Clock, Coins, Layers, Monitor, type LucideIcon } from 'lucide-react';
 
 import type { RestorationLimitFact } from '@/lib/restoreFeatureCopy';
 import { cn } from '@/lib/utils';
@@ -7,6 +7,7 @@ const ICONS: Record<RestorationLimitFact['kind'], LucideIcon | null> = {
   clip: Clock,
   source: Monitor,
   models: Layers,
+  long: Clapperboard,
   aiJob: Coins,
   fallback: null,
 };
@@ -14,7 +15,7 @@ const ICONS: Record<RestorationLimitFact['kind'], LucideIcon | null> = {
 /**
  * MM194 decision 4: the first screen of /tools/ai-video-restoration says the limits in one line,
  * read from GET /api/video-restore/capabilities on the server: clip length, source size, how
- * many models, one AI job per run. A server component, so the facts are in the prerendered HTML
+ * many models, the long-video mode (MM236) and what a run costs. A server component, so the facts are in the prerendered HTML
  * before the panel hydrates.
  *
  * One `<ul>` of short facts, each with a small teal glyph, that wraps as whole facts (never

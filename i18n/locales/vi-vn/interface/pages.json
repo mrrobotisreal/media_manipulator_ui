@@ -2261,7 +2261,9 @@
       "studioFormats": "Định dạng xuất của Darkroom",
       "studioAnimatedCaptions": "Phụ đề động Darkroom",
       "studioCaptionWordEdit": "Căn thời gian phụ đề theo từng từ",
-      "studioCaptionLooksSaved": "Kiểu phụ đề đã lưu"
+      "studioCaptionLooksSaved": "Kiểu phụ đề đã lưu",
+      "restoreClipSeconds": "Clip phục hồi video bằng AI",
+      "restoreLongSeconds": "Phục hồi video dài"
     },
     "values": {
       "yes": "Có",
@@ -3686,7 +3688,9 @@
       "source": "Nguồn tối đa {{width}} × {{height}}",
       "models_other": "{{count}} mô hình để so sánh",
       "aiJob": "Mỗi lần chạy dùng một tác vụ AI",
-      "fallback": "Chỉ clip ngắn, mỗi lần chạy dùng một tác vụ AI"
+      "fallback": "Clip ngắn, tác vụ AI tính theo độ dài",
+      "long": "Toàn bộ video dài tới {{duration}} với gói trả phí",
+      "aiJobPer": "Một tác vụ AI cho mỗi đoạn {{unit}} đã bắt đầu"
     }
   }
 }

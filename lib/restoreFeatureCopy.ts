@@ -108,14 +108,18 @@ export function restorationCardCopy(
 
 /** One fact of the limits line; `kind` picks its icon. */
 export interface RestorationLimitFact {
-  kind: 'clip' | 'source' | 'models' | 'aiJob' | 'fallback';
+  kind: 'clip' | 'source' | 'models' | 'long' | 'aiJob' | 'fallback';
   text: string;
 }
 
 /**
  * The limits line's facts (MM194 decision 4), in order: clip length, source size, how many
- * models, one AI job per run. Unknown capabilities give the one number-free fallback fact;
- * null when restoration is off.
+ * models, the long-video mode (MM236, when a public plan has it), what a run costs. Unknown
+ * capabilities give the one number-free fallback fact; null when restoration is off.
+ *
+ * The server reads the capabilities without a token, so `maxClipSeconds` is the signed-out
+ * clip and `long.maxSeconds` the longest any public plan allows. The cost is one AI job per
+ * started `aiJobSeconds` (MM236); an API without that field charged one job a run.
  */
 export function restorationLimitsFacts(
   caps: RestoreCapabilities | null,
@@ -136,6 +140,9 @@ export function restorationLimitsFacts(
   if (models >= MIN_COMPARED_MODELS) {
     facts.push({ kind: 'models', text: plural(t, `${k}.models`, models, locale, { count: countInWords(models, locale) }) });
   }
-  facts.push({ kind: 'aiJob', text: t(`${k}.aiJob`) });
+  const longDuration = caps.long?.offered ? clipLengthInWords(caps.long.maxSeconds, locale) : null;
+  if (longDuration) facts.push({ kind: 'long', text: t(`${k}.long`, { values: { duration: longDuration } }) });
+  const unit = caps.aiJobSeconds ? clipLengthInWords(caps.aiJobSeconds, locale) : null;
+  facts.push({ kind: 'aiJob', text: unit ? t(`${k}.aiJobPer`, { values: { unit } }) : t(`${k}.aiJob`) });
   return facts;
 }
