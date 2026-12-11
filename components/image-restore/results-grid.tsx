@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { AlertTriangle, ShieldCheck, ImageOff } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { getSessionId } from '@/lib/analytics';
 import { getBaseURL } from '@/lib/utils';
 import { useLocalization } from '@/i18n/useLocalization';
@@ -122,6 +122,8 @@ const ResultsGrid: React.FC<ResultsGridProps> = ({ jobId, data }) => {
         <DialogContent className="max-w-5xl">
           <DialogHeader>
             <DialogTitle>{active?.label}</DialogTitle>
+            {/* MM225: the title is only the model's name; say what the dialog compares. */}
+            <DialogDescription className="sr-only">{t('imageRestore.results.compareDescription')}</DialogDescription>
           </DialogHeader>
           {active && (
             <div className="grid gap-3 md:grid-cols-2">

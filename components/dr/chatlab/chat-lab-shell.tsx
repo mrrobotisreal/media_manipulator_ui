@@ -30,7 +30,7 @@ export default function ChatLabShell({ children }: { children: React.ReactNode }
                 <PanelLeft className="size-4" />
               </button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] p-0">
+            <SheetContent side="left" className="w-[300px] p-0" aria-describedby={undefined}>
               <SheetHeader className="sr-only">
                 <SheetTitle>Chats</SheetTitle>
               </SheetHeader>

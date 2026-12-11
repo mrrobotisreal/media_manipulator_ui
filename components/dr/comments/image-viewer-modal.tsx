@@ -42,6 +42,7 @@ export default function ImageViewerModal({ attachments, startIndex, open, onOpen
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
+        aria-describedby={undefined}
         className="w-fit max-w-[90vw] border-0 bg-transparent p-0 shadow-none sm:max-w-[90vw]"
       >
         <DialogTitle className="sr-only">Image attachment</DialogTitle>

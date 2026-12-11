@@ -48,7 +48,7 @@ export default function ThreadPanel({ messageId, conversationId, onClose }: Thre
         if (!o) onClose();
       }}
     >
-      <SheetContent side="right" className="flex w-full max-w-md flex-col p-0 sm:max-w-md">
+      <SheetContent side="right" className="flex w-full max-w-md flex-col p-0 sm:max-w-md" aria-describedby={undefined}>
         <SheetTitle className="sr-only">Thread</SheetTitle>
         <ThreadPanelBody messageId={messageId} conversationId={conversationId} />
       </SheetContent>

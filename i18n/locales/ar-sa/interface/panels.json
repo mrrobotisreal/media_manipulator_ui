@@ -532,7 +532,8 @@
       "generativeBadge": "توليدي؛ ليس دليلًا",
       "originalCaption": "الأصل (المجهّز) · {{w}}×{{h}}",
       "failed": "فشل هذا النموذج",
-      "compareOriginal": "الأصلي"
+      "compareOriginal": "الأصلي",
+      "compareDescription": "الصورة الأصلية بجانب نتيجة هذا النموذج."
     }
   },
   "audioWaveformPanel": {

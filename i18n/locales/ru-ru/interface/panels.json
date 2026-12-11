@@ -530,7 +530,8 @@
       "generativeBadge": "генеративный — не является доказательством",
       "originalCaption": "Оригинал (подготовлен) · {{w}}×{{h}}",
       "failed": "Эта модель завершилась с ошибкой",
-      "compareOriginal": "Оригинал"
+      "compareOriginal": "Оригинал",
+      "compareDescription": "Исходное изображение рядом с результатом этой модели."
     }
   },
   "audioWaveformPanel": {
