@@ -7224,7 +7224,7 @@ const viToolPages = {
         },
         {
           title: 'Real-ESRGAN chạy trên GPU',
-          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png, chạy hai lần liên tiếp cho 8x',
+          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png; với 2x trên các mô hình ảnh chụp và anime là -s 4 rồi giảm một nửa; chạy hai lần liên tiếp cho 8x',
         },
         {
           title: 'Tải PNG về',
@@ -7234,7 +7234,7 @@ const viToolPages = {
       advancedDetails: [
         'Lệnh gọi là UpscaleImage trong ai_tools.go. Nó khởi chạy realesrgan-ncnn-vulkan với -n cho mô hình, -s cho tỷ lệ, -t 0 cho kích thước ô tự động, -g cho chỉ số GPU và -f png; Vulkan ICD được cố định bằng biến môi trường để trình nạp luôn tìm thấy driver NVIDIA.',
         'Chỉ chấp nhận các kích thước 2, 4 và 8 cùng ba tên mô hình realesrgan-x4plus, realesrgan-x4plus-anime và realesr-animevideov3; mọi giá trị khác đều bị từ chối trước khi tác vụ bắt đầu. 8 chỉ được chấp nhận khi 8x đang bật trên máy chủ, và chỉ khi đó biểu mẫu mới hiển thị nó.',
-        'realesrgan-x4plus và realesrgan-x4plus-anime chỉ có trọng số 4x, và realesrgan-ncnn-vulkan chạy các trọng số đó dù tỷ lệ yêu cầu là bao nhiêu, nên bản 2x của chúng có thể trông hơi bị cắt hoặc bị phóng to ở một số ảnh; điều này đã được quan sát trên máy chủ với một ảnh 640 x 360. realesr-animevideov3 có trọng số 2x riêng. Biểu mẫu hiển thị lưu ý đó khi bạn chọn 2x, và API không âm thầm thay bằng 4x rồi thu nhỏ.',
+        'realesrgan-x4plus và realesrgan-x4plus-anime chỉ có trọng số 4x, và khi được yêu cầu -s 2, realesrgan-ncnn-vulkan cắt bớt mạng 4x đó, khiến khung hình bị cắt hoặc bị phóng to. Vì vậy với hai mô hình này, 2x được tạo bằng cách chạy 4x rồi giảm một nửa bằng bộ lọc Lanczos trên CPU của máy chủ, trong cùng một tác vụ: kết quả rộng và cao đúng gấp đôi ảnh gốc và giữ nguyên toàn bộ khung hình. realesr-animevideov3 có trọng số 2x riêng và dùng trực tiếp.',
         '8x là hai lượt chạy trên GPU trong cùng một tác vụ. realesr-animevideov3 có thể làm 8x bằng 4x rồi đến 2x của chính nó. realesrgan-x4plus và realesrgan-x4plus-anime không có lượt 2x riêng, nên với chúng 8x là hai lần 4x, tạo ra ảnh 16x, sau đó được thu nhỏ một nửa xuống 8x bằng bộ lọc Lanczos trên CPU của máy chủ. Biểu mẫu cho biết cách làm của mô hình đã chọn trước khi bạn chuyển đổi.',
         'Vì nhánh AI bỏ qua ImageMagick và bước sao chép bằng exiftool, các thiết lập chất lượng, đổi kích thước, bộ lọc và siêu dữ liệu trong biểu mẫu không có tác dụng ở đây, và tệp PNG không mang EXIF từ ảnh gốc.',
         'Số điểm ảnh tăng theo bình phương của kích thước: 2x nghĩa là gấp 4 lần số điểm ảnh, 4x gấp 16 lần và 8x gấp 64 lần. Dữ liệu RGB chưa nén của đầu ra là rộng x cao x 3 byte, và đó là giới hạn trên cho độ lớn của tệp PNG.',
@@ -7276,7 +7276,7 @@ const viToolPages = {
       whenNotToUse: 'Đừng phóng to ảnh vốn đã lớn và sắc nét: ảnh không được thêm gì thấy rõ, và kết quả được giới hạn ở khoảng 67 megapixel, nên một ảnh 12 megapixel chỉ có thể lên tối đa 2x (48 megapixel) và bị từ chối ở 4x, tức 192. Đừng dựa vào nó cho khuôn mặt, chữ, logo hay bất cứ thứ gì cần giữ đúng nguyên bản, vì chi tiết thêm vào là dự đoán chứ không phải khôi phục, và chữ nhỏ có thể biến thành những ký tự trông hợp lý nhưng sai. Nhòe chuyển động nặng và lấy nét trượt không sửa được bằng độ phân giải. Nếu bạn chỉ cần một kích thước điểm ảnh cụ thể từ một bản gốc lớn hơn, công cụ đổi kích thước thông thường nhanh và rẻ hơn.',
       whyMediaManipulator: [
         'Tệp thực thi, mô hình và cờ lệnh thật đều được nêu tên ở đây, nên bạn biết đây là Real-ESRGAN với chia ô tự động chứ không phải một chức năng "tăng cường" chung chung.',
-        'Lưu ý về 2x và cách làm ra 8x được nói rõ thay vì giấu đi, và thao tác được khóa sẵn nên không có menu nào phải lục tìm.',
+        'Cách làm ra 2x và 8x được nói rõ thay vì giấu đi, và thao tác được khóa sẵn nên không có menu nào phải lục tìm.',
         'Chạy trên phần cứng của chúng tôi; công cụ tiêu chuẩn không cần tài khoản. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ],
       privacyNote: 'Ảnh của bạn được lưu trong uploads/<jobId>/ trên máy chủ của chúng tôi và được tệp thực thi realesrgan-ncnn-vulkan đọc trực tiếp trên một GPU ngay trong cùng máy; tệp PNG được tạo ra nằm ở outputs/<jobId>/converted.png. Không có nhà cung cấp AI bên ngoài nào tham gia và ảnh của bạn không được dùng để huấn luyện bất cứ thứ gì. Như với mọi ảnh được tải lên, một bước phân tích tự động trên máy chủ của chúng tôi chạy một mô hình thị giác cục bộ trên tệp một lần và lưu bản tóm tắt của nó cùng tác vụ. Kết quả không có EXIF từ ảnh gốc, vì các thao tác AI bỏ qua bước sao chép siêu dữ liệu. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
@@ -7291,7 +7291,7 @@ const viToolPages = {
         },
         {
           question: 'Tôi nên chọn 2x, 4x hay 8x?',
-          answer: '4x là mặc định và cho kết quả nhất quán nhất. Với các mô hình ảnh chụp và anime, 2x chạy trọng số 4x của chúng và có thể trông hơi bị cắt ở một số ảnh, nên nếu 4x là nhiều hơn mức bạn cần, hãy cân nhắc 4x rồi đổi kích thước nhỏ lại. 8x, ở nơi biểu mẫu hiển thị, dành cho ảnh nhỏ khoảng 1 megapixel trở xuống: nó chạy hai lượt và mất nhiều thời gian hơn, và bước nhảy càng lớn thì càng nhiều chi tiết là do mô hình tạo ra.',
+          answer: '4x là mặc định. 2x có kích thước bằng một nửa và giữ nguyên toàn bộ khung hình: với các mô hình ảnh chụp và anime, nó chạy 4x rồi giảm kết quả xuống một nửa, nên hãy chọn nó bất cứ khi nào 4x lớn hơn mức bạn cần. 8x, ở nơi biểu mẫu hiển thị, dành cho ảnh nhỏ khoảng 1 megapixel trở xuống: nó chạy hai lượt và mất nhiều thời gian hơn, và bước nhảy càng lớn thì càng nhiều chi tiết là do mô hình tạo ra.',
         },
         {
           question: 'Vì sao tôi không chọn được 8x, hoặc 4x, cho ảnh của mình?',

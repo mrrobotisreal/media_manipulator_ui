@@ -1189,7 +1189,7 @@
       "intro": "<strong>AI 圖片工具</strong>面板每個轉換工作執行一項本機 GPU 操作。選擇操作時，該工作會略過標準的 ImageMagick 流程（濾鏡、色調、疊加等），讓 AI 工具有乾淨的輸入／輸出路徑。",
       "faceBlur": "<strong>臉部模糊／像素化／黑色方塊</strong>：偵測照片中的每一張臉，並以你選擇的樣式遮蔽。非常適合分享活動照片而不洩漏與會者的身分。",
       "removeBackground": "<strong>移除背景</strong>：以 BiRefNet（一般或人像）、ISNet 或 U2Net 執行 rembg。PNG 與 WebP 保留透明背景；JPG 會把主體放到你選擇的白色或黑色背景上。對大多數照片來說，BiRefNet General 是建議的預設值。",
-      "aiUpscale": "<strong>AI 放大</strong>：Real-ESRGAN ncnn Vulkan 放大器。選擇 <em>4 倍</em>（最安全）或 <em>2 倍</em>（較快），並選擇模型：<code>realesrgan-x4plus</code> 用於一般照片，<code>realesrgan-x4plus-anime</code> 用於動畫／插畫，<code>realesr-animevideov3</code> 用於動畫影片影格。預設輸出 PNG。",
+      "aiUpscale": "<strong>AI 放大</strong>：Real-ESRGAN ncnn Vulkan 放大器。選擇 <em>4 倍</em>（預設）或 <em>2 倍</em>（一半大小），並選擇模型：<code>realesrgan-x4plus</code> 用於一般照片，<code>realesrgan-x4plus-anime</code> 用於動畫／插畫，<code>realesr-animevideov3</code> 用於動畫影片影格。預設輸出 PNG。",
       "redactText": "<strong>遮蔽文字／個資</strong>：以 OCR 為基礎的遮蔽。選擇<em>僅個資</em>（電子郵件、電話號碼、身分證字號、地址等）或<em>所有文字</em>，然後選擇遮蔽樣式（黑色方塊、模糊或像素化）。盡力而為，分享前請檢查輸出。",
       "removeObject": "<strong>移除物件（LaMa 修復）</strong>：在圖片預覽上點選並拖曳，為你想抹除的任何東西畫一個矩形：背景中的路人、招牌、浮水印、電線桿。拖曳矩形本體可移動，拖曳角落／邊緣控制點可調整大小，在空白處再次點選拖曳即可新增任意數量的矩形。送出時，伺服器會依你的矩形產生遮罩，並在專用 GPU 上執行 <code>simple-lama-inpainting</code> 以重建其後方的區域。輸出會保留你選擇的格式（JPG、PNG、WebP、GIF）。訣竅：",
       "removeObjectTips": [
@@ -1208,7 +1208,7 @@
         "社群上傳請使用 <strong>WebP</strong>，品質 80–85%，就能得到好看又小的檔案。",
         "分享照片到網路上時，請搭配<strong>移除中繼資料</strong>，避免洩漏 GPS 或裝置資訊。",
         "<strong>移除背景</strong>可儲存透明 PNG 或 WebP，方便在你喜歡的設計工具中搭配彩色背景或疊在簡報中；也可儲存已放在白色或黑色背景上的 JPG。",
-        "AI 放大時，照片優先使用 <strong>4 倍</strong>搭配 <code>realesrgan-x4plus</code>；2 倍是進階選項，在小的輸入上偶爾會出現取景瑕疵。",
+        "AI 放大時，照片優先使用 <strong>4 倍</strong>搭配 <code>realesrgan-x4plus</code>；如果 4 倍超出你的需要，就選 <strong>2 倍</strong>，兩者都完整保留整個畫面。",
         "在發布電子郵件、工單或發票的截圖之前，先執行<strong>遮蔽文字</strong>。",
         "使用<strong>移除物件</strong>做一次性的清理，例如度假照片中的遊客或風景上的突兀招牌，但預期需要反覆調整矩形大小才能找到最乾淨的結果。"
       ]
