@@ -71,7 +71,8 @@ describe('MM228: the fine print under "no third-party AI on your files"', () => 
     expect(html).not.toContain('runs entirely on infrastructure we own');
   });
 
-  it.each(locales.map((l) => [l.code, l.dir, l.prefix] as const))('%s: marker, note and link render, with no raw tag', (code, dir, prefix) => {
+  it.each(locales.map((l) => [l.code, l.prefix] as const))('%s: marker, note and link render, with no raw tag', (code, prefix) => {
+    const dir = code.toLowerCase();
     for (const html of [renderToStaticMarkup(<HomeContent locale={code} />), renderToStaticMarkup(<AboutPage locale={code} />)]) {
       expect(html).not.toMatch(/&lt;\/?(fn|link|strong)&gt;/);
       checkFinePrint(html, code === 'en-US' ? '' : `/${prefix}`);

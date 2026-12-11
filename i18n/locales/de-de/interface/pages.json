@@ -1,7 +1,7 @@
 {
   "about": {
     "title": "Über Media Manipulator — ein kostenloser Online-Medienkonverter, Editor und KI-Toolkit",
-    "intro": "Media Manipulator ist ein kostenloser Online-Medienkonverter, Editor, Transkriptionsdienst und Metadaten-Inspektor für Bild-, Video- und Audiodateien. Er wird von <strong>CreaTV Ltd.</strong> entwickelt und betrieben und läuft vollständig auf Infrastruktur, die wir selbst besitzen — einschließlich eines dedizierten GPU-Servers für KI-Funktionen —, sodass Ihre Dateien niemals Systeme verlassen, die wir kontrollieren.",
+    "intro": "Media Manipulator ist ein kostenloser Online-Medienkonverter, Editor, Transkriptionsdienst und Metadaten-Inspektor für Bild-, Video- und Audiodateien. Er wird von <strong>CreaTV Ltd.</strong> entwickelt und betrieben, und seine Tools laufen auf Servern, die wir selbst betreiben, einschließlich eines dedizierten GPU-Servers für die KI-Tools, sodass Ihre Dateien niemals Systeme verlassen, die wir kontrollieren.",
     "mission": {
       "title": "Unsere Mission",
       "p1": "Wir haben Media Manipulator gestartet, weil die meisten „kostenlosen Medienkonverter“-Websites langsam sind, aggressiv Zusatzangebote bewerben, grundlegende Funktionen hinter Anmeldungen verstecken, Ihre Dateien an KI-Anbieter Dritter senden oder Uploads unbemerkt dauerhaft speichern. Wir wollten einen kostenlosen Online-Dateikonverter, dem Sie vertrauen können: im Browser öffnen, Datei hineinziehen, Einstellung wählen, verwendbares Ergebnis erhalten. Kein Konto erforderlich, keine Software zu installieren, keine dauerhafte Speicherung Ihrer Medien.",
@@ -65,7 +65,7 @@
       },
       "localAi": {
         "title": "Lokale KI auf unserer eigenen GPU",
-        "body": "KI-Funktionen — Gesichtsunschärfe, Hintergrundentfernung, KI-Hochskalierung, OCR-basierte Anonymisierung personenbezogener Daten, Sprachbereinigung, Gesangsisolierung, Transkription und KI-Zusammenfassungen — laufen auf einem dedizierten NVIDIA-GPU-Server, den <strong>CreaTV Ltd.</strong> besitzt und betreibt. Wir senden Ihre Dateien nicht an OpenAI, Anthropic, Google, AWS Bedrock oder einen anderen KI-Anbieter Dritter."
+        "body": "Die KI-Tools — Gesichtsunschärfe, Hintergrundentfernung, KI-Hochskalierung, OCR-basierte Anonymisierung personenbezogener Daten, Sprachbereinigung, Gesangsisolierung, Transkription und KI-Zusammenfassungen — laufen auf einem dedizierten NVIDIA-GPU-Server, den <strong>CreaTV Ltd.</strong> besitzt und betreibt. Ihre Dateien werden nie an OpenAI, Anthropic, Google, AWS Bedrock oder einen anderen KI-Anbieter Dritter gesendet.<fn></fn>"
       },
       "realTools": {
         "title": "Echte Werkzeuge, keine Spielzeugkonverter",
@@ -128,7 +128,7 @@
       "role": "Gründer und einziger Entwickler",
       "photoAlt": "Porträt von Mitchell Wintrow, Gründer und einziger Entwickler von Media Manipulator",
       "p1": "Media Manipulator wird von <strong>Mitchell Wintrow</strong> gebaut, seinem Gründer und einzigen Entwickler. Mitchell ist Senior Software Engineer und entwickelt mobile, Web- und Backend-Systeme; hauptberuflich arbeitet er bei People Inc. an Werbeeinnahmen in mobilen Apps. Er entwirft, schreibt und betreibt jeden Teil von Media Manipulator selbst, von den Editoren in Ihrem Browser bis zur API und dem GPU-Server hinter den KI-Tools.",
-      "p2": "Media Manipulator wird von der <strong>CreaTV Ltd.</strong> mit Sitz in Colorado, USA, betrieben, die auch CreaTV Studio herstellt. Dass dahinter eine einzelne Person steht, erklärt, warum die Website so funktioniert, wie sie funktioniert: keine KI-Anbindungen Dritter, die man beaufsichtigen müsste, keine Dateien, die länger als von Ihnen gewählt gespeichert werden, und ein Ort für Ihre Medienarbeit statt zehn Konverter-Seiten für je einen Zweck.",
+      "p2": "Media Manipulator wird von der <strong>CreaTV Ltd.</strong> mit Sitz in Colorado, USA, betrieben, die auch CreaTV Studio herstellt. Dass dahinter eine einzelne Person steht, erklärt, warum die Website so funktioniert, wie sie funktioniert: KI-Tools, die auf Modellen laufen, die wir selbst hosten, keine Dateien, die länger als von Ihnen gewählt gespeichert werden, und ein Ort für Ihre Medienarbeit statt zehn Konverter-Seiten für je einen Zweck.",
       "contact": "Support, Fehler und Abrechnung: <supportLink>support@media-manipulator.com</supportLink>. Datenschutz- und Datenanfragen: <privacyLink>privacy@media-manipulator.com</privacyLink>. Oder schreiben Sie uns über die <linkContact>Kontaktseite</linkContact>."
     },
     "supportedFormats": {
@@ -337,7 +337,7 @@
           "examples": "Videoeditor",
           "uploaded": "Die Medien, die Sie einem Projekt hinzufügen.",
           "where": "Bearbeitung und Vorschau laufen in Ihrem Browser; Vorschaukopien, Exporte und KI-Schritte entstehen auf unseren Servern.",
-          "others": "Kein KI-Unternehmen, außer Sie fragen Medi (letzte Zeile). Medien und Projekte werden in Amazon S3 gespeichert.",
+          "others": "Kein KI-Unternehmen, außer Sie fragen Medi (letzte Zeile) oder verbinden selbst eine KI-App. Medien und Projekte werden in Amazon S3 gespeichert.",
           "deleted": "Gäste: nach 24 Stunden. Angemeldet: Projekte und ihre Medien folgen der Zeit, die Sie wählen."
         },
         {
@@ -359,7 +359,7 @@
         {
           "tool": "Medi",
           "examples": "Der Assistent",
-          "uploaded": "Was Sie eingeben und die Seite, auf der Sie sind; in einem Editor eine kurze Zusammenfassung Ihres Projekts und, wenn eine Bearbeitung es erfordert, ein kleines Vorschaubild.",
+          "uploaded": "Was Sie eingeben, die Seite, auf der Sie sind, und, wenn Sie eine Datei ablegen, deren technische Angaben; in einem Editor eine kurze Zusammenfassung Ihres Projekts (in Darkroom mit dem Text Ihrer Untertitel) und, wenn eine Bearbeitung es erfordert, ein kleines Vorschaubild.",
           "where": "Die Claude-Modelle von Anthropic, erreicht über OpenRouter. Nur Anthropic, ohne Ausweichen auf andere Anbieter.",
           "others": "OpenRouter und Anthropic. Medi sendet ihnen nicht Ihre Originaldateien.",
           "deleted": "Angemeldet: Unterhaltungen folgen der Zeit, die Sie wählen. Nicht angemeldet: nicht gespeichert. Vorschaubilder speichern wir nie. Was Anthropic aufbewahrt, steht in der Datenschutzerklärung."
@@ -376,7 +376,7 @@
       },
       "medi": {
         "title": "Was Medi sendet",
-        "body": "Medi ist die einzige Funktion, die einen externen KI-Dienst nutzt. Ihre Nachricht, die Seite, auf der Sie sind, und in einem Editor eine kurze Zusammenfassung Ihres Projekts sowie ein kleines Vorschaubild, wenn eine Bearbeitung es erfordert, gehen über OpenRouter an die Claude-Modelle von Anthropic. Wir stellen jede Anfrage so ein, dass sie nur an Anthropic geht, ohne Ausweichen auf andere Anbieter und unter Ausschluss von Anbietern, die Nutzerdaten sammeln. Medi sendet nicht Ihre Originaldateien."
+        "body": "Medi ist die einzige Funktion, die einen externen KI-Dienst nutzt. Ihre Nachricht, die Seite, auf der Sie sind, die technischen Angaben einer Datei, die Sie ablegen, und in einem Editor eine kurze Zusammenfassung Ihres Projekts (in Darkroom mit Text und Zeiten Ihrer Untertitel) sowie ein kleines Vorschaubild, wenn eine Bearbeitung es erfordert, gehen über OpenRouter an die Claude-Modelle von Anthropic. Wir stellen jede Anfrage so ein, dass sie nur an Anthropic geht, ohne Ausweichen auf andere Anbieter und unter Ausschluss von Anbietern, die Nutzerdaten sammeln. Medi sendet weder Ihre Originaldateien noch den Namen oder die E-Mail-Adresse Ihres Kontos oder Ihre IP-Adresse."
       },
       "policy": "Alle Einzelheiten stehen in der <link>Datenschutzerklärung</link>."
     },
@@ -2769,11 +2769,13 @@
       "eyebrow": "Was wir nicht tun",
       "title": "Was wir bewusst weglassen",
       "items": [
-        "<strong>Keine KI von Drittanbietern.</strong> Ihre Dateien werden nie an einen externen KI-Anbieter gesendet. Transkription, Hintergrundentfernung, Hochskalierung und jedes andere KI-Tool laufen auf unserem eigenen GPU-Server.",
+        "<strong>Keine KI von Drittanbietern für Ihre Dateien.</strong> Transkription, Hintergrundentfernung, Hochskalierung und jedes andere KI-Tool laufen auf unserem eigenen GPU-Server, und Ihre Dateien werden nie an einen externen KI-Anbieter gesendet.<fn></fn>",
         "<strong>Keine Wasserzeichen auf Ihren Dateien.</strong> Konvertierte Bilder, Videos, Audiodateien und Dokumente kommen ohne Logo oder Markierung zurück. Die einzige Ausnahme ist synthetische Sprache aus den Stimm-Tools, die eine nicht hörbare Markierung trägt, die sie als KI-generiert kennzeichnet.",
         "<strong>Für die meisten Tools ist kein Konto nötig.</strong> Konvertieren, Komprimieren, Zuschneiden und Entfernen von Metadaten funktionieren ohne Anmeldung. Ein kostenloses Konto bringt ein größeres Tageskontingent, gespeicherte Projekte und Kontrolle darüber, wie lange Ihre Dateien aufbewahrt werden.",
         "<strong>Keine Dateien länger als von Ihnen gewählt.</strong> Dateien von Gästen werden 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie zwischen 24 Stunden und 2 Jahren und können jede Datei vorher aus Ihrem Konto löschen."
-      ]
+      ],
+      "aiNoteRef": "Hinweis zu Medi und verbundenen KI-Apps",
+      "aiNote": "Die Ausnahme ist Medi, der Assistent: Was Sie Medi fragen, geht über OpenRouter an Claude von Anthropic, nur um Ihnen zu antworten oder Ihre Bearbeitung auszuführen, und nur mit dem, was dafür nötig ist, etwa einer kurzen Projektzusammenfassung oder einer kleinen Vorschau. Ihre Originaldateien, der Name oder die E-Mail-Adresse Ihres Kontos und Ihre IP-Adresse werden nie mitgesendet, und nichts davon wird zum Trainieren von Modellen verwendet. Eine KI-App, die Sie selbst verbinden, sieht das Darkroom-Projekt, das Sie geöffnet haben, unter den eigenen Bedingungen dieser App. <link>Was mit Ihrer Datei geschieht</link>"
     },
     "whoMakes": {
       "eyebrow": "Wer dahintersteht",
@@ -2798,7 +2800,7 @@
     "open": "Öffnen",
     "privacyAriaLabel": "Datenschutz & Dateiverarbeitung",
     "privacyTitle": "Ihre Dateien bleiben privat",
-    "privacyBody": "Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre. KI-Funktionen laufen auf einem von uns betriebenen GPU-Server — Ihre Dateien werden nicht mit KI-Anbietern Dritter geteilt, und es ist kein Konto erforderlich.",
+    "privacyBody": "Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre. Die KI-Tools laufen auf einem von uns betriebenen GPU-Server, daher werden Ihre Dateien nicht mit KI-Anbietern Dritter geteilt, und es ist kein Konto erforderlich.",
     "learnMoreAriaLabel": "Mehr erfahren",
     "newHereTitle": "Neu hier?",
     "newHereBody": "Schritt-für-Schritt-Tutorials führen Sie durch die Bild-, Video- und Audiowerkzeuge sowie den Darkroom-Editor.",
@@ -2884,7 +2886,7 @@
     "limitationsTitle": "Einschränkungen",
     "limitationsBody": "Darkroom entwickelt sich aktiv weiter. Die Kernbearbeitung — Multi-Track-Zeitleiste, Zuschneiden/Teilen, Ebenenschichtung, Audiomischung und Export als MP4, MOV, WebM, MKV, MP3, WAV oder Opus — ist bereits verfügbar. Erweiterte Effekte werden im Laufe der Zeit weiter ergänzt.",
     "privacyTitle": "Datenschutz",
-    "privacyBody": "Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre. Es ist kein Konto erforderlich, und Dateien werden niemals mit Drittanbietern geteilt."
+    "privacyBody": "Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre. Es ist kein Konto erforderlich. Ihre Originaldateien gehen nie an ein KI-Unternehmen; wenn Sie Medi fragen oder eine KI-App verbinden, erhält diese eine Zusammenfassung Ihres Projekts und, wenn eine Bearbeitung es erfordert, eine kleine Vorschau."
   },
   "voices": {
     "eyebrow": "Stimmen",
