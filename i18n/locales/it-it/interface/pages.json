@@ -844,7 +844,7 @@
           },
           "plan": {
             "title": "Pianifica la modifica",
-            "body": "Per un cambiamento più ampio, Pianifica la modifica fa scrivere a {{brand}} l'intera modifica prima sotto forma di passaggi. Puoi eseguire un singolo passaggio, oppure tutti. In Darkroom, invece, il piano ha un pulsante Montalo: esegue i passaggi uno dopo l'altro, rilegge il progetto tra un passaggio e l'altro e si ferma al primo che non si può eseguire. Ogni passaggio è un passaggio annullabile a sé, e Annulla tutto il montaggio riporta il progetto com'era prima del primo. Un piano usa diverse delle tue modifiche giornaliere e ogni passaggio di un montaggio ne usa altre; il pannello ti mostra entrambe le cose prima che tu prema qualcosa. {{brand}} monta solo con i file del tuo contenitore multimediale, quindi non inventa mai riprese né musica."
+            "body": "Per un cambiamento più ampio, Pianifica la modifica fa scrivere a {{brand}} l'intera modifica prima sotto forma di passaggi. Puoi eseguire un singolo passaggio, oppure tutti. In Darkroom, invece, il piano ha un pulsante Montalo: esegue i passaggi uno dopo l'altro, rilegge il progetto tra un passaggio e l'altro e si ferma al primo che non si può eseguire. Ogni passaggio è un passaggio annullabile a sé, e Annulla tutto il montaggio riporta il progetto com'era prima del primo. Un piano usa diverse delle tue modifiche giornaliere, e il pannello ti dice quante prima che tu lo prema; eseguire i suoi passaggi con Montalo non costa nulla in più. {{brand}} monta solo con i file del tuo contenitore multimediale, quindi non inventa mai riprese né musica."
           },
           "undo": {
             "title": "Annulla",
