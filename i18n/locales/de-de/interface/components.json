@@ -275,7 +275,8 @@
     "processingAudio": "Audio wird verarbeitet …",
     "captionsReady": "Untertitel bereit",
     "binUpdateFailed": "Der Medienbereich konnte nicht aktualisiert werden",
-    "assetDeleteFailed": "Diese Medien konnten nicht gelöscht werden"
+    "assetDeleteFailed": "Diese Medien konnten nicht gelöscht werden",
+    "deriveNothingAdded": "Dem Medienbereich wurde nichts hinzugefügt. Versuchen Sie es gleich noch einmal."
   },
   "resultPanel": {
     "ariaLabel": "Ergebnis",

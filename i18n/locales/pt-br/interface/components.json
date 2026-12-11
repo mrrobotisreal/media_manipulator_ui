@@ -275,7 +275,8 @@
     "processingAudio": "Processando áudio…",
     "captionsReady": "Legendas prontas",
     "binUpdateFailed": "Não foi possível atualizar a biblioteca de mídia",
-    "assetDeleteFailed": "Não foi possível excluir essa mídia"
+    "assetDeleteFailed": "Não foi possível excluir essa mídia",
+    "deriveNothingAdded": "Nada foi adicionado à biblioteca de mídia. Tente novamente em instantes."
   },
   "resultPanel": {
     "ariaLabel": "Resultado",

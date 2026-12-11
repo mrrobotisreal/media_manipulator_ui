@@ -118,6 +118,26 @@ export interface StudioAssetEntry {
   reverseJobId?: string;
   /** MM71 proxy rebuild lifecycle. Absent = none requested this session. */
   proxyRebuild?: ProxyRebuildState;
+  /**
+   * MM227: 'derive' = created this session by an AI derive (Clean voice, Isolate
+   * vocals/music). The server deletes such an asset when its job fails, so the bin
+   * drops the entry instead of showing "Failed". Store-only, never sent.
+   */
+  origin?: 'derive';
+}
+
+/**
+ * MM227: no ingest or derive job outlives the API's command timeout (6 h), so an
+ * asset still without its preview a day after it was created is never going to
+ * get one (a failed derive from before MM227, or an upload whose ingest failed).
+ */
+export const STALE_PROXYLESS_MS = 24 * 60 * 60 * 1000;
+
+/** The bin status of an asset loaded from the server (no job id to watch). */
+export function loadedAssetStatus(a: StudioAsset, now: number = Date.now()): AssetIngestStatus {
+  if (a.s3KeyProxy || a.mediaKind === 'lut') return 'ready';
+  const created = Date.parse(a.createdAt);
+  return Number.isFinite(created) && created > 0 && now - created > STALE_PROXYLESS_MS ? 'failed' : 'processing';
 }
 
 const HISTORY_CAP = 100; // undo depth (ADR ui/0001); oldest snapshot dropped beyond this
@@ -1033,11 +1053,12 @@ export const useStudioStore = create<StudioState>((rawSet, get) => {
 
   setAssets: (assets) =>
     set(() => {
+      const now = Date.now();
       const map: Record<string, StudioAssetEntry> = {};
       for (const a of assets) {
         map[a.id] = {
           asset: a,
-          status: a.s3KeyProxy ? 'ready' : 'processing',
+          status: loadedAssetStatus(a, now),
           uploadProgress: 100,
           ...(a.s3KeyProxyReversed ? { reversed: 'ready' as const } : {}),
         };

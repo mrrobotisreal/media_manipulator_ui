@@ -283,7 +283,8 @@
     "processingAudio": "جارٍ معالجة الصوت…",
     "captionsReady": "الترجمة النصية جاهزة",
     "binUpdateFailed": "تعذّر تحديث حاوية الوسائط",
-    "assetDeleteFailed": "تعذّر حذف هذا الملف"
+    "assetDeleteFailed": "تعذّر حذف هذا الملف",
+    "deriveNothingAdded": "لم يُضَف شيء إلى حاوية الوسائط. حاول مرة أخرى بعد قليل."
   },
   "resultPanel": {
     "ariaLabel": "النتيجة",
