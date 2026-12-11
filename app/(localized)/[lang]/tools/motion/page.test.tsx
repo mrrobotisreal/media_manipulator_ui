@@ -27,6 +27,7 @@ vi.mock('@/lib/auth/AuthProvider', () => ({ useAuth: () => null }));
 vi.mock('@/lib/analytics', () => ({ analytics: { track: vi.fn() }, EVENTS: { CTA_CLICKED: 'cta_clicked' } }));
 
 import MotionToolRoute, { generateMetadata } from './page';
+import { inSentence } from '@/components/vector/landing/motion-landing';
 
 const render = async (lang: string) => renderToStaticMarkup(await MotionToolRoute({ params: Promise.resolve({ lang }) }));
 
@@ -172,7 +173,7 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
       const note = async () => /data-testid="motion-examples-free">([^<]*)</.exec(await render('en'))?.[1] ?? '';
       // Fixture: anonymous exports animated SVG, 2 a day; a free account adds Lottie.
       expect(await note()).toBe(
-        "Exporting a static SVG is always free and never counted. Without an account you can also export Animated SVG, up to 2 a day. A free account adds Lottie JSON. The plan table below shows every plan&#x27;s formats and daily allowance.",
+        "Exporting a static SVG is always free and never counted. Without an account you can also export animated SVG, up to 2 a day. A free account adds Lottie JSON. The plan table below shows every plan&#x27;s formats and daily allowance.",
       );
       const retuned = tiersFixture() as TiersResponse;
       const anon = retuned.tiers.find((t) => t.tier === 'anonymous')!.limits;
@@ -180,7 +181,7 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
       anon.vectorFormats = ['svg_animated', 'lottie', 'gif'];
       tiers.value = retuned;
       const n = await note();
-      expect(n).toContain('Animated SVG, Lottie JSON, and GIF, up to 7 a day.');
+      expect(n).toContain('animated SVG, Lottie JSON, and GIF, up to 7 a day.');
       expect(n).not.toContain('A free account adds');
       anon.vectorExportsPerDay = -1;
       expect(await note()).toContain('with no daily limit');
@@ -188,6 +189,15 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
       expect(await note()).toBe(
         'Exporting a static SVG is always free and never counted. The plan table below shows every plan&#x27;s formats and daily allowance.',
       );
+    });
+
+    it('format names read as words inside a sentence; brand names and acronyms keep their capitals', () => {
+      expect(inSentence('Animated SVG')).toBe('animated SVG');
+      expect(inSentence('Видео MP4')).toBe('видео MP4');
+      expect(inSentence('Widget Flutter (.dart)')).toBe('widget Flutter (.dart)');
+      for (const keep of ['Lottie JSON', 'React component (.tsx)', 'JavaScript / TypeScript module', 'GIF', 'MP4-Video', 'React-Komponente (.tsx)', 'SVG animado', 'アニメーションSVG']) {
+        expect(inSentence(keep)).toBe(keep);
+      }
     });
 
     it.each(locales.map((l) => [l.code, l.prefix]))('is translated, with no English left (%s)', async (code, prefix) => {

@@ -78,6 +78,20 @@ export function MotionGuide({ locale }: { locale: string }) {
   );
 }
 
+/** Names that keep their capital in a sentence (the rest of a label's first word is common). */
+const KEEP_CASE = /^(Lottie|Flutter|React|JavaScript|TypeScript)\b/u;
+
+/**
+ * A plan-table label as it reads inside a sentence: a leading common word loses its capital
+ * ("Animated SVG" → "animated SVG", "Видео MP4" → "видео MP4"); brand names, acronyms and
+ * words with a second capital ("React-Komponente", "PNG-Sequenz") stay as they are.
+ */
+export function inSentence(label: string): string {
+  const first = label.split(/[\s/]/u)[0] ?? '';
+  if (KEEP_CASE.test(first) || !/^\p{Lu}[\p{Ll}\p{M}]+$/u.test(first)) return label;
+  return label.charAt(0).toLocaleLowerCase() + label.slice(1);
+}
+
 /** Counted export formats (the plan table's rows without the imports), in its order. */
 const EXPORT_FORMATS = PLAN_TABLE_FORMATS.filter((f) => !f.startsWith('import_'));
 
@@ -93,7 +107,7 @@ export function examplesFreeNote(data: TiersResponse | null, locale: string): st
   const limits = (tier: string) => data?.tiers?.find((d) => d.tier === tier)?.limits;
   const formatsOf = (tier: string) => new Set(limits(tier)?.vectorFormats ?? []);
   const list = (fmts: string[]) =>
-    new Intl.ListFormat(locale, { type: 'conjunction' }).format(fmts.map((f) => t(`${K}.plans.formats.${f}`)));
+    new Intl.ListFormat(locale, { type: 'conjunction' }).format(fmts.map((f) => inSentence(t(`${K}.plans.formats.${f}`))));
   const out = [t(`${K}.examples.free.static`)];
   const anon = formatsOf('anonymous');
   const anonFormats = EXPORT_FORMATS.filter((f) => anon.has(f));
