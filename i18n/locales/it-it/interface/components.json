@@ -275,7 +275,8 @@
     "processingAudio": "Elaborazione dell'audio…",
     "captionsReady": "Sottotitoli pronti",
     "binUpdateFailed": "Impossibile aggiornare il contenitore multimediale",
-    "assetDeleteFailed": "Impossibile eliminare quel file multimediale"
+    "assetDeleteFailed": "Impossibile eliminare quel file multimediale",
+    "deriveNothingAdded": "Non è stato aggiunto nulla al contenitore multimediale. Riprova tra un momento."
   },
   "resultPanel": {
     "ariaLabel": "Risultato",
