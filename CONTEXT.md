@@ -252,7 +252,7 @@ _Avoid_: calling it a transcript; the transcript is the `transcript` kind.
 ### Advertising (MM82, ADR-0016)
 
 **Ad-eligible path**:
-A page that may host an ad unit and therefore the only kind of page that loads Google's ad script: today an allowlisted `/tools/<slug>` (`content/reviewAllowlist.ts`); MM89 adds blog posts and tutorials. `isAdEligiblePath()` in `lib/adsenseConfig.ts` (after `toAdPathname()` folds the internal `/en` rewrite). With `NEXT_PUBLIC_ADSENSE_ENABLED=true` the loader (`components/ads/adsense-loader.tsx`, rendered by `LayoutBootstrap`) runs there under the Consent Mode defaults, all ad signals denied. Home, `/tools`, pricing, account, legal and every other page are never ad-eligible.
+A page that may host an ad unit and therefore the only kind of page that loads Google's ad script: today one of the 19 frozen `/tools/<slug>` pages (`REVIEW_INDEXED_TOOL_SLUGS` read through `isAdEligibleToolSlug`, `content/reviewAllowlist.ts`); MM89 adds blog posts and tutorials. Since growth G1 this is a separate answer from "may be indexed": neither `NEXT_PUBLIC_SEO_FULL_INDEX` nor a page approved for search (`QUALITY_GATED_INDEXABLE_SLUGS`) can make a page ad-eligible. `isAdEligiblePath()` in `lib/adsenseConfig.ts` (after `toAdPathname()` folds the internal `/en` rewrite). With `NEXT_PUBLIC_ADSENSE_ENABLED=true` the loader (`components/ads/adsense-loader.tsx`, rendered by `LayoutBootstrap`) runs there under the Consent Mode defaults, all ad signals denied. Home, `/tools`, pricing, account, legal and every other page are never ad-eligible.
 _Avoid_: "ad page", "monetised page".
 
 **Ad unit**:
@@ -267,6 +267,10 @@ _Avoid_: "SEO copy", "long-form pages".
 **Alias page**:
 A thin tool page for a duplicate-intent slug (`mp4-trimmer` → `video-trimmer` and 13 others, `TOOL_ALIAS_OF` in `content/toolAliases.ts`, stamped onto `ToolPageContent.aliasOf`). It keeps its URL, H1, a 120–200 word intro and its own panel (so `tool_viewed` fires with its own slug), links its primary instead of repeating the body, canonicalises to the primary, is `noindex, follow` with no hreflang or JSON-LD in every mode, and is never in `/tools`, the sitemap or llms.txt. Search on `/tools` finds the primary under the alias's name. Not a tool: counts of tools exclude aliases. `npm run audit:ads` fails a build that links one.
 _Avoid_: "redirect" (it is not one), "duplicate page".
+
+**Index mode (growth G1)**:
+`INDEX_MODE` in `content/reviewAllowlist.ts`. `'strict'` (the default) indexes the 19 frozen tool pages, as before G1. `'quality-gated'` also indexes `QUALITY_GATED_INDEXABLE_SLUGS`, pages the owner has read and approved, which are never ad-eligible. Every index reader (metadata, sitemap, `/tools`, home, llms.txt, prerendering) asks `isIndexableToolSlug` / `indexableToolSlugs`; the ad guard asks `isAdEligibleToolSlug`. A page moves from `PENDING_ALLOWLIST` to the quality-gated list, never both. Revert: set the mode back to `'strict'`.
+_Avoid_: "the allowlist" for both questions.
 
 **Review mode (`/tools`)**:
 While `NEXT_PUBLIC_SEO_FULL_INDEX` is off, `/tools` shows the copy-bar tools as full cards and every other non-alias tool in a closed, server-rendered `<details>` per category whose links carry `rel="nofollow"` (`buildCatalogTools` in `components/tools/tool-catalog-data.ts`). A search opens the lists. With the flag on, everything is a full card.
