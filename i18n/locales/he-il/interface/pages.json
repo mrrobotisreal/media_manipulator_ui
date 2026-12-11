@@ -174,7 +174,7 @@
     "contact": {
       "title": "יצירת קשר ותמיכה",
       "operator": "<strong>Media Manipulator</strong> הוא מוצר של <strong>CreaTV Ltd.</strong>",
-      "location": "CreaTV Ltd. — Colorado, USA",
+      "location": "CreaTV Ltd. — קולורדו, ארה״ב",
       "generalSupport": "תמיכה כללית:",
       "privacyRequests": "בקשות פרטיות:",
       "helpfulStartingPoints": "נקודות התחלה מומלצות:"
@@ -1073,7 +1073,7 @@
     "operator": "Media Manipulator הוא מוצר ושירות המופעלים על ידי CreaTV Ltd.",
     "operatorEntity": "CreaTV Ltd.",
     "operatingAs": "פועלת תחת השם Media Manipulator",
-    "location": "Colorado, USA",
+    "location": "קולורדו, ארה״ב",
     "emailLabel": "אימייל:",
     "websiteLabel": "אתר:",
     "whatChangedTitle": "מה השתנה ב-2026-12-10",
@@ -1448,7 +1448,7 @@
             ],
             "bullets": [
               "עמודים שנצפו ומשך הזמן שבו הייתם מעורבים באופן פעיל בהם;",
-              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
+              "אילו חלקים בעמוד צפיתם בהם והיכן בעמוד לחצתם, כמיקומים בלבד, ולעולם לא את מה שאתם מקלידים;",
               "באיזה כלי השתמשתם, והתוצאה — קובץ שנבחר, העלאה שהחלה או נכשלה, עבודה שהחלה, הושלמה או נכשלה, תוצאה שנצפתה בתצוגה מקדימה, הורדה שהחלה או הושלמה;",
               "סיומת הקובץ, גודל הקובץ, וסוג המדיה של הקובץ שעיבדתם;",
               "הגדרות הכלי שבחרתם, הנרשמות כערכים מוגדרים מראש או כטווחים ולא כטקסט חופשי;",
@@ -2926,7 +2926,7 @@
     },
     "darkroomTip": "הקליטו שורה ב-ElevenLabs, הורידו אותה וגררו את האודיו לספריית המדיה של Darkroom כדי לשים אותו מתחת לעריכה.",
     "sumrak": "הקולות האלה גם מקריאים את הסיפורים ב-Сумрак, האפליקציה ללימוד רוסית שבניתי. <linkSumrak>עוד על כך ב-winapps.io</linkSumrak>.",
-    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
+    "sumrakImageAlt": "הסמל והלוגו של האפליקציה Сумрак עם הסלוגן „Learn Russian, one nightmare at a time” („ללמוד רוסית, סיוט אחד בכל פעם”)",
     "home": {
       "eyebrow": "קולות",
       "title": "הקול שמאחורי Media Manipulator",
