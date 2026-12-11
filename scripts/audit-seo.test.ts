@@ -175,7 +175,8 @@ describe('audit-seo: each check fails on its own fault', () => {
 
   it('a followed link to a listed, noindex page is a warning, not a failure (11c)', async () => {
     const f = cleanFixture();
-    f['en/about.html'].links = ['/tools/ai-image-upscaler'];
+    // A page still in PENDING_ALLOWLIST (the upscaler left it for the quality-gated list, MM195).
+    f['en/about.html'].links = ['/tools/blur-faces-in-photo'];
     const r = await audit(f);
     expect(failing(r)).toEqual([]);
     expect(r.checks['11'].warnings.join('\n')).toMatch(/11c/);
