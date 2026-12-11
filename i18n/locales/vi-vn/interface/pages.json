@@ -1,7 +1,7 @@
 {
   "about": {
     "title": "Giới thiệu Media Manipulator — Bộ công cụ chuyển đổi, chỉnh sửa phương tiện và AI trực tuyến miễn phí",
-    "intro": "Media Manipulator là công cụ chuyển đổi, chỉnh sửa, chép lời và kiểm tra siêu dữ liệu phương tiện trực tuyến miễn phí cho hình ảnh, video và tệp âm thanh. Nó được <strong>CreaTV Ltd.</strong> xây dựng và vận hành, chạy hoàn toàn trên hạ tầng do chúng tôi sở hữu — bao gồm một máy chủ GPU chuyên dụng cho các tính năng AI — nên tệp của bạn không bao giờ rời khỏi các hệ thống do chúng tôi kiểm soát.",
+    "intro": "Media Manipulator là công cụ chuyển đổi, chỉnh sửa, chép lời và kiểm tra siêu dữ liệu phương tiện trực tuyến miễn phí cho hình ảnh, video và tệp âm thanh. Nó được <strong>CreaTV Ltd.</strong> xây dựng và vận hành, và các công cụ của nó chạy trên máy chủ do chúng tôi vận hành, bao gồm một máy chủ GPU chuyên dụng cho các công cụ AI, nên tệp của bạn không bao giờ rời khỏi các hệ thống do chúng tôi kiểm soát.",
     "mission": {
       "title": "Sứ mệnh của chúng tôi",
       "p1": "Chúng tôi tạo ra Media Manipulator vì hầu hết các trang \"chuyển đổi phương tiện miễn phí\" đều chậm, chèo kéo nâng cấp liên tục, khóa các tính năng cơ bản sau bước đăng ký, gửi tệp của bạn đến nhà cung cấp AI bên thứ ba, hoặc âm thầm lưu giữ tệp tải lên vô thời hạn. Chúng tôi muốn một công cụ chuyển đổi tệp trực tuyến miễn phí mà bạn có thể tin tưởng: mở trình duyệt, thả tệp vào, chọn cài đặt, nhận kết quả dùng được. Không cần tài khoản, không cần cài phần mềm, không lưu trữ vĩnh viễn phương tiện của bạn.",
@@ -65,7 +65,7 @@
       },
       "localAi": {
         "title": "AI cục bộ trên GPU của chính chúng tôi",
-        "body": "Các tính năng AI — làm mờ khuôn mặt, xóa nền, nâng cấp bằng AI, che thông tin cá nhân dựa trên OCR, làm sạch giọng nói, tách giọng hát, chép lời và tóm tắt AI — chạy trên một máy chủ GPU NVIDIA chuyên dụng do <strong>CreaTV Ltd.</strong> sở hữu và vận hành. Chúng tôi không gửi tệp của bạn đến OpenAI, Anthropic, Google, AWS Bedrock hay bất kỳ nhà cung cấp AI bên thứ ba nào khác."
+        "body": "Các công cụ AI — làm mờ khuôn mặt, xóa nền, nâng cấp bằng AI, che thông tin cá nhân dựa trên OCR, làm sạch giọng nói, tách giọng hát, chép lời và tóm tắt AI — chạy trên một máy chủ GPU NVIDIA chuyên dụng do <strong>CreaTV Ltd.</strong> sở hữu và vận hành. Tệp của bạn không bao giờ được gửi đến OpenAI, Anthropic, Google, AWS Bedrock hay bất kỳ nhà cung cấp AI bên thứ ba nào khác.<fn></fn>"
       },
       "realTools": {
         "title": "Công cụ thực thụ, không phải đồ chơi",
@@ -128,7 +128,7 @@
       "role": "Nhà sáng lập kiêm kỹ sư duy nhất",
       "photoAlt": "Chân dung Mitchell Wintrow, nhà sáng lập kiêm kỹ sư duy nhất của Media Manipulator",
       "p1": "Media Manipulator do <strong>Mitchell Wintrow</strong>, nhà sáng lập kiêm kỹ sư duy nhất, xây dựng. Mitchell là một kỹ sư phần mềm cấp cao chuyên xây dựng các hệ thống di động, web và backend; ban ngày anh làm về doanh thu quảng cáo trên di động tại People Inc. Anh tự thiết kế, viết và vận hành mọi phần của Media Manipulator, từ các trình chỉnh sửa trong trình duyệt của bạn đến API và máy chủ GPU phía sau các công cụ AI.",
-      "p2": "Media Manipulator được vận hành bởi <strong>CreaTV Ltd.</strong>, có trụ sở tại Colorado, Hoa Kỳ, đơn vị cũng làm ra CreaTV Studio. Vận hành bởi một người là lý do trang web hoạt động như hiện nay: không có tích hợp AI của bên thứ ba để phải trông chừng, không lưu tệp lâu hơn thời gian bạn chọn, và chỉ một nơi cho công việc media của bạn thay vì mười trang chuyển đổi chỉ làm một việc.",
+      "p2": "Media Manipulator được vận hành bởi <strong>CreaTV Ltd.</strong>, có trụ sở tại Colorado, Hoa Kỳ, đơn vị cũng làm ra CreaTV Studio. Vận hành bởi một người là lý do trang web hoạt động như hiện nay: các công cụ AI chạy trên những mô hình do chính chúng tôi lưu trữ, không lưu tệp lâu hơn thời gian bạn chọn, và chỉ một nơi cho công việc media của bạn thay vì mười trang chuyển đổi chỉ làm một việc.",
       "contact": "Hỗ trợ, lỗi và thanh toán: <supportLink>support@media-manipulator.com</supportLink>. Yêu cầu về quyền riêng tư và dữ liệu: <privacyLink>privacy@media-manipulator.com</privacyLink>. Hoặc viết thư cho chúng tôi qua <linkContact>trang liên hệ</linkContact>."
     },
     "supportedFormats": {
@@ -337,7 +337,7 @@
           "examples": "Trình chỉnh sửa video",
           "uploaded": "Nội dung đa phương tiện bạn thêm vào dự án.",
           "where": "Việc chỉnh sửa và xem trước chạy trong trình duyệt của bạn; bản sao xem trước, bản xuất và các bước AI được tạo trên máy chủ của chúng tôi.",
-          "others": "Không công ty AI nào, trừ khi bạn hỏi Medi (hàng cuối). Nội dung và dự án được lưu trong Amazon S3.",
+          "others": "Không công ty AI nào, trừ khi bạn hỏi Medi (hàng cuối) hoặc tự kết nối một ứng dụng AI. Nội dung và dự án được lưu trong Amazon S3.",
           "deleted": "Khách: sau 24 giờ. Đã đăng nhập: dự án và nội dung của chúng theo khoảng thời gian bạn chọn."
         },
         {
@@ -359,7 +359,7 @@
         {
           "tool": "Medi",
           "examples": "Trợ lý",
-          "uploaded": "Những gì bạn nhập và trang bạn đang xem; trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án và, khi một chỉnh sửa cần đến, một ảnh xem trước nhỏ.",
+          "uploaded": "Những gì bạn nhập, trang bạn đang xem và, nếu bạn thả một tệp vào, thông tin kỹ thuật của tệp đó; trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án (trong Darkroom có văn bản phụ đề của bạn) và, khi một chỉnh sửa cần đến, một ảnh xem trước nhỏ.",
           "where": "Các mô hình Claude của Anthropic, thông qua OpenRouter. Chỉ Anthropic, không chuyển sang nhà cung cấp khác.",
           "others": "OpenRouter và Anthropic. Medi không gửi tệp gốc của bạn cho họ.",
           "deleted": "Đã đăng nhập: các cuộc trò chuyện theo khoảng thời gian bạn chọn. Chưa đăng nhập: không được lưu. Chúng tôi không bao giờ lưu ảnh xem trước. Những gì Anthropic giữ lại được mô tả trong Chính sách quyền riêng tư."
@@ -376,7 +376,7 @@
       },
       "medi": {
         "title": "Medi gửi những gì",
-        "body": "Medi là tính năng duy nhất dùng dịch vụ AI bên ngoài. Tin nhắn của bạn, trang bạn đang xem và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án cùng một ảnh xem trước nhỏ khi một chỉnh sửa cần đến, được gửi qua OpenRouter đến các mô hình Claude của Anthropic. Chúng tôi cài đặt mỗi yêu cầu chỉ đi đến Anthropic, không chuyển sang nhà cung cấp khác và loại trừ các nhà cung cấp thu thập dữ liệu người dùng. Medi không gửi tệp gốc của bạn."
+        "body": "Medi là tính năng duy nhất dùng dịch vụ AI bên ngoài. Tin nhắn của bạn, trang bạn đang xem, thông tin kỹ thuật của tệp bạn thả vào và, trong trình chỉnh sửa, một bản tóm tắt ngắn về dự án (trong Darkroom có văn bản phụ đề của bạn kèm thời gian) cùng một ảnh xem trước nhỏ khi một chỉnh sửa cần đến, được gửi qua OpenRouter đến các mô hình Claude của Anthropic. Chúng tôi cài đặt mỗi yêu cầu chỉ đi đến Anthropic, không chuyển sang nhà cung cấp khác và loại trừ các nhà cung cấp thu thập dữ liệu người dùng. Medi không gửi tệp gốc của bạn, tên hay địa chỉ email của tài khoản bạn, hay địa chỉ IP của bạn."
       },
       "policy": "Toàn bộ chi tiết có trong <link>Chính sách quyền riêng tư</link>."
     },
@@ -2769,11 +2769,13 @@
       "eyebrow": "Những gì chúng tôi không làm",
       "title": "Những thứ chúng tôi cố ý bỏ đi",
       "items": [
-        "<strong>Không dùng AI của bên thứ ba.</strong> Tệp của bạn không bao giờ được gửi đến nhà cung cấp AI bên ngoài. Chép lời, xóa nền, nâng cấp độ phân giải và mọi công cụ AI khác đều chạy trên máy chủ GPU của chính chúng tôi.",
+        "<strong>Không dùng AI của bên thứ ba cho tệp của bạn.</strong> Chép lời, xóa nền, nâng cấp độ phân giải và mọi công cụ AI khác đều chạy trên máy chủ GPU của chính chúng tôi, và tệp của bạn không bao giờ được gửi đến nhà cung cấp AI bên ngoài.<fn></fn>",
         "<strong>Không có hình mờ trên tệp của bạn.</strong> Hình ảnh, video, âm thanh và tài liệu đã chuyển đổi được trả về không có logo hay dấu nào. Ngoại lệ duy nhất là giọng nói tổng hợp từ các công cụ giọng nói, mang một dấu hiệu không nghe thấy được để nhận biết đó là nội dung do AI tạo ra.",
         "<strong>Hầu hết công cụ không cần tài khoản.</strong> Chuyển đổi, nén, cắt và xóa siêu dữ liệu hoạt động mà không cần đăng ký. Tài khoản miễn phí có thêm hạn mức hằng ngày lớn hơn, dự án được lưu và quyền kiểm soát thời gian lưu tệp của bạn.",
         "<strong>Không lưu tệp lâu hơn thời gian bạn chọn.</strong> Tệp của khách được lưu 24 giờ; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm, và bạn có thể xóa bất kỳ tệp nào sớm hơn từ tài khoản của mình."
-      ]
+      ],
+      "aiNoteRef": "Ghi chú về Medi và các ứng dụng AI đã kết nối",
+      "aiNote": "Medi, trợ lý của chúng tôi, là ngoại lệ: những gì bạn hỏi Medi đi qua OpenRouter đến Claude của Anthropic, chỉ để trả lời bạn hoặc thực hiện chỉnh sửa của bạn, kèm đúng những gì việc đó cần, như một bản tóm tắt ngắn về dự án hoặc một ảnh xem trước nhỏ. Nó không bao giờ mang theo tệp gốc của bạn, tên hay email của tài khoản bạn, hay địa chỉ IP của bạn, và không được dùng để huấn luyện mô hình. Một ứng dụng AI bạn tự kết nối sẽ thấy dự án Darkroom bạn đang mở, theo điều khoản riêng của ứng dụng đó. <link>Điều gì xảy ra với tệp của bạn</link>"
     },
     "whoMakes": {
       "eyebrow": "Ai làm ra trang này",
@@ -2798,7 +2800,7 @@
     "open": "Mở",
     "privacyAriaLabel": "Quyền riêng tư & xử lý tệp",
     "privacyTitle": "Tệp của bạn luôn riêng tư",
-    "privacyBody": "Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm. Các tính năng AI chạy trên máy chủ GPU do chúng tôi vận hành — tệp của bạn không được chia sẻ với nhà cung cấp AI bên thứ ba, và không cần tài khoản.",
+    "privacyBody": "Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm. Các công cụ AI chạy trên máy chủ GPU do chúng tôi vận hành, nên tệp của bạn không được chia sẻ với nhà cung cấp AI bên thứ ba, và không cần tài khoản.",
     "learnMoreAriaLabel": "Tìm hiểu thêm",
     "newHereTitle": "Mới đến đây?",
     "newHereBody": "Hướng dẫn từng bước đưa bạn qua các công cụ hình ảnh, video, âm thanh và trình biên tập Darkroom.",
@@ -2884,7 +2886,7 @@
     "limitationsTitle": "Hạn chế",
     "limitationsBody": "Darkroom đang được phát triển tích cực. Các chức năng chỉnh sửa cốt lõi — dòng thời gian đa track, cắt đoạn/tách, xếp lớp, phối âm thanh và xuất MP4, MOV, WebM, MKV, MP3, WAV hoặc Opus — đã có sẵn. Các hiệu ứng nâng cao tiếp tục được bổ sung theo thời gian.",
     "privacyTitle": "Quyền riêng tư",
-    "privacyBody": "Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm. Không cần tài khoản và tệp không bao giờ được chia sẻ với nhà cung cấp bên thứ ba."
+    "privacyBody": "Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm. Không cần tài khoản. Tệp gốc của bạn không bao giờ đến tay một công ty AI; nếu bạn hỏi Medi hoặc kết nối một ứng dụng AI, nó sẽ nhận một bản tóm tắt về dự án của bạn và, khi một chỉnh sửa cần đến, một ảnh xem trước nhỏ."
   },
   "voices": {
     "eyebrow": "Giọng nói",
