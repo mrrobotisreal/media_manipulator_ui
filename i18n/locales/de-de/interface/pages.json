@@ -2893,6 +2893,15 @@
     "title": "Meine Stimmen auf ElevenLabs",
     "intro": "Ich bin Mitchell Wintrow, der Entwickler von Media Manipulator. Ich habe auf ElevenLabs zwei professionelle Stimmklone erstellt, und beide sind öffentlich in der ElevenLabs-Stimmbibliothek – jeder kann sie für Erzählungen, Figuren, Videos und Spiele verwenden.",
     "metaDesc": "Zwei professionelle Stimmklone von Mitchell Wintrow, Entwickler von Media Manipulator, öffentlich bei ElevenLabs für Erzählungen, Videos und Spiele.",
+    "toolsFirst": {
+      "title": "Stimme klonen, entwerfen oder ändern",
+      "metaDesc": "Klonen Sie Ihre Stimme aus einer kurzen Aufnahme, entwerfen Sie eine neue aus einer Beschreibung oder ändern Sie die Stimme in einer Aufnahme.",
+      "intro": "Drei Werkzeuge für Sprache: Machen Sie aus einer kurzen Aufnahme von sich eine wiederverwendbare Stimme, entwerfen Sie eine neue Stimme aus einer Beschreibung oder ändern Sie die Stimme in einer Aufnahme, die Sie schon haben. Sie laufen auf offenen Modellen auf unseren eigenen Servern, und erzeugte Sprache trägt ein unhörbares Wasserzeichen.",
+      "maker": {
+        "title": "Die eigenen Stimmen des Entwicklers",
+        "intro": "Ich bin Mitchell Wintrow, der Entwickler von Media Manipulator. Unabhängig von den Werkzeugen oben habe ich auf ElevenLabs zwei professionelle Stimmklone erstellt, Mr. Wintrow und Obsidian. Beide sind öffentlich in der ElevenLabs-Stimmbibliothek, und jeder kann sie dort für Erzählungen, Figuren, Videos und Spiele verwenden."
+      }
+    },
     "made": "Beide Stimmen sind in über 14 Sprachen getestet und verifiziert. Die zwei Szenen unten laufen in acht davon. Sie wurden mit Eleven v4 und Audio-Tags erzeugt, mit Soundeffekten von ElevenLabs und eigener Musik aus Suno.",
     "languageLabel": "Demo-Sprache",
     "languageHint": "Beide Szenen wechseln gemeinsam.",
@@ -3076,7 +3085,7 @@
     },
     "notFor": {
       "title": "Wann Sie diese Werkzeuge nicht verwenden sollten",
-      "body": "Verwenden Sie sie nicht, um jemanden nachzuahmen, der dem nicht zugestimmt hat, um etwas zu produzieren, das Zuhörer darüber täuschen soll, wer spricht, oder als Garantie für Anonymität. Rechnen Sie bei sehr verrauschten Aufnahmen, ungewöhnlichen Stimmen und starken Akzenten mit schwächeren Ergebnissen. Wenn Sie heute lange Erzählungen in Studioqualität brauchen, passen die ElevenLabs-Stimmen oben mit ihren Werkzeugen für längere Texte besser. Die erste Anfrage nach einer ruhigen Phase kann bis zu 20 Sekunden dauern, während die Stimm-Engine lädt."
+      "body": "Verwenden Sie sie nicht, um jemanden nachzuahmen, der dem nicht zugestimmt hat, um etwas zu produzieren, das Zuhörer darüber täuschen soll, wer spricht, oder als Garantie für Anonymität. Rechnen Sie bei sehr verrauschten Aufnahmen, ungewöhnlichen Stimmen und starken Akzenten mit schwächeren Ergebnissen. Wenn Sie heute lange Erzählungen in Studioqualität brauchen, passen die beiden ElevenLabs-Stimmen auf dieser Seite mit den Werkzeugen von ElevenLabs für längere Texte besser. Die erste Anfrage nach einer ruhigen Phase kann bis zu 20 Sekunden dauern, während die Stimm-Engine lädt."
     },
     "faq": {
       "title": "Häufige Fragen zu Stimmen",
