@@ -16,9 +16,9 @@
  * (`canvasRaster.ts`).
  */
 import type { ContentLayer, ShapeLayer } from '@/lib/photo/photoTypes';
-import { fillCoverage, strokeCoverage } from '@/lib/photo/text/fill';
-import { applyAffine, pathBounds } from '@/lib/photo/text/glyphPath';
-import { boxAffine, hexRgb, layerDrawList, layerRegion, rasterizeTextLayer, regionContours, type DrawItem, type LayerRaster } from '@/lib/photo/text/raster';
+import { fillCoverage, strokeCoverage } from '../text/fill';
+import { applyAffine, pathBounds } from '../text/glyphPath';
+import { boxAffine, hexRgb, layerDrawList, layerRegion, rasterizeTextLayer, regionContours, type DrawItem, type LayerRaster } from '../text/raster';
 import { shapeGeometry } from './shapePath';
 
 export interface ShapeDrawList {

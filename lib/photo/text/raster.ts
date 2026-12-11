@@ -20,7 +20,7 @@
  */
 import type { TextLayer } from '@/lib/photo/photoTypes';
 import { fillCoverage, strokeCoverage } from './fill';
-import { rectPath } from '@/lib/photo/content/shapePath';
+import { rectPath } from '../content/shapePath';
 import { flattenPath, parseGlyphPath, pathBounds, type Affine, type PathCmd } from './glyphPath';
 
 /** cos/sin in degrees, exact at multiples of 90 (colorMath `trig`, inlined to avoid an import cycle). */
