@@ -1,6 +1,6 @@
 /**
  * PhotoRenderer: the WebGL2 preview (design §3, §7). Uploads the source once
- * as a float working texture (RGBA16F/32F when `EXT_color_buffer_float` exists;
+ * and works in float targets (RGBA32F when `EXT_color_buffer_float` exists;
  * otherwise RGBA8 with `float === false`, which widens the parity tolerance,
  * design §3.3), runs one pass per enabled rung-1 layer through the per-type
  * programs of `shaders/adjustSource.ts` with ping-pong framebuffers, and
@@ -107,7 +107,8 @@ export class PhotoRenderer {
     this.float = !!gl.getExtension('EXT_color_buffer_float');
     gl.getExtension('OES_texture_float_linear');
     this.vao = gl.createVertexArray() as WebGLVertexArrayObject;
-    this.curveTex = this.makeTexture(256, 1, gl.RGBA16F, gl.RGBA, gl.FLOAT, null, gl.LINEAR);
+    // Exact LUT values, read with texelFetch and interpolated in the shader (`curveSample`), as `sampleLut` does.
+    this.curveTex = this.makeTexture(256, 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST);
     this.lutTex = gl.createTexture() as WebGLTexture;
     this.masks = new KeyedCache<MaskTarget>(12, (m) => this.freeMask(m));
     canvas.addEventListener?.('webglcontextlost', (e) => {
@@ -132,10 +133,15 @@ export class PhotoRenderer {
     return tex;
   }
 
+  /**
+   * A working target. Float targets are RGBA32F, not RGBA16F (MM230): every pass stores its result,
+   * and half floats (about 3 decimal digits) drift enough over a stack that `posterize` and
+   * `threshold` land on the other side of a step from the reference, a whole level off.
+   */
   private makeTarget(w: number, h: number): Target {
     const gl = this.gl;
     const tex = this.float
-      ? this.makeTexture(w, h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.NEAREST)
+      ? this.makeTexture(w, h, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST)
       : this.makeTexture(w, h, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.NEAREST);
     const fb = gl.createFramebuffer() as WebGLFramebuffer;
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
@@ -260,7 +266,8 @@ export class PhotoRenderer {
       gl.bindTexture(gl.TEXTURE_3D, this.lutTex);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGB8, parsed.size, parsed.size, parsed.size, 0, gl.RGB, gl.UNSIGNED_BYTE, parsed.data);
-      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE]] as const) {
+      // Read with texelFetch and interpolated in the shader (`lutSample`), as `sampleLut3D` does.
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_R, gl.CLAMP_TO_EDGE]] as const) {
         gl.texParameteri(gl.TEXTURE_3D, k, v);
       }
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);

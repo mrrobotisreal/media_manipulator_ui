@@ -64,7 +64,8 @@ import { setLocalBase } from '@/lib/photo/localProject';
 import { clearMaskAssets, registerSubjectMask } from '@/lib/photo/maskAssets';
 import { useToolStore } from '@/lib/photo/toolStore';
 import { BRUSH_SIZE_MAX, BRUSH_SIZE_MIN } from '@/lib/photo/brushEngine';
-import { getHealStrokes, setHealStrokes } from './heal-session';
+import { setHealStrokes } from './heal-session';
+import { sourceThumb } from './source-thumb';
 import { PhotoSessionProvider, type PhotoSession } from './session-context';
 import { ToolOverlay } from './tool-overlay';
 import { MasksPanel } from './masks/masks-panel';
@@ -228,7 +229,6 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
   const [tiers, setTiers] = React.useState<TiersResponse | null>(null);
   const [sheetOpen, setSheetOpen] = React.useState(true);
   const [pickedMask, setPickedMask] = React.useState<{ r: number; g: number; b: number; n: number; shift: boolean } | null>(null);
-  const [thumb, setThumb] = React.useState<import('@/lib/photo/colorMath').FloatImage | null>(null);
   const [assistantCaps, setAssistantCaps] = React.useState<AssistantCapabilities | null>(null);
   const [copilotOpen, setCopilotOpen] = React.useState(false);
   /** MM220: a Photoshop file just opened; its notice stays until dismissed or another photo opens. */
@@ -1023,27 +1023,8 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
     void swapSource(healRef);
   }, [healRef, source, swapSource]);
 
-  // A <= 96 px float thumbnail of the source for mask and preset thumbnails.
-  React.useEffect(() => {
-    if (!source) return;
-    try {
-      const k = Math.min(1, 96 / Math.max(source.width, source.height));
-      const w = Math.max(1, Math.round(source.width * k));
-      const h = Math.max(1, Math.round(source.height * k));
-      const c = document.createElement('canvas');
-      c.width = w;
-      c.height = h;
-      const ctx = c.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return;
-      ctx.drawImage(source.bitmap, 0, 0, w, h);
-      const px = ctx.getImageData(0, 0, w, h).data;
-      const data = new Float32Array(w * h * 4);
-      for (let i = 0; i < data.length; i += 1) data[i] = px[i] / 255;
-      setThumb({ width: w, height: h, data });
-    } catch {
-      setThumb(null);
-    }
-  }, [source]);
+  // A <= 96 px float thumbnail of the source for mask and preset thumbnails, derived from the source.
+  const thumb = React.useMemo(() => sourceThumb(source), [source]);
 
   const session = React.useMemo<PhotoSession>(
     () => ({
