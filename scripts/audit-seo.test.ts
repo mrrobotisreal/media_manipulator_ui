@@ -237,6 +237,10 @@ describe('audit-seo helpers', () => {
       breadcrumbTrail('<nav data-breadcrumb=""><ol><li><a href="/">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">About</li></ol></nav>'),
     ).toEqual(['Home', 'About']);
     expect(breadcrumbTrail('<nav aria-label="Breadcrumb"><ol><li>Home</li></ol></nav>')).toBeNull();
+    // Struck-through words are shown as withdrawn, not part of the name.
+    expect(
+      breadcrumbTrail('<nav data-breadcrumb=""><ol><li aria-current="page">The Sound of <s class="x">Silence</s> Quality</li></ol></nav>'),
+    ).toEqual(['The Sound of Quality']);
   });
 
   it('maps build paths to public paths', () => {

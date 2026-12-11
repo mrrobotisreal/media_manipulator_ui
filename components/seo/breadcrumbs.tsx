@@ -27,7 +27,7 @@ export function Breadcrumbs({ path, locale = defaultLocale, className }: { path:
             <li key={item.href} aria-current="page" className="min-w-0 text-card-foreground" lang={item.lang} dir={item.lang ? 'auto' : undefined}>
               {item.struck ? (
                 <>
-                  {item.struck.before} <span className="line-through text-muted-foreground">{item.struck.word}</span> {item.struck.after}
+                  {item.struck.before} <s className="text-muted-foreground">{item.struck.word}</s> {item.struck.after}
                 </>
               ) : (
                 item.name
