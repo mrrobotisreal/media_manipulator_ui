@@ -337,7 +337,7 @@
           "examples": "Editor de vídeo",
           "uploaded": "Los archivos multimedia que añades a un proyecto.",
           "where": "La edición y la vista previa se hacen en tu navegador; las copias de vista previa, las exportaciones y los pasos de IA se hacen en nuestros servidores.",
-          "others": "Ninguna empresa de IA, salvo que preguntes a Medi (última fila) o conectes tú mismo una aplicación de IA. Los archivos y proyectos se guardan en Amazon S3.",
+          "others": "Ninguna empresa de IA, salvo que preguntes a Medi (última fila) o conectes tú mismo una app de IA. Los archivos y proyectos se guardan en Amazon S3.",
           "deleted": "Invitados: a las 24 horas. Con sesión iniciada: los proyectos y sus archivos siguen el plazo que eliges."
         },
         {
@@ -2774,8 +2774,8 @@
         "<strong>No hace falta cuenta para la mayoría de las herramientas.</strong> La conversión, la compresión, el recorte y la eliminación de metadatos funcionan sin registrarse. Una cuenta gratuita añade un límite diario mayor, proyectos guardados y control sobre cuánto tiempo se conservan tus archivos.",
         "<strong>Ningún archivo se conserva más tiempo del que elijas.</strong> Los archivos de invitados se conservan 24 horas; con una cuenta gratuita eliges entre 24 horas y 2 años, y puedes eliminar cualquier archivo antes desde tu cuenta."
       ],
-      "aiNoteRef": "Nota sobre Medi y las aplicaciones de IA conectadas",
-      "aiNote": "La excepción es Medi, el asistente: lo que le preguntas pasa por OpenRouter hasta Claude de Anthropic solo para responderte o hacer tu edición, con lo justo para ello, como un breve resumen del proyecto o una pequeña vista previa. Nunca lleva tus archivos originales, el nombre ni el correo electrónico de tu cuenta ni tu dirección IP, y no se usa para entrenar modelos. Una aplicación de IA que conectes tú mismo ve el proyecto de Darkroom que tienes abierto, según las condiciones de esa aplicación. <link>Qué pasa con tu archivo</link>"
+      "aiNoteRef": "Nota sobre Medi y las apps de IA conectadas",
+      "aiNote": "La excepción es Medi, el asistente: lo que le preguntas pasa por OpenRouter hasta Claude de Anthropic solo para responderte o hacer tu edición, con lo justo para ello, como un breve resumen del proyecto o una pequeña vista previa. Nunca lleva tus archivos originales, el nombre ni el correo electrónico de tu cuenta ni tu dirección IP, y no se usa para entrenar modelos. Una app de IA que conectes tú mismo ve el proyecto de Darkroom que tienes abierto, según las condiciones de esa app. <link>Qué pasa con tu archivo</link>"
     },
     "whoMakes": {
       "eyebrow": "Quién lo hace",
@@ -2886,7 +2886,7 @@
     "limitationsTitle": "Limitaciones",
     "limitationsBody": "Darkroom evoluciona activamente. La edición esencial —línea de tiempo multipista, recorte/división, superposición de capas, mezcla de audio y exportación a MP4, MOV, WebM, MKV, MP3, WAV u Opus— ya está disponible. Con el tiempo se siguen añadiendo efectos avanzados.",
     "privacyTitle": "Privacidad",
-    "privacyBody": "Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años. No se requiere cuenta. Tus archivos originales nunca van a una empresa de IA; si preguntas a Medi o conectas una aplicación de IA, esta recibe un resumen de tu proyecto y, cuando una edición lo necesita, una pequeña vista previa."
+    "privacyBody": "Los archivos se conservan 24 horas para visitantes; con una cuenta gratuita eliges de 24 horas a 2 años. No se requiere cuenta. Tus archivos originales nunca van a una empresa de IA; si preguntas a Medi o conectas una app de IA, esta recibe un resumen de tu proyecto y, cuando una edición lo necesita, una pequeña vista previa."
   },
   "voices": {
     "eyebrow": "Voces",
