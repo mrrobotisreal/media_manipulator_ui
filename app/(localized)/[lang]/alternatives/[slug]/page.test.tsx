@@ -47,11 +47,11 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 /** Runs `fn` with remove-bg flipped to reviewed, then restores the shipped state. */
-async function asReviewed<T>(fn: () => Promise<T> | T): Promise<T> {
+async function asHidden<T>(fn: () => Promise<T> | T): Promise<T> {
   const page = getAlternativePage('remove-bg')!;
   const before = { reviewed: page.reviewed, lastReviewed: page.lastReviewed };
-  page.reviewed = true;
-  page.lastReviewed = '2026-12-10';
+  page.reviewed = false;
+  page.lastReviewed = undefined;
   try {
     return await fn();
   } finally {
@@ -112,38 +112,39 @@ describe('MM175: the route', () => {
 });
 
 describe('MM175: the reviewed flag', () => {
-  it('ships unreviewed', () => {
-    expect(getAlternativePage('remove-bg')?.reviewed).toBe(false);
+  it('is reviewed (Mitch, 2026-12-10)', () => {
+    expect(getAlternativePage('remove-bg')?.reviewed).toBe(true);
+    expect(getAlternativePage('remove-bg')?.lastReviewed).toBe('2026-12-10');
   });
 
-  it('reviewed: false is noindex, unlisted, unlinked, without structured data; true is the reverse', async () => {
-    // Hidden (as shipped).
-    const hidden = await generateMetadata(params('remove-bg'));
-    expect(hidden.robots).toEqual({ index: false, follow: true });
-    expect(hidden.alternates?.canonical).toBe(URL_REMOVE_BG);
-    expect(hidden.alternates?.languages).toBeUndefined();
-    expect(sitemap().map((e) => e.url)).not.toContain(URL_REMOVE_BG);
-    expect(await toolHtml()).not.toContain('/alternatives/remove-bg');
-    expect(await render('remove-bg')).not.toContain('application/ld+json');
+  it('reviewed: true is indexable, listed, linked, with structured data; false is the reverse', async () => {
+    // Reviewed (as shipped).
+    const shown = await generateMetadata(params('remove-bg'));
+    expect(shown.robots).toEqual({ index: true, follow: true });
+    const entry = sitemap().find((e) => e.url === URL_REMOVE_BG);
+    expect(entry?.lastModified).toEqual(new Date('2026-12-10'));
+    const tool = await toolHtml();
+    expect(tool).toContain('href="/alternatives/remove-bg"');
+    expect(tool).toContain('data-track="tool.alternative:remove-bg"');
+    // The comparison pages are English only, so a translated tool page never links one.
+    expect(await toolHtml('de')).not.toContain('/alternatives/remove-bg');
+    const html = await render('remove-bg');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(html).toContain('5 cutouts a day without an account');
 
-    // Reviewed.
-    await asReviewed(async () => {
-      const shown = await generateMetadata(params('remove-bg'));
-      expect(shown.robots).toEqual({ index: true, follow: true });
-      const entry = sitemap().find((e) => e.url === URL_REMOVE_BG);
-      expect(entry?.lastModified).toEqual(new Date('2026-12-10'));
-      const tool = await toolHtml();
-      expect(tool).toContain('href="/alternatives/remove-bg"');
-      expect(tool).toContain('data-track="tool.alternative:remove-bg"');
-      // The comparison pages are English only, so a translated tool page never links one.
-      expect(await toolHtml('de')).not.toContain('/alternatives/remove-bg');
-      const html = await render('remove-bg');
-      expect(html).toContain('"@type":"FAQPage"');
-      expect(html).toContain('5 cutouts a day without an account');
+    // Hidden.
+    await asHidden(async () => {
+      const hidden = await generateMetadata(params('remove-bg'));
+      expect(hidden.robots).toEqual({ index: false, follow: true });
+      expect(hidden.alternates?.canonical).toBe(URL_REMOVE_BG);
+      expect(hidden.alternates?.languages).toBeUndefined();
+      expect(sitemap().map((e) => e.url)).not.toContain(URL_REMOVE_BG);
+      expect(await toolHtml()).not.toContain('/alternatives/remove-bg');
+      expect(await render('remove-bg')).not.toContain('application/ld+json');
     });
 
     // And back.
-    expect(sitemap().map((e) => e.url)).not.toContain(URL_REMOVE_BG);
+    expect(sitemap().map((e) => e.url)).toContain(URL_REMOVE_BG);
   });
 });
 
@@ -160,8 +161,8 @@ const landingHtml = (toolSlug: string, locale = 'en-US') =>
 async function flipped<T>(slug: string, fn: () => Promise<T> | T): Promise<T> {
   const page = getAlternativePage(slug)!;
   const before = { reviewed: page.reviewed, lastReviewed: page.lastReviewed };
-  page.reviewed = true;
-  page.lastReviewed = '2026-12-11';
+  page.reviewed = false;
+  page.lastReviewed = undefined;
   try {
     return await fn();
   } finally {
@@ -185,30 +186,30 @@ describe('MM187: every comparison page', () => {
     await expect(render(slug, 'fr')).rejects.toThrow('NEXT_NOT_FOUND');
   });
 
-  it.each(ALTERNATIVE_PAGES.map((p) => [p.slug]))('%s: hidden as shipped, and the flag alone indexes, lists and links it', async (slug) => {
+  it.each(ALTERNATIVE_PAGES.map((p) => [p.slug]))('%s: reviewed as shipped (indexed, listed, linked), and the flag alone hides it', async (slug) => {
     const page = getAlternativePage(slug)!;
     const url = `${ORIGIN}/alternatives/${slug}`;
     const link = `href="/alternatives/${slug}"`;
 
-    const hidden = await generateMetadata(params(slug));
-    expect(hidden.robots).toEqual({ index: false, follow: true });
-    expect(hidden.alternates?.canonical).toBe(url);
-    expect(hidden.alternates?.languages).toBeUndefined();
-    expect(sitemap().map((e) => e.url)).not.toContain(url);
-    expect(landingHtml(page.toolSlug)).not.toContain(link);
-    expect(await render(slug)).not.toContain('application/ld+json');
+    expect((await generateMetadata(params(slug))).robots).toEqual({ index: true, follow: true });
+    expect(sitemap().find((e) => e.url === url)?.lastModified).toEqual(new Date('2026-12-10'));
+    const tool = landingHtml(page.toolSlug);
+    expect(tool).toContain(link);
+    expect(tool).toContain(`data-track="tool.alternative:${slug}"`);
+    expect(landingHtml(page.toolSlug, 'de')).not.toContain(link);
+    expect(await render(slug)).toContain('"@type":"FAQPage"');
 
     await flipped(slug, async () => {
-      expect((await generateMetadata(params(slug))).robots).toEqual({ index: true, follow: true });
-      expect(sitemap().find((e) => e.url === url)?.lastModified).toEqual(new Date('2026-12-11'));
-      const tool = landingHtml(page.toolSlug);
-      expect(tool).toContain(link);
-      expect(tool).toContain(`data-track="tool.alternative:${slug}"`);
-      expect(landingHtml(page.toolSlug, 'de')).not.toContain(link);
-      expect(await render(slug)).toContain('"@type":"FAQPage"');
+      const hidden = await generateMetadata(params(slug));
+      expect(hidden.robots).toEqual({ index: false, follow: true });
+      expect(hidden.alternates?.canonical).toBe(url);
+      expect(hidden.alternates?.languages).toBeUndefined();
+      expect(sitemap().map((e) => e.url)).not.toContain(url);
+      expect(landingHtml(page.toolSlug)).not.toContain(link);
+      expect(await render(slug)).not.toContain('application/ld+json');
     });
 
-    expect(sitemap().map((e) => e.url)).not.toContain(url);
+    expect(sitemap().map((e) => e.url)).toContain(url);
   });
 });
 
