@@ -10,7 +10,7 @@ import { STUDIO_FIXTURE_ASSETS, studioFixture } from '@/lib/assistant/ops/studio
 import { applyStudioOps } from '@/lib/assistant/ops/applyStudio';
 import { lockedViolation } from '@/lib/studioStore';
 
-import { BIN_FILES_SHOWN, STUDIO_DIGEST_MAX_CHARS, studioDigest } from './studio';
+import { BIN_FILES_SHOWN, STUDIO_DIGEST_MAX_CHARS, TRANSCRIPT_MAX_CHARS, studioDigest } from './studio';
 
 const assets = Object.fromEntries(Object.entries(STUDIO_FIXTURE_ASSETS).map(([id, a]) => [id, { name: a.name, kind: a.mediaKind, durationSeconds: a.durationSeconds }]));
 
@@ -129,5 +129,34 @@ describe('media bin digest (MM210 decision 2)', () => {
     expect(d.match(/^ {2}asset\d+ · /gm)!.length).toBeLessThanOrEqual(BIN_FILES_SHOWN);
     expect(d).toMatch(/… \d+ more files not shown/);
     expect(d).toMatch(/… \d+ more clips not shown$/);
+  });
+});
+
+describe('transcript digest (MM210 decision 2)', () => {
+  const cue = (i: number, text: string) => ({ id: `k${i}`, startSeconds: i * 3, endSeconds: i * 3 + 2.5, text });
+
+  it('lists each cue with its time and quoted text, in timeline order', () => {
+    const project = { ...studioFixture(), captions: [cue(1, 'and that is the best part'), cue(0, 'Hello   there,\nfriends')] };
+    const d = studioDigest({ project, assets, playhead: 0 });
+    expect(d).toContain('transcript (2 cues; start–end s "text"):\n  0–2.5 "Hello there, friends"\n  3–5.5 "and that is the best part"');
+  });
+
+  it('has no transcript block without captions', () => {
+    expect(studioDigest({ project: studioFixture(), assets, playhead: 0 })).not.toContain('transcript (');
+  });
+
+  it('stays under its size limit with a long transcript, a full bin and a long timeline', () => {
+    const p = studioFixture();
+    p.tracks[0].clips = Array.from({ length: 600 }, (_, i) => ({ id: `c${i}`, assetId: 'beach', streamIndex: 0, timelineStart: i * 2, sourceIn: 0, sourceOut: 2 }));
+    p.captions = Array.from({ length: 900 }, (_, i) => cue(i, `${'this sentence keeps going and going '.repeat(6)}${i}`));
+    const full: Record<string, { name: string; kind: 'video' | 'audio' | 'image'; durationSeconds: number }> = {};
+    for (let i = 0; i < 300; i++) full[`asset${i}`] = { name: `${'very long clip name '.repeat(5)}${i}.mp4`, kind: 'video', durationSeconds: 30 + i };
+    const d = studioDigest({ project: p, assets: { ...assets, ...full }, playhead: 0 });
+    expect(d.length).toBeLessThanOrEqual(STUDIO_DIGEST_MAX_CHARS);
+    const block = d.slice(d.indexOf('transcript ('), d.indexOf('\n', d.indexOf('more cues not shown')));
+    expect(block.length).toBeLessThanOrEqual(TRANSCRIPT_MAX_CHARS);
+    expect(d).toMatch(/… \d+ more cues not shown \(\d+(\.\d+)?–2699\.5s\)/);
+    expect(d).toMatch(/^ {2}0–2\.5 "this sentence keeps going/m);
+    expect(d).toContain('media bin (');
   });
 });

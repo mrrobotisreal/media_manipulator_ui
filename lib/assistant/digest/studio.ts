@@ -117,6 +117,8 @@ export function studioDigest({ project: p, assets, playhead, selectedClipIds = [
       );
     }
   }
+  // MM210: what is said, so Medi can pick moments by their words (time and text per cue, shortened to fit).
+  if (p.captions.length) head.push(...transcriptLines(p));
   const markers = [...(p.markers ?? [])].sort((x, y) => x.t - y.t);
   if (markers.length) head.push(`markers: ${markers.slice(0, 20).map((m) => `${r2(m.t)}s ${q(m.name, 30)}`).join(', ')}${markers.length > 20 ? ` (+${markers.length - 20})` : ''}`);
   head.push(`selected: ${selectedClipIds.length ? selectedClipIds.slice(0, 10).join(', ') : 'none'}`);
@@ -143,6 +145,31 @@ export function studioDigest({ project: p, assets, playhead, selectedClipIds = [
   const body = blocks.flatMap((b) => [b.head, ...(b.lines.length ? b.lines : ['  (empty)'])]);
   const binBlock = [bin.head, ...bin.lines, ...(bin.hidden ? [`  … ${bin.hidden} more files not shown`] : [])];
   return [...head, ...binBlock, ...body, ...(dropped ? [`… ${dropped} more clips not shown`] : [])].join('\n');
+}
+
+/** MM210: the compact transcript's budget (characters, inside the digest's), and each cue's longest text. */
+export const TRANSCRIPT_MAX_CHARS = 4_000;
+const TRANSCRIPT_CUE_CHARS = 120;
+
+/**
+ * MM210 decision 2: every caption cue as `start–end text` in timeline order, each text cut at
+ * TRANSCRIPT_CUE_CHARS, the whole block cut at TRANSCRIPT_MAX_CHARS with a line that says how many
+ * cues (and up to which time) were left out. Cue text is user data and is quoted.
+ */
+function transcriptLines(p: StudioProject): string[] {
+  const cues = [...p.captions].sort((a, b) => a.startSeconds - b.startSeconds);
+  const out = [`transcript (${cues.length} cue${cues.length === 1 ? '' : 's'}; start–end s "text"):`];
+  let used = out[0].length;
+  let shown = 0;
+  for (const c of cues) {
+    const line = `  ${r2(c.startSeconds)}–${r2(c.endSeconds)} ${q(c.text.replace(/\s+/g, ' ').trim(), TRANSCRIPT_CUE_CHARS)}`;
+    if (used + line.length + 1 > TRANSCRIPT_MAX_CHARS - 80) break;
+    out.push(line);
+    used += line.length + 1;
+    shown += 1;
+  }
+  if (shown < cues.length) out.push(`  … ${cues.length - shown} more cues not shown (${r2(cues[shown].startSeconds)}–${r2(cues[cues.length - 1].endSeconds)}s)`);
+  return out;
 }
 
 /** MM210: how many bin files the digest lists at most (unused first), and the longest name it quotes. */

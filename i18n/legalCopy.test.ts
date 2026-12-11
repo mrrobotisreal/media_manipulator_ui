@@ -1012,3 +1012,51 @@ describe("MM180 app waitlist", () => {
     });
   }
 });
+
+/**
+ * MM210 decision 10 (Mitch, 2026-12-10): Medi also receives, in Darkroom, the captions' text with
+ * their times (lib/assistant/digest/studio.ts transcriptLines, TRANSCRIPT_MAX_CHARS) and, for a file
+ * dropped into the guide, its technical details with personal values withheld (the API's
+ * inspect_file). §1.13's first paragraph, the §4 Medi exception and the §8 OpenRouter/Anthropic
+ * bullet say so, and the 2026-12-10 note has a paragraph on it before the 2026-12-01 note.
+ */
+describe("MM210 what Medi receives: captions' text and a dropped file's technical details", () => {
+  const medi4 = (p: Pages) => p.privacyPolicy.sections[3].afterBullets?.find((s) => s.includes("1.13")) ?? "";
+  const latest = (p: Pages) => {
+    const note = p.legalCommon.whatChangedBody;
+    return note.slice(0, note.indexOf("2026-12-01"));
+  };
+
+  it("en-US says both, as written in the approved sentence", () => {
+    const p13 = en.privacyPolicy.sections[0].subsections?.[12].paragraphs?.[0] ?? "";
+    expect(p13).toContain("in Darkroom your captions' text with their times (a compact transcript, shortened to fit)");
+    expect(p13).toContain("if you drop a file into Medi, its technical details (type, size, length, resolution and codecs, never personal values such as location)");
+    expect(p13).toContain("Medi does not send your original files");
+    expect(medi4(en)).toContain("the technical details of a file you drop into it");
+    expect(medi4(en)).toContain("in Darkroom with your captions' text and times");
+    expect(medi4(en)).toContain("Medi never sends your original files");
+    expect(en.privacyPolicy.sections[7].bullets?.[7]).toContain("the technical details of a file you drop into Medi");
+    expect(en.privacyPolicy.sections[7].bullets?.[7]).toContain("in Darkroom with your captions' text and times");
+    expect(latest(en)).toContain("Medi now receives two more things.");
+  });
+
+  for (const { code } of locales) {
+    it(`${code}: §1.13, §4, §8 and the 2026-12-10 note`, () => {
+      const pages = load(code);
+      const p13 = pages.privacyPolicy.sections[0].subsections?.[12].paragraphs?.[0] ?? "";
+      for (const k of ["Darkroom", "Medi", "1024"]) expect(p13).toContain(k);
+      for (const s of [medi4(pages), pages.privacyPolicy.sections[7].bullets?.[7] ?? ""]) {
+        expect(s).toContain("1.13");
+        expect(s).toContain("Darkroom");
+      }
+      expect(latest(pages)).toContain("1.13");
+      expect(latest(pages)).toContain("Darkroom");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-12-10");
+      if (code.toLowerCase() === "en-us") return;
+      expect(p13).not.toBe(en.privacyPolicy.sections[0].subsections?.[12].paragraphs?.[0]);
+      expect(medi4(pages)).not.toBe(medi4(en));
+      expect(pages.privacyPolicy.sections[7].bullets?.[7]).not.toBe(en.privacyPolicy.sections[7].bullets?.[7]);
+      expect(latest(pages)).not.toContain("Medi now receives two more things");
+    });
+  }
+});
