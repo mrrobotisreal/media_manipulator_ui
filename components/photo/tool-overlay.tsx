@@ -4,10 +4,11 @@ import * as React from 'react';
 
 import { BrushRaster, bakeBrush, brushRasterSize } from '@/lib/photo/brushEngine';
 import { geometryOutputSize } from '@/lib/photo/colorMath';
-import { applyCropRemap, patchGeometry } from '@/lib/photo/geometryOps';
+import { applyCrop, patchGeometry } from '@/lib/photo/geometryOps';
 import { HealStrokes } from '@/lib/photo/healOps';
 import { getCachedAlpha, setCachedAlpha } from '@/lib/photo/maskAssets';
-import { addComponent, addRedEye, brushBudget, maskOfLayer, setBrushComponent, updateComponent } from '@/lib/photo/maskOps';
+import { addComponent, addRedEye, brushBudget, componentToDisplay, componentToSource, displayToSourcePoint, maskOfLayer, setBrushComponent, toolFrame, updateComponent } from '@/lib/photo/maskOps';
+import type { MaskComponent } from '@/lib/photo/photoTypes';
 import { usePhotoStore } from '@/lib/photo/photoStore';
 import { useToolStore } from '@/lib/photo/toolStore';
 import {
@@ -79,11 +80,34 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
 
   const outFull = geometryOutputSize({ ...geo, crop: null }, source.width, source.height);
 
-  const commitCrop = async (rect: { x: number; y: number; width: number; height: number } | null) => {
-    const base = usePhotoStore.getState().doc;
-    if (!base) return;
-    const next = await applyCropRemap(base, rect);
-    mutate('Crop', () => next);
+  const commitCrop = (rect: { x: number; y: number; width: number; height: number } | null) => {
+    mutate('Crop', (d) => applyCrop(d, rect));
+  };
+
+  // MM143: a version 2 document keeps masks in source space. The tools draw in the displayed
+  // (geometry-corrected) frame and go through the document's geometry plan both ways; `frame` is
+  // null when nothing needs mapping (version 1, or no geometry), and the tools work as before.
+  const frameOf = (d: NonNullable<typeof doc>) => toolFrame(d, source.width, source.height);
+  const frame = frameOf(doc);
+  /** A component as the tool stores it (display → source). */
+  const store = (d: NonNullable<typeof doc>, c: MaskComponent): MaskComponent => {
+    const f = frameOf(d);
+    return f ? componentToSource(c, f) : c;
+  };
+  /** A stored component as the canvas shows it (source → display). */
+  const shown = (c: MaskComponent): MaskComponent => (frame ? componentToDisplay(c, frame) : c);
+  /** Brush raster size and the display point → raster point map (source space when `frame`). */
+  const brushSpace = (d: NonNullable<typeof doc>) => {
+    const f = frameOf(d);
+    const out = geometryOutputSize(d.geometry, source.width, source.height);
+    const r = f ? brushRasterSize(source.width, source.height) : brushRasterSize(out.width, out.height);
+    const at = (q: Pt): Pt => {
+      const n = f ? displayToSourcePoint(f, q) : q;
+      return { x: n.x * r.width, y: n.y * r.height };
+    };
+    // Geometry never scales pixels (a perspective only locally): one display px = one source px.
+    const k = f ? r.width / source.width : r.width / out.width;
+    return { r, at, k };
   };
 
   const down = (e: React.PointerEvent) => {
@@ -98,21 +122,20 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
       state.current = { kind: tool, pts: [p] };
       setStroke([p]);
       if (tool === 'brush' && layerId) {
-        const out = geometryOutputSize(geo, source.width, source.height);
-        const r = brushRasterSize(out.width, out.height);
+        const { r, at, k } = brushSpace(doc);
         const m = maskOfLayer(doc, layerId);
         const c = m && compIdx >= 0 ? m.components[compIdx] : m?.components.find((x) => x.kind === 'brush');
         const existing = c && c.kind === 'brush' ? getCachedAlpha(c.png) : null;
         state.current.raster = BrushRaster.from(existing, r.width, r.height);
-        const k = r.width / out.width;
-        state.current.raster.stamp(p.x * r.width, p.y * r.height, size * k, brush);
+        const q = at(p);
+        state.current.raster.stamp(q.x, q.y, size * k, brush);
       }
     } else if (tool === 'eyedropper') {
       state.current = { kind: 'eyedropper' };
     } else if (tool === 'redEye') {
       const { redEyeRadius } = useToolStore.getState();
       const out = geometryOutputSize(geo, source.width, source.height);
-      const r = addRedEye(doc, p.x, p.y, redEyeRadius, out.width, out.height);
+      const r = addRedEye(doc, p.x, p.y, redEyeRadius, out.width, out.height, frame);
       mutate('Red-eye', () => r.doc, r.layerId);
       onMaskAdded('radial');
     }
@@ -129,20 +152,26 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
       pts.push(p);
       setStroke([...pts]);
       if (st.kind === 'brush' && st.raster) {
-        const out = geometryOutputSize(geo, source.width, source.height);
-        const k = st.raster.width / out.width;
-        st.raster.stroke({ x: prev.x * st.raster.width, y: prev.y * st.raster.height }, { x: p.x * st.raster.width, y: p.y * st.raster.height }, brush.size * k, brush);
+        const { at, k } = brushSpace(doc);
+        st.raster.stroke(at(prev), at(p), brush.size * k, brush);
       }
     } else if (st.kind === 'comp' && layerId) {
       const h = st.handle as unknown as 'from' | 'to' | 'center' | 'rx' | 'ry';
       const cur = usePhotoStore.getState().doc;
-      const c = cur ? maskOfLayer(cur, layerId)?.components[compIdx] : undefined;
-      if (!cur || !c) return;
-      if (c.kind === 'gradient' && (h === 'from' || h === 'to')) mutate('Mask', (d) => updateComponent(d, layerId, compIdx, { [h]: { x: p.x, y: p.y } } as never));
+      const stored = cur ? maskOfLayer(cur, layerId)?.components[compIdx] : undefined;
+      if (!cur || !stored) return;
+      // Edit the component as shown (display frame), then store it (source space for version 2).
+      const c = shown(stored);
+      const edit = (patch: Partial<MaskComponent>) => mutate('Mask', (d) => updateComponent(d, layerId, compIdx, store(d, { ...c, ...patch } as MaskComponent)));
+      if (c.kind === 'gradient' && (h === 'from' || h === 'to')) edit({ [h]: { x: p.x, y: p.y } } as never);
       else if (c.kind === 'radial') {
-        if (h === 'center') mutate('Mask', (d) => updateComponent(d, layerId, compIdx, { center: { x: p.x, y: p.y } } as never));
-        else if (h === 'rx') mutate('Mask', (d) => updateComponent(d, layerId, compIdx, { rx: Math.min(2, Math.abs(p.x - c.center.x)) } as never));
-        else if (h === 'ry') mutate('Mask', (d) => updateComponent(d, layerId, compIdx, { ry: Math.min(2, Math.abs(p.y - c.center.y)) } as never));
+        // Radii along the ellipse's own axes (display pixels), so a rotated radial resizes along its axes.
+        const [cs, sn] = [Math.cos((c.rotate * Math.PI) / 180), Math.sin((c.rotate * Math.PI) / 180)];
+        const dx = (p.x - c.center.x) * iw;
+        const dy = (p.y - c.center.y) * ih;
+        if (h === 'center') edit({ center: { x: p.x, y: p.y } } as never);
+        else if (h === 'rx') edit({ rx: Math.min(2, Math.abs(dx * cs + dy * sn) / iw) } as never);
+        else if (h === 'ry') edit({ ry: Math.min(2, Math.abs(-dx * sn + dy * cs) / ih) } as never);
       }
     } else if ((st.kind === 'crop' || st.kind === 'persp') && st.a) {
       if (st.kind === 'crop') {
@@ -181,7 +210,7 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
     if (st.kind === 'crop') {
       setDrag(null);
       const rect = cropDraft;
-      if (rect) void commitCrop(rect);
+      if (rect) commitCrop(rect);
       return;
     }
     if (st.kind === 'gradient' && st.a) {
@@ -191,9 +220,9 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
       ensureMask((d, id) => {
         const m = maskOfLayer(d, id);
         const c = compIdx >= 0 ? m?.components[compIdx] : undefined;
-        if (c?.kind === 'gradient') return updateComponent(d, id, compIdx, g);
+        if (c?.kind === 'gradient') return updateComponent(d, id, compIdx, store(d, { ...c, ...g }));
         onMaskAdded('gradient');
-        return addComponent(d, id, { kind: 'gradient', mode: 'add', feather: 0, ...g });
+        return addComponent(d, id, store(d, { kind: 'gradient', mode: 'add', feather: 0, ...g }));
       });
     } else if (st.kind === 'radial' && st.a) {
       setDrag(null);
@@ -202,9 +231,9 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
       ensureMask((d, id) => {
         const m = maskOfLayer(d, id);
         const c = compIdx >= 0 ? m?.components[compIdx] : undefined;
-        if (c?.kind === 'radial') return updateComponent(d, id, compIdx, r);
+        if (c?.kind === 'radial') return updateComponent(d, id, compIdx, store(d, { ...c, ...r }));
         onMaskAdded('radial');
-        return addComponent(d, id, { kind: 'radial', mode: 'add', feather: 0.5, ...r });
+        return addComponent(d, id, store(d, { kind: 'radial', mode: 'add', feather: 0.5, ...r }));
       });
     } else if (st.kind === 'straighten' && st.a) {
       setDrag(null);
@@ -360,7 +389,8 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
       ) : null}
       {(tool === 'gradient' || tool === 'radial') && layerId && compIdx >= 0
         ? (() => {
-            const c = maskOfLayer(doc, layerId)?.components[compIdx];
+            const stored = maskOfLayer(doc, layerId)?.components[compIdx];
+            const c = stored ? shown(stored) : undefined;
             const dot = (key: string, pos: Pt, cls = 'bg-yellow-300') => (
               <div
                 key={key}
@@ -371,7 +401,13 @@ export function ToolOverlay({ view, iw, ih, wrap, source, onHealStrokes }: ToolO
               />
             );
             if (c?.kind === 'gradient') return [dot('from', c.from), dot('to', c.to)];
-            if (c?.kind === 'radial') return [dot('center', c.center), dot('rx', { x: c.center.x + c.rx, y: c.center.y }), dot('ry', { x: c.center.x, y: c.center.y + c.ry })];
+            if (c?.kind === 'radial') {
+              // Handles on the ellipse's own axes (display pixels), so they follow a rotated picture.
+              const [cs, sn] = [Math.cos((c.rotate * Math.PI) / 180), Math.sin((c.rotate * Math.PI) / 180)];
+              const rx = { x: c.center.x + (cs * c.rx * iw) / iw, y: c.center.y + (sn * c.rx * iw) / ih };
+              const ry = { x: c.center.x + (-sn * c.ry * ih) / iw, y: c.center.y + (cs * c.ry * ih) / ih };
+              return [dot('center', c.center), dot('rx', rx), dot('ry', ry)];
+            }
             return null;
           })()
         : null}

@@ -13,8 +13,8 @@ const INPUT_TO_DOC: Record<string, string> = {
 };
 
 describe('PhotoDoc fixtures (shared contract with the Go sanitizer)', () => {
-  it('has the 18 valid fixtures', () => {
-    expect(docFixtures()).toHaveLength(18);
+  it('has the 19 valid fixtures', () => {
+    expect(docFixtures()).toHaveLength(19);
     expect(invalidFixtures()).toHaveLength(7);
   });
 
@@ -52,7 +52,8 @@ describe('PhotoDoc fixtures (shared contract with the Go sanitizer)', () => {
   });
 
   it('refuses unknown versions, bad ids and duplicate layer ids', () => {
-    expect(parsePhotoDoc({ version: 2, source: { width: 1, height: 1 } }).ok).toBe(false);
+    expect(parsePhotoDoc({ version: 3, source: { width: 1, height: 1 } }).ok).toBe(false);
+    expect(parsePhotoDoc({ version: 2, source: { width: 1, height: 1 } }).ok).toBe(true); // MM143: masks in source space
     expect(parsePhotoDoc({ version: 1, source: { width: 1, height: 1 }, layers: [{ id: 'a b', type: 'invert' }] }).ok).toBe(false);
     expect(
       parsePhotoDoc({ version: 1, source: { width: 1, height: 1 }, layers: [{ id: 'a', type: 'invert' }, { id: 'a', type: 'invert' }] }).ok,

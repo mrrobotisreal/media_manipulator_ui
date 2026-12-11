@@ -15960,7 +15960,7 @@ const deToolPages = {
         'Bestimmt den Winkel aus einer gezeichneten Linie: Die Neigung der Linie wird in (-45, 45] Grad gefaltet und abgezogen, sodass eine Linie entlang eines Horizonts ebenso funktioniert wie entlang eines Türrahmens.',
         'Schneidet automatisch auf das größte zentrierte Rechteck in den Proportionen der gedrehten Arbeitsfläche zu, dessen gesamter Umfang innerhalb der gedrehten Quelle liegt, ermittelt durch eine binäre Suche in 30 Schritten.',
         'Füllt leere Ecken mit Transparenz, dem begrenzten Randpixel oder einer Volltonfarbe, wenn Sie lieber den gesamten gedrehten Rahmen behalten möchten.',
-        'Hält Masken deckungsgleich: Jede Maske wird im begradigten, zugeschnittenen Raum gespeichert, und der Export rendert dieselbe Geometrie auf dem Original.',
+        'Hält Masken auf dem Bild: Jede Maske wird bezogen auf das Originalfoto gespeichert und durch die aktuelle Geometrie dargestellt, folgt also jeder Drehung, Spiegelung, Perspektivkorrektur und jedem Zuschnitt, und der Export rendert dieselbe Geometrie auf dem Original.',
       ],
       flowSteps: [
         {
@@ -16050,7 +16050,7 @@ const deToolPages = {
         },
         {
           question: 'Was passiert mit einer Maske, die ich vor dem Begradigen gemalt habe?',
-          answer: 'Masken liegen im korrigierten Rahmen. Eine Änderung des Zuschnitts rechnet jede Maskenkoordinate um und tastet Pinselstriche im selben Bearbeitungsschritt neu in den neuen Raum ab, sodass die Anpassung auf demselben Bildinhalt bleibt.',
+          answer: 'Sie bleibt auf demselben Bildteil. Masken werden bezogen auf das Originalbild gespeichert, nicht auf den begradigten Rahmen. Wenn Sie später begradigen, um 90 Grad drehen, spiegeln, die Perspektive korrigieren oder zuschneiden, wandern alle Masken und Pinselstriche mit dem Bild mit, und Rückgängig stellt sie exakt wieder her.',
         },
       ],
       supportedFormats: {

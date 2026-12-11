@@ -5,6 +5,9 @@
  * stage; the Playwright parity spec compares them to the goldens on the
  * workstation. Pass ordering is geometry → mask(s) → adjust (see
  * `photoRenderer.ts`). Image space: `vUV` (0,0) is the TOP-left of the output.
+ * MM143: with `uSpace == 1` (a version 2 document) the gradient, radial and
+ * alpha components are evaluated at the pixel's SOURCE point (`geoSource`, the
+ * geometry pass's own inverse map), in source pixels normalised to uG0.xy.
  */
 export const GEO_MASK_FRAG = `#version 300 es
 precision highp float;
@@ -31,6 +34,7 @@ uniform vec2 uDir;      // blur direction in texels
 uniform float uSigma;   // blur sigma in texels (< 1e-3 = none)
 uniform float uInvert;
 uniform float uOpacity;
+uniform int uSpace;     // mask passes (MM143): 0 = the output frame (version 1), 1 = source space through uG*
 
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 float sstep(float e0, float e1, float x) {
@@ -56,8 +60,8 @@ vec3 rgbToLab(vec3 c) {
   return vec3(116.0 * f.y - 16.0, 500.0 * (f.x - f.y), 200.0 * (f.y - f.z));
 }
 
-void main() {
-#ifdef T_GEOMETRY
+// geometrySourcePoint: the source pixel (texel edges at integers) under this output pixel centre.
+vec2 geoSource() {
   vec2 q = vec2(uG1.x + vUV.x * uG1.z, uG1.y + vUV.y * uG1.w);
   if (uG5.x > 0.5) {
     vec2 uv = q / uG0.zw;
@@ -67,7 +71,15 @@ void main() {
   if (uG2.z > 0.5) q.x = uG0.z - q.x;
   if (uG2.w > 0.5) q.y = uG0.w - q.y;
   vec2 d = q - uG0.zw * 0.5;
-  vec2 s = uG0.xy * 0.5 + vec2(d.x * uG2.x + d.y * uG2.y, -d.x * uG2.y + d.y * uG2.x);
+  return uG0.xy * 0.5 + vec2(d.x * uG2.x + d.y * uG2.y, -d.x * uG2.y + d.y * uG2.x);
+}
+// Mask space (renderMaskCPU's px/py and w/h): the output frame, or the source (MM143, version 2).
+vec2 maskSpaceSize() { return uSpace == 1 ? uG0.xy : uSize; }
+vec2 maskPoint() { return uSpace == 1 ? geoSource() : vUV * uSize; }
+
+void main() {
+#ifdef T_GEOMETRY
+  vec2 s = geoSource();
   bool inside = s.x >= 0.0 && s.x <= uG0.x && s.y >= 0.0 && s.y <= uG0.y;
   if (!inside && uG5.y < 0.5) { fragColor = vec4(0.0); return; }
   if (!inside && uG5.y > 1.5) { fragColor = vec4(uFillColor, 1.0); return; }
@@ -82,19 +94,21 @@ void main() {
   fragColor = mix(top, bot, t.y);
 #endif
 #ifdef T_MGRADIENT
-  vec2 px = vUV * uSize;
-  vec2 f = uM0.xy * uSize;
-  vec2 dd = uM0.zw * uSize - f;
+  vec2 msz = maskSpaceSize();
+  vec2 px = maskPoint();
+  vec2 f = uM0.xy * msz;
+  vec2 dd = uM0.zw * msz - f;
   float len2 = dot(dd, dd);
   float v = len2 < 1e-12 ? 0.0 : sstep(-uM1.x, 1.0 + uM1.x, dot(px - f, dd) / len2);
   fragColor = vec4(fold(uFirst == 1 ? 0.0 : texture(uPrev, vUV).r, v), 0.0, 0.0, 1.0);
 #endif
 #ifdef T_MRADIAL
-  vec2 px = vUV * uSize;
-  vec2 dd = px - uM0.xy * uSize;
+  vec2 msz = maskSpaceSize();
+  vec2 px = maskPoint();
+  vec2 dd = px - uM0.xy * msz;
   float u = dd.x * uM1.x + dd.y * uM1.y;
   float w = -dd.x * uM1.y + dd.y * uM1.x;
-  vec2 r = max(uM0.zw * uSize, vec2(1e-6));
+  vec2 r = max(uM0.zw * msz, vec2(1e-6));
   float dist = sqrt((u / r.x) * (u / r.x) + (w / r.y) * (w / r.y));
   float v = 1.0 - sstep(1.0 - uM1.z, 1.0, dist);
   fragColor = vec4(fold(uFirst == 1 ? 0.0 : texture(uPrev, vUV).r, v), 0.0, 0.0, 1.0);
@@ -115,7 +129,7 @@ void main() {
   fragColor = vec4(fold(uFirst == 1 ? 0.0 : texture(uPrev, vUV).r, v), 0.0, 0.0, 1.0);
 #endif
 #ifdef T_MALPHA
-  float v = texture(uAlpha, vUV).r;
+  float v = texture(uAlpha, uSpace == 1 ? geoSource() / uG0.xy : vUV).r;
   if (uM0.x > 0.5) v = 1.0 - v;
   fragColor = vec4(fold(uFirst == 1 ? 0.0 : texture(uPrev, vUV).r, v), 0.0, 0.0, 1.0);
 #endif

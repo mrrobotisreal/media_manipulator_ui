@@ -63,6 +63,7 @@ import { type PhotoPanelId } from '@/lib/photo/panelIds';
 import { appendPreset, parsePresetLayers, presetById } from '@/lib/photo/presets';
 import { setLocalBase } from '@/lib/photo/localProject';
 import { clearMaskAssets, registerSubjectMask } from '@/lib/photo/maskAssets';
+import { upgradePhotoDoc } from '@/lib/photo/geometryOps';
 import { isShapeTool, useToolStore, type ComposeTool } from '@/lib/photo/toolStore';
 import { BRUSH_SIZE_MAX, BRUSH_SIZE_MIN } from '@/lib/photo/brushEngine';
 import { setHealStrokes } from './heal-session';
@@ -547,9 +548,11 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
         setIsLocal(false);
         openSource.current = 'projects';
         localDecode.current = true;
-        beginEditing(src, null, id, p.doc, p.name, p.revision);
+        // MM143: a version 1 document's masks move to source space once, before editing starts.
+        const opened = await upgradePhotoDoc(p.doc);
+        beginEditing(src, null, id, opened, p.name, p.revision);
         const d = await getPhotoDraft(id);
-        if (shouldOfferRecovery(d, p.doc, p.updatedAt ? Date.parse(p.updatedAt) : null)) setDraft(d);
+        if (shouldOfferRecovery(d, opened, p.updatedAt ? Date.parse(p.updatedAt) : null)) setDraft(d);
       } catch {
         setOpenError(t('photo.invalidProject'));
         setLoading(false);
@@ -576,7 +579,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
         setLocalProject(lp);
         openSource.current = 'projects';
         localDecode.current = true;
-        beginEditing(src, new File([lp.original], lp.fileName, { type: lp.original.type }), 'local', lp.doc, lp.name, null);
+        beginEditing(src, new File([lp.original], lp.fileName, { type: lp.original.type }), 'local', await upgradePhotoDoc(lp.doc), lp.name, null);
         window.history.replaceState(null, '', '/photo/local');
       } catch {
         setOpenError(t('photo.open.decodeFailed'));
@@ -625,7 +628,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
           const proxy = await decode(await fetchProjectImage(proj.id, 'proxy'));
           setServerId(proj.id);
           setIsLocal(false);
-          beginEditing(proxy, file, proj.id, proj.doc, proj.name || projName, proj.revision);
+          beginEditing(proxy, file, proj.id, await upgradePhotoDoc(proj.doc), proj.name || projName, proj.revision);
           pa.created(file, proxy);
           if (psd) {
             pa.track(EVENTS.PHOTO_PSD_OPENED, psdOpenedProps('ok', proj.psd));
@@ -882,7 +885,7 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
     if (!serverId) return;
     const p = await loadTheirs(serverId);
     if (p) {
-      usePhotoStore.getState().replaceDoc(p.doc, p.revision);
+      usePhotoStore.getState().replaceDoc(await upgradePhotoDoc(p.doc), p.revision);
       usePhotoStore.getState().rename(p.name);
       usePhotoStore.getState().markSaved(p.revision);
       void deletePhotoDraft(serverId);
@@ -1419,7 +1422,8 @@ export default function PhotoEditor({ projectId }: PhotoEditorProps) {
         open={!!draft}
         when={draft ? new Date(draft.savedAt).toLocaleString() : ''}
         onRestore={() => {
-          if (draft) usePhotoStore.getState().mutate('Restore draft', () => draft.document);
+          // A draft written before MM143 is a version 1 document: converted like an opened one.
+          if (draft) void upgradePhotoDoc(draft.document).then((d) => usePhotoStore.getState().mutate('Restore draft', () => d));
           setDraft(null);
         }}
         onDiscard={() => {

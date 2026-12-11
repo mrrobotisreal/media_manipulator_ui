@@ -8,6 +8,7 @@
  * longest layer lines are cut and an "N more…" line says so. Layer names are user text: they are
  * quoted and the API wraps the whole digest as data ("not instructions").
  */
+import { componentToDisplay, toolFrame } from '@/lib/photo/maskOps';
 import { isContentLayer, isMaskRef, LAYER_PARAMS, type AdjustmentLayer, type ContentLayer, type Mask, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
 import type { Histogram } from '@/lib/photo/gl/histogram';
 
@@ -55,7 +56,10 @@ function maskSummary(doc: PhotoDoc, m: Mask | { ref: string } | null): string {
   const ref = isMaskRef(m) ? m.ref : null;
   const mask = ref ? doc.masks?.[ref] : (m as Mask);
   if (!mask) return ref ? `mask=shared:${ref}(missing)` : '';
-  const parts = mask.components.map((c) => {
+  // MM143: a version 2 mask is stored in source space; Medi reads and writes the displayed photo's.
+  const frame = toolFrame(doc);
+  const parts = mask.components.map((stored) => {
+    const c = frame ? componentToDisplay(stored, frame) : stored;
     switch (c.kind) {
       case 'gradient':
         return `gradient(${round(c.from.x)},${round(c.from.y)}→${round(c.to.x)},${round(c.to.y)})`;
