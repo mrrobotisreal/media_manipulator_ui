@@ -2893,6 +2893,15 @@
     "title": "Mes voix sur ElevenLabs",
     "intro": "Je suis Mitchell Wintrow, le créateur de Media Manipulator. J'ai créé deux clones vocaux professionnels sur ElevenLabs, tous deux publics dans la bibliothèque de voix d'ElevenLabs, pour que chacun puisse les utiliser pour la narration, les personnages, les vidéos et les jeux.",
     "metaDesc": "Deux clones vocaux professionnels de Mitchell Wintrow, créateur de Media Manipulator, publics dans la bibliothèque de voix d'ElevenLabs pour la narration, les vidéos et les jeux.",
+    "toolsFirst": {
+      "title": "Cloner, concevoir ou changer une voix",
+      "metaDesc": "Clonez votre voix à partir d'un court enregistrement, concevez-en une nouvelle d'après une description ou changez la voix d'un enregistrement.",
+      "intro": "Trois outils pour la parole : créez une voix réutilisable à partir d'un court enregistrement de vous, concevez une nouvelle voix d'après une description ou changez la voix d'un enregistrement que vous avez déjà. Ils fonctionnent sur des modèles ouverts, sur nos propres serveurs, et la parole générée porte un filigrane inaudible.",
+      "maker": {
+        "title": "Les voix du créateur",
+        "intro": "Je suis Mitchell Wintrow, le créateur de Media Manipulator. Indépendamment des outils ci-dessus, j'ai créé sur ElevenLabs deux clones vocaux professionnels, Mr. Wintrow et Obsidian. Tous deux sont publics dans la bibliothèque de voix d'ElevenLabs, et chacun peut les y utiliser pour la narration, les personnages, les vidéos et les jeux."
+      }
+    },
     "made": "Les deux voix sont testées et vérifiées dans plus de 14 langues. Les deux scènes ci-dessous sont jouées dans huit d'entre elles. Elles ont été rendues avec Eleven v4 et des balises audio, avec des effets sonores d'ElevenLabs et des musiques originales composées dans Suno.",
     "languageLabel": "Langue de la démo",
     "languageHint": "Les deux scènes changent ensemble.",
@@ -3076,7 +3085,7 @@
     },
     "notFor": {
       "title": "Quand ne pas utiliser ces outils",
-      "body": "Ne les utilisez pas pour imiter une personne qui n'y a pas consenti, pour produire quoi que ce soit destiné à tromper les auditeurs sur l'identité de la personne qui parle, ni comme garantie d'anonymat. Attendez-vous à des résultats moins bons avec des enregistrements très bruités, des voix inhabituelles et des accents prononcés. Si vous avez besoin dès aujourd'hui d'une narration longue de qualité studio, les voix ElevenLabs ci-dessus, avec leurs outils pour formats longs, sont mieux adaptées. La première requête après une période d'inactivité peut prendre jusqu'à 20 secondes, le temps que le moteur vocal se charge."
+      "body": "Ne les utilisez pas pour imiter une personne qui n'y a pas consenti, pour produire quoi que ce soit destiné à tromper les auditeurs sur l'identité de la personne qui parle, ni comme garantie d'anonymat. Attendez-vous à des résultats moins bons avec des enregistrements très bruités, des voix inhabituelles et des accents prononcés. Si vous avez besoin dès aujourd'hui d'une narration longue de qualité studio, les deux voix ElevenLabs de cette page, avec les outils d'ElevenLabs pour formats longs, sont mieux adaptées. La première requête après une période d'inactivité peut prendre jusqu'à 20 secondes, le temps que le moteur vocal se charge."
     },
     "faq": {
       "title": "FAQ sur les voix",

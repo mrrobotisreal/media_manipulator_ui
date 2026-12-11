@@ -2893,6 +2893,15 @@
     "title": "Giọng nói của tôi trên ElevenLabs",
     "intro": "Tôi là Mitchell Wintrow, người tạo ra Media Manipulator. Tôi đã tạo hai bản sao giọng nói chuyên nghiệp trên ElevenLabs, và cả hai đều công khai trong thư viện giọng nói của ElevenLabs, nên bất kỳ ai cũng có thể dùng chúng cho thuyết minh, nhân vật, video và trò chơi.",
     "metaDesc": "Hai bản sao giọng nói chuyên nghiệp của Mitchell Wintrow, người tạo ra Media Manipulator, công khai trong thư viện giọng nói ElevenLabs cho lồng tiếng, video và trò chơi.",
+    "toolsFirst": {
+      "title": "Sao chép, thiết kế hoặc đổi giọng nói",
+      "metaDesc": "Sao chép giọng của bạn từ một bản ghi ngắn, thiết kế giọng mới từ một mô tả hoặc thay đổi giọng trong bản ghi. Mô hình mở chạy trên máy chủ riêng.",
+      "intro": "Ba công cụ cho lời nói: tạo một giọng dùng lại được từ một bản ghi ngắn của chính bạn, thiết kế một giọng mới từ mô tả, hoặc thay đổi giọng trong bản ghi bạn đã có. Chúng chạy trên các mô hình mở trên máy chủ riêng của chúng tôi, và lời nói được tạo ra mang một hình mờ âm thanh không nghe thấy được.",
+      "maker": {
+        "title": "Giọng nói riêng của người tạo",
+        "intro": "Tôi là Mitchell Wintrow, người tạo ra Media Manipulator. Tách biệt với các công cụ ở trên, tôi đã tạo hai bản sao giọng nói chuyên nghiệp trên ElevenLabs, Mr. Wintrow và Obsidian. Cả hai đều công khai trong thư viện giọng nói của ElevenLabs, và bất kỳ ai cũng có thể dùng chúng ở đó cho thuyết minh, nhân vật, video và trò chơi."
+      }
+    },
     "made": "Cả hai giọng đều được kiểm tra và xác nhận trong hơn 14 ngôn ngữ. Hai cảnh bên dưới phát bằng tám ngôn ngữ trong số đó. Chúng được kết xuất trên Eleven v4 với thẻ âm thanh, hiệu ứng âm thanh từ ElevenLabs và nhạc nền gốc được tạo trong Suno.",
     "languageLabel": "Ngôn ngữ demo",
     "languageHint": "Cả hai cảnh chuyển cùng lúc.",
@@ -3076,7 +3085,7 @@
     },
     "notFor": {
       "title": "Khi nào không nên dùng các công cụ này",
-      "body": "Đừng dùng chúng để bắt chước người chưa đồng ý, để tạo bất cứ thứ gì nhằm đánh lừa người nghe về việc ai đang nói, hoặc như một bảo đảm ẩn danh. Hãy dự liệu kết quả kém hơn với bản ghi âm rất ồn, giọng nói khác thường và giọng vùng nặng. Nếu ngay hôm nay bạn cần phần thuyết minh dài đạt chất lượng phòng thu, các giọng ElevenLabs ở trên, cùng các công cụ cho nội dung dài của chúng, sẽ phù hợp hơn. Yêu cầu đầu tiên sau một thời gian không hoạt động có thể mất tới 20 giây trong khi công cụ giọng nói khởi động."
+      "body": "Đừng dùng chúng để bắt chước người chưa đồng ý, để tạo bất cứ thứ gì nhằm đánh lừa người nghe về việc ai đang nói, hoặc như một bảo đảm ẩn danh. Hãy dự liệu kết quả kém hơn với bản ghi âm rất ồn, giọng nói khác thường và giọng vùng nặng. Nếu ngay hôm nay bạn cần phần thuyết minh dài đạt chất lượng phòng thu, hai giọng ElevenLabs trên trang này, cùng các công cụ cho nội dung dài của ElevenLabs, sẽ phù hợp hơn. Yêu cầu đầu tiên sau một thời gian không hoạt động có thể mất tới 20 giây trong khi công cụ giọng nói khởi động."
     },
     "faq": {
       "title": "Câu hỏi thường gặp về giọng nói",
