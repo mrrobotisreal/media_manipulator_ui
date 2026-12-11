@@ -4,7 +4,7 @@ import * as React from 'react';
 import { FlipHorizontal2, FlipVertical2, RotateCcw, RotateCw } from 'lucide-react';
 
 import { useLocalization } from '@/i18n/useLocalization';
-import { applyCropRemap, patchGeometry, rotateBy } from '@/lib/photo/geometryOps';
+import { applyCrop, patchGeometry, rotateBy } from '@/lib/photo/geometryOps';
 import { geometryOutputSize } from '@/lib/photo/colorMath';
 import { usePhotoStore } from '@/lib/photo/photoStore';
 import { useToolStore } from '@/lib/photo/toolStore';
@@ -32,14 +32,13 @@ export function GeometryPanel() {
     if (useToolStore.getState().autoCrop) mutate('Auto-crop', (d) => patchGeometry(d, withAutoCrop(d.geometry, w0, h0, undefined)));
   };
 
-  const pickAspect = async (p: AspectPreset) => {
+  const pickAspect = (p: AspectPreset) => {
     useToolStore.getState().setAspect(p);
     useToolStore.getState().setTool('crop');
     const a = aspectValue(p, w0, h0);
     if (!a) return;
     const rect = fitAspectRect(a, canvas.width, canvas.height);
-    const next = await applyCropRemap(usePhotoStore.getState().doc!, rect);
-    mutate('Crop', () => next);
+    mutate('Crop', (d) => applyCrop(d, rect));
   };
 
   return (
@@ -47,7 +46,7 @@ export function GeometryPanel() {
       <PanelSection title={t('photo.geometry.crop')}>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('photo.geometry.aspect')}>
           {ASPECT_PRESETS.map((p) => (
-            <ToggleChip key={p} pressed={aspect === p && !!geo.crop} onClick={() => void pickAspect(p)}>
+            <ToggleChip key={p} pressed={aspect === p && !!geo.crop} onClick={() => pickAspect(p)}>
               {p === 'free' ? t('photo.geometry.free') : p === 'original' ? t('photo.geometry.original') : p}
             </ToggleChip>
           ))}
@@ -60,10 +59,7 @@ export function GeometryPanel() {
             type="button"
             className="min-h-8 rounded-full border border-edge px-3 text-xs disabled:opacity-50"
             disabled={!geo.crop}
-            onClick={async () => {
-              const next = await applyCropRemap(usePhotoStore.getState().doc!, null);
-              mutate('Reset crop', () => next);
-            }}
+            onClick={() => mutate('Reset crop', (d) => applyCrop(d, null))}
           >
             {t('photo.geometry.resetCrop')}
           </button>

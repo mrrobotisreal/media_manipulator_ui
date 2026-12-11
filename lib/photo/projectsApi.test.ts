@@ -43,7 +43,7 @@ describe('projects API client', () => {
     expect(init.method).toBe('POST');
     expect(init.body).toBeInstanceOf(FormData);
     expect((init.body as FormData).get('name')).toBe('Beach');
-    expect(JSON.parse((init.body as FormData).get('doc') as string).version).toBe(1);
+    expect(JSON.parse((init.body as FormData).get('doc') as string).version).toBe(2);
     expect(created.id).toBe('p1');
 
     f.mockResolvedValueOnce(json(200, {}));
@@ -52,7 +52,7 @@ describe('projects API client', () => {
   });
 
   it('refuses a document it cannot read', async () => {
-    const f = vi.fn<FetchLike>().mockResolvedValue(json(200, { project, doc: { version: 2 } }));
+    const f = vi.fn<FetchLike>().mockResolvedValue(json(200, { project, doc: { version: 3 } }));
     await expect(getPhotoProject('p1', f)).rejects.toMatchObject({ code: 'photo_doc_unreadable' });
   });
 
@@ -97,7 +97,7 @@ describe('export request bodies', () => {
     expect(f.mock.calls[0][0]).toMatch(/\/photo\/projects\/p1\/export$/);
     const body = JSON.parse((f.mock.calls[0][1] as RequestInit).body as string);
     expect(body).toMatchObject({ format: 'jpg', quality: 92, metadataMode: 'keep', maxMegapixels: 24 });
-    expect(body.doc.version).toBe(1);
+    expect(body.doc.version).toBe(2);
   });
   it('signed-out: stateless multipart (file + doc) to /photo/export', async () => {
     const f = vi.fn<FetchLike>().mockResolvedValue(json(202, { jobId: 'job-2' }));
@@ -108,7 +108,7 @@ describe('export request bodies', () => {
     expect(fd.get('file')).toBeInstanceOf(Blob);
     expect(fd.get('format')).toBe('png');
     expect(fd.get('metadataMode')).toBe('strip');
-    expect(JSON.parse(fd.get('doc') as string).version).toBe(1);
+    expect(JSON.parse(fd.get('doc') as string).version).toBe(2);
   });
   it('estimates bytes and locks sizes above the plan cap', () => {
     expect(estimateExportBytes('jpg', 90, 12)).toBeGreaterThan(estimateExportBytes('jpg', 50, 12));

@@ -126,10 +126,17 @@ describe('each op applies through the editor pure ops', () => {
     expect(ok(ok(blank(), [{ op: 'set_geometry', crop: { aspect: '16:9' } }]), [{ op: 'set_geometry', crop: null }]).geometry.crop).toBeNull();
   });
 
-  it('a crop with painted brush masks is refused (it needs the async re-bake in the panel)', () => {
+  it('a version 1 photo with painted brush masks: a geometry change is refused until the editor converts it (MM143)', () => {
     const r = applyPhotoOps(doc('masks-all-kinds.json'), [{ op: 'set_geometry', crop: { aspect: '1:1' } }]);
     expect(r.ok).toBe(false);
     expect(!r.ok && r.errors[0]).toMatch(/brush/);
+  });
+
+  it('a version 2 photo with painted brush masks takes any geometry change; masks stay as stored (MM143)', () => {
+    const d = { ...doc('masks-all-kinds.json'), version: 2 as const };
+    const r = ok(d, [{ op: 'set_geometry', rotate: 90, crop: { aspect: '1:1' } }]);
+    expect(r.geometry.rotate).toBe(90);
+    expect(r.layers.map((l) => l.mask)).toEqual(d.layers.map((l) => l.mask));
   });
 
   it('covers every op name', () => {

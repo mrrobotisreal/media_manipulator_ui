@@ -222,18 +222,19 @@ describe('Geometry panel', () => {
     expect((c.width * 400) / (c.height * 300)).toBeCloseTo(16 / 9, 2);
   });
 
-  it('a crop move after a brush stroke re-maps the brush (one history entry)', async () => {
+  it('a crop change after a brush stroke leaves the (source-space) brush alone: one history entry (MM143)', async () => {
     const { makeBrushPng } = await import('@/lib/photo/goldens');
     const { setBrushComponent } = await import('@/lib/photo/maskOps');
-    const { applyCropRemap } = await import('@/lib/photo/geometryOps');
     const png = makeBrushPng(8, 8, (x) => (x >= 4 ? 1 : 0));
-    let d = usePhotoStore.getState().doc!;
-    d = { ...d, layers: [{ id: 'e', type: 'exposure', enabled: true, opacity: 1, blend: 'normal', mask: null, params: { ev: 1, offset: 0, gamma: 1 } } as never] };
-    d = setBrushComponent(d, 'e', png, 8, 8);
-    const out = await applyCropRemap(d, { x: 0.5, y: 0, width: 0.5, height: 1 }, async (_rgba, w, h) => `data:image/png;base64,${btoa(`${w}x${h}`)}`, async (p) => (p === png ? { width: 8, height: 8, alpha: Array.from({ length: 64 }, (_, i) => (i % 8 >= 4 ? 255 : 0)) } : null));
-    const c = maskOfLayer(out, 'e')!.components[0];
-    expect(c.kind === 'brush' && c.png).not.toBe(png);
-    expect(out.geometry.crop).toEqual({ x: 0.5, y: 0, width: 0.5, height: 1 });
+    usePhotoStore.getState().mutate('brush', (d) => setBrushComponent({ ...d, layers: [{ id: 'e', type: 'exposure', enabled: true, opacity: 1, blend: 'normal', mask: null, params: { ev: 1, offset: 0, gamma: 1 } } as never] }, 'e', png, 8, 8));
+    const before = usePhotoStore.getState().past.length;
+    render(wrap(<GeometryPanel />));
+    fireEvent.click(screen.getByRole('button', { name: '16:9' }));
+    await waitFor(() => expect(usePhotoStore.getState().doc!.geometry.crop).not.toBeNull());
+    const after = usePhotoStore.getState().doc!;
+    const c = maskOfLayer(after, 'e')!.components[0];
+    expect(c.kind === 'brush' && c.png).toBe(png);
+    expect(usePhotoStore.getState().past.length).toBe(before + 1);
   });
 });
 

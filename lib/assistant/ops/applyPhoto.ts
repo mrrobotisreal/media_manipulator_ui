@@ -11,7 +11,7 @@
 import { appendPreset, parsePresetLayers, presetById, presetGroupName } from '@/lib/photo/presets';
 import { computeAutoPreset } from '@/lib/photo/presets/autoPreset';
 import { greyExceptAll, moveLayer, newLayer, patchLayer, removeLayer } from '@/lib/photo/layerOps';
-import { maskOfLayer, pruneMasks, remapParametricMasks } from '@/lib/photo/maskOps';
+import { componentToSource, listBrushes, masksToSourceSpace, pruneMasks, toolFrame } from '@/lib/photo/maskOps';
 import { patchGeometry, rotateBy } from '@/lib/photo/geometryOps';
 import { autoCropRect, geometryOutputSize } from '@/lib/photo/colorMath';
 import { aspectValue, fitAspectRect, normalizeCrop, type AspectPreset } from '@/lib/photo/toolMath';
@@ -71,10 +71,16 @@ const need = (doc: PhotoDoc, id: string, at: string) => {
   if (!has(doc, id)) throw new OpError('unknown_id', `${at}: no layer ${JSON.stringify(id)} in the document`);
 };
 
-/** A layer mask from the op's parametric spec: `combine` is the mode of every component after the first. */
-export function maskFromSpec(spec: PhotoMaskSpec): Mask {
+/**
+ * A layer mask from the op's parametric spec: `combine` is the mode of every component after the first.
+ * The spec's coordinates are of the displayed photo; with `doc` (MM143) a version 2 document stores
+ * them in source space through its geometry.
+ */
+export function maskFromSpec(spec: PhotoMaskSpec, doc?: PhotoDoc): Mask {
+  const frame = doc ? toolFrame(doc) : null;
+  const components = spec.components.map((c, i) => ({ mode: i === 0 ? 'add' : spec.combine ?? 'add', ...c })) as Mask['components'];
   return {
-    components: spec.components.map((c, i) => ({ mode: i === 0 ? 'add' : spec.combine ?? 'add', ...c })) as Mask['components'],
+    components: frame ? components.map((c) => componentToSource(c, frame)) : components,
     feather: spec.feather ?? 0,
     invert: spec.invert ?? false,
     opacity: 1,
@@ -142,14 +148,22 @@ function setGeometry(doc: PhotoDoc, op: Extract<PhotoOp, { op: 'set_geometry' }>
     // Straighten shows no empty corners (the panel's auto-crop).
     crop = normalizeCrop(autoCropRect({ ...d.geometry, crop: null }, w0, h0));
   }
-  if (crop !== d.geometry.crop) {
-    // Brush masks would need an async re-bake; a crop change with brushes is a human edit.
-    const hasBrush = d.layers.some((l) => (maskOfLayer(d, l.id)?.components ?? []).some((c) => c.kind === 'brush'));
-    if (hasBrush) throw new OpError('validation', `${at}.crop: this photo has painted (brush) masks; crop it in the Geometry panel instead`);
-    const from = d.geometry.crop;
-    d = remapParametricMasks(patchGeometry(d, { crop }), from, crop);
-  }
+  if (crop !== d.geometry.crop) d = patchGeometry(d, { crop });
   return d;
+}
+
+/**
+ * MM143: a version 2 document keeps its masks in source space, so geometry ops leave them alone.
+ * A version 1 document (the editor upgrades on open; this is for one that was not) is converted
+ * first; its painted (brush) masks need the editor's async re-sample, so a geometry change there
+ * is refused.
+ */
+function setGeometryOn(doc: PhotoDoc, op: Extract<PhotoOp, { op: 'set_geometry' }>, at: string): PhotoDoc {
+  if (doc.version === 2) return setGeometry(doc, op, at);
+  const next = setGeometry(doc, op, at);
+  if (next === doc) return doc;
+  if (listBrushes(doc).length > 0) throw new OpError('validation', `${at}: this photo has painted (brush) masks from an older version; open it in the editor and change the geometry in the Geometry panel`);
+  return setGeometry(masksToSourceSpace(doc), op, at);
 }
 
 function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, touched: string[]): PhotoDoc {
@@ -164,7 +178,7 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
         ...(op.name ? { name: op.name } : {}),
         ...(op.opacity !== undefined ? { opacity: op.opacity } : {}),
         ...(op.blend ? { blend: op.blend } : {}),
-        ...(op.mask ? { mask: maskFromSpec(op.mask) } : {}),
+        ...(op.mask ? { mask: maskFromSpec(op.mask, doc) } : {}),
       } as AdjustmentLayer;
       touched.push(layer.id);
       return { ...doc, layers: [...doc.layers, layer] };
@@ -216,7 +230,7 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
       const cur = doc.layers.find((l) => l.id === op.layerId) as AdjustmentLayer;
       if (cur.mask && isMaskRef(cur.mask)) throw new OpError('validation', `${at}: ${op.layerId} uses a shared mask; edit it in the Masks panel`);
       touched.push(op.layerId);
-      const mask = maskFromSpec(op);
+      const mask = maskFromSpec(op, doc);
       return clearUnused({ ...doc, layers: doc.layers.map((l) => (l.id === op.layerId ? ({ ...l, mask } as AdjustmentLayer) : l)) });
     }
     case 'apply_preset': {
@@ -241,7 +255,7 @@ function applyOne(doc: PhotoDoc, op: PhotoOp, at: string, env: PhotoApplyEnv, to
       return next;
     }
     case 'set_geometry':
-      return setGeometry(doc, op, at);
+      return setGeometryOn(doc, op, at);
     case 'add_text': {
       if (doc.layers.length >= PHOTO_MAX_LAYERS) throw new OpError('validation', `${at}: the photo already has ${PHOTO_MAX_LAYERS} layers`);
       const used = contentLayers(doc.layers).length;
