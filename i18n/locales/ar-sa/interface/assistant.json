@@ -193,7 +193,13 @@
         "cropAspect": "اقتصصت الصورة بنسبة {{aspect}}",
         "cropReset": "أزلت الاقتصاص",
         "addText": "أضفت طبقة نص",
-        "updateText": "عدّلت {{layer}}"
+        "updateText": "عدّلت {{layer}}",
+        "addShape": {
+          "rect": "أضفت مستطيلًا",
+          "ellipse": "أضفت شكلًا بيضاويًا",
+          "line": "أضفت خطًا"
+        },
+        "updateShape": "عدّلت {{layer}}"
       },
       "colors": {
         "red": "الأحمر",
@@ -221,6 +227,10 @@
           "transform": "نقلت {{clip}} وغيّرت حجمه",
           "keyframes_one": "حرّكت {{clip}} بإطار مفتاحي واحد ({{count}})",
           "keyframes_other": "حرّكت {{clip}} بـ {{count}} إطار مفتاحي",
+          "keyframes_zero": "حرّكت {{clip}} بدون إطارات مفتاحية ({{count}})",
+          "keyframes_two": "حرّكت {{clip}} بإطارين مفتاحيين ({{count}})",
+          "keyframes_few": "حرّكت {{clip}} بـ {{count}} إطارات مفتاحية",
+          "keyframes_many": "حرّكت {{clip}} بـ {{count}} إطارًا مفتاحيًا",
           "title": {
             "lowerThird": "أضفت شريط اسم سفليًا عند {{at}} ث",
             "title": "أضفت بطاقة عنوان عند {{at}} ث",
@@ -242,10 +252,6 @@
           "captionWords_few": "أبرزت {{count}} كلمات في الترجمة",
           "captionWords_many": "أبرزت {{count}} كلمة في الترجمة",
           "canvas": "غيّرت نسبة الإطار إلى {{aspect}}",
-          "keyframes_zero": "حرّكت {{clip}} بدون إطارات مفتاحية ({{count}})",
-          "keyframes_two": "حرّكت {{clip}} بإطارين مفتاحيين ({{count}})",
-          "keyframes_few": "حرّكت {{clip}} بـ {{count}} إطارات مفتاحية",
-          "keyframes_many": "حرّكت {{clip}} بـ {{count}} إطارًا مفتاحيًا",
           "rippleRange": "قُصّت {{seconds}} ث من {{from}} ث إلى {{to}} ث وأُغلقت الفجوة",
           "addClip": "أضفت {{name}} إلى {{track}} عند {{at}} ث",
           "addClipEnd": "أضفت {{name}} إلى نهاية {{track}}"
