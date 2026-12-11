@@ -26,7 +26,7 @@ import { defaultLocale, isIndexableLocale, localizeHref, reviewedLocales } from 
 import { TRANSLATOR_ROBOTS, translatorRobots } from '@/lib/translator/mode';
 import { fullyCoveredLocaleCodes, getLocalizedToolBySlug, localeBodyCoverage, toolOverrideOg } from '@/i18n/toolPageContent';
 import { isLocaleIndexHeld, isLocalePathHeld } from '@/content/localeIndexHold';
-import { isReviewIndexedToolSlug } from '@/content/reviewAllowlist';
+import { isIndexableToolSlug } from '@/content/reviewAllowlist';
 import { TOOL_PAGES } from '@/content/toolPages';
 
 const localizedUrl = (path: string, locale: string): string => {
@@ -125,7 +125,7 @@ export function buildMetadata(path: string, locale: string = defaultLocale): Met
  */
 export function isToolPageIndexable(slug: string, locale: string): boolean {
   const tool = TOOL_PAGES.find((t) => t.slug === slug);
-  if (!tool || tool.aliasOf || !isReviewIndexedToolSlug(slug)) return false;
+  if (!tool || tool.aliasOf || !isIndexableToolSlug(slug)) return false;
   if (locale === defaultLocale) return true;
   if (isLocaleIndexHeld(slug)) return false; // content/localeIndexHold.ts (AdSense review hold)
   return isIndexableLocale(locale) && localeBodyCoverage(slug, locale).complete;
@@ -156,7 +156,7 @@ export function buildToolMetadata(slug: string, locale: string = defaultLocale):
     if (meta.alternates) meta.alternates.languages = undefined;
     return meta;
   }
-  if (!isReviewIndexedToolSlug(slug)) {
+  if (!isIndexableToolSlug(slug)) {
     meta.robots = translatorRobots({ index: false, follow: false });
     if (meta.alternates) meta.alternates.languages = undefined;
     return meta;

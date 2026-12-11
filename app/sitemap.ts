@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { indexableToolSlugs } from '@/content/reviewAllowlist';
 import { TOOL_PAGES } from '@/content/toolPages';
 import { BLOG_POSTS } from '@/lib/blogPosts';
 import { languageAlternates } from '@/lib/metadata';
@@ -71,13 +71,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const corePages = CORE_ROUTES.map((route) => page(route, coreLastModified(route)));
 
-  const toolPages = REVIEW_INDEXED_TOOL_SLUGS.filter((slug) => !CORE_TOOL_SLUGS.has(slug)).map((slug) =>
+  // Growth G1: the indexable tool slugs (the 19 in 'strict'; plus the quality-gated list otherwise).
+  const toolPages = indexableToolSlugs().filter((slug) => !CORE_TOOL_SLUGS.has(slug)).map((slug) =>
     page('/tools/' + slug, toolLastReviewed(slug)),
   );
 
   // MM34: with the full-index flag on, every other primary tool page too.
   // MM84: alias pages are never listed (they canonicalise elsewhere).
-  const listed = new Set<string>([...CORE_TOOL_SLUGS, ...REVIEW_INDEXED_TOOL_SLUGS]);
+  const listed = new Set<string>([...CORE_TOOL_SLUGS, ...indexableToolSlugs()]);
   const fullIndexToolPages = isSeoFullIndex()
     ? TOOL_PAGES.filter((t) => !t.aliasOf && !listed.has(t.slug)).map((t) => page('/tools/' + t.slug, toolLastReviewed(t.slug)))
     : [];

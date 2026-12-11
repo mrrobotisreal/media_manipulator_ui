@@ -1,6 +1,19 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { toolLinkRel } from './reviewAllowlist';
+import {
+  INDEX_MODE,
+  PENDING_ALLOWLIST,
+  QUALITY_GATED_INDEXABLE_SLUGS,
+  REVIEW_CATALOG_SLUGS,
+  REVIEW_INDEXED_TOOL_SLUGS,
+  indexableToolSlugs,
+  isAdEligibleToolSlug,
+  isIndexableToolSlug,
+  isReviewIndexedToolSlug,
+  toolLinkRel,
+} from './reviewAllowlist';
+import { TOOL_ALIAS_OF } from './toolAliases';
+import { TOOL_PAGES } from './toolPages';
 
 // MM186 (growth spec §4.3): one helper decides the rel of a hand-written internal tool link.
 describe('toolLinkRel', () => {
@@ -26,5 +39,47 @@ describe('toolLinkRel', () => {
     for (const href of ['/', '/tools', '/pricing', '/blog/video/video-compression-guide', '/ru/tutorials', 'https://example.com/tools/x']) {
       expect(toolLinkRel(href), href).toBeUndefined();
     }
+  });
+});
+
+// Growth G1 (docs/growth/03-seo-spec.md §2.5): the index and ad split.
+describe('INDEX_MODE (growth G1)', () => {
+  const slugs = [...new Set([...TOOL_PAGES.map((t) => t.slug), ...Object.keys(TOOL_ALIAS_OF), 'not-a-tool', ''])];
+
+  it("is 'strict' when G1 ships, with no quality-gated page", () => {
+    expect(INDEX_MODE).toBe('strict');
+    expect(QUALITY_GATED_INDEXABLE_SLUGS).toEqual([]);
+  });
+
+  it("isIndexableToolSlug equals isReviewIndexedToolSlug for every slug in 'strict', flag off and on", () => {
+    for (const flag of ['', 'true']) {
+      vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', flag);
+      for (const slug of slugs) expect(isIndexableToolSlug(slug), `${slug} flag=${flag}`).toBe(isReviewIndexedToolSlug(slug));
+    }
+    vi.unstubAllEnvs();
+  });
+
+  it("indexableToolSlugs() is the 19 in 'strict'", () => {
+    expect([...indexableToolSlugs()]).toEqual([...REVIEW_INDEXED_TOOL_SLUGS]);
+  });
+
+  it('no slug is both pending and quality-gated, and no alias is in either list', () => {
+    const gated = QUALITY_GATED_INDEXABLE_SLUGS as readonly string[];
+    for (const slug of PENDING_ALLOWLIST) expect(gated).not.toContain(slug);
+    for (const alias of Object.keys(TOOL_ALIAS_OF)) {
+      expect(gated).not.toContain(alias);
+      expect(PENDING_ALLOWLIST as readonly string[]).not.toContain(alias);
+    }
+  });
+
+  it('a quality-gated slug is never ad-eligible; the ad list is the frozen 19', () => {
+    for (const slug of QUALITY_GATED_INDEXABLE_SLUGS as readonly string[]) expect(isAdEligibleToolSlug(slug)).toBe(false);
+    for (const slug of slugs) {
+      expect(isAdEligibleToolSlug(slug), slug).toBe((REVIEW_INDEXED_TOOL_SLUGS as readonly string[]).includes(slug));
+    }
+  });
+
+  it('the copy-bar set covers every indexable page', () => {
+    for (const slug of indexableToolSlugs()) expect(REVIEW_CATALOG_SLUGS).toContain(slug);
   });
 });

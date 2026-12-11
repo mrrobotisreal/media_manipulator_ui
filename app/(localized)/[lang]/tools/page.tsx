@@ -4,7 +4,7 @@ import { buildMetadata } from '@/lib/metadata';
 import { JsonLd } from '@/components/seo/json-ld';
 import type { ToolPageContent } from '@/content/toolPages';
 import { getLocalizedToolPages } from '@/i18n/toolPageContent';
-import { REVIEW_CATALOG_SLUGS, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { REVIEW_CATALOG_SLUGS, indexableToolSlugs } from '@/content/reviewAllowlist';
 import { isSeoFullIndex } from '@/lib/seoFlags';
 import { Panel } from '@/components/darkroom/panel';
 import { EditorIcon } from '@/components/editor-icon';
@@ -19,6 +19,7 @@ import { SITE_NAME } from '@/lib/seo';
 import { PHOTO_BRAND } from '@/lib/photo/brand';
 import { getSeoOverride } from '@/lib/seoOverrides';
 import { EDITORS, editorDescriptorKey } from '@/lib/editors';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 // MM189: Medi's entry in MM181's list of editors (its address, mark and descriptor key).
 const MEDI_EDITOR = EDITORS.find((editor) => editor.id === 'assistant')!;
@@ -74,7 +75,7 @@ export default async function ToolsIndexPage({ params }: PageParams) {
   // MM189: Medi, the AI copilot, is the fourth featured card (it was in no list on this page).
   const medi = localizedPages.find((tool) => tool.slug === 'medi');
   const catalogTools = buildCatalogTools(localizedPages, {
-    featuredSlugs: new Set<string>(REVIEW_INDEXED_TOOL_SLUGS),
+    featuredSlugs: new Set<string>(indexableToolSlugs()),
     listedSlugs: new Set<string>(REVIEW_CATALOG_SLUGS),
     fullIndex: isSeoFullIndex(),
     // The "Also: …" alias line is part of the tagline, so it is localized here
@@ -116,10 +117,11 @@ export default async function ToolsIndexPage({ params }: PageParams) {
   };
   return (
     <>
-      <JsonLd path="/tools" />
+      <JsonLd path="/tools" locale={locale} />
       {/* MM155 decision 9: the page's animations run regardless of OS "Reduce motion". */}
       <div className="mm-motion-always max-w-6xl mx-auto my-2 px-4">
         <Panel level="1">
+            <Breadcrumbs path="/tools" locale={locale} />
             <header className="mb-6" data-section="tools-header">
               <h1 className="text-3xl md:text-4xl font-bold text-card-foreground">
                 {t('toolsIndex.title')}

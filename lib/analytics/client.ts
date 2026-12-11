@@ -54,6 +54,7 @@ import {
 } from './transport';
 import { analyticsBaseUrl, analyticsWriteKey } from './baseUrl';
 import { isHeatmapPreview } from '@/lib/heatmapPreview';
+import { isMMCrawlerClient, rememberCrawlerFromUrl } from './crawler';
 
 /** Bumped when the wire shape or the flush semantics change. */
 export const SDK_VERSION = '1.0.0';
@@ -119,6 +120,9 @@ export class AnalyticsClient {
     // MM172: the admin's framed heatmap preview is not a visit (no outbox, no heartbeat).
     if (isHeatmapPreview()) return () => undefined;
     this.started = true;
+    // MM232: `mm_crawler=1` is only on the crawler's first page; remember it for the tab
+    // session now, before the provider tracks that page's page_view.
+    rememberCrawlerFromUrl();
 
     try {
       // ORDER MATTERS, twice over.
@@ -265,7 +269,8 @@ export class AnalyticsClient {
     // to page views — a count of "someone ran a job" with no identifiers is not a useful
     // number, and sending one per event would be a lot of requests for nothing.
     if (consent === 'denied') {
-      if (name === 'page_view') sendAnonymousCount(window.location.pathname);
+      // MM232: the anonymous count has no bot flag, so the crawler sends none.
+      if (name === 'page_view' && !isMMCrawlerClient()) sendAnonymousCount(window.location.pathname);
       return;
     }
 

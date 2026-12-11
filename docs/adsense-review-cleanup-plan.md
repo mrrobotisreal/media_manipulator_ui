@@ -73,6 +73,11 @@ site. Every `lastModified` is a real date (`content/pageDates.ts`, a tool's
 Do this only after AdSense has approved the site. Until then
 `NEXT_PUBLIC_SEO_FULL_INDEX` stays unset and everything above applies unchanged.
 
+Since growth G1 the flag decides indexing only: ad eligibility is the frozen 19
+tool pages (`isAdEligibleToolSlug`) whatever it says. Indexing a page the owner
+has read, without the flag, is `INDEX_MODE = 'quality-gated'` plus
+`QUALITY_GATED_INDEXABLE_SLUGS` in `content/reviewAllowlist.ts`.
+
 1. Set `NEXT_PUBLIC_SEO_FULL_INDEX=true` in the UI deploy environment and
    rebuild (it is inlined at build time; a restart alone is not enough).
 2. Effect: `/sitemap.xml` grows from 25 URLs per set to core + all 75

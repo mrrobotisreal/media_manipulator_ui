@@ -16,7 +16,7 @@ export default async function PrivacyPolicy({ params }: PageParams) {
   const locale = resolveLangParam(lang);
   return (
     <>
-      <JsonLd path="/privacy-policy" />
+      <JsonLd path="/privacy-policy" locale={locale} />
       <PrivacyPolicyPage locale={locale} />
     </>
   );
