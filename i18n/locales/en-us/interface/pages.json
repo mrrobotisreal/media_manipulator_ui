@@ -3174,6 +3174,26 @@
       "error": "Your projects could not be loaded right now. You can still start a new drawing.",
       "edited": "Edited {{date}}"
     },
+    "examples": {
+      "title": "Live examples",
+      "intro": "These six animations are {{brand}}'s starter templates. Each one is exported by the editor as an animated SVG and plays here as it would on your own page. Open one and it becomes a new project: change the text, colours and timing, then export it.",
+      "open": "Open in {{brand}}",
+      "lines": {
+        "lowerThird": "A name and a role slide in beside an accent bar that wipes up.",
+        "logoReveal": "A logo's outlines draw themselves on; filled shapes fade and grow in.",
+        "titlePop": "One big headline pops in, overshoots and settles.",
+        "bulletReveal": "Three points slide in, one after another.",
+        "counter": "A number counts up quickly, then slows and settles on the total.",
+        "badgeBounce": "A round badge drops in, bounces twice and settles."
+      },
+      "free": {
+        "static": "Exporting a static SVG is always free and never counted.",
+        "noAccount": "Without an account you can also export {{formats}}, up to {{count}} a day.",
+        "noAccountUnlimited": "Without an account you can also export {{formats}}, with no daily limit.",
+        "freeAccount": "A free account adds {{formats}}.",
+        "table": "The plan table below shows every plan's formats and daily allowance."
+      }
+    },
     "plans": {
       "title": "Formats and allowances by plan",
       "intro": "Editing, saving and static SVG export are free on every plan. Animated exports count toward a daily {{brand}} allowance, and each plan includes the formats ticked below. These numbers come straight from our servers, so they are always current.",
@@ -3642,5 +3662,23 @@
     "missingBody": "This page opens when an AI app asks to connect to your account. Start the connection from the AI app.",
     "failed": "Something went wrong. Try again.",
     "retry": "Try again"
+  },
+  "restorationFeature": {
+    "title_one": "Compare {{count}} AI restoration model on your own clip",
+    "title_other": "Compare {{count}} AI restoration models on your own clip",
+    "titleFallback": "Compare AI restoration models on your own clip",
+    "badge": "Free",
+    "body": "Pick up to {{duration}} of any video and watch each model's result next to the original.",
+    "bodyFallback": "Pick a short snippet of any video and watch each model's result next to the original.",
+    "cta": "Compare models",
+    "limits": {
+      "label": "Restoration limits",
+      "clip": "Clips up to {{duration}}",
+      "source": "Source up to {{width}} × {{height}}",
+      "models_one": "{{count}} model to compare",
+      "models_other": "{{count}} models to compare",
+      "aiJob": "One AI job per run",
+      "fallback": "Short clips only, one AI job per run"
+    }
   }
 }

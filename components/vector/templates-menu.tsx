@@ -14,28 +14,17 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { useLocalization } from '@/i18n/useLocalization';
-import { applyTemplate, TEMPLATE_DEFAULTS, TEMPLATE_KINDS, type TemplateKind, type TemplateOptions } from '@/lib/vector/templates';
+import { templateTextOptions, type Translate } from '@/lib/vector/templateExamples';
+import { applyTemplate, TEMPLATE_KINDS, type TemplateKind, type TemplateOptions } from '@/lib/vector/templates';
 import { useVectorStore } from '@/lib/vector/vectorStore';
 
-type Translate = (key: string, vars?: Record<string, unknown>) => string;
-
-/** The menu's options for one template: localized placeholder text, starting at the playhead. */
+/**
+ * The menu's options for one template: localized placeholder text (the same strings the
+ * examples on `/tools/motion` show, `templateTextOptions`), starting at the playhead.
+ */
 export function templateMenuOptions(kind: TemplateKind, t: Translate, time: number, selection: string[]): TemplateOptions {
   const at = Math.max(0, Math.round(time));
-  switch (kind) {
-    case 'lowerThird':
-      return { at, text: [t('vector.templates.placeholder.name'), t('vector.templates.placeholder.role')] };
-    case 'titlePop':
-      return { at, text: t('vector.templates.placeholder.title') };
-    case 'bulletReveal':
-      return { at, text: [1, 2, 3].map((n) => t('vector.templates.placeholder.bullet', { n })) };
-    case 'counter':
-      return { at, value: TEMPLATE_DEFAULTS.counter.value };
-    case 'badgeBounce':
-      return { at, text: t('vector.templates.placeholder.badge') };
-    case 'logoReveal':
-      return { at, ...(selection.length ? { layerIds: selection } : {}) };
-  }
+  return { at, ...templateTextOptions(kind, t), ...(kind === 'logoReveal' && selection.length ? { layerIds: selection } : {}) };
 }
 
 /** Run a template from the menu as one undo step. Returns whether the document changed. */

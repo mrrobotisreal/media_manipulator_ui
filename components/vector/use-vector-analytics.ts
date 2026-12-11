@@ -19,7 +19,9 @@ import type { VectorDoc } from '@/lib/vector/vectorTypes';
  *   - `vector_editor_opened {source}` once per opened document;
  *   - `vector_project_created {source}` once, for a NEW project (opened from
  *     /motion/new), at its first content: an import into the empty canvas
- *     (`svg_import` / `lottie_import`) or the first edit (`blank`);
+ *     (`svg_import` / `lottie_import`) or the first edit (`blank`); a project
+ *     opened from an example on /tools/motion (`/motion/new?template=<kind>`,
+ *     MM196) already has content, so it is `template`, sent when it opens;
  *   - `vector_keyframe_added {property}` from a store subscription: an EDIT
  *     (never undo / redo / load) that grows a property's keyframe count;
  *   - `vector_tool_used`, `vector_animator_used`, `vector_import_*`,
@@ -29,7 +31,7 @@ import type { VectorDoc } from '@/lib/vector/vectorTypes';
  * with no stored `granted` decision, or on a translator deployment, nothing is
  * sent. The analytics client is started here, once.
  */
-export function useVectorAnalytics(opts: { ready: boolean; source: 'new' | 'draft' | 'account'; track?: VectorTracker }) {
+export function useVectorAnalytics(opts: { ready: boolean; source: 'new' | 'draft' | 'account'; fromTemplate?: boolean; track?: VectorTracker }) {
   const track = opts.track ?? vectorTracker;
   const trackRef = React.useRef(track);
   React.useEffect(() => {
@@ -61,7 +63,12 @@ export function useVectorAnalytics(opts: { ready: boolean; source: 'new' | 'draf
     if (openedFor.current === id) return;
     openedFor.current = id;
     trackRef.current.track(EVENTS.VECTOR_EDITOR_OPENED, { source: opts.source });
-  }, [opts.ready, opts.source]);
+    // MM196: a new project opened on a template has its first content already.
+    if (opts.source === 'new' && opts.fromTemplate && !created.current) {
+      created.current = true;
+      trackRef.current.track(EVENTS.VECTOR_PROJECT_CREATED, { source: 'template' });
+    }
+  }, [opts.ready, opts.source, opts.fromTemplate]);
 
   // Edits: keyframes added, and the first content of a new project.
   React.useEffect(() => {

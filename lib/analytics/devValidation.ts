@@ -636,7 +636,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
 
   // Motion (vector, MM49): every value an enum or a bucket string.
   vector_editor_opened: z.object({ source: z.enum(['new', 'draft', 'account']) }).strict(),
-  vector_project_created: z.object({ source: z.enum(['blank', 'svg_import', 'lottie_import', 'vectorize']) }).strict(),
+  vector_project_created: z.object({ source: z.enum(['blank', 'svg_import', 'lottie_import', 'template', 'vectorize']) }).strict(),
   vector_import_completed: vectorImport,
   vector_import_failed: vectorImport,
   vector_tool_used: z.object({ tool: z.enum(['rect', 'ellipse', 'line', 'pen', 'text']) }).strict(),

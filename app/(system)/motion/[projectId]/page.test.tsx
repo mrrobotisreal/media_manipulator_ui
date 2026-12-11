@@ -48,7 +48,7 @@ afterEach(() => {
 
 async function renderRoute(path: string, projectId: string) {
   nav.pathname = path;
-  const page = await MotionEditorPage({ params: Promise.resolve({ projectId }) });
+  const page = await MotionEditorPage({ params: Promise.resolve({ projectId }), searchParams: Promise.resolve({}) });
   let view!: ReturnType<typeof render>;
   await act(async () => {
     view = render(<Providers>{page}</Providers>);
@@ -66,7 +66,7 @@ describe('/motion/[projectId]', () => {
     const i18n = createI18nInstance('en-US');
     i18n.addResourceBundle('en-US', 'interface', enPanels, true, true);
     nav.pathname = '/motion/new';
-    const page = await MotionEditorPage({ params: Promise.resolve({ projectId: 'new' }) });
+    const page = await MotionEditorPage({ params: Promise.resolve({ projectId: 'new' }), searchParams: Promise.resolve({}) });
     await act(async () => {
       render(
         <Providers>

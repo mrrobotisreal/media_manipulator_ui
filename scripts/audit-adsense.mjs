@@ -61,6 +61,15 @@ function loadAliases() {
   if (!block) return new Map();
   return new Map([...block[1].matchAll(/['"]([a-z0-9-]+)['"]\s*:\s*['"]([a-z0-9-]+)['"]/g)].map((m) => [m[1], m[2]]));
 }
+// Growth G1 (spec §2.4, change 1): pages approved for search that are NOT ad-eligible. Listed
+// like the pending set; never read into ALLOWED_SLUGS. An empty list is valid; a missing
+// declaration is a failure (the rule would be blind).
+function loadQualityGated() {
+  const src = readFileSync(join(ROOT, 'content/reviewAllowlist.ts'), 'utf8');
+  const block = src.match(/QUALITY_GATED_INDEXABLE_SLUGS\s*=\s*\[([^\]]*)\]/s);
+  if (!block) return null;
+  return new Set([...block[1].matchAll(/['"]([a-z0-9-]+)['"]/g)].map((m) => m[1]));
+}
 // MM100: the 24 Aperture adjustment pages are listed (copy-bar set, noindex) like the pending set.
 function loadPhotoPending() {
   const src = readFileSync(join(ROOT, 'content/photo/slugs.ts'), 'utf8');
@@ -72,9 +81,14 @@ const PHOTO_SLUGS = loadPhotoPending();
 if (PHOTO_SLUGS.size === 0) fail('content/photo/slugs.ts', 'could not read PHOTO_ADJUSTMENT_SLUGS');
 const PENDING_SLUGS = new Set([...loadPending(), ...PHOTO_SLUGS]);
 const ALIAS_OF = loadAliases();
+const QUALITY_GATED = loadQualityGated();
+if (QUALITY_GATED === null) fail('content/reviewAllowlist.ts', 'could not read QUALITY_GATED_INDEXABLE_SLUGS');
+const QUALITY_GATED_SLUGS = QUALITY_GATED ?? new Set();
 // Linkable without rel="nofollow" on en.html and en/tools.html while the
-// full-index flag is off: the allowlist plus the pending set (decision 4).
-const LISTED_SLUGS = new Set([...ALLOWED_SLUGS, ...PENDING_SLUGS]);
+// full-index flag is off: the allowlist plus the pending set (decision 4),
+// plus the quality-gated pages (G1).
+const LISTED_SLUGS = new Set([...ALLOWED_SLUGS, ...QUALITY_GATED_SLUGS, ...PENDING_SLUGS]);
+if (ALLOWED_SLUGS.size === 0) fail('content/reviewAllowlist.ts', 'could not read REVIEW_INDEXED_TOOL_SLUGS');
 if (ALIAS_OF.size === 0) fail('content/toolAliases.ts', 'could not read TOOL_ALIAS_OF (alias rule would be blind)');
 if (PENDING_SLUGS.size === 0) fail('content/reviewAllowlist.ts', 'could not read PENDING_ALLOWLIST');
 
@@ -162,6 +176,10 @@ for (const abs of files) {
         rel,
         'isReviewAllowedAdPath must gate on isReviewIndexedToolSlug (not a generic /tools/* allow)',
       );
+    }
+    // Growth G1 (spec §2.4, change 3): the frozen-list condition cannot be dropped silently.
+    if (!/isAdEligibleToolSlug/.test(body)) {
+      fail(rel, 'isReviewAllowedAdPath must also gate on isAdEligibleToolSlug (the frozen ad list, G1)');
     }
   }
 }
@@ -315,6 +333,19 @@ if (existsSync(builtAppDir)) {
     notes.push('eligible-page rule skipped: build ran without NEXT_PUBLIC_ADSENSE_ENABLED=true');
   }
 
+  // Growth G1 (spec §2.4, change 2): a prerendered English tool page whose slug is not in the
+  // frozen ad list carries neither the ad unit marker nor the loader, ads-on build or not.
+  let nonEligibleToolPages = 0;
+  for (const [rel, abs] of byRel) {
+    const m = /^en\/tools\/([^/]+)\.html$/.exec(rel);
+    if (!m || ALLOWED_SLUGS.has(m[1])) continue;
+    nonEligibleToolPages += 1;
+    if (readFileSync(abs, 'utf8').includes('adsbygoogle')) {
+      fail(`.next/server/app/${rel}`, 'tool page outside the ad list contains adsbygoogle (loader or unit)');
+    }
+  }
+  notes.push(`tool pages outside the ad list: ${nonEligibleToolPages} prerendered, none carries adsbygoogle`);
+
   // MM84 decision 6. Every <a href="/tools/<slug>"> in the English build:
   //  (a) an alias slug may not be linked from any built page, nofollow or not
   //      (aliases canonicalise elsewhere and are never listed);
@@ -403,7 +434,8 @@ if (existsSync(builtAppDir)) {
   const localeAudit = auditLocalePages({
     readHtml: (rel) => (existsSync(join(builtAppDir, rel)) ? readFileSync(join(builtAppDir, rel), 'utf8') : null),
     relPaths: allHtml,
-    slugs: [...ALLOWED_SLUGS],
+    // Growth G1 (spec §2.4, change 4): the quality-gated pages' translations are audited too.
+    slugs: [...ALLOWED_SLUGS, ...QUALITY_GATED_SLUGS],
     locales: localeDefs,
   });
   for (const v of localeAudit.violations) fail('.next/server/app/' + v.split(':')[0], v.slice(v.indexOf(':') + 2));

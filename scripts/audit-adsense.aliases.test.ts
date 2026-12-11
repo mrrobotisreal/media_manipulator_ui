@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TOOL_ALIAS_OF } from '@/content/toolAliases';
-import { PENDING_ALLOWLIST, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { PENDING_ALLOWLIST, QUALITY_GATED_INDEXABLE_SLUGS, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
 
 const root = join(__dirname, '..');
 const audit = readFileSync(join(root, 'scripts/audit-adsense.mjs'), 'utf8');
@@ -36,5 +36,7 @@ describe('audit-adsense source parsing (MM84)', () => {
     const slugs = (name: string) => [...src.match(regexFor(name))![1].matchAll(/['"]([a-z0-9-]+)['"]/g)].map((m) => m[1]);
     expect(slugs('REVIEW_INDEXED_TOOL_SLUGS')).toEqual([...REVIEW_INDEXED_TOOL_SLUGS]);
     expect(slugs('PENDING_ALLOWLIST')).toEqual([...PENDING_ALLOWLIST]);
+    // Growth G1: the quality-gated list is read the same way (listed, never ad-eligible).
+    expect(slugs('QUALITY_GATED_INDEXABLE_SLUGS')).toEqual([...QUALITY_GATED_INDEXABLE_SLUGS]);
   });
 });

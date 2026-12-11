@@ -3174,6 +3174,26 @@
       "error": "目前无法加载你的项目。你仍然可以开始新绘图。",
       "edited": "编辑于{{date}}"
     },
+    "examples": {
+      "title": "实时示例",
+      "intro": "这六个动画是{{brand}}的入门模板。每一个都由编辑器导出为动画SVG，在这里的播放效果和放在你自己的页面上一样。打开任意一个，它就会成为一个新项目：改好文字、颜色和节奏后再导出。",
+      "open": "在{{brand}}中打开",
+      "lines": {
+        "lowerThird": "姓名和职位在一条自下而上展开的强调条旁滑入。",
+        "logoReveal": "标志的轮廓线自动描绘出来；填充图形淡入并放大。",
+        "titlePop": "一行大标题弹出，略微放大过头后回落到位。",
+        "bulletReveal": "三个要点依次滑入。",
+        "counter": "数字快速增长，随后放慢，停在总数上。",
+        "badgeBounce": "一枚圆形徽章落下，弹跳两次后停稳。"
+      },
+      "free": {
+        "static": "导出静态SVG始终免费，且从不计入次数。",
+        "noAccount": "不登录账号也可以导出{{formats}}，每天最多{{count}}次。",
+        "noAccountUnlimited": "不登录账号也可以导出{{formats}}，每天不限次数。",
+        "freeAccount": "免费账号还可导出{{formats}}。",
+        "table": "下方的套餐表格列出了每个套餐的格式和每日额度。"
+      }
+    },
     "plans": {
       "title": "各套餐的格式与额度",
       "intro": "编辑、保存和静态SVG导出在每个套餐上都是免费的。动画导出计入每日{{brand}}额度，每个套餐包含下方勾选的格式。这些数字直接来自我们的服务器，因此始终是最新的。",
@@ -3642,5 +3662,21 @@
     "missingBody": "当有 AI 应用请求连接你的账号时，会打开此页面。请从 AI 应用发起连接。",
     "failed": "出了点问题。请重试。",
     "retry": "重试"
+  },
+  "restorationFeature": {
+    "title_other": "用你自己的片段比较{{count}}个AI修复模型",
+    "titleFallback": "用你自己的片段比较AI修复模型",
+    "badge": "免费",
+    "body": "从任意视频中选取最多{{duration}}，将每个模型的结果与原片并排查看。",
+    "bodyFallback": "从任意视频中选取一小段，将每个模型的结果与原片并排查看。",
+    "cta": "比较模型",
+    "limits": {
+      "label": "修复限制",
+      "clip": "片段最长{{duration}}",
+      "source": "源视频最大{{width}} × {{height}}",
+      "models_other": "可比较{{count}}个模型",
+      "aiJob": "每次运行消耗1个AI任务",
+      "fallback": "仅限短片段，每次运行消耗1个AI任务"
+    }
   }
 }

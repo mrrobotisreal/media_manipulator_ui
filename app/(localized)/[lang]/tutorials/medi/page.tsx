@@ -23,7 +23,7 @@ export default async function Page({ params }: PageParams) {
   const tiers = await loadPublicTiers(revalidate);
   return (
     <>
-      <JsonLd path={PATH} />
+      <JsonLd path={PATH} locale={locale} />
       <MediTutorial locale={locale} tiers={tiers} />
     </>
   );

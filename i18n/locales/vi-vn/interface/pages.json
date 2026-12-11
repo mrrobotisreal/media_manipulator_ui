@@ -3174,6 +3174,26 @@
       "error": "Hiện không tải được dự án của bạn. Bạn vẫn có thể bắt đầu bản vẽ mới.",
       "edited": "Chỉnh sửa {{date}}"
     },
+    "examples": {
+      "title": "Ví dụ trực tiếp",
+      "intro": "Sáu hoạt ảnh này là các mẫu khởi đầu của {{brand}}. Trình biên tập đã xuất từng cái thành SVG động, và ở đây chúng chạy y như khi nằm trên trang của bạn. Mở một cái và nó trở thành dự án mới: đổi chữ, màu sắc và nhịp độ, rồi xuất ra.",
+      "open": "Mở trong {{brand}}",
+      "lines": {
+        "lowerThird": "Tên và chức danh trượt vào cạnh một thanh nhấn mạnh mọc từ dưới lên.",
+        "logoReveal": "Đường viền của logo tự vẽ ra; các hình tô màu hiện dần và lớn lên.",
+        "titlePop": "Một tiêu đề lớn bật ra, vượt cỡ một chút rồi đứng yên.",
+        "bulletReveal": "Ba ý lần lượt trượt vào.",
+        "counter": "Một con số tăng nhanh, rồi chậm lại và dừng ở tổng.",
+        "badgeBounce": "Một huy hiệu tròn rơi xuống, nảy hai lần rồi đứng yên."
+      },
+      "free": {
+        "static": "Xuất SVG tĩnh luôn miễn phí và không bao giờ bị tính lượt.",
+        "noAccount": "Không cần tài khoản, bạn cũng có thể xuất {{formats}}, tối đa {{count}} lượt mỗi ngày.",
+        "noAccountUnlimited": "Không cần tài khoản, bạn cũng có thể xuất {{formats}}, không giới hạn mỗi ngày.",
+        "freeAccount": "Tài khoản miễn phí có thêm {{formats}}.",
+        "table": "Bảng gói bên dưới cho thấy định dạng và hạn mức hằng ngày của từng gói."
+      }
+    },
     "plans": {
       "title": "Định dạng và hạn mức theo gói",
       "intro": "Chỉnh sửa, lưu và xuất SVG tĩnh miễn phí trên mọi gói. Xuất hoạt ảnh được tính vào hạn mức {{brand}} hằng ngày, và mỗi gói bao gồm các định dạng được đánh dấu bên dưới. Các con số này lấy trực tiếp từ máy chủ của chúng tôi, nên luôn cập nhật.",
@@ -3642,5 +3662,21 @@
     "missingBody": "Trang này mở ra khi một ứng dụng AI yêu cầu kết nối với tài khoản của bạn. Hãy bắt đầu kết nối từ ứng dụng AI.",
     "failed": "Đã xảy ra lỗi. Hãy thử lại.",
     "retry": "Thử lại"
+  },
+  "restorationFeature": {
+    "title_other": "So sánh {{count}} mô hình AI phục hồi trên clip của bạn",
+    "titleFallback": "So sánh các mô hình AI phục hồi trên clip của bạn",
+    "badge": "Miễn phí",
+    "body": "Chọn tối đa {{duration}} từ bất kỳ video nào và xem kết quả của từng mô hình bên cạnh bản gốc.",
+    "bodyFallback": "Chọn một đoạn ngắn từ bất kỳ video nào và xem kết quả của từng mô hình bên cạnh bản gốc.",
+    "cta": "So sánh mô hình",
+    "limits": {
+      "label": "Giới hạn phục hồi",
+      "clip": "Clip tối đa {{duration}}",
+      "source": "Nguồn tối đa {{width}} × {{height}}",
+      "models_other": "{{count}} mô hình để so sánh",
+      "aiJob": "Mỗi lần chạy dùng một tác vụ AI",
+      "fallback": "Chỉ clip ngắn, mỗi lần chạy dùng một tác vụ AI"
+    }
   }
 }

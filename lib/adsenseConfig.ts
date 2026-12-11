@@ -8,7 +8,7 @@
 //
 // See docs/adsense-slot-inventory.md for the full real-slot inventory.
 
-import { isReviewIndexedToolSlug } from '@/content/reviewAllowlist';
+import { isAdEligibleToolSlug, isReviewIndexedToolSlug } from '@/content/reviewAllowlist';
 
 export const ADSENSE_CLIENT_ID = 'ca-pub-3413790368941825' as const;
 
@@ -104,13 +104,17 @@ export function isReviewAllowedPlacement(placement: AdPlacement): boolean {
  * During review, only individual review-allowlisted /tools/<slug> pages may
  * host an ad. A generic /tools/<anything> is NOT enough — the slug must be in
  * the review allowlist (content/reviewAllowlist.ts).
+ *
+ * Growth G1: ADDITIONAL condition `isAdEligibleToolSlug` (the frozen 19, no
+ * flag, no index mode), so neither NEXT_PUBLIC_SEO_FULL_INDEX nor a page
+ * approved for search can make a tool page ad-eligible. Never remove either call.
  */
 export function isReviewAllowedAdPath(pathname: string): boolean {
   const normalized = normalizePathname(pathname);
   if (!normalized.startsWith('/tools/')) return false;
   const slug = normalized.slice('/tools/'.length).split('/')[0];
   if (!slug) return false;
-  return isReviewIndexedToolSlug(slug);
+  return isReviewIndexedToolSlug(slug) && isAdEligibleToolSlug(slug);
 }
 
 /**

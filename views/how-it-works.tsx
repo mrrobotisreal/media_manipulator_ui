@@ -11,6 +11,7 @@ import { YourFilesSection, YOUR_FILES_ID } from '@/components/how-it-works/your-
 import { InteractiveHoverLink } from '@/components/magicui/interactive-hover-button';
 import { MagicCard } from '@/components/magicui/magic-card';
 import { cn } from '@/lib/utils';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 /**
  * MM157 (Magic UI, same rules as MM148/MM155/MM156). The focal moment is the journey: the
@@ -65,6 +66,7 @@ const HowItWorksPage: React.FC<{ locale?: string }> = ({ locale }) => {
   return (
     <>
       <div className="mm-motion-always px-4 sm:px-6"><Panel level="1" className="max-w-7xl mx-auto my-2">
+          <Breadcrumbs path="/how-it-works" locale={locale} />
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">
             {t('howItWorks.title')}
           </h1>

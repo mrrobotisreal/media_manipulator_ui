@@ -95,7 +95,7 @@ const koToolPages = {
       ],
       whenNotToUse: 'Motion은 벡터 아트워크를 애니메이션해요. 동영상이나 사진은 편집하지 않아요. 시작점이 영상이라면 Darkroom이 맞는 편집기이고, 동영상 GIF 변환 페이지가 클립을 GIF로 바꿔 줘요. 복잡한 래스터 이미지를 위한 벡터화 도구도 아니에요. 사진을 경로로 추적하면 파일이 무거워지고 결과도 의미 있게 애니메이션되지 않아요. 필터, 텍스트 효과, 고급 마스크에 의존하는 애니메이션은 Lottie 내보내기에서 온전히 유지되지 않으므로(대화 상자에 무엇이 빠졌는지 표시돼요), 그런 대상에는 애니메이션 SVG, React, JavaScript 내보내기를 사용하세요. 또 MP4나 WebM 출력은 브라우저의 WebCodecs 지원과 요금제에 따라 달라지므로, 동영상 결과물을 계획하기 전에 요금제 표를 확인하세요.',
       whyMediaManipulator: [
-        '템플릿 갤러리가 아니라 홀드, 맞춤 커브, 여섯 가지 애니메이터를 갖춘 진짜 레이어·키프레임 편집기예요.',
+        '홀드, 맞춤 커브, 여섯 가지 애니메이터를 갖춘 진짜 레이어·키프레임 편집기예요. 여섯 가지 템플릿은 완성된 클립 갤러리가 아니라, 다른 그림처럼 편집하는 출발점이에요.',
         '디자이너와 개발자 모두를 위한 내보내기: 하나의 프로젝트에서 애니메이션 SVG, Lottie, React, JavaScript 또는 TypeScript, Flutter, GIF를 얻을 수 있어요.',
         '내보내기는 브라우저에서 만들어지고, 내보내기에 쓰이는 외부 코드는 허용적 라이선스를 따르는 코드뿐이에요(MIT 라이선스의 anime.js, Flutter용 flutter_svg와 webview_flutter). 해당 라이선스 고지는 파일 안에 그대로 남아요.',
       ],
@@ -107,7 +107,7 @@ const koToolPages = {
         },
         {
           question: '어떤 형식으로 내보낼 수 있나요?',
-          answer: '정적 SVG, 애니메이션 SVG(CSS, 필요하면 작은 인라인 스크립트), Lottie JSON, React 컴포넌트(.tsx), JavaScript 또는 TypeScript 모듈, Flutter 위젯(.dart), 애니메이션 GIF예요. 기본적으로 애니메이션 SVG는 모든 요금제에서, Lottie는 무료 계정부터, React, JS/TS, Flutter, GIF는 Premium부터 쓸 수 있어요. 요금제에 이 중 어떤 형식이 포함되는지와 일일 내보내기 횟수는 이 페이지의 요금제 표에 나와 있어요.',
+          answer: '정적 SVG, 애니메이션 SVG(CSS, 필요하면 작은 인라인 스크립트), Lottie JSON, React 컴포넌트(.tsx), JavaScript 또는 TypeScript 모듈, Flutter 위젯(.dart), 애니메이션 GIF예요. 정적 SVG는 모든 요금제에서 무료이고 횟수에 포함되지 않아요. 나머지 형식 중 각 요금제에 무엇이 포함되는지, 하루에 몇 번 내보낼 수 있는지는 저희 서버에서 바로 가져와요. 이 페이지의 라이브 예시와 요금제 표에서 확인할 수 있어요.',
         },
         {
           question: '제한은 어떻게 되나요?',

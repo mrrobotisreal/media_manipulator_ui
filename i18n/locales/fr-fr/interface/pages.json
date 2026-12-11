@@ -3174,6 +3174,26 @@
       "error": "Vos projets n'ont pas pu être chargés pour le moment. Vous pouvez tout de même commencer un nouveau dessin.",
       "edited": "Modifié le {{date}}"
     },
+    "examples": {
+      "title": "Exemples en direct",
+      "intro": "Ces six animations sont les modèles de départ de {{brand}}. L’éditeur a exporté chacune en SVG animé, et elle se joue ici comme elle se jouerait sur votre propre page. Ouvrez-en une et elle devient un nouveau projet : changez le texte, les couleurs et le rythme, puis exportez-la.",
+      "open": "Ouvrir dans {{brand}}",
+      "lines": {
+        "lowerThird": "Un nom et une fonction glissent à côté d’une barre d’accent qui monte depuis le bas.",
+        "logoReveal": "Les contours d’un logo se dessinent d’eux-mêmes ; les formes pleines apparaissent en fondu et grandissent.",
+        "titlePop": "Un grand titre surgit, dépasse un peu sa taille et se pose.",
+        "bulletReveal": "Trois points glissent l’un après l’autre.",
+        "counter": "Un nombre monte vite, ralentit puis s’arrête sur le total.",
+        "badgeBounce": "Une pastille ronde tombe, rebondit deux fois et s’immobilise."
+      },
+      "free": {
+        "static": "Exporter un SVG statique est toujours gratuit et jamais décompté.",
+        "noAccount": "Sans compte, vous pouvez aussi exporter {{formats}}, jusqu’à {{count}} par jour.",
+        "noAccountUnlimited": "Sans compte, vous pouvez aussi exporter {{formats}}, sans limite quotidienne.",
+        "freeAccount": "Un compte gratuit ajoute {{formats}}.",
+        "table": "Le tableau des offres ci-dessous indique les formats et le quota quotidien de chaque offre."
+      }
+    },
     "plans": {
       "title": "Formats et quotas par offre",
       "intro": "L'édition, l'enregistrement et l'export SVG statique sont gratuits dans chaque offre. Les exports animés sont décomptés d'un quota {{brand}} quotidien, et chaque offre inclut les formats cochés ci-dessous. Ces chiffres proviennent directement de nos serveurs : ils sont donc toujours à jour.",
@@ -3642,5 +3662,25 @@
     "missingBody": "Cette page s'ouvre lorsqu'une app d'IA demande à se connecter à votre compte. Lancez la connexion depuis l'app d'IA.",
     "failed": "Une erreur s'est produite. Réessayez.",
     "retry": "Réessayer"
+  },
+  "restorationFeature": {
+    "title_one": "Comparez {{count}} modèle de restauration IA sur votre propre clip",
+    "title_many": "Comparez {{count}} modèles de restauration IA sur votre propre clip",
+    "title_other": "Comparez {{count}} modèles de restauration IA sur votre propre clip",
+    "titleFallback": "Comparez des modèles de restauration IA sur votre propre clip",
+    "badge": "Gratuit",
+    "body": "Choisissez jusqu'à {{duration}} de n'importe quelle vidéo et regardez le résultat de chaque modèle à côté de l'original.",
+    "bodyFallback": "Choisissez un court extrait de n'importe quelle vidéo et regardez le résultat de chaque modèle à côté de l'original.",
+    "cta": "Comparer les modèles",
+    "limits": {
+      "label": "Limites de la restauration",
+      "clip": "Clips jusqu'à {{duration}}",
+      "source": "Source jusqu'à {{width}} × {{height}}",
+      "models_one": "{{count}} modèle à comparer",
+      "models_many": "{{count}} modèles à comparer",
+      "models_other": "{{count}} modèles à comparer",
+      "aiJob": "Une tâche IA par exécution",
+      "fallback": "Clips courts uniquement, une tâche IA par exécution"
+    }
   }
 }
