@@ -21,8 +21,8 @@ const load = (code: string): Pages =>
   JSON.parse(readFileSync(join(__dirname, "locales", code.toLowerCase(), "interface", "pages.json"), "utf8"));
 const flatten = (v: unknown): string => JSON.stringify(v);
 const en = load("en-US");
-/** The legal pages' current revision day (MM208, then MM180, bumped it from MM154's 2026-12-01). */
-const LEGAL_DAY = "2026-12-10";
+/** The legal pages' current revision day (MA30's camera line bumped it from the 2026-12-10 wave, which MM208 started from MM154's 2026-12-01). */
+const LEGAL_DAY = "2026-12-11";
 
 /**
  * The calendar day a localized legal date names, as YYYY-MM-DD: ISO (2026-10-26), D.M.Y /
@@ -673,7 +673,7 @@ describe("MA26 mobile app legal sections", () => {
     it(`${code}: Privacy 17.2 lists the microphone (MA34 voice recorder)`, () => {
       const perms = load(code).privacyPolicy.sections[16].subsections?.[1];
       expect(perms?.title).toMatch(/^17\.2/);
-      expect(perms?.bullets).toHaveLength(4);
+      expect(perms?.bullets).toHaveLength(5); // MA30 added the camera after the microphone
       expect(perms?.bullets?.[2]?.length).toBeGreaterThan(60);
     });
   }
@@ -908,7 +908,7 @@ describe("MM208 connected AI apps", () => {
       "deleted with your account",
     ]) expect(text).toContain(fact);
     expect(en.termsOfService.sections[5].afterBullets?.at(-1)).toContain("cannot delete a project, start an export, or change your account or billing");
-    expect(en.legalCommon.whatChangedBody.startsWith("You can now connect an outside AI app")).toBe(true);
+    expect(en.legalCommon.whatChangedBody).toContain("2026-12-10 still applies: You can now connect an outside AI app"); // MA30 prepends the 2026-12-11 note
   });
 
   for (const { code } of locales) {
@@ -931,8 +931,9 @@ describe("MM208 connected AI apps", () => {
       expect(t6).toContain("16");
       const note = pages.legalCommon.whatChangedBody;
       for (const n of ["1.16", "3.4", "3.5", "2026-12-01"]) expect(note).toContain(n);
-      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-12-10");
-      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-12-10");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY); // MA30 bumped it from 2026-12-10
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe(LEGAL_DAY);
+      expect(note).toMatch(/2026-12-10/);
       if (code.toLowerCase() === "en-us") return;
       expect(flatten(sub)).not.toBe(flatten(en.privacyPolicy.sections[0].subsections?.[15]));
       expect(s34?.bullets?.[3]).not.toBe(en.privacyPolicy.sections[2].subsections?.[3].bullets?.[3]);
@@ -1051,7 +1052,7 @@ describe("MM210 what Medi receives: captions' text and a dropped file's technica
       }
       expect(latest(pages)).toContain("1.13");
       expect(latest(pages)).toContain("Darkroom");
-      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-12-10");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
       if (code.toLowerCase() === "en-us") return;
       expect(p13).not.toBe(en.privacyPolicy.sections[0].subsections?.[12].paragraphs?.[0]);
       expect(medi4(pages)).not.toBe(medi4(en));
@@ -1151,6 +1152,51 @@ describe("MM228 AI exceptions named where the documents open", () => {
       expect(ab[0]).not.toBe(enP.sections[3].afterBullets?.[0]);
       expect(p.sections[7].bullets?.[6]).not.toBe(enP.sections[7].bullets?.[6]);
       expect(note).not.toContain("now name Medi and AI apps you connect");
+    });
+  }
+});
+
+/**
+ * MA30: the app's document scan uses the phone's own scanner (Google Play services' ML Kit
+ * scanner on Android, VisionKit on iPhone). Privacy §17.2 lists the camera right after the
+ * microphone, in the wording Mitch approved on 2026-12-11; Last Updated is 2026-12-11 and the
+ * note gains a paragraph that chains to the 2026-12-10 one. The Terms are unchanged.
+ */
+describe("MA30 camera (document scan) in Privacy 17.2", () => {
+  const EN_BULLET =
+    "Camera (document scan): pages are photographed in your phone's own document scanner (Google Play services on Android, VisionKit on iPhone); only the pages you keep are sent, to be converted. On Android the app itself has no camera permission; on iPhone it asks the first time you scan. You can choose photos instead.";
+  const perms = (p: Pages) => p.privacyPolicy.sections[16].subsections?.[1];
+  const latest = (p: Pages) => {
+    const note = p.legalCommon.whatChangedBody;
+    return note.slice(0, note.indexOf("2026-12-10"));
+  };
+
+  it("en-US has the approved bullet after the microphone and a note paragraph", () => {
+    const b = perms(en)?.bullets ?? [];
+    expect(b[2]).toMatch(/^Microphone:/);
+    expect(b[3]).toBe(EN_BULLET);
+    expect(b[4]).toMatch(/^Saving to your gallery:/);
+    expect(latest(en)).toMatch(/^Section 17\.2 of the Privacy Policy now lists the camera/);
+    expect(en.legalCommon.whatChangedBody).toContain("Everything from the earlier update on 2026-12-10 still applies: You can now connect");
+  });
+
+  for (const { code } of locales) {
+    it(`${code}: 17.2 lists the camera after the microphone, and the 2026-12-11 note says so`, () => {
+      const pages = load(code);
+      const b = perms(pages)?.bullets ?? [];
+      expect(b).toHaveLength(5);
+      for (const name of ["Google Play services", "VisionKit", "Android", "iPhone"]) expect(b[3]).toContain(name);
+      expect(b.filter((x) => x.includes("VisionKit"))).toHaveLength(1);
+      const note = pages.legalCommon.whatChangedBody;
+      expect(note.indexOf("2026-12-10")).toBeGreaterThan(0);
+      expect(latest(pages)).toContain("17.2");
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe("2026-12-11");
+      expect(legalDay(pages.legalCommon.whatChangedTitle)).toBe("2026-12-11");
+      if (code.toLowerCase() === "en-us") return;
+      const enB = perms(en)?.bullets ?? [];
+      for (const i of [0, 1, 2, 3, 4]) expect(b[i]).not.toBe(enB[i]);
+      expect(b[3]).not.toContain("document scanner");
+      expect(latest(pages)).not.toContain("now lists the camera");
     });
   }
 });
