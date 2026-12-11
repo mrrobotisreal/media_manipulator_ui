@@ -237,7 +237,7 @@
       "saved": "वर्ज़न सेव हो गया",
       "saveFailed": "वर्ज़न सेव नहीं हो सका",
       "checkpoint": "चेकपॉइंट",
-      "revision": "rev {{revision}}",
+      "revision": "संशोधन {{revision}}",
       "restore": "रिस्टोर करें",
       "restoreTitle": "यह वर्ज़न रिस्टोर करें?",
       "restoreDescription": "पहले आपकी मौजूदा स्थिति का चेकपॉइंट बनता है, ताकि आप हमेशा उस पर वापस आ सकें। एडिटर रिस्टोर किए गए वर्ज़न पर स्विच हो जाएगा।",
@@ -427,11 +427,11 @@
         "textPlaceholder": "टाइटल टेक्स्ट…",
         "font": "फ़ॉन्ट",
         "fontCategories": {
-          "sans": "Sans",
-          "serif": "Serif",
-          "display": "Display",
-          "mono": "Mono",
-          "script": "Script"
+          "sans": "सैंस-सेरिफ़",
+          "serif": "सेरिफ़",
+          "display": "डिस्प्ले",
+          "mono": "मोनोस्पेस",
+          "script": "हस्तलिखित"
         },
         "bold": "बोल्ड",
         "size": "आकार",
