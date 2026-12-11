@@ -144,11 +144,11 @@
     "hero": {
       "title": "免费在线媒体转换、编辑、转录与元数据工具",
       "subtitle": "直接在浏览器中转换、压缩、编辑、转录、摘要图片、视频和音频文件，查看元数据并清理文件。",
-      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateTemplate": "直接在浏览器中转换、压缩、编辑、转录、摘要{{media}}文件，查看元数据并清理文件。",
       "rotateWords": [
-        "image",
-        "video",
-        "audio"
+        "图片",
+        "视频",
+        "音频"
       ],
       "popularLabel": "热门工具",
       "allTools": "全部工具",
