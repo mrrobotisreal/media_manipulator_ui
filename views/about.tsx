@@ -8,6 +8,7 @@ import RelatedLinks from '@/components/related-links';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import { AiFinePrint, aiNoteMarkerFor } from '@/components/home/ai-fine-print';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 const LINK =
   'text-primary underline decoration-primary/40 underline-offset-2 hover:text-[var(--accent-primary-hover)] hover:decoration-primary';
@@ -52,6 +53,7 @@ const AboutPage: React.FC<{ locale?: string }> = ({ locale }) => {
     <>
       <div className="mm-motion-always px-4 sm:px-6">
         <Panel level="1" as="section" className="max-w-7xl mx-auto my-2">
+          <Breadcrumbs path="/about" locale={locale} />
           <h1 className="text-4xl font-bold mb-4 text-card-foreground">{t('about.title')}</h1>
           <p className="text-lg text-muted-foreground mb-8" data-section="about-intro">
             <ServerTrans locale={locale} i18nKey="interface:about.intro" components={{ strong: <strong /> }} />

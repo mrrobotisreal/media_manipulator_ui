@@ -3174,6 +3174,26 @@
       "error": "Não foi possível carregar os seus projetos neste momento. Pode, mesmo assim, começar um novo desenho.",
       "edited": "Editado {{date}}"
     },
+    "examples": {
+      "title": "Exemplos ao vivo",
+      "intro": "Estas seis animações são os modelos iniciais do {{brand}}. O editor exportou cada uma como SVG animado, e aqui reproduzem-se tal como se reproduziriam na sua própria página. Abra uma e ela passa a ser um projeto novo: altere o texto, as cores e o ritmo e, depois, exporte-a.",
+      "open": "Abrir no {{brand}}",
+      "lines": {
+        "lowerThird": "Um nome e um cargo deslizam para dentro ao lado de uma barra de destaque que cresce de baixo para cima.",
+        "logoReveal": "Os contornos de um logótipo desenham-se sozinhos; as formas preenchidas surgem gradualmente e crescem.",
+        "titlePop": "Um título grande surge de repente, passa ligeiramente do tamanho e assenta.",
+        "bulletReveal": "Três pontos deslizam para dentro, um após o outro.",
+        "counter": "Um número sobe depressa, depois abranda e para no total.",
+        "badgeBounce": "Um distintivo redondo cai, salta duas vezes e fica parado."
+      },
+      "free": {
+        "static": "Exportar um SVG estático é sempre gratuito e nunca é contabilizado.",
+        "noAccount": "Sem conta, também pode exportar {{formats}}, até {{count}} por dia.",
+        "noAccountUnlimited": "Sem conta, também pode exportar {{formats}}, sem limite diário.",
+        "freeAccount": "Uma conta gratuita acrescenta {{formats}}.",
+        "table": "A tabela de planos abaixo mostra os formatos e a quota diária de cada plano."
+      }
+    },
     "plans": {
       "title": "Formatos e quotas por plano",
       "intro": "A edição, a gravação e a exportação de SVG estático são gratuitas em todos os planos. As exportações animadas contam para uma quota diária do {{brand}}, e cada plano inclui os formatos assinalados abaixo. Estes números vêm diretamente dos nossos servidores, por isso estão sempre atualizados.",

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { JsonLdBlocks } from '@/components/seo/json-ld';
+import { breadcrumbListLd } from '@/lib/breadcrumbs';
 import { getBlogPost, blogPostMetadata, blogPostJsonLd } from '@/lib/blogPosts';
 import AudioQualityGuide from '@/views/blog/audio-quality-guide';
 import { resolveLangParam } from '@/lib/i18n/routeLocale';
@@ -21,7 +22,7 @@ export default async function Page({ params }: PageParams) {
   if (!post) notFound();
   return (
     <>
-      <JsonLdBlocks blocks={blogPostJsonLd(post)} />
+      <JsonLdBlocks blocks={[...blogPostJsonLd(post), breadcrumbListLd(post.path, locale)]} />
       <AudioQualityGuide locale={locale} />
     </>
   );

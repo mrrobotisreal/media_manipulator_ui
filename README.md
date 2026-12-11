@@ -276,6 +276,7 @@ Translator routes (Node runtime, `Cache-Control: no-store`, 404 off-role): `GET 
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run audit:ads` | AdSense‑review safety audit (run after `build` for link checks) |
+| `npm run audit:seo` | SEO gate over the build output (titles, descriptions, H1, JSON‑LD, breadcrumbs, words and overlap, sitemap, links, hreflang, guarded routes). Run after `build`. It shipped failing on purpose; each check's count may only go down. Not part of `build`. |
 | `npm run clean:macos-artifacts` | Remove stray `.DS_Store` / `._*` files |
 
 **Pre‑push checklist:** `npm run typecheck && npm run lint && npm run build && npm run audit:ads` — all should pass.

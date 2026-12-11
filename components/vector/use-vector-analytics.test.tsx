@@ -54,6 +54,26 @@ describe('useVectorAnalytics', () => {
     expect(rec.names().filter((n) => n === 'vector_project_created')).toHaveLength(1);
   });
 
+  it('MM196: a new project opened on a template is created {template} at open, once, and never {blank} after', () => {
+    const rec = recorder();
+    renderHook(() => useVectorAnalytics({ ready: true, source: 'new', fromTemplate: true, track: rec.track }));
+    expect(rec.events).toEqual([
+      ['vector_editor_opened', { source: 'new' }],
+      ['vector_project_created', { source: 'template' }],
+    ]);
+    act(() => useVectorStore.getState().addLayers([rect], 'Rectangle'));
+    expect(rec.names().filter((n) => n === 'vector_project_created')).toHaveLength(1);
+  });
+
+  it('MM196: a template flag on a draft or account project sends no created event', () => {
+    for (const source of ['draft', 'account'] as const) {
+      const rec = recorder();
+      renderHook(() => useVectorAnalytics({ ready: true, source, fromTemplate: true, track: rec.track }));
+      expect(rec.names()).toEqual(['vector_editor_opened']);
+      cleanup();
+    }
+  });
+
   it('a draft or account project is never "created" again', () => {
     const rec = recorder();
     renderHook(() => useVectorAnalytics({ ready: true, source: 'account', track: rec.track }));

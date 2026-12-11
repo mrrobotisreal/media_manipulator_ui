@@ -5,7 +5,7 @@ import { ToolJsonLd } from '@/components/seo/tool-json-ld';
 import ToolLandingPage from '@/components/tools/tool-landing-page';
 import { TOOL_PAGES } from '@/content/toolPages';
 import { isSeoFullIndex } from '@/lib/seoFlags';
-import { REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { indexableToolSlugs } from '@/content/reviewAllowlist';
 import { PHOTO_ADJUSTMENT_SLUGS } from '@/content/photo/slugs';
 import { resolveLangParam } from '@/lib/i18n/routeLocale';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
@@ -26,9 +26,10 @@ export function generateStaticParams() {
   // MM84: alias pages are prerendered in both modes (they are small), so their
   // canonical and `noindex, follow` are in static HTML that the audit checks.
   const aliasSlugs = TOOL_PAGES.filter((t) => t.aliasOf).map((t) => t.slug);
+  // Growth G1: every indexable slug is prerendered (both audits read build output), deduplicated.
   const slugs: readonly string[] = isSeoFullIndex()
     ? TOOL_PAGES.map((t) => t.slug)
-    : [...REVIEW_INDEXED_TOOL_SLUGS, ...aliasSlugs, ...PHOTO_ADJUSTMENT_SLUGS]; // MM100: the Aperture pages are prerendered (noindex until approved) so their HTML is auditable
+    : [...new Set([...indexableToolSlugs(), ...aliasSlugs, ...PHOTO_ADJUSTMENT_SLUGS])]; // MM100: the Aperture pages are prerendered (noindex until approved) so their HTML is auditable
   return slugs.filter((s) => !STATIC_ROUTE_SLUGS.has(s)).map(
     (slug) => ({ slug }),
   );

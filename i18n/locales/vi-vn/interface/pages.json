@@ -3174,6 +3174,26 @@
       "error": "Hiện không tải được dự án của bạn. Bạn vẫn có thể bắt đầu bản vẽ mới.",
       "edited": "Chỉnh sửa {{date}}"
     },
+    "examples": {
+      "title": "Ví dụ trực tiếp",
+      "intro": "Sáu hoạt ảnh này là các mẫu khởi đầu của {{brand}}. Trình biên tập đã xuất từng cái thành SVG động, và ở đây chúng chạy y như khi nằm trên trang của bạn. Mở một cái và nó trở thành dự án mới: đổi chữ, màu sắc và nhịp độ, rồi xuất ra.",
+      "open": "Mở trong {{brand}}",
+      "lines": {
+        "lowerThird": "Tên và chức danh trượt vào cạnh một thanh nhấn mạnh mọc từ dưới lên.",
+        "logoReveal": "Đường viền của logo tự vẽ ra; các hình tô màu hiện dần và lớn lên.",
+        "titlePop": "Một tiêu đề lớn bật ra, vượt cỡ một chút rồi đứng yên.",
+        "bulletReveal": "Ba ý lần lượt trượt vào.",
+        "counter": "Một con số tăng nhanh, rồi chậm lại và dừng ở tổng.",
+        "badgeBounce": "Một huy hiệu tròn rơi xuống, nảy hai lần rồi đứng yên."
+      },
+      "free": {
+        "static": "Xuất SVG tĩnh luôn miễn phí và không bao giờ bị tính lượt.",
+        "noAccount": "Không cần tài khoản, bạn cũng có thể xuất {{formats}}, tối đa {{count}} lượt mỗi ngày.",
+        "noAccountUnlimited": "Không cần tài khoản, bạn cũng có thể xuất {{formats}}, không giới hạn mỗi ngày.",
+        "freeAccount": "Tài khoản miễn phí có thêm {{formats}}.",
+        "table": "Bảng gói bên dưới cho thấy định dạng và hạn mức hằng ngày của từng gói."
+      }
+    },
     "plans": {
       "title": "Định dạng và hạn mức theo gói",
       "intro": "Chỉnh sửa, lưu và xuất SVG tĩnh miễn phí trên mọi gói. Xuất hoạt ảnh được tính vào hạn mức {{brand}} hằng ngày, và mỗi gói bao gồm các định dạng được đánh dấu bên dưới. Các con số này lấy trực tiếp từ máy chủ của chúng tôi, nên luôn cập nhật.",

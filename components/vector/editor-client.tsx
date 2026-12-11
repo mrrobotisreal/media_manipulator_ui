@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { PanelLoading } from '@/components/darkroom/panel-loading';
 import { useLocalization } from '@/i18n/useLocalization';
 import { withToolShards } from '@/lib/i18n/ensureShard';
+import type { TemplateKind } from '@/lib/vector/templates';
 
 // The editor is browser-only (DOMParser, IndexedDB, pointer maths). It loads
 // with ssr:false and pulls the lazy `panels` shard (where the `vector.*` copy
@@ -23,6 +24,6 @@ function EditorLoading() {
   );
 }
 
-export default function MotionEditorClient({ projectId }: { projectId: string }) {
-  return <MotionEditor projectId={projectId} />;
+export default function MotionEditorClient({ projectId, template = null }: { projectId: string; template?: TemplateKind | null }) {
+  return <MotionEditor projectId={projectId} template={template} />;
 }

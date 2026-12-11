@@ -28,7 +28,7 @@ export default async function HomePage({ params }: PageParams) {
   const restoration = restorationCardCopy(await loadRestoreCapabilities(), getServerT('interface', locale), locale);
   return (
     <>
-      <JsonLd path="/" />
+      <JsonLd path="/" locale={locale} />
       <FileConverterApp
         featureCard={
           restoration ? (

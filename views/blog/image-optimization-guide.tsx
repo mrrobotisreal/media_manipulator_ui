@@ -10,6 +10,7 @@ import TrackedCtaButton from '@/components/analytics/tracked-cta-button';
 import { getServerT, ServerTrans } from '@/lib/i18n/server';
 import { localizeHref } from '@/i18n/locales';
 import { getLocalizedToolBySlug } from '@/i18n/toolPageContent';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 
 interface ScenarioItem {
   title: string;
@@ -63,6 +64,7 @@ const ImageOptimizationGuide: React.FC<{ locale?: string }> = ({ locale }) => {
       <div className="flex-1 min-w-0">
       <Panel level="1">
         <article>
+        <Breadcrumbs path="/blog/image/image-optimization-guide" locale={locale} />
         <div className="mb-4">
         <Link
           href={localizeHref('/blog', loc)}
