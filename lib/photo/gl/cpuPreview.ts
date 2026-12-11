@@ -17,7 +17,7 @@ export function cpuPreviewSize(width: number, height: number, maxPixels = CPU_PR
 
 /** RGBA8 bytes of the document applied to RGBA8 pixels (same bytes as the goldens at identity size). */
 export function renderCpuPreview(
-  doc: Pick<PhotoDoc, 'layers'> & Partial<Pick<PhotoDoc, 'geometry' | 'masks'>>,
+  doc: Pick<PhotoDoc, 'layers'> & Partial<Pick<PhotoDoc, 'geometry' | 'masks' | 'version'>>,
   width: number,
   height: number,
   rgba: ArrayLike<number>,
@@ -28,7 +28,7 @@ export function renderCpuPreview(
 
 /** Same, with the output size (geometry may change it). */
 export function renderCpuPreviewSized(
-  doc: Pick<PhotoDoc, 'layers'> & Partial<Pick<PhotoDoc, 'geometry' | 'masks'>>,
+  doc: Pick<PhotoDoc, 'layers'> & Partial<Pick<PhotoDoc, 'geometry' | 'masks' | 'version'>>,
   width: number,
   height: number,
   rgba: ArrayLike<number>,

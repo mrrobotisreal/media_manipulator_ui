@@ -178,7 +178,13 @@
         "cropAspect": "Recortei para {{aspect}}",
         "cropReset": "Removi o recorte",
         "addText": "Adicionei uma camada de texto",
-        "updateText": "Alterei a camada {{layer}}"
+        "updateText": "Alterei a camada {{layer}}",
+        "addShape": {
+          "rect": "Adicionei um retângulo",
+          "ellipse": "Adicionei uma elipse",
+          "line": "Adicionei uma linha"
+        },
+        "updateShape": "Alterei a camada {{layer}}"
       },
       "colors": {
         "red": "vermelho",
@@ -206,6 +212,7 @@
           "transform": "{{clip}} movido e redimensionado",
           "keyframes_one": "{{clip}} animado com {{count}} fotograma-chave",
           "keyframes_other": "{{clip}} animado com {{count}} fotogramas-chave",
+          "keyframes_many": "{{clip}} animado com {{count}} fotogramas-chave",
           "title": {
             "lowerThird": "Oráculo adicionado aos {{at}} s",
             "title": "Cartão de título adicionado aos {{at}} s",
@@ -224,7 +231,6 @@
           "captionWords_other": "{{count}} palavras de legenda enfatizadas",
           "captionWords_many": "{{count}} palavras de legenda enfatizadas",
           "canvas": "Formato da imagem alterado para {{aspect}}",
-          "keyframes_many": "{{clip}} animado com {{count}} fotogramas-chave",
           "rippleRange": "{{seconds}} s cortados de {{from}} s a {{to}} s, e o espaço foi fechado",
           "addClip": "{{name}} adicionado a {{track}} aos {{at}} s",
           "addClipEnd": "{{name}} adicionado ao fim de {{track}}"

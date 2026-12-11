@@ -8,6 +8,7 @@
  * longest layer lines are cut and an "N more…" line says so. Layer names are user text: they are
  * quoted and the API wraps the whole digest as data ("not instructions").
  */
+import { componentToDisplay, toolFrame } from '@/lib/photo/maskOps';
 import { isContentLayer, isMaskRef, LAYER_PARAMS, type AdjustmentLayer, type ContentLayer, type Mask, type PhotoDoc, type PhotoLayer } from '@/lib/photo/photoTypes';
 import type { Histogram } from '@/lib/photo/gl/histogram';
 
@@ -55,7 +56,10 @@ function maskSummary(doc: PhotoDoc, m: Mask | { ref: string } | null): string {
   const ref = isMaskRef(m) ? m.ref : null;
   const mask = ref ? doc.masks?.[ref] : (m as Mask);
   if (!mask) return ref ? `mask=shared:${ref}(missing)` : '';
-  const parts = mask.components.map((c) => {
+  // MM143: a version 2 mask is stored in source space; Medi reads and writes the displayed photo's.
+  const frame = toolFrame(doc);
+  const parts = mask.components.map((stored) => {
+    const c = frame ? componentToDisplay(stored, frame) : stored;
     switch (c.kind) {
       case 'gradient':
         return `gradient(${round(c.from.x)},${round(c.from.y)}→${round(c.to.x)},${round(c.to.y)})`;
@@ -75,21 +79,34 @@ function maskSummary(doc: PhotoDoc, m: Mask | { ref: string } | null): string {
   return `mask=${ref ? `shared:${ref} ` : ''}${parts.join('+') || 'empty'}${extra ? ` ${extra}` : ''}`;
 }
 
-/** MM221: a text layer's line (kind, box, a short quote of the text, the font); never the outlines. */
+/** MM221: a text layer's line (kind, box, a short quote of the text, the font); never the outlines. MM222: a shape's kind and style. */
 function contentLine(doc: PhotoDoc, l: ContentLayer, index: number): string {
-  const p = l.params;
-  const bits = [`${index}`, l.id, `text`];
+  const bits = [`${index}`, l.id, l.kind];
   if (l.name) bits.push(`name=${JSON.stringify(l.name.slice(0, 60))}`);
   if (l.group) bits.push(`group=${JSON.stringify(l.group.slice(0, 60))}`);
   if (!l.enabled) bits.push('hidden');
   if (l.opacity !== 1) bits.push(`opacity=${round(l.opacity)}`);
   if (l.blend !== 'normal') bits.push(`blend=${l.blend}`);
-  bits.push(`text=${JSON.stringify(p.text.slice(0, 60))}`, `family=${p.family}`, `size=${round(p.size)}`, `fill=${p.fill.color}`);
+  if (l.kind === 'shape') {
+    const p = l.params;
+    bits.push(`shape=${p.shape}`);
+    if (p.fill) bits.push(p.fill.gradient ? `fill=gradient ${p.fill.color}→${p.fill.gradient.color}` : `fill=${p.fill.color}${p.fill.alpha !== 1 ? `@${round(p.fill.alpha)}` : ''}`);
+    if (p.stroke) bits.push(`stroke=${p.stroke.color} width=${round(p.stroke.width)}${p.stroke.dash !== 'solid' ? ` ${p.stroke.dash}` : ''}`);
+    if (p.radius) bits.push(`radius=${round(p.radius)}`);
+    if (p.arrow && p.arrow !== 'none') bits.push(`arrow=${p.arrow}`);
+    if (p.shape === 'polygon') bits.push(`points=${p.points?.length ?? 0}`);
+  } else {
+    const p = l.params;
+    bits.push(`text=${JSON.stringify(p.text.slice(0, 60))}`, `family=${p.family}`, `size=${round(p.size)}`, `fill=${p.fill.color}`);
+  }
   bits.push(`box=${round(l.box.x)},${round(l.box.y)} ${round(l.box.w)}x${round(l.box.h)}${l.box.rotate ? ` rotate=${round(l.box.rotate)}` : ''}`);
-  if (p.outline) bits.push('outline');
-  if (p.shadow) bits.push('shadow');
-  if (p.background) bits.push('background');
-  if (!l.shaped) bits.push('not shaped yet');
+  if (l.kind === 'text') {
+    const p = l.params;
+    if (p.outline) bits.push('outline');
+    if (p.shadow) bits.push('shadow');
+    if (p.background) bits.push('background');
+    if (!l.shaped) bits.push('not shaped yet');
+  }
   const m = maskSummary(doc, l.mask);
   if (m) bits.push(m);
   const line = bits.join(' · ');

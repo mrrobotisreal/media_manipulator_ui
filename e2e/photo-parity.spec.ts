@@ -30,6 +30,9 @@ const MM98_DOCS = ['masks-all-kinds', 'masks-named', 'geometry-rotate-crop', 'ge
 // MM99: detail ops. Convolution mean <= 1.5 / max <= 8; noise reduction (and dehaze: the preview uses a sampled
 // 99.5th percentile) mean <= 3 / max <= 12; grain exact up to the float colour buffer.
 const MM99_DOCS = ['detail-all', 'sharpen-only', 'vignette-grain', 'grain-only', 'dehaze-negative', 'clarity-texture-blur'];
+// MM143: masks in source space (version 2) under rotate, straighten, flip, perspective and crop after rotate,
+// plus the version 1 conversion source (`mask-v1-rotate-brush`, rendered as version 1). Same colour-op tolerances.
+const MM143_DOCS = ['mask-src-rotate90', 'mask-src-straighten', 'mask-src-flip', 'mask-src-perspective', 'mask-src-crop-after-rotate', 'mask-v1-rotate-brush'];
 // MM221: text layers, tolerance class `text` (mean <= 0.5, p99 <= 8, max <= 64) over the text layers'
 // bounds, on colour premultiplied by alpha and on alpha (the measure `photo_render.py --selftest` uses).
 // Outside the bounds the colour-op class applies. The preview is a third filler (Canvas 2D at 4×,
@@ -38,11 +41,14 @@ const MM99_DOCS = ['detail-all', 'sharpen-only', 'vignette-grain', 'grain-only',
 // (Chromium, Metal) 2026-12-10: worst mean 0.59 and p99 9 (text_small_watermark), max 64
 // (text_latin_outline_shadow).
 const MM221_DOCS = ['text_adjust_over_text', 'text_arabic_hebrew', 'text_background_box', 'text_devanagari_cjk', 'text_latin_outline_shadow', 'text_masked_blend', 'text_rotated_wrap', 'text_small_watermark'];
+// MM222: shape layers ride the same pipeline and class (the preview strokes with Canvas 2D, the reference by
+// distance to the centreline; gradients interpolate at pixel centres on both).
+const MM222_DOCS = ['shape_rect_rounded_gradient', 'shape_ellipse_dashed', 'shape_line_arrows', 'shape_polygon_dotted', 'shape_rotated_blend_mask', 'shape_text_overlap'];
 const MANIFEST = JSON.parse(readFileSync(join(FIX, 'golden-manifest.json'), 'utf8')) as Record<string, { width: number; height: number; borderPx: number }>;
 const docPath = (doc: string) => (existsSync(join(FIX, 'docs', `${doc}.json`)) ? join(FIX, 'docs', `${doc}.json`) : join(FIX, 'golden-docs', `${doc}.json`));
 
 test.describe('Aperture preview vs goldens', () => {
-  for (const doc of [...DOCS, ...MM98_DOCS, ...MM99_DOCS]) {
+  for (const doc of [...DOCS, ...MM98_DOCS, ...MM99_DOCS, ...MM143_DOCS]) {
     for (const image of IMAGES) {
       test(`${doc} / ${image}`, async ({ page }) => {
         await page.goto('/photo/new?parity=1');
@@ -110,14 +116,14 @@ test.describe('Aperture preview vs goldens', () => {
   }
 });
 
-// MM221: the text layers' bounds are computed in Node with the reference helpers (the same region
+// MM221: the content layers' bounds are computed in Node with the reference helpers (the same region
 // the server's selftest uses), then the browser renders and returns pixels for the comparison.
-test.describe('Aperture text layers: preview vs goldens (class text)', () => {
-  for (const doc of MM221_DOCS) {
+test.describe('Aperture text and shape layers: preview vs goldens (class text)', () => {
+  for (const doc of [...MM221_DOCS, ...MM222_DOCS]) {
     for (const image of IMAGES) {
       test(`${doc} / ${image}`, async ({ page }) => {
         const { parsePhotoDoc, isContentLayer } = await import('../lib/photo/photoTypes');
-        const { layerDrawList, layerRegion } = await import('../lib/photo/text/raster');
+        const { contentLayerRegion } = await import('../lib/photo/content/contentRaster');
         await page.goto('/photo/new?parity=1');
         await page.waitForFunction(() => !!(window as unknown as { __photoParity?: unknown }).__photoParity);
         const docJson = JSON.parse(readFileSync(docPath(doc), 'utf8'));
@@ -146,8 +152,7 @@ test.describe('Aperture text layers: preview vs goldens (class text)', () => {
         const inText = new Uint8Array(px.w * px.h);
         for (const l of parsed.doc.layers) {
           if (!isContentLayer(l) || !l.enabled) continue;
-          const list = layerDrawList(l, px.w, px.h);
-          const reg = list ? layerRegion(list, px.w, px.h) : null;
+          const reg = contentLayerRegion(l, px.w, px.h);
           if (!reg) continue;
           for (let y = reg.y0; y < reg.y0 + reg.h; y += 1) inText.fill(1, y * px.w + reg.x0, y * px.w + reg.x0 + reg.w);
         }

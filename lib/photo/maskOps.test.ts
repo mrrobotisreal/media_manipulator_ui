@@ -11,8 +11,6 @@ import {
   defaultComponent,
   editLayerMask,
   maskOfLayer,
-  remapAlpha,
-  remapParametricMasks,
   removeComponent,
   setBrushComponent,
   setMaskProps,
@@ -133,23 +131,6 @@ describe('brush engine', () => {
     expect(maskOfLayer(d2, 'a')!.components).toHaveLength(1); // replaced in place
     expect(brushBudget(d2).warn).toBe(false);
     expect(parsePhotoDoc(canonicalPhotoDoc(d2)).ok).toBe(true);
-  });
-});
-
-describe('crop change re-maps masks', () => {
-  it('a gradient/radial follows the picture content when the crop moves; a brush raster re-samples', () => {
-    let d = addComponent(doc(), 'a', { ...defaultComponent('radial'), kind: 'radial', center: { x: 0.5, y: 0.5 }, rx: 0.2, ry: 0.2 } as never);
-    const to = { x: 0.25, y: 0, width: 0.5, height: 1 };
-    d = remapParametricMasks(d, null, to);
-    const c = maskOfLayer(d, 'a')!.components[0];
-    expect(c.kind === 'radial' && [c.center.x, c.center.y, c.rx, c.ry]).toEqual([0.5, 0.5, 0.4, 0.2]);
-    // brush: a block at the old x 0.5..1 lands at the new x 0.5..1.5 -> only its left half remains
-    const img = { width: 4, height: 1, alpha: [0, 0, 255, 255] };
-    const out = remapAlpha(img, null, to, 4, 1);
-    expect(Array.from(out.alpha)).toEqual([0, 64, 191, 255]); // bilinear re-sample of the zoomed-in half
-    expect(out.alpha[0]).toBe(0);
-    expect(out.alpha[3]).toBe(255);
-    expect(remapParametricMasks(d, to, to)).toBe(d);
   });
 });
 

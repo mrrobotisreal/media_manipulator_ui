@@ -168,7 +168,13 @@
         "cropAspect": "已裁切為 {{aspect}}",
         "cropReset": "已移除裁切",
         "addText": "已新增文字圖層",
-        "updateText": "已修改{{layer}}"
+        "updateText": "已修改{{layer}}",
+        "addShape": {
+          "rect": "已新增矩形",
+          "ellipse": "已新增橢圓",
+          "line": "已新增直線"
+        },
+        "updateShape": "已修改{{layer}}"
       },
       "colors": {
         "red": "紅色",

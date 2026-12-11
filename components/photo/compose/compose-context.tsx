@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * MM221: what Compose mode's overlay and text panel share with the editor: the output size the
+ * MM221: what Compose mode's overlay and panels share with the editor: the output size the
  * layout uses (aspect = W / H), the shaper over loaded faces, and the add path (which checks the
  * plan's content-layer cap and reports analytics). The editor provides it; nothing here is a
  * document field.
@@ -9,7 +9,14 @@
 import * as React from 'react';
 
 import type { Shaper } from '@/lib/photo/contentOps';
-import type { TextParams } from '@/lib/photo/photoTypes';
+import type { ContentBox, ShapeKind, TextParams } from '@/lib/photo/photoTypes';
+
+/** MM222: a shape the overlay drew: its kind, unrotated box and (line, polygon) box-local points. */
+export interface DrawnShape {
+  shape: ShapeKind;
+  box: Pick<ContentBox, 'x' | 'y' | 'w' | 'h'>;
+  points?: { x: number; y: number }[];
+}
 
 export interface ComposeContextValue {
   /** Output (geometry-corrected) size in pixels. */
@@ -22,6 +29,8 @@ export interface ComposeContextValue {
   refresh: () => void;
   /** Add a text layer at a normalised point (null = centred); false when the plan cap stops it. */
   addText: (at: { x: number; y: number } | null) => boolean;
+  /** MM222: add a drawn shape (selected, Move tool back on); false when the plan cap stops it. */
+  addShape: (drawn: DrawnShape) => boolean;
   /** The served cap, or null when the API has none (unknown or unlimited). */
   contentLimit: number | null;
   /** Shown when the cap stopped an add (the panel renders the upgrade line). */

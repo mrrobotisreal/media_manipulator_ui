@@ -15,6 +15,7 @@ import {
   EXTRA_FULL_DOCS,
   GEOMETRY_BORDER_PX,
   TEXT_GOLDEN_DOCS,
+  SHAPE_GOLDEN_DOCS,
   buildFullDoc,
   FIXTURES_ROOT,
   GOLDEN_IMAGES,
@@ -26,6 +27,7 @@ import {
   renderGolden,
 } from '../lib/photo/goldens';
 import { GOLDEN_ASPECT, shapeBody, shapeCase } from '../lib/photo/text/goldenText';
+import { SHAPE_PATHS_FILE, shapePathGoldens } from '../lib/photo/content/shapePathGoldens';
 import { SHAPING_CASES } from '../lib/photo/text/shapingCases';
 import { SHAPING_DIR } from '../lib/photo/text/shapingFixtures';
 
@@ -41,10 +43,12 @@ for (const [name, body] of Object.entries(EXTRA_FULL_DOCS)) {
 }
 
 // MM221: text raster golden docs (shaped here, so renderers only fill) and the shaping goldens.
+// MM222: shape golden docs (text in them is shaped too) and the shape path goldens.
 async function writeText() {
-  for (const [name, body] of Object.entries(TEXT_GOLDEN_DOCS)) {
+  for (const [name, body] of Object.entries({ ...TEXT_GOLDEN_DOCS, ...SHAPE_GOLDEN_DOCS })) {
     writeFileSync(goldenDocPath(name), `${canonicalPhotoDoc(buildFullDoc(await shapeBody(body(), GOLDEN_ASPECT)))}\n`);
   }
+  writeFileSync(SHAPE_PATHS_FILE, `${JSON.stringify(shapePathGoldens(), null, 1)}\n`);
   mkdirSync(SHAPING_DIR, { recursive: true });
   for (const [name, c] of Object.entries(SHAPING_CASES)) {
     writeFileSync(join(SHAPING_DIR, `${name}.json`), `${JSON.stringify(await shapeCase(c))}\n`);
