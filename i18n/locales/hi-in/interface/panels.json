@@ -528,7 +528,8 @@
       "generativeBadge": "जनरेटिव — सबूत नहीं",
       "originalCaption": "मूल (तैयार की गई) · {{w}}×{{h}}",
       "failed": "यह मॉडल विफल रहा",
-      "compareOriginal": "मूल"
+      "compareOriginal": "मूल",
+      "compareDescription": "मूल इमेज, इस मॉडल के नतीजे के साथ।"
     }
   },
   "audioWaveformPanel": {
