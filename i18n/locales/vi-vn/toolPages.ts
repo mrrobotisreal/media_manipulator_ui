@@ -6076,7 +6076,7 @@ const viToolPages = {
         {
           label: 'Phục hồi video bằng AI',
           to: '/tools/ai-video-restoration',
-          description: 'Tính năng phục hồi hoạt động trên các đoạn dài tối đa 15 giây; hãy cắt trước.',
+          description: 'Tính năng phục hồi hoạt động trên các đoạn ngắn; hãy cắt trước.',
         },
         {
           label: 'Darkroom',
@@ -6692,14 +6692,15 @@ const viToolPages = {
       metaDescription: 'Công cụ phục hồi video bằng AI miễn phí. Cho một clip ngắn chạy qua các mô hình siêu phân giải Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT và VRT trên GPU của chúng tôi và tải mọi kết quả về trong một gói.',
       ogTitle: 'Phục hồi video bằng AI: So sánh Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT và VRT',
       ogDescription: 'Chọn một đoạn trích từ video của bạn, chọn các mô hình phục hồi và tải về một gói chứa mọi phiên bản đã tăng cường cùng bản gốc để so sánh A/B.',
-      intro: 'Các mô hình phục hồi video không cho kết quả giống nhau. Một công cụ nâng độ phân giải dạng GAN như Real-ESRGAN cho bạn từng khung hình sắc nét nhưng có thể nhấp nháy khi chuyển động; một mô hình transformer video như VRT giữ chuỗi hình ổn định nhưng có thể làm mềm chi tiết. Cách trung thực duy nhất để chọn là cho cùng một đoạn cảnh quay chạy qua tất cả các mô hình rồi tự xem. Trang này làm đúng điều đó với một đoạn trích dài tối đa 15 giây: tách các khung hình, chạy những mô hình bạn chọn trong số sáu mô hình trên GPU của chính chúng tôi, ghép từng kết quả trở lại thành MP4 ở đúng tốc độ khung hình của nguồn kèm âm thanh gốc, rồi đóng gói mọi thứ, gồm cả đoạn trích chưa qua xử lý, vào một tệp lưu trữ duy nhất để so sánh cạnh nhau. Mọi con số bên dưới đều lấy từ quy trình xử lý đang chạy hiện nay.',
+      intro: 'Các mô hình phục hồi video không cho kết quả giống nhau. Một công cụ nâng độ phân giải dạng GAN như Real-ESRGAN cho bạn từng khung hình sắc nét nhưng có thể nhấp nháy khi chuyển động; một mô hình transformer video như VRT giữ chuỗi hình ổn định nhưng có thể làm mềm chi tiết. Cách trung thực duy nhất để chọn là cho cùng một đoạn cảnh quay chạy qua tất cả các mô hình rồi tự xem. Trang này làm đúng điều đó với một đoạn trích ngắn: tách các khung hình, chạy những mô hình bạn chọn trong số sáu mô hình trên GPU của chính chúng tôi, ghép từng kết quả trở lại thành MP4 ở đúng tốc độ khung hình của nguồn kèm âm thanh gốc, rồi đóng gói mọi thứ, gồm cả đoạn trích chưa qua xử lý, vào một tệp lưu trữ duy nhất để so sánh cạnh nhau. Khi đã biết mô hình nào hợp với cảnh quay của bạn, chế độ Video dài của các gói trả phí sẽ chạy riêng mô hình đó trên nhiều phút của cùng video. Độ dài clip của gói bạn đang dùng hiển thị ở dòng giới hạn phía trên trang này.',
       whatItDoes: [
-        'Cắt đoạn trích bạn chọn (0,5 đến 15 giây, tối đa 450 khung hình theo tốc độ khung hình của bạn) chính xác đến từng khung hình, kèm âm thanh.',
+        'Cắt đoạn trích bạn chọn, từ nửa giây đến độ dài clip của gói bạn dùng (mức trần khung hình được kiểm tra theo tốc độ khung hình thực của bạn), chính xác đến từng khung hình, kèm âm thanh.',
         'Chạy bất kỳ tổ hợp nào của Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT và VRT; ba mô hình đầu tăng cường từng khung hình một, ba mô hình sau phục hồi cả chuỗi hình như một khối.',
         'Chọn 4x cho nguồn từ 540p trở xuống và 2x cho nguồn cao hơn, vì mọi mô hình đều chạy mạng 4x gốc của nó và kết quả 2x là bản thu nhỏ bằng Lanczos ở bước ghép.',
         'Ghép từng kết quả bằng libx264 với CRF 16 theo đúng phân số tốc độ khung hình của nguồn và gắn lại âm thanh.',
         'Đóng gói original/clip.mp4, một thư mục cho mỗi mô hình, các khung hình PNG đã tăng cường (tùy chọn) cho các mô hình xử lý từng khung hình, manifest.json và README.txt vào một tệp tar.gz duy nhất.',
         'Tiếp tục chạy khi một mô hình thất bại: thư mục của mô hình đó nhận tệp FAILED.txt, manifest ghi lại lý do, và mọi kết quả khác vẫn được giao.',
+        'Ở chế độ Video dài (gói trả phí), chạy một mô hình, Real-ESRGAN hoặc BasicVSR++, trên nhiều phút của một video theo từng phần, rồi ghép các phần và âm thanh trở lại thành một MP4.',
       ],
       flowSteps: [
         {
@@ -6707,12 +6708,12 @@ const viToolPages = {
           description: 'Tối đa 1920 x 1080; nguồn dài cũng không sao vì chỉ đoạn trích được xử lý.',
         },
         {
-          title: 'Chọn đoạn trích',
-          description: 'Kéo các tay cầm để chọn tối đa 15 giây; khuyên dùng 10 giây trở xuống và bộ chọn sẽ cảnh báo khi vượt quá mức đó.',
+          title: 'Chọn So sánh mô hình hoặc Video dài, rồi chọn một đoạn',
+          description: 'So sánh mô hình cho một clip ngắn chạy qua nhiều mô hình; Video dài (gói trả phí) chạy một mô hình trên một đoạn dài hơn nhiều. Các tay cầm dừng ở giới hạn của gói bạn dùng, và một đoạn trích ngắn hơn vẫn so sánh tốt như vậy.',
         },
         {
-          title: 'Chọn mô hình và có kèm khung hình hay không',
-          description: 'Bất kỳ mô hình nào trong sáu mô hình; bộ chọn hiển thị thời gian ước tính cho từng mô hình dựa trên số giây mỗi khung hình mà máy chủ công bố.',
+          title: 'Chọn mô hình và kiểm tra chi phí',
+          description: 'Bất kỳ mô hình nào trong sáu mô hình (một mô hình với Video dài); bộ chọn hiển thị thời gian ước tính dựa trên số giây mỗi khung hình mà máy chủ công bố, và dòng bên dưới nút bắt đầu cho biết lần chạy dùng bao nhiêu tác vụ AI và hôm nay bạn còn bao nhiêu.',
         },
         {
           title: 'Theo dõi các giai đoạn',
@@ -6724,13 +6725,14 @@ const viToolPages = {
         },
       ],
       advancedDetails: [
-        'Clip tham chiếu được cắt bằng ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac, sau đó các khung hình được tách bằng -vsync 0 thành các tệp PNG được đánh số; nếu số lượng vượt quá 450, các khung hình thừa sẽ bị bỏ.',
+        'Clip tham chiếu được cắt bằng ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac, sau đó các khung hình được tách bằng -vsync 0 thành các tệp PNG được đánh số; nếu số lượng vượt quá mức trần khung hình, các khung hình thừa sẽ bị bỏ.',
         'Real-ESRGAN chạy realesrgan-ncnn-vulkan với mô hình realesrgan-x4plus, hệ số 4 và ô 256 px. SwinIR dùng bộ trọng số GAN SwinIR-L x4 003_realSR_BSRGAN, còn HAT dùng Real_HAT_GAN_SRx4, cả hai đều qua suy luận chia ô (ô 320 px, chồng lấn 32 px) để khung hình 1080p vừa với bộ nhớ.',
         'BasicVSR++ chạy bộ sinh REDS4 c64n7 qua mmagic theo các cửa sổ 16 khung hình; RVRT (001_RVRT_videosr_bi_REDS_30frames) và VRT (001_VRT_videosr_bi_REDS_6frames) chạy qua các script kiểm thử KAIR của chúng với ô thời gian 30 và 12 khung hình và ô không gian 128 x 128.',
         'Bước ghép là đồng nhất: ffmpeg -framerate FPS_FRACTION -i frames/%06d.png [-i clip.mp4 -map 0:v -map 1:a -c:a aac] [-vf scale=iw/2:ih/2:flags=lanczos] -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -movflags +faststart -shortest. Phân số tốc độ khung hình, ví dụ 30000/1001, được lấy nguyên văn từ ffprobe để âm thanh luôn khớp.',
         'Các mô hình chạy theo thứ tự cố định Real-ESRGAN, BasicVSR++, SwinIR, RVRT, HAT, VRT, dưới một suất cấp phát của bộ lập lịch GPU với ngân sách VRAM lần lượt là 3, 11, 9, 12, 10 và 14 GB, mỗi lúc chỉ một tác vụ phục hồi trên toàn máy chủ và thời gian chờ tối đa 75 phút cho mỗi mô hình.',
         'Các ước tính theo khung hình đã công bố mà bộ chọn nhân với số khung hình của bạn là 0,8 giây (Real-ESRGAN), 1,0 giây (BasicVSR++), 3,0 giây (RVRT), 3,5 giây (SwinIR), 5,0 giây (HAT) và 7,0 giây (VRT); đây là giá trị mặc định phía máy chủ có thể thay đổi, không phải số đo trên clip của bạn.',
         'Chọn 4x thủ công sẽ bị từ chối với nguồn cao hơn 1080p vì đầu ra sẽ vượt quá 4K; chế độ tự động chọn 2x cho 541p đến 1080p và 4x cho 540p trở xuống. Các khung hình được kèm theo là PNG 4x gốc kể cả khi đi theo nhánh 2x, nên một nguồn 1080p cho ra các khung hình 7680 x 4320.',
+        'Một lần chạy dài hơn một phần được cắt với một khung hình chính tại mỗi ranh giới phần, chia không mất dữ liệu bằng muxer segment (-c copy) và xử lý từng phần: khung hình của mỗi phần được tách ra, chạy qua mô hình với lượt giữ GPU và thời gian chờ riêng, được mã hóa rồi xóa trước phần tiếp theo; sau đó các phần được nối bằng demuxer concat và âm thanh của clip được thêm vào. PNG đã tăng cường chỉ được giữ lại với lần chạy một phần. Các lần chạy Video dài có hàng đợi riêng, nên không bao giờ làm chậm việc bắt đầu một lần so sánh.',
       ],
       whyItMatters: [
         'Không có mô hình phục hồi nào thắng trên mọi loại cảnh quay, và việc so sánh khung hình tĩnh che giấu hiện tượng nhấp nháy mà chỉ khi phát mới lộ ra.',
@@ -6747,8 +6749,8 @@ const viToolPages = {
           description: 'Thử 4x trên tư liệu 360p và 480p rồi tự đánh giá đầu ra cỡ 4K trên màn hình của bạn.',
         },
         {
-          title: 'Chọn mô hình trước một lần kết xuất dài',
-          description: 'Chọn mô hình cho một tác vụ kéo dài hàng giờ dựa trên một bài thử 10 giây mang tính đại diện.',
+          title: 'Chọn mô hình trước một lần chạy dài',
+          description: 'Chọn mô hình bằng một lần so sánh ngắn, rồi dùng nó để phục hồi nhiều phút của cùng video ở chế độ Video dài.',
         },
         {
           title: 'Video tải về đã bị nén',
@@ -6766,14 +6768,14 @@ const viToolPages = {
         },
         {
           title: 'Một clip 1080p dài 10 giây ở hệ số tự động với Real-ESRGAN và BasicVSR++',
-          body: 'Đầu vào: một MP4 1920 x 1080 30 fps dung lượng 90 MB, độ phân giải nguồn lớn nhất mà công cụ chấp nhận. Thiết lập: đoạn trích 10 giây, Real-ESRGAN và BasicVSR++, không kèm khung hình, hệ số tự động. Bước tách cho ra 300 khung hình, nằm trong mức trần 450 (ở 60 fps, cùng mức trần đó sẽ giới hạn đoạn trích còn 7,5 giây). Trên 540p, chế độ tự động chọn 2x, nên mỗi mô hình vẫn chạy mạng 4x gốc của nó, tạo ra khung hình 7680 x 4320, và bước ghép áp dụng scale=iw/2:ih/2:flags=lanczos để xuất MP4 3840 x 2160 với CRF 16. Theo các ước tính đã công bố, Real-ESRGAN mất khoảng 4 phút (0,8 giây x 300) và BasicVSR++ khoảng 5 phút (1,0 giây x 300), nên tác vụ hoàn tất còn xa mới chạm thời gian chờ tối đa 75 phút cho mỗi mô hình, và tệp lưu trữ chứa hai MP4 4K, clip gốc, manifest.json và README.txt.',
+          body: 'Đầu vào: một MP4 1920 x 1080 30 fps dung lượng 90 MB, độ phân giải nguồn lớn nhất mà công cụ chấp nhận. Thiết lập: đoạn trích 10 giây, Real-ESRGAN và BasicVSR++, không kèm khung hình, hệ số tự động. Bước tách cho ra 300 khung hình, nằm trong mức trần khung hình (một nguồn 60 fps sẽ chỉ được một nửa số giây). Trên 540p, chế độ tự động chọn 2x, nên mỗi mô hình vẫn chạy mạng 4x gốc của nó, tạo ra khung hình 7680 x 4320, và bước ghép áp dụng scale=iw/2:ih/2:flags=lanczos để xuất MP4 3840 x 2160 với CRF 16. Theo các ước tính đã công bố, Real-ESRGAN mất khoảng 4 phút (0,8 giây x 300) và BasicVSR++ khoảng 5 phút (1,0 giây x 300), nên tác vụ hoàn tất còn xa mới chạm thời gian chờ tối đa 75 phút cho mỗi mô hình, và tệp lưu trữ chứa hai MP4 4K, clip gốc, manifest.json và README.txt.',
         },
       ],
-      whenNotToUse: 'Đừng dùng trang này để phục hồi cả một bộ phim; đây là công cụ so sánh có giới hạn 15 giây và 450 khung hình, và ngay cả với chừng đó, tệp lưu trữ cũng có thể lên tới nhiều gigabyte. Đừng mong nó tạo ra những gì chưa từng được ghi lại: nhòe chuyển động nặng, vỡ khối do nén quá mức và cảnh quay rất tối sẽ được cải thiện nhưng không trở nên hoàn hảo. Nguồn lớn hơn 1920 x 1080 bị từ chối, vì việc phục hồi nhắm đến tư liệu độ phân giải thấp và 2x của 1080p đã là 4K. Nếu clip của bạn chỉ cần dung lượng nhỏ hơn, đổi định dạng hoặc cắt bớt, các công cụ nén, chuyển đổi và cắt video làm việc đó trong vài giây mà không cần GPU.',
+      whenNotToUse: 'Đừng dùng trang này để phục hồi cả một bộ phim; so sánh là các clip ngắn, chế độ Video dài chỉ bao quát vài phút chứ không phải hàng giờ, và ngay cả một tệp lưu trữ ngắn cũng có thể lên tới nhiều gigabyte. Đừng mong nó tạo ra những gì chưa từng được ghi lại: nhòe chuyển động nặng, vỡ khối do nén quá mức và cảnh quay rất tối sẽ được cải thiện nhưng không trở nên hoàn hảo. Nguồn lớn hơn 1920 x 1080 bị từ chối, vì việc phục hồi nhắm đến tư liệu độ phân giải thấp và 2x của 1080p đã là 4K. Nếu clip của bạn chỉ cần dung lượng nhỏ hơn, đổi định dạng hoặc cắt bớt, các công cụ nén, chuyển đổi và cắt video làm việc đó trong vài giây mà không cần GPU.',
       whyMediaManipulator: [
         'Sáu mô hình đạt chuẩn nghiên cứu sau một lần tải lên, với bộ trọng số, kích thước ô và lệnh ghép được nêu rõ trên trang này thay vì giấu sau một tên thương hiệu.',
         'Mọi thứ chạy trên GPU của chính chúng tôi; cảnh quay của bạn không bao giờ được gửi đến nhà cung cấp AI bên thứ ba và không có gì được dùng để huấn luyện.',
-        'Một lần phục hồi tiêu tốn một tác vụ AI trong hạn mức tác vụ AI mỗi ngày của bạn, mặc định là 3 mỗi ngày khi không có tài khoản và 10 với tài khoản miễn phí, đồng thời giới hạn 2 lần bắt đầu mỗi giờ cho mỗi phiên; tác vụ thất bại được hoàn lại. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
+        'Một lần phục hồi tiêu tốn tác vụ AI trong hạn mức AI mỗi ngày của bạn theo độ dài: một tác vụ cho mỗi đoạn đã bắt đầu của clip (độ dài mỗi đoạn hiển thị ở dòng giới hạn và chi phí được hiển thị trước khi bắt đầu). Giới hạn 2 lần bắt đầu mỗi giờ cho mỗi phiên, và tác vụ thất bại hoàn lại toàn bộ tác vụ AI đã dùng. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.',
       ],
       privacyNote: 'Tệp bạn tải lên đi từ trình duyệt đến bucket lưu trữ của chúng tôi rồi được tải xuống máy chủ GPU của chính chúng tôi, nơi FFmpeg cắt đoạn trích và sáu mô hình chạy dưới dạng tiến trình cục bộ; không có nhà cung cấp AI bên ngoài nào tham gia và không có gì được dùng để huấn luyện. Chỉ đoạn trích được chọn mới được giải mã thành khung hình; phần còn lại của nguồn không bao giờ được xử lý. Đối tượng nguồn, các khung hình trung gian, các MP4 theo từng mô hình được giữ cho trình xem so sánh và tệp lưu trữ kết quả đều được ghi vào sổ thời hạn lưu trữ và bị xóa khi hết thời hạn, còn liên kết đến tệp lưu trữ hết hạn sau 6 giờ. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm. Tác vụ phục hồi không chạy bước phân tích nội dung tự động mà các lần chuyển đổi thông thường phải qua.',
       faq: [
@@ -6782,8 +6784,8 @@ const viToolPages = {
           answer: 'Điều đó tùy vào cảnh quay, và đó chính là lý do công cụ này tồn tại. Các công cụ nâng độ phân giải dạng GAN như Real-ESRGAN và HAT tạo ra khung hình sắc nét nhưng có thể nhấp nháy khi chuyển động; các mô hình chuỗi hình như BasicVSR++, RVRT và VRT dùng các khung hình lân cận để giữ ổn định và có thể trông mềm hơn. Hãy cho đoạn trích của chính bạn chạy qua chúng và đánh giá khi video đang phát.',
         },
         {
-          question: 'Vì sao clip bị giới hạn ở 15 giây và 450 khung hình?',
-          answer: 'Phục hồi tốn kém trên từng khung hình: chỉ riêng VRT, ước tính đã công bố là 7 giây mỗi khung hình ở 4x. Mức trần khung hình được kiểm tra theo tốc độ khung hình thực của bạn, nên nguồn 60 fps bị giới hạn ở 7,5 giây. Một đoạn trích ngắn là đủ để đánh giá chất lượng trước khi phục hồi dài hơn ở nơi khác.',
+          question: 'Vì sao clip so sánh lại ngắn, và tôi có thể phục hồi cả video không?',
+          answer: 'Phục hồi tốn kém trên từng khung hình: chỉ riêng VRT, ước tính đã công bố là 7 giây mỗi khung hình ở 4x, và một lần so sánh chạy tối đa sáu mô hình lần lượt. Mức trần khung hình được kiểm tra theo tốc độ khung hình thực của bạn, nên nguồn 60 fps chỉ được một nửa số giây so với nguồn 30 fps. Để phục hồi nhiều phút của một video, hãy dùng chế độ Video dài trong gói trả phí: một mô hình, Real-ESRGAN hoặc BasicVSR++, trên toàn bộ đoạn. Trang giá liệt kê độ dài của từng gói.',
         },
         {
           question: 'Lựa chọn 2x hay 4x hoạt động thế nào?',
@@ -6806,14 +6808,14 @@ const viToolPages = {
           answer: 'Số khung hình nhân với ước tính của từng mô hình, cộng lại trên các mô hình bạn chọn, vì chúng chạy lần lượt: 0,8; 1,0; 3,0; 3,5; 5,0 và 7,0 giây mỗi khung hình cho Real-ESRGAN, BasicVSR++, RVRT, SwinIR, HAT và VRT. Một clip 300 khung hình qua cả sáu mô hình mất khoảng 100 phút; chỉ qua Real-ESRGAN thì khoảng 4 phút.',
         },
         {
-          question: 'Tôi có thể chạy bao nhiêu lần phục hồi, và việc này có tính là một tác vụ AI không?',
-          answer: 'Mỗi lần bắt đầu phục hồi tiêu tốn một tác vụ AI: mặc định 3 mỗi ngày khi không có tài khoản, 10 với tài khoản miễn phí, 100 với Premium và 200 với Pro, cộng thêm giới hạn 2 lần bắt đầu mỗi giờ cho mỗi phiên. Tác vụ thất bại hoàn toàn được hoàn lại. Xem trang giá để biết các con số hiện hành.',
+          question: 'Một lần phục hồi tốn bao nhiêu tác vụ AI?',
+          answer: 'Một tác vụ AI cho mỗi đoạn đã bắt đầu của clip, bất kể số mô hình; độ dài mỗi đoạn hiển thị ở dòng giới hạn và chi phí chính xác hiện bên dưới nút bắt đầu trước khi chạy. Lần chạy cần nhiều tác vụ AI hơn số bạn còn trong ngày sẽ không bắt đầu và không bị tính gì. Tác vụ thất bại hoàn toàn hoàn lại toàn bộ tác vụ AI đã dùng. Ngoài ra còn giới hạn 2 lần bắt đầu mỗi giờ cho mỗi phiên. Trang giá liệt kê số tác vụ AI mỗi ngày của từng gói.',
         },
       ],
       supportedFormats: {
         maxFileNotes: [
-          'Đoạn trích bị giới hạn ở 15 giây hoặc 450 khung hình (tùy giá trị nào nhỏ hơn theo tốc độ khung hình của video); khuyên dùng 10 giây trở xuống.',
-          'Độ phân giải nguồn tối đa là 1920×1080: việc phục hồi nhắm đến cảnh quay độ phân giải thấp, và đầu ra 4x của 1080p đã là 4K trở lên.',
+          'Đoạn trích bị giới hạn theo độ dài của gói bạn dùng và mức trần khung hình tương ứng theo tốc độ khung hình thực của video; dòng giới hạn phía trên trang cho biết giới hạn của bạn.',
+          'Độ phân giải nguồn tối đa là 1920×1080 khi so sánh và 1280×720 với Video dài: việc phục hồi nhắm đến cảnh quay độ phân giải thấp, và đầu ra 4x của 1080p đã là 4K trở lên.',
         ],
         processingNotes: [
           'Các mô hình chạy từ nhanh nhất đến chậm nhất (Real-ESRGAN đầu tiên, VRT sau cùng) để sớm có kết quả từng phần.',
