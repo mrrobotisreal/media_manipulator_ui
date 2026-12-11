@@ -282,6 +282,12 @@ export type EmbeddedVideoFormat =
   | 'dnxhd'
   | 'gif';
 
+const VIDEO_OUTPUT_FORMATS: readonly string[] = ['mp4', 'webm', 'avi', 'mov', 'mkv', 'flv', 'wmv', 'prores', 'dnxhd', 'gif'] satisfies readonly EmbeddedVideoFormat[];
+
+/** Whether a page's output format is one the video forms can select and submit. */
+export const isVideoOutputFormat = (v: string | undefined): v is EmbeddedVideoFormat =>
+  v !== undefined && VIDEO_OUTPUT_FORMATS.includes(v);
+
 /** Audio formats the specialized extract-audio flow can produce. */
 export type EmbeddedExtractAudioFormat = 'mp3' | 'wav' | 'm4a' | 'aac' | 'flac' | 'ogg';
 
@@ -459,7 +465,11 @@ interface EmbeddedToolPanelProps {
   acceptOverride?: string;
   /** Restrict the visible input formats (informational hint only). */
   allowedInputFormats?: string[];
-  /** Recommended output format. For image tasks this preselects the format. */
+  /**
+   * Recommended output format (the "Recommended output" chip). It preselects the format in
+   * the image, audio and transcription forms, and in the video forms when it is a video
+   * format and the page sets no `defaultVideoOutputFormat` (MM231).
+   */
   defaultOutputFormat?: string;
   /** Locked input format (informational hint). */
   lockedInputFormat?: string;
@@ -923,11 +933,20 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     options: deepLink,
   };
 
+  // MM231: the video forms start on the format the "Recommended output" chip names
+  // (describePanelChrome reads `defaultOutputFormat` and `defaultVideoOutputFormat`), so the
+  // two cannot disagree. Before, the forms read only `defaultVideoOutputFormat`: the GIF page
+  // sets `defaultOutputFormat: 'gif'`, showed a GIF chip and submitted MP4. A chip that is not
+  // a video format (a transcript's SRT, an extracted MP3) leaves the video default alone.
+  const videoDefaultFormat: EmbeddedVideoFormat | undefined = isVideoOutputFormat(recommendedFormat)
+    ? recommendedFormat
+    : defaultVideoOutputFormat;
+
   // Concrete preset/lock config for the video converter. Ignored for non-video
   // media kinds. lockedOutputFormat makes MOV->MP4 style pages submit MP4 even
   // though the select is disabled.
   const videoPresets: VideoFormPresets = {
-    defaultOutputFormat: defaultVideoOutputFormat,
+    defaultOutputFormat: videoDefaultFormat,
     lockedOutputFormat: lockedVideoOutputFormat,
     defaultQuality: defaultVideoQuality,
     defaultWidth: defaultVideoWidth,
@@ -980,7 +999,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
 
   // Preset/lock config for the focused video utility panels (batch 2).
   const videoCompressorPresets: VideoCompressorPresets = {
-    defaultOutputFormat: defaultVideoOutputFormat,
+    defaultOutputFormat: videoDefaultFormat,
     lockedOutputFormat: lockedVideoOutputFormat,
     defaultPreset: defaultVideoCompressionPreset,
     defaultCodec: defaultVideoCodec,
@@ -988,7 +1007,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     options: deepLink,
   };
   const videoTrimmerPresets: VideoTrimmerPresets = {
-    defaultOutputFormat: defaultVideoOutputFormat,
+    defaultOutputFormat: videoDefaultFormat,
     lockedOutputFormat: lockedVideoOutputFormat,
     intent:
       defaultTask === 'video_cutter' || defaultTask === 'cut_video_online' ? 'cut' : 'trim',
@@ -1004,7 +1023,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
         : 'resize';
   const videoTransformPresets: VideoTransformPresets = {
     emphasis: transformEmphasis,
-    defaultOutputFormat: defaultVideoOutputFormat,
+    defaultOutputFormat: videoDefaultFormat,
     lockedOutputFormat: lockedVideoOutputFormat,
     defaultWidth: defaultVideoWidth,
     defaultHeight: defaultVideoHeight,

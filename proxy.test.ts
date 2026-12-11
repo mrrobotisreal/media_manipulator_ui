@@ -3,10 +3,21 @@
  * hyphenated ones (`zh-cn`, `pt-br`), with no per-locale code.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { NextRequest } from 'next/server';
 
 import { LEGACY_PATH_REDIRECTS, config, proxy } from './proxy';
 import { publicLocalePrefixes, translatorLocales } from './i18n/locales';
+import { getToolBySlug } from './content/toolPages';
+import { isToolAliasSlug } from './content/toolAliases';
+import { REVIEW_INDEXED_TOOL_SLUGS } from './content/reviewAllowlist';
+import { isLocaleIndexHeld } from './content/localeIndexHold';
+
+/** Tool slugs served by a route of their own (`app/(localized)/[lang]/tools/<slug>/`). */
+const STATIC_TOOL_ROUTES = readdirSync(join(__dirname, 'app/(localized)/[lang]/tools'), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && !d.name.startsWith('['))
+  .map((d) => d.name);
 
 const ORIGIN = 'https://www.media-manipulator.com';
 const run = (path: string) => proxy(new NextRequest(new URL(path, ORIGIN)));
@@ -283,6 +294,14 @@ describe('MM176: legacy path redirects', () => {
       '/faq': '/pricing#faq',
       '/docs': '/tutorials',
       '/privacy': '/privacy-policy',
+      '/tools/extract-audio': '/tools/extract-audio-from-video',
+      '/tools/video-to-audio': '/tools/extract-audio-from-video',
+      '/tools/remove-background': '/tools/remove-background-from-image',
+      '/tools/background-remover': '/tools/remove-background-from-image',
+      '/tools/trim-video': '/tools/video-trimmer',
+      '/tools/resize-image': '/tools/image-resizer',
+      '/tools/image-compressor': '/tools/compress-image',
+      '/tools/remove-exif': '/tools/remove-exif-metadata',
     });
   });
 
@@ -339,6 +358,60 @@ describe('MM176: legacy path redirects', () => {
     expect(rewriteTarget(run('/pricing'))).toBe('/en/pricing');
     expect(rewriteTarget(run('/tutorials'))).toBe('/en/tutorials');
     expect(rewriteTarget(run('/privacy-policy'))).toBe('/en/privacy-policy');
+  });
+
+  // MM231: the short tool addresses. Each one is not a page of its own, and each target is an
+  // indexed primary tool page (never an alias, a noindex or a held page).
+  describe('MM231: short tool addresses', () => {
+    const TOOL_ROWS = ROWS.filter(([from]) => from.startsWith('/tools/'));
+
+    it('reads the dedicated tool routes', () => {
+      expect(STATIC_TOOL_ROUTES).toEqual(expect.arrayContaining(['content-studio', 'motion', 'aperture', 'recorder']));
+    });
+
+    it('covers /tools/extract-audio and stays small', () => {
+      expect(LEGACY_PATH_REDIRECTS['/tools/extract-audio']).toBe('/tools/extract-audio-from-video');
+      expect(TOOL_ROWS.length).toBeLessThanOrEqual(8);
+    });
+
+    it.each(TOOL_ROWS)('%s → %s: the source is no page, the target an indexed primary page', (from, to) => {
+      const source = from.slice('/tools/'.length);
+      const target = to.slice('/tools/'.length);
+      expect(getToolBySlug(source), from).toBeUndefined();
+      expect(STATIC_TOOL_ROUTES, from).not.toContain(source);
+      const page = getToolBySlug(target);
+      expect(page, to).toBeDefined();
+      expect(page!.aliasOf, to).toBeUndefined();
+      expect(isToolAliasSlug(target), to).toBe(false);
+      expect((REVIEW_INDEXED_TOOL_SLUGS as readonly string[]).includes(target), to).toBe(true);
+      expect(isLocaleIndexHeld(target), to).toBe(false);
+    });
+
+    it('one hop under every locale prefix, query and trailing slash kept', () => {
+      for (const [from, to] of TOOL_ROWS) {
+        for (const prefix of ['', '/en', ...publicLocalePrefixes.map((p) => `/${p}`)]) {
+          for (const path of [`${prefix}${from}`, `${prefix}${from}/`]) {
+            const res = run(`${path}?utm_source=grok&o=abc`);
+            expect(res.status, path).toBe(308);
+            const loc = location(res);
+            expect(loc.pathname, path).toBe(prefix === '' || prefix === '/en' ? to : `${prefix}${to}`);
+            expect(loc.searchParams.get('utm_source'), path).toBe('grok');
+            expect(loc.searchParams.get('o'), path).toBe('abc');
+          }
+        }
+      }
+    });
+
+    it('leaves the real pages, the alias pages and ambiguous guesses alone', () => {
+      for (const path of ['/tools/extract-audio-from-video', '/tools/video-to-mp3', '/tools/remove-background-from-image', '/tools/video-trimmer']) {
+        expect(rewriteTarget(run(path)), path).toBe(`/en${path}`);
+      }
+      for (const path of ['/tools/compress', '/tools/gif', '/tools/transcribe', '/tools/gif-maker', '/tools/extract-audio-x', '/tools/extract-audio/x']) {
+        const res = run(path);
+        expect(res.status, path).not.toBe(308);
+        expect(rewriteTarget(res), path).toBe(`/en${path}`);
+      }
+    });
   });
 
   describe('on a translator deployment (MM56)', () => {
