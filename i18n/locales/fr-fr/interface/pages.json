@@ -1448,7 +1448,7 @@
             ],
             "bullets": [
               "les pages consultées et la durée pendant laquelle vous y avez été activement engagé ;",
-              "We also record which parts of a page you look at and where on the page you click, as positions only, never what you type.",
+              "les parties d'une page que vous regardez et l'endroit où vous cliquez, enregistrés uniquement sous forme de positions, jamais ce que vous saisissez ;",
               "l'outil que vous avez utilisé et son issue : fichier sélectionné, envoi lancé ou échoué, tâche lancée, terminée ou échouée, résultat prévisualisé, téléchargement lancé ou terminé ;",
               "l'extension, la taille et le type de média du fichier que vous avez traité ;",
               "les réglages d'outil que vous avez choisis, enregistrés sous forme de valeurs prédéfinies ou de plages plutôt que de texte libre ;",
@@ -2926,7 +2926,7 @@
     },
     "darkroomTip": "Générez une réplique sur ElevenLabs, téléchargez-la et déposez l'audio dans le chutier de Darkroom pour la placer sous votre montage.",
     "sumrak": "Elles narrent aussi les histoires de Сумрак, l'application d'apprentissage du russe que j'ai créée. <linkSumrak>Lisez-en plus sur winapps.io</linkSumrak>.",
-    "sumrakImageAlt": "Сумрак app icon and wordmark with the tagline Learn Russian, one nightmare at a time",
+    "sumrakImageAlt": "Icône et logotype de l'application Сумрак avec le slogan « Learn Russian, one nightmare at a time » (« Apprenez le russe, un cauchemar à la fois »)",
     "home": {
       "eyebrow": "Voix",
       "title": "Écoutez la voix derrière Media Manipulator",

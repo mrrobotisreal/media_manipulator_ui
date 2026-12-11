@@ -75,7 +75,7 @@
         "auto": "Come l'originale (consigliato)",
         "autoWithFormat": "Come l'originale: {{format}} (consigliato)",
         "mp3": "MP3 (320 kbps)",
-        "flac": "FLAC (lossless)",
+        "flac": "FLAC (senza perdita)",
         "wav": "WAV (lossless, il più grande)"
       },
       "withEstimate": "{{label}} · circa {{size}}",
@@ -675,7 +675,7 @@
       "roomSize": "Dimensione della stanza",
       "roomRange": "da 0% a 100%",
       "wetDry": "Mix wet/dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Secco ← → Bagnato"
     },
     "delay": {
       "title": "Delay ed eco",

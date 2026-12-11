@@ -140,7 +140,7 @@
       "wav": "WAV (lossless, grande)",
       "m4a": "M4A (AAC: buona qualità, compatto)",
       "aac": "AAC (grezzo)",
-      "flac": "FLAC (lossless)",
+      "flac": "FLAC (senza perdita)",
       "ogg": "OGG (Vorbis)"
     }
   },
@@ -258,7 +258,7 @@
     "imageFormatLabel": "Formato immagine",
     "formats": {
       "jpg": "JPG",
-      "png": "PNG (lossless)",
+      "png": "PNG (senza perdita)",
       "webp": "WebP"
     },
     "maxFramesLabel": "Fotogrammi massimi",
@@ -597,7 +597,7 @@
     "useFrameRate": "Usa la frequenza fotogrammi",
     "useSamples": "Usa campioni per colonna (n)",
     "fpsOption": "{{fps}} fps",
-    "fpsDefaultOption": "{{fps}} fps (default)",
+    "fpsDefaultOption": "{{fps}} fps (predefinito)",
     "samplesPlaceholder": "es. 64",
     "frameRateNote": "Scegli la frequenza fotogrammi di output <em>oppure</em> il numero di campioni audio disegnati per colonna. Non entrambi.",
     "splitChannels": "Separa i canali stereo (disegna sinistro e destro separatamente)",
@@ -612,7 +612,7 @@
     },
     "draw": "Disegno",
     "drawOptions": {
-      "scale": "scale (default)",
+      "scale": "scale (predefinito)",
       "full": "full"
     },
     "generating": "Generazione della forma d'onda…",
@@ -905,9 +905,9 @@
       "title": "Easing",
       "presets": "Preset di easing",
       "linear": "Lineare",
-      "easeIn": "Ease in",
-      "easeOut": "Ease out",
-      "easeBoth": "Ease in-out",
+      "easeIn": "Rallenta in entrata",
+      "easeOut": "Rallenta in uscita",
+      "easeBoth": "Rallenta in entrata e in uscita",
       "hold": "Mantieni",
       "custom": "Curva",
       "curve": "Curva di easing",

@@ -1151,7 +1151,7 @@
         "timeRemap": "Remapeamento de tempo",
         "threeD": "Camadas 3D e rotação 3D",
         "blendMode": "Modos de mesclagem diferentes de normal",
-        "matte": "Track mattes",
+        "matte": "Máscaras de trilha (track mattes)",
         "maskMode": "Máscaras diferentes de adicionar e subtrair",
         "modifier": "Repetidores, cantos arredondados e outros modificadores de forma",
         "imageExternal": "Imagens não incorporadas no arquivo",
