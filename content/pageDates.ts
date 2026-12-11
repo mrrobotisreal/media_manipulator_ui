@@ -26,10 +26,11 @@ export const PAGE_DATES = {
   '/how-it-works': '2026-11-08',
   // MM-M13 thin-page expansion: data-driven index grouped by goal, newest strip, FAQ.
   '/tutorials': '2026-11-08',
-  // The 2026-12-10 legal wave (MM208 1.16, MM180 1.17, MM221 1.12, MM210 1.13, MM200 section 4).
-  '/privacy-policy': '2026-12-10',
-  // MM208: section 6 (AI apps you connect).
-  '/terms-of-service': '2026-12-10',
+  // MA30: the camera in section 17.2 (Last Updated and the what-changed note, shown on both legal pages);
+  // before it, the 2026-12-10 legal wave (MM208 1.16, MM180 1.17, MM221 1.12, MM210 1.13, MM200 section 4).
+  '/privacy-policy': '2026-12-11',
+  // MA30: the shared Last Updated line and note; MM208 section 6 (AI apps you connect) before it.
+  '/terms-of-service': '2026-12-11',
   // MM84: review mode (copy-bar tools first, the rest collapsed) and aliases.
   '/tools': '2026-10-29',
   // MM69 currency toggle.
