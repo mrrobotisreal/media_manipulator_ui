@@ -87,6 +87,7 @@
         "editCount_other": "편집 {{count}}회",
         "cost": "{{steps}}, 오늘 남은 횟수에서 {{edits}}를 써요(계획 비용은 이미 냈어요).",
         "costUnlimited": "{{steps}}. 편집 횟수가 무제한이에요.",
+        "costFree_other": "만들기는 이 {{count}}단계를 추가 비용 없이 실행해요(계획 비용은 이미 냈어요).",
         "capped_other": "오늘 남은 편집이 {{count}}회라서 {{n}}단계까지만 만들어요.",
         "cappedMax": "한 번에 최대 {{max}}단계까지 만들 수 있어서 이번에는 {{n}}단계까지 만들어요.",
         "noneLeft": "오늘 남은 편집이 없어서 만들기를 시작할 수 없어요. UTC 자정에 다시 채워져요.",
