@@ -288,30 +288,97 @@
       ],
       "outro": "A summary and content-safety review run automatically once the transcript is ready, so you can scan long recordings quickly."
     },
-    "privacy": {
-      "title": "Privacy & Performance",
-      "security": {
-        "title": "Security & Privacy",
-        "items": [
-          "All uploads use HTTPS encryption",
-          "You choose how long files are kept (24 hours for guests)",
-          "The converter's AI tools run on our own servers, so no third-party AI provider sees your files (Medi, the assistant, is the one exception)",
-          "Automatic content-safety scanning for abusive or illegal material"
-        ],
-        "linkPrefix": "See our",
-        "linkText": "Privacy Policy",
-        "linkSuffix": "for full details"
+    "yourFiles": {
+      "title": "What happens to your file",
+      "intro": "Every upload travels to us over an encrypted HTTPS connection, and uploads can be checked by our automatic content-safety scan. What happens next depends on the tool: some editors do most of their work in your browser, and only Medi, the assistant, uses an outside AI service.",
+      "caption": "For each kind of tool: what is uploaded, where the work runs, who else receives anything and when it is deleted.",
+      "columns": {
+        "tool": "Tool",
+        "uploaded": "What is uploaded",
+        "where": "Where the work runs",
+        "others": "Who else receives anything",
+        "deleted": "When it is deleted"
       },
-      "quality": {
-        "title": "Quality & Performance",
-        "items": [
-          "FFmpeg and ImageMagick power the standard pipelines",
-          "Animated GIF export chains FFmpeg with gifsicle for small, palette-optimized files",
-          "AI jobs run on a dedicated NVIDIA GPU",
-          "Real-time progress streamed back to your browser",
-          "Session conversion history so you can revisit recent results"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Converter tools",
+          "examples": "Image, video, audio, PDF and metadata",
+          "uploaded": "The file you choose.",
+          "where": "Our own servers, with tools such as FFmpeg and ImageMagick.",
+          "others": "No AI company. Videos are stored in Amazon S3, run by Amazon Web Services.",
+          "deleted": "Guests: after 24 hours. Signed in: after the time you choose. The metadata viewer deletes its copy as soon as the report is ready."
+        },
+        {
+          "tool": "AI tools",
+          "examples": "Background removal, upscaling, face blur, object removal, vocals, noise and restoration",
+          "uploaded": "The file you choose.",
+          "where": "Our own GPU server, with open models we host, such as Real-ESRGAN, rembg, LaMa and Demucs.",
+          "others": "No AI company. Videos are stored in Amazon S3.",
+          "deleted": "Guests: after 24 hours. Signed in: after the time you choose."
+        },
+        {
+          "tool": "Transcription and summaries",
+          "examples": "Including caption translation",
+          "uploaded": "The video or audio file.",
+          "where": "Our own GPU server. Whisper writes the transcript; the summary, the safety review and caption translation use language models we run with Ollama.",
+          "others": "No AI company receives the file, the transcript or the summary. Videos are stored in Amazon S3.",
+          "deleted": "Transcripts and summaries are results like any other. Guests: after 24 hours. Signed in: after the time you choose."
+        },
+        {
+          "tool": "Voice tools",
+          "examples": "Voice cloning, designer and changer",
+          "uploaded": "Your recording and the text you want spoken.",
+          "where": "Our own GPU server, with Chatterbox and Qwen3-TTS.",
+          "others": "No AI company, and your voice is never used to train a model. Saved voices are stored in Amazon S3.",
+          "deleted": "Recordings and generated speech: like any other file. A saved voice follows the time you choose, and deleting it removes its recording straight away."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Video editor",
+          "uploaded": "The media you add to a project.",
+          "where": "Editing and the preview run in your browser; preview copies, exports and AI steps are made on our servers.",
+          "others": "No AI company, unless you ask Medi (last row). Media and projects are stored in Amazon S3.",
+          "deleted": "Guests: after 24 hours. Signed in: projects and their media follow the time you choose."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Photo editor",
+          "uploaded": "The photo, only when you export, select a subject or heal spots with AI, apply your edits to more photos, or save a project to your account.",
+          "where": "Adjustments and the preview run in your browser; exports run on our servers, subject selection and healing on our own GPU server.",
+          "others": "No other company receives your photos, unless you ask Medi (last row).",
+          "deleted": "Without an account the photo stays in your browser, and the upload for an export or AI step is kept 24 hours. Signed in: exports and saved projects follow the time you choose."
+        },
+        {
+          "tool": "Motion",
+          "examples": "SVG animation editor",
+          "uploaded": "Nothing, unless you save a project to your account.",
+          "where": "In your browser, exports included. Our server only counts each export (its format, output height, frame rate and length) to apply the daily allowance.",
+          "others": "Nobody, unless you ask Medi (last row). A saved project is stored on our servers and in Amazon S3.",
+          "deleted": "Without an account, projects stay in your browser. Saved projects follow the time you choose."
+        },
+        {
+          "tool": "Medi",
+          "examples": "The assistant",
+          "uploaded": "What you type and the page you are on; in an editor, a short summary of your project and, when an edit needs it, a small preview image.",
+          "where": "Anthropic's Claude models, reached through OpenRouter. Only Anthropic, with no fallback to other providers.",
+          "others": "OpenRouter and Anthropic. Medi does not send them your original files.",
+          "deleted": "Signed in: conversations follow the time you choose. Not signed in: not stored. We never store preview images. What Anthropic keeps is described in the Privacy Policy."
+        }
+      ],
+      "providers": "Our hosting and network providers carry every upload on its way to our servers.",
+      "gpu": {
+        "title": "Our own GPU server",
+        "body": "The media tools run on servers we operate ourselves, including a GPU server for the AI work, with open models we host: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS and language models served through Ollama. For the media tools, no third-party AI provider receives your file, and we never use your files to train a model. Medi is the one exception on the site, and its row above says exactly what it sends."
+      },
+      "deletion": {
+        "title": "When files are deleted",
+        "body": "Without an account, files are deleted 24 hours after they were created. Signed in, you choose anything from 24 hours to 2 years, the same on every plan, and you can delete a file, all your files or your account sooner. An automatic cleanup removes expired files a short time after the period ends. We keep no backups of media, so a deleted file cannot be recovered. The only exception is material the law requires us to keep or report, such as suspected illegal content."
+      },
+      "medi": {
+        "title": "What Medi sends",
+        "body": "Medi is the one feature that uses an outside AI service. Your message, the page you are on and, in an editor, a short summary of your project and a small preview image when an edit needs it go through OpenRouter to Anthropic's Claude models. We set every request to go only to Anthropic, with no fallback to other providers and with providers that collect user data excluded. Medi does not send your original files."
+      },
+      "policy": "The <link>Privacy Policy</link> has the full details."
     },
     "next": {
       "title": "Where to next?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "What runs in your browser and what runs on our servers",
-      "intro": "Not everything is a server job. The split matters for privacy and for speed.",
-      "items": [
-        "Converter tools (image, video, audio, PDF, metadata): the file is uploaded and processed on our servers, following the seven steps above.",
-        "Aperture: the live preview and the adjustments run in your browser. A photo is uploaded when you export, select a subject with AI, heal spots or apply your edits to a batch, or when you save a project to your account.",
-        "Motion: projects and exports are made in your browser. The server only counts a counted export before your browser runs it, to enforce the daily allowance, and stores a project only if you save it to your account.",
-        "Darkroom: editing and previewing happen in your browser; exports are counted against your plan's daily export allowance, and projects you save to your account follow your retention period.",
-        "Voice tools: recordings and text are processed on our own GPU server, and saved voices live in your account until you delete them."
-      ]
-    },
     "failures": {
       "title": "When something goes wrong",
       "intro": "Most problems fall into one of four groups, and each has a predictable outcome.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "Where {{brand}} fits in",
-      "body": "{{brand}}, the assistant, is the one feature that uses an outside AI service: your message, the page you are on and, in an editor, a short summary of your project go through OpenRouter to Anthropic's Claude models, and the original media files do not. {{brand}} only prepares things. When it prepares a converter job, the job enters the path above at step 1, as a confirmation card, and nothing starts until you press the button. The Privacy Policy, section 1.13, describes exactly what {{brand}} sends and stores."
+      "body": "{{brand}}, the assistant, is the one feature that uses an outside AI service: your message, the page you are on and, in an editor, a short summary of your project go through OpenRouter to Anthropic's Claude models, and the original media files do not. {{brand}} only prepares things. When it prepares a converter job, the job enters the path above at step 1, as a confirmation card, and nothing starts until you press the button. The Privacy Policy, section 1.13, describes exactly what {{brand}} sends and stores.",
+      "yourFilesLink": "What each tool sends, row by row"
     },
     "faq": {
       "title": "Questions about how it works",
@@ -493,6 +550,10 @@
           "editByText": {
             "title": "Edit by text",
             "body": "Once you have word-timed captions, press Transcript on the timeline toolbar. Your words appear as text, one line per caption, with the spoken word lit as the video plays. Click a word to jump to it, Shift+click another to select everything between, and press Delete or Backspace to cut that stretch from every track; clips, captions and markers after it move up, and one Undo brings it back. Pauses longer than half a second show as chips such as “pause, 1.4 s” that you can cut like words. Remove silences lists every pause over the length you set (0.3 to 3 seconds, 0.8 by default), keeps 0.15 seconds of breath on each side, shows the time you will save, and cuts the ones you leave ticked in one step; check the list first, since music with no speech looks like a pause too. If you move or trim clips another way, the panel says the transcript is out of date and asks you to generate captions again before cutting. Correcting a word’s text still happens on the caption lane."
+          },
+          "aiApp": {
+            "title": "Let an AI app edit (beta)",
+            "body": "Darkroom’s AI app connector lets Claude or ChatGPT make edits in the project you have open. It is in beta and not yet open to every account. When your account can use it, press Connect an AI app on the toolbar, copy the address, add it in the app (in Claude: Customize, Connectors, Add custom connector; in ChatGPT: Plugins, Add custom MCP server), sign in with your Media Manipulator account and choose what the app may do. Then keep the project open and ask the app for an edit, such as “cut the long pause after the intro” or “add a title at the start”. The app may show its plan as numbered steps first. Every edit is one step in Darkroom’s undo history, named after the app, and changed clips flash briefly on the timeline. The strip under the toolbar lists what the app did, has Undo its last change, and Stop, which ends AI app access to the tab at once. Exports, captions and other jobs stay with you: the app tells you which button to press."
           },
           "export": {
             "title": "6. Export",
@@ -752,7 +813,7 @@
             "body": "Inside Aperture, Darkroom or Motion, press Ctrl+J and describe what you want. Each editor has starters to try.",
             "steps": [
               "In Aperture, try fix the lighting, make it moody, keep only the red or vintage film look.",
-              "In Darkroom, try cinematic grade, add a lower-third, tighten the pauses or make the voice clearer.",
+              "In Darkroom, try cinematic grade, add a lower-third, tighten the pauses, make the voice clearer or build a short cut from the files in your media bin.",
               "In Motion, try a lower-third that slides in, reveal my logo or animate this text in.",
               "Read the change list that appears, then keep it, adjust it with a follow-up message or undo it."
             ],
@@ -783,7 +844,7 @@
           },
           "plan": {
             "title": "Plan my edit",
-            "body": "For a larger change, Plan my edit has {{brand}} write the whole edit as steps first. You can do a single step, or all of them. A plan uses several of your daily edits, and the panel tells you how many before you press it."
+            "body": "For a larger change, Plan my edit has {{brand}} write the whole edit as steps first. You can do a single step, or all of them. In Darkroom the plan has a Build it button instead: it runs the steps one after another, re-reading your project between them, and stops at the first step that can't be done. Each step is its own undo step, and Undo the whole build puts the project back as it was before the first. A plan uses several of your daily edits and each step of a build uses more; the panel shows both before you press anything. {{brand}} builds only from the files in your bin, so it never invents footage or music."
           },
           "undo": {
             "title": "Undo",
@@ -2183,6 +2244,7 @@
       "photoPresets": "Saved {{brand}} presets",
       "assistantGuide": "{{medi}} site guide",
       "assistantTurns": "{{medi}} copilot edits per day",
+      "connectorCallsPerDay": "AI app connector calls per day (beta)",
       "studioFormats": "Darkroom export formats",
       "studioAnimatedCaptions": "Darkroom animated captions",
       "studioCaptionWordEdit": "Per-word caption timing",
@@ -2303,6 +2365,7 @@
         "ai_voice_cleanup": "Voice cleanup",
         "ai_isolate_vocals": "Vocal isolation",
         "ai_remove_vocals": "Vocal removal",
+        "ai_split_stems": "Stem split",
         "video_summary": "Video summary"
       },
       "deletesOn": "Deletes on {{date}}",
@@ -2780,7 +2843,9 @@
     "aliasHeading": "Full guide, examples and FAQ",
     "aliasLink": "Read the full guide for {{name}}",
     "workedExamplesHeading": "Worked examples",
-    "whenNotToUseHeading": "When not to use this"
+    "whenNotToUseHeading": "When not to use this",
+    "sizePresetsHeading": "Compress to a size",
+    "sizePresetUse": "Use this size"
   },
   "contentStudioGuide": {
     "summaryTitle": "How Darkroom works — quick guide",
@@ -2800,6 +2865,8 @@
     "timelineBody": "The timeline is frame-accurate — the playhead and clip edges snap to the project frame rate. Tracks composite in stacking order, so a clip on a higher track renders over the ones below it. That’s how titles, logos, and picture-in-picture overlays sit on top of your base video.",
     "editByTextTitle": "Edit by text",
     "editByTextBody": "Open Transcript on the timeline toolbar to see your captions as text. Click a word to jump there, Shift+click to select a stretch, and press Delete: the words are cut from every track at once and the rest closes up, with captions and markers moving along. Pauses show as chips you can cut the same way, and Remove silences lists every pause over a length you choose (0.8 s to start), keeps a short breath on each side, and cuts the ones you leave ticked in one step. It works from captions with word timings; if you move or trim clips elsewhere, the panel asks you to generate captions again before it cuts.",
+    "aiAppTitle": "AI apps (beta)",
+    "aiAppBody": "Darkroom has a connector that lets an AI app such as Claude or ChatGPT work on the project you have open. It is in beta and not yet open to every account; when yours can use it, the toolbar shows Connect an AI app with the address to paste into the app. The app can read the project and its captions, and cut, trim, grade, add titles, style captions, change speed, set the sound, add markers and put media from your bin on the timeline. Each edit is one step you can undo. While it works, a strip under the toolbar names the app, lists what it did, and has Undo its last change and Stop, which ends its access to the tab at once. It cannot delete a project, start an export or any other job, or change your account or billing, and your original files are not sent.",
     "exportTitle": "Export",
     "exportBody": "Exporting renders the whole sequence — every track, trim, and overlay — on the server. Everyone can export MP4 with H.264 video and AAC audio, or audio-only MP3 and WAV. A free account adds H.265 (HEVC) MP4, about half the file size at the same quality. Premium and Pro add MOV (for Final Cut and iMovie), WebM with VP9 and Opus (made for websites), MKV, Opus audio and .opus files, embedded caption tracks viewers can turn on and off (plain text; styling and animation only survive burn-in), plus Advanced settings: your own container and codec combination, audio bitrate, and mono. WebM exports may wait briefly in a queue for an encoder. Pro adds AV1 (the smallest high-quality files; older devices may not play it), ProRes 422 MOV for handing off to Final Cut, Premiere or Resolve (made from an 8-bit timeline; very large files, so the dialog shows the estimated size), and lossless FLAC and 24-bit WAV for music masters.",
     "limitationsTitle": "Limitations",
@@ -3056,7 +3123,7 @@
     "metaTitle": "Open-source licences | Media Manipulator",
     "metaDesc": "The open-source code Media Manipulator runs in your browser or writes into your exports, with each licence and where to find its source.",
     "title": "Open-source licences",
-    "intro": "Media Manipulator uses these open-source libraries in your browser. Some of their code is also written into files you export. Each is used under its own licence, shown below with its copyright notice and a link to its source.",
+    "intro": "Media Manipulator uses these open-source libraries in your browser and, where an entry says so, an openly licensed AI model on its own server. Some of the libraries' code is also written into files you export. Each is used under its own licence, shown below with its copyright notice and a link to its source.",
     "note": "Library descriptions are written in English.",
     "version": "Version",
     "license": "Licence",
@@ -3065,7 +3132,8 @@
     "licenseText": "Licence text",
     "usedFor": "Used for",
     "embedded": "Its licence notice is written into the exported file.",
-    "unmodified": "Used unmodified. Its source code is available at the link above."
+    "unmodified": "Used unmodified. Its source code is available at the link above.",
+    "serverSide": "This model runs on our own server, never in your browser, and is used unmodified."
   },
   "motionPage": {
     "beta": "Beta",

@@ -81,6 +81,29 @@
       "doAll": "すべてのステップを実行",
       "doStepMessage": "ステップ{{n}}を実行してください：{{step}}",
       "doAllMessage": "プランのステップをすべて実行してください。",
+      "build": {
+        "button": "組み立てる",
+        "stepCount_other": "{{count}}ステップ",
+        "editCount_other": "{{count}}回分",
+        "cost": "{{steps}}、本日の編集回数から{{edits}}を使います（プランの分は支払い済みです）。",
+        "costUnlimited": "{{steps}}。編集回数は無制限です。",
+        "capped_other": "本日の残り編集回数は{{count}}回なので、組み立てはステップ{{n}}まで進みます。",
+        "cappedMax": "一度の組み立ては最大{{max}}ステップなので、今回はステップ{{n}}まで進みます。",
+        "noneLeft": "本日の編集回数が残っていないため、組み立てを始められません。UTCの午前0時に回復します。",
+        "running": "組み立て中：ステップ{{n}}／{{total}}…",
+        "waiting": "ステップ{{n}}／{{total}}は「適用」を押すのを待っています。",
+        "completed": "組み立てが完了しました。ステップごとに元に戻すことも、組み立て全体を一度に元に戻すこともできます。",
+        "cappedDone": "プランの残りは上に表示されています。編集回数が回復したら、各ステップの「このステップを実行」を押してください。",
+        "failed": "ステップ{{n}}／{{total}}を実行できなかったため、組み立てはそこで止まりました。",
+        "stopped": "組み立てはステップ{{n}}／{{total}}で止まりました。",
+        "discarded": "ステップ{{n}}／{{total}}を破棄したため、組み立てはそこで止まりました。",
+        "limit": "ステップ{{n}}／{{total}}で本日の編集回数がなくなったため、組み立ては止まりました。",
+        "error": "ステップ{{n}}／{{total}}で問題が起きたため、組み立ては止まりました。",
+        "kept": "それより前のステップは残っています。一つずつ、またはまとめて元に戻せます。",
+        "undoAll": "組み立て全体を元に戻す",
+        "undoneAll": "組み立て全体を元に戻しました。プロジェクトはステップ1の前の状態に戻っています。",
+        "nextExport": "次へ：書き出し"
+      },
       "applied": "{{brand}}：{{summary}}",
       "undo": "元に戻す",
       "undone": "元に戻しました。",
@@ -113,7 +136,8 @@
           "cinematic": "シネマティックな色調にして",
           "lowerThird": "ローワーサードを追加して",
           "pauses": "間を詰めて",
-          "voice": "声を聞き取りやすくして"
+          "voice": "声を聞き取りやすくして",
+          "buildCut": "短いカットを組み立てて"
         },
         "vector": {
           "lowerThird": "スライドインするテロップ",
@@ -141,7 +165,9 @@
         "flip": "写真を反転しました",
         "crop": "写真を切り抜きました",
         "cropAspect": "{{aspect}}に切り抜きました",
-        "cropReset": "切り抜きを解除しました"
+        "cropReset": "切り抜きを解除しました",
+        "addText": "テキストレイヤーを追加しました",
+        "updateText": "{{layer}}を変更しました"
       },
       "colors": {
         "red": "赤",
@@ -184,7 +210,9 @@
           "captionStyle": "字幕のスタイルを変更しました",
           "captionWords_other": "字幕の{{count}}語を強調しました",
           "canvas": "画面比率を{{aspect}}に変更しました",
-          "rippleRange": "{{from}}秒から{{to}}秒までの{{seconds}}秒をカットし、すき間を詰めました"
+          "rippleRange": "{{from}}秒から{{to}}秒までの{{seconds}}秒をカットし、すき間を詰めました",
+          "addClip": "{{name}}を{{track}}の{{at}}秒に追加しました",
+          "addClipEnd": "{{name}}を{{track}}の末尾に追加しました"
         },
         "field": {
           "opacity": "不透明度",
@@ -273,7 +301,9 @@
         "px": "px",
         "s": "秒",
         "semitones": "半音",
-        "x": "倍"
+        "x": "倍",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "文字起こしの形式",
@@ -318,6 +348,8 @@
         "trimStart": "トリミング開始位置",
         "trimEnd": "トリミング終了位置",
         "stemFormat": "出力形式",
+        "vocalMode": "モード",
+        "stems": "ステム",
         "upscaleScale": "拡大倍率",
         "faceMode": "顔のエフェクト",
         "backgroundFill": "JPGの背景",
@@ -354,7 +386,13 @@
         "textSize": "文字サイズ",
         "textColor": "文字色",
         "textGravity": "テキストの位置",
-        "depth": "深度"
+        "depth": "深度",
+        "speakers": "話者ラベルを付ける",
+        "speakerCount": "話者の数",
+        "wordTimings": "単語のタイミング（JSON）",
+        "targetMB": "目標サイズ",
+        "targetKB": "目標サイズ",
+        "preset": "サイズのプリセット"
       },
       "values": {
         "Center": "中央",
@@ -427,7 +465,13 @@
         "vintage": "ヴィンテージ",
         "vocal": "ボーカル",
         "white": "白",
-        "black": "黒"
+        "black": "黒",
+        "remove": "ボーカルを除去",
+        "isolate": "ボーカルを分離",
+        "split": "ステムに分割",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "メール"
       }
     }
   }

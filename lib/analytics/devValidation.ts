@@ -171,7 +171,7 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
       size_bytes: z.number(),
       file_size_mb: z.number().optional(),
       media_kind: mediaKind.optional(),
-      source: z.enum(['picker', 'drop', 'paste']).optional(),
+      source: z.enum(['picker', 'drop', 'paste', 'recorder']).optional(),
     })
     .strict(),
   file_rejected: z
@@ -204,26 +204,41 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   job_started: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       options_hash: z.string().optional(),
       target_format: z.string().optional(),
       source_format: z.string().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
+      stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
   job_completed: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       duration_ms: z.number().optional(),
       output_bytes: z.number().optional(),
       output_format: z.string().optional(),
       queue_wait_ms: z.number().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
+      stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
   job_failed: z
     .object({
       job_id: z.string(),
+      speakers: z.enum(['on', 'off']).optional(),
       duration_ms: z.number().optional(),
       reason: z.string().optional(),
       stage: z.string().optional(),
+      compress_mode: z.enum(['quality', 'target_size']).optional(),
+      target_size_bytes: z.number().optional(),
+      target_preset: z.string().optional(),
+      stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
     })
     .strict(),
   result_previewed: z
@@ -675,8 +690,21 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     .object({ format: photoFormat, megapixels_bucket: z.string(), layers: z.string(), masks: z.string(), batch_size: z.string() })
     .strict(),
   photo_export_completed: z
-    .object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), bytes_bucket: z.string().optional() })
+    .object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), bytes_bucket: z.string().optional(), content_layers: z.string().optional() })
     .strict(),
+  photo_mode_changed: z.object({ mode: z.enum(['develop', 'compose']) }).strict(),
+  photo_content_layer_added: z.object({ kind: z.literal('text') }).strict(),
+  photo_text_edited: z
+    .object({
+      family: z.string().max(80),
+      scripts: z.string().regex(/^(latin|cyrillic|greek|hebrew|arabic|devanagari|cjk|hangul|other)(,(latin|cyrillic|greek|hebrew|arabic|devanagari|cjk|hangul|other))*$/),
+      lines: z.enum(['1', '2-3', '4-10', '11+']),
+      has_outline: z.boolean(),
+      has_shadow: z.boolean(),
+      has_background: z.boolean(),
+    })
+    .strict(),
+  photo_content_gated: z.object({ kind: z.literal('text'), limit: z.number().int(), tier }).strict(),
   photo_export_failed: z.object({ format: photoFormat, megapixels_bucket: z.string(), ms: z.string(), reason: photoFailReason }).strict(),
   photo_export_gated: z
     .object({ reason: z.enum(['megapixels', 'batch', 'projects']), tier, upgrade_path: z.enum(['signup', 'premium', 'pro', 'none']) })
@@ -772,6 +800,17 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
   assistant_job_confirmed: z
     .object({ surface: assistantSurface, tool: z.string().regex(/^[a-z0-9-]{1,120}$/), mode: z.enum(['run', 'open']), quota_metric: z.enum(['ops', 'ai_ops']) })
     .strict(),
+  assistant_build_started: z
+    .object({ surface: assistantSurface, steps_bucket: z.enum(['1', '2-3', '4-6', '7-10', '11+']), capped: z.boolean(), auto_apply: z.boolean() })
+    .strict(),
+  assistant_build_completed: z
+    .object({
+      surface: assistantSurface,
+      steps_bucket: z.enum(['1', '2-3', '4-6', '7-10', '11+']),
+      done_bucket: z.enum(['0', '1', '2-3', '4-6', '7-10', '11+']),
+      outcome: z.enum(['completed', 'step_failed', 'stopped', 'discarded', 'limit', 'error']),
+    })
+    .strict(),
   assistant_limit_hit: z
     .object({ surface: assistantSurface, tier: z.enum(['anonymous', 'free', 'premium', 'pro', 'operator']) })
     .strict(),
@@ -866,11 +905,35 @@ const eventSchemas: { [E in keyof EventPropsMap]: z.ZodType<EventPropsMap[E]> } 
     .object({ entry: feedbackEntry, general_kind: z.enum(['idea', 'problem', 'other']), chars_bucket: feedbackChars })
     .strict(),
 
+  recorder_started: z
+    .object({
+      mode: z.enum(['screen', 'camera', 'audio']),
+      surface: z.enum(['tool_page', 'darkroom']),
+      audio: z.enum(['none', 'mic', 'system', 'mic_system']),
+    })
+    .strict(),
+  recorder_completed: z
+    .object({
+      mode: z.enum(['screen', 'camera', 'audio']),
+      surface: z.enum(['tool_page', 'darkroom']),
+      length_bucket: z.enum(['0-10', '10-30', '30-60', '60-300', '300-1800', '1800+']),
+      size_bucket: z.enum(['<10mb', '10-100mb', '100mb-1gb', '1gb+']),
+      container: z.enum(['webm', 'mp4']),
+      stopped_by: z.enum(['user', 'limit', 'source_ended', 'error', 'recovered']),
+      finalize: z.enum(['remuxed', 'native', 'failed']),
+    })
+    .strict(),
+
   connector_connected: z.object({ app: connectorApp, permissions_count: z.number().int().min(1).max(3) }).strict(),
   connector_revoked: z.object({ app: connectorApp, entry: z.literal('account') }).strict(),
   connector_call: z
-    .object({ tool: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/), outcome: z.enum(['ok', 'refused', 'error']) })
+    .object({
+      tool: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/),
+      group: z.enum(['read', 'cut', 'look', 'frame', 'text', 'time', 'sound', 'marker', 'plan', 'build']),
+      outcome: z.enum(['ok', 'refused', 'error']),
+    })
     .strict(),
+  connector_stopped: z.object({ app: connectorApp, calls_bucket: z.enum(['0', '1', '2-5', '6-20', '21+']) }).strict(),
 
   client_error: z
     .object({
@@ -919,6 +982,8 @@ const TOOL_FUNNEL_EVENTS: ReadonlySet<string> = new Set<string>([
   EVENTS.DOWNLOAD_FAILED,
   EVENTS.TOOL_RESET,
   EVENTS.OPTIONS_CHANGED,
+  EVENTS.RECORDER_STARTED,
+  EVENTS.RECORDER_COMPLETED,
 ]);
 
 /**

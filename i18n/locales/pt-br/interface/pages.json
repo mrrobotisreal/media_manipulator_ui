@@ -288,30 +288,97 @@
       ],
       "outro": "Um resumo e uma revisão de segurança de conteúdo rodam automaticamente assim que a transcrição fica pronta, para você passar os olhos em gravações longas rapidamente."
     },
-    "privacy": {
-      "title": "Privacidade e desempenho",
-      "security": {
-        "title": "Segurança e privacidade",
-        "items": [
-          "Todos os envios usam criptografia HTTPS",
-          "Você escolhe por quanto tempo os arquivos ficam guardados (24 horas para visitantes)",
-          "As ferramentas de IA do conversor rodam nos nossos próprios servidores, então nenhum provedor de IA terceirizado vê os seus arquivos (o Medi, o assistente, é a única exceção)",
-          "Verificação automática de segurança de conteúdo contra material abusivo ou ilegal"
-        ],
-        "linkPrefix": "Veja nossa",
-        "linkText": "Política de Privacidade",
-        "linkSuffix": "para todos os detalhes"
+    "yourFiles": {
+      "title": "O que acontece com o seu arquivo",
+      "intro": "Todo envio chega até nós por uma conexão HTTPS criptografada, e os envios podem ser verificados pela nossa análise automática de segurança de conteúdo. O que acontece depois depende da ferramenta: alguns editores fazem quase todo o trabalho no seu navegador, e só o Medi, o assistente, usa um serviço de IA externo.",
+      "caption": "Para cada tipo de ferramenta: o que é enviado, onde o trabalho é feito, quem mais recebe algo e quando é excluído.",
+      "columns": {
+        "tool": "Ferramenta",
+        "uploaded": "O que é enviado",
+        "where": "Onde o trabalho é feito",
+        "others": "Quem mais recebe algo",
+        "deleted": "Quando é excluído"
       },
-      "quality": {
-        "title": "Qualidade e desempenho",
-        "items": [
-          "FFmpeg e ImageMagick movem os pipelines padrão",
-          "A exportação de GIF animado encadeia FFmpeg e gifsicle para arquivos pequenos com paleta otimizada",
-          "Os trabalhos de IA rodam em uma GPU NVIDIA dedicada",
-          "Progresso em tempo real transmitido ao seu navegador",
-          "Histórico de conversões da sessão para você rever os resultados recentes"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Ferramentas de conversão",
+          "examples": "Imagem, vídeo, áudio, PDF e metadados",
+          "uploaded": "O arquivo que você escolhe.",
+          "where": "Nossos próprios servidores, com ferramentas como FFmpeg e ImageMagick.",
+          "others": "Nenhuma empresa de IA. Os vídeos ficam armazenados no Amazon S3, operado pela Amazon Web Services.",
+          "deleted": "Visitantes: após 24 horas. Com login: após o prazo que você escolher. O visualizador de metadados exclui a cópia dele assim que o relatório fica pronto."
+        },
+        {
+          "tool": "Ferramentas de IA",
+          "examples": "Remoção de fundo, ampliação, desfoque de rostos, remoção de objetos, vocais, ruído e restauração",
+          "uploaded": "O arquivo que você escolhe.",
+          "where": "Nosso próprio servidor com GPU, com modelos abertos que nós hospedamos, como Real-ESRGAN, rembg, LaMa e Demucs.",
+          "others": "Nenhuma empresa de IA. Os vídeos ficam armazenados no Amazon S3.",
+          "deleted": "Visitantes: após 24 horas. Com login: após o prazo que você escolher."
+        },
+        {
+          "tool": "Transcrição e resumos",
+          "examples": "Incluindo a tradução de legendas",
+          "uploaded": "O arquivo de vídeo ou áudio.",
+          "where": "Nosso próprio servidor com GPU. O Whisper escreve a transcrição; o resumo, a verificação de segurança e a tradução de legendas usam modelos de linguagem que rodamos com o Ollama.",
+          "others": "Nenhuma empresa de IA recebe o arquivo, a transcrição ou o resumo. Os vídeos ficam armazenados no Amazon S3.",
+          "deleted": "Transcrições e resumos são resultados como os outros. Visitantes: após 24 horas. Com login: após o prazo que você escolher."
+        },
+        {
+          "tool": "Ferramentas de voz",
+          "examples": "Clonagem de voz, designer de voz e modificador de voz",
+          "uploaded": "A sua gravação e o texto que você quer que seja falado.",
+          "where": "Nosso próprio servidor com GPU, com Chatterbox e Qwen3-TTS.",
+          "others": "Nenhuma empresa de IA, e a sua voz nunca é usada para treinar um modelo. As vozes salvas ficam armazenadas no Amazon S3.",
+          "deleted": "Gravações e fala gerada: como qualquer outro arquivo. Uma voz salva segue o prazo que você escolher, e excluí-la remove a gravação na hora."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Editor de vídeo",
+          "uploaded": "As mídias que você adiciona a um projeto.",
+          "where": "A edição e a pré-visualização acontecem no seu navegador; cópias de pré-visualização, exportações e etapas de IA são feitas nos nossos servidores.",
+          "others": "Nenhuma empresa de IA, a menos que você pergunte ao Medi (última linha). Mídias e projetos ficam armazenados no Amazon S3.",
+          "deleted": "Visitantes: após 24 horas. Com login: os projetos e as mídias deles seguem o prazo que você escolher."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Editor de fotos",
+          "uploaded": "A foto, só quando você exporta, seleciona um objeto ou corrige áreas com IA, aplica as suas edições a mais fotos ou salva um projeto na sua conta.",
+          "where": "Os ajustes e a pré-visualização acontecem no seu navegador; as exportações, nos nossos servidores, e a seleção de objeto e a correção, no nosso próprio servidor com GPU.",
+          "others": "Nenhuma outra empresa recebe as suas fotos, a menos que você pergunte ao Medi (última linha).",
+          "deleted": "Sem conta, a foto fica no seu navegador, e o envio para uma exportação ou etapa de IA é guardado por 24 horas. Com login: exportações e projetos salvos seguem o prazo que você escolher."
+        },
+        {
+          "tool": "Motion",
+          "examples": "Editor de animação SVG",
+          "uploaded": "Nada, a menos que você salve um projeto na sua conta.",
+          "where": "No seu navegador, incluindo as exportações. Nosso servidor só conta cada exportação (formato, altura de saída, taxa de quadros e duração) para aplicar o limite diário.",
+          "others": "Ninguém, a menos que você pergunte ao Medi (última linha). Um projeto salvo fica armazenado nos nossos servidores e no Amazon S3.",
+          "deleted": "Sem conta, os projetos ficam no seu navegador. Projetos salvos seguem o prazo que você escolher."
+        },
+        {
+          "tool": "Medi",
+          "examples": "O assistente",
+          "uploaded": "O que você digita e a página em que você está; em um editor, um resumo curto do seu projeto e, quando uma edição precisa, uma pequena imagem de pré-visualização.",
+          "where": "Os modelos Claude da Anthropic, acessados pelo OpenRouter. Só a Anthropic, sem recorrer a outros provedores.",
+          "others": "OpenRouter e Anthropic. O Medi não envia a eles os seus arquivos originais.",
+          "deleted": "Com login: as conversas seguem o prazo que você escolher. Sem login: não são guardadas. Nunca guardamos imagens de pré-visualização. O que a Anthropic guarda está descrito na Política de Privacidade."
+        }
+      ],
+      "providers": "Nossos provedores de hospedagem e de rede levam cada envio até os nossos servidores.",
+      "gpu": {
+        "title": "Nosso próprio servidor com GPU",
+        "body": "As ferramentas de mídia rodam em servidores que nós mesmos operamos, incluindo um servidor com GPU para o trabalho de IA, com modelos abertos que nós hospedamos: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS e modelos de linguagem servidos pelo Ollama. Nas ferramentas de mídia, nenhum provedor de IA terceirizado recebe o seu arquivo, e nunca usamos os seus arquivos para treinar um modelo. O Medi é a única exceção do site, e a linha dele acima diz exatamente o que ele envia."
+      },
+      "deletion": {
+        "title": "Quando os arquivos são excluídos",
+        "body": "Sem conta, os arquivos são excluídos 24 horas depois de criados. Com login, você escolhe qualquer prazo de 24 horas a 2 anos, igual em todos os planos, e pode excluir um arquivo, todos os seus arquivos ou a sua conta antes disso. Uma limpeza automática remove os arquivos vencidos pouco depois do fim do prazo. Não guardamos backups de mídia, então um arquivo excluído não pode ser recuperado. A única exceção é o material que a lei nos obriga a guardar ou denunciar, como conteúdo suspeito de ser ilegal."
+      },
+      "medi": {
+        "title": "O que o Medi envia",
+        "body": "O Medi é a única função que usa um serviço de IA externo. A sua mensagem, a página em que você está e, em um editor, um resumo curto do seu projeto e uma pequena imagem de pré-visualização quando uma edição precisa passam pelo OpenRouter até os modelos Claude da Anthropic. Configuramos cada solicitação para ir só para a Anthropic, sem recorrer a outros provedores e excluindo provedores que coletam dados de usuários. O Medi não envia os seus arquivos originais."
+      },
+      "policy": "Todos os detalhes estão na <link>Política de Privacidade</link>."
     },
     "next": {
       "title": "Para onde agora?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "O que roda no seu navegador e o que roda nos nossos servidores",
-      "intro": "Nem tudo é um trabalho no servidor. Essa divisão importa para a privacidade e para a velocidade.",
-      "items": [
-        "Ferramentas de conversão (imagem, vídeo, áudio, PDF, metadados): o arquivo é enviado e processado nos nossos servidores, seguindo as sete etapas acima.",
-        "Aperture: a pré-visualização ao vivo e os ajustes rodam no seu navegador. Uma foto é enviada quando você exporta, seleciona um assunto com IA, retoca manchas ou aplica as suas edições a um lote, ou quando salva um projeto na sua conta.",
-        "Motion: os projetos e as exportações são feitos no seu navegador. O servidor apenas contabiliza uma exportação contabilizada antes de o seu navegador executá-la, para aplicar a cota diária, e só armazena um projeto se você o salvar na sua conta.",
-        "Darkroom: a edição e a pré-visualização acontecem no seu navegador; as exportações são descontadas da cota diária de exportações do seu plano, e os projetos que você salva na sua conta seguem o seu período de retenção.",
-        "Ferramentas de voz: as gravações e o texto são processados no nosso próprio servidor com GPU, e as vozes salvas ficam na sua conta até você excluí-las."
-      ]
-    },
     "failures": {
       "title": "Quando algo dá errado",
       "intro": "A maioria dos problemas se encaixa em um de quatro grupos, e cada um tem um desfecho previsível.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "Onde o {{brand}} entra",
-      "body": "O {{brand}}, o assistente, é o único recurso que usa um serviço de IA externo: a sua mensagem, a página em que você está e, em um editor, um breve resumo do seu projeto passam pela OpenRouter até os modelos Claude da Anthropic, e os arquivos de mídia originais não. O {{brand}} só deixa as coisas prontas. Quando ele prepara um trabalho de conversão, o trabalho entra no caminho acima na etapa 1, como um cartão de confirmação, e nada começa até você apertar o botão. A Política de Privacidade, seção 1.13, descreve exatamente o que o {{brand}} envia e armazena."
+      "body": "O {{brand}}, o assistente, é o único recurso que usa um serviço de IA externo: a sua mensagem, a página em que você está e, em um editor, um breve resumo do seu projeto passam pela OpenRouter até os modelos Claude da Anthropic, e os arquivos de mídia originais não. O {{brand}} só deixa as coisas prontas. Quando ele prepara um trabalho de conversão, o trabalho entra no caminho acima na etapa 1, como um cartão de confirmação, e nada começa até você apertar o botão. A Política de Privacidade, seção 1.13, descreve exatamente o que o {{brand}} envia e armazena.",
+      "yourFilesLink": "O que cada ferramenta envia, linha por linha"
     },
     "faq": {
       "title": "Perguntas sobre como funciona",
@@ -486,6 +543,18 @@
             "title": "5. Pré-visualize sua edição",
             "body": "Use os controles de transporte abaixo da pré-visualização para reproduzir/pausar, avançar um quadro de cada vez ou ir para o início/fim. Arraste na régua da linha do tempo para navegar; arraste até a borda e a linha do tempo rola automaticamente para você alcançar qualquer ponto. Durante a reprodução, a visualização acompanha o cursor automaticamente."
           },
+          "captions": {
+            "title": "Legendas",
+            "body": "Clique em “Gerar” na faixa de legendas para transcrever seu áudio em legendas sincronizadas palavra por palavra (um job de IA). Selecione uma legenda para editar o texto e o tempo, depois escolha um dos doze estilos ou defina você mesmo fonte, cores, contorno e animação: preenchimento karaokê, destaque, pop, quique, palavra por palavra, destaque em caixa, esmaecer, máquina de escrever ou brilho. Com Premium ou Pro, você pode arrastar os limites entre as palavras para ressincronizá-las, clicar em uma palavra para enfatizá-la, usar “Ressincronizar pelo áudio” para voltar ao tempo transcrito e salvar seus próprios estilos na sua conta (Premium guarda 10, Pro ilimitados). Estilo e animação são gravados no vídeo; arquivos SRT e VTT contêm só texto."
+          },
+          "editByText": {
+            "title": "Editar pelo texto",
+            "body": "Quando tiver legendas com o tempo de cada palavra, pressione Transcrição na barra de ferramentas da linha do tempo. Suas palavras aparecem como texto, uma linha por legenda, e a palavra falada acende enquanto o vídeo toca. Clique em uma palavra para ir até ela, Shift+clique em outra para selecionar tudo o que está entre as duas, e pressione Delete ou Backspace para cortar esse trecho de todas as faixas; clipes, legendas e marcadores que vêm depois avançam, e um único Desfazer traz tudo de volta. Pausas com mais de meio segundo aparecem como etiquetas do tipo “pausa, 1,4 s”, que você pode cortar como palavras. Remover silêncios lista cada pausa mais longa que a duração definida (de 0,3 a 3 segundos, 0,8 por padrão), mantém 0,15 segundo de respiro de cada lado, mostra o tempo economizado e corta de uma vez as que você deixar marcadas; confira a lista antes, porque música sem fala também parece uma pausa. Se você mover ou aparar clipes de outro jeito, o painel avisa que a transcrição está desatualizada e pede que você gere as legendas de novo antes de cortar. Corrigir o texto de uma palavra continua sendo feito na faixa de legendas."
+          },
+          "aiApp": {
+            "title": "Deixe um app de IA editar (beta)",
+            "body": "O conector de apps de IA do Darkroom permite que o Claude ou o ChatGPT façam alterações no projeto que você tem aberto. Ele está em beta e ainda não está disponível para todas as contas. Quando sua conta puder usá-lo, aperte “Conectar um app de IA” na barra de ferramentas, copie o endereço, adicione-o no app (no Claude: Customize, Connectors, Add custom connector; no ChatGPT: Plugins, Add custom MCP server), entre com sua conta do Media Manipulator e escolha o que o app pode fazer. Depois mantenha o projeto aberto e peça uma alteração ao app, como “corte a pausa longa depois da introdução” ou “adicione um título no começo”. O app pode mostrar antes o plano em passos numerados. Cada alteração é um passo no histórico de desfazer do Darkroom, com o nome do app, e os clipes alterados piscam por um instante na linha do tempo. A faixa abaixo da barra de ferramentas lista o que o app fez e oferece “Desfazer a última alteração dele” e “Parar”, que encerra na hora o acesso de apps de IA à aba. Exportações, legendas e outros trabalhos continuam com você: o app diz qual botão apertar."
+          },
           "export": {
             "title": "6. Exporte",
             "body": "Clique em “Exportar”, escolha um nome de arquivo, um formato e a qualidade, e o Darkroom renderiza toda a sua linha do tempo no servidor (compondo as trilhas de vídeo, mixando o áudio e aplicando seus efeitos) e depois entrega um link de download. O MP4 em H.264 roda em qualquer lugar; a lista de formatos também oferece H.265, MOV, MKV e arquivos só de áudio, e mostra qual plano libera cada um. A renderização acontece em uma GPU, então projetos maiores terminam rápido."
@@ -506,14 +575,6 @@
             "studioDesc": "Abra o editor multitrilha.",
             "video": "Primeiros passos com vídeo",
             "videoDesc": "Converta, compacte e corte arquivos de vídeo."
-          },
-          "captions": {
-            "title": "Legendas",
-            "body": "Clique em “Gerar” na faixa de legendas para transcrever seu áudio em legendas sincronizadas palavra por palavra (um job de IA). Selecione uma legenda para editar o texto e o tempo, depois escolha um dos doze estilos ou defina você mesmo fonte, cores, contorno e animação: preenchimento karaokê, destaque, pop, quique, palavra por palavra, destaque em caixa, esmaecer, máquina de escrever ou brilho. Com Premium ou Pro, você pode arrastar os limites entre as palavras para ressincronizá-las, clicar em uma palavra para enfatizá-la, usar “Ressincronizar pelo áudio” para voltar ao tempo transcrito e salvar seus próprios estilos na sua conta (Premium guarda 10, Pro ilimitados). Estilo e animação são gravados no vídeo; arquivos SRT e VTT contêm só texto."
-          },
-          "editByText": {
-            "title": "Editar pelo texto",
-            "body": "Quando tiver legendas com o tempo de cada palavra, pressione Transcrição na barra de ferramentas da linha do tempo. Suas palavras aparecem como texto, uma linha por legenda, e a palavra falada acende enquanto o vídeo toca. Clique em uma palavra para ir até ela, Shift+clique em outra para selecionar tudo o que está entre as duas, e pressione Delete ou Backspace para cortar esse trecho de todas as faixas; clipes, legendas e marcadores que vêm depois avançam, e um único Desfazer traz tudo de volta. Pausas com mais de meio segundo aparecem como etiquetas do tipo “pausa, 1,4 s”, que você pode cortar como palavras. Remover silêncios lista cada pausa mais longa que a duração definida (de 0,3 a 3 segundos, 0,8 por padrão), mantém 0,15 segundo de respiro de cada lado, mostra o tempo economizado e corta de uma vez as que você deixar marcadas; confira a lista antes, porque música sem fala também parece uma pausa. Se você mover ou aparar clipes de outro jeito, o painel avisa que a transcrição está desatualizada e pede que você gere as legendas de novo antes de cortar. Corrigir o texto de uma palavra continua sendo feito na faixa de legendas."
           }
         }
       },
@@ -752,7 +813,7 @@
             "body": "Dentro do Aperture, do Darkroom ou do Motion, aperte Ctrl+J e descreva o que você quer. Cada editor tem sugestões iniciais para experimentar.",
             "steps": [
               "No Aperture, experimente corrigir a iluminação, deixar com clima sombrio, manter só o vermelho ou visual de filme vintage.",
-              "No Darkroom, experimente correção de cor cinematográfica, adicionar uma tarja inferior, encurtar as pausas ou deixar a voz mais clara.",
+              "No Darkroom, experimente correção de cor cinematográfica, adicionar uma tarja inferior, encurtar as pausas, deixar a voz mais clara ou montar um corte curto com os arquivos da sua biblioteca de mídia.",
               "No Motion, experimente uma tarja inferior que entra deslizando, revelar meu logo ou animar a entrada deste texto.",
               "Leia a lista de mudanças que aparece e depois mantenha a edição, ajuste-a com uma nova mensagem ou desfaça-a."
             ],
@@ -783,7 +844,7 @@
           },
           "plan": {
             "title": "Planejar minha edição",
-            "body": "Para uma mudança maior, Planejar minha edição faz o {{brand}} escrever a edição inteira em etapas primeiro. Você pode fazer uma única etapa ou todas. Um plano usa várias das suas edições diárias, e o painel diz quantas antes de você apertar o botão."
+            "body": "Para uma mudança maior, Planejar minha edição faz o {{brand}} escrever a edição inteira em etapas primeiro. Você pode fazer uma única etapa ou todas. No Darkroom, o plano tem um botão Montar no lugar disso: ele executa as etapas uma depois da outra, lê o seu projeto de novo entre elas e para na primeira etapa que não pode ser feita. Cada etapa é a sua própria etapa de desfazer, e Desfazer a montagem inteira deixa o projeto como era antes da primeira. Um plano usa várias das suas edições diárias e cada etapa de uma montagem usa mais; o painel mostra as duas coisas antes de você apertar qualquer botão. O {{brand}} só monta com os arquivos da sua biblioteca de mídia, então nunca inventa imagens nem música."
           },
           "undo": {
             "title": "Desfazer",
@@ -2183,6 +2244,7 @@
       "photoPresets": "Predefinições salvas do {{brand}}",
       "assistantGuide": "Guia do site {{medi}}",
       "assistantTurns": "Edições do copiloto {{medi}} por dia",
+      "connectorCallsPerDay": "Chamadas ao conector de apps de IA por dia (beta)",
       "studioFormats": "Formatos de exportação do Darkroom",
       "studioAnimatedCaptions": "Legendas animadas do Darkroom",
       "studioCaptionWordEdit": "Sincronização de legendas por palavra",
@@ -2303,6 +2365,7 @@
         "ai_voice_cleanup": "Limpeza de voz",
         "ai_isolate_vocals": "Isolamento de vocais",
         "ai_remove_vocals": "Remoção de vocais",
+        "ai_split_stems": "Separação em stems",
         "video_summary": "Resumo de vídeo"
       },
       "deletesOn": "Exclusão em {{date}}",
@@ -2780,7 +2843,9 @@
     "aliasHeading": "Guia completo, exemplos e perguntas frequentes",
     "aliasLink": "Leia o guia completo de {{name}}",
     "workedExamplesHeading": "Exemplos práticos",
-    "whenNotToUseHeading": "Quando não usar esta ferramenta"
+    "whenNotToUseHeading": "Quando não usar esta ferramenta",
+    "sizePresetsHeading": "Comprimir para um tamanho",
+    "sizePresetUse": "Usar este tamanho"
   },
   "contentStudioGuide": {
     "summaryTitle": "Como o Darkroom funciona: guia rápido",
@@ -2800,6 +2865,8 @@
     "timelineBody": "A linha do tempo tem precisão de quadro: o cursor de reprodução e as bordas dos clipes se encaixam na taxa de quadros do projeto. As trilhas são compostas na ordem de empilhamento, então um clipe em uma trilha superior é renderizado sobre os que estão abaixo. É assim que títulos, logos e sobreposições picture-in-picture ficam por cima do seu vídeo base.",
     "editByTextTitle": "Editar pelo texto",
     "editByTextBody": "Abra Transcrição na barra de ferramentas da linha do tempo para ver suas legendas como texto. Clique em uma palavra para ir até ela, selecione um trecho com Shift+clique e pressione Delete: as palavras são cortadas de todas as faixas de uma vez e o resto se junta, com legendas e marcadores acompanhando o corte. As pausas aparecem como etiquetas que você corta do mesmo jeito, e Remover silêncios lista cada pausa mais longa que a duração escolhida (0,8 s para começar), mantém um respiro curto de cada lado e corta de uma vez as que você deixar marcadas. Funciona com legendas que têm o tempo de cada palavra; se você mover ou aparar clipes em outro lugar, o painel pede que você gere as legendas de novo antes de cortar.",
+    "aiAppTitle": "Apps de IA (beta)",
+    "aiAppBody": "O Darkroom tem um conector que permite que um app de IA, como o Claude ou o ChatGPT, trabalhe no projeto que você tem aberto. Ele está em beta e ainda não está disponível para todas as contas; quando a sua puder usá-lo, a barra de ferramentas mostrará “Conectar um app de IA” com o endereço para colar no app. O app pode ler o projeto e as legendas, e cortar, aparar, corrigir a cor, adicionar títulos, estilizar legendas, mudar a velocidade, ajustar o som, adicionar marcadores e colocar na linha do tempo mídias da sua biblioteca. Cada alteração é um passo que você pode desfazer. Enquanto ele trabalha, uma faixa abaixo da barra de ferramentas mostra o nome do app, lista o que ele fez e oferece “Desfazer a última alteração dele” e “Parar”, que encerra na hora o acesso dele à aba. Ele não pode excluir um projeto, iniciar uma exportação ou outro trabalho, nem alterar sua conta ou cobrança, e seus arquivos originais não são enviados.",
     "exportTitle": "Exportação",
     "exportBody": "A exportação renderiza toda a sequência (cada trilha, corte e sobreposição) no servidor. Qualquer pessoa pode exportar em MP4 com vídeo H.264 e áudio AAC, ou só áudio em MP3 e WAV. Uma conta gratuita adiciona MP4 em H.265 (HEVC), com cerca de metade do tamanho na mesma qualidade. O Premium e o Pro adicionam MOV (para Final Cut e iMovie), WebM com VP9 e Opus (feito para sites), MKV, áudio Opus e arquivos .opus, faixas de legenda embutidas que o espectador liga e desliga (texto simples: estilo e animação só se mantêm gravados no vídeo), além de configurações avançadas: sua própria combinação de contêiner e codecs, a taxa de bits do áudio e o mono. Exportações WebM podem aguardar um instante na fila por um codificador. O Pro adiciona AV1 (os menores arquivos em alta qualidade; aparelhos mais antigos podem não reproduzi-lo), ProRes 422 MOV para entregar o projeto ao Final Cut, Premiere ou Resolve (gerado a partir de uma linha do tempo de 8 bits; arquivos muito grandes, por isso a caixa de diálogo mostra o tamanho estimado) e FLAC sem perdas e WAV de 24 bits para masters de música.",
     "limitationsTitle": "Limitações",
@@ -3056,7 +3123,7 @@
     "metaTitle": "Licenças de código aberto | Media Manipulator",
     "metaDesc": "O código de código aberto que o Media Manipulator executa no seu navegador ou grava nas suas exportações, com cada licença e onde encontrar o código-fonte.",
     "title": "Licenças de código aberto",
-    "intro": "O Media Manipulator usa estas bibliotecas de código aberto no seu navegador. Parte do código delas também é gravada nos arquivos que você exporta. Cada uma é usada sob a própria licença, mostrada abaixo com o aviso de direitos autorais e um link para o código-fonte.",
+    "intro": "O Media Manipulator usa estas bibliotecas de código aberto no seu navegador e, onde uma entrada indicar, um modelo de IA de licença aberta no próprio servidor. Parte do código das bibliotecas também é gravada nos arquivos que você exporta. Cada uma é usada sob a própria licença, mostrada abaixo com o aviso de direitos autorais e um link para o código-fonte.",
     "note": "As descrições das bibliotecas são escritas em inglês.",
     "version": "Versão",
     "license": "Licença",
@@ -3065,7 +3132,8 @@
     "licenseText": "Texto da licença",
     "usedFor": "Usada para",
     "embedded": "O aviso de licença dela é gravado no arquivo exportado.",
-    "unmodified": "Usada sem modificações. O código-fonte está disponível no link acima."
+    "unmodified": "Usada sem modificações. O código-fonte está disponível no link acima.",
+    "serverSide": "Este modelo roda no nosso próprio servidor, nunca no seu navegador, e é usado sem modificações."
   },
   "motionPage": {
     "beta": "Beta",

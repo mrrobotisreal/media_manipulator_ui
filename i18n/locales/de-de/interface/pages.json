@@ -288,30 +288,97 @@
       ],
       "outro": "Sobald das Transkript fertig ist, laufen automatisch eine Zusammenfassung und eine Inhaltssicherheitsprüfung, damit Sie lange Aufnahmen schnell überblicken können."
     },
-    "privacy": {
-      "title": "Datenschutz & Leistung",
-      "security": {
-        "title": "Sicherheit & Datenschutz",
-        "items": [
-          "Alle Uploads nutzen HTTPS-Verschlüsselung",
-          "Sie bestimmen, wie lange Dateien aufbewahrt werden (24 Stunden für Gäste)",
-          "Die KI-Werkzeuge des Konverters laufen auf unseren eigenen Servern, daher sieht kein KI-Anbieter Dritter Ihre Dateien (Medi, der Assistent, ist die einzige Ausnahme)",
-          "Automatische Inhaltssicherheitsprüfung auf missbräuchliches oder illegales Material"
-        ],
-        "linkPrefix": "Weitere Einzelheiten finden Sie in unserer",
-        "linkText": "Datenschutzerklärung",
-        "linkSuffix": "."
+    "yourFiles": {
+      "title": "Was mit Ihrer Datei passiert",
+      "intro": "Jeder Upload gelangt über eine verschlüsselte HTTPS-Verbindung zu uns, und Uploads können von unserer automatischen Inhaltssicherheitsprüfung geprüft werden. Was danach passiert, hängt vom Werkzeug ab: Einige Editoren erledigen den Großteil ihrer Arbeit in Ihrem Browser, und nur Medi, der Assistent, nutzt einen externen KI-Dienst.",
+      "caption": "Für jede Art von Werkzeug: was hochgeladen wird, wo die Arbeit läuft, wer sonst etwas erhält und wann es gelöscht wird.",
+      "columns": {
+        "tool": "Werkzeug",
+        "uploaded": "Was hochgeladen wird",
+        "where": "Wo die Arbeit läuft",
+        "others": "Wer sonst etwas erhält",
+        "deleted": "Wann es gelöscht wird"
       },
-      "quality": {
-        "title": "Qualität & Leistung",
-        "items": [
-          "FFmpeg und ImageMagick treiben die Standard-Pipelines an",
-          "Der Export animierter GIFs verkettet FFmpeg mit gifsicle für kleine, palettenoptimierte Dateien",
-          "KI-Aufträge laufen auf einer dedizierten NVIDIA-GPU",
-          "Echtzeit-Fortschritt wird an Ihren Browser übertragen",
-          "Sitzungs-Konvertierungsverlauf, damit Sie aktuelle Ergebnisse erneut aufrufen können"
-        ]
-      }
+      "rows": [
+        {
+          "tool": "Konverter-Werkzeuge",
+          "examples": "Bild, Video, Audio, PDF und Metadaten",
+          "uploaded": "Die Datei, die Sie auswählen.",
+          "where": "Unsere eigenen Server, mit Werkzeugen wie FFmpeg und ImageMagick.",
+          "others": "Kein KI-Unternehmen. Videos werden in Amazon S3 gespeichert, betrieben von Amazon Web Services.",
+          "deleted": "Gäste: nach 24 Stunden. Angemeldet: nach der Zeit, die Sie wählen. Der Metadaten-Viewer löscht seine Kopie, sobald der Bericht fertig ist."
+        },
+        {
+          "tool": "KI-Werkzeuge",
+          "examples": "Hintergrund entfernen, Hochskalieren, Gesichter verpixeln, Objekte entfernen, Gesang, Rauschen und Restaurierung",
+          "uploaded": "Die Datei, die Sie auswählen.",
+          "where": "Unser eigener GPU-Server, mit offenen Modellen, die wir selbst hosten, etwa Real-ESRGAN, rembg, LaMa und Demucs.",
+          "others": "Kein KI-Unternehmen. Videos werden in Amazon S3 gespeichert.",
+          "deleted": "Gäste: nach 24 Stunden. Angemeldet: nach der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Transkription und Zusammenfassungen",
+          "examples": "Einschließlich Untertitelübersetzung",
+          "uploaded": "Die Video- oder Audiodatei.",
+          "where": "Unser eigener GPU-Server. Whisper schreibt das Transkript; die Zusammenfassung, die Sicherheitsprüfung und die Untertitelübersetzung nutzen Sprachmodelle, die wir mit Ollama betreiben.",
+          "others": "Kein KI-Unternehmen erhält die Datei, das Transkript oder die Zusammenfassung. Videos werden in Amazon S3 gespeichert.",
+          "deleted": "Transkripte und Zusammenfassungen sind Ergebnisse wie alle anderen. Gäste: nach 24 Stunden. Angemeldet: nach der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Stimmwerkzeuge",
+          "examples": "Stimmklonen, Stimmdesigner und Stimmverwandler",
+          "uploaded": "Ihre Aufnahme und der Text, der gesprochen werden soll.",
+          "where": "Unser eigener GPU-Server, mit Chatterbox und Qwen3-TTS.",
+          "others": "Kein KI-Unternehmen, und Ihre Stimme wird nie zum Trainieren eines Modells verwendet. Gespeicherte Stimmen liegen in Amazon S3.",
+          "deleted": "Aufnahmen und erzeugte Sprache: wie jede andere Datei. Eine gespeicherte Stimme folgt der Zeit, die Sie wählen, und beim Löschen wird ihre Aufnahme sofort entfernt."
+        },
+        {
+          "tool": "Darkroom",
+          "examples": "Videoeditor",
+          "uploaded": "Die Medien, die Sie einem Projekt hinzufügen.",
+          "where": "Bearbeitung und Vorschau laufen in Ihrem Browser; Vorschaukopien, Exporte und KI-Schritte entstehen auf unseren Servern.",
+          "others": "Kein KI-Unternehmen, außer Sie fragen Medi (letzte Zeile). Medien und Projekte werden in Amazon S3 gespeichert.",
+          "deleted": "Gäste: nach 24 Stunden. Angemeldet: Projekte und ihre Medien folgen der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Aperture",
+          "examples": "Fotoeditor",
+          "uploaded": "Das Foto, nur wenn Sie exportieren, ein Motiv auswählen oder Stellen per KI reparieren, Ihre Bearbeitungen auf weitere Fotos anwenden oder ein Projekt in Ihrem Konto speichern.",
+          "where": "Anpassungen und Vorschau laufen in Ihrem Browser; Exporte laufen auf unseren Servern, Motivauswahl und Reparatur auf unserem eigenen GPU-Server.",
+          "others": "Kein anderes Unternehmen erhält Ihre Fotos, außer Sie fragen Medi (letzte Zeile).",
+          "deleted": "Ohne Konto bleibt das Foto in Ihrem Browser, und der Upload für einen Export oder KI-Schritt wird 24 Stunden aufbewahrt. Angemeldet: Exporte und gespeicherte Projekte folgen der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Motion",
+          "examples": "SVG-Animationseditor",
+          "uploaded": "Nichts, außer Sie speichern ein Projekt in Ihrem Konto.",
+          "where": "In Ihrem Browser, Exporte eingeschlossen. Unser Server zählt nur jeden Export (Format, Ausgabehöhe, Bildrate und Länge), um das Tageskontingent anzuwenden.",
+          "others": "Niemand, außer Sie fragen Medi (letzte Zeile). Ein gespeichertes Projekt liegt auf unseren Servern und in Amazon S3.",
+          "deleted": "Ohne Konto bleiben Projekte in Ihrem Browser. Gespeicherte Projekte folgen der Zeit, die Sie wählen."
+        },
+        {
+          "tool": "Medi",
+          "examples": "Der Assistent",
+          "uploaded": "Was Sie eingeben und die Seite, auf der Sie sind; in einem Editor eine kurze Zusammenfassung Ihres Projekts und, wenn eine Bearbeitung es erfordert, ein kleines Vorschaubild.",
+          "where": "Die Claude-Modelle von Anthropic, erreicht über OpenRouter. Nur Anthropic, ohne Ausweichen auf andere Anbieter.",
+          "others": "OpenRouter und Anthropic. Medi sendet ihnen nicht Ihre Originaldateien.",
+          "deleted": "Angemeldet: Unterhaltungen folgen der Zeit, die Sie wählen. Nicht angemeldet: nicht gespeichert. Vorschaubilder speichern wir nie. Was Anthropic aufbewahrt, steht in der Datenschutzerklärung."
+        }
+      ],
+      "providers": "Unsere Hosting- und Netzwerkanbieter transportieren jeden Upload auf dem Weg zu unseren Servern.",
+      "gpu": {
+        "title": "Unser eigener GPU-Server",
+        "body": "Die Medienwerkzeuge laufen auf Servern, die wir selbst betreiben, darunter ein GPU-Server für die KI-Arbeit, mit offenen Modellen, die wir selbst hosten: Whisper, Real-ESRGAN, rembg, LaMa, Demucs, Chatterbox, Qwen3-TTS und Sprachmodelle über Ollama. Bei den Medienwerkzeugen erhält kein KI-Anbieter Dritter Ihre Datei, und wir verwenden Ihre Dateien nie zum Trainieren eines Modells. Medi ist die einzige Ausnahme auf der Website, und seine Zeile oben sagt genau, was er sendet."
+      },
+      "deletion": {
+        "title": "Wann Dateien gelöscht werden",
+        "body": "Ohne Konto werden Dateien 24 Stunden nach ihrer Erstellung gelöscht. Angemeldet wählen Sie einen Zeitraum von 24 Stunden bis 2 Jahre, in jedem Tarif gleich, und Sie können eine Datei, alle Ihre Dateien oder Ihr Konto schon früher löschen. Eine automatische Bereinigung entfernt abgelaufene Dateien kurz nach Ablauf des Zeitraums. Wir bewahren keine Sicherungen von Medien auf, daher lässt sich eine gelöschte Datei nicht wiederherstellen. Die einzige Ausnahme ist Material, das wir nach dem Gesetz aufbewahren oder melden müssen, etwa mutmaßlich illegale Inhalte."
+      },
+      "medi": {
+        "title": "Was Medi sendet",
+        "body": "Medi ist die einzige Funktion, die einen externen KI-Dienst nutzt. Ihre Nachricht, die Seite, auf der Sie sind, und in einem Editor eine kurze Zusammenfassung Ihres Projekts sowie ein kleines Vorschaubild, wenn eine Bearbeitung es erfordert, gehen über OpenRouter an die Claude-Modelle von Anthropic. Wir stellen jede Anfrage so ein, dass sie nur an Anthropic geht, ohne Ausweichen auf andere Anbieter und unter Ausschluss von Anbietern, die Nutzerdaten sammeln. Medi sendet nicht Ihre Originaldateien."
+      },
+      "policy": "Alle Einzelheiten stehen in der <link>Datenschutzerklärung</link>."
     },
     "next": {
       "title": "Wie geht es weiter?",
@@ -356,17 +423,6 @@
         }
       ]
     },
-    "where": {
-      "title": "Was in Ihrem Browser läuft und was auf unseren Servern",
-      "intro": "Nicht alles ist ein Serverauftrag. Die Aufteilung ist wichtig für den Datenschutz und für die Geschwindigkeit.",
-      "items": [
-        "Konverter-Tools (Bild, Video, Audio, PDF, Metadaten): Die Datei wird hochgeladen und auf unseren Servern verarbeitet, nach den sieben Schritten oben.",
-        "Aperture: Die Live-Vorschau und die Anpassungen laufen in Ihrem Browser. Ein Foto wird hochgeladen, wenn Sie exportieren, ein Motiv per KI auswählen, Stellen reparieren oder Ihre Bearbeitungen auf einen Stapel anwenden, oder wenn Sie ein Projekt in Ihrem Konto speichern.",
-        "Motion: Projekte und Exporte entstehen in Ihrem Browser. Der Server zählt lediglich einen anrechenbaren Export, bevor Ihr Browser ihn ausführt, um das Tageskontingent durchzusetzen, und speichert ein Projekt nur, wenn Sie es in Ihrem Konto speichern.",
-        "Darkroom: Bearbeitung und Vorschau finden in Ihrem Browser statt; Exporte werden auf das tägliche Exportkontingent Ihres Tarifs angerechnet, und Projekte, die Sie in Ihrem Konto speichern, folgen Ihrer Aufbewahrungsdauer.",
-        "Stimmwerkzeuge: Aufnahmen und Text werden auf unserem eigenen GPU-Server verarbeitet, und gespeicherte Stimmen bleiben in Ihrem Konto, bis Sie sie löschen."
-      ]
-    },
     "failures": {
       "title": "Wenn etwas schiefgeht",
       "intro": "Die meisten Probleme fallen in eine von vier Gruppen, und jede hat einen vorhersehbaren Ausgang.",
@@ -379,7 +435,8 @@
     },
     "medi": {
       "title": "Wo {{brand}} ins Bild passt",
-      "body": "{{brand}}, der Assistent, ist die einzige Funktion, die einen externen KI-Dienst nutzt: Ihre Nachricht, die Seite, auf der Sie sich befinden, und in einem Editor eine kurze Zusammenfassung Ihres Projekts gehen über OpenRouter an die Claude-Modelle von Anthropic, die Original-Mediendateien hingegen nicht. {{brand}} bereitet nur vor. Wenn er einen Konverterauftrag vorbereitet, tritt der Auftrag bei Schritt 1 als Bestätigungskarte in den oben beschriebenen Weg ein, und nichts startet, bevor Sie auf die Schaltfläche klicken. Die Datenschutzerklärung beschreibt in Abschnitt 1.13 genau, was {{brand}} sendet und speichert."
+      "body": "{{brand}}, der Assistent, ist die einzige Funktion, die einen externen KI-Dienst nutzt: Ihre Nachricht, die Seite, auf der Sie sich befinden, und in einem Editor eine kurze Zusammenfassung Ihres Projekts gehen über OpenRouter an die Claude-Modelle von Anthropic, die Original-Mediendateien hingegen nicht. {{brand}} bereitet nur vor. Wenn er einen Konverterauftrag vorbereitet, tritt der Auftrag bei Schritt 1 als Bestätigungskarte in den oben beschriebenen Weg ein, und nichts startet, bevor Sie auf die Schaltfläche klicken. Die Datenschutzerklärung beschreibt in Abschnitt 1.13 genau, was {{brand}} sendet und speichert.",
+      "yourFilesLink": "Was jedes Werkzeug sendet, Zeile für Zeile"
     },
     "faq": {
       "title": "Fragen zur Funktionsweise",
@@ -486,6 +543,18 @@
             "title": "5. Ihre Bearbeitung ansehen",
             "body": "Nutzen Sie die Transportsteuerung unter der Vorschau, um wiederzugeben/zu pausieren, Bild für Bild vorzugehen oder zum Anfang/Ende zu springen. Ziehen Sie am Zeitleisten-Lineal, um zu scrubben — ziehen Sie bis zum Rand, und die Zeitleiste scrollt automatisch weiter, sodass Sie jeden Punkt erreichen können. Während der Wiedergabe folgt die Ansicht automatisch dem Abspielkopf."
           },
+          "captions": {
+            "title": "Untertitel",
+            "body": "Klicken Sie in der Untertitelspur auf „Generieren“, um Ihr Audio in wortgenau getimte Untertitel zu transkribieren (ein KI-Auftrag). Wählen Sie einen Eintrag aus, um Text und Timing zu bearbeiten, und nehmen Sie dann einen von zwölf Stilen oder legen Sie Schrift, Farben, Kontur und Animation selbst fest: Karaoke-Füllung, Hervorhebung, Pop, Hüpfen, Wort für Wort, Box-Hervorhebung, Einblenden, Schreibmaschine oder Leuchten. Mit Premium oder Pro können Sie die Grenzen zwischen Wörtern ziehen, um sie neu zu timen, ein Wort anklicken, um es zu betonen, mit „Timing aus Audio“ zum transkribierten Timing zurückkehren und eigene Stile in Ihrem Konto speichern (Premium behält 10, Pro unbegrenzt). Styling und Animation werden ins Video eingebrannt; SRT- und VTT-Dateien enthalten nur Text."
+          },
+          "editByText": {
+            "title": "Per Text schneiden",
+            "body": "Sobald Sie Untertitel mit Wort-Timings haben, drücken Sie in der Timeline-Werkzeugleiste auf Transkript. Ihre Wörter erscheinen als Text, eine Zeile pro Untertitel, und das gerade gesprochene Wort leuchtet während der Wiedergabe auf. Klicken Sie auf ein Wort, um dorthin zu springen, wählen Sie mit Umschalt+Klick auf ein anderes alles dazwischen aus und drücken Sie Entf oder die Rücktaste, um diesen Abschnitt aus allen Spuren zu schneiden; Clips, Untertitel und Marker danach rücken auf, und ein einziges Rückgängig holt alles zurück. Pausen über einer halben Sekunde erscheinen als Chips wie „Pause, 1,4 s“, die Sie wie Wörter schneiden können. „Stille entfernen“ listet jede Pause über der eingestellten Länge auf (0,3 bis 3 Sekunden, standardmäßig 0,8), lässt auf beiden Seiten 0,15 Sekunden zum Atmen stehen, zeigt die eingesparte Zeit und schneidet die angehakten in einem Schritt; prüfen Sie die Liste vorher, denn Musik ohne Sprache sieht ebenfalls wie eine Pause aus. Wenn Sie Clips auf andere Weise verschieben oder trimmen, meldet das Panel, dass das Transkript veraltet ist, und bittet Sie, die Untertitel neu zu generieren, bevor es schneidet. Den Text eines Wortes korrigieren Sie weiterhin in der Untertitelspur."
+          },
+          "aiApp": {
+            "title": "Eine KI-App bearbeiten lassen (Beta)",
+            "body": "Mit dem KI-App-Connector von Darkroom kann Claude oder ChatGPT Änderungen am geöffneten Projekt vornehmen. Er ist in der Beta und noch nicht für jedes Konto freigeschaltet. Sobald Ihr Konto ihn nutzen kann, drücken Sie in der Werkzeugleiste „KI-App verbinden“, kopieren die Adresse, fügen sie in der App hinzu (in Claude: Customize, Connectors, Add custom connector; in ChatGPT: Plugins, Add custom MCP server), melden sich mit Ihrem Media-Manipulator-Konto an und wählen, was die App tun darf. Lassen Sie dann das Projekt geöffnet und bitten Sie die App um eine Änderung, etwa „schneide die lange Pause nach dem Intro heraus“ oder „füge am Anfang einen Titel hinzu“. Die App kann ihren Plan zuerst als nummerierte Schritte zeigen. Jede Änderung ist ein Schritt im Rückgängig-Verlauf von Darkroom, benannt nach der App, und geänderte Clips leuchten kurz in der Zeitleiste auf. Die Leiste unter der Werkzeugleiste listet auf, was die App getan hat, und bietet „Ihre letzte Änderung rückgängig machen“ sowie „Stopp“, das den Zugriff von KI-Apps auf den Tab sofort beendet. Exporte, Untertitel und andere Aufträge bleiben bei Ihnen: Die App sagt Ihnen, welche Schaltfläche Sie drücken müssen."
+          },
           "export": {
             "title": "6. Exportieren",
             "body": "Klicken Sie auf „Exportieren“, wählen Sie einen Dateinamen, ein Format und eine Qualität, und Darkroom rendert Ihre gesamte Zeitleiste auf dem Server — Videospuren werden zusammengesetzt, Audio gemischt und Ihre Effekte angewendet — und stellt Ihnen anschließend einen Download-Link bereit. MP4 mit H.264 läuft überall; die Formatliste bietet außerdem H.265, MOV, MKV und reine Audiodateien und zeigt, welcher Tarif welches Format freischaltet. Das Rendering läuft auf einer GPU, sodass auch größere Projekte schnell fertig sind."
@@ -506,14 +575,6 @@
             "studioDesc": "Den Multi-Track-Editor öffnen.",
             "video": "Erste Schritte mit Video",
             "videoDesc": "Videodateien konvertieren, komprimieren und zuschneiden."
-          },
-          "captions": {
-            "title": "Untertitel",
-            "body": "Klicken Sie in der Untertitelspur auf „Generieren“, um Ihr Audio in wortgenau getimte Untertitel zu transkribieren (ein KI-Auftrag). Wählen Sie einen Eintrag aus, um Text und Timing zu bearbeiten, und nehmen Sie dann einen von zwölf Stilen oder legen Sie Schrift, Farben, Kontur und Animation selbst fest: Karaoke-Füllung, Hervorhebung, Pop, Hüpfen, Wort für Wort, Box-Hervorhebung, Einblenden, Schreibmaschine oder Leuchten. Mit Premium oder Pro können Sie die Grenzen zwischen Wörtern ziehen, um sie neu zu timen, ein Wort anklicken, um es zu betonen, mit „Timing aus Audio“ zum transkribierten Timing zurückkehren und eigene Stile in Ihrem Konto speichern (Premium behält 10, Pro unbegrenzt). Styling und Animation werden ins Video eingebrannt; SRT- und VTT-Dateien enthalten nur Text."
-          },
-          "editByText": {
-            "title": "Per Text schneiden",
-            "body": "Sobald Sie Untertitel mit Wort-Timings haben, drücken Sie in der Timeline-Werkzeugleiste auf Transkript. Ihre Wörter erscheinen als Text, eine Zeile pro Untertitel, und das gerade gesprochene Wort leuchtet während der Wiedergabe auf. Klicken Sie auf ein Wort, um dorthin zu springen, wählen Sie mit Umschalt+Klick auf ein anderes alles dazwischen aus und drücken Sie Entf oder die Rücktaste, um diesen Abschnitt aus allen Spuren zu schneiden; Clips, Untertitel und Marker danach rücken auf, und ein einziges Rückgängig holt alles zurück. Pausen über einer halben Sekunde erscheinen als Chips wie „Pause, 1,4 s“, die Sie wie Wörter schneiden können. „Stille entfernen“ listet jede Pause über der eingestellten Länge auf (0,3 bis 3 Sekunden, standardmäßig 0,8), lässt auf beiden Seiten 0,15 Sekunden zum Atmen stehen, zeigt die eingesparte Zeit und schneidet die angehakten in einem Schritt; prüfen Sie die Liste vorher, denn Musik ohne Sprache sieht ebenfalls wie eine Pause aus. Wenn Sie Clips auf andere Weise verschieben oder trimmen, meldet das Panel, dass das Transkript veraltet ist, und bittet Sie, die Untertitel neu zu generieren, bevor es schneidet. Den Text eines Wortes korrigieren Sie weiterhin in der Untertitelspur."
           }
         }
       },
@@ -752,7 +813,7 @@
             "body": "Drücken Sie in Aperture, Darkroom oder Motion Ctrl+J und beschreiben Sie, was Sie möchten. Jeder Editor bietet Vorschläge zum Ausprobieren.",
             "steps": [
               "Probieren Sie in Aperture „Licht korrigieren“, „Düstere Stimmung erzeugen“, „Nur das Rot behalten“ oder „Vintage-Filmlook“.",
-              "Probieren Sie in Darkroom „Kinolook-Farbkorrektur“, „Bauchbinde hinzufügen“, „Pausen straffen“ oder „Stimme klarer machen“.",
+              "Probieren Sie in Darkroom „Kinolook-Farbkorrektur“, „Bauchbinde hinzufügen“, „Pausen straffen“, „Stimme klarer machen“ oder „Kurzen Schnitt bauen“ aus den Dateien in Ihrer Medienablage.",
               "Probieren Sie in Motion „Bauchbinde, die hereingleitet“, „Mein Logo enthüllen“ oder „Diesen Text einblenden“.",
               "Lesen Sie die Änderungsliste, die erscheint, und behalten Sie die Änderung dann, passen Sie sie mit einer weiteren Nachricht an oder machen Sie sie rückgängig."
             ],
@@ -783,7 +844,7 @@
           },
           "plan": {
             "title": "Bearbeitung planen",
-            "body": "Bei einer größeren Änderung lässt „Bearbeitung planen“ {{brand}} zuerst die gesamte Bearbeitung als Schritte aufschreiben. Sie können einen einzelnen Schritt ausführen oder alle. Ein Plan verbraucht mehrere Ihrer täglichen Bearbeitungen, und das Panel zeigt Ihnen, wie viele, bevor Sie klicken."
+            "body": "Bei einer größeren Änderung lässt „Bearbeitung planen“ {{brand}} zuerst die gesamte Bearbeitung als Schritte aufschreiben. Sie können einen einzelnen Schritt ausführen oder alle. In Darkroom hat der Plan stattdessen die Schaltfläche „Bauen“: Sie führt die Schritte nacheinander aus, liest Ihr Projekt zwischen ihnen neu ein und hält beim ersten Schritt an, der sich nicht ausführen lässt. Jeder Schritt ist ein eigener Rückgängig-Schritt, und „Ganzen Bau rückgängig machen“ stellt das Projekt so wieder her, wie es vor dem ersten war. Ein Plan verbraucht mehrere Ihrer täglichen Bearbeitungen und jeder Schritt eines Baus weitere; das Panel zeigt beides, bevor Sie etwas anklicken. {{brand}} baut nur aus den Dateien in Ihrer Medienablage und erfindet daher nie Videomaterial oder Musik."
           },
           "undo": {
             "title": "Rückgängig",
@@ -2183,6 +2244,7 @@
       "photoPresets": "Gespeicherte {{brand}}-Voreinstellungen",
       "assistantGuide": "{{medi}} als Website-Guide",
       "assistantTurns": "{{medi}}-Copilot-Bearbeitungen pro Tag",
+      "connectorCallsPerDay": "Aufrufe des KI-App-Connectors pro Tag (Beta)",
       "studioFormats": "Darkroom-Exportformate",
       "studioAnimatedCaptions": "Animierte Untertitel in Darkroom",
       "studioCaptionWordEdit": "Wortgenaues Untertitel-Timing",
@@ -2303,6 +2365,7 @@
         "ai_voice_cleanup": "Stimmenbereinigung",
         "ai_isolate_vocals": "Gesangsisolierung",
         "ai_remove_vocals": "Gesangsentfernung",
+        "ai_split_stems": "Stem-Trennung",
         "video_summary": "Videozusammenfassung"
       },
       "deletesOn": "Wird am {{date}} gelöscht",
@@ -2780,7 +2843,9 @@
     "aliasHeading": "Vollständige Anleitung, Beispiele und FAQ",
     "aliasLink": "Die vollständige Anleitung zu {{name}} lesen",
     "workedExamplesHeading": "Rechenbeispiele",
-    "whenNotToUseHeading": "Wann Sie dieses Tool nicht verwenden sollten"
+    "whenNotToUseHeading": "Wann Sie dieses Tool nicht verwenden sollten",
+    "sizePresetsHeading": "Auf eine Größe komprimieren",
+    "sizePresetUse": "Diese Größe verwenden"
   },
   "contentStudioGuide": {
     "summaryTitle": "So funktioniert Darkroom — Kurzanleitung",
@@ -2800,6 +2865,8 @@
     "timelineBody": "Die Zeitleiste ist bildgenau — Abspielkopf und Clip-Kanten rasten an der Bildrate des Projekts ein. Spuren werden in Stapelreihenfolge zusammengesetzt, sodass ein Clip auf einer höheren Spur über den darunterliegenden gerendert wird. So liegen Titel, Logos und Bild-in-Bild-Überlagerungen über Ihrem Basisvideo.",
     "editByTextTitle": "Per Text schneiden",
     "editByTextBody": "Öffnen Sie in der Timeline-Werkzeugleiste das Transkript, um Ihre Untertitel als Text zu sehen. Klicken Sie auf ein Wort, um dorthin zu springen, wählen Sie mit Umschalt+Klick einen Abschnitt aus und drücken Sie Entf: Die Wörter werden auf einmal aus allen Spuren geschnitten, der Rest rückt nach, und Untertitel und Marker wandern mit. Pausen erscheinen als Chips, die Sie genauso schneiden, und „Stille entfernen“ listet jede Pause über einer von Ihnen gewählten Länge auf (anfangs 0,8 s), lässt auf beiden Seiten einen kurzen Atemzug stehen und schneidet alle angehakten in einem Schritt. Das funktioniert mit Untertiteln mit Wort-Timings; wenn Sie Clips an anderer Stelle verschieben oder trimmen, bittet das Panel Sie, die Untertitel neu zu generieren, bevor es schneidet.",
+    "aiAppTitle": "KI-Apps (Beta)",
+    "aiAppBody": "Darkroom hat einen Connector, mit dem eine KI-App wie Claude oder ChatGPT am geöffneten Projekt arbeiten kann. Er ist in der Beta und noch nicht für jedes Konto freigeschaltet; sobald Ihr Konto ihn nutzen kann, zeigt die Werkzeugleiste „KI-App verbinden“ mit der Adresse, die Sie in die App einfügen. Die App kann das Projekt und seine Untertitel lesen sowie schneiden, trimmen, Farben korrigieren, Titel hinzufügen, Untertitel gestalten, das Tempo ändern, den Ton einstellen, Marker setzen und Medien aus Ihrer Ablage in die Zeitleiste legen. Jede Änderung ist ein Schritt, den Sie rückgängig machen können. Während sie arbeitet, nennt eine Leiste unter der Werkzeugleiste die App, listet auf, was sie getan hat, und bietet „Ihre letzte Änderung rückgängig machen“ sowie „Stopp“, das ihren Zugriff auf den Tab sofort beendet. Sie kann kein Projekt löschen, keinen Export und keinen anderen Auftrag starten und weder Ihr Konto noch die Abrechnung ändern, und Ihre Originaldateien werden nicht gesendet.",
     "exportTitle": "Export",
     "exportBody": "Der Export rendert die gesamte Sequenz — jede Spur, jeden Schnitt und jede Überlagerung — auf dem Server. Alle können MP4 mit H.264-Video und AAC-Audio oder reines Audio als MP3 und WAV exportieren. Ein kostenloses Konto fügt H.265-MP4 (HEVC) hinzu, bei gleicher Qualität etwa halb so groß. Premium und Pro fügen MOV (für Final Cut und iMovie), WebM mit VP9 und Opus (ideal für Websites), MKV, Opus-Audio und .opus-Dateien sowie eingebettete Untertitelspuren hinzu, die sich beim Abspielen ein- und ausschalten lassen (reiner Text; Stil und Animation bleiben nur beim Einbrennen erhalten), dazu erweiterte Einstellungen: eine eigene Kombination aus Container und Codecs, die Audio-Bitrate und Mono. WebM-Exporte können kurz in einer Warteschlange auf einen Encoder warten. Pro ergänzt AV1 (die kleinsten Dateien in hoher Qualität; ältere Geräte spielen es eventuell nicht ab), ProRes 422 MOV für die Übergabe an Final Cut, Premiere oder Resolve (aus einer 8-Bit-Timeline; sehr große Dateien, deshalb zeigt der Dialog die geschätzte Größe) sowie verlustfreies FLAC und WAV mit 24 Bit für Musik-Master.",
     "limitationsTitle": "Einschränkungen",
@@ -3056,7 +3123,7 @@
     "metaTitle": "Open-Source-Lizenzen | Media Manipulator",
     "metaDesc": "Der Open-Source-Code, den Media Manipulator in Ihrem Browser ausführt oder in Ihre Exporte schreibt, mit jeder Lizenz und der Fundstelle des Quellcodes.",
     "title": "Open-Source-Lizenzen",
-    "intro": "Media Manipulator verwendet diese Open-Source-Bibliotheken in Ihrem Browser. Ein Teil ihres Codes wird auch in Dateien geschrieben, die Sie exportieren. Jede wird unter ihrer eigenen Lizenz verwendet, die unten mit ihrem Urheberrechtsvermerk und einem Link zum Quellcode angegeben ist.",
+    "intro": "Media Manipulator verwendet diese Open-Source-Bibliotheken in Ihrem Browser und, wo ein Eintrag es angibt, ein offen lizenziertes KI-Modell auf dem eigenen Server. Ein Teil des Codes der Bibliotheken wird auch in Dateien geschrieben, die Sie exportieren. Jede wird unter ihrer eigenen Lizenz verwendet, die unten mit ihrem Urheberrechtsvermerk und einem Link zum Quellcode angegeben ist.",
     "note": "Die Beschreibungen der Bibliotheken sind auf Englisch verfasst.",
     "version": "Version",
     "license": "Lizenz",
@@ -3065,7 +3132,8 @@
     "licenseText": "Lizenztext",
     "usedFor": "Verwendet für",
     "embedded": "Ihr Lizenzvermerk wird in die exportierte Datei geschrieben.",
-    "unmodified": "Unverändert verwendet. Ihr Quellcode ist unter dem obigen Link verfügbar."
+    "unmodified": "Unverändert verwendet. Ihr Quellcode ist unter dem obigen Link verfügbar.",
+    "serverSide": "Dieses Modell läuft auf unserem eigenen Server, nie in Ihrem Browser, und wird unverändert verwendet."
   },
   "motionPage": {
     "beta": "Beta",

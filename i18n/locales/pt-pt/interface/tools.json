@@ -4,6 +4,7 @@
     "badge": "Novo",
     "tagline": "Edite, sobreponha e misture vídeo e áudio numa linha temporal multipista e depois exporte, diretamente no seu navegador.",
     "backToTools": "Voltar às ferramentas",
+    "recordingWaiting": "A sua gravação ({{name}}) está pronta. Crie um projeto ou abra um recente, e será adicionada aos ficheiros multimédia desse projeto.",
     "slots": {
       "mediaBin": {
         "title": "Multimédia"
@@ -113,7 +114,11 @@
       "rebuildAll": "Reconstruir",
       "rebuildAllTitle": "Reconstruir pré-visualizações antigas?",
       "rebuildAllBody": "O Darkroom volta a codificar a pré-visualização de {{count}} clipe(s) a partir dos ficheiros originais, alguns de cada vez. Pode continuar a editar; cada clipe muda para a nova pré-visualização quando estiver pronta. A sua edição e a exportação não são afetadas.",
-      "rebuildAllConfirm": "Reconstruir pré-visualizações"
+      "rebuildAllConfirm": "Reconstruir pré-visualizações",
+      "record": "Gravar",
+      "recordScreen": "Gravar ecrã",
+      "recordCamera": "Gravar câmara",
+      "recordMicrophone": "Gravar narração (microfone)"
     },
     "preview": {
       "empty": "Adicione um clipe para pré-visualizar a sua edição",
@@ -843,7 +848,75 @@
       "manage": "Gerir apps ligadas",
       "statusLinked": "associado",
       "statusNotLinked": "não associado",
-      "historyLabel": "App de IA: {{step}}"
+      "historyLabel": "{{app}}: {{step}}",
+      "stoppedShort": "Parado. As apps de IA não podem trabalhar neste separador.",
+      "apps": {
+        "claude": "Claude",
+        "chatgpt": "ChatGPT",
+        "other": "App de IA"
+      },
+      "tools": {
+        "get_project": "Ler o projeto",
+        "get_transcript": "Ler a transcrição",
+        "propose_plan": "Mostrar um plano",
+        "split": "Dividir clips",
+        "trim": "Aparar clips",
+        "move_clip": "Mover clips",
+        "delete_clip": "Eliminar clips",
+        "cut_range": "Cortar um intervalo",
+        "grade": "Corrigir a cor",
+        "apply_look": "Aplicar um look",
+        "set_transition": "Definir transições",
+        "set_transform": "Posicionar e redimensionar clips",
+        "set_keyframes": "Animar clips",
+        "set_canvas": "Mudar o formato da imagem",
+        "add_title": "Adicionar um título",
+        "set_caption_style": "Estilizar as legendas",
+        "set_caption_words": "Destacar palavras das legendas",
+        "set_speed": "Mudar a velocidade",
+        "freeze_frame": "Adicionar uma imagem congelada",
+        "audio_preset": "Aplicar uma predefinição de áudio",
+        "set_volume": "Ajustar o volume",
+        "set_ducking": "Baixar a música sob a voz",
+        "add_marker": "Adicionar marcadores",
+        "add_clip": "Colocar multimédia na linha temporal",
+        "other": "Editar o projeto"
+      },
+      "banner": {
+        "region": "Atividade da app de IA",
+        "active": "{{app}} está a editar este projeto",
+        "activeUnnamed": "Uma app de IA está a editar este projeto",
+        "reconnecting": "A ligação a este separador caiu. A restabelecer…",
+        "showActivity": "O que fez ({{n}})",
+        "activityLabel": "O que a app de IA fez nesta sessão",
+        "undo": "Anular a última alteração dela",
+        "undoNone": "Funciona enquanto a alteração da app de IA for o último passo",
+        "stop": "Parar",
+        "stopHint": "Terminar já o acesso das apps de IA a este separador",
+        "stopping": "A parar…",
+        "stopped": "Carregou em Parar. As apps de IA não podem trabalhar neste separador até o permitir.",
+        "resume": "Deixar as apps de IA voltar a trabalhar aqui",
+        "planDefault": "Plano proposto",
+        "planDismiss": "Ocultar o plano",
+        "refused": "Recusado",
+        "failed": "Não entregue"
+      },
+      "connect": {
+        "button": "Ligar uma app de IA",
+        "beta": "Beta",
+        "title": "Ligar uma app de IA",
+        "body": "Deixe o Claude ou o ChatGPT trabalhar no projeto aberto no Darkroom. A app lê o projeto, faz as alterações que pedir e cada alteração é um passo que pode anular. Os seus ficheiros originais não são enviados.",
+        "addressLabel": "Endereço do conector",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "stepCopy": "Copie o endereço do conector.",
+        "stepAdd": "Adicione-o na sua app de IA:",
+        "stepClaude": "Claude: Customize → Connectors → Add → Add custom connector e cole o endereço.",
+        "stepChatgpt": "ChatGPT: Plugins → + → Add custom MCP server e cole o endereço.",
+        "stepSignIn": "Inicie sessão com a sua conta Media Manipulator quando a app pedir e escolha o que ela pode fazer.",
+        "stepOpen": "Mantenha o projeto aberto no Darkroom e peça uma alteração à app.",
+        "limits": "As chamadas contam para um limite diário indicado na página de preços. Uma app ligada não pode eliminar um projeto, iniciar uma exportação nem alterar a sua conta ou faturação."
+      }
     }
   },
   "toolPage": {

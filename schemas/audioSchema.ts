@@ -153,6 +153,9 @@ export const audioConversionSchema = z.object({
   // 'none', the API runs the AI op and bypasses the normal FFmpeg chain.
   ai: z.object({
     enabled: z.boolean().default(false).optional(),
-    operation: z.enum(['none', 'clean_voice', 'remove_background_noise', 'isolate_vocals', 'remove_vocals']).default('none'),
+    operation: z.enum(['none', 'clean_voice', 'remove_background_noise', 'isolate_vocals', 'remove_vocals', 'split_stems']).default('none'),
+    // MM201: split_stems' count (the vocal remover's "Split into stems" mode). The API refuses
+    // anything else, and 6 while its six-stem switch is off.
+    stems: z.union([z.literal(2), z.literal(4), z.literal(6)]).optional(),
   }).optional(),
 });

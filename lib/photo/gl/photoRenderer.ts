@@ -4,13 +4,17 @@
  * otherwise RGBA8 with `float === false`, which widens the parity tolerance,
  * design §3.3), runs one pass per enabled rung-1 layer through the per-type
  * programs of `shaders/adjustSource.ts` with ping-pong framebuffers, and
- * blits the last pass to the canvas on demand. Pure packing lives in
+ * blits the last pass to the canvas on demand. MM221: a content (text) layer
+ * is a Canvas 2D raster of its region composited in stack order (T_CONTENT,
+ * `shaders/contentSource.ts`). Pure packing lives in
  * `uniforms.ts` (unit tested); this class needs a GPU and is exercised by the
  * workstation-only Playwright parity spec.
  */
 import { featherSigma, parseLutCached, planGeometry } from '@/lib/photo/colorMath';
-import type { PhotoDoc } from '@/lib/photo/photoTypes';
+import type { ContentLayer, PhotoDoc } from '@/lib/photo/photoTypes';
+import { rasterizeTextLayerCanvas } from '@/lib/photo/text/canvasRaster';
 import { FRAG_SRC, VERT_SRC } from './shaders/adjustSource';
+import { CONTENT_BLEND_INDEX, CONTENT_FRAG } from './shaders/contentSource';
 import { GEO_MASK_FRAG } from './shaders/maskGeoSource';
 import { DETAIL_FRAG } from './shaders/detailSource';
 import { DEHAZE_GRID, isDetailType, planDetail, type DetailPlan } from './detailPlan';
@@ -36,12 +40,20 @@ const UNIFORMS = [
   'uFillColor', 'uDir', 'uSigma', 'uInvert', 'uA', 'uU',
 ] as const;
 
+/** A content layer's pixel region in the output and its raster's supersampling factor. */
+type ContentRegion = { x0: number; y0: number; w: number; h: number; s: number };
+
 /** What the preview should draw besides the layer stack. */
 export interface RenderOptions {
   /** Mask view of the selected layer's mask: overlay (red where 0) or the mask alone. */
   maskView?: MaskView;
   /** Layer whose mask the view shows. */
   viewLayerId?: string | null;
+  /**
+   * MM221: draw text layers without supersampling (1×) while the user drags a box or a slider,
+   * then at full quality once the gesture ends: a big soft shadow costs ~16× at 4×.
+   */
+  draft?: boolean;
 }
 
 /** R8 mask texture + framebuffer. */
@@ -81,6 +93,8 @@ export class PhotoRenderer {
   private detailTmp: [Target, Target] | null = null;
   private detailTmpSize = '';
   private dehazeGrid: Target | null = null;
+  /** MM221: text layer rasters by layer id; re-made only when the layer object or the output size changes. */
+  private contentTex = new Map<string, { layer: ContentLayer; w: number; h: number; draft: boolean; tex: WebGLTexture | null; region: ContentRegion | null }>();
   /** Counts mask-texture computes (tests and the cache-hit check read it). */
   get maskComputes(): number {
     return this.masks.computes;
@@ -212,7 +226,7 @@ export class PhotoRenderer {
   }
 
   private program(define: string, fragSrc: string = FRAG_SRC): Prog {
-    const cacheKey = fragSrc === FRAG_SRC ? define : fragSrc === DETAIL_FRAG ? `detail:${define}` : `geo:${define}`;
+    const cacheKey = fragSrc === FRAG_SRC ? define : fragSrc === DETAIL_FRAG ? `detail:${define}` : fragSrc === CONTENT_FRAG ? `content:${define}` : `geo:${define}`;
     const hit = this.programs.get(cacheKey);
     if (hit) return hit;
     const gl = this.gl;
@@ -509,6 +523,23 @@ export class PhotoRenderer {
         maskTex.set(p.key, target.tex);
         continue;
       }
+      if (p.kind === 'content') {
+        const ct = this.contentTexture(p.layer, options.draft === true);
+        if (!ct) continue;
+        const prog = this.program('T_CONTENT', CONTENT_FRAG);
+        const out = this.targets[which];
+        const region = ct.region;
+        this.pass(prog, input, out, () => {
+          gl.uniform4fv(prog.loc.uP, new Float32Array([region.x0, region.y0, region.w, region.h, region.s, 0, 0, 0]));
+          gl.uniform2f(prog.loc.uSize, this.width, this.height);
+          gl.uniform1f(prog.loc.uOpacity, p.layer.opacity);
+          gl.uniform1i(prog.loc.uBlend, CONTENT_BLEND_INDEX[p.layer.blend]);
+        }, { mask: p.maskKey ? maskTex.get(p.maskKey) ?? null : null, prev: ct.tex });
+        this.lastOut = out;
+        input = out.tex;
+        which = 1 - which;
+        continue;
+      }
       if (p.kind !== 'adjust') continue;
       const layer = p.layer;
       if (isDetailType(layer.type)) {
@@ -542,6 +573,7 @@ export class PhotoRenderer {
       input = out.tex;
       which = 1 - which;
     }
+    this.pruneContent(passes);
     // Mask view of the selected layer.
     if (options.maskView && options.maskView !== 'off' && options.viewLayerId) {
       const layer = doc.layers.find((l) => l.id === options.viewLayerId);
@@ -564,6 +596,39 @@ export class PhotoRenderer {
       gl.uniform1f(copy.loc.uOpacity, 1);
       gl.uniform1i(copy.loc.uBlend, 0);
     });
+  }
+
+  /** MM221: the layer's raster texture at the current output size (Canvas 2D Path2D, `canvasRaster.ts`). */
+  private contentTexture(layer: ContentLayer, draft: boolean): { tex: WebGLTexture; region: ContentRegion } | null {
+    const gl = this.gl;
+    const hit = this.contentTex.get(layer.id);
+    // A full-quality raster serves a draft frame too; a draft raster is redrawn once the gesture ends.
+    if (hit && hit.layer === layer && hit.w === this.width && hit.h === this.height && (draft || !hit.draft)) return hit.tex && hit.region ? { tex: hit.tex, region: hit.region } : null;
+    if (hit?.tex) gl.deleteTexture(hit.tex);
+    const r = rasterizeTextLayerCanvas(layer, this.width, this.height, undefined, draft ? 1 : undefined);
+    let tex: WebGLTexture | null = null;
+    if (r) {
+      tex = gl.createTexture() as WebGLTexture;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      // The S× canvas, premultiplied on upload; CONTENT_FRAG averages each output pixel's S×S texels.
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, r.canvas as TexImageSource);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    }
+    const region = r ? { x0: r.x0, y0: r.y0, w: r.w, h: r.h, s: r.s } : null;
+    this.contentTex.set(layer.id, { layer, w: this.width, h: this.height, draft, tex, region });
+    return tex && region ? { tex, region } : null;
+  }
+
+  private pruneContent(passes: ReturnType<typeof planPasses>): void {
+    const live = new Set(passes.filter((p) => p.kind === 'content').map((p) => (p as { layer: ContentLayer }).layer.id));
+    for (const [id, e] of this.contentTex) {
+      if (live.has(id)) continue;
+      if (e.tex) this.gl.deleteTexture(e.tex);
+      this.contentTex.delete(id);
+    }
   }
 
   /** RGBA8 pixels of a rect of the canvas, top-left origin (eyedropper, histogram, parity spec). */
@@ -607,6 +672,8 @@ export class PhotoRenderer {
     this.maskTmp?.forEach((m) => this.freeMask(m));
     this.alphas.forEach((a) => gl.deleteTexture(a.tex));
     this.alphas.clear();
+    this.contentTex.forEach((e) => e.tex && gl.deleteTexture(e.tex));
+    this.contentTex.clear();
     gl.deleteTexture(this.curveTex);
     gl.deleteTexture(this.lutTex);
     this.sourceTex = null;

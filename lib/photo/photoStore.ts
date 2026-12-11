@@ -63,6 +63,11 @@ export interface PhotoState {
   markSaved: (serverRevision?: number | null) => void;
   /** Replace the doc without history (server "load theirs", draft recovery). */
   replaceDoc: (doc: PhotoDoc, serverRevision?: number | null) => void;
+  /**
+   * MM221: refresh derived data in the current doc without an undo step (re-shaped text
+   * outlines after a font loads or the output aspect changes). Never for a user edit.
+   */
+  amend: (fn: (doc: PhotoDoc) => PhotoDoc) => void;
   noteAdjustment: (type: string, param: string) => void;
 }
 
@@ -223,6 +228,13 @@ export const createPhotoStore = () =>
         dirty: false,
         ...(serverRevision !== undefined ? { serverRevision } : {}),
       })),
+
+    amend: (fn) =>
+      set((s) => {
+        if (!s.doc) return {};
+        const next = fn(s.doc);
+        return next === s.doc ? {} : { doc: next, revision: s.revision + 1 };
+      }),
 
     noteAdjustment: (type, param) => set({ lastAdjustment: { type, param } }),
   }));

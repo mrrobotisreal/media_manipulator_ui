@@ -8,12 +8,13 @@ const INPUT_TO_DOC: Record<string, string> = {
   'minimal.json': 'blank.json',
   'defaults.json': 'defaults.json',
   'clamp.json': 'clamped.json',
+  'text-layers.json': 'text-layers.json',
 };
 
 describe('PhotoDoc fixtures (shared contract with the Go sanitizer)', () => {
-  it('has the 16 valid fixtures', () => {
-    expect(docFixtures()).toHaveLength(16);
-    expect(invalidFixtures()).toHaveLength(4);
+  it('has the 17 valid fixtures', () => {
+    expect(docFixtures()).toHaveLength(17);
+    expect(invalidFixtures()).toHaveLength(6);
   });
 
   it.each(docFixtures())('%s parses and its canonical JSON equals the committed bytes', (f) => {

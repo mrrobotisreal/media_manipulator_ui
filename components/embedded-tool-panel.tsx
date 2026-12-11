@@ -49,8 +49,11 @@ import {
 } from '@/components/tools/panel-chrome';
 import { DeepLinkContext, useDeepLinkOptions } from '@/lib/assistant/toolOptions/useDeepLink';
 import type { OptionValues } from '@/lib/assistant/toolOptions/codec';
+import type { CompressTargetProps } from '@/lib/analytics/events';
 import { isVocalStemJob } from '@/lib/results/mp3Download';
 import { isStemFormatChoice, isStemOperation, stemOutputFormat, type StemFormatChoice } from '@/lib/audio/stemFormat';
+import { SPLIT_STEMS_OPERATION, stemsZipName } from '@/lib/audio/stems';
+import { useRecorderHandoff } from '@/lib/recorder/useRecorderHandoff';
 
 /**
  * Shared loading state for the code-split forms below. Module scope, not
@@ -131,6 +134,8 @@ export type EmbeddedTask =
   | 'photo_editor'
   // Medi (MM111): the launch page renders its own panel (components/assistant/landing); the literal only types the entry.
   | 'medi_guide'
+  // The recorder (MM203) renders its own panel (components/recorder) from the static /tools/recorder route; the literal only types the entry.
+  | 'screen_recorder'
   | 'png_to_jpg'
   | 'jpg_to_png'
   | 'webp_to_png'
@@ -258,6 +263,8 @@ export interface ImageFormPresets {
   defaultFilter?: string;
   /** MM116a: validated `?o=` deep-link options (lib/assistant/toolOptions), win over the defaults. */
   options?: OptionValues;
+  /** MM185: the compress-image page offers a target size in KB (JPG and WebP). */
+  targetSize?: boolean;
 }
 
 /** Output containers/codecs the embedded video converter understands. Mirrors
@@ -315,6 +322,8 @@ export interface AudioFormPresets {
   defaultFormat?: string;
   /** MM81: vocal stems' "Output format" choice; absent = "Same as input" (`auto`). */
   stemFormat?: StemFormatChoice;
+  /** MM201: the vocal remover's remove / isolate / split modes instead of a fixed operation. */
+  vocalModes?: boolean;
   /** Lock the output format select (the WAV/FLAC/OGG pages). */
   lockedFormat?: string;
   /** Open and highlight one effect section (`embed.preset` kind 'audio_effect'). */
@@ -670,7 +679,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [effectiveKind]);
 
-  const onFileChosen = (file: File) => {
+  const onFileChosen = (file: File, source?: 'recorder') => {
     setSelectedFile(file);
     setConversionJob(null);
     setConversionOptions(null);
@@ -684,6 +693,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     trackFileChoice(trackTool, file, fileKind, {
       unsupported: fileKind === 'unknown',
       limitBytes: auth?.limits?.maxFileBytes,
+      ...(source ? { source } : {}),
     });
   };
 
@@ -712,7 +722,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     if (file) onFileChosen(file);
   }, []);
 
-  const handleConvert = (data: ConversionFormData) => {
+  const handleConvert = (data: ConversionFormData, compress?: CompressTargetProps) => {
     if (!selectedFile) return;
     setConversionOptions(data);
     setConversionJob(null);
@@ -721,7 +731,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     // the clock that produces a real duration. Emitting a "conversion started" event at the
     // click, as the old code did, counted submissions that the server rejected as
     // conversions and made the funnel's success rate look worse than it was.
-    convertMutate({ file: selectedFile, options: data });
+    convertMutate({ file: selectedFile, options: data, compress });
   };
 
   // EXIF page: "Strip everything" in the inspector. Same container as the input (HEIC/TIFF/BMP
@@ -759,6 +769,8 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     }
     // MM81: a vocal stem asked for `auto`; name it by what the API resolved (or will).
     const aiOp = (conversionOptions as { ai?: { operation?: string } }).ai?.operation;
+    // MM201: a stem split is one ZIP, named like the API names it.
+    if (aiOp === SPLIT_STEMS_OPERATION) return stemsZipName(originalName);
     if (isStemOperation(aiOp)) {
       return `${nameWithoutExt}.${stemOutputFormat(conversionOptions.format, originalName, selectedFile.type, conversionJob?.options)}`;
     }
@@ -837,6 +849,10 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     lockedExtractAudioFormat,
     transcribeMode,
   });
+
+  // MM203: a recording sent here from /tools/recorder is chosen like a picked file. The
+  // focused panels (trimmer, compressor) take it in their own shell instead.
+  useRecorderHandoff(toolSlug, (file) => onFileChosen(file, 'recorder'), !specializedPanel);
   // MM178: what the upload box's limits line states (the same call the server shell makes).
   const uploadLimits = describeUploadLimits({
     defaultMediaKind,
@@ -896,6 +912,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
     effect: preset?.kind === 'image_effect' ? preset.effect : undefined,
     defaultFilter: preset?.kind === 'image_effect' ? preset.filter : undefined,
     options: deepLink,
+    targetSize: defaultTask === 'compress_image',
   };
 
   const pdfPresets: PdfFormPresets = {
@@ -930,6 +947,7 @@ const EmbeddedToolPanelInner: React.FC<EmbeddedToolPanelProps> = ({
       ? {
           aiOperation: preset.aiOperation,
           hideOperationSelect: preset.hideOperationSelect,
+          vocalModes: preset.vocalModes,
           // MM81: a vocal page's `format` is the stem choice ('auto' = same as input).
           ...(isStemOperation(preset.aiOperation)
             ? { stemFormat: isStemFormatChoice(preset.format) ? preset.format : undefined }

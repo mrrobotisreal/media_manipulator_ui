@@ -244,7 +244,7 @@ export const AudioRecorder: React.FC<{
       aria-label={labels.recording}
       className="flex flex-wrap items-center gap-3 rounded-lg border border-destructive/60 bg-destructive/10 px-3 py-2"
     >
-      <span className="size-2 rounded-full bg-destructive animate-pulse motion-reduce:animate-none" aria-hidden />
+      <span className="size-2 rounded-full bg-destructive animate-pulse" aria-hidden />
       <span className="num text-sm tabular-nums text-foreground" data-testid="recorder-elapsed">
         {formatElapsed(elapsedMs)}
         {maxMs ? ` / ${formatElapsed(maxMs)}` : ''}

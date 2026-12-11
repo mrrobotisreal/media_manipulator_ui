@@ -33,6 +33,7 @@ import {
   saveUserPreset,
   type UserPreset,
 } from '@/lib/photo/presets/userStore';
+import { layerDisplayName } from '@/lib/photo/layerOps';
 import { usePhotoStore } from '@/lib/photo/photoStore';
 import { onPresetApplied, onPresetSaved, onPresetsMigrated } from '@/lib/photo/seams';
 import { cn } from '@/lib/utils';
@@ -386,7 +387,7 @@ export function PresetsPanel() {
                           setPick(cur);
                         }}
                       />
-                      {l.name || t(`photo.layers.type.${l.type}`)}
+                      {layerDisplayName(l, t)}
                     </label>
                   </li>
                 ))}

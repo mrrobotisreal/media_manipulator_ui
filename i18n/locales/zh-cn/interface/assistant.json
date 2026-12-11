@@ -81,6 +81,29 @@
       "doAll": "执行所有步骤",
       "doStepMessage": "执行第{{n}}步：{{step}}",
       "doAllMessage": "执行计划中的所有步骤。",
+      "build": {
+        "button": "开始剪辑",
+        "stepCount_other": "{{count}} 个步骤",
+        "editCount_other": "{{count}} 次编辑",
+        "cost": "{{steps}}，将从今天的额度中消耗 {{edits}}（规划的次数已经扣过）。",
+        "costUnlimited": "{{steps}}。你的编辑次数不限。",
+        "capped_other": "你今天还剩 {{count}} 次编辑，所以剪辑会进行到第 {{n}} 步。",
+        "cappedMax": "一次剪辑最多 {{max}} 个步骤，所以这次会进行到第 {{n}} 步。",
+        "noneLeft": "今天的编辑次数已用完，所以无法开始剪辑。次数将在UTC午夜恢复。",
+        "running": "正在剪辑：第 {{n}} 步，共 {{total}} 步…",
+        "waiting": "第 {{n}} 步（共 {{total}} 步）正在等你点击“应用”。",
+        "completed": "剪辑完成。你可以单独撤销任意一步，也可以一次撤销整个剪辑。",
+        "cappedDone": "规划中其余的步骤仍在上方：等你有了编辑次数，在每一步上点击“执行这一步”。",
+        "failed": "第 {{n}} 步（共 {{total}} 步）无法完成，所以剪辑在那里停止了。",
+        "stopped": "剪辑停在了第 {{n}} 步（共 {{total}} 步）。",
+        "discarded": "你放弃了第 {{n}} 步（共 {{total}} 步），所以剪辑在那里停止了。",
+        "limit": "在第 {{n}} 步（共 {{total}} 步）时今天的编辑次数用完了，所以剪辑停止了。",
+        "error": "第 {{n}} 步（共 {{total}} 步）出了问题，所以剪辑停止了。",
+        "kept": "之前的步骤都会保留。你可以逐一撤销，也可以一次全部撤销。",
+        "undoAll": "撤销整个剪辑",
+        "undoneAll": "整个剪辑已撤销：项目已恢复到第 1 步之前的状态。",
+        "nextExport": "下一步：导出"
+      },
       "applied": "{{brand}}：{{summary}}",
       "undo": "撤销",
       "undone": "已撤销。",
@@ -113,7 +136,8 @@
           "cinematic": "电影感调色",
           "lowerThird": "添加下三分之一字幕条",
           "pauses": "缩短停顿",
-          "voice": "让人声更清晰"
+          "voice": "让人声更清晰",
+          "buildCut": "剪一个短片"
         },
         "vector": {
           "lowerThird": "滑入的下方字幕条",
@@ -141,7 +165,9 @@
         "flip": "已翻转照片",
         "crop": "已裁剪照片",
         "cropAspect": "已裁剪为{{aspect}}",
-        "cropReset": "已移除裁剪"
+        "cropReset": "已移除裁剪",
+        "addText": "已添加文字图层",
+        "updateText": "已修改{{layer}}"
       },
       "colors": {
         "red": "红色",
@@ -184,7 +210,9 @@
           "captionStyle": "已修改字幕样式",
           "captionWords_other": "已强调 {{count}} 个字幕词",
           "canvas": "已将画面比例改为 {{aspect}}",
-          "rippleRange": "剪掉了从 {{from}} 秒到 {{to}} 秒的 {{seconds}} 秒，并合拢了空隙"
+          "rippleRange": "剪掉了从 {{from}} 秒到 {{to}} 秒的 {{seconds}} 秒，并合拢了空隙",
+          "addClip": "已将 {{name}} 添加到 {{track}} 的 {{at}} 秒处",
+          "addClipEnd": "已将 {{name}} 添加到 {{track}} 末尾"
         },
         "field": {
           "opacity": "不透明度",
@@ -273,7 +301,9 @@
         "px": "px",
         "s": "秒",
         "semitones": "半音",
-        "x": "倍"
+        "x": "倍",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "转录格式",
@@ -318,6 +348,8 @@
         "trimStart": "裁剪开头",
         "trimEnd": "裁剪结尾",
         "stemFormat": "输出格式",
+        "vocalMode": "模式",
+        "stems": "音轨",
         "upscaleScale": "放大倍数",
         "faceMode": "人脸效果",
         "backgroundFill": "JPG背景",
@@ -354,7 +386,13 @@
         "textSize": "文字大小",
         "textColor": "文字颜色",
         "textGravity": "文字位置",
-        "depth": "深度"
+        "depth": "深度",
+        "speakers": "标注说话人",
+        "speakerCount": "说话人数",
+        "wordTimings": "逐词时间（JSON）",
+        "targetMB": "目标大小",
+        "targetKB": "目标大小",
+        "preset": "预设大小"
       },
       "values": {
         "Center": "居中",
@@ -427,7 +465,13 @@
         "vintage": "怀旧",
         "vocal": "人声",
         "white": "白色",
-        "black": "黑色"
+        "black": "黑色",
+        "remove": "消除人声",
+        "isolate": "分离人声",
+        "split": "拆分为音轨",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "电子邮件"
       }
     }
   }

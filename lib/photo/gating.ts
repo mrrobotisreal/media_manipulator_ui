@@ -29,7 +29,7 @@ import { isTier, isTopTier, isUnlimited, tierRank, type Tier, type TierLimits, t
 /** What an upsell offers. `none` = show the lock, offer nothing. */
 export type PhotoCta = 'signup' | 'premium' | 'pro' | 'none';
 
-export type PhotoGateReason = 'megapixels' | 'batch' | 'projects';
+export type PhotoGateReason = 'megapixels' | 'batch' | 'projects' | 'content';
 
 export type PhotoGateRequest = { kind: 'megapixels'; megapixels: number } | { kind: 'batch'; count: number };
 
@@ -66,7 +66,7 @@ function raises(higher: number | undefined, lower: number): boolean {
 }
 
 /** The first served rung above `caller` whose `field` raises the caller's. */
-function nextRaising(caller: Tier, tiers: TiersResponse, field: 'photoBatch' | 'photoProjects', current: number): Tier | null {
+function nextRaising(caller: Tier, tiers: TiersResponse, field: 'photoBatch' | 'photoProjects' | 'photoContentLayers', current: number): Tier | null {
   for (const t of servedLadder(tiers)) {
     if (tierRank(t) <= tierRank(caller)) continue;
     if (raises(rowOf(tiers, t)?.[field], current)) return t;
@@ -110,6 +110,19 @@ export function resolveProjectsGate(tier: Tier | string | undefined, used: numbe
   // Anonymous (0): no server projects at all, only the one browser-local project.
   if (limit === 0 || (used !== undefined && used >= limit)) return GATED('projects', nextRaising(caller, tiers, 'photoProjects', limit), caller);
   return { allowed: true };
+}
+
+/**
+ * MM221: the content-layer gate. `used` text layers are in the doc; adding one more is allowed
+ * while `used < photoContentLayers`. The limit is the served number (never a literal); an API
+ * without the field allows (the server answers 403 photo_content_limit on save).
+ */
+export function resolveContentGate(tier: Tier | string | undefined, used: number, tiers: TiersResponse | null | undefined): PhotoGate & { limit: number | null } {
+  const caller = callerOf(tier);
+  const limit = caller === 'operator' || !tiers ? undefined : rowOf(tiers, caller)?.photoContentLayers;
+  if (limit === undefined || isUnlimited(limit)) return { allowed: true, limit: null };
+  if (used < limit) return { allowed: true, limit };
+  return { ...GATED('content', nextRaising(caller, tiers as TiersResponse, 'photoContentLayers', limit), caller), limit };
 }
 
 /** The wire value of `photo_export_gated.upgrade_path` for a CTA. */

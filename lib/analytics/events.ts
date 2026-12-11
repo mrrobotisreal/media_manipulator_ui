@@ -215,6 +215,11 @@ export const EVENTS = {
   PHOTO_PRESETS_MIGRATED: 'photo_presets_migrated',
   // MM220: a Photoshop file (PSD, PSB) opened as one flattened picture, or refused.
   PHOTO_PSD_OPENED: 'photo_psd_opened',
+  // MM221: Compose mode and text layers (never the text itself).
+  PHOTO_MODE_CHANGED: 'photo_mode_changed',
+  PHOTO_CONTENT_LAYER_ADDED: 'photo_content_layer_added',
+  PHOTO_TEXT_EDITED: 'photo_text_edited',
+  PHOTO_CONTENT_GATED: 'photo_content_gated',
 
   // --- Medi (code name assistant, MM107) --------------------------------------
   // One vocabulary for the guide and the three copilots: every event carries
@@ -240,6 +245,9 @@ export const EVENTS = {
   // MM116b: Medi proposed a single-tool job (the confirmation card was shown) / the visitor pressed its button.
   ASSISTANT_JOB_PROPOSED: 'assistant_job_proposed',
   ASSISTANT_JOB_CONFIRMED: 'assistant_job_confirmed',
+  // MM210: "Build it" carried a Darkroom plan through its steps (started / ended).
+  ASSISTANT_BUILD_STARTED: 'assistant_build_started',
+  ASSISTANT_BUILD_COMPLETED: 'assistant_build_completed',
   ASSISTANT_LIMIT_HIT: 'assistant_limit_hit',
 
   // --- Video / audio summary (MM75) -----------------------------------------
@@ -292,6 +300,13 @@ export const EVENTS = {
   GENERAL_FEEDBACK_OPENED: 'general_feedback_opened',
   GENERAL_FEEDBACK_SENT: 'general_feedback_sent',
 
+  // --- Recorder (MM203) -------------------------------------------------------
+  // /tools/recorder (screen, camera, microphone) and Darkroom's media bin Record. The
+  // file is made in the browser and nothing is uploaded until the visitor sends it on,
+  // so these two are its only record. Tool funnel: they carry `tool_slug`.
+  RECORDER_STARTED: 'recorder_started',
+  RECORDER_COMPLETED: 'recorder_completed',
+
   // --- AI app connector (MM208, design DARKROOM_AGENT_MCP.md) -----------------
   // The consent page's Allow, Account "Connected apps" Disconnect, and each tool call the linked
   // Darkroom tab answers. `app` is the closed vocabulary the API derives from the app's address,
@@ -299,6 +314,8 @@ export const EVENTS = {
   CONNECTOR_CONNECTED: 'connector_connected',
   CONNECTOR_REVOKED: 'connector_revoked',
   CONNECTOR_CALL: 'connector_call',
+  // MM209: Stop on Darkroom's "an AI app is editing" banner.
+  CONNECTOR_STOPPED: 'connector_stopped',
 
   // --- Quality --------------------------------------------------------------
   CLIENT_ERROR: 'client_error',
@@ -459,6 +476,10 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   photo_preset_saved: PRIORITY_NORMAL,
   photo_presets_migrated: PRIORITY_NORMAL,
   photo_psd_opened: PRIORITY_NORMAL,
+  photo_mode_changed: PRIORITY_NORMAL,
+  photo_content_layer_added: PRIORITY_NORMAL,
+  photo_text_edited: PRIORITY_LOW,
+  photo_content_gated: PRIORITY_HIGH,
   photo_compare_used: PRIORITY_LOW,
   photo_project_saved: PRIORITY_NORMAL,
   photo_export_started: PRIORITY_HIGH,
@@ -483,6 +504,8 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   assistant_auto_apply_toggled: PRIORITY_NORMAL,
   assistant_job_proposed: PRIORITY_NORMAL,
   assistant_job_confirmed: PRIORITY_HIGH,
+  assistant_build_started: PRIORITY_NORMAL,
+  assistant_build_completed: PRIORITY_HIGH,
   assistant_limit_hit: PRIORITY_CRITICAL,
 
   // Video / audio summary (MM75)
@@ -520,10 +543,15 @@ export const EVENT_PRIORITY: Record<EventName, Priority> = {
   general_feedback_opened: PRIORITY_NORMAL,
   general_feedback_sent: PRIORITY_NORMAL,
 
+  // Recorder (MM203)
+  recorder_started: PRIORITY_HIGH,
+  recorder_completed: PRIORITY_HIGH,
+
   // AI app connector (MM208)
   connector_connected: PRIORITY_HIGH,
   connector_revoked: PRIORITY_HIGH,
   connector_call: PRIORITY_NORMAL,
+  connector_stopped: PRIORITY_HIGH,
 
   // Quality
   client_error: PRIORITY_HIGH,
@@ -609,7 +637,8 @@ export interface FileSelectedProps {
   size_bytes: number;
   file_size_mb?: number;
   media_kind?: MediaKind;
-  source?: 'picker' | 'drop' | 'paste';
+  /** `recorder` (MM203): a recording handed on from the recorder to this tool. */
+  source?: 'picker' | 'drop' | 'paste' | 'recorder';
 }
 
 export interface FileRejectedProps {
@@ -636,15 +665,32 @@ export interface UploadFailedProps {
   transport?: 'post' | 'presigned_put';
 }
 
-export interface JobStartedProps {
+/**
+ * MM185: how a compression was asked for, on job_started and repeated on its terminal event.
+ * Only compress video / compress image send these.
+ */
+export interface CompressTargetProps {
+  /** `quality` (level or quality number) or `target_size` (a size in bytes). */
+  compress_mode?: 'quality' | 'target_size';
+  /** The size the visitor asked for, in bytes (target_size only). */
+  target_size_bytes?: number;
+  /** The chip that set the size (video discord|whatsapp|email, image 50kb|100kb|200kb|1mb), or `custom`. */
+  target_preset?: string;
+}
+
+export interface JobStartedProps extends CompressTargetProps {
   job_id: string;
   /** A stable hash of the option set, so popular configurations are countable. */
   options_hash?: string;
   target_format?: string;
   source_format?: string;
+  /** MM201: a vocal remover stem split's count (2, 4 or 6). */
+  stems?: 2 | 4 | 6;
+  /** MM200: transcription only, whether speaker labels were asked for. */
+  speakers?: 'on' | 'off';
 }
 
-export interface JobCompletedProps {
+export interface JobCompletedProps extends CompressTargetProps {
   job_id: string;
   /** From lib/analytics/jobTimings, never from component state. */
   duration_ms?: number;
@@ -652,13 +698,21 @@ export interface JobCompletedProps {
   output_format?: string;
   /** Accepted → processing wait on the shared GPU queue, when the API reports it. */
   queue_wait_ms?: number;
+  /** MM201: a stem split repeats the count it started with. */
+  stems?: 2 | 4 | 6;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
-export interface JobFailedProps {
+export interface JobFailedProps extends CompressTargetProps {
   job_id: string;
   duration_ms?: number;
   reason?: string;
   stage?: string;
+  /** MM201: a stem split repeats the count it started with. */
+  stems?: 2 | 4 | 6;
+  /** MM200: transcription only, repeated from job_started. */
+  speakers?: 'on' | 'off';
 }
 
 export interface ResultPreviewedProps {
@@ -1520,6 +1574,35 @@ export interface PhotoExportCompletedProps {
   ms: string;
   /** vectorBytesBucket of the result (absent for a batch). */
   bytes_bucket?: string;
+  /** MM221: countBucket of the content (text) layers in the exported doc. */
+  content_layers?: string;
+}
+
+/** MM221: the Develop / Compose switch (or a ?mode=compose deep link); the mode switched to. */
+export interface PhotoModeChangedProps {
+  mode: 'develop' | 'compose';
+}
+/** MM221: a content layer was added (Text tool or a Medi add_text). */
+export interface PhotoContentLayerAddedProps {
+  kind: 'text';
+}
+/**
+ * MM221: a text layer's text or style changed, at most once per layer per 10 s. `scripts` is
+ * `textScriptsProp` (closed list, comma-joined); `lines` a bucket 1|2-3|4-10|11+. Never the text.
+ */
+export interface PhotoTextEditedProps {
+  family: string;
+  scripts: string;
+  lines: '1' | '2-3' | '4-10' | '11+';
+  has_outline: boolean;
+  has_shadow: boolean;
+  has_background: boolean;
+}
+/** MM221: the plan's content-layer cap (`photoContentLayers`) stopped an add, or the server refused with photo_content_limit. */
+export interface PhotoContentGatedProps {
+  kind: 'text';
+  limit: number;
+  tier: Tier;
 }
 
 export interface PhotoExportFailedProps {
@@ -1702,6 +1785,25 @@ export interface AssistantJobConfirmedProps {
   mode: 'run' | 'open';
   quota_metric: AssistantJobQuotaMetricProp;
 }
+/** MM210: steps of a Medi build, bucketed (never step text). */
+export type AssistantBuildStepsBucket = '0' | '1' | '2-3' | '4-6' | '7-10' | '11+';
+export type AssistantBuildOutcome = 'completed' | 'step_failed' | 'stopped' | 'discarded' | 'limit' | 'error';
+export interface AssistantBuildStartedProps {
+  surface: AssistantSurfaceProp;
+  /** Steps the build will run. */
+  steps_bucket: Exclude<AssistantBuildStepsBucket, '0'>;
+  /** The plan was longer than today's edits left; the build runs up to that point. */
+  capped: boolean;
+  /** Off: each step waits for Apply. */
+  auto_apply: boolean;
+}
+export interface AssistantBuildCompletedProps {
+  surface: AssistantSurfaceProp;
+  steps_bucket: Exclude<AssistantBuildStepsBucket, '0'>;
+  /** Steps that landed. */
+  done_bucket: AssistantBuildStepsBucket;
+  outcome: AssistantBuildOutcome;
+}
 export interface AssistantLimitHitProps {
   surface: AssistantSurfaceProp;
   tier: Tier;
@@ -1859,6 +1961,37 @@ export interface GeneralFeedbackSentProps {
   chars_bucket: FeedbackCharsBucketProp;
 }
 
+/* ---------------------------------------------------------------------------
+ * Recorder (MM203). Closed vocabularies and buckets only: never a file name, a
+ * window or tab title, a device label or the media.
+ * ------------------------------------------------------------------------- */
+
+export type RecorderModeProp = 'screen' | 'camera' | 'audio';
+export type RecorderSurfaceProp = 'tool_page' | 'darkroom';
+/** The sound actually captured: none, the microphone, the shared tab's or system's sound, or both mixed. */
+export type RecorderAudioProp = 'none' | 'mic' | 'system' | 'mic_system';
+/** recorderLengthBucket (lib/analytics/buckets.ts): lower bound inclusive. */
+export type RecorderLengthBucket = '0-10' | '10-30' | '30-60' | '60-300' | '300-1800' | '1800+';
+export type RecorderStoppedByProp = 'user' | 'limit' | 'source_ended' | 'error' | 'recovered';
+export type RecorderFinalizeProp = 'remuxed' | 'native' | 'failed';
+
+export interface RecorderStartedProps {
+  mode: RecorderModeProp;
+  surface: RecorderSurfaceProp;
+  audio: RecorderAudioProp;
+}
+
+export interface RecorderCompletedProps {
+  mode: RecorderModeProp;
+  surface: RecorderSurfaceProp;
+  length_bucket: RecorderLengthBucket;
+  /** fileSizeBucket: <10mb | 10-100mb | 100mb-1gb | 1gb+. */
+  size_bucket: string;
+  container: 'webm' | 'mp4';
+  stopped_by: RecorderStoppedByProp;
+  finalize: RecorderFinalizeProp;
+}
+
 /** MM208: the app a connector grant belongs to (from its address, never its registered name). */
 export type ConnectorAppProp = 'claude' | 'chatgpt' | 'other';
 
@@ -1873,10 +2006,23 @@ export interface ConnectorRevokedProps {
   entry: 'account';
 }
 
+/** MM209: the connector's tool groups (the API's toolspec.go). */
+export type ConnectorToolGroupProp = 'read' | 'cut' | 'look' | 'frame' | 'text' | 'time' | 'sound' | 'marker' | 'plan' | 'build';
+
 export interface ConnectorCallProps {
-  /** The tool's fixed name (`get_project`, `add_text` today). */
+  /** The tool's fixed name (`get_project`, `split`, `grade`, `propose_plan`, ...). */
   tool: string;
+  /** MM209: the tool's group. */
+  group: ConnectorToolGroupProp;
   outcome: 'ok' | 'refused' | 'error';
+}
+
+/** MM209: the user pressed Stop on Darkroom's AI app banner. */
+export interface ConnectorStoppedProps {
+  /** The app that last acted on the tab. */
+  app: ConnectorAppProp;
+  /** AI app calls the tab answered this session. */
+  calls_bucket: '0' | '1' | '2-5' | '6-20' | '21+';
 }
 
 export interface ClientErrorProps {
@@ -2036,6 +2182,10 @@ export interface EventPropsMap {
   photo_preset_saved: PhotoPresetSavedProps;
   photo_presets_migrated: PhotoPresetsMigratedProps;
   photo_psd_opened: PhotoPsdOpenedProps;
+  photo_mode_changed: PhotoModeChangedProps;
+  photo_content_layer_added: PhotoContentLayerAddedProps;
+  photo_text_edited: PhotoTextEditedProps;
+  photo_content_gated: PhotoContentGatedProps;
   photo_compare_used: PhotoCompareUsedProps;
   photo_project_saved: PhotoProjectSavedProps;
   photo_export_started: PhotoExportStartedProps;
@@ -2059,6 +2209,8 @@ export interface EventPropsMap {
   assistant_auto_apply_toggled: AssistantAutoApplyToggledProps;
   assistant_job_proposed: AssistantJobProposedProps;
   assistant_job_confirmed: AssistantJobConfirmedProps;
+  assistant_build_started: AssistantBuildStartedProps;
+  assistant_build_completed: AssistantBuildCompletedProps;
   assistant_limit_hit: AssistantLimitHitProps;
 
   summary_generated: SummaryGeneratedProps;
@@ -2089,9 +2241,13 @@ export interface EventPropsMap {
   general_feedback_opened: GeneralFeedbackOpenedProps;
   general_feedback_sent: GeneralFeedbackSentProps;
 
+  recorder_started: RecorderStartedProps;
+  recorder_completed: RecorderCompletedProps;
+
   connector_connected: ConnectorConnectedProps;
   connector_revoked: ConnectorRevokedProps;
   connector_call: ConnectorCallProps;
+  connector_stopped: ConnectorStoppedProps;
 
   client_error: ClientErrorProps;
   web_vital: WebVitalProps;

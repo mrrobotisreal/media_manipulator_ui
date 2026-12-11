@@ -130,4 +130,28 @@ describe('TranscriptView', () => {
     expect(screen.getByText('Silence only')).toBeTruthy();
     expect(screen.getByText(/AI summary/)).toBeTruthy();
   });
+  it('MM200: shows the speaker on each line and the speaker count, and finds lines by speaker', () => {
+    const labelled: TranscribeResult = {
+      ...base,
+      speakerCount: 2,
+      segments: [
+        { id: 0, start: 1, end: 3, text: 'Hello world', speaker: 'Speaker 1' },
+        { id: 1, start: 4, end: 6, text: 'Another HELLO here', speaker: 'Speaker 2' },
+        { id: 2, start: 7, end: 9, text: 'Goodbye', speaker: 'Speaker 1' },
+      ],
+    };
+    const { container } = view({ result: labelled });
+    const names = screen.getAllByTestId('cue-speaker').map((n) => n.textContent);
+    expect(names).toEqual(['Speaker 1:', 'Speaker 2:', 'Speaker 1:']);
+    expect(container.querySelector('[data-row="1"]')?.textContent).toContain('Speaker 2:Another HELLO here');
+    expect(screen.getByText(/Speakers: 2/)).toBeTruthy();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'speaker 2' } });
+    expect(container.querySelectorAll('mark').length).toBe(1);
+  });
+
+  it('MM200: a transcript without speaker labels shows no speaker names', () => {
+    view();
+    expect(screen.queryAllByTestId('cue-speaker')).toHaveLength(0);
+    expect(screen.queryByText(/Speakers:/)).toBeNull();
+  });
 });

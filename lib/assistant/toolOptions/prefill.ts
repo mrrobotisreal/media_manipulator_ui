@@ -36,6 +36,8 @@ export function imageFormDefaults(o: OptionValues): Dict {
   return drop({
     format: o.format,
     quality: o.quality,
+    // MM185: the compress-image target, in KB on the link and in bytes on the form.
+    targetSizeBytes: typeof o.targetKB === 'number' ? o.targetKB * 1000 : undefined,
     width: o.width,
     height: o.height,
     filter: o.filter,
@@ -59,6 +61,8 @@ export function videoFormDefaults(o: OptionValues): Dict {
   return drop({
     format: o.format,
     quality: o.quality,
+    // MM185: the compress-image target, in KB on the link and in bytes on the form.
+    targetSizeBytes: typeof o.targetKB === 'number' ? o.targetKB * 1000 : undefined,
     width: o.width,
     height: o.height,
     preserveAspectRatio: o.preserveAspectRatio,
@@ -107,6 +111,6 @@ export function pdfFormDefaults(o: OptionValues): Dict {
 }
 
 /** Compressor: level wins; `crf` is sent as the exact override. */
-export function compressorState(o: OptionValues): { level?: string; crf?: number; format?: string; codec?: string; resolution?: string; stripAudio?: boolean } {
-  return drop({ level: o.level, crf: o.crf, format: o.format, codec: o.codec, resolution: o.resolution, stripAudio: o.stripAudio }) as never;
+export function compressorState(o: OptionValues): { level?: string; crf?: number; format?: string; codec?: string; resolution?: string; stripAudio?: boolean; targetMB?: number; preset?: string } {
+  return drop({ level: o.level, crf: o.crf, format: o.format, codec: o.codec, resolution: o.resolution, stripAudio: o.stripAudio, targetMB: o.targetMB, preset: o.preset }) as never;
 }

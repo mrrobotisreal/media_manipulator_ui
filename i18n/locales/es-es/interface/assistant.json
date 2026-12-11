@@ -81,6 +81,35 @@
       "doAll": "Hacer todos los pasos",
       "doStepMessage": "Haz el paso {{n}}: {{step}}",
       "doAllMessage": "Haz todos los pasos del plan.",
+      "build": {
+        "button": "Montarlo",
+        "stepCount_one": "{{count}} paso",
+        "stepCount_many": "{{count}} pasos",
+        "stepCount_other": "{{count}} pasos",
+        "editCount_one": "{{count}} edición",
+        "editCount_many": "{{count}} ediciones",
+        "editCount_other": "{{count}} ediciones",
+        "cost": "{{steps}}, {{edits}} de tu cupo de hoy (el plan ya está pagado).",
+        "costUnlimited": "{{steps}}. Tus ediciones son ilimitadas.",
+        "capped_one": "Hoy te queda {{count}} edición, así que el montaje llega hasta el paso {{n}}.",
+        "capped_many": "Hoy te quedan {{count}} ediciones, así que el montaje llega hasta el paso {{n}}.",
+        "capped_other": "Hoy te quedan {{count}} ediciones, así que el montaje llega hasta el paso {{n}}.",
+        "cappedMax": "Un montaje hace como máximo {{max}} pasos, así que este llega hasta el paso {{n}}.",
+        "noneLeft": "Hoy no te quedan ediciones, así que el montaje no puede empezar. Se renuevan a medianoche UTC.",
+        "running": "Montando: paso {{n}} de {{total}}…",
+        "waiting": "El paso {{n}} de {{total}} espera a que pulses Aplicar.",
+        "completed": "El montaje está listo. Deshaz cualquier paso por separado o todo el montaje de una vez.",
+        "cappedDone": "El resto del plan sigue arriba: pulsa «Hacer este paso» en cada uno cuando vuelvas a tener ediciones.",
+        "failed": "No se pudo hacer el paso {{n}} de {{total}}, así que el montaje se detuvo ahí.",
+        "stopped": "El montaje se detuvo en el paso {{n}} de {{total}}.",
+        "discarded": "Descartaste el paso {{n}} de {{total}}, así que el montaje se detuvo ahí.",
+        "limit": "Las ediciones de hoy se acabaron en el paso {{n}} de {{total}}, así que el montaje se detuvo.",
+        "error": "Algo falló en el paso {{n}} de {{total}}, así que el montaje se detuvo.",
+        "kept": "Los pasos anteriores se conservan. Deshazlos uno a uno o todos a la vez.",
+        "undoAll": "Deshacer todo el montaje",
+        "undoneAll": "Todo el montaje está deshecho: el proyecto ha vuelto a como estaba antes del paso 1.",
+        "nextExport": "Siguiente: exportar"
+      },
       "applied": "{{brand}}: {{summary}}",
       "undo": "Deshacer",
       "undone": "Deshecho.",
@@ -114,7 +143,8 @@
           "cinematic": "Etalonaje cinematográfico",
           "lowerThird": "Añadir un rótulo inferior",
           "pauses": "Recortar las pausas",
-          "voice": "Que la voz se oiga más clara"
+          "voice": "Que la voz se oiga más clara",
+          "buildCut": "Montar un corte breve"
         },
         "vector": {
           "lowerThird": "Rótulo inferior que entra deslizándose",
@@ -142,7 +172,9 @@
         "flip": "He volteado la foto",
         "crop": "He recortado la foto",
         "cropAspect": "He recortado a {{aspect}}",
-        "cropReset": "He quitado el recorte"
+        "cropReset": "He quitado el recorte",
+        "addText": "He añadido una capa de texto",
+        "updateText": "He modificado la capa {{layer}}"
       },
       "colors": {
         "red": "rojo",
@@ -190,7 +222,9 @@
           "captionWords_many": "{{count}} palabras de subtítulos enfatizadas",
           "canvas": "Formato de imagen cambiado a {{aspect}}",
           "keyframes_many": "{{clip}} animado con {{count}} fotogramas clave",
-          "rippleRange": "Cortados {{seconds}} s de {{from}} s a {{to}} s y cerrado el hueco"
+          "rippleRange": "Cortados {{seconds}} s de {{from}} s a {{to}} s y cerrado el hueco",
+          "addClip": "{{name}} añadido a {{track}} en {{at}} s",
+          "addClipEnd": "{{name}} añadido al final de {{track}}"
         },
         "field": {
           "opacity": "Opacidad",
@@ -281,7 +315,9 @@
         "px": "px",
         "s": "s",
         "semitones": "semitonos",
-        "x": "x"
+        "x": "x",
+        "MB": "MB",
+        "KB": "KB"
       },
       "fields": {
         "format": "Formato de la transcripción",
@@ -326,6 +362,8 @@
         "trimStart": "Recortar inicio",
         "trimEnd": "Recortar final",
         "stemFormat": "Formato de salida",
+        "vocalMode": "Modo",
+        "stems": "Pistas",
         "upscaleScale": "Factor de escalado",
         "faceMode": "Efecto en caras",
         "backgroundFill": "Fondo del JPG",
@@ -362,7 +400,13 @@
         "textSize": "Tamaño del texto",
         "textColor": "Color del texto",
         "textGravity": "Posición del texto",
-        "depth": "Profundidad"
+        "depth": "Profundidad",
+        "speakers": "Etiquetar hablantes",
+        "speakerCount": "Número de hablantes",
+        "wordTimings": "Tiempos por palabra (JSON)",
+        "targetMB": "Tamaño objetivo",
+        "targetKB": "Tamaño objetivo",
+        "preset": "Tamaño predefinido"
       },
       "values": {
         "Center": "Centro",
@@ -435,7 +479,13 @@
         "vintage": "Vintage",
         "vocal": "Voz",
         "white": "Blanco",
-        "black": "Negro"
+        "black": "Negro",
+        "remove": "Quitar voz",
+        "isolate": "Aislar voz",
+        "split": "Separar en pistas",
+        "discord": "Discord",
+        "whatsapp": "WhatsApp",
+        "email": "Correo"
       }
     }
   }

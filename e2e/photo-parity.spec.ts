@@ -26,6 +26,14 @@ const MM98_DOCS = ['masks-all-kinds', 'masks-named', 'geometry-rotate-crop', 'ge
 // MM99: detail ops. Convolution mean <= 1.5 / max <= 8; noise reduction (and dehaze: the preview uses a sampled
 // 99.5th percentile) mean <= 3 / max <= 12; grain exact up to the float colour buffer.
 const MM99_DOCS = ['detail-all', 'sharpen-only', 'vignette-grain', 'grain-only', 'dehaze-negative', 'clarity-texture-blur'];
+// MM221: text layers, tolerance class `text` (mean <= 0.5, p99 <= 8, max <= 64) over the text layers'
+// bounds, on colour premultiplied by alpha and on alpha (the measure `photo_render.py --selftest` uses).
+// Outside the bounds the colour-op class applies. The preview is a third filler (Canvas 2D at 4×,
+// averaged in the shader) against the reference's exact area, so mean and p99 get the same small
+// browser allowance the colour classes give the RGBA8 path (+0.25 / +2). Measured on the laptop
+// (Chromium, Metal) 2026-12-10: worst mean 0.59 and p99 9 (text_small_watermark), max 64
+// (text_latin_outline_shadow).
+const MM221_DOCS = ['text_adjust_over_text', 'text_arabic_hebrew', 'text_background_box', 'text_devanagari_cjk', 'text_latin_outline_shadow', 'text_masked_blend', 'text_rotated_wrap', 'text_small_watermark'];
 const MANIFEST = JSON.parse(readFileSync(join(FIX, 'golden-manifest.json'), 'utf8')) as Record<string, { width: number; height: number; borderPx: number }>;
 const docPath = (doc: string) => (existsSync(join(FIX, 'docs', `${doc}.json`)) ? join(FIX, 'docs', `${doc}.json`) : join(FIX, 'golden-docs', `${doc}.json`));
 
@@ -89,6 +97,75 @@ test.describe('Aperture preview vs goldens', () => {
         expect(stats.mean).toBeLessThanOrEqual((nr ? 3 : detail ? 1.5 : 1.0) + (stats.float ? 0 : 0.5));
         if (!detail) expect(stats.p99).toBeLessThanOrEqual(2 + extra);
         expect(stats.max).toBeLessThanOrEqual((nr ? 12 : detail ? 8 : 4) + extra);
+      });
+    }
+  }
+});
+
+// MM221: the text layers' bounds are computed in Node with the reference helpers (the same region
+// the server's selftest uses), then the browser renders and returns pixels for the comparison.
+test.describe('Aperture text layers: preview vs goldens (class text)', () => {
+  for (const doc of MM221_DOCS) {
+    for (const image of IMAGES) {
+      test(`${doc} / ${image}`, async ({ page }) => {
+        const { parsePhotoDoc, isContentLayer } = await import('../lib/photo/photoTypes');
+        const { layerDrawList, layerRegion } = await import('../lib/photo/text/raster');
+        await page.goto('/photo/new?parity=1');
+        await page.waitForFunction(() => !!(window as unknown as { __photoParity?: unknown }).__photoParity);
+        const docJson = JSON.parse(readFileSync(docPath(doc), 'utf8'));
+        const parsed = parsePhotoDoc(docJson);
+        if (!parsed.ok) throw new Error(parsed.error);
+        const imageB64 = readFileSync(join(FIX, 'images', `${image}.png`)).toString('base64');
+        const goldenB64 = readFileSync(join(FIX, 'goldens', `${doc}.${image}.png`)).toString('base64');
+        const px = await page.evaluate(
+          async ({ docJson, imageB64, goldenB64 }) => {
+            const decode = async (b64: string) => {
+              const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+              const c = new OffscreenCanvas(bmp.width, bmp.height);
+              const g = c.getContext('2d') as OffscreenCanvasRenderingContext2D;
+              g.drawImage(bmp, 0, 0);
+              return { bmp, data: Array.from(g.getImageData(0, 0, bmp.width, bmp.height).data) };
+            };
+            const { PhotoRenderer } = (window as unknown as { __photoParity: { PhotoRenderer: new (c: HTMLCanvasElement) => { setSource(s: ImageBitmap, w: number, h: number): void; render(d: unknown): void; readPixels(): Uint8Array; width: number; height: number } } }).__photoParity;
+            const src = await decode(imageB64);
+            const gold = await decode(goldenB64);
+            const r = new PhotoRenderer(document.createElement('canvas'));
+            r.setSource(src.bmp, src.bmp.width, src.bmp.height);
+            r.render(docJson);
+            return { got: Array.from(r.readPixels()), gold: gold.data, w: r.width, h: r.height };
+          },
+          { docJson, imageB64, goldenB64 },
+        );
+        const inText = new Uint8Array(px.w * px.h);
+        for (const l of parsed.doc.layers) {
+          if (!isContentLayer(l) || !l.enabled) continue;
+          const list = layerDrawList(l, px.w, px.h);
+          const reg = list ? layerRegion(list, px.w, px.h) : null;
+          if (!reg) continue;
+          for (let y = reg.y0; y < reg.y0 + reg.h; y += 1) inText.fill(1, y * px.w + reg.x0, y * px.w + reg.x0 + reg.w);
+        }
+        const inside: number[] = [];
+        let outsideMax = 0;
+        for (let p = 0; p < px.w * px.h; p += 1) {
+          const i = p * 4;
+          const ga = px.gold[i + 3];
+          const wa = px.got[i + 3];
+          if (inText[p]) {
+            for (let k = 0; k < 3; k += 1) inside.push(Math.round(Math.abs((px.got[i + k] * wa) / 255 - (px.gold[i + k] * ga) / 255)));
+            inside.push(Math.abs(wa - ga));
+          } else if (ga !== 0) {
+            // Premultiplied, as inside: a colour at alpha 1/255 does not survive the GPU's premultiplied
+            // round trip and is not visible (the existing docs above compare it straight).
+            for (let k = 0; k < 3; k += 1) outsideMax = Math.max(outsideMax, Math.round(Math.abs((px.got[i + k] * wa) / 255 - (px.gold[i + k] * ga) / 255)));
+            outsideMax = Math.max(outsideMax, Math.abs(wa - ga));
+          }
+        }
+        inside.sort((a, b) => a - b);
+        const mean = inside.reduce((s, v) => s + v, 0) / Math.max(1, inside.length);
+        expect(mean).toBeLessThanOrEqual(0.5 + 0.25);
+        expect(inside[Math.floor(inside.length * 0.99)] ?? 0).toBeLessThanOrEqual(8 + 2);
+        expect(inside[inside.length - 1] ?? 0).toBeLessThanOrEqual(64);
+        expect(outsideMax).toBeLessThanOrEqual(4 + 2);
       });
     }
   }

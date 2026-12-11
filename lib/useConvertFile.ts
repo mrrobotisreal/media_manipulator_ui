@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import type { ConversionFormData } from '@/schemas/types';
 import { useLocalization } from '@/i18n/useLocalization';
 import { authedFetch } from '@/lib/auth/authedFetch';
+import { noteJobStems, stemsPropOf } from '@/lib/analytics/jobStems';
 import { getBaseURL, getFileType } from '@/lib/utils';
 import {
   analytics,
@@ -19,9 +20,45 @@ import {
   trackUploadStarted,
   type MediaKind,
 } from '@/lib/analytics';
+import type { CompressTargetProps } from '@/lib/analytics/events';
 
 export interface UploadFileResponse {
   jobId: string;
+}
+
+/**
+ * MM185: the API refused a compress-to-size job before encoding (HTTP 422, reason
+ * `target_too_small`) because the target is below the smallest size the video's length allows.
+ * The panel turns `minimumBytes` into "the smallest possible is about N MB, or trim the video".
+ */
+export class TargetTooSmallError extends Error {
+  readonly reason = 'target_too_small';
+  constructor(
+    readonly minimumBytes: number,
+    readonly targetBytes: number,
+    readonly status: number,
+    serverMessage: string,
+  ) {
+    super(serverMessage);
+    this.name = 'TargetTooSmallError';
+  }
+}
+
+/** Reads a refusal body; a `target_too_small` one becomes a TargetTooSmallError, else null. */
+export async function targetRefusal(response: Response): Promise<TargetTooSmallError | null> {
+  if (response.status !== 422) return null;
+  try {
+    const body = (await response.clone().json()) as { error?: unknown; reason?: unknown; minimumBytes?: unknown; targetBytes?: unknown };
+    if (body?.reason !== 'target_too_small' || typeof body.minimumBytes !== 'number') return null;
+    return new TargetTooSmallError(
+      body.minimumBytes,
+      typeof body.targetBytes === 'number' ? body.targetBytes : 0,
+      response.status,
+      typeof body.error === 'string' ? body.error : 'The target size is too small for this video.',
+    );
+  } catch {
+    return null;
+  }
 }
 
 type UploadPhase = 'idle' | 'requesting-url' | 'uploading-to-s3' | 'finalizing' | 'processing';
@@ -44,7 +81,7 @@ const uploadFile = async (file: File, options: ConversionFormData): Promise<{ jo
   });
 
   if (!response.ok) {
-    throw new Error(`Upload failed: ${response.statusText}`);
+    throw (await targetRefusal(response)) ?? new Error(`Upload failed: ${response.statusText}`);
   }
 
   return response.json();
@@ -124,14 +161,21 @@ const uploadVideoViaS3 = async (
     }),
   });
   if (!completeResponse.ok) {
-    throw new Error(`Failed to finalize video upload: ${completeResponse.statusText}`);
+    throw (await targetRefusal(completeResponse)) ?? new Error(`Failed to finalize video upload: ${completeResponse.statusText}`);
   }
   setPhase('processing');
   return completeResponse.json();
 };
 
+/** What a convert call submits. `compress` tags a compress video / compress image job (MM185). */
+export interface ConvertVariables {
+  file: File;
+  options: ConversionFormData;
+  compress?: CompressTargetProps;
+}
+
 interface UseConvertFileReturns {
-  mutate: ({ file, options }: { file: File, options: ConversionFormData }) => void;
+  mutate: (variables: ConvertVariables) => void;
   isPending: boolean;
   isError: boolean;
   error: Error | null;
@@ -139,13 +183,17 @@ interface UseConvertFileReturns {
   uploadPhase: UploadPhase;
 }
 
-const useConvertFile = (onSuccess: (res: UploadFileResponse) => void): UseConvertFileReturns => {
+const useConvertFile = (
+  onSuccess: (res: UploadFileResponse) => void,
+  /** Called after the hook's own reporting; MM185's compressor shows a too-small target in place. */
+  onError?: (error: Error) => void,
+): UseConvertFileReturns => {
   const { t } = useLocalization('interface');
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadPhase, setUploadPhase] = useState<UploadPhase>('idle');
 
   const conversionMutation = useMutation({
-    mutationFn: ({ file, options }: { file: File; options: ConversionFormData }) => {
+    mutationFn: ({ file, options }: ConvertVariables) => {
       const mediaKind = normalizeMediaKind(getFileType(file));
       if (getFileType(file) === 'video') {
         return uploadVideoViaS3(file, options, setUploadPhase, setUploadProgress, mediaKind);
@@ -175,13 +223,17 @@ const useConvertFile = (onSuccess: (res: UploadFileResponse) => void): UseConver
       // getToolSlug(), not null. This hook serves the homepage converter AND every /tools
       // page that uses the generic panel, so a hardcoded slug would be wrong somewhere;
       // passing null made peekJobToolSlug useless for the highest-volume tool on the site.
-      markJobStarted(data.jobId, getToolSlug(), mediaKind);
+      markJobStarted(data.jobId, getToolSlug(), mediaKind, variables.compress);
+      noteJobStems(data.jobId, variables.options);
       analytics.track(
         EVENTS.JOB_STARTED,
         {
           job_id: data.jobId,
           source_format: safeFileExtension(variables.file.name),
           target_format: variables.options.format,
+          ...variables.compress,
+          // MM201: a stem split's count; nothing for every other job.
+          ...stemsPropOf(variables.options),
         },
         { job_id: data.jobId, media_kind: mediaKind },
       );
@@ -192,15 +244,21 @@ const useConvertFile = (onSuccess: (res: UploadFileResponse) => void): UseConver
       console.error('Conversion failed:', error);
       // Two events, deliberately. upload_failed is the funnel-stage signal (priority 0 —
       // a lost conversion); client_error is the engineering signal, deduped and capped.
+      const tooSmall = error instanceof TargetTooSmallError ? error : null;
       analytics.track(
         EVENTS.UPLOAD_FAILED,
         {
-          reason: error.message || 'unknown',
+          // MM185: a target below the video's smallest possible size is a refusal, not a fault.
+          reason: tooSmall ? tooSmall.reason : error.message || 'unknown',
+          ...(tooSmall ? { status: tooSmall.status } : {}),
           size_bytes: variables.file.size,
           transport: getFileType(variables.file) === 'video' ? 'presigned_put' : 'post',
         },
         { media_kind: normalizeMediaKind(getFileType(variables.file)) },
       );
+      onError?.(error);
+      // The panel explains a too-small target in place (with the smallest size); no toast, no error report.
+      if (tooSmall) return;
       reportError(analytics, error, { stage: 'conversion_upload' });
       toast.error(t('error:toasts.conversionStartFailed'), {
         description: error.message || t('error:toasts.unexpectedFallback'),
@@ -209,7 +267,7 @@ const useConvertFile = (onSuccess: (res: UploadFileResponse) => void): UseConver
   });
 
   return {
-    mutate: ({ file, options }: { file: File, options: ConversionFormData }) => conversionMutation.mutate({ file, options }),
+    mutate: (variables: ConvertVariables) => conversionMutation.mutate(variables),
     isPending: conversionMutation.isPending,
     isError: conversionMutation.isError,
     error: conversionMutation.error,

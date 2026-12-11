@@ -5,16 +5,17 @@
  * panel (a bottom sheet under 768 px) with starter chips, the conversation (shared markdown
  * renderer), the Undo chip and "what I changed" list of every applied edit, "Plan my edit", the
  * "Let Medi see the preview" toggle, the one-time frames disclosure, and the sign-in / limit
- * states. All document work happens in the editor's `CopilotAdapter`; the loop is `useCopilot`.
+ * states. MM210: an editor that builds (Darkroom) gets "Build it" under a plan, with the steps
+ * and the edits it will spend shown before it starts (capped at what is left today). All document work happens in the editor's `CopilotAdapter`; the loop is `useCopilot`.
  * Loaded lazily with the assistant shard (`interface/assistant.json`) by the editor.
  */
 import * as React from 'react';
-import { ChevronDown, Crosshair, Info, ListChecks, Loader2, Plus, Send, Square, Undo2, X } from 'lucide-react';
+import { ChevronDown, Crosshair, Hammer, Info, ListChecks, Loader2, Plus, Send, Square, Undo2, X } from 'lucide-react';
 
 import { useLocalization } from '@/i18n/useLocalization';
 import { useLocalizedHref } from '@/i18n/useLocalizedHref';
 import { MEDI_BRAND, MEDI_MARK_SRC } from '@/lib/assistant/brand';
-import { planSteps, useCopilot, type AppliedEdit, type StagedEdit } from '@/lib/assistant/copilot/useCopilot';
+import { MAX_BUILD_STEPS, planSteps, useCopilot, type AppliedEdit, type BuildView, type StagedEdit } from '@/lib/assistant/copilot/useCopilot';
 import type { CopilotAdapter } from '@/lib/assistant/copilot/types';
 import type { AssistantTrack, AssistantUiMessage } from '@/lib/assistant/useAssistantStream';
 import type { StreamDeps } from '@/lib/assistant/stream';
@@ -32,9 +33,23 @@ import MessageFeedback from './message-feedback';
 
 export const COPILOT_STARTERS: Record<CopilotAdapter['surface'], readonly string[]> = {
   photo: ['fixLighting', 'moody', 'keepRed', 'vintage'],
-  studio: ['cinematic', 'lowerThird', 'pauses', 'voice'],
+  studio: ['cinematic', 'lowerThird', 'pauses', 'voice', 'buildCut'],
   vector: ['lowerThird', 'logoReveal', 'titlePop', 'forSocial'],
 };
+
+/** MM210: starters that ask for a plan ("Plan my edit"), so its cost shows on the chip. */
+const PLAN_STARTERS: ReadonlySet<string> = new Set(['studio.buildCut']);
+
+/**
+ * MM210: how many of a plan's `steps` "Build it" runs, and the edits that spends. `costPerStep`
+ * comes from the API (`capabilities.costs.buildStep`); `remaining` < 0 or null = no daily limit.
+ */
+export function buildBudget(steps: number, costPerStep: number, remaining: number | null): { runs: number; edits: number; capped: boolean } {
+  const wanted = Math.min(steps, MAX_BUILD_STEPS);
+  const afford = remaining === null || remaining < 0 || costPerStep <= 0 ? wanted : Math.floor(remaining / costPerStep);
+  const runs = Math.max(0, Math.min(wanted, afford));
+  return { runs, edits: runs * Math.max(0, costPerStep), capped: runs < steps };
+}
 
 export interface CopilotPanelProps {
   adapter: CopilotAdapter;
@@ -43,7 +58,7 @@ export interface CopilotPanelProps {
   tier: Tier;
   track: AssistantTrack;
   onClose: () => void;
-  /** Turn cost of "Plan my edit" (shown in its hint). */
+  /** Turn cost of "Plan my edit" (shown in its hint) when the API does not send `costs.plan`. */
   planCost?: number;
   deps?: StreamDeps;
   /** Opens the editor's sign-in (the chromeless editors link to /account). */
@@ -96,11 +111,14 @@ export default function CopilotPanel({
   }, [settled, signedIn, loadCapabilities]);
   const turns = liveTurns ?? caps?.turns ?? null;
   const signInNeeded = !signedIn || cp.lastError === 'sign_in_required';
+  const planCostShown = caps?.costs?.plan ?? planCost;
+  // "Build it" needs an editor that builds and an API that prices a build step (shown before it starts).
+  const buildStepCost = adapter.builds && caps?.costs ? caps.costs.buildStep : null;
 
   React.useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [cp.messages, cp.applied]);
+  }, [cp.messages, cp.applied, cp.build]);
 
   const submit = (text: string, plan = false) => {
     const clean = text.slice(0, maxChars);
@@ -152,17 +170,23 @@ export default function CopilotPanel({
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">{t('assistant.copilot.welcome')}</p>
             <div className="flex flex-wrap gap-2" data-testid="copilot-starters">
-              {COPILOT_STARTERS[adapter.surface].map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  disabled={cp.streaming || !canEdit}
-                  className="min-h-11 rounded-full border border-edge px-3 text-start text-sm hover:bg-accent disabled:opacity-50"
-                  onClick={() => submit(t(`assistant.copilot.starters.${adapter.surface}.${k}`))}
-                >
-                  {t(`assistant.copilot.starters.${adapter.surface}.${k}`)}
-                </button>
-              ))}
+              {COPILOT_STARTERS[adapter.surface].map((k) => {
+                const plans = PLAN_STARTERS.has(`${adapter.surface}.${k}`);
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    disabled={cp.streaming || !canEdit}
+                    title={plans ? t('assistant.copilot.planHint', { ...b, count: planCostShown }) : undefined}
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-edge px-3 text-start text-sm hover:bg-accent disabled:opacity-50"
+                    data-testid={plans ? 'copilot-starter-plan' : undefined}
+                    onClick={() => submit(t(`assistant.copilot.starters.${adapter.surface}.${k}`), plans)}
+                  >
+                    {plans ? <ListChecks className="size-3.5" aria-hidden /> : null}
+                    {t(`assistant.copilot.starters.${adapter.surface}.${k}`)}
+                  </button>
+                );
+              })}
             </div>
           </div>
         ) : null}
@@ -231,10 +255,29 @@ export default function CopilotPanel({
                       </li>
                     ))}
                   </ol>
-                  <button type="button" disabled={cp.streaming} className="mt-2 min-h-9 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground disabled:opacity-50" onClick={() => submit(t('assistant.copilot.doAllMessage'))}>
-                    {t('assistant.copilot.doAll')}
-                  </button>
+                  {buildStepCost !== null ? (
+                    <BuildOffer
+                      steps={steps}
+                      costPerStep={buildStepCost}
+                      remaining={turns && signedIn ? turns.remaining : null}
+                      unlimited={!!turns && turns.limit < 0}
+                      busy={cp.streaming || !!(cp.build && cp.build.status === 'running')}
+                      onBuild={(runs, capped) => cp.startBuild(steps.slice(0, runs).map((st, n) => t('assistant.copilot.doStepMessage', { n: n + 1, step: st })), { capped })}
+                    />
+                  ) : (
+                    <button type="button" disabled={cp.streaming} className="mt-2 min-h-9 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground disabled:opacity-50" onClick={() => submit(t('assistant.copilot.doAllMessage'))}>
+                      {t('assistant.copilot.doAll')}
+                    </button>
+                  )}
                 </div>
+              ) : null}
+              {cp.build && cp.build.status !== 'running' && cp.build.endKey === m.key ? (
+                <BuildCard
+                  build={cp.build}
+                  canUndo={cp.canUndoBuild()}
+                  onUndo={cp.undoBuild}
+                  onExport={adapter.suggest.export ? () => void cp.runAction({ type: 'action', callId: 'medi-build-export', kind: 'export', label: t('assistant.copilot.build.nextExport'), params: {} }) : null}
+                />
               ) : null}
               {m.status === 'stopped' ? <p className="text-xs text-muted-foreground">{t('assistant.copilot.stopped')}</p> : null}
               {m.status === 'complete' && m.messageId && signedIn ? <MessageFeedback messageId={m.messageId} surface={adapter.surface} track={track} /> : null}
@@ -246,6 +289,14 @@ export default function CopilotPanel({
             </div>
           );
         })}
+        {cp.build && cp.build.status === 'running' ? (
+          <p className="flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-sm" role="status" data-testid="copilot-build-running">
+            <Loader2 className="size-4 animate-spin" aria-hidden />
+            {cp.staged.some((x) => x.state === 'pending')
+              ? t('assistant.copilot.build.waiting', { n: cp.build.current, total: cp.build.total })
+              : t('assistant.copilot.build.running', { n: cp.build.current, total: cp.build.total })}
+          </p>
+        ) : null}
         {cp.limitHit ? (
           <div className="rounded-md border border-premium/40 bg-premium/10 p-3 text-sm" data-testid="copilot-limit">
             <p className="font-medium">{t('assistant.copilot.limitTitle', b)}</p>
@@ -314,7 +365,7 @@ export default function CopilotPanel({
               submit(draft, true);
               setDraft('');
             }}
-            title={t('assistant.copilot.planHint', { ...b, count: planCost })}
+            title={t('assistant.copilot.planHint', { ...b, count: planCostShown })}
             className="inline-flex min-h-8 items-center gap-1 rounded-full border border-edge px-2.5 text-foreground hover:bg-accent disabled:opacity-50"
             data-testid="copilot-plan-button"
           >
@@ -386,6 +437,74 @@ function InfoMenu({ version, autoApply, onAutoApply }: { version?: string; autoA
         </div>
       </PopoverContent>
     </Popover>
+  );
+}
+
+/** MM210: "Build it" under a plan, with what it will cost shown before it starts. */
+function BuildOffer({ steps, costPerStep, remaining, unlimited, busy, onBuild }: { steps: string[]; costPerStep: number; remaining: number | null; unlimited: boolean; busy: boolean; onBuild: (runs: number, capped: boolean) => void }) {
+  const { t } = useLocalization(['interface']);
+  const { runs, edits, capped } = buildBudget(steps.length, costPerStep, unlimited ? null : remaining);
+  const stepsText = t('assistant.copilot.build.stepCount', { count: steps.length });
+  return (
+    <div className="mt-2 space-y-1" data-testid="copilot-build-offer">
+      <button
+        type="button"
+        disabled={busy || runs === 0}
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground disabled:opacity-50"
+        onClick={() => onBuild(runs, capped)}
+        data-testid="copilot-build"
+      >
+        <Hammer className="size-3.5" aria-hidden />
+        {t('assistant.copilot.build.button')}
+      </button>
+      <p className="text-xs text-muted-foreground" data-testid="copilot-build-cost">
+        {unlimited
+          ? t('assistant.copilot.build.costUnlimited', { steps: stepsText })
+          : t('assistant.copilot.build.cost', { steps: stepsText, edits: t('assistant.copilot.build.editCount', { count: edits }) })}
+      </p>
+      {runs === 0 ? (
+        <p className="text-xs text-muted-foreground" data-testid="copilot-build-none">
+          {t('assistant.copilot.build.noneLeft')}
+        </p>
+      ) : capped ? (
+        <p className="text-xs text-muted-foreground" data-testid="copilot-build-capped">
+          {remaining !== null && runs < Math.min(steps.length, MAX_BUILD_STEPS)
+            ? t('assistant.copilot.build.capped', { count: remaining, n: runs })
+            : t('assistant.copilot.build.cappedMax', { max: MAX_BUILD_STEPS, n: runs })}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** MM210: how a build ended, with "Undo the whole build" and "Next: export". */
+function BuildCard({ build, canUndo, onUndo, onExport }: { build: BuildView; canUndo: boolean; onUndo: () => boolean; onExport: (() => void) | null }) {
+  const { t } = useLocalization(['interface']);
+  const key = build.status === 'completed' ? 'completed' : build.status === 'step_failed' ? 'failed' : build.status;
+  return (
+    <div className="rounded-md border border-primary/30 bg-surface-1 p-2 text-sm" role="status" data-testid="copilot-build-card" data-status={build.status}>
+      <p className="font-medium">{t(`assistant.copilot.build.${key}`, { n: build.current, total: build.total })}</p>
+      {build.status !== 'completed' && build.done > 0 ? <p className="mt-1 text-xs text-muted-foreground">{t('assistant.copilot.build.kept')}</p> : null}
+      {build.status === 'completed' && build.capped ? <p className="mt-1 text-xs text-muted-foreground">{t('assistant.copilot.build.cappedDone')}</p> : null}
+      {build.undone ? (
+        <p className="mt-1 text-xs text-muted-foreground" data-testid="copilot-build-undone">
+          {t('assistant.copilot.build.undoneAll')}
+        </p>
+      ) : null}
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        {canUndo ? (
+          <button type="button" onClick={onUndo} className="inline-flex min-h-9 items-center gap-1 rounded-md border border-edge bg-background px-3 text-xs hover:bg-accent" data-testid="copilot-build-undo">
+            <Undo2 className="size-3.5" aria-hidden />
+            {t('assistant.copilot.build.undoAll')}
+          </button>
+        ) : null}
+        {build.status === 'completed' && !build.undone && onExport ? (
+          <button type="button" onClick={onExport} className="min-h-9 rounded-md border border-primary/40 bg-primary/10 px-3 text-xs font-medium hover:bg-primary/20" data-testid="copilot-build-export">
+            {t('assistant.copilot.build.nextExport')}
+          </button>
+        ) : null}
+      </div>
+    </div>
   );
 }
 

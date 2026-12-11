@@ -8,6 +8,7 @@ import {
   formatUploadLength,
   formatUploadSize,
   lengthKindForAccept,
+  splitAtRetention,
   uploadLimitsCopy,
   uploadLimitsSizers,
   type UploadLimitsTranslate,
@@ -106,7 +107,7 @@ describe('uploadLimitsCopy', () => {
       { limits: null, ready: false },
     ]) {
       const copy = uploadLimitsCopy({ ...input, tier: 'anonymous', length: 'video', metric: 'ops', locale: 'en-US', t });
-      expect(copy).toEqual({ state: 'pending', text: 'interface:common.retentionPromiseShort' });
+      expect(copy).toEqual({ state: 'pending', text: 'interface:common.retentionPromiseShort', retention: 'interface:common.retentionPromiseShort' });
       expect(copy.text).not.toMatch(/\d/);
     }
   });
@@ -132,10 +133,34 @@ describe('keepsFiles: false (metadata inspector, the file is deleted once read)'
     const account = uploadLimitsCopy({ limits: FREE, tier: 'free', ready: true, length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
     expect(account.text).toBe('interface:upgradeSurfaces.fileLimit{size=3 GB}');
     const pending = uploadLimitsCopy({ limits: null, tier: 'anonymous', ready: true, length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
-    expect(pending).toEqual({ state: 'pending', text: '' });
+    expect(pending).toEqual({ state: 'pending', text: '', retention: null });
     const { guest: g, account: a } = uploadLimitsSizers({ length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
     expect(g).not.toContain('guestDeleted');
     expect(a).not.toContain('accountKept');
+  });
+});
+
+describe('MM193: the retention fact, for the link to "What happens to your file"', () => {
+  it('guest: the "deleted after" phrase; signed in: "kept for the time you chose"; pending: the whole sentence', () => {
+    const guest = uploadLimitsCopy({ limits: GUEST, tier: 'anonymous', ready: true, length: 'video', metric: 'ops', locale: 'en-US', t });
+    expect(guest.retention).toBe('interface:uploadLimits.guestDeleted{period=36 hours}');
+    expect(splitAtRetention(guest)).toEqual({
+      before: 'interface:upgradeSurfaces.fileLimit{size=150 MB} · interface:authModal.plans.maxVideoLength{duration=7 min} · interface:planSummary.ops{value=7} · ',
+      fact: 'interface:uploadLimits.guestDeleted{period=36 hours}',
+      after: ' · interface:uploadLimits.noAccount',
+    });
+    const account = uploadLimitsCopy({ limits: FREE, tier: 'free', ready: true, length: null, metric: 'ops', locale: 'en-US', t });
+    expect(account.retention).toBe('interface:uploadLimits.accountKept');
+    expect(splitAtRetention(account)?.after).toBe('');
+    const pending = uploadLimitsCopy({ limits: null, tier: 'anonymous', ready: false, length: 'video', metric: 'ops', locale: 'en-US', t });
+    expect(splitAtRetention(pending)).toEqual({ before: '', fact: 'interface:common.retentionPromiseShort', after: '' });
+  });
+
+  it('no link where no retention is stated (metadata inspector), or when the fact is missing from the text', () => {
+    const inspector = uploadLimitsCopy({ limits: GUEST, tier: 'anonymous', ready: true, length: null, metric: null, keepsFiles: false, locale: 'en-US', t });
+    expect(inspector.retention).toBeNull();
+    expect(splitAtRetention(inspector)).toBeNull();
+    expect(splitAtRetention({ text: 'a · b', retention: 'c' })).toBeNull();
   });
 });
 
