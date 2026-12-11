@@ -273,7 +273,8 @@
     "processingAudio": "音声を処理中…",
     "captionsReady": "字幕の準備ができました",
     "binUpdateFailed": "メディアビンを更新できませんでした",
-    "assetDeleteFailed": "そのメディアを削除できませんでした"
+    "assetDeleteFailed": "そのメディアを削除できませんでした",
+    "deriveNothingAdded": "メディアビンには何も追加されていません。少し時間をおいてもう一度お試しください。"
   },
   "resultPanel": {
     "ariaLabel": "結果",
