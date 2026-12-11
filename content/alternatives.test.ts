@@ -210,10 +210,10 @@ describe('MM187: competitor figures are sourced', () => {
 });
 
 describe('MM187: each page is its own comparison', () => {
-  it('the four addresses ship unreviewed', () => {
+  it('the four addresses are reviewed (Mitch, 2026-12-10)', () => {
     for (const page of mm187Pages()) {
-      expect(page.reviewed, page.slug).toBe(false);
-      expect(page.lastReviewed, page.slug).toBeUndefined();
+      expect(page.reviewed, page.slug).toBe(true);
+      expect(page.lastReviewed, page.slug).toBe('2026-12-10');
     }
     expect(mm187Pages().map((p) => p.slug)).toEqual([...MM187_SLUGS]);
   });

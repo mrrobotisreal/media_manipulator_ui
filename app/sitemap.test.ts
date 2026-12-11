@@ -79,6 +79,16 @@ const MM174_ADDED: ReadonlyArray<readonly [string, string]> = [
   ['/changelog', CHANGELOG[0].date],
 ];
 
+/** MM175/MM187: the five comparison pages Mitch reviewed (2026-12-10). English only, no alternates. */
+const MM175_REVIEWED: ReadonlyArray<readonly [string, string]> = [
+  ['/alternatives/remove-bg', '2026-12-10'],
+  ['/alternatives/veed', '2026-12-10'],
+  ['/alternatives/kapwing', '2026-12-10'],
+  ['/alternatives/clideo', '2026-12-10'],
+  ['/alternatives/freeconvert', '2026-12-10'],
+];
+const LISTED = [...BEFORE_MM174, ...MM174_ADDED, ...MM175_REVIEWED];
+
 const nonEnglishReviewed = reviewedLocales.filter((l) => l.code !== 'en-US');
 const prefixOf = (url: string) => new URL(url).pathname.split('/')[1];
 const isEnglishUrl = (url: string) => !locales.some((l) => l.code !== 'en-US' && l.prefix === prefixOf(url));
@@ -90,12 +100,12 @@ const dayOf = (d: unknown) => (d as Date).toISOString().slice(0, 10);
 afterEach(() => vi.unstubAllEnvs());
 
 describe('MM174: one <loc> per indexable address (flag off, the default)', () => {
-  it('English: the 43 earlier addresses plus /blog and /changelog, in order, each listed once', () => {
+  it('English: the 43 earlier addresses plus /blog, /changelog and the 5 reviewed comparison pages, each listed once', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
     const english = englishUrls();
-    const expected = [...BEFORE_MM174, ...MM174_ADDED].map(([p]) => abs(p));
+    const expected = LISTED.map(([p]) => abs(p));
     expect([...english].sort()).toEqual([...expected].sort());
-    expect(english).toHaveLength(45);
+    expect(english).toHaveLength(50);
     expect(new Set(urls()).size).toBe(urls().length);
   });
 
@@ -110,11 +120,11 @@ describe('MM174: one <loc> per indexable address (flag off, the default)', () =>
     // Per English path: itself, plus each reviewed locale it advertises (a tool
     // page only the locales covering its body; a held path none).
     const translatedCount = (path: string) => {
-      if (LOCALE_INDEX_HOLD_PATHS.has(path)) return 0;
+      if (LOCALE_INDEX_HOLD_PATHS.has(path) || path.startsWith('/alternatives/')) return 0;
       if (path.startsWith('/tools/') && path !== '/tools') return fullyCoveredLocaleCodes(path.slice('/tools/'.length)).length - 1;
       return nonEnglishReviewed.length;
     };
-    const paths = [...BEFORE_MM174, ...MM174_ADDED].map(([p]) => p);
+    const paths = LISTED.map(([p]) => p);
     const expected = paths.reduce((n, p) => n + 1 + translatedCount(p), 0);
     expect(urls()).toHaveLength(expected);
   });
@@ -181,10 +191,10 @@ describe('MM174: one <loc> per indexable address (flag off, the default)', () =>
     }
   });
 
-  it('dates unchanged: the 43 earlier addresses keep their lastModified; /blog is its newest post; /changelog its newest entry', () => {
+  it('dates unchanged: the 43 earlier addresses keep their lastModified; /blog is its newest post; /changelog its newest entry; a comparison page its review day', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', '');
     const byUrl = new Map(sitemap().map((e) => [e.url, dayOf(e.lastModified)]));
-    for (const [p, d] of [...BEFORE_MM174, ...MM174_ADDED]) expect(byUrl.get(abs(p)), p).toBe(d);
+    for (const [p, d] of LISTED) expect(byUrl.get(abs(p)), p).toBe(d);
     // A translated entry carries its English page's date.
     for (const e of sitemap()) {
       const xd = e.alternates?.languages?.['x-default'] as string | undefined;
@@ -226,14 +236,14 @@ describe('MM34 flag on', () => {
     const tutorials = PUBLIC_ROUTES.filter((p) => p.startsWith('/tutorials/'));
     expect(tutorials.length).toBe(8);
     for (const p of tutorials) expect(list).toContain(abs(p));
-    for (const [p] of [...BEFORE_MM174, ...MM174_ADDED]) expect(list).toContain(abs(p));
+    for (const [p] of LISTED) expect(list).toContain(abs(p));
   });
 
-  it('English count = core (17, /blog included) + primary tool pages + blog + tutorials + changelog', () => {
+  it('English count = core (17, /blog included) + primary tool pages + blog + tutorials + changelog + reviewed comparison pages', () => {
     vi.stubEnv('NEXT_PUBLIC_SEO_FULL_INDEX', 'true');
     const coreTools = new Set(['content-studio', 'motion', 'aperture', 'medi']);
     const toolsOutsideCore = TOOL_PAGES.filter((t) => !coreTools.has(t.slug)).length;
-    expect(englishUrls()).toHaveLength(17 + toolsOutsideCore + BLOG_POSTS.length + 8 + 1);
+    expect(englishUrls()).toHaveLength(17 + toolsOutsideCore + BLOG_POSTS.length + 8 + 1 + MM175_REVIEWED.length);
   });
 
   it('every primary tool page becomes indexable', () => {
@@ -287,6 +297,11 @@ describe('MM86: sitemap alternates are the reviewed locales', () => {
       const xd = (e.alternates?.languages?.['x-default'] as string | undefined) ?? e.url;
       const path = new URL(xd).pathname;
       if (path.startsWith('/tools/') || LOCALE_INDEX_HOLD_PATHS.has(path)) continue;
+      // MM175: a comparison page is English only, so it advertises no alternates.
+      if (path.startsWith('/alternatives/')) {
+        expect(Object.keys(e.alternates?.languages ?? {}), e.url).toEqual([]);
+        continue;
+      }
       expect(Object.keys(e.alternates?.languages ?? {}).sort(), e.url).toEqual(expected);
     }
   });

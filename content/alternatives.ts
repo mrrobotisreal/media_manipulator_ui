@@ -143,7 +143,8 @@ const READ = '2026-12-09';
 const REMOVE_BG: AlternativePage = {
   slug: 'remove-bg',
   competitor: 'remove.bg',
-  reviewed: false,
+  reviewed: true,
+  lastReviewed: '2026-12-10',
   written: READ,
   toolSlug: 'remove-background-from-image',
   metaTitle: 'remove.bg Alternative After the Shutdown | Media Manipulator',
@@ -535,7 +536,8 @@ const REMOVE_BG: AlternativePage = {
 const VEED: AlternativePage = {
   slug: 'veed',
   competitor: 'VEED',
-  reviewed: false,
+  reviewed: true,
+  lastReviewed: '2026-12-10',
   written: READ,
   toolSlug: 'content-studio',
   metaTitle: 'VEED Alternative With No Watermark | Media Manipulator',
@@ -875,7 +877,8 @@ const VEED: AlternativePage = {
 const KAPWING: AlternativePage = {
   slug: 'kapwing',
   competitor: 'Kapwing',
-  reviewed: false,
+  reviewed: true,
+  lastReviewed: '2026-12-10',
   written: READ,
   toolSlug: 'content-studio',
   metaTitle: 'Kapwing Alternative: No 4-Minute Cap or Watermark',
@@ -1149,7 +1152,8 @@ const KAPWING: AlternativePage = {
 const CLIDEO: AlternativePage = {
   slug: 'clideo',
   competitor: 'Clideo',
-  reviewed: false,
+  reviewed: true,
+  lastReviewed: '2026-12-10',
   written: READ,
   toolSlug: 'video-trimmer',
   metaTitle: 'Clideo Alternative for Trims, Compression and GIFs',
@@ -1452,7 +1456,8 @@ const CLIDEO: AlternativePage = {
 const FREECONVERT: AlternativePage = {
   slug: 'freeconvert',
   competitor: 'FreeConvert',
-  reviewed: false,
+  reviewed: true,
+  lastReviewed: '2026-12-10',
   written: READ,
   toolSlug: 'compress-video',
   metaTitle: 'FreeConvert Alternative Without Conversion Minutes',
