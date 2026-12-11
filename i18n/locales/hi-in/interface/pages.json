@@ -2261,7 +2261,9 @@
       "studioFormats": "Darkroom एक्सपोर्ट फ़ॉर्मैट",
       "studioAnimatedCaptions": "Darkroom एनिमेटेड कैप्शन",
       "studioCaptionWordEdit": "हर शब्द की कैप्शन टाइमिंग",
-      "studioCaptionLooksSaved": "सेव किए गए कैप्शन लुक"
+      "studioCaptionLooksSaved": "सेव किए गए कैप्शन लुक",
+      "restoreClipSeconds": "AI वीडियो रेस्टोरेशन क्लिप",
+      "restoreLongSeconds": "लंबे वीडियो का रेस्टोरेशन"
     },
     "values": {
       "yes": "शामिल",
@@ -3688,7 +3690,9 @@
       "models_one": "तुलना के लिए {{count}} मॉडल",
       "models_other": "तुलना के लिए {{count}} मॉडल",
       "aiJob": "हर रन में एक AI जॉब",
-      "fallback": "सिर्फ़ छोटी क्लिप, हर रन में एक AI जॉब"
+      "fallback": "छोटी क्लिप, AI जॉब लंबाई के हिसाब से",
+      "long": "पेड प्लान पर {{duration}} तक के पूरे वीडियो",
+      "aiJobPer": "हर शुरू हुए {{unit}} के हिस्से पर एक AI जॉब"
     }
   }
 }
