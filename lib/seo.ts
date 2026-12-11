@@ -4,10 +4,12 @@
  * - Each route entry contains the title, meta description, canonical URL,
  *   Open Graph + Twitter card metadata, keywords, and JSON-LD structured
  *   data blocks.
- * - The companion useSeoMeta hook (src/components/seo-head.tsx) consumes
- *   this map and updates the document head as the SPA navigates.
- * - The prerender script (scripts/prerender.mjs) also reads this map so
- *   that prerendered HTML contains per-route metadata at build time.
+ * - `buildMetadata` (lib/metadata.ts) turns an entry into the route's Next
+ *   `Metadata`, and `JsonLd` (components/seo/json-ld.tsx) renders its JSON-LD
+ *   in the server HTML.
+ * - Whether a tool page may be indexed is not decided here: lib/metadata.ts
+ *   asks `isIndexableToolSlug`, and ads ask `isAdEligibleToolSlug`
+ *   (content/reviewAllowlist.ts, growth G1).
  */
 
 import { TOOL_PAGES, type ToolPageContent } from '@/content/toolPages';

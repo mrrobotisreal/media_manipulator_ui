@@ -4,7 +4,7 @@ import { buildMetadata } from '@/lib/metadata';
 import { JsonLd } from '@/components/seo/json-ld';
 import type { ToolPageContent } from '@/content/toolPages';
 import { getLocalizedToolPages } from '@/i18n/toolPageContent';
-import { REVIEW_CATALOG_SLUGS, REVIEW_INDEXED_TOOL_SLUGS } from '@/content/reviewAllowlist';
+import { REVIEW_CATALOG_SLUGS, indexableToolSlugs } from '@/content/reviewAllowlist';
 import { isSeoFullIndex } from '@/lib/seoFlags';
 import { Panel } from '@/components/darkroom/panel';
 import { EditorIcon } from '@/components/editor-icon';
@@ -74,7 +74,7 @@ export default async function ToolsIndexPage({ params }: PageParams) {
   // MM189: Medi, the AI copilot, is the fourth featured card (it was in no list on this page).
   const medi = localizedPages.find((tool) => tool.slug === 'medi');
   const catalogTools = buildCatalogTools(localizedPages, {
-    featuredSlugs: new Set<string>(REVIEW_INDEXED_TOOL_SLUGS),
+    featuredSlugs: new Set<string>(indexableToolSlugs()),
     listedSlugs: new Set<string>(REVIEW_CATALOG_SLUGS),
     fullIndex: isSeoFullIndex(),
     // The "Also: …" alias line is part of the tagline, so it is localized here
