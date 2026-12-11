@@ -2681,19 +2681,19 @@ const deToolPages = {
     },
     'ai-image-upscaler': {
       name: 'KI-Bild-Upscaler',
-      h1: 'KI-Bild-Upscaler: Fotos online 2x oder 4x vergrößern',
+      h1: 'KI-Bild-Upscaler: Fotos online 2x, 4x oder 8x vergrößern',
       tagline: 'Vergrößern Sie ein kleines oder weiches Foto mit einem Real-ESRGAN-Modell, das feine Details neu aufbaut, statt nur Pixel zu strecken.',
-      metaTitle: 'KI-Bild-Upscaler: Fotos 2x oder 4x vergrößern | Media Manipulator',
-      metaDescription: 'Skalieren Sie ein niedrig aufgelöstes Foto 2x oder 4x mit KI hoch, die Kanten und Texturen wiederherstellt. Läuft auf unserer eigenen GPU, Ausgabe als PNG. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
-      ogTitle: 'KI-Bild-Upscaler: Fotos 2x oder 4x vergrößern',
+      metaTitle: 'KI-Bild-Upscaler: 2x, 4x oder 8x | Media Manipulator',
+      metaDescription: 'Skalieren Sie ein niedrig aufgelöstes Foto 2x oder 4x und ein kleines Bild 8x mit KI hoch, die Kanten und Texturen wiederherstellt. Läuft auf unserer eigenen GPU, Ausgabe als PNG. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
+      ogTitle: 'KI-Bild-Upscaler: Fotos 2x, 4x oder 8x vergrößern',
       ogDescription: 'Vergrößern Sie kleine oder weiche Fotos mit einem Real-ESRGAN-KI-Modell, das Details neu aufbaut, statt Pixel zu strecken.',
-      intro: 'Diese Seite öffnet den Bildkonverter mit fest eingestelltem KI-Upscaling und PNG als Ausgabe. Der Server führt realesrgan-ncnn-vulkan, den Vulkan-Build von Real-ESRGAN, auf einer GPU in unserem Besitz aus: Das Standardmodell ist realesrgan-x4plus bei 4x, mit realesrgan-x4plus-anime und realesr-animevideov3 für Zeichnungen und Animationsbilder und 2x als alternativer Skalierung. Statt zwischen Ihren vorhandenen Pixeln zu interpolieren, sagt das Netz voraus, wie Kanten, Haut, Stoff und Laub in der größeren Größe aussehen, und zeichnet diese Details ein. Das Ergebnis wird als verlustfreies PNG geschrieben, damit sich keine neuen Kompressionsartefakte über die synthetisierten Details legen.',
+      intro: 'Diese Seite öffnet den Bildkonverter mit fest eingestelltem KI-Upscaling und PNG als Ausgabe. Der Server führt realesrgan-ncnn-vulkan, den Vulkan-Build von Real-ESRGAN, auf einer GPU in unserem Besitz aus: Das Standardmodell ist realesrgan-x4plus bei 4x, mit realesrgan-x4plus-anime und realesr-animevideov3 für Zeichnungen und Animationsbilder 2x als kleinerer Größe und, wo das Formular es anbietet, 8x für kleine Bilder. Statt zwischen Ihren vorhandenen Pixeln zu interpolieren, sagt das Netz voraus, wie Kanten, Haut, Stoff und Laub in der größeren Größe aussehen, und zeichnet diese Details ein. Das Ergebnis ist auf etwa 67 Megapixel begrenzt, und das Formular zeigt Ihnen vor dem Konvertieren, welche Größen Ihr Bild verträgt. Es wird als verlustfreies PNG geschrieben, damit sich keine neuen Kompressionsartefakte über die synthetisierten Details legen.',
       whatItDoes: [
-        'Vergrößert ein Bild auf 2x oder 4x seiner Breite und Höhe mit einem Real-ESRGAN-Modell auf unserer GPU.',
+        'Vergrößert ein Bild auf 2x oder 4x seiner Breite und Höhe mit einem Real-ESRGAN-Modell auf unserer GPU und Bilder bis etwa 1 Megapixel auf 8x, wo das Formular es anbietet.',
         'Lässt Sie im Formular zwischen einem Fotomodell und zwei Modellen im Anime-Stil wählen; 4x und das Fotomodell sind vorausgewählt.',
         'Gibt immer PNG aus; die API erzwingt für diese Operation die Endung .png.',
-        'Kachelt das Bild auf der GPU automatisch, damit großen Eingaben nicht der Grafikspeicher ausgeht.',
-        'Verbraucht einen KI-Auftrag aus dem täglichen KI-Kontingent, einem eigenen Zähler; das Standardkontingent für Konvertierungen bleibt unberührt.',
+        'Kachelt das Bild auf der GPU automatisch, damit großen Eingaben nicht der Grafikspeicher ausgeht, und lehnt ein Ergebnis über 67.108.864 Pixel ab, bevor die GPU startet, mit der größten passenden Größe.',
+        'Verbraucht einen KI-Auftrag aus dem täglichen KI-Kontingent, einem eigenen Zähler, bei jeder Größe; das Standardkontingent für Konvertierungen bleibt unberührt.',
       ],
       flowSteps: [
         {
@@ -2701,25 +2701,26 @@ const deToolPages = {
           description: 'JPG, PNG oder WebP. Je kleiner die Eingabe, desto mehr muss das Modell erfinden.',
         },
         {
-          title: '4x oder 2x und ein Modell wählen',
-          description: 'realesrgan-x4plus für Fotos, die Anime-Modelle für Strichzeichnungen und Cartoon-Bilder.',
+          title: 'Eine Größe und ein Modell wählen',
+          description: '4x ist vorgewählt, 2x ist kleiner, und 8x ist, wo angeboten, für kleine Bilder. realesrgan-x4plus für Fotos, die Anime-Modelle für Strichzeichnungen und Cartoon-Bilder.',
         },
         {
           title: 'Real-ESRGAN läuft auf der GPU',
-          description: 'Der Server führt realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png aus.',
+          description: 'Der Server führt realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png aus, für 8x zweimal nacheinander.',
         },
         {
           title: 'PNG herunterladen',
-          description: 'converted.png mit 2x oder 4x den ursprünglichen Pixelmaßen.',
+          description: 'converted.png mit 2x, 4x oder 8x den ursprünglichen Pixelmaßen.',
         },
       ],
       advancedDetails: [
         'Der Aufruf ist UpscaleImage in ai_tools.go. Er startet realesrgan-ncnn-vulkan mit -n für das Modell, -s für die Skalierung, -t 0 für automatische Kachelgröße, -g für den GPU-Index und -f png; der Vulkan-ICD wird über Umgebungsvariablen festgelegt, damit der Loader immer den NVIDIA-Treiber findet.',
-        'Nur die Skalierungen 2 und 4 und nur die drei Modellnamen realesrgan-x4plus, realesrgan-x4plus-anime und realesr-animevideov3 werden akzeptiert; alles andere wird vor dem Start des Auftrags abgelehnt.',
-        '2x führt dasselbe x4-Netz mit halber Skalierung aus. Das Formular trägt einen Hinweis, dass 2x bei manchen Bildern leicht beschnitten oder gezoomt wirken kann, was auf dem Server bei einem Foto mit 640 x 360 beobachtet wurde; die API verbirgt das absichtlich nicht, indem sie 4x ausführt und verkleinert.',
+        'Nur die Größen 2, 4 und 8 und nur die drei Modellnamen realesrgan-x4plus, realesrgan-x4plus-anime und realesr-animevideov3 werden akzeptiert; alles andere wird vor dem Start des Auftrags abgelehnt. 8 wird nur akzeptiert, solange 8x auf dem Server eingeschaltet ist, und nur dann zeigt das Formular es an.',
+        'realesrgan-x4plus und realesrgan-x4plus-anime haben nur 4x-Gewichte, und realesrgan-ncnn-vulkan führt diese Gewichte bei jeder angefragten Skalierung aus, deshalb kann ihr 2x bei manchen Bildern leicht beschnitten oder herangezoomt wirken; auf dem Server wurde das mit einem Foto von 640 x 360 beobachtet. realesr-animevideov3 hat eigene Gewichte für 2x. Das Formular zeigt diesen Vorbehalt, wenn 2x gewählt ist, und die API ersetzt es nicht stillschweigend durch 4x und eine Verkleinerung.',
+        '8x sind zwei GPU-Durchläufe in einem Auftrag. realesr-animevideov3 kann es als 4x und danach sein eigenes 2x erzeugen. realesrgan-x4plus und realesrgan-x4plus-anime haben keinen eigenen 2x-Durchlauf, deshalb ist 8x für sie zweimal 4x, was ein 16x-Bild ergibt, das danach auf der Server-CPU mit einem Lanczos-Filter auf 8x halbiert wird. Das Formular nennt die Methode für das gewählte Modell vor dem Konvertieren.',
         'Da der KI-Pfad ImageMagick und das exiftool-Kopieren umgeht, bewirken die Qualitäts-, Größen-, Filter- und Metadateneinstellungen im Formular hier nichts, und das PNG trägt kein EXIF des Originals.',
-        'Die Pixelzahl wächst mit dem Quadrat der Skalierung: 4x bedeutet 16-mal so viele Pixel und 2x 4-mal. Das unkomprimierte RGB der Ausgabe ist Breite x Höhe x 3 Bytes, was begrenzt, wie groß das PNG werden kann.',
-        'Es gibt für diese Operation keine serverseitige Grenze der Eingabemaße jenseits des Dateigrößenlimits Ihres Tarifs; sehr große Eingaben dauern einfach länger, Kachel für Kachel.',
+        'Die Pixelzahl wächst mit dem Quadrat der Größe: 2x bedeutet 4-mal so viele Pixel, 4x 16-mal und 8x 64-mal. Das unkomprimierte RGB der Ausgabe ist Breite x Höhe x 3 Byte, was begrenzt, wie groß das PNG werden kann.',
+        'Das Ergebnis ist auf 67.108.864 Pixel begrenzt (etwa 67 Megapixel, 8.192 x 8.192), dieselbe Grenze wie bei der KI-Bildrestaurierung. Das erlaubt bis etwa 1 Megapixel (1.024 x 1.024) bei 8x, 4 Megapixel (2.048 x 2.048) bei 4x und 16 Megapixel (4.096 x 4.096) bei 2x. Das Formular liest die Größe Ihres Bildes im Browser und graut die Größen aus, die nicht passen würden; der Server liest sie vor dem GPU-Lauf erneut und lehnt eine Anfrage über der Grenze mit der größten passenden Größe ab, und die Ablehnung verbraucht keinen KI-Auftrag.',
       ],
       whyItMatters: [
         'Alte Digitalfotos, niedrig aufgelöste Downloads und kleine Webbilder müssen oft weit größer gedruckt oder gezeigt werden, als sie aufgenommen wurden.',
@@ -2733,7 +2734,7 @@ const deToolPages = {
         },
         {
           title: 'Kleine Downloads retten',
-          description: 'Vergrößern Sie ein Produkt- oder Referenzbild mit 400 px zu etwas Brauchbarem.',
+          description: 'Vergrößern Sie ein Produkt- oder Referenzbild mit 400 px zu etwas Brauchbarem; bei 8x, wo angeboten, wird es 3.200 px breit.',
         },
         {
           title: 'Anime und Illustration',
@@ -2750,29 +2751,33 @@ const deToolPages = {
           body: 'Eingabe: ein JPEG-Vorschaubild einer Landschaft mit 92 KB und 640 x 360. Einstellungen bei der Voreinstellung gelassen: 4x, Fotomodell, PNG-Ausgabe. Der Server führt realesrgan-ncnn-vulkan -n realesrgan-x4plus -s 4 -t 0 -f png aus und schreibt converted.png mit 2560 x 1440 Pixeln, 16-mal die ursprünglichen 230.400 Pixel. Die unkomprimierte Ausgabe ist 2560 x 1440 x 3 = 11 MB RGB, und das PNG landet darunter, je nachdem, wie viel Himmel und flache Farbe es enthält, rechnen Sie also mit mehreren Megabyte aus einer Eingabe von 92 KB. Der GPU-Durchgang über die automatisch gewählten Kacheln ist bei einer Ausgabe dieser Größe eine Sache von Sekunden; die PNG-Kodierung und der Download einer mehrere Megabyte großen Datei nehmen einen spürbaren Anteil der Gesamtzeit ein.',
         },
         {
-          title: 'Ein Foto mit 1200 x 800 bei 2x',
-          body: 'Eingabe: ein JPEG einer Person mit 480 KB und 1200 x 800. Wählen Sie 2x und behalten Sie das Fotomodell. Die Ausgabe ist ein PNG mit 2400 x 1600, 3,84 Megapixel, viermal die ursprünglichen 0,96. Unkomprimiert sind das 11,5 MB RGB, und das PNG wird ein Bruchteil davon sein. Da 2x das x4-Netz mit halber Skalierung ausführt, prüfen Sie die Ränder auf den leichten Beschnitt oder Zoom, vor dem das Formular warnt; tritt er auf, führen Sie stattdessen 4x aus und verkleinern Sie das Ergebnis mit 4800 x 3200 mit dem Bildgrößen-Änderer auf 2400 x 1600, was einen weiteren Vorgang kostet.',
+          title: 'Ein Bild mit 320 x 240 bei 8x',
+          body: 'Eingabe: ein PNG mit 320 x 240, 76.800 Pixel. Wo das Formular 8x anbietet, wählen Sie es und behalten das Fotomodell. Das 8x-Ergebnis ist 2.560 x 1.920, etwa 4,9 Megapixel, weit innerhalb der Grenze. realesrgan-x4plus hat keinen eigenen 2x-Durchlauf, deshalb führt der Server es bei 4x auf 1.280 x 960 aus, erneut bei 4x auf 5.120 x 3.840, und halbiert das mit einem Lanczos-Filter auf 2.560 x 1.920; das Formular nennt diese Methode vor dem Konvertieren. Beide Durchläufe laufen in einem Auftrag und verbrauchen einen KI-Auftrag. Rechnen Sie mit deutlich mehr Zeit als bei 4x, denn der zweite Durchlauf arbeitet an einem Bild, das 16-mal so groß ist wie das erste. Ein Foto mit 1.600 x 1.200 wäre bei 8x etwa 123 Megapixel, deshalb graut das Formular 8x dafür aus und bietet 4x an.',
         },
       ],
-      whenNotToUse: 'Skalieren Sie kein Bild hoch, das bereits groß und scharf ist: Ein Foto mit 12 Megapixeln bei 4x wird ein PNG mit 192 Megapixeln, das langsam zu erzeugen ist, unkomprimiert Hunderte Megabyte groß und nichts Sichtbares gewinnt. Verlassen Sie sich nicht darauf bei Gesichtern, Text, Logos oder allem, wo das exakte Original erhalten bleiben muss, denn die hinzugefügten Details sind vorhergesagt, nicht wiederhergestellt, und kleiner Text kann als plausible, aber falsche Buchstaben herauskommen. Starke Bewegungsunschärfe und verfehlter Fokus werden durch Auflösung nicht behoben. Wenn Sie nur eine bestimmte Pixelgröße aus einem größeren Original brauchen, ist der einfache Größen-Änderer schneller und günstiger.',
+      whenNotToUse: 'Skalieren Sie kein Bild hoch, das schon groß und scharf ist: Es gewinnt nichts Sichtbares, und das Ergebnis ist auf etwa 67 Megapixel begrenzt, sodass ein 12-Megapixel-Foto höchstens auf 2x (48 Megapixel) gehen kann und bei 4x, was 192 wären, abgelehnt wird. Verlassen Sie sich nicht darauf bei Gesichtern, Text, Logos oder allem, wo das exakte Original erhalten bleiben muss, denn die hinzugefügten Details sind vorhergesagt, nicht wiederhergestellt, und kleiner Text kann als plausible, aber falsche Buchstaben herauskommen. Starke Bewegungsunschärfe und verfehlter Fokus lassen sich durch Auflösung nicht beheben. Brauchen Sie nur eine bestimmte Pixelgröße aus einem größeren Original, ist die einfache Größenänderung schneller und günstiger.',
       whyMediaManipulator: [
         'Die echte Binärdatei, die Modelle und Flags sind hier benannt, sodass Sie wissen, dass es Real-ESRGAN mit automatischer Kachelung ist und kein generisches „Verbessern“.',
-        'Der Vorbehalt zu 2x wird genannt statt versteckt, und die Operation ist fest eingestellt, sodass Sie kein Menü durchsuchen müssen.',
+        'Der Vorbehalt zu 2x und wie 8x entsteht werden genannt statt versteckt, und die Operation ist fest eingestellt, sodass Sie kein Menü durchsuchen müssen.',
         'Läuft auf Hardware in unserem Besitz; das Standardtool braucht kein Konto. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       ],
       privacyNote: 'Ihr Bild wird unter uploads/<jobId>/ auf unserem Server gespeichert und direkt von der Binärdatei realesrgan-ncnn-vulkan auf einer GPU in derselben Maschine gelesen; das erzeugte PNG geht nach outputs/<jobId>/converted.png. Kein externer KI-Anbieter ist beteiligt, und Ihr Bild wird nicht zum Trainieren verwendet. Wie bei jedem Bild-Upload lässt ein automatisierter Analyseschritt auf unserem Server einmal ein lokales Bildmodell über die Datei laufen und speichert seine Zusammenfassung beim Auftrag. Das Ergebnis hat kein EXIF des Originals, weil KI-Operationen das Kopieren der Metadaten überspringen. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.',
       faq: [
         {
           question: 'Ist der KI-Upscaler kostenlos nutzbar?',
-          answer: 'Ja, innerhalb des täglichen KI-Kontingents. Jedes Hochskalieren verbraucht einen KI-Auftrag: standardmäßig 3 pro Tag für Gäste und 10 mit einem kostenlosen Konto, mit Grenzen von 200 MB und 1 GB pro Datei; 100 und 200 bei Premium und Pro. Dieses Kontingent ist vom Standardkontingent getrennt, Ihre Konvertierungen bleiben also unberührt. Die aktuellen Zahlen stehen auf /pricing.',
+          answer: 'Ja, innerhalb des täglichen KI-Kontingents. Jedes Hochskalieren verbraucht bei jeder Größe einen KI-Auftrag aus einem Kontingent, das vom Standardkontingent getrennt ist, Ihre Konvertierungen bleiben also unberührt. Wie viele KI-Aufträge pro Tag und wie große Dateien Ihr Tarif erlaubt, zeigt das Formular oben, und die aktuellen Zahlen aller Tarife stehen auf /pricing.',
         },
         {
           question: 'Wie unterscheidet sich das vom Bildgrößen-Änderer?',
-          answer: 'Der Größen-Änderer führt ImageMagick aus, das vorhandene Pixel interpoliert und ein größeres, aber weicheres Bild erzeugt. Dieses Tool führt ein trainiertes Real-ESRGAN-Netz aus, das Kanten und Texturen in der größeren Größe synthetisiert. Es ist eine Schlussfolgerung, keine wiederhergestellten Daten.',
+          answer: 'Der Größen-Änderer führt ImageMagick aus, das vorhandene Pixel interpoliert und ein größeres, aber weicheres Bild erzeugt. Dieses Tool führt ein trainiertes Real-ESRGAN-Netz aus, das Kanten und Texturen in der größeren Größe synthetisiert. Es ist eine Schlussfolgerung, keine wiederhergestellten Daten. Es führt ein Modell pro Auftrag aus; um mehrere Upscaling-Modelle am selben Bild nebeneinander zu vergleichen, nutzen Sie die KI-Bildrestaurierung.',
         },
         {
-          question: 'Soll ich 2x oder 4x wählen?',
-          answer: '4x ist der Standard und liefert die konsistenteste Ausgabe. 2x führt dasselbe Netz mit halber Skalierung aus und kann bei manchen Bildern leicht beschnitten wirken, wenn 4x also mehr ist, als Sie brauchen, erwägen Sie 4x mit anschließender Verkleinerung.',
+          question: 'Soll ich 2x, 4x oder 8x wählen?',
+          answer: '4x ist die Voreinstellung und liefert die gleichmäßigste Ausgabe. Beim Foto- und den Anime-Modellen führt 2x deren 4x-Gewichte aus und kann bei manchen Bildern leicht beschnitten wirken; ist Ihnen 4x zu viel, erwägen Sie also 4x mit anschließender Verkleinerung. 8x ist, wo das Formular es anbietet, für kleine Bilder bis etwa 1 Megapixel: Es braucht zwei Durchläufe und länger, und je größer der Sprung, desto mehr Details sind erfunden.',
+        },
+        {
+          question: 'Warum kann ich für mein Bild 8x oder 4x nicht wählen?',
+          answer: 'Das Ergebnis ist auf 67.108.864 Pixel begrenzt, etwa 67 Megapixel. Das Formular liest die Größe Ihres Bildes und graut jede Größe aus, deren Ergebnis darüber läge, mit der größten passenden Größe; der Server prüft vor dem GPU-Lauf erneut, und eine abgelehnte Anfrage verbraucht keinen KI-Auftrag. Steht 8x gar nicht in der Liste, ist es noch nicht eingeschaltet.',
         },
         {
           question: 'Welches Modell ist für Zeichnungen richtig?',
@@ -2780,7 +2785,7 @@ const deToolPages = {
         },
         {
           question: 'Warum ist die Ausgabe PNG und so groß?',
-          answer: 'PNG wird erzwungen, damit die synthetisierten Details nicht sofort durch JPEG-Kompression beschädigt werden. Ein 4x-Ergebnis hat 16-mal so viele Pixel, die Datei ist also groß; komprimieren Sie sie zum Teilen anschließend zu JPG oder WebP.',
+          answer: 'PNG wird erzwungen, damit die synthetisierten Details nicht sofort durch JPEG-Kompression beschädigt werden. Ein 4x-Ergebnis hat 16-mal so viele Pixel und ein 8x-Ergebnis 64-mal so viele, die Datei ist also groß; komprimieren Sie sie zum Teilen anschließend zu JPG oder WebP.',
         },
         {
           question: 'Kann es ein unscharfes oder unfokussiertes Foto reparieren?',
@@ -2793,14 +2798,14 @@ const deToolPages = {
       ],
       supportedFormats: {
         processingNotes: [
-          'Die Ausgabe ist PNG. Größenlimits und das tägliche KI-Kontingent hängen von Ihrem Tarif ab und werden im Formular angezeigt, nicht fest auf dieser Seite.',
+          'Die Ausgabe ist PNG, bei jeder Größe höchstens etwa 67 Megapixel. Dateigrößenlimits und das tägliche KI-Kontingent hängen von Ihrem Tarif ab und werden im Formular angezeigt, nicht fest auf dieser Seite.',
         ],
       },
       related: [
         {
           label: 'KI-Bildrestaurierung',
           to: '/tools/ai-image-restoration',
-          description: 'Bereinigen Sie Kompression und Rauschen vor oder nach dem Vergrößern.',
+          description: 'Upscaling-Modelle nebeneinander vergleichen und Kompression und Rauschen bereinigen.',
         },
         {
           label: 'Bildgröße ändern',
@@ -2825,7 +2830,7 @@ const deToolPages = {
       ],
       embed: {
         title: 'Ein Bild mit KI hochskalieren',
-        description: 'Laden Sie ein Foto hoch. KI-Upscaling ist bereits gewählt und gesperrt, die Ausgabe ist PNG. Wählen Sie 2x oder 4x und ein Modell (Foto oder Anime) und konvertieren Sie dann.',
+        description: 'Laden Sie ein Foto hoch. KI-Upscaling ist bereits gewählt und gesperrt, die Ausgabe ist PNG. Wählen Sie eine Größe (2x, 4x oder 8x für kleine Bilder, wo angeboten) und ein Modell (Foto oder Anime) und konvertieren Sie dann.',
       },
     },
     'blur-faces-in-photo': {
