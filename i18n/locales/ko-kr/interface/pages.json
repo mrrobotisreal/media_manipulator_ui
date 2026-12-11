@@ -3642,5 +3642,21 @@
     "missingBody": "이 페이지는 AI 앱이 계정에 연결하겠다고 요청할 때 열려요. AI 앱에서 연결을 시작하세요.",
     "failed": "문제가 발생했어요. 다시 시도하세요.",
     "retry": "다시 시도"
+  },
+  "restorationFeature": {
+    "title_other": "내 클립으로 AI 복원 모델 {{count}}개 비교하기",
+    "titleFallback": "내 클립으로 AI 복원 모델 비교하기",
+    "badge": "무료",
+    "body": "어떤 동영상이든 최대 {{duration}}을 골라 각 모델의 결과를 원본과 나란히 확인하세요.",
+    "bodyFallback": "어떤 동영상이든 짧은 구간을 골라 각 모델의 결과를 원본과 나란히 확인하세요.",
+    "cta": "모델 비교하기",
+    "limits": {
+      "label": "복원 한도",
+      "clip": "클립 최대 {{duration}}",
+      "source": "원본 최대 {{width}} × {{height}}",
+      "models_other": "비교할 모델 {{count}}개",
+      "aiJob": "실행 1회당 AI 작업 1회",
+      "fallback": "짧은 클립만 가능, 실행 1회당 AI 작업 1회"
+    }
   }
 }
