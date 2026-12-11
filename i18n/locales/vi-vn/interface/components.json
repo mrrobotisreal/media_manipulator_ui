@@ -273,7 +273,8 @@
     "processingAudio": "Đang xử lý âm thanh…",
     "captionsReady": "Phụ đề đã sẵn sàng",
     "binUpdateFailed": "Không cập nhật được khay phương tiện",
-    "assetDeleteFailed": "Không xóa được phương tiện đó"
+    "assetDeleteFailed": "Không xóa được phương tiện đó",
+    "deriveNothingAdded": "Chưa có gì được thêm vào khay phương tiện. Hãy thử lại sau giây lát."
   },
   "resultPanel": {
     "ariaLabel": "Kết quả",
