@@ -43,6 +43,17 @@
       "subject": "Dein Konto wurde gelöscht",
       "body": "Dein Media-Manipulator-Konto und die darin gespeicherten Dateien wurden auf deinen Wunsch gelöscht. Ein aktives Abonnement wurde gekündigt.",
       "contact": "Falls du das nicht veranlasst hast, antworte auf diese E-Mail und teile es uns mit."
+    },
+    "appWaitlistConfirm": {
+      "subject": "Bestätigen Sie Ihre E-Mail-Adresse für die Media Manipulator App",
+      "intro": "Sie möchten erfahren, wann die Media Manipulator App für {{platforms}} erscheint. Bitte bestätigen Sie, dass dies Ihre E-Mail-Adresse ist:",
+      "platformAndroid": "Android",
+      "platformIos": "iPhone",
+      "platformBoth": "Android und iPhone",
+      "cta": "Adresse bestätigen",
+      "promise": "Wir schicken Ihnen eine E-Mail, sobald die App für jedes von Ihnen gewählte Smartphone verfügbar ist, und löschen Ihre Adresse danach. Kein Newsletter, sonst nichts.",
+      "ignore": "Das waren nicht Sie? Ignorieren Sie diese E-Mail einfach: Eine Adresse, die niemand bestätigt, wird innerhalb von 7 Tagen gelöscht.",
+      "unsubscribe": "Meine Adresse von der Liste entfernen"
     }
   }
 }
