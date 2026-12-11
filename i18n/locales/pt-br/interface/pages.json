@@ -2893,6 +2893,15 @@
     "title": "Minhas vozes no ElevenLabs",
     "intro": "Eu sou Mitchell Wintrow, o criador do Media Manipulator. Fiz dois clones de voz profissionais no ElevenLabs, e os dois são públicos na biblioteca de vozes do ElevenLabs, então qualquer pessoa pode usá-los para narração, personagens, vídeos e jogos.",
     "metaDesc": "Dois clones de voz profissionais de Mitchell Wintrow, criador do Media Manipulator, públicos na biblioteca de vozes do ElevenLabs para narração, vídeos e jogos.",
+    "toolsFirst": {
+      "title": "Clone, crie ou mude uma voz",
+      "metaDesc": "Clone sua voz a partir de uma gravação curta, crie uma nova a partir de uma descrição ou mude a voz de uma gravação. Em nossos próprios servidores.",
+      "intro": "Três ferramentas de fala: crie uma voz reutilizável a partir de uma gravação curta sua, crie uma voz nova a partir de uma descrição ou mude a voz de uma gravação que você já tem. Elas rodam em modelos abertos nos nossos próprios servidores, e a fala gerada leva uma marca d'água inaudível.",
+      "maker": {
+        "title": "As vozes do criador",
+        "intro": "Eu sou Mitchell Wintrow, o criador do Media Manipulator. Além das ferramentas acima, fiz dois clones de voz profissionais no ElevenLabs, Mr. Wintrow e Obsidian. Os dois são públicos na biblioteca de vozes do ElevenLabs, e qualquer pessoa pode usá-los lá para narração, personagens, vídeos e jogos."
+      }
+    },
     "made": "As duas vozes foram testadas e verificadas em mais de 14 idiomas. As duas cenas abaixo tocam em oito deles. Elas foram renderizadas no Eleven v4 com tags de áudio, com efeitos sonoros do ElevenLabs e trilhas originais feitas no Suno.",
     "languageLabel": "Idioma da demonstração",
     "languageHint": "As duas cenas mudam juntas.",
@@ -3076,7 +3085,7 @@
     },
     "notFor": {
       "title": "Quando não usar estas ferramentas",
-      "body": "Não as use para imitar alguém que não concordou com isso, para produzir qualquer coisa destinada a enganar os ouvintes sobre quem está falando, nem como garantia de anonimato. Espere resultados mais fracos com gravações muito ruidosas, vozes incomuns e sotaques fortes. Se você precisa hoje de uma narração longa com qualidade de estúdio, as vozes do ElevenLabs acima, com as ferramentas para textos longos delas, são a melhor opção. A primeira solicitação depois de um período sem uso pode levar até 20 segundos enquanto o mecanismo de voz carrega."
+      "body": "Não as use para imitar alguém que não concordou com isso, para produzir qualquer coisa destinada a enganar os ouvintes sobre quem está falando, nem como garantia de anonimato. Espere resultados mais fracos com gravações muito ruidosas, vozes incomuns e sotaques fortes. Se você precisa hoje de uma narração longa com qualidade de estúdio, as duas vozes do ElevenLabs nesta página, com as ferramentas do ElevenLabs para textos longos, são a melhor opção. A primeira solicitação depois de um período sem uso pode levar até 20 segundos enquanto o mecanismo de voz carrega."
     },
     "faq": {
       "title": "Perguntas frequentes sobre vozes",
