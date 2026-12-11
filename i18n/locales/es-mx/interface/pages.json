@@ -3174,6 +3174,26 @@
       "error": "No se pudieron cargar tus proyectos en este momento. Aun así, puedes empezar un dibujo nuevo.",
       "edited": "Editado el {{date}}"
     },
+    "examples": {
+      "title": "Ejemplos en vivo",
+      "intro": "Estas seis animaciones son las plantillas de inicio de {{brand}}. El editor exportó cada una como SVG animado, y aquí se reproduce igual que en tu propia página. Abre una y se vuelve un proyecto nuevo: cambia el texto, los colores y los tiempos, y luego expórtala.",
+      "open": "Abrir en {{brand}}",
+      "lines": {
+        "lowerThird": "Un nombre y un puesto entran deslizándose junto a una barra de acento que crece de abajo hacia arriba.",
+        "logoReveal": "Los contornos de un logotipo se dibujan solos; las formas con relleno aparecen y crecen.",
+        "titlePop": "Un encabezado grande aparece de golpe, se pasa un poco de tamaño y se acomoda.",
+        "bulletReveal": "Tres puntos entran deslizándose, uno tras otro.",
+        "counter": "Un número sube rápido, luego frena y se detiene en el total.",
+        "badgeBounce": "Una insignia redonda cae, rebota dos veces y se queda quieta."
+      },
+      "free": {
+        "static": "Exportar un SVG estático siempre es gratis y nunca se cuenta.",
+        "noAccount": "Sin cuenta también puedes exportar {{formats}}, hasta {{count}} al día.",
+        "noAccountUnlimited": "Sin cuenta también puedes exportar {{formats}}, sin límite diario.",
+        "freeAccount": "Una cuenta gratuita agrega {{formats}}.",
+        "table": "La tabla de planes de abajo muestra los formatos y el límite diario de cada plan."
+      }
+    },
     "plans": {
       "title": "Formatos y límites por plan",
       "intro": "Editar, guardar y exportar SVG estático es gratis en todos los planes. Las exportaciones animadas cuentan para un límite diario de {{brand}}, y cada plan incluye los formatos marcados abajo. Estas cifras proceden directamente de nuestros servidores, por lo que siempre están al día.",

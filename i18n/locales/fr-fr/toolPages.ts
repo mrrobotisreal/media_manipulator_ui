@@ -87,7 +87,7 @@ const frToolPages = {
       ],
       whenNotToUse: 'Motion anime des dessins vectoriels ; il ne monte ni vidéo ni photographies. Si votre point de départ est une séquence filmée, Darkroom est l’éditeur et la page de conversion de vidéo en GIF transforme un clip en GIF. Ce n’est pas non plus un vectoriseur pour les images matricielles complexes : une photographie tracée en chemins sera lourde et le résultat ne s’animera pas de façon significative. Les animations qui dépendent de filtres, d’effets de texte ou de masques avancés ne survivront pas intactes à un export Lottie (la boîte de dialogue liste ce qui a été écarté) ; pour ces cibles, tenez-vous aux exports SVG animé, React ou JavaScript. Enfin, la sortie MP4 ou WebM dépend de la prise en charge de WebCodecs par votre navigateur et de votre offre ; consultez donc le tableau des offres avant de prévoir un livrable vidéo.',
       whyMediaManipulator: [
-        'Un véritable éditeur à calques et images clés, avec maintiens, courbes personnalisées et animateurs avancés, pas une galerie de modèles.',
+        'Un véritable éditeur à calques et images clés, avec maintiens, courbes personnalisées et animateurs avancés. Ses six modèles sont des points de départ que vous modifiez comme n’importe quel dessin, pas une galerie de clips tout faits.',
         'Des exports pour les designers comme pour les développeurs : SVG animé, Lottie, React, JavaScript ou TypeScript, Flutter et GIF à partir d’un seul projet.',
         'Les exports sont créés dans votre navigateur, et le seul code tiers qu’un export utilise est sous licence permissive (anime.js sous MIT ; flutter_svg et webview_flutter pour Flutter), sa mention de licence étant conservée dans le fichier.',
       ],
@@ -99,7 +99,7 @@ const frToolPages = {
         },
         {
           question: 'Quels formats puis-je exporter ?',
-          answer: 'SVG statique, SVG animé (CSS, ou un petit script intégré si nécessaire), Lottie JSON, un composant React (.tsx), un module JavaScript ou TypeScript, un widget Flutter (.dart) et un GIF animé. Par défaut, le SVG animé est inclus dans toutes les offres, Lottie à partir du compte gratuit, et React, JS/TS, Flutter et GIF à partir de Premium. Les formats inclus dans votre offre et le nombre d’exports quotidiens sont indiqués dans le tableau des offres sur cette page.',
+          answer: 'SVG statique, SVG animé (CSS, ou un petit script intégré si nécessaire), Lottie JSON, un composant React (.tsx), un module JavaScript ou TypeScript, un widget Flutter (.dart) et un GIF animé. Le SVG statique est gratuit dans toutes les offres et n’est jamais décompté. Les autres formats inclus dans chaque offre, et le nombre d’exports qu’elle autorise par jour, viennent directement de nos serveurs : les exemples en direct et le tableau des offres sur cette page les affichent.',
         },
         {
           question: 'Quelles sont les limites ?',

@@ -3174,6 +3174,26 @@
       "error": "Ihre Projekte konnten derzeit nicht geladen werden. Sie können trotzdem eine neue Zeichnung beginnen.",
       "edited": "Bearbeitet am {{date}}"
     },
+    "examples": {
+      "title": "Live-Beispiele",
+      "intro": "Diese sechs Animationen sind die Startvorlagen von {{brand}}. Der Editor hat jede als animiertes SVG exportiert, und hier läuft sie so, wie sie auf Ihrer eigenen Seite laufen würde. Öffnen Sie eine, und sie wird zu einem neuen Projekt: Text, Farben und Timing ändern, dann exportieren.",
+      "open": "In {{brand}} öffnen",
+      "lines": {
+        "lowerThird": "Name und Funktion gleiten neben einem Akzentbalken herein, der von unten aufwächst.",
+        "logoReveal": "Die Umrisse eines Logos zeichnen sich selbst; gefüllte Formen blenden ein und wachsen.",
+        "titlePop": "Eine große Überschrift springt herein, schießt kurz über und kommt zur Ruhe.",
+        "bulletReveal": "Drei Punkte gleiten nacheinander herein.",
+        "counter": "Eine Zahl zählt schnell hoch, wird dann langsamer und bleibt beim Endwert stehen.",
+        "badgeBounce": "Ein rundes Badge fällt herein, hüpft zweimal und kommt zur Ruhe."
+      },
+      "free": {
+        "static": "Der Export als statisches SVG ist immer kostenlos und wird nie gezählt.",
+        "noAccount": "Ohne Konto können Sie außerdem {{formats}} exportieren, bis zu {{count}} pro Tag.",
+        "noAccountUnlimited": "Ohne Konto können Sie außerdem {{formats}} ohne Tageslimit exportieren.",
+        "freeAccount": "Ein kostenloses Konto fügt {{formats}} hinzu.",
+        "table": "Die Tariftabelle unten zeigt die Formate und das Tageskontingent jedes Tarifs."
+      }
+    },
     "plans": {
       "title": "Formate und Kontingente nach Tarif",
       "intro": "Bearbeiten, Speichern und statischer SVG-Export sind in jedem Tarif kostenlos. Animierte Exporte zählen zu einem täglichen {{brand}}-Kontingent, und jeder Tarif enthält die unten markierten Formate. Diese Zahlen stammen direkt von unseren Servern und sind daher immer aktuell.",
