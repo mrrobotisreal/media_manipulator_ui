@@ -43,6 +43,17 @@
       "subject": "A sua conta foi eliminada",
       "body": "A sua conta do Media Manipulator e os ficheiros nela guardados foram eliminados, conforme pediu. Qualquer subscrição ativa foi cancelada.",
       "contact": "Se não fez este pedido, responda a este e-mail e informe-nos."
+    },
+    "appWaitlistConfirm": {
+      "subject": "Confirme o seu e-mail para a app Media Manipulator",
+      "intro": "Pediu-nos para o avisar quando a app Media Manipulator sair para {{platforms}}. Confirme que este é o seu endereço de e-mail:",
+      "platformAndroid": "Android",
+      "platformIos": "iPhone",
+      "platformBoth": "Android e iPhone",
+      "cta": "Confirmar o meu e-mail",
+      "promise": "Enviamos-lhe um único e-mail quando a app estiver disponível para cada telemóvel que escolheu e depois apagamos o seu endereço. Sem newsletter, mais nada.",
+      "ignore": "Não fez este pedido? Ignore este e-mail: um endereço que ninguém confirma é apagado no prazo de 7 dias.",
+      "unsubscribe": "Retirar o meu endereço da lista"
     }
   }
 }
