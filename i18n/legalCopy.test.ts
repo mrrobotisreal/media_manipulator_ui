@@ -1103,3 +1103,54 @@ describe("MM200 speaker labels legal copy", () => {
     });
   }
 });
+
+/**
+ * MM228: the places that still said all AI runs on our own servers (the Privacy opening summary,
+ * the first statements of Privacy §4 and §8, Terms §6) now name Medi and connected AI apps as
+ * the exceptions, as §1.13, §1.16 and the rest of §4/§8 already did. No Last Updated bump; one
+ * sentence in the 2026-12-10 note, before the 2026-12-01 carry-over. Wording Mitch approved.
+ */
+describe("MM228 AI exceptions named where the documents open", () => {
+  it("en-US carries the approved sentences", () => {
+    const p = en.privacyPolicy as unknown as { blockquote: string; sections: Section[] };
+    expect(p.blockquote).toContain(
+      "and are not outsourced to third-party AI providers, except Medi, our AI assistant, which uses Anthropic's Claude models through OpenRouter (Section 1.13), and outside AI apps you choose to connect (Section 1.16). Neither receives your original files.",
+    );
+    const ab = p.sections[3].afterBullets ?? [];
+    expect(ab[0]).toMatch(/^Apart from Medi, our AI assistant, and AI apps you connect yourself, both described at the end of this section, all AI processing/);
+    expect(ab[6]).toContain("for model training, or for AI processing other than as described below for Medi and AI apps you connect.");
+    expect(ab[7]).toMatch(/^One exception is Medi, our AI assistant \(Section 1\.13\)/);
+    expect(ab.join(" ")).not.toContain("The one exception is Medi");
+    expect(p.sections[7].bullets?.[6]).toMatch(/^apart from Medi and AI apps you connect \(the next two items\), AI processing is performed locally/);
+    expect(en.termsOfService.sections[5].paragraphs?.[1]).toMatch(/^Apart from Medi, our AI assistant, and AI apps you connect yourself, both described at the end of this section, all AI processing/);
+    expect(en.legalCommon.whatChangedBody).toContain(
+      "now name Medi and AI apps you connect as the exceptions there too, as the rest of both documents already did. Everything from the earlier update on 2026-12-01 still applies:",
+    );
+  });
+
+  const enP = en.privacyPolicy as unknown as { blockquote: string; sections: Section[] };
+  for (const { code } of locales) {
+    it(`${code}: the opening summary, §4, §8 and Terms §6 name Medi, and the note says so`, () => {
+      const pages = load(code);
+      const p = pages.privacyPolicy as unknown as { blockquote: string; sections: Section[] };
+      expect(p.blockquote).toContain("Medi");
+      expect(p.blockquote).toContain("1.13");
+      expect(p.blockquote).toContain("1.16");
+      const ab = p.sections[3].afterBullets ?? [];
+      expect(ab).toHaveLength(9);
+      expect(ab[0]).toContain("Medi");
+      expect(ab[6]).toContain("Medi");
+      expect(ab[7]).toContain("Medi");
+      expect(p.sections[7].bullets?.[6]).toContain("Medi");
+      expect(pages.termsOfService.sections[5].paragraphs?.[1]).toContain("Medi");
+      const note = pages.legalCommon.whatChangedBody;
+      expect(note.split("Medi").length).toBeGreaterThan(2);
+      expect(legalDay(pages.legalCommon.lastUpdated)).toBe(LEGAL_DAY);
+      if (code.toLowerCase() === "en-us") return;
+      expect(p.blockquote).not.toBe(enP.blockquote);
+      expect(ab[0]).not.toBe(enP.sections[3].afterBullets?.[0]);
+      expect(p.sections[7].bullets?.[6]).not.toBe(enP.sections[7].bullets?.[6]);
+      expect(note).not.toContain("now name Medi and AI apps you connect");
+    });
+  }
+});
