@@ -283,6 +283,30 @@ describe('Build it (MM210)', () => {
   });
 });
 
+describe('Build it at no extra cost (MM210, the default: costs.buildStep 0)', () => {
+  const FREE = { ...CAPS, costs: { plan: 3, buildStep: 0 } };
+
+  it('says the steps cost nothing extra, never "0 edits", and today’s edits do not cap the build', async () => {
+    h.scripts.push(planTurn, stepTurn(1), confirm(1), stepTurn(2), confirm(2), stepTurn(3), confirm(3));
+    renderPanel({ ...FREE, turns: { limit: 5, remaining: 1, resetsAt: '' } });
+    await plan();
+    expect(screen.getByTestId('copilot-build-cost').textContent).toBe('Build it runs these 3 steps at no extra cost (the plan is already paid for).');
+    expect(screen.getByTestId('copilot-build-cost').textContent).not.toMatch(/0 edits/);
+    expect(screen.queryByTestId('copilot-build-capped')).toBeNull();
+    expect(screen.queryByTestId('copilot-build-none')).toBeNull();
+    await build();
+    await waitFor(() => expect(screen.getByTestId('copilot-build-card').getAttribute('data-status')).toBe('completed'));
+    expect(h.calls.filter((b) => b.message && b.buildStep)).toHaveLength(3);
+  });
+
+  it('even with no edits left today the free build can start', async () => {
+    h.scripts.push(planTurn);
+    renderPanel({ ...FREE, turns: { limit: 5, remaining: 0, resetsAt: '' } });
+    await plan();
+    expect((screen.getByTestId('copilot-build') as HTMLButtonElement).disabled).toBe(false);
+  });
+});
+
 describe('buildBudget', () => {
   it('runs every step it can afford at the API’s cost per step', () => {
     expect(buildBudget(3, 1, 40)).toEqual({ runs: 3, edits: 3, capped: false });
@@ -292,5 +316,7 @@ describe('buildBudget', () => {
     expect(buildBudget(4, 1, null)).toEqual({ runs: 4, edits: 4, capped: false });
     expect(buildBudget(4, 1, -1)).toEqual({ runs: 4, edits: 4, capped: false });
     expect(buildBudget(25, 1, null)).toEqual({ runs: 20, edits: 20, capped: true });
+    expect(buildBudget(3, 0, 0)).toEqual({ runs: 3, edits: 0, capped: false });
+    expect(buildBudget(25, 0, 2)).toEqual({ runs: 20, edits: 0, capped: true });
   });
 });

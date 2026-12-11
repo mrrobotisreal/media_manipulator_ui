@@ -92,7 +92,7 @@ export const MEDI_PAGE: Omit<ToolPageContent, 'lastReviewed' | 'aliasOf'> = {
     },
     {
       question: `What does a copilot edit cost me?`,
-      answer: `Each message that makes an edit uses one of your daily copilot edits; planning a whole edit step by step uses a few, and each step of a Darkroom build uses more. The panel shows what a plan or a build will use before you press it. The guide, asking questions and undoing are free. The daily number for each plan is in the table on this page and on the pricing page.`,
+      answer: `Each message that makes an edit uses one of your daily copilot edits; planning a whole edit step by step uses a few, and running a plan's steps with Build it in Darkroom costs nothing extra. The panel shows what a plan will use before you press it. The guide, asking questions and undoing are free. The daily number for each plan is in the table on this page and on the pricing page.`,
     },
     {
       question: `Which tools can ${B} set up for me?`,

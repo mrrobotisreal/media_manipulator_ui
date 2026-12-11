@@ -16645,7 +16645,7 @@ const frToolPages = {
         },
         {
           question: "Combien me coûte une modification du copilote ?",
-          answer: "Chaque message qui produit une modification utilise une de vos modifications quotidiennes du copilote ; planifier toute une modification étape par étape en utilise quelques-unes, et chaque étape d’un montage dans Darkroom en utilise d’autres. Le panneau indique ce qu’un plan ou un montage utilisera avant que vous n’appuyiez. Le guide, les questions et les annulations sont gratuits. Le nombre quotidien de chaque offre figure dans le tableau de cette page et sur la page des tarifs.",
+          answer: "Chaque message qui produit une modification utilise une de vos modifications quotidiennes du copilote ; planifier toute une modification étape par étape en utilise quelques-unes, et exécuter les étapes d’un plan avec Monter dans Darkroom ne coûte rien de plus. Le panneau indique ce qu’un plan utilisera avant que vous n’appuyiez. Le guide, les questions et les annulations sont gratuits. Le nombre quotidien de chaque offre figure dans le tableau de cette page et sur la page des tarifs.",
         },
         {
           question: "Quels outils Medi peut-il configurer pour moi ?",
