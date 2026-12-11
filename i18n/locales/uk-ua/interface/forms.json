@@ -679,7 +679,7 @@
       "roomSize": "Розмір приміщення",
       "roomRange": "від 0% до 100%",
       "wetDry": "Мікс Wet/Dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Сухий ← → Мокрий"
     },
     "delay": {
       "title": "Затримка та відлуння",

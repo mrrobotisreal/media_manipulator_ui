@@ -276,7 +276,7 @@
     "captionsReady": "Subtítulos listos",
     "binUpdateFailed": "Couldn't update the media bin",
     "assetDeleteFailed": "Couldn't delete that media",
-    "deriveNothingAdded": "No se agregó nada a la sección Multimedia. Vuelve a intentarlo en un momento."
+    "deriveNothingAdded": "No se agregó nada a la bandeja multimedia. Vuelve a intentarlo en un momento."
   },
   "resultPanel": {
     "ariaLabel": "Result",
