@@ -7223,7 +7223,7 @@ const ptBrToolPages = {
         },
         {
           title: 'O Real-ESRGAN roda na GPU',
-          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png, duas vezes seguidas para o 8x',
+          description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png; no 2x dos modelos de foto e anime, -s 4 e depois uma redução pela metade; duas vezes seguidas para o 8x',
         },
         {
           title: 'Baixe o PNG',
@@ -7233,7 +7233,7 @@ const ptBrToolPages = {
       advancedDetails: [
         'A chamada é UpscaleImage em ai_tools.go. Ela inicia o realesrgan-ncnn-vulkan com -n para o modelo, -s para a escala, -t 0 para tamanho automático de bloco, -g para o índice da GPU e -f png; o ICD do Vulkan é fixado por variáveis de ambiente para que o carregador sempre encontre o driver da NVIDIA.',
         'Só os tamanhos 2, 4 e 8 e só os três nomes de modelo realesrgan-x4plus, realesrgan-x4plus-anime e realesr-animevideov3 são aceitos; qualquer outra coisa é rejeitada antes de o job começar. O 8 só é aceito enquanto o 8x estiver ligado no servidor, e só então o formulário o mostra.',
-        'O realesrgan-x4plus e o realesrgan-x4plus-anime têm apenas pesos de 4x, e o realesrgan-ncnn-vulkan executa esses pesos em qualquer escala pedida, por isso o 2x deles pode parecer levemente cortado ou com zoom em algumas imagens; isso foi observado no servidor com uma foto de 640 x 360. O realesr-animevideov3 tem pesos próprios para o 2x. O formulário mostra essa ressalva quando o 2x é escolhido, e a API não o troca discretamente por um 4x seguido de redução.',
+        'O realesrgan-x4plus e o realesrgan-x4plus-anime têm apenas pesos de 4x, e o realesrgan-ncnn-vulkan corta essa rede de 4x quando recebe -s 2, o que corta ou dá zoom na imagem. Por isso, nesses dois modelos o 2x é feito como um 4x que depois é reduzido pela metade com um filtro Lanczos na CPU do servidor, no mesmo trabalho: o resultado tem exatamente o dobro da largura e da altura do original e mantém a imagem inteira. O realesr-animevideov3 tem pesos próprios para o 2x e os usa diretamente.',
         'O 8x são duas passagens na GPU em um único job. O realesr-animevideov3 pode fazê-lo como 4x e depois o seu próprio 2x. O realesrgan-x4plus e o realesrgan-x4plus-anime não têm uma passagem de 2x própria, então para eles o 8x é duas vezes 4x, o que gera uma imagem de 16x, depois reduzida à metade para 8x com um filtro Lanczos na CPU do servidor. O formulário informa o método do modelo escolhido antes da conversão.',
         'Como o caminho de IA ignora o ImageMagick e a cópia do exiftool, as configurações de qualidade, redimensionamento, filtro e metadados do formulário não fazem nada aqui, e o PNG não carrega nenhum EXIF do original.',
         'A contagem de pixels cresce com o quadrado do tamanho: 2x significa 4 vezes mais pixels, 4x significa 16 vezes e 8x significa 64 vezes. O RGB sem compressão da saída é largura x altura x 3 bytes, o que limita o tamanho que o PNG pode ter.',
@@ -7275,7 +7275,7 @@ const ptBrToolPages = {
       whenNotToUse: 'Não amplie uma imagem que já é grande e nítida: ela não ganha nada visível, e o resultado é limitado a cerca de 67 megapixels, então uma foto de 12 megapixels pode ir no máximo a 2x (48 megapixels) e é recusada em 4x, que daria 192. Não confie nele para rostos, texto, logotipos ou qualquer coisa em que o original exato precise ser preservado, porque os detalhes adicionados são previstos, não recuperados, e textos pequenos podem sair com letras plausíveis, mas erradas. Desfoque de movimento forte e foco perdido não se corrigem com resolução. Se você só precisa de um tamanho específico em pixels a partir de um original maior, o redimensionamento comum é mais rápido e mais barato.',
       whyMediaManipulator: [
         'O binário, os modelos e as flags reais são nomeados aqui, então você sabe que é o Real-ESRGAN com divisão automática em blocos, e não um “aprimorar” genérico.',
-        'A ressalva do 2x e a forma como o 8x é feito são declaradas em vez de escondidas, e a operação é fixada, então não há menu para vasculhar.',
+        'A forma como o 2x e o 8x são feitos é declarada em vez de escondida, e a operação é fixada, então não há menu para vasculhar.',
         'Roda em hardware que é nosso; a ferramenta padrão não exige conta. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ],
       privacyNote: 'Sua imagem é armazenada em uploads/<jobId>/ no nosso servidor e lida diretamente pelo binário realesrgan-ncnn-vulkan em uma GPU na mesma máquina; o PNG que ele produz vai para outputs/<jobId>/converted.png. Nenhum provedor de IA externo está envolvido, e sua imagem não é usada para treinar nada. Como em todo envio de imagem, uma etapa de análise automatizada no nosso servidor passa um modelo de visão local pelo arquivo uma vez e armazena o resumo junto com o job. O resultado não tem nenhum EXIF do original, porque as operações de IA pulam a cópia de metadados. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
@@ -7290,7 +7290,7 @@ const ptBrToolPages = {
         },
         {
           question: 'Devo escolher 2x, 4x ou 8x?',
-          answer: 'O 4x é o padrão e dá a saída mais consistente. Nos modelos de foto e anime, o 2x roda os pesos de 4x deles e pode parecer levemente cortado em algumas imagens, então, se o 4x for mais do que você precisa, considere o 4x seguido de uma redução. O 8x, onde o formulário oferecer, é para imagens pequenas de até cerca de 1 megapixel: ele faz duas passagens e demora mais, e quanto maior o salto, maior a parte dos detalhes que é inventada.',
+          answer: 'O 4x é o padrão. O 2x tem metade do tamanho e mantém a imagem inteira: nos modelos de foto e anime, ele roda o 4x e reduz o resultado pela metade, então escolha-o sempre que o 4x for maior do que você precisa. O 8x, onde o formulário oferecer, é para imagens pequenas de até cerca de 1 megapixel: ele faz duas passagens e demora mais, e quanto maior o salto, maior a parte dos detalhes que é inventada.',
         },
         {
           question: 'Por que não consigo escolher 8x, ou 4x, para a minha imagem?',

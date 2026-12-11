@@ -4598,13 +4598,13 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     flowSteps: [
       { title: 'Upload a small or soft image', description: 'JPG, PNG or WebP. The smaller the input, the more the model has to invent.' },
       { title: 'Pick a size and a model', description: '4x is preselected, 2x is smaller and 8x, where offered, is for small images. realesrgan-x4plus for photos, the anime models for line art and cartoon frames.' },
-      { title: 'Real-ESRGAN runs on the GPU', description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png, twice in a row for 8x' },
+      { title: 'Real-ESRGAN runs on the GPU', description: 'realesrgan-ncnn-vulkan -i in -o out -n <model> -s <2|4> -t 0 -g <gpu> -f png; for 2x on the photo and anime models -s 4, then halved; twice in a row for 8x' },
       { title: 'Download the PNG', description: 'converted.png at 2x, 4x or 8x the original pixel dimensions.' },
     ],
     advancedDetails: [
       'The call is UpscaleImage in ai_tools.go. It launches realesrgan-ncnn-vulkan with -n for the model, -s for the scale, -t 0 for automatic tile size, -g for the GPU index and -f png; the Vulkan ICD is pinned by environment variables so the loader always finds the NVIDIA driver.',
       'Only sizes 2, 4 and 8 and only the three model names realesrgan-x4plus, realesrgan-x4plus-anime and realesr-animevideov3 are accepted; anything else is rejected before the job starts. 8 is accepted only while the server has 8x switched on, and the form shows it only then.',
-      'realesrgan-x4plus and realesrgan-x4plus-anime ship with 4x weights only, and realesrgan-ncnn-vulkan runs those weights whatever scale it is asked for, so their 2x can look slightly cropped or zoomed on some images; it was seen on the server with a 640 x 360 photo. realesr-animevideov3 has weights of its own for 2x. The form shows that caveat when 2x is picked, and the API does not quietly swap in 4x and a resize.',
+      'realesrgan-x4plus and realesrgan-x4plus-anime ship with 4x weights only, and realesrgan-ncnn-vulkan asked for -s 2 cuts that 4x network down, which crops or zooms the picture. So for those two models 2x is made as 4x and then halved with a Lanczos filter on the server CPU, in the same job: the result is exactly twice the original width and height and keeps the whole picture. realesr-animevideov3 has weights of its own for 2x and runs them directly.',
       '8x is two GPU passes in one job. realesr-animevideov3 can make it as 4x and then its own 2x. realesrgan-x4plus and realesrgan-x4plus-anime have no 2x pass of their own, so for them 8x is 4x twice, which makes a 16x image, then halved to 8x with a Lanczos filter on the server CPU. The form names the method for the model you pick before you convert.',
       'Because the AI path bypasses ImageMagick and the exiftool copy, the quality, resize, filter and metadata settings in the form do nothing here, and the PNG carries no EXIF from the original.',
       'Pixel count grows with the square of the size: 2x means 4 times as many pixels, 4x means 16 times and 8x means 64 times. The uncompressed RGB of the output is width x height x 3 bytes, which bounds how large the PNG can be.',
@@ -4623,7 +4623,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
     ],
     whyMediaManipulator: [
       'The real binary, models and flags are named here, so you know it is Real-ESRGAN with automatic tiling and not a generic "enhance".',
-      'The 2x caveat and how 8x is made are stated instead of hidden, and the operation is locked so there is no menu to hunt through.',
+      'How 2x and 8x are made is stated instead of hidden, and the operation is locked so there is no menu to hunt through.',
       `Runs on hardware we own; the standard tool needs no account. ${RETENTION_PROMISE}.`,
     ],
     privacyNote: `Your image is stored under uploads/<jobId>/ on our server and read directly by the realesrgan-ncnn-vulkan binary on a GPU in the same machine; the PNG it produces goes to outputs/<jobId>/converted.png. No outside AI provider is involved and your image is not used to train anything. As with every image upload, an automated analysis step on our server runs a local vision model over the file once and stores its summary with the job. The result has no EXIF from the original, because AI operations skip the metadata copy. ${RETENTION_PROMISE}.`,
@@ -4648,7 +4648,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Should I pick 2x, 4x or 8x?',
         answer:
-          '4x is the default and gives the most consistent output. With the photo and anime models, 2x runs their 4x weights and can look slightly cropped on some images, so if 4x is more than you need, consider 4x followed by a resize down. 8x, where the form offers it, is for small images up to about 1 megapixel: it takes two passes and longer, and the bigger the jump, the more of the detail is invented.',
+          '4x is the default. 2x is half that size and keeps the whole picture: with the photo and anime models it runs 4x and halves the result, so pick it whenever 4x would be bigger than you need. 8x, where the form offers it, is for small images up to about 1 megapixel: it takes two passes and longer, and the bigger the jump, the more of the detail is invented.',
       },
       {
         question: 'Why can I not choose 8x, or 4x, for my image?',
