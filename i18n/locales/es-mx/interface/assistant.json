@@ -91,7 +91,7 @@
         "editCount_other": "{{count}} ediciones",
         "cost": "{{steps}}, {{edits}} de tu cupo de hoy (el plan ya está pagado).",
         "costUnlimited": "{{steps}}. Tus ediciones son ilimitadas.",
-        "costFree_one": "«Armarlo» hace este paso sin costo adicional (el plan ya está pagado).",
+        "costFree_one": "«Armarlo» hace {{count}} paso sin costo adicional (el plan ya está pagado).",
         "costFree_many": "«Armarlo» hace estos {{count}} pasos sin costo adicional (el plan ya está pagado).",
         "costFree_other": "«Armarlo» hace estos {{count}} pasos sin costo adicional (el plan ya está pagado).",
         "capped_one": "Hoy te queda {{count}} edición, así que el armado llega hasta el paso {{n}}.",
