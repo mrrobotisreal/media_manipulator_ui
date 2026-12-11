@@ -55,7 +55,9 @@ const isNavActive = (currentPath: string, linkHref: string): boolean => {
 const NAV_LINKS: { key: string; href: string; desktop?: false; labelKey?: string }[] = [
   { key: "home", href: "/" },
   { key: "tools", href: "/tools" },
-  { key: "voices", href: "/voices" },
+  // MM207: mobile sheet only. In the desktop row a visitor who came to convert a file met
+  // "Voices" third, before About; the page stays in this sheet and in the footer.
+  { key: "voices", href: "/voices", desktop: false },
   { key: "about", href: "/about" },
   { key: "howItWorks", href: "/how-it-works" },
   { key: "tutorials", href: "/tutorials" },

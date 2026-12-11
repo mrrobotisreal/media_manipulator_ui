@@ -183,6 +183,23 @@ describe('MM181: the Editors entry', () => {
   });
 });
 
+describe('MM207: Voices leaves the desktop row', () => {
+  it('the desktop row has no "Voices"; the phone menu still has it, after the Editors group', async () => {
+    const { fireEvent, within } = await import('@testing-library/react');
+    renderNav();
+    // Before the sheet opens only the desktop row is rendered.
+    const row = screen.getByRole('button', { name: 'Editors' }).closest('ul')!;
+    expect(within(row).queryByRole('link', { name: 'Voices' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Voices' })).toBeNull();
+    expect(within(row).getAllByRole('link').map((a) => a.textContent)).toEqual(['Home', 'Tools', 'About', 'How it works', 'Tutorials', 'Blog']);
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const sheet = await screen.findByRole('dialog');
+    const voices = within(sheet).getByRole('link', { name: 'Voices' });
+    expect(voices.getAttribute('href')).toBe('/voices');
+    expect(within(sheet).getByRole('group', { name: 'Editors' }).nextElementSibling).toBe(voices);
+  });
+});
+
 describe('MM225: the menu sheet has a description', () => {
   it('opening it logs no Radix Description warning, and aria-describedby names the sr-only description', async () => {
     const { fireEvent, waitFor } = await import('@testing-library/react');

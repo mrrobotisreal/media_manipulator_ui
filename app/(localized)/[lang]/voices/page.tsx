@@ -6,6 +6,7 @@ import { VOICES } from '@/content/voices';
 import { localizeHref } from '@/i18n/locales';
 import { resolveLangParam } from '@/lib/i18n/routeLocale';
 import { getServerMetadataT } from '@/lib/i18n/server';
+import { loadPublicFeatures } from '@/lib/auth/loadTiers';
 import { localeIndexing } from '@/lib/metadata';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_ORIGIN, type JsonLd } from '@/lib/seo';
 
@@ -13,7 +14,17 @@ import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_ORIGIN, type JsonLd } from '@/lib/seo
 // noindex 404 entry for any path it does not know. The <title> reuses the page's
 // own localized heading; the description has its own key (MM186: the visible
 // intro is longer than a search result shows).
+//
+// MM207: while the voice tools are switched on (GET /api/features `voices`), the page leads
+// with them, and its title, description and H1 say so (`voices.toolsFirst.*`). Off, or with
+// the API unreachable or older than the switch, it keeps the showcase-first page and its
+// title. Read with ISR: VOICES_ENABLED changes with an API restart, not per request.
 type PageParams = { params: Promise<{ lang: string }> };
+
+/** Seconds between re-reads of the voices switch. */
+const FEATURES_REVALIDATE = 3600;
+
+const voiceToolsOn = async () => (await loadPublicFeatures(FEATURES_REVALIDATE))?.voices === true;
 
 const canonicalFor = (locale: string) => {
   const path = localizeHref('/voices', locale);
@@ -24,8 +35,9 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   const { lang } = await params;
   const locale = resolveLangParam(lang);
   const t = getServerMetadataT('interface', locale);
-  const title = `${t('interface:voices.title')} — ${SITE_NAME}`;
-  const description = t('interface:voices.metaDesc');
+  const key = (await voiceToolsOn()) ? 'voices.toolsFirst' : 'voices';
+  const title = `${t(`interface:${key}.title`)} — ${SITE_NAME}`;
+  const description = t(`interface:${key}.metaDesc`);
   const canonical = canonicalFor(locale);
   // MM86: public (translated + reviewed) locales only; others are noindex with no hreflang.
   const indexing = localeIndexing('/voices', locale);
@@ -75,10 +87,11 @@ function voicesJsonLd(locale: string): JsonLd[] {
 export default async function Voices({ params }: PageParams) {
   const { lang } = await params;
   const locale = resolveLangParam(lang);
+  const toolsFirst = await voiceToolsOn();
   return (
     <>
       <JsonLdBlocks blocks={voicesJsonLd(locale)} />
-      <VoicesPage locale={locale} />
+      <VoicesPage locale={locale} toolsFirst={toolsFirst} />
     </>
   );
 }
