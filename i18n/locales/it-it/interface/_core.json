@@ -244,7 +244,7 @@
     },
     "localAi": {
       "title": "Include strumenti IA locali",
-      "body": "Sfocatura dei volti, rimozione dello sfondo, upscaling IA, oscuramento di testo e dati personali tramite OCR, pulizia della voce, isolamento della voce e rimozione della voce per il karaoke girano tutti sul nostro server GPU. Nessun fornitore di IA di terze parti vede i tuoi file."
+      "body": "Sfocatura dei volti, rimozione dello sfondo, upscaling IA, oscuramento di testo e dati personali tramite OCR, pulizia della voce, isolamento della voce e rimozione della voce per il karaoke girano tutti sul nostro server GPU, quindi nessun fornitore di IA di terze parti vede i file che affidi loro."
     },
     "notSure": {
       "title": "Non sai da dove iniziare?",
