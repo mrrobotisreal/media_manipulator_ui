@@ -118,7 +118,7 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
 
   it('Hebrew renders dir="rtl" on the page (acceptance 4)', async () => {
     const html = await render('he');
-    expect(html).toMatch(/^<div dir="rtl" data-testid="motion-page"/);
+    expect(html).toMatch(/^<div dir="rtl" class="mm-motion-always" data-testid="motion-page"/);
   });
 
   it('carries no ad slot', async () => {
@@ -134,6 +134,81 @@ describe('/tools/motion page (MM48 acceptance 2)', () => {
       const langs = Object.keys(meta.alternates?.languages ?? {});
       for (const u of locales.filter((x) => !(x.translated && x.reviewed))) expect(langs).not.toContain(u.code);
     }
+  });
+
+  // MM196: six live examples, each the template exported as animated SVG on the server.
+  describe('live examples (MM196)', () => {
+    const KINDS = ['lowerThird', 'logoReveal', 'titlePop', 'bulletReveal', 'counter', 'badgeBounce'];
+
+    it('renders six examples as inline animated SVG in the server output, each opening the editor on its template', async () => {
+      const html = await render('en');
+      const section = /<section[^>]*data-testid="motion-examples"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+      expect(section).toContain('data-section="motion-examples"');
+      expect(section).toMatch(/^<section class="mm-motion-always /);
+      for (const kind of KINDS) {
+        const card = new RegExp(`data-testid="motion-example-${kind}"[\\s\\S]*?</li>`).exec(section)?.[0] ?? '';
+        expect(card, kind).toMatch(/<div dir="ltr" aria-hidden="true"[^>]*data-testid="motion-example-stage"><svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+        expect(card, kind).toMatch(/@keyframes mm-ex-/);
+        expect(card, kind).toContain('animation-iteration-count: infinite;');
+        expect(card, kind).toContain(`href="/motion/new?template=${kind}"`);
+        expect(card, kind).toMatch(/data-track="motion\.example:[a-z-]+"/);
+        expect(card, kind).toContain('Open in Motion');
+      }
+      expect((section.match(/data-testid="motion-example-stage"><svg /g) ?? []).length).toBe(6);
+      expect(section).not.toMatch(/<script|prefers-reduced-motion|motion-reduce:|motion-safe:/);
+      // The page root opts out of the global reduced-motion guard: the examples always play.
+      expect(html).toMatch(/^<div dir="ltr" class="mm-motion-always" data-testid="motion-page"/);
+    });
+
+    it('sits between the launcher and the plan table (below the first screen; the LCP stays the intro)', async () => {
+      const html = await render('en');
+      const at = (s: string) => html.indexOf(s);
+      expect(at('data-testid="motion-launcher"')).toBeGreaterThan(at('data-testid="motion-guide"'));
+      expect(at('data-testid="motion-examples"')).toBeGreaterThan(at('data-testid="motion-launcher"'));
+      expect(at('data-testid="motion-plans"')).toBeGreaterThan(at('data-testid="motion-examples"'));
+    });
+
+    it('says what is free from the served /api/tiers body, not from literals (decision 5)', async () => {
+      const note = async () => /data-testid="motion-examples-free">([^<]*)</.exec(await render('en'))?.[1] ?? '';
+      // Fixture: anonymous exports animated SVG, 2 a day; a free account adds Lottie.
+      expect(await note()).toBe(
+        "Exporting a static SVG is always free and never counted. Without an account you can also export Animated SVG, up to 2 a day. A free account adds Lottie JSON. The plan table below shows every plan&#x27;s formats and daily allowance.",
+      );
+      const retuned = tiersFixture() as TiersResponse;
+      const anon = retuned.tiers.find((t) => t.tier === 'anonymous')!.limits;
+      anon.vectorExportsPerDay = 7;
+      anon.vectorFormats = ['svg_animated', 'lottie', 'gif'];
+      tiers.value = retuned;
+      const n = await note();
+      expect(n).toContain('Animated SVG, Lottie JSON, and GIF, up to 7 a day.');
+      expect(n).not.toContain('A free account adds');
+      anon.vectorExportsPerDay = -1;
+      expect(await note()).toContain('with no daily limit');
+      tiers.value = null;
+      expect(await note()).toBe(
+        'Exporting a static SVG is always free and never counted. The plan table below shows every plan&#x27;s formats and daily allowance.',
+      );
+    });
+
+    it.each(locales.map((l) => [l.code, l.prefix]))('is translated, with no English left (%s)', async (code, prefix) => {
+      const html = await render(prefix);
+      const section = /<section[^>]*data-testid="motion-examples"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+      expect(section, code).toContain('<h3');
+      if (code === 'en-US') return;
+      for (const english of ['Live examples', 'Open in Motion', 'starter templates', 'Exporting a static SVG', 'Your headline', 'Lower third', 'slide in']) {
+        expect(section.includes(english), `${code}: "${english}"`).toBe(false);
+      }
+    });
+
+    it('the FAQ names no plan-by-plan format list, and the copy no longer says "not a template gallery" (decision 5)', () => {
+      for (const l of locales) {
+        const page = getLocalizedToolBySlug('motion', l.code)!;
+        expect(page.faq[1].answer, l.code).not.toMatch(/from Premium up|from the free account up|on every plan, Lottie/);
+      }
+      const en = getLocalizedToolBySlug('motion', 'en-US')!;
+      expect(en.whyMediaManipulator.join(' ')).not.toMatch(/not a template gallery/);
+      expect(en.whyMediaManipulator[0]).toMatch(/six templates are starting points/);
+    });
   });
 
   it('the served payload type matches what the page reads', () => {

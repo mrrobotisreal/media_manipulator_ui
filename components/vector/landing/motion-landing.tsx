@@ -1,7 +1,8 @@
 /**
  * Server-rendered parts of the `/tools/motion` page (ticket MM48 decision 1):
- * the quick-start guide and the plan table. Both land in the prerendered HTML
- * (crawlable in view-source); the only client island is the launcher.
+ * the quick-start guide, the live examples (MM196) and the plan table. All land
+ * in the prerendered HTML (crawlable in view-source); the only client island is
+ * the launcher.
  *
  * The plan table is built from the public `GET /api/tiers` body by
  * `lib/vector/planTable.ts`, so there is no numeric literal here: a retuned
@@ -9,13 +10,15 @@
  * revalidation with no code change (decisions 1 and 10).
  */
 import Link from 'next/link';
-import { Check, Info, Minus } from 'lucide-react';
+import { ArrowUpRight, Check, Info, Minus } from 'lucide-react';
 
 import { localizeHref } from '@/i18n/locales';
-import { getServerT, ServerTrans } from '@/lib/i18n/server';
+import { getServerMetadataT, getServerT, ServerTrans } from '@/lib/i18n/server';
 import type { TiersResponse } from '@/lib/auth/accountApi';
 import { MOTION_BRAND } from '@/lib/vector/brand';
-import { buildPlanTable, type PlanTable, type RasterCap } from '@/lib/vector/planTable';
+import { buildPlanTable, PLAN_TABLE_FORMATS, type PlanTable, type RasterCap } from '@/lib/vector/planTable';
+import { exampleTrackLabel, templateEditorHref, templateExampleSvg, type Translate } from '@/lib/vector/templateExamples';
+import { TEMPLATE_KINDS } from '@/lib/vector/templates';
 import { cn } from '@/lib/utils';
 
 type T = ReturnType<typeof getServerT>;
@@ -72,6 +75,109 @@ export function MotionGuide({ locale }: { locale: string }) {
         </div>
       </div>
     </details>
+  );
+}
+
+/** Counted export formats (the plan table's rows without the imports), in its order. */
+const EXPORT_FORMATS = PLAN_TABLE_FORMATS.filter((f) => !f.startsWith('import_'));
+
+/**
+ * MM196 decision 5: what an example costs to take home, per export kind, from the served
+ * /api/tiers body. A static SVG is never counted (`svg_static` is not a countable format). The
+ * formats a visitor without an account can export, with that tier's daily number, then the
+ * formats a free account adds; every name is the plan table's label and every number is served.
+ * With no table (or a tier that exports nothing) the sentence just points at the plan table.
+ */
+export function examplesFreeNote(data: TiersResponse | null, locale: string): string[] {
+  const t = getServerT('interface', locale);
+  const limits = (tier: string) => data?.tiers?.find((d) => d.tier === tier)?.limits;
+  const formatsOf = (tier: string) => new Set(limits(tier)?.vectorFormats ?? []);
+  const list = (fmts: string[]) =>
+    new Intl.ListFormat(locale, { type: 'conjunction' }).format(fmts.map((f) => t(`${K}.plans.formats.${f}`)));
+  const out = [t(`${K}.examples.free.static`)];
+  const anon = formatsOf('anonymous');
+  const anonFormats = EXPORT_FORMATS.filter((f) => anon.has(f));
+  const perDay = limits('anonymous')?.vectorExportsPerDay;
+  if (anonFormats.length > 0 && typeof perDay === 'number' && perDay !== 0) {
+    out.push(
+      perDay < 0
+        ? t(`${K}.examples.free.noAccountUnlimited`, { values: { formats: list(anonFormats) } })
+        : t(`${K}.examples.free.noAccount`, { values: { formats: list(anonFormats), count: perDay } }),
+    );
+    const free = formatsOf('free');
+    const added = EXPORT_FORMATS.filter((f) => free.has(f) && !anon.has(f));
+    if (added.length > 0) out.push(t(`${K}.examples.free.freeAccount`, { values: { formats: list(added) } }));
+  }
+  out.push(t(`${K}.examples.free.table`));
+  return out;
+}
+
+/**
+ * MM196: six live examples, one per Motion template (decisions 1 to 4). Each is the template
+ * applied to a new document and exported by the editor's own animated-SVG (CSS) exporter, here
+ * on the server, inlined as SVG: it loops and plays whatever the reduced-motion setting says
+ * (the page root carries `.mm-motion-always`). The text inside is the Templates menu's own
+ * localized placeholders. "Open in Motion" goes to `/motion/new?template=<kind>`, which starts
+ * a new project from the same document. No client code: the link is a plain anchor and the
+ * `data-track` click is picked up by the page's delegated listener.
+ */
+export function MotionExamples({ data, locale }: { data: TiersResponse | null; locale: string }) {
+  const t = getServerT('interface', locale);
+  // Text inside the SVG never carries translator key markers: the SVG is not scanned, and
+  // zero-width markers would change the templates' text-width maths.
+  const plain = getServerMetadataT('interface', locale);
+  const svgT: Translate = (key, vars) => plain(key, { values: (vars ?? {}) as Record<string, string | number> });
+  return (
+    // `.mm-motion-always`: the examples play whatever the reduced-motion setting says (decision 2).
+    <section className="mm-motion-always mt-12" aria-labelledby="motion-examples-heading" data-testid="motion-examples" data-section="motion-examples">
+      <h2 id="motion-examples-heading" className="mb-4 border-b border-edge pb-2 text-xl font-semibold tracking-tight text-card-foreground">
+        {t(`${K}.examples.title`)}
+      </h2>
+      <p className="mb-2 max-w-3xl text-sm text-muted-foreground">{t(`${K}.examples.intro`, brand)}</p>
+      <p className="mb-5 max-w-3xl text-sm text-muted-foreground" data-testid="motion-examples-free">
+        {examplesFreeNote(data, locale).join(' ')}
+      </p>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {TEMPLATE_KINDS.map((kind) => {
+          const svg = templateExampleSvg(kind, svgT);
+          const nameId = `motion-example-${kind}-name`;
+          return (
+            <li key={kind} className="flex flex-col overflow-hidden rounded-lg border border-edge bg-surface-2/40" data-testid={`motion-example-${kind}`}>
+              {svg ? (
+                // The editor's stage and transparency checker (components/vector/canvas.tsx), so the
+                // example reads as the artboard it opens on. LTR like the editor's canvas.
+                <div
+                  dir="ltr"
+                  aria-hidden="true"
+                  className="flex aspect-[4/3] items-center justify-center border-b border-edge bg-[#101216] p-3 [&>svg]:h-full [&>svg]:w-auto [&>svg]:max-w-full [&>svg]:[background:repeating-conic-gradient(#232830_0_25%,#1b1f25_0_50%)_0_0/16px_16px]"
+                  data-testid="motion-example-stage"
+                  // Trusted markup: our own exporter's output (escaped text, CSS checked for <, &, \).
+                  dangerouslySetInnerHTML={{ __html: svg }}
+                />
+              ) : null}
+              <div className="flex flex-1 flex-col gap-1 p-4">
+                <h3 id={nameId} className="font-medium text-card-foreground">
+                  {t(`vector.templates.${kind}`)}
+                </h3>
+                <p className="text-sm text-muted-foreground">{t(`${K}.examples.lines.${kind}`)}</p>
+                <div className="mt-auto pt-3">
+                  <a
+                    href={templateEditorHref(kind)}
+                    aria-describedby={nameId}
+                    data-track={exampleTrackLabel(kind)}
+                    data-testid="motion-example-open"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-edge-strong px-3 py-1.5 text-sm font-medium text-card-foreground transition-colors hover:border-primary/60 hover:bg-surface-2"
+                  >
+                    {t(`${K}.examples.open`, brand)}
+                    <ArrowUpRight className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

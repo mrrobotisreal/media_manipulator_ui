@@ -559,7 +559,7 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       },
     ],
     whyMediaManipulator: [
-      'A real layer-and-keyframe editor with holds, custom curves and six animators, not a template gallery.',
+      'A real layer-and-keyframe editor with holds, custom curves and six animators. Its six templates are starting points you edit like any drawing, not a gallery of finished clips.',
       'Exports for designers and developers alike: animated SVG, Lottie, React, JavaScript or TypeScript, Flutter and GIF from one project.',
       'Exports are made in your browser, and the only third-party code an export uses is permissively licensed (anime.js under MIT; flutter_svg and webview_flutter for Flutter), with its licence notice kept in the file.',
     ],
@@ -575,7 +575,8 @@ const TOOL_PAGE_ENTRIES: ToolPageContent[] = [
       {
         question: 'Which formats can I export?',
         answer:
-          'Static SVG, animated SVG (CSS, or a small inline script when needed), Lottie JSON, a React component (.tsx), a JavaScript or TypeScript module, a Flutter widget (.dart) and an animated GIF. By default animated SVG is on every plan, Lottie from the free account up, and React, JS/TS, Flutter and GIF from Premium up. Which of these your plan includes, and the daily number of exports, are shown in the plan table on this page.',
+          // MM196 decision 5: no plan-by-plan format list here; the examples section and the plan table read it from /api/tiers.
+          'Static SVG, animated SVG (CSS, or a small inline script when needed), Lottie JSON, a React component (.tsx), a JavaScript or TypeScript module, a Flutter widget (.dart) and an animated GIF. A static SVG is free on every plan and never counted. Which of the other formats each plan includes, and how many exports it allows a day, come straight from our servers: the live examples and the plan table on this page show them.',
       },
       {
         question: 'What are the limits?',
