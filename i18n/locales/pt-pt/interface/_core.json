@@ -244,7 +244,7 @@
     },
     "localAi": {
       "title": "Inclui ferramentas de IA locais",
-      "body": "Desfocagem de rostos, remoção de fundo, ampliação por IA, censura de texto/dados pessoais com OCR, limpeza de voz, isolamento de vocais e remoção de vocais para karaoke correm todos no nosso próprio servidor GPU. Nenhum fornecedor de IA externo vê os seus ficheiros."
+      "body": "Desfocagem de rostos, remoção de fundo, ampliação por IA, censura de texto/dados pessoais com OCR, limpeza de voz, isolamento de vocais e remoção de vocais para karaoke correm todos no nosso próprio servidor GPU, pelo que nenhum fornecedor de IA externo vê os ficheiros que lhes entrega."
     },
     "notSure": {
       "title": "Não sabe por onde começar?",
