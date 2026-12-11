@@ -6075,7 +6075,7 @@ const ptBrToolPages = {
         {
           label: 'Restauração de vídeo com IA',
           to: '/tools/ai-video-restoration',
-          description: 'A restauração funciona em trechos de 15 segundos ou menos; corte primeiro.',
+          description: 'A restauração funciona em trechos curtos; corte primeiro.',
         },
         {
           label: 'Darkroom',
@@ -6691,14 +6691,15 @@ const ptBrToolPages = {
       metaDescription: 'Ferramenta gratuita de restauração de vídeo com IA. Passe um clipe curto pelos modelos de super-resolução Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT e VRT na nossa própria GPU e baixe todos os resultados em um único pacote.',
       ogTitle: 'Restauração de vídeo com IA: compare Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT e VRT',
       ogDescription: 'Escolha um trecho do seu vídeo, selecione os modelos de restauração e baixe um único pacote com cada versão aprimorada mais o original para comparação A/B.',
-      intro: 'Os modelos de restauração de vídeo discordam entre si. Um upscaler GAN como o Real-ESRGAN entrega quadros individuais nítidos que podem tremular em movimento; um transformer de vídeo como o VRT mantém a sequência estável, mas pode suavizar os detalhes. O único jeito honesto de escolher é passar a mesma filmagem por todos eles e olhar. Esta página faz exatamente isso com um trecho de até 15 segundos: extrai os quadros, roda os seis modelos que você escolher na nossa própria GPU, remonta cada resultado em um MP4 na taxa de quadros da origem com o áudio original e agrupa tudo, inclusive o trecho sem alterações, em um único arquivo para comparação lado a lado. Todos os números abaixo vêm do pipeline como ele roda hoje.',
+      intro: 'Os modelos de restauração de vídeo discordam entre si. Um upscaler GAN como o Real-ESRGAN entrega quadros individuais nítidos que podem tremular em movimento; um transformer de vídeo como o VRT mantém a sequência estável, mas pode suavizar os detalhes. O único jeito honesto de escolher é passar a mesma filmagem por todos eles e olhar. Esta página faz exatamente isso com um trecho curto: extrai os quadros, roda os seis modelos que você escolher na nossa própria GPU, remonta cada resultado em um MP4 na taxa de quadros da origem com o áudio original e agrupa tudo, inclusive o trecho sem alterações, em um único arquivo para comparação lado a lado. Quando você sabe qual modelo combina com a sua filmagem, o modo Vídeo longo dos planos pagos roda esse único modelo por minutos do mesmo vídeo. A duração de clipe do seu plano aparece na linha de limites, no topo desta página.',
       whatItDoes: [
-        'Corta o trecho que você selecionar (de 0.5 a 15 segundos, no máximo 450 quadros na sua taxa de quadros) com precisão de quadro e com o áudio.',
+        'Corta o trecho que você selecionar, de meio segundo até a duração de clipe do seu plano (o limite de quadros é verificado contra a sua taxa de quadros real), com precisão de quadro e com o áudio.',
         'Roda qualquer combinação de Real-ESRGAN, SwinIR, HAT, BasicVSR++, RVRT e VRT; os três primeiros aprimoram quadro a quadro, os três últimos restauram a sequência como um todo.',
         'Escolhe 4x para origens de até 540p e 2x acima disso, já que todo modelo roda sua rede nativa de 4x e o resultado em 2x é uma redução Lanczos na hora da remontagem.',
         'Remonta cada resultado com libx264 em CRF 16, na fração exata da taxa de quadros da origem, e reanexa o áudio.',
         'Agrupa original/clip.mp4, uma pasta por modelo, quadros PNG aprimorados opcionais para os modelos quadro a quadro, manifest.json e README.txt em um único tar.gz.',
         'Continua quando um modelo falha: a pasta dele recebe um FAILED.txt, o manifesto registra o motivo e todos os outros resultados são entregues mesmo assim.',
+        'No modo Vídeo longo (planos pagos), roda um único modelo, Real-ESRGAN ou BasicVSR++, por minutos de um vídeo em partes e depois junta as partes e o áudio em um único MP4.',
       ],
       flowSteps: [
         {
@@ -6706,12 +6707,12 @@ const ptBrToolPages = {
           description: 'Até 1920 x 1080; origens longas não são problema, porque só o trecho é processado.',
         },
         {
-          title: 'Selecione um trecho',
-          description: 'Arraste as alças para escolher até 15 segundos; 10 segundos ou menos é o recomendado, e o seletor avisa acima disso.',
+          title: 'Escolha Comparar modelos ou Vídeo longo e selecione um trecho',
+          description: 'Comparar modelos passa um clipe curto por vários modelos; Vídeo longo (planos pagos) roda um único modelo em um trecho bem mais longo. As alças param no limite do seu plano, e um trecho mais curto compara igualmente bem.',
         },
         {
-          title: 'Escolha os modelos e se quer incluir os quadros',
-          description: 'Qualquer um dos seis; o seletor mostra uma estimativa de tempo por modelo a partir dos valores de segundos por quadro publicados pelo servidor.',
+          title: 'Escolha os modelos e confira o custo',
+          description: 'Qualquer um dos seis (um no Vídeo longo); o seletor mostra uma estimativa de tempo a partir dos valores de segundos por quadro publicados pelo servidor, e a linha abaixo do botão de iniciar diz quantos trabalhos de IA a execução gasta e quantos restam hoje.',
         },
         {
           title: 'Acompanhe as etapas',
@@ -6723,13 +6724,14 @@ const ptBrToolPages = {
         },
       ],
       advancedDetails: [
-        'O clipe de referência é cortado com ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac; depois os quadros são extraídos com -vsync 0 em PNGs numerados; se a contagem passar de 450, os quadros excedentes são descartados.',
+        'O clipe de referência é cortado com ffmpeg -ss START -i source -t WINDOW -c:v libx264 -crf 10 -preset medium -pix_fmt yuv420p -c:a aac; depois os quadros são extraídos com -vsync 0 em PNGs numerados; se a contagem passar do limite de quadros, os quadros excedentes são descartados.',
         'O Real-ESRGAN roda o realesrgan-ncnn-vulkan com o modelo realesrgan-x4plus, escala 4 e blocos de 256 px. O SwinIR usa os pesos GAN 003_realSR_BSRGAN SwinIR-L x4 e o HAT usa Real_HAT_GAN_SRx4, ambos com inferência em blocos (blocos de 320 px, sobreposição de 32 px) para que quadros 1080p caibam na memória.',
         'O BasicVSR++ roda o gerador REDS4 c64n7 pelo mmagic em janelas de 16 quadros; o RVRT (001_RVRT_videosr_bi_REDS_30frames) e o VRT (001_VRT_videosr_bi_REDS_6frames) rodam pelos scripts de teste do KAIR com blocos temporais de 30 e 12 quadros e blocos espaciais de 128 x 128.',
         'A remontagem é uniforme: ffmpeg -framerate FPS_FRACTION -i frames/%06d.png [-i clip.mp4 -map 0:v -map 1:a -c:a aac] [-vf scale=iw/2:ih/2:flags=lanczos] -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -movflags +faststart -shortest. A fração da taxa de quadros, por exemplo 30000/1001, é tirada literalmente do ffprobe para que o áudio continue sincronizado.',
         'Os modelos rodam em uma ordem fixa, Real-ESRGAN, BasicVSR++, SwinIR, RVRT, HAT, VRT, sob uma reserva do agendador de GPU com orçamentos de VRAM de 3, 11, 9, 12, 10 e 14 GB respectivamente, um trabalho de restauração por vez em todo o servidor e um tempo limite de 75 minutos por modelo.',
         'As estimativas por quadro publicadas que o seletor multiplica pela sua contagem de quadros são 0.8 s (Real-ESRGAN), 1.0 s (BasicVSR++), 3.0 s (RVRT), 3.5 s (SwinIR), 5.0 s (HAT) e 7.0 s (VRT); são padrões do servidor que podem mudar, não medições do seu clipe.',
         'O 4x explícito é recusado para origens mais altas que 1080p, porque a saída ultrapassaria 4K; o modo automático escolhe 2x de 541p a 1080p e 4x em 540p ou menos. Os quadros incluídos são os PNGs nativos em 4x mesmo no caminho de 2x, então uma origem 1080p gera quadros de 7680 x 4320.',
+        'Uma execução mais longa que uma parte é cortada com um quadro-chave em cada limite de parte, dividida sem perdas com o muxer segment (-c copy) e processada parte por parte: os quadros de cada parte são extraídos, passam pelo modelo com sua própria reserva de GPU e seu próprio tempo limite, são codificados e apagados antes da parte seguinte; depois as partes são unidas com o demuxer concat e o áudio do clipe é adicionado. Os PNGs aprimorados só são mantidos em uma execução de uma única parte. As execuções de Vídeo longo têm fila própria, então nunca atrasam o início de uma comparação.',
       ],
       whyItMatters: [
         'Nenhum modelo de restauração vence em toda filmagem, e comparações de quadros estáticos escondem o tremular que só a reprodução revela.',
@@ -6746,8 +6748,8 @@ const ptBrToolPages = {
           description: 'Teste 4x em material de 360p e 480p e julgue a saída de classe 4K no seu próprio monitor.',
         },
         {
-          title: 'Seleção de modelo antes de uma renderização longa',
-          description: 'Escolha o modelo para um trabalho de horas a partir de um teste representativo de 10 segundos.',
+          title: 'Seleção de modelo antes de uma execução longa',
+          description: 'Escolha o modelo com uma comparação curta e depois restaure com ele minutos do mesmo vídeo no modo Vídeo longo.',
         },
         {
           title: 'Downloads comprimidos',
@@ -6765,14 +6767,14 @@ const ptBrToolPages = {
         },
         {
           title: 'Um clipe 1080p de 10 segundos em escala automática com Real-ESRGAN e BasicVSR++',
-          body: 'Entrada: um MP4 de 1920 x 1080 a 30 fps com 90 MB, a maior resolução de origem que a ferramenta aceita. Configurações: um trecho de 10 segundos, Real-ESRGAN e BasicVSR++, quadros excluídos, escala automática. A extração gera 300 quadros, dentro do limite de 450 (a 60 fps o mesmo limite restringiria o trecho a 7.5 segundos). Acima de 540p o automático escolhe 2x, então cada modelo ainda roda sua rede nativa de 4x, produzindo quadros de 7680 x 4320, e a remontagem aplica scale=iw/2:ih/2:flags=lanczos para entregar MP4 de 3840 x 2160 em CRF 16. As estimativas publicadas dão cerca de 4 minutos para o Real-ESRGAN (0.8 s x 300) e 5 minutos para o BasicVSR++ (1.0 s x 300), então o trabalho termina bem antes do tempo limite de 75 minutos por modelo, e o arquivo contém dois MP4 em 4K, o clipe original, manifest.json e README.txt.',
+          body: 'Entrada: um MP4 de 1920 x 1080 a 30 fps com 90 MB, a maior resolução de origem que a ferramenta aceita. Configurações: um trecho de 10 segundos, Real-ESRGAN e BasicVSR++, quadros excluídos, escala automática. A extração gera 300 quadros, dentro do limite de quadros (uma origem a 60 fps teria metade dos segundos). Acima de 540p o automático escolhe 2x, então cada modelo ainda roda sua rede nativa de 4x, produzindo quadros de 7680 x 4320, e a remontagem aplica scale=iw/2:ih/2:flags=lanczos para entregar MP4 de 3840 x 2160 em CRF 16. As estimativas publicadas dão cerca de 4 minutos para o Real-ESRGAN (0.8 s x 300) e 5 minutos para o BasicVSR++ (1.0 s x 300), então o trabalho termina bem antes do tempo limite de 75 minutos por modelo, e o arquivo contém dois MP4 em 4K, o clipe original, manifest.json e README.txt.',
         },
       ],
-      whenNotToUse: 'Não use esta página para restaurar um filme inteiro; é uma ferramenta de comparação limitada a 15 segundos e 450 quadros, e mesmo assim o arquivo pode ter gigabytes. Não espere que ela invente o que nunca foi gravado: desfoque de movimento severo, blocos de compressão extrema e filmagens muito escuras melhoram, mas não ficam impecáveis. Origens acima de 1920 x 1080 são recusadas, porque a restauração é voltada a material de baixa resolução e 2x de 1080p já é 4K. Se seu clipe só precisa de um arquivo menor, de uma mudança de formato ou de um corte, o compressor, o conversor e o cortador fazem isso em segundos sem GPU.',
+      whenNotToUse: 'Não use esta página para restaurar um filme inteiro; as comparações são clipes curtos e o modo Vídeo longo cobre minutos, não horas, e até um arquivo curto pode ter gigabytes. Não espere que ela invente o que nunca foi gravado: desfoque de movimento severo, blocos de compressão extrema e filmagens muito escuras melhoram, mas não ficam impecáveis. Origens acima de 1920 x 1080 são recusadas, porque a restauração é voltada a material de baixa resolução e 2x de 1080p já é 4K. Se seu clipe só precisa de um arquivo menor, de uma mudança de formato ou de um corte, o compressor, o conversor e o cortador fazem isso em segundos sem GPU.',
       whyMediaManipulator: [
         'Seis modelos de nível de pesquisa atrás de um único envio, com os pesos, os tamanhos de bloco e o comando de remontagem nomeados nesta página, em vez de escondidos atrás de uma marca.',
         'Tudo roda na nossa própria GPU; sua filmagem nunca vai para um provedor de IA de terceiros, e nada é usado para treinamento.',
-        'Uma restauração gasta um trabalho de IA da sua cota diária de IA, que por padrão é de 3 por dia sem conta e 10 com uma conta gratuita, e está limitada a 2 inícios por hora por sessão; um trabalho que falha é reembolsado. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
+        'Uma restauração gasta trabalhos de IA da sua cota diária de IA conforme a duração: um por bloco iniciado do clipe (a duração do bloco aparece na linha de limites, e o custo é mostrado antes de começar). Os inícios são limitados a 2 por hora por sessão, e um trabalho que falha devolve todos os seus trabalhos de IA. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos.',
       ],
       privacyNote: 'Seu envio vai do navegador para o nosso bucket de armazenamento e é baixado para o nosso próprio servidor com GPU, onde o FFmpeg corta o trecho e os seis modelos rodam como processos locais; nenhum provedor de IA externo participa, e nada é usado para treinamento. Só o trecho selecionado é decodificado em quadros; o resto da origem nunca é processado. O objeto de origem, os quadros de trabalho, os MP4 por modelo mantidos para o visualizador de comparação e o arquivo de resultados são todos registrados no livro de retenção e excluídos quando a janela termina, e o link do arquivo expira após 6 horas. Os arquivos ficam guardados por 24 horas para visitantes; com uma conta gratuita, você escolhe de 24 horas a 2 anos. Os trabalhos de restauração não passam pela análise de conteúdo automatizada que as conversões comuns recebem.',
       faq: [
@@ -6781,8 +6783,8 @@ const ptBrToolPages = {
           answer: 'Depende da filmagem, e é por isso que esta ferramenta existe. Upscalers GAN como Real-ESRGAN e HAT produzem quadros nítidos que podem tremular em movimento; modelos de sequência como BasicVSR++, RVRT e VRT usam os quadros vizinhos para ganhar estabilidade e podem parecer mais suaves. Passe seu próprio trecho por eles e julgue em movimento.',
         },
         {
-          question: 'Por que o clipe é limitado a 15 segundos e 450 quadros?',
-          answer: 'A restauração é cara por quadro: a estimativa publicada só para o VRT é de 7 segundos por quadro em 4x. O limite de quadros é verificado contra a sua taxa de quadros real, então uma origem a 60 fps fica limitada a 7.5 segundos. Um trecho curto basta para julgar a qualidade antes de uma restauração mais longa em outro lugar.',
+          question: 'Por que o clipe de comparação é curto, e posso restaurar um vídeo inteiro?',
+          answer: 'A restauração é cara por quadro: a estimativa publicada só para o VRT é de 7 segundos por quadro em 4x, e uma comparação roda até seis modelos um após o outro. O limite de quadros é verificado contra a sua taxa de quadros real, então uma origem a 60 fps tem metade dos segundos de uma a 30 fps. Para restaurar minutos de um vídeo, use o modo Vídeo longo em um plano pago: um único modelo, Real-ESRGAN ou BasicVSR++, no trecho inteiro. A página de preços mostra as durações de cada plano.',
         },
         {
           question: 'Como funciona a escolha entre 2x e 4x?',
@@ -6805,14 +6807,14 @@ const ptBrToolPages = {
           answer: 'Quadros vezes a estimativa por modelo, somados para os modelos que você escolheu, já que rodam um após o outro: 0.8, 1.0, 3.0, 3.5, 5.0 e 7.0 segundos por quadro para Real-ESRGAN, BasicVSR++, RVRT, SwinIR, HAT e VRT. Um clipe de 300 quadros por todos os seis leva cerca de 100 minutos; só pelo Real-ESRGAN, cerca de 4.',
         },
         {
-          question: 'Quantas restaurações posso rodar, e isso custa um trabalho de IA?',
-          answer: 'Iniciar uma restauração gasta um trabalho de IA: por padrão 3 por dia sem conta, 10 com uma conta gratuita, 100 no Premium e 200 no Pro, além de um limite de 2 inícios por hora por sessão. Um trabalho que falha por completo é reembolsado. Veja os números atuais na página de preços.',
+          question: 'Quantos trabalhos de IA custa uma restauração?',
+          answer: 'Um trabalho de IA por bloco iniciado do clipe, não importa quantos modelos você escolha; a duração do bloco aparece na linha de limites, e o custo exato é mostrado abaixo do botão de iniciar antes de começar. Uma execução que precisa de mais trabalhos de IA do que os que restam hoje não começa, e nada é descontado. Um trabalho que falha por completo devolve todos os seus trabalhos de IA. Os inícios também são limitados a 2 por hora por sessão. A página de preços mostra os trabalhos de IA diários de cada plano.',
         },
       ],
       supportedFormats: {
         maxFileNotes: [
-          'Os trechos são limitados a 15 segundos ou 450 quadros (o que for menor na taxa de quadros do seu vídeo); 10 segundos ou menos é o recomendado.',
-          'A resolução da origem é limitada a 1920×1080: a restauração é voltada a filmagens de baixa resolução, e a saída em 4x de 1080p já é 4K+.',
+          'Os trechos são limitados pela duração do seu plano e pelo limite de quadros correspondente na taxa de quadros real do seu vídeo; a linha de limites no topo da página mostra os seus.',
+          'A resolução da origem é limitada a 1920×1080 nas comparações e a 1280×720 no Vídeo longo: a restauração é voltada a filmagens de baixa resolução, e a saída em 4x de 1080p já é 4K+.',
         ],
         processingNotes: [
           'Os modelos rodam do mais rápido ao mais lento (Real-ESRGAN primeiro, VRT por último), então resultados parciais existem desde cedo.',
