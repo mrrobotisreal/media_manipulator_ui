@@ -55,3 +55,18 @@ describe('useTranscodeJobStatus terminal events', () => {
     expect(terminalCalls()[0]).toEqual(['job_failed', { job_id: 'r2', duration_ms: undefined, reason: 'processing_failed', stage: 'enhance' }, { job_id: 'r2' }]);
   });
 });
+
+// MM237: the restoration, scan and transcode panels print `job.error`; a job a restart
+// cut off arrives with errorCode and leaves the hook as a failed snapshot with the
+// visitor's message, not a spinner.
+describe('useTranscodeJobStatus restart failure (MM237)', () => {
+  it('surfaces interrupted_by_restart as a failed job with the translated message', async () => {
+    const english =
+      'The server restarted while this job was running, so it stopped. It did not count against your daily allowance. Please run it again.';
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ id: 'r9', status: 'failed', error: english, errorCode: 'interrupted_by_restart' }), { status: 200 })));
+    const { result } = renderHook(() => useTranscodeJobStatus('r9'));
+    await waitFor(() => expect(result.current.data?.status).toBe('failed'));
+    expect(result.current.data?.errorCode).toBe('interrupted_by_restart');
+    expect(result.current.data?.error).toBe(english);
+  });
+});

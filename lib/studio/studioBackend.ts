@@ -19,6 +19,7 @@ import { authedFetch } from '@/lib/auth/authedFetch';
 import { visitorHeader } from '@/lib/auth/visitorHeader';
 import { getBaseURL } from '@/lib/utils';
 import { jobEventsUrl } from '@/lib/results/inline';
+import { jobFailureMessage } from '@/lib/jobFailure';
 import { getSessionId } from '@/lib/analytics';
 
 /**
@@ -295,13 +296,13 @@ export function createMmBackend(): StudioBackend {
       return { jobId: j.jobId };
     },
     parseJob: (json) => {
-      const d = (json ?? {}) as Partial<StudioJobProgress> & { status?: string; currentStage?: unknown };
+      const d = (json ?? {}) as Partial<StudioJobProgress> & { status?: string; currentStage?: unknown; errorCode?: unknown };
       const status = (d.status as StudioJobProgress['status']) || 'processing';
       return {
         status,
         progress: typeof d.progress === 'number' ? d.progress : 0,
         resultUrl: d.resultUrl,
-        error: d.error,
+        error: jobFailureMessage(d), // MM237: interrupted_by_restart is translated
         // MM119: the API's CPU encode gate parks a VP9 export with currentStage "queued".
         ...(d.currentStage === 'queued' && status !== 'completed' && status !== 'failed' ? { queued: true } : {}),
       };

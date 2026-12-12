@@ -15,6 +15,7 @@
 import { authedFetch } from '@/lib/auth/authedFetch';
 import { getBaseURL } from '@/lib/utils';
 import { PhotoApiError, type FetchLike } from '@/lib/photo/projectsApi';
+import { jobFailureMessage } from '@/lib/jobFailure';
 
 const base = () => `${getBaseURL()}/photo`;
 const s = (v: unknown, d = '') => (typeof v === 'string' ? v : d);
@@ -115,7 +116,7 @@ export type HealStatus = { state: 'running'; progress: number } | { state: 'fail
 export async function checkHeal(jobId: string, fetchImpl: FetchLike = authedFetch): Promise<HealStatus> {
   const res = await send(fetchImpl, `${getBaseURL()}/job/${encodeURIComponent(jobId)}`, { method: 'GET' });
   const j = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-  if (j.status === 'failed') return { state: 'failed', error: s(j.error, 'failed') };
+  if (j.status === 'failed') return { state: 'failed', error: s(jobFailureMessage(j), 'failed') };
   if (j.status === 'completed') return { state: 'done', payload: healPayloadOf(j) };
   return { state: 'running', progress: n(j.progress) };
 }
