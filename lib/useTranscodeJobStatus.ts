@@ -7,6 +7,7 @@ import { jobEventsUrl } from '@/lib/results/inline';
 import type { TranscodeJobStage, TranscodeProbeResponse } from './transcodeTypes';
 import { publishQuotaRefund } from '@/lib/auth/quotaBus';
 import { reportJobTerminal } from '@/lib/analytics/jobTerminal';
+import { jobFailureMessage } from '@/lib/jobFailure';
 
 // TranscodeJob is the polled / streamed view of /api/job/:jobId for transcode
 // jobs. It extends the generic ConversionJob shape with the extra fields the
@@ -17,6 +18,8 @@ export interface TranscodeJob {
   progress?: number;
   resultUrl?: string;
   error?: string;
+  /** Stable failure code (MM237: `interrupted_by_restart`); `error` is already translated for it. */
+  errorCode?: string;
   mode?: string;
   currentStage?: string;
   stages?: TranscodeJobStage[];
@@ -86,8 +89,9 @@ const useTranscodeJobStatus = (jobId: string | null): UseTranscodeJobStatusRetur
       }
     };
 
-    const applySnapshot = (snapshot: TranscodeJob) => {
+    const applySnapshot = (raw: TranscodeJob) => {
       if (cancelledRef.current) return;
+      const snapshot = raw.errorCode ? { ...raw, error: jobFailureMessage(raw) } : raw;
       setData(snapshot);
       if (snapshot.status === 'failed' && !refundedRef.current) {
         // A failed job is refunded by the API; re-read the allowance.

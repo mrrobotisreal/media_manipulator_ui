@@ -9,6 +9,7 @@ import { useLocalization } from '@/i18n/useLocalization';
 import { analytics, reportError, reportJobTerminal, type TrackOptions } from '@/lib/analytics';
 import { publishQuotaRefund } from '@/lib/auth/quotaBus';
 import type { TranscodeJobStage } from '@/lib/transcodeTypes';
+import { jobFailureMessage } from '@/lib/jobFailure';
 
 export interface ConversionJob {
   id: string;
@@ -17,6 +18,8 @@ export interface ConversionJob {
   progress?: number;
   resultUrl?: string;
   error?: string;
+  /** Stable failure code (MM237: `interrupted_by_restart`); `error` is already translated for it. */
+  errorCode?: string;
   /**
    * Result metadata, when the pipeline that ran the job knows it.
    *
@@ -72,7 +75,9 @@ export const checkJobStatus = async (jobId: string): Promise<ConversionJob> => {
     progress: data.progress,
     originalFile: new File([], 'temp'), // This would need to be handled differently in a real app
     resultUrl: data.status === 'completed' ? `${getBaseURL()}/download/${jobId}` : undefined,
-    error: data.error,
+    // MM237: a job a restart cut off carries errorCode; its message is translated here.
+    error: jobFailureMessage(data),
+    errorCode: typeof data.errorCode === 'string' ? data.errorCode : undefined,
     // Passed through only when the API actually sent them; `undefined` stays undefined so
     // the properties below are omitted rather than reported as zero.
     resultSizeBytes: typeof data.resultSizeBytes === 'number' ? data.resultSizeBytes : undefined,

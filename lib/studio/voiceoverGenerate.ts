@@ -5,6 +5,7 @@ import type { StudioBackend, StudioBackendCapabilities } from '@/lib/studio/stud
 import { useStudioBackend } from '@/lib/studio/studioBackendProvider';
 import { voiceErrorCode, VoiceApiError, type VoiceJobStart } from '@/lib/voices/voicesApi';
 import { isIrreversibleActionHidden } from '@/lib/translator/mode';
+import { jobFailureMessage } from '@/lib/jobFailure';
 
 /**
  * MM79 — Darkroom "Generate voiceover" (design VOICES.md §4.5), the client half of
@@ -106,7 +107,7 @@ export function parseVoiceoverJob(json: unknown): VoiceoverJobState {
   return {
     status,
     progress: typeof d.progress === 'number' ? d.progress : 0,
-    error: typeof d.error === 'string' ? d.error : undefined,
+    error: jobFailureMessage(d), // MM237: interrupted_by_restart is translated
     assetId: typeof d.assetId === 'string' && d.assetId ? d.assetId : undefined,
     resultSeconds: typeof d.resultSeconds === 'number' ? d.resultSeconds : undefined,
   };
